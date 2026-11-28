@@ -664,10 +664,56 @@
         "Chrome/Server Dev01: TimeField native Blazor browser 177/177; published InteractiveServer TimeOnly masked edit, disabled, RTL; cleanup remaining=0",
         "Edge/Server Dev01: TimeField native Blazor browser 177/177; published InteractiveServer TimeOnly masked edit, disabled, RTL; cleanup remaining=0"
       ],
-      "remaining": "Current TimeOnly, TimeSpan, Seconds, native disabled only. DateTime preservation, parser invalid/edge cases, culture calendars, AT focus/keyboard, forced colors, Fluent2 Penpot parity and full migration #439 still unaccepted.",
+      "remaining": "Historical Component Lab specimen remains representative_only and does not provide complete #439 component acceptance. Current #439 coverage is recorded separately below. Native Windows contrast/spoken AT, human-approved Penpot parity and exact-head CI remain pending.",
+      "issue439CurrentSourceAcceptance": {
+        "classification": "component_issue_acceptance_evidence_not_a_component_lab_full_demo",
+        "publicApiCoverageDocument": "docs/v3/quality/evidence/BLUENT-TIMEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md",
+        "focusedTests": "56/56",
+        "fullReleaseSolutionTests": "275/275",
+        "releaseBuilds": {
+          "Bluent.UI": "0 warnings, 0 errors",
+          "Bluent.UI.Demo.Pages": "0 warnings, 0 errors"
+        },
+        "fourModeBrowserMatrix": [
+          "Chrome/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-probe.json",
+          "Edge/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-probe.json",
+          "Chrome/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-probe.json",
+          "Edge/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-probe.json"
+        ],
+        "totalBrowserAssertions": "80/80",
+        "showcaseScreenshots": [
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-showcase.png",
+          "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-showcase.png"
+        ],
+        "design": {
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "e9bc1d7c-fd28-80dc-8009-038ef99e5d8a",
+          "boards": [
+            "e9bc1d7c-fd28-80dc-8009-038ef9c7fa2b",
+            "e9bc1d7c-fd28-80dc-8009-038efe116d5e",
+            "e9bc1d7c-fd28-80dc-8009-038f037b1110"
+          ],
+          "status": "DESIGN IN PROGRESS; not maintainer-approved"
+        },
+        "remaining": [
+          "Penpot page-62 boards remain DRAFT / DESIGN IN PROGRESS; screenshot-to-board pixel parity has not been established",
+          "Native Windows Contrast Themes acceptance",
+          "Spoken screen-reader output acceptance",
+          "Hosted exact-head CI after the task branch is pushed",
+          "Final v3 migration/API workflow sign-off"
+        ],
+        "accessibilityAndContrast": {
+          "chromiumAccessibilityTree": "Textbox role/name, EditContext invalid state and aria-describedby help relationship verified in all four cells",
+          "browserForcedColorsEmulation": "21:1 text contrast and 21:1 field-edge contrast in all four cells; not native Windows Contrast Themes",
+          "invalidStyling": "Wrapper has invalid and explicitly excludes contradictory valid class",
+          "callerAriaInvalidOverride": "Hostile aria-invalid=false is overridden on an EditContext-invalid field, leaving exactly one aria-invalid=true in all four real-browser cells"
+        }
+      },
       "fourModeLocalBrowserEvidence": "2026-10-18 independent actual Dev01 Chrome/Edge x WASM/published InteractiveServer 177/177 per run (708/708 total), errors=[], QA-owned Chromium cleanup remaining=0",
       "visualEvidence": "docs/v3/quality/evidence/component-lab-timefield-live-rtl-chrome-wasm.png",
-      "knownLimitations": "Only TimeOnly minutes and Seconds, TimeSpan, independent disabled. TimeOnly/DateTime date preservation, parser invalid cases, day duration >24h and culture, OS AT, keyboard edge cases and Fluent2 Penpot parity unaccepted (#439 Backlog)."
+      "knownLimitations": "Historical Component Lab pilot only: limited TimeOnly/Seconds/TimeSpan/disabled specimens; its old render-mode counts do not represent the #439 component API acceptance. Current #439 API, typed values, parser, binding, validation, four-mode browser evidence and screenshots are recorded separately in issue439CurrentSourceAcceptance. Native Windows contrast/spoken AT, maintainer-approved design and exact-head hosted CI remain open."
     },
     {
       "id": "masked",

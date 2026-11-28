@@ -1,0 +1,47 @@
+[
+  {
+    "Id": "timefield-clock",
+    "Found": true,
+    "Label": "Start time",
+    "ControlType": "ControlType.Edit",
+    "Value": "09:30",
+    "NarratorSpeech": "Start time, edit, 09:30, 24-hour time. The value contains no date or time zone., ",
+    "Focused": "Start time"
+  },
+  {
+    "Id": "timefield-clock-seconds",
+    "Found": true,
+    "Label": "Appointment time with seconds",
+    "ControlType": "ControlType.Edit",
+    "Value": "09:30:00",
+    "NarratorSpeech": "Appointment time with seconds, edit, 09:30:00, ",
+    "Focused": "Appointment time with seconds"
+  },
+  {
+    "Id": "timefield-datetime",
+    "Found": true,
+    "Label": "Scheduled at",
+    "ControlType": "ControlType.Edit",
+    "Value": "09:30:00",
+    "NarratorSpeech": "Scheduled at, edit, 09:30:00, Editing changes the time portion only; year, month, day and DateTime.Kind are preserved., ",
+    "Focused": "Scheduled at"
+  },
+  {
+    "Id": "timefield-duration",
+    "Found": true,
+    "Label": "Service duration",
+    "ControlType": "ControlType.Edit",
+    "Value": "1.03:05:09",
+    "NarratorSpeech": "Service duration, edit, 1.03:05:09, Durations above one day use a day prefix. For example, 1.03:05:09 means 27 hours, 5 minutes and 9 seconds., ",
+    "Focused": "Service duration"
+  },
+  {
+    "Id": "timefield-rtl",
+    "Found": true,
+    "Label": "زمان شروع",
+    "ControlType": "ControlType.Edit",
+    "Value": "10:30:00",
+    "NarratorSpeech": "زمان شروع, edit, 10:30:00, چیدمان بیرونی از جهت میزبان پیروی می‌کند؛ متن ساعت از چپ به راست باقی می‌ماند., ",
+    "Focused": "زمان شروع"
+  }
+]

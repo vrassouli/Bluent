@@ -1,3 +1,17 @@
+## 2026-11-28 TimeField #439 — ready for review
+
+Issue [#439](https://github.com/vrassouli/Bluent/issues/439) is in **Review** in GitHub Project #5. PR [#570](https://github.com/vrassouli/Bluent/pull/570) is Ready for review against `bluent-v3` on isolated branch `v3/issue-439-timefield`; the component remains unreleased and the PR is not merged.
+
+- Typed API: `TimeField<TValue>` supports `TimeOnly`, `DateTime`, `TimeSpan` and nullable variants. Clock values are zero-padded 24-hour `HH:mm[:ss]`, using the configured culture separator; TimeSpan is an invariant elapsed-duration format with negative values and day prefix. DateTime edits preserve calendar date and Kind. `BindValueEvent` is forwarded to MaskedField.
+- Focused TimeField .NET tests **56/56**; full Release solution tests **275/275**; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**.
+- Current-source Chrome/Edge × WebAssembly/production-published InteractiveServer **80/80**; Component Lab Chrome+Edge **580/580**. Browser reports include Chromium AX name/invalid/description semantics and responsive, culture, addon, disabled and binding cases.
+- Native Windows 11 Pro build 28000 / Edge 158 High Contrast Black **20/20**, actual native forced-colors active, text/field edge **16.29:1**, OS flags and scheme exactly restored. Narrator Speech Recap captured five value types/locales and the required-error utterance. Scope limitations (no NVDA/VoiceOver, extra schemes, full keyboard or WCAG certification) are explicit.
+- Docs/Skills/Component Lab regression gates passed; native and browser evidence is retained under `docs/v3/quality/evidence/BLUENT-TIMEFIELD-*`.
+- Owned Penpot file **Bluent v3 Design System**, page 62 `e9bc1d7c-fd28-80dc-8009-038ef99e5d8a`; all three boards were reviewed under the user's delegation and now read **AI REVIEWED**. Saved version: `TimeField #439 · AI design review · 2026-11-28`. The design-to-source crosswalk is `docs/v3/quality/evidence/BLUENT-TIMEFIELD-DESIGN-REVIEW-AND-PARITY-2026-11-28.md`. This is delegated AI review, not a separate human/third-party approval or pixel-diff certification.
+- Hosted exact-head CI passed **12/12 workflows** on source head `94ef1ad00d76653b2897ba580dc40a3657840a3f`; rerun is required on the final documentation-only commit.
+- Task remains **unreleased**. Do not mark Done until PR #570 is accepted and merged into `bluent-v3`. No stable Dev/main or 2.x code, package, release or deployment changed.
+
+
 ## 2026-11-28 DateField #438 — review-ready checkpoint
 
 Issue #438 is in **Review** in GitHub Project #5. PR [#569](https://github.com/vrassouli/Bluent/pull/569) is open and Ready for maintainer review against `bluent-v3`; task branch `v3/issue-438-datefield`; exact reviewed head `895814f286048a4de306c0758bbd0d0453458b5e`. Hosted exact-head GitHub Actions completed **13/13 workflows successfully**, with Real Compatibility Browsers 32/32 jobs. The PR is not merged and the v3 component is unreleased.

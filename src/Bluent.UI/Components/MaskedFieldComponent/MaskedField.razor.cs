@@ -21,6 +21,9 @@ public partial class MaskedField
     [CascadingParameter(Name = "BluentDateFieldBindValueEvent")]
     private string? DateFieldBindValueEvent { get; set; }
 
+    [CascadingParameter(Name = "BluentFieldInvalid")]
+    private bool? FieldInvalid { get; set; }
+
     private string InputEventName => DateFieldBindValueEvent ?? "oninput";
 
     private string? UserInput { get; set; }
@@ -55,10 +58,47 @@ public partial class MaskedField
         return true;
     }
 
+    private Dictionary<string, object>? GetMaskedFieldInputAttributes()
+    {
+        var attributes = GetInputAdditionalAttributes();
+
+        if (FieldInvalid is not true)
+            return attributes;
+
+        attributes ??= new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var key in attributes.Keys
+                     .Where(key => string.Equals(key, "aria-invalid", StringComparison.OrdinalIgnoreCase))
+                     .ToArray())
+        {
+            attributes.Remove(key);
+        }
+
+        attributes["aria-invalid"] = "true";
+        return attributes;
+    }
+
+    private string GetMaskedFieldComponentClass()
+    {
+        var classes = GetComponentClass()
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Where(value => FieldInvalid is not true ||
+                            !string.Equals(value, "valid", StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        if (FieldInvalid is true && !classes.Contains("invalid", StringComparer.Ordinal))
+            classes.Add("invalid");
+
+        return string.Join(' ', classes);
+    }
+
+
+
     private RenderFragment RenderInput() => builder =>
     {
         builder.OpenElement(0, "input");
-        builder.AddMultipleAttributes(1, GetInputAdditionalAttributes());
+        builder.AddMultipleAttributes(1, GetMaskedFieldInputAttributes());
         builder.AddAttribute(2, "id", GetInputId());
         builder.AddAttribute(3, "type", "text");
         builder.AddAttribute(4, "name", NameAttributeValue);
