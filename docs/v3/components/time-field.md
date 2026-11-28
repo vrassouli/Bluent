@@ -98,6 +98,8 @@ BindValueEvent is inherited and defaults to onchange. TimeField forwards it thro
 
 Because the control is a mask, an incomplete or semantically invalid string can remain in the editing buffer while the typed model keeps its last valid value and the EditContext reports parsing feedback. A value that matches the mask's shape is not necessarily a semantically valid time.
 
+When EditContext reports a validation error, the internal MaskedField receives the field's invalid state and sets exactly one authoritative aria-invalid=true on its native input. A caller-supplied aria-invalid=false (including case-variant attribute spelling) cannot suppress or duplicate the validation state. The outer shared Field wrapper uses invalid without the contradictory valid class. The browser fixture deliberately exercises this override case.
+
 ## Usage
 
 Use an explicit TValue in generic component examples so the bound value type is unambiguous in the markup:
@@ -184,10 +186,10 @@ Review consumers that compare the exact displayed string, submit values in a non
 - Focused TimeField parser, typed-pipeline and HtmlRenderer suites: **56/56**.
 - Full Release .NET solution test suite: **275/275**, zero failures and zero skipped.
 - Release builds: Bluent.UI **0 warnings / 0 errors** and Bluent.UI.Demo.Pages **0 warnings / 0 errors**.
-- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: **17/17 each cell, 68/68 total**. Each cell covered typed formats, native input/disabled/addons/sizes, Culture, onchange/oninput timing, seconds, DateTime date and Kind preservation, TimeSpan >24h and negative values, invalid-value retention, EditForm required validation and 320px overflow. All four runs recorded zero browser JS exceptions and zero application network failures.
+- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: **20/20 each cell, 80/80 total**. In addition to typed formats, native input/disabled/addons/sizes, Culture, onchange/oninput timing, seconds, DateTime date and Kind preservation, TimeSpan >24h and negative values, invalid-value retention, EditForm required validation and 320px overflow, each cell inspects the actual Chromium Accessibility Tree for the textbox name/role, invalid state and help relationship, checks that the wrapper has invalid without the contradictory valid class, and measures browser-emulated Forced Colors contrast (21:1 for text and field edge). All four runs recorded zero browser JS exceptions and zero application network failures.
 - Four JSON reports and four full public-showcase screenshots are retained under docs/v3/quality/evidence/BLUENT-TIMEFIELD-*. Images are implementation evidence, not an approved visual baseline.
 - Docs, Skills, Component Lab and Markdown regression gates pass; detailed counts and limitations are recorded in .bluent/HANDOFF.md.
 
 ### Still open
 
-The Penpot page-62 boards are editable and have been visually inspected, but remain **DESIGN IN PROGRESS**. Maintainer design approval, human-reviewed screenshot-to-Penpot parity, native Windows contrast-theme and spoken screen-reader testing, exact-head hosted CI, and final migration/API sign-off remain outstanding. Issue #439 therefore stays **In progress** and unreleased; the existing 2.x reference remains authoritative for shipped packages.
+The Penpot page-62 boards remain **DESIGN IN PROGRESS**; their status has not been changed or represented as approved. The current-source implementation has been self-reviewed against the source contract and all four real-browser captures, but the screenshots are not an accepted pixel-diff baseline and cannot establish parity with the draft boards. Native Windows Contrast Themes and spoken screen-reader output are not verified; Chromium Accessibility Tree inspection and browser-emulated Forced Colors are narrower evidence only. Hosted exact-head CI will be checked against the pushed PR commit. Issue #439 remains **In progress** and unreleased until these project gates are resolved; the existing 2.x reference remains authoritative for shipped packages.

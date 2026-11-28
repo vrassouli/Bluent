@@ -675,12 +675,12 @@
           "Bluent.UI.Demo.Pages": "0 warnings, 0 errors"
         },
         "fourModeBrowserMatrix": [
-          "Chrome/WebAssembly: 17/17; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-probe.json",
-          "Edge/WebAssembly: 17/17; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-probe.json",
-          "Chrome/production-published InteractiveServer: 17/17; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-probe.json",
-          "Edge/production-published InteractiveServer: 17/17; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-probe.json"
+          "Chrome/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-probe.json",
+          "Edge/WebAssembly: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-probe.json",
+          "Chrome/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-InteractiveServer-2026-11-28/timefield-probe.json",
+          "Edge/production-published InteractiveServer: 20/20; docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-InteractiveServer-2026-11-28/timefield-probe.json"
         ],
-        "totalBrowserAssertions": "68/68",
+        "totalBrowserAssertions": "80/80",
         "showcaseScreenshots": [
           "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28/timefield-showcase.png",
           "docs/v3/quality/evidence/BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28/timefield-showcase.png",
@@ -698,12 +698,18 @@
           "status": "DESIGN IN PROGRESS; not maintainer-approved"
         },
         "remaining": [
-          "Maintainer design approval",
-          "Human-reviewed screenshot-to-Penpot visual parity",
-          "Native Windows contrast-theme acceptance",
-          "Spoken screen-reader acceptance",
-          "Hosted exact-head CI and migration sign-off"
-        ]
+          "Penpot page-62 boards remain DRAFT / DESIGN IN PROGRESS; screenshot-to-board pixel parity has not been established",
+          "Native Windows Contrast Themes acceptance",
+          "Spoken screen-reader output acceptance",
+          "Hosted exact-head CI after the task branch is pushed",
+          "Final v3 migration/API workflow sign-off"
+        ],
+        "accessibilityAndContrast": {
+          "chromiumAccessibilityTree": "Textbox role/name, EditContext invalid state and aria-describedby help relationship verified in all four cells",
+          "browserForcedColorsEmulation": "21:1 text contrast and 21:1 field-edge contrast in all four cells; not native Windows Contrast Themes",
+          "invalidStyling": "Wrapper has invalid and explicitly excludes contradictory valid class",
+          "callerAriaInvalidOverride": "Hostile aria-invalid=false is overridden on an EditContext-invalid field, leaving exactly one aria-invalid=true in all four real-browser cells"
+        }
       },
       "fourModeLocalBrowserEvidence": "2026-10-18 independent actual Dev01 Chrome/Edge x WASM/published InteractiveServer 177/177 per run (708/708 total), errors=[], QA-owned Chromium cleanup remaining=0",
       "visualEvidence": "docs/v3/quality/evidence/component-lab-timefield-live-rtl-chrome-wasm.png",

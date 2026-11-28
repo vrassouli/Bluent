@@ -2,22 +2,30 @@
   "issue": 439,
   "browser": "Chrome",
   "renderMode": "WebAssembly",
-  "origin": "http://127.0.0.1:52573",
+  "origin": "http://127.0.0.1:58145",
   "route": "/compatibility/timefield-probe",
   "visualRoute": "/components/time-fields",
   "date": "2026-11-28",
-  "checksPassed": 17,
-  "checksTotal": 17,
+  "checksPassed": 20,
+  "checksTotal": 20,
   "failures": [],
   "errors": [],
   "network": [],
+  "forcedColors": {
+    "active": true,
+    "foreground": "rgb(255, 255, 255)",
+    "background": "rgb(0, 0, 0)",
+    "bottomBorder": "rgb(255, 255, 255)",
+    "textContrast": 21,
+    "bottomBorderContrast": 21
+  },
   "screenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-Chrome-WebAssembly-2026-11-28\\timefield-showcase.png",
   "checks": [
     {
       "name": "Chrome/WebAssembly route loads",
       "pass": true,
       "details": {
-        "url": "http://127.0.0.1:52573/compatibility/timefield-probe"
+        "url": "http://127.0.0.1:58145/compatibility/timefield-probe"
       }
     },
     {
@@ -29,77 +37,77 @@
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "seconds": {
           "value": "09:30:45",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "oninput": {
           "value": "14:15",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "datetime": {
           "value": "09:30:15",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "duration": {
           "value": "1.03:05",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "negative-duration": {
           "value": "-1.03:05:09",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "culture": {
           "value": "09.05",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         },
         "addons": {
           "value": "09:30",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field small  "
+          "parent": "bui-field small"
         },
         "large": {
           "value": "09:30",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field large  "
+          "parent": "bui-field large"
         },
         "disabled": {
           "value": "08:00",
           "type": "text",
           "dir": "ltr",
           "disabled": true,
-          "parent": "bui-field disabled  "
+          "parent": "bui-field disabled"
         },
         "rtl": {
           "value": "10:30:15",
           "type": "text",
           "dir": "ltr",
           "disabled": false,
-          "parent": "bui-field  "
+          "parent": "bui-field"
         }
       }
     },
@@ -113,77 +121,77 @@
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "seconds": {
             "value": "09:30:45",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "oninput": {
             "value": "14:15",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "datetime": {
             "value": "09:30:15",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "duration": {
             "value": "1.03:05",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "negative-duration": {
             "value": "-1.03:05:09",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "culture": {
             "value": "09.05",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           },
           "addons": {
             "value": "09:30",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field small  "
+            "parent": "bui-field small"
           },
           "large": {
             "value": "09:30",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field large  "
+            "parent": "bui-field large"
           },
           "disabled": {
             "value": "08:00",
             "type": "text",
             "dir": "ltr",
             "disabled": true,
-            "parent": "bui-field disabled  "
+            "parent": "bui-field disabled"
           },
           "rtl": {
             "value": "10:30:15",
             "type": "text",
             "dir": "ltr",
             "disabled": false,
-            "parent": "bui-field  "
+            "parent": "bui-field"
           }
         },
         "addon": "UTC24h",
@@ -198,7 +206,156 @@
         "type": "text",
         "dir": "ltr",
         "disabled": false,
-        "parent": "bui-field  "
+        "parent": "bui-field"
+      }
+    },
+    {
+      "name": "native textbox exposes its associated accessible name",
+      "pass": true,
+      "details": {
+        "ax": {
+          "nodeId": "43",
+          "ignored": false,
+          "role": {
+            "type": "role",
+            "value": "textbox"
+          },
+          "chromeRole": {
+            "type": "internalRole",
+            "value": 170
+          },
+          "name": {
+            "type": "computedString",
+            "value": "Clock time",
+            "sources": [
+              {
+                "type": "relatedElement",
+                "attribute": "aria-labelledby"
+              },
+              {
+                "type": "attribute",
+                "attribute": "aria-label"
+              },
+              {
+                "type": "relatedElement",
+                "value": {
+                  "type": "computedString",
+                  "value": "Clock time"
+                },
+                "nativeSource": "labelfor",
+                "nativeSourceValue": {
+                  "type": "nodeList",
+                  "relatedNodes": [
+                    {
+                      "backendDOMNodeId": 28,
+                      "idref": "f4834e04b",
+                      "text": "Clock time"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "attribute",
+                "attribute": "title",
+                "superseded": true
+              },
+              {
+                "type": "placeholder",
+                "attribute": "placeholder",
+                "superseded": true
+              },
+              {
+                "type": "placeholder",
+                "attribute": "aria-placeholder",
+                "superseded": true
+              },
+              {
+                "type": "attribute",
+                "attribute": "title",
+                "superseded": true
+              }
+            ]
+          },
+          "value": {
+            "type": "string",
+            "value": "09:30"
+          },
+          "properties": [
+            {
+              "name": "invalid",
+              "value": {
+                "type": "token",
+                "value": "false"
+              }
+            },
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "editable",
+              "value": {
+                "type": "token",
+                "value": "plaintext"
+              }
+            },
+            {
+              "name": "settable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "multiline",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "readonly",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "required",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 28,
+                    "idref": "f4834e04b",
+                    "text": "Clock time"
+                  }
+                ]
+              }
+            }
+          ],
+          "parentId": "61",
+          "childIds": [
+            "62"
+          ],
+          "backendDOMNodeId": 43
+        },
+        "dom": {
+          "type": "text",
+          "label": "Clock time",
+          "id": "timefield-probe-clock",
+          "disabled": false
+        }
       }
     },
     {
@@ -256,6 +413,169 @@
       "details": "Required clock time\n            \n            A required field used to test parse and EditContext feedback.\n            Choose a clock time.\n            Submit\n            Ready"
     },
     {
+      "name": "validation state and help relationship are exposed on the textbox",
+      "pass": true,
+      "details": {
+        "invalid": "true",
+        "ariaInvalidAttributeCount": 1,
+        "fieldClass": "bui-field modified invalid",
+        "describedBy": "timefield-probe-required-help",
+        "description": "A required field used to test parse and EditContext feedback.",
+        "label": "Required clock time",
+        "axInvalid": true,
+        "ax": {
+          "nodeId": "54",
+          "ignored": false,
+          "role": {
+            "type": "role",
+            "value": "textbox"
+          },
+          "chromeRole": {
+            "type": "internalRole",
+            "value": 170
+          },
+          "name": {
+            "type": "computedString",
+            "value": "Required clock time",
+            "sources": [
+              {
+                "type": "relatedElement",
+                "attribute": "aria-labelledby"
+              },
+              {
+                "type": "attribute",
+                "attribute": "aria-label"
+              },
+              {
+                "type": "relatedElement",
+                "value": {
+                  "type": "computedString",
+                  "value": "Required clock time"
+                },
+                "nativeSource": "labelfor",
+                "nativeSourceValue": {
+                  "type": "nodeList",
+                  "relatedNodes": [
+                    {
+                      "backendDOMNodeId": 42,
+                      "idref": "f7d1a2d64",
+                      "text": "Required clock time"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "attribute",
+                "attribute": "title",
+                "superseded": true
+              },
+              {
+                "type": "placeholder",
+                "attribute": "placeholder",
+                "superseded": true
+              },
+              {
+                "type": "placeholder",
+                "attribute": "aria-placeholder",
+                "superseded": true
+              },
+              {
+                "type": "attribute",
+                "attribute": "title",
+                "superseded": true
+              }
+            ]
+          },
+          "description": {
+            "type": "computedString",
+            "value": "A required field used to test parse and EditContext feedback."
+          },
+          "properties": [
+            {
+              "name": "invalid",
+              "value": {
+                "type": "token",
+                "value": "true"
+              }
+            },
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "editable",
+              "value": {
+                "type": "token",
+                "value": "plaintext"
+              }
+            },
+            {
+              "name": "settable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "multiline",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "readonly",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "required",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            {
+              "name": "describedby",
+              "value": {
+                "type": "idrefList",
+                "value": "timefield-probe-required-help",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 39,
+                    "idref": "timefield-probe-required-help"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 42,
+                    "idref": "f7d1a2d64",
+                    "text": "Required clock time"
+                  }
+                ]
+              }
+            }
+          ],
+          "parentId": "145",
+          "childIds": [
+            "146"
+          ],
+          "backendDOMNodeId": 54
+        }
+      }
+    },
+    {
       "name": "320px viewport no horizontal overflow",
       "pass": true,
       "details": {
@@ -264,6 +584,18 @@
         "left": 11,
         "right": 202,
         "overflow": false
+      }
+    },
+    {
+      "name": "forced-colors emulation keeps textbox text and field edge legible",
+      "pass": true,
+      "details": {
+        "active": true,
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(0, 0, 0)",
+        "bottomBorder": "rgb(255, 255, 255)",
+        "textContrast": 21,
+        "bottomBorderContrast": 21
       }
     },
     {

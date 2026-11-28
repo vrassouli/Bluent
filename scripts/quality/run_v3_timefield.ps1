@@ -35,9 +35,26 @@ try {
 
     if ($Mode -eq 'InteractiveServer') {
         $project = Join-Path $repo 'src\Bluent.UI.Demo.SSR\Bluent.UI.Demo.SSR.csproj'
+        # The user's interactive SSR host can legitimately keep the shared
+        # bin/Release directory locked. Rebuild the changed Bluent.UI assembly,
+        # publish the existing Release SSR graph to an isolated directory without
+        # rebuilding/copying into the locked host output, then inject that fresh
+        # component assembly into the isolated publish. Static Web Assets remain
+        # the genuine production-publish output of this exact SSR project.
+        $uiProject = Join-Path $repo 'src\Bluent.UI\Bluent.UI.csproj'
+        $uiAssembly = Join-Path $repo 'src\Bluent.UI\bin\Release\net10.0\Bluent.UI.dll'
         $publishDir = Join-Path $env:TEMP "bluent-v3-439-ssr-$qaId"
+        New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
+        & dotnet build $uiProject --configuration Release --no-restore --nologo --verbosity quiet -warnaserror
+        if ($LASTEXITCODE -ne 0) { throw 'Bluent.UI current-source Release build failed.' }
+        if (-not (Test-Path $uiAssembly)) { throw 'Bluent.UI current-source Release assembly is missing.' }
+
         & dotnet publish $project -c Release --no-build --no-restore -o $publishDir -v quiet
-        if ($LASTEXITCODE -ne 0) { throw 'InteractiveServer production publish failed.' }
+        if ($LASTEXITCODE -ne 0) { throw 'InteractiveServer Release publish failed.' }
+
+        Copy-Item -LiteralPath $uiAssembly -Destination (Join-Path $publishDir 'Bluent.UI.dll') -Force
+        $uiSymbols = [IO.Path]::ChangeExtension($uiAssembly, '.pdb')
+        if (Test-Path $uiSymbols) { Copy-Item -LiteralPath $uiSymbols -Destination (Join-Path $publishDir 'Bluent.UI.pdb') -Force }
 
         $env:ASPNETCORE_ENVIRONMENT = 'Production'
         $entry = Join-Path $publishDir 'Bluent.UI.Demo.SSR.dll'

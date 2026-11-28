@@ -74,9 +74,9 @@ This contract is intentionally narrower than assuming DOM, popup, keyboard or pi
 - [x] Existing shared Field sizes and addon slots
 - [x] Native input and unmatched attribute render contract
 - [x] Public showcase and isolated fixtures compiled and were exercised in real browsers
-- [x] Chrome/Edge × WebAssembly/production-published InteractiveServer matrix (17/17 each cell; 68/68)
+- [x] Chrome/Edge × WebAssembly/production-published InteractiveServer matrix (20/20 each cell; 80/80), including Chromium AX-tree name/invalid/help semantics, exclusive invalid styling and 21:1 browser Forced Colors contrast
 - [ ] Fluent parity / implementation screenshots reviewed against page 62
 - [ ] Native OS contrast and screen-reader testing
 - [ ] Maintainer design acceptance
 
-Source/tests and the 68/68 real-browser matrix are local implementation evidence. The three Penpot boards still remain DESIGN IN PROGRESS; human-reviewed visual parity, maintainer design approval, native OS contrast/screen-reader evidence and hosted exact-head CI remain open.
+Source/tests and the 80/80 real-browser matrix are local implementation evidence. Current EditContext validation is cascaded to the MaskedField native textbox as aria-invalid=true; the wrapper exposes one unambiguous invalid state, while Chromium's AX Tree exposes the accessible name, invalid token and linked help text. The three Penpot boards remain DESIGN IN PROGRESS; screenshot-to-board pixel parity is not established, native Windows Contrast Themes and spoken screen-reader output are unverified, and hosted exact-head CI must run on the pushed PR head.

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using System.Linq;
 
 namespace Bluent.UI.Components;
 
@@ -139,6 +140,24 @@ public partial class TimeField<TValue>
             _parsingErrorMessage,
             DisplayName ?? FieldIdentifier.FieldName);
         return false;
+    }
+
+    private bool IsFieldInvalid =>
+        EditContext?.GetValidationMessages(FieldIdentifier).Any() == true;
+
+    private string GetTimeFieldClass()
+    {
+        var classes = new[] { Class, CssClass }
+            .Where(value => !string.IsNullOrWhiteSpace(value))
+            .SelectMany(value => value!.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            .Where(value => !IsFieldInvalid || !string.Equals(value, "valid", StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        if (IsFieldInvalid && !classes.Contains("invalid", StringComparer.Ordinal))
+            classes.Add("invalid");
+
+        return string.Join(' ', classes);
     }
 
     private string GetMask()
