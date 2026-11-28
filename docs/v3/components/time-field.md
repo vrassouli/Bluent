@@ -131,7 +131,16 @@ Compose the native field with the shared addon slots:
         <EndAddon><span aria-hidden="true">24h</span></EndAddon>
     </TimeField>
 
-Associate a visible label and readable help/error text with the native input. Use id, for, aria-describedby and normal EditForm validation as appropriate.
+Associate a visible label and readable help/error text with the native input. For an EditForm, include both the help element ID and the ValidationMessage element ID in aria-describedby so assistive technology announces the actual validation message when the field becomes invalid:
+
+    <TimeField TValue="TimeOnly?"
+               @bind-Value="Model.StartTime"
+               id="start-time"
+               aria-describedby="start-time-help start-time-error" />
+    <p id="start-time-help">Enter a 24-hour clock time.</p>
+    <ValidationMessage For="@(() => Model.StartTime)" id="start-time-error" />
+
+The consumer owns this relationship; TimeField exposes the authoritative invalid state but does not generate or own the consumer's help/error content.
 
 ## Styling, themes, direction and accessibility
 
@@ -145,7 +154,7 @@ Associate a visible label and readable help/error text with the native input. Us
 - Dark theme, host RTL and viewport reflow rely on existing shared Field styles and the host's layout; the component does not add a separate theme implementation.
 - No manual TimeField JavaScript or static asset is required.
 
-Rendered attributes and Chromium accessibility snapshots alone do not prove spoken screen-reader output, native Windows contrast behavior or accessibility certification.
+Scoped native evidence is retained under docs/v3/quality/evidence/BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28: Windows 11 Pro build 28000 / Edge 158 with the real High Contrast Black OS setting produced native forced-colors behavior and 16.29:1 text/field-edge contrast; the original Windows flags and scheme were restored exactly. Windows Narrator Speech Recap was captured for TimeOnly, seconds, DateTime, TimeSpan, Persian RTL and the required-error state, including the utterance "Choose a start time., Invalid". This is scoped runtime evidence, not full physical-keyboard/manual screen-reader certification, cross-screen-reader certification or a WCAG conformance claim.
 
 ## Showcase and verification routes
 
@@ -175,7 +184,7 @@ Review consumers that compare the exact displayed string, submit values in a non
 - Parser/format contract: src/Bluent.UI/Components/TimeFieldComponent/Internal/TimeFieldValueParser.cs
 - Showcase: src/Bluent.UI.Demo.Pages/Pages/Components/TimeFields.razor (/components/time-fields)
 - QA fixtures: TimeFieldBrowserProbe.razor (/compatibility/timefield-probe) and TimeFieldInteractiveServerProbe.razor (/compatibility/timefield-server)
-- Repeatable browser runner/probe: scripts/quality/run_v3_timefield.ps1 and scripts/quality/probe_v3_timefield.mjs
+- Repeatable browser runner/probe: scripts/quality/run_v3_timefield.ps1 and scripts/quality/probe_v3_timefield.mjs; native Windows High Contrast runner: scripts/quality/run_v3_timefield_native_windows.ps1
 - Parser/pipeline/renderer tests: TimeFieldValueParserTests.cs, TimeFieldValuePipelineTests.cs and TimeFieldRenderSemanticsTests.cs
 - Component-level public API matrix: docs/v3/quality/evidence/BLUENT-TIMEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md
 - Issue: https://github.com/vrassouli/Bluent/issues/439
@@ -186,10 +195,10 @@ Review consumers that compare the exact displayed string, submit values in a non
 - Focused TimeField parser, typed-pipeline and HtmlRenderer suites: **56/56**.
 - Full Release .NET solution test suite: **275/275**, zero failures and zero skipped.
 - Release builds: Bluent.UI **0 warnings / 0 errors** and Bluent.UI.Demo.Pages **0 warnings / 0 errors**.
-- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: **20/20 each cell, 80/80 total**. In addition to typed formats, native input/disabled/addons/sizes, Culture, onchange/oninput timing, seconds, DateTime date and Kind preservation, TimeSpan >24h and negative values, invalid-value retention, EditForm required validation and 320px overflow, each cell inspects the actual Chromium Accessibility Tree for the textbox name/role, invalid state and help relationship, checks that the wrapper has invalid without the contradictory valid class, and measures browser-emulated Forced Colors contrast (21:1 for text and field edge). All four runs recorded zero browser JS exceptions and zero application network failures.
+- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: **20/20 each cell, 80/80 total**. In addition to typed formats, native input/disabled/addons/sizes, Culture, onchange/oninput timing, seconds, DateTime date and Kind preservation, TimeSpan >24h and negative values, invalid-value retention, EditForm required validation and 320px overflow, each cell inspects the actual Chromium Accessibility Tree for the textbox name/role, invalid state and combined help + validation-error description, checks that the wrapper has invalid without the contradictory valid class, and measures browser-emulated Forced Colors contrast (21:1 for text and field edge). All four runs recorded zero browser JS exceptions and zero application network failures.
 - Four JSON reports and four full public-showcase screenshots are retained under docs/v3/quality/evidence/BLUENT-TIMEFIELD-*. Images are implementation evidence, not an approved visual baseline.
 - Docs, Skills, Component Lab and Markdown regression gates pass; detailed counts and limitations are recorded in .bluent/HANDOFF.md.
 
 ### Still open
 
-The Penpot page-62 boards remain **DESIGN IN PROGRESS**; their status has not been changed or represented as approved. The current-source implementation has been self-reviewed against the source contract and all four real-browser captures, but the screenshots are not an accepted pixel-diff baseline and cannot establish parity with the draft boards. Native Windows Contrast Themes and spoken screen-reader output are not verified; Chromium Accessibility Tree inspection and browser-emulated Forced Colors are narrower evidence only. Hosted exact-head CI will be checked against the pushed PR commit. Issue #439 remains **In progress** and unreleased until these project gates are resolved; the existing 2.x reference remains authoritative for shipped packages.
+The Penpot page-62 boards remain **DESIGN IN PROGRESS**; their status has not been changed or represented as approved. The current-source implementation has been self-reviewed against the source contract and all four real-browser captures, but the screenshots are not an accepted pixel-diff baseline and cannot establish parity with the draft boards. Native Windows High Contrast Black and scoped Windows Narrator Speech Recap have been verified as recorded in the native evidence directory; broader physical-keyboard navigation, additional contrast schemes, NVDA/VoiceOver and full accessibility certification remain outside this evidence. Hosted exact-head CI must be checked against the new pushed PR commit. Issue #439 remains **In progress** and unreleased until these project gates are resolved; the existing 2.x reference remains authoritative for shipped packages.

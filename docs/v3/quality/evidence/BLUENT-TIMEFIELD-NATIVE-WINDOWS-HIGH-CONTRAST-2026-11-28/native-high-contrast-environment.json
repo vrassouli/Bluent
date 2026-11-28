@@ -1,0 +1,49 @@
+{
+  "issue": 439,
+  "testedAt": "2026-11-28T16:38:45.7743027+03:30",
+  "browser": "Microsoft Edge",
+  "browserVersion": "158.0.4370.45",
+  "renderMode": "WebAssembly",
+  "operatingSystem": "Microsoft Windows 11 Pro",
+  "windowsBuild": "28000",
+  "nativeHighContrastApi": "SystemParametersInfoW / SPI_GETHIGHCONTRAST / SPI_SETHIGHCONTRAST",
+  "original": {
+    "Flags": 126,
+    "Enabled": false,
+    "Scheme": "High Contrast Black"
+  },
+  "enabledDuringTest": {
+    "Flags": 127,
+    "Enabled": true,
+    "Scheme": "High Contrast Black"
+  },
+  "restored": {
+    "Flags": 126,
+    "Enabled": false,
+    "Scheme": "High Contrast Black"
+  },
+  "exactlyRestored": true,
+  "browserProbeExitCode": 0,
+  "browserProbeError": null,
+  "restoreError": null,
+  "probeReport": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28\\timefield-probe.json",
+  "showcaseScreenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28\\timefield-showcase.png",
+  "note": "One built-in High Contrast scheme only. Native visual/runtime evidence; not spoken screen-reader certification or human design approval.",
+  "browserChecksPassed": 20,
+  "browserChecksTotal": 20,
+  "nativeForcedColorsAtLoad": true,
+  "textContrastRatio": 16.29325535858735,
+  "fieldEdgeContrastRatio": 16.29325535858735,
+  "sourceReport": "docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28\\timefield-probe.json",
+  "sourceScreenshot": "docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28\\timefield-showcase.png",
+  "copiedReportSha256": "5F1E401D7081C3CED7D875934C3842C40B510133C18304FD7975393BC398304C",
+  "narratorSpeechRecapVerified": true,
+  "narratorRequiredErrorAnnouncement": "Choose a start time.",
+  "narratorInvalidStateAnnouncement": "Invalid",
+  "narratorSamples": 5,
+  "textAndFieldBorderContrast": 16.29325535858735,
+  "reportSha256": "5F1E401D7081C3CED7D875934C3842C40B510133C18304FD7975393BC398304C",
+  "screenshotSha256": "363BD08945070591AED8D68D5B0F74D745986F7B3D5E1C42F75A8673AF1E3798",
+  "narratorRecapSha256": "E9E5822999F0A0F799E3E47B673412D3CB1821666DFD02EE7402FECF14672E6B",
+  "requiredValidationSpeechSha256": "66EA318F4294E2756DAE3B56C780A02A50A3F51D89A1CD07A29B8D8ABA080AC2"
+}

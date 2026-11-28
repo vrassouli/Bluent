@@ -114,9 +114,9 @@
                 <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_validationModel.StartTime"
                            id="timefield-required"
                            Seconds
-                           aria-describedby="timefield-required-help" />
+                           aria-describedby="timefield-required-help timefield-required-error" />
                 <p id="timefield-required-help" class="text-secondary small mt-2 mb-1">Leave empty to see required-field validation.</p>
-                <ValidationMessage For="@(() => _validationModel.StartTime)" />
+                <ValidationMessage For="@(() => _validationModel.StartTime)" id="timefield-required-error" />
                 <div class="mt-3 d-flex align-items-center gap-3 flex-wrap">
                     <button id="timefield-validation-submit" type="submit" class="bui-button primary">Save schedule</button>
                     <span id="timefield-validation-status" class="small" role="status">@_validationStatus</span>

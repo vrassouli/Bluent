@@ -33,8 +33,8 @@
 - It cascades `BluentFieldInvalid` to the inner `MaskedField`; MaskedField applies authoritative `aria-invalid="true"` to the native input.
 - When EditContext reports an error, a caller-supplied `aria-invalid` value (including false or case-variant attribute spelling) must not override it or produce duplicate aria-invalid attributes.
 - The shared field wrapper must expose `invalid` and must not simultaneously carry the contradictory `valid` class.
-- Keep caller `aria-describedby` and the existing label association intact. Browser acceptance inspects actual Chromium Accessibility Tree role/name/invalid/description, not only the DOM attribute string.
-- Chromium Forced Colors emulation is useful automated evidence, but it is not native Windows Contrast Themes verification or spoken screen-reader testing.
+- Keep caller aria-describedby and the existing label association intact. For EditForm consumers, include both the help-element ID and the ValidationMessage ID in aria-describedby; otherwise Narrator may announce Invalid without speaking the actual error. Browser acceptance inspects actual Chromium Accessibility Tree role/name/invalid/description, not only the DOM attribute string.
+- Chromium Forced Colors emulation is useful automated evidence, but it is not native Windows Contrast Themes verification or spoken screen-reader testing. The scoped native follow-up for #439 is recorded under docs/v3/quality/evidence/BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28: real Windows High Contrast Black was verified and restored exactly, and Narrator Speech Recap captured the named field/value and required error. Do not generalize this one OS/browser/scheme run into comprehensive AT or WCAG certification.
 
 ## Reproducible verification
 
@@ -50,6 +50,7 @@ pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_tim
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_timefield.ps1 -Mode WebAssembly -Browser Edge
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_timefield.ps1 -Mode InteractiveServer -Browser Chrome
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_timefield.ps1 -Mode InteractiveServer -Browser Edge
+pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_timefield_native_windows.ps1 -Browser Edge  # Windows-only; restores original OS flags and scheme
 ```
 
 The runner uses isolated profiles/ports. The shared Component Lab (#421) TimeField specimen uses canonical zero-padded HH:mm / HH:mm:ss values. Because inherited BindValueEvent defaults to onchange, its browser probe must commit CDP Input.insertText with a native Tab/blur before asserting the typed model; do not force oninput to make a probe pass. InteractiveServer QA publishes production output into a per-run temp directory and injects the freshly built Bluent.UI assembly. Do not stop pre-existing demo hosts or overwrite their output. Evidence is written under `docs/v3/quality/evidence/BLUENT-TIMEFIELD-*`.
@@ -58,7 +59,7 @@ The runner uses isolated profiles/ports. The shared Component Lab (#421) TimeFie
 
 - Focused TimeField .NET tests: 56/56.
 - Full Release solution suite: 275/275, no failures or skips.
-- Current-source Chrome/Edge × WebAssembly/InteractiveServer: 20/20 per cell (80/80 total), including the explicit hostile `aria-invalid="false"` override case, exactly one resulting true aria-invalid attribute, Accessibility Tree invalid/name/help semantics, exclusive invalid styling and 21:1 browser-emulated Forced Colors contrast.
+- Current-source Chrome/Edge × WebAssembly/InteractiveServer: 20/20 per cell (80/80 total), including the explicit hostile aria-invalid="false" override case, exactly one resulting true aria-invalid attribute, Accessibility Tree invalid/name/combined help-and-error description semantics, exclusive invalid styling and 21:1 browser-emulated Forced Colors contrast.
 - `Bluent.UI` and `Bluent.UI.Demo.Pages` Release builds: zero warnings/errors.
-- Penpot page 62 boards remain DRAFT / DESIGN IN PROGRESS; no board approval or screenshot-to-board pixel parity is asserted. Native Windows Contrast Themes and spoken screen-reader output remain unverified. Hosted exact-head CI must be checked after publishing the PR.
+- Native Windows High Contrast Black on Windows 11 Pro build 28000 / Edge 158 was verified with the actual Win32 API before page load: native forced-colors active, 20/20 browser assertions, 16.29:1 text/field-edge contrast, exact restoration of flags 126 and the original High Contrast Black scheme. Windows Narrator Speech Recap was captured for five field types/locales and the required-error utterance "Choose a start time., Invalid". See the native evidence directory; this remains scoped evidence, not full keyboard/AT or WCAG certification. Penpot page 62 boards remain DRAFT / DESIGN IN PROGRESS; no board approval or screenshot-to-board pixel parity is asserted. Hosted exact-head CI must be checked after publishing the PR.
 - Keep issue #439 In progress until the remaining project workflow gates are satisfied. Task branch must target `bluent-v3`; do not merge to stable Dev/main, release 2.x, or publish a NuGet package.

@@ -2,7 +2,7 @@
   "issue": 439,
   "browser": "Edge",
   "renderMode": "WebAssembly",
-  "origin": "http://127.0.0.1:63721",
+  "origin": "http://127.0.0.1:56619",
   "route": "/compatibility/timefield-probe",
   "visualRoute": "/components/time-fields",
   "date": "2026-11-28",
@@ -19,13 +19,15 @@
     "textContrast": 21,
     "bottomBorderContrast": 21
   },
+  "nativeForcedColorsAtLoad": false,
+  "expectsNativeForcedColors": false,
   "screenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-TIMEFIELD-Edge-WebAssembly-2026-11-28\\timefield-showcase.png",
   "checks": [
     {
       "name": "Edge/WebAssembly route loads",
       "pass": true,
       "details": {
-        "url": "http://127.0.0.1:63721/compatibility/timefield-probe"
+        "url": "http://127.0.0.1:56619/compatibility/timefield-probe"
       }
     },
     {
@@ -248,7 +250,7 @@
                   "relatedNodes": [
                     {
                       "backendDOMNodeId": 28,
-                      "idref": "f5d771f70",
+                      "idref": "f2c4284a1",
                       "text": "Clock time"
                     }
                   ]
@@ -337,7 +339,7 @@
                 "relatedNodes": [
                   {
                     "backendDOMNodeId": 28,
-                    "idref": "f5d771f70",
+                    "idref": "f2c4284a1",
                     "text": "Clock time"
                   }
                 ]
@@ -413,16 +415,22 @@
       "details": "Required clock time\n            \n            A required field used to test parse and EditContext feedback.\n            Choose a clock time.\n            Submit\n            Ready"
     },
     {
-      "name": "validation state and help relationship are exposed on the textbox",
+      "name": "validation state, help and error relationship are exposed on the textbox",
       "pass": true,
       "details": {
+        "authoritativeInvalid": true,
+        "invalidStyling": true,
+        "helpAssociation": true,
+        "errorAssociation": true,
         "invalid": "true",
         "ariaInvalidAttributeCount": 1,
         "fieldClass": "bui-field modified invalid",
-        "describedBy": "timefield-probe-required-help",
+        "describedBy": "timefield-probe-required-help timefield-probe-required-error",
         "description": "A required field used to test parse and EditContext feedback.",
+        "errorDescription": "Choose a clock time.",
         "label": "Required clock time",
         "axInvalid": true,
+        "axDescription": "A required field used to test parse and EditContext feedback. Choose a clock time.",
         "ax": {
           "nodeId": "54",
           "ignored": false,
@@ -458,7 +466,7 @@
                   "relatedNodes": [
                     {
                       "backendDOMNodeId": 42,
-                      "idref": "f617cba66",
+                      "idref": "fb21468c",
                       "text": "Required clock time"
                     }
                   ]
@@ -488,7 +496,7 @@
           },
           "description": {
             "type": "computedString",
-            "value": "A required field used to test parse and EditContext feedback."
+            "value": "A required field used to test parse and EditContext feedback. Choose a clock time."
           },
           "properties": [
             {
@@ -544,11 +552,15 @@
               "name": "describedby",
               "value": {
                 "type": "idrefList",
-                "value": "timefield-probe-required-help",
+                "value": "timefield-probe-required-help timefield-probe-required-error",
                 "relatedNodes": [
                   {
                     "backendDOMNodeId": 39,
                     "idref": "timefield-probe-required-help"
+                  },
+                  {
+                    "backendDOMNodeId": 160,
+                    "idref": "timefield-probe-required-error"
                   }
                 ]
               }
@@ -560,7 +572,7 @@
                 "relatedNodes": [
                   {
                     "backendDOMNodeId": 42,
-                    "idref": "f617cba66",
+                    "idref": "fb21468c",
                     "text": "Required clock time"
                   }
                 ]
@@ -595,7 +607,8 @@
         "background": "rgb(0, 0, 0)",
         "bottomBorder": "rgb(255, 255, 255)",
         "textContrast": 21,
-        "bottomBorderContrast": 21
+        "bottomBorderContrast": 21,
+        "nativeForcedColorsAtLoad": false
       }
     },
     {

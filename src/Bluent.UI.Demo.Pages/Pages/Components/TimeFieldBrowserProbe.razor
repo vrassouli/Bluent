@@ -82,9 +82,9 @@
         <EditForm Model="_validationModel" OnValidSubmit="OnValidSubmit">
             <DataAnnotationsValidator />
             <Label Text="Required clock time" for="timefield-probe-required" Class="d-block mb-1" />
-            <TimeField TValue="TimeOnly?" @bind-Value="_validationModel.RequiredTime" id="timefield-probe-required" aria-invalid="false" aria-describedby="timefield-probe-required-help" />
+            <TimeField TValue="TimeOnly?" @bind-Value="_validationModel.RequiredTime" id="timefield-probe-required" aria-invalid="false" aria-describedby="timefield-probe-required-help timefield-probe-required-error" />
             <p id="timefield-probe-required-help">A required field used to test parse and EditContext feedback.</p>
-            <ValidationMessage For="@(() => _validationModel.RequiredTime)" />
+            <ValidationMessage For="@(() => _validationModel.RequiredTime)" id="timefield-probe-required-error" />
             <button type="submit" id="timefield-probe-submit">Submit</button>
             <output id="timefield-probe-validation-status">@_validationStatus</output>
         </EditForm>
