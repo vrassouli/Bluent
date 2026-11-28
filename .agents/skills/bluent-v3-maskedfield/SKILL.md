@@ -1,12 +1,12 @@
 # Bluent v3 MaskedField — #440 task-branch handoff
 
-> **In progress · unreleased.** Use only with issue [#440](https://github.com/vrassouli/Bluent/issues/440) and branch v3/issue-440-maskedfield targeting bluent-v3. The existing 2.x MaskedField reference remains authoritative for released consumers.
+> **Review · PR #571 ready for review · unreleased.** Use only with issue [#440](https://github.com/vrassouli/Bluent/issues/440), [PR #571](https://github.com/vrassouli/Bluent/pull/571), and branch `v3/issue-440-maskedfield` targeting `bluent-v3`. Project #5 Status is Review. The existing 2.x MaskedField reference remains authoritative for released consumers.
 
 ## Retrieval order
 
 1. [Canonical v3 MaskedField record](../../../docs/v3/components/masked-field.md) — API, mask grammar, binding/event behavior, accessibility, migration and evidence limits.
 2. [Design/API contract](../../../docs/v3/design/MASKEDFIELD-DESIGN-AND-API-CONTRACT.md) — Fluent 2 crosswalk and editable Penpot provenance.
-3. Issue #440, actual GitHub Project #5 Status and task PR targeting bluent-v3.
+3. [Issue #440](https://github.com/vrassouli/Bluent/issues/440), [PR #571](https://github.com/vrassouli/Bluent/pull/571), actual GitHub Project #5 Status: **Review**.
 4. Owned Penpot file **Bluent v3 Design System** (b64f6665-c9ab-80b5-8008-c4ac99d9d000), page 63 · MaskedField · Fluent Input behavior & design contract · #440; three boards: 72d836a2-c8f7-8026-8009-03f9f05794e5, 72d836a2-c8f7-8026-8009-03f9f414a05e, 72d836a2-c8f7-8026-8009-03f9f41c454a. The boards are AI REVIEWED proposals, not independent maintainer approval.
 5. Source: src/Bluent.UI/Components/MaskedFieldComponent/, shared field CSS _field.scss/_text-field.scss, and shared selection source src/Bluent.UI.Scripts/src/TextField/TextField.ts.
 6. Showcase/probes: /components/masked-fields, /compatibility/maskedfield-probe, /compatibility/maskedfield-server.
@@ -49,4 +49,4 @@ Treat build, .NET tests, browser/AX, Penpot visual review, native OS contrast an
 - No intentional public API addition for raw value; Value remains formatted string.
 - Behavior/timing change: old standalone effective oninput becomes inherited onchange by default. Explicitly set BindValueEvent="oninput" to retain live updates.
 - See [migration impact M27](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
-- Never merge to stable Dev/main, publish NuGet or deploy from this task. Keep Project #5 In progress until exact-head evidence and PR are ready for review; Done only after the accepted PR merges into bluent-v3.
+- Never merge to stable Dev/main, publish NuGet or deploy from this task. Keep Project #5 in **Review** while PR #571 awaits maintainer acceptance; move to Done only after the accepted PR merges into `bluent-v3`.
