@@ -797,13 +797,13 @@
                 <div class="lab-masked-grid" aria-label="Existing public MaskedField fixed pattern Persian digits and disabled states">
                     <div class="lab-masked-card">
                         <label for="lab-mask-code">Masked code (###-##)</label>
-                        <MaskedField id="lab-mask-code" @bind-Value="_labMaskedCode"
+                        <MaskedField id="lab-mask-code" @bind-Value="_labMaskedCode" BindValueEvent="oninput"
                                      Mask="^\d{3}-\d{2}$" />
                         <p class="lab-masked-status" role="status" lang="en" dir="ltr">Code: @_labMaskedCode</p>
                     </div>
                     <div class="lab-masked-card">
                         <label for="lab-mask-digits">Persian digits converted to ASCII</label>
-                        <MaskedField id="lab-mask-digits" @bind-Value="_labMaskedDigits"
+                        <MaskedField id="lab-mask-digits" @bind-Value="_labMaskedDigits" BindValueEvent="oninput"
                                      Mask="^\d{3}$" AsciiDigits />
                         <p class="lab-masked-digits-status" role="status" lang="en" dir="ltr">Digits: @_labMaskedDigits</p>
                     </div>
@@ -991,7 +991,7 @@
             "Representative runnable scenario only"),
         new("masked", "MaskedField", "components/fields", "Format-constrained native input",
             "Current public MaskedField demonstrates fixed regex code, AsciiDigits and true disabled input.",
-            "<MaskedField @bind-Value=\"_labMaskedCode\" Mask=\"^\\d{3}-\\d{2}$\" />",
+            "<MaskedField @bind-Value=\"_labMaskedCode\" BindValueEvent=\"oninput\" Mask=\"^\\d{3}-\\d{2}$\" />",
             "Representative runnable scenario only"),
         new("link", "Link", "components/links", "Navigation",
             "The current public Link component in a normal navigation context.",
@@ -1252,7 +1252,7 @@
     private string _labMaskedCode = "123-45";
     private string _labMaskedDigits = "12";
     private string _labMaskedDisabled = "888";
-    private string SelectedMaskedRazor => "<MaskedField id=\"lab-mask-code\" @bind-Value=\"_labMaskedCode\" Mask=\"^\\d{3}-\\d{2}$\" />\n<MaskedField id=\"lab-mask-digits\" @bind-Value=\"_labMaskedDigits\" Mask=\"^\\d{3}$\" AsciiDigits />\n<MaskedField id=\"lab-mask-disabled\" Value=\"@_labMaskedDisabled\" Mask=\"^\\d{3}$\" disabled />\n@code { private string _labMaskedCode = \"123-45\"; private string _labMaskedDigits = \"12\"; private string _labMaskedDisabled = \"888\"; }";
+    private string SelectedMaskedRazor => "<MaskedField id=\"lab-mask-code\" @bind-Value=\"_labMaskedCode\" BindValueEvent=\"oninput\" Mask=\"^\\d{3}-\\d{2}$\" />\n<MaskedField id=\"lab-mask-digits\" @bind-Value=\"_labMaskedDigits\" BindValueEvent=\"oninput\" Mask=\"^\\d{3}$\" AsciiDigits />\n<MaskedField id=\"lab-mask-disabled\" Value=\"@_labMaskedDisabled\" Mask=\"^\\d{3}$\" disabled />\n@code { private string _labMaskedCode = \"123-45\"; private string _labMaskedDigits = \"12\"; private string _labMaskedDisabled = \"888\"; }";
 
     private string _linkMode = "navigation";
     private string _linkText = "Read documentation";
