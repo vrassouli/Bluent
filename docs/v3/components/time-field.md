@@ -1,6 +1,6 @@
 # TimeField
 
-> **Issue #439 · implementation in progress · unreleased.** This is the v3 task-branch contract, not the reference for an installed Bluent 2.x package. Keep using the existing [2.x TimeField documentation](../../components/time-field.md) for released packages.
+> **Issue #439 · AI-reviewed · PR #570 ready for review · unreleased.** This is the v3 task-branch contract, not the reference for an installed Bluent 2.x package. Keep using the existing [2.x TimeField documentation](../../components/time-field.md) for released packages.
 
 ## Purpose and design decision
 
@@ -13,7 +13,7 @@ The design direction is recorded in the owned **Bluent v3 Design System** Penpot
 - Value semantics / input contract: e9bc1d7c-fd28-80dc-8009-038efe116d5e
 - Accessibility / locale / responsive / themes: e9bc1d7c-fd28-80dc-8009-038f037b1110
 
-All three boards are editable and are marked **DESIGN IN PROGRESS**. Their exported frames were inspected for layout and content; this is not maintainer design approval or evidence of native assistive-technology acceptance.
+All three editable boards in the owned Penpot **Bluent v3 Design System** file were reviewed under the user's explicit delegation and are now marked **AI REVIEWED**. The saved design version is `TimeField #439 · AI design review · 2026-11-28`. The qualitative design-to-implementation crosswalk and review limits are recorded in [the delegated design/parity review](../quality/evidence/BLUENT-TIMEFIELD-DESIGN-REVIEW-AND-PARITY-2026-11-28.md). This is delegated AI review, not a separate third-party/human review or a pixel-diff certification.
 
 The component intentionally stays close to the existing Bluent masked Field primitive and shared Fluent-aligned Field shell. No custom popup, clock glyph, global CSS token, JavaScript dependency or new size enum is introduced. Fluent 2's TimePicker is not treated as an implemented upstream contract; the task uses the standard Field/text-entry pattern rather than inventing picker behavior.
 
@@ -199,6 +199,12 @@ Review consumers that compare the exact displayed string, submit values in a non
 - Four JSON reports and four full public-showcase screenshots are retained under docs/v3/quality/evidence/BLUENT-TIMEFIELD-*. Images are implementation evidence, not an approved visual baseline.
 - Docs, Skills, Component Lab and Markdown regression gates pass; detailed counts and limitations are recorded in .bluent/HANDOFF.md.
 
-### Still open
+### Review status and remaining boundaries
 
-The Penpot page-62 boards remain **DESIGN IN PROGRESS**; their status has not been changed or represented as approved. The current-source implementation has been self-reviewed against the source contract and all four real-browser captures, but the screenshots are not an accepted pixel-diff baseline and cannot establish parity with the draft boards. Native Windows High Contrast Black and scoped Windows Narrator Speech Recap have been verified as recorded in the native evidence directory; broader physical-keyboard navigation, additional contrast schemes, NVDA/VoiceOver and full accessibility certification remain outside this evidence. Hosted exact-head CI must be checked against the new pushed PR commit. Issue #439 remains **In progress** and unreleased until these project gates are resolved; the existing 2.x reference remains authoritative for shipped packages.
+The implementation, source review, API/demo documentation, migration mapping and acceptance evidence are complete for PR review. The three owned Penpot page-62 boards are **AI REVIEWED** under the user's explicit delegation; their node IDs, review crosswalk and design decision are recorded in [the delegated design/parity review](../quality/evidence/BLUENT-TIMEFIELD-DESIGN-REVIEW-AND-PARITY-2026-11-28.md). This is a qualitative composition/contract review, not a pixel-diff claim or independent third-party approval.
+
+Exact-head hosted GitHub Actions passed **12/12 workflows** on source commit `94ef1ad00d76653b2897ba580dc40a3657840a3f`. The final documentation-only commit must receive its own exact-head CI check before it is treated as green.
+
+Native Windows High Contrast Black and the scoped Narrator Speech Recap are verified and recorded. NVDA/VoiceOver, additional native contrast schemes, full physical-keyboard certification and blanket WCAG conformance remain outside this task's evidence scope.
+
+PR [#570](https://github.com/vrassouli/Bluent/pull/570) is ready for review against `bluent-v3`; Issue #439 and Project #5 move to **Review**, not Done. Done requires acceptance and merge into `bluent-v3`. The component remains unreleased, and the existing 2.x reference remains authoritative for released packages.
