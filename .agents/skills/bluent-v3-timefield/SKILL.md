@@ -52,7 +52,7 @@ pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_tim
 pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_timefield.ps1 -Mode InteractiveServer -Browser Edge
 ```
 
-The runner uses isolated profiles/ports. InteractiveServer QA publishes production output into a per-run temp directory and injects the freshly built Bluent.UI assembly. Do not stop pre-existing demo hosts or overwrite their output. Evidence is written under `docs/v3/quality/evidence/BLUENT-TIMEFIELD-*`.
+The runner uses isolated profiles/ports. The shared Component Lab (#421) TimeField specimen uses canonical zero-padded HH:mm / HH:mm:ss values. Because inherited BindValueEvent defaults to onchange, its browser probe must commit CDP Input.insertText with a native Tab/blur before asserting the typed model; do not force oninput to make a probe pass. InteractiveServer QA publishes production output into a per-run temp directory and injects the freshly built Bluent.UI assembly. Do not stop pre-existing demo hosts or overwrite their output. Evidence is written under `docs/v3/quality/evidence/BLUENT-TIMEFIELD-*`.
 
 ## Current evidence and boundaries
 

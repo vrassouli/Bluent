@@ -885,9 +885,9 @@ check('sixth TextField copyable Razor includes native states, transforms, addons
  await js("(()=>{for(const [id,v] of [['lab-direction','ltr'],['lab-viewport','wide']]){const x=document.getElementById(id);x.value=v;x.dispatchEvent(new Event('change',{bubbles:true}))}})()");
  await poll(()=>js("document.querySelector('.lab-canvas')?.dir==='ltr'&&!document.querySelector('.lab-canvas')?.classList.contains('narrow')"),12000);
  await js("(()=>{const e=document.getElementById('lab-search');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'');e.dispatchEvent(new Event('input',{bubbles:true}))})()");
- await poll(()=>js("document.querySelectorAll('button.lab-family').length===18"),12000); // Existing MaskedField-based TimeField<TimeOnly/TimeSpan> API, not a
- // future v3 implementation. Real input editing validates oninput
- // and typed value, while the #439 OS AT matrix stays pending.
+ await poll(()=>js("document.querySelectorAll('button.lab-family').length===18"),12000); // Current TimeField API from #439; canonical zero-padded value formatting.
+ // The focused #439 browser suite separately inspects current accessibility and validation behaviour.
+ // Native Windows AT evidence remains a separate workflow gate.
  await js("(()=>{const e=document.getElementById('lab-search');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'TimeField');e.dispatchEvent(new Event('input',{bubbles:true}))})()");
  await poll(()=>js("document.querySelectorAll('button.lab-family').length===1&&document.querySelector('button.lab-family')?.textContent.includes('TimeField')"),12000);
  await js("document.querySelector('button.lab-family')?.click()");
@@ -895,10 +895,13 @@ check('sixth TextField copyable Razor includes native states, transforms, addons
  check('thirteenth TimeField renders real existing native masked TimeOnly/TimeSpan inputs',timeReady);
  const timeInitial=await js("(()=>{const ids=['lab-time-basic','lab-time-seconds','lab-time-span','lab-time-disabled'],n=ids.map(id=>document.getElementById(id));return {cards:document.querySelector('.lab-time-grid')?.children.length,inputs:n.map(x=>({tag:x?.tagName,type:x?.type,value:x?.value,dir:x?.dir,disabled:x?.disabled}))}})()");
  check('TimeField original TimeOnly minute seconds TimeSpan and disabled mask render',
-  timeInitial.cards===4&&timeInitial.inputs.every(x=>x.tag==='INPUT'&&x.type==='text'&&x.dir==='ltr')&&timeInitial.inputs[0].value==='9:30'&&timeInitial.inputs[1].value==='14:25:6'&&timeInitial.inputs[2].value==='2:15'&&timeInitial.inputs[3].disabled&&timeInitial.inputs[3].value==='12:40',timeInitial);
+  timeInitial.cards===4&&timeInitial.inputs.every(x=>x.tag==='INPUT'&&x.type==='text'&&x.dir==='ltr')&&timeInitial.inputs[0].value==='09:30'&&timeInitial.inputs[1].value==='14:25:06'&&timeInitial.inputs[2].value==='02:15'&&timeInitial.inputs[3].disabled&&timeInitial.inputs[3].value==='12:40',timeInitial);
  await js("(()=>{const x=document.getElementById('lab-time-basic');x.focus();x.setSelectionRange(x.value.length-2,x.value.length)})()");
  await send('Input.insertText',{text:'31'});
- const timeEdited=await poll(()=>js("document.querySelector('.lab-time-basic-status')?.textContent.trim()==='Time: 09:31'&&document.getElementById('lab-time-basic')?.value==='9:31'"),12000);
+ // TimeField inherits BindValueEvent=onchange; commit with a real native Tab/blur.
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ const timeEdited=await poll(()=>js("document.querySelector('.lab-time-basic-status')?.textContent.trim()==='Time: 09:31'&&document.getElementById('lab-time-basic')?.value==='09:31'"),12000);
  check('native masked TimeField text edit updates typed TimeOnly Blazor value 9:30 to 9:31',timeEdited);
  const timeDisabled=await js("(()=>{const x=document.getElementById('lab-time-disabled');x?.focus();return {disabled:x?.disabled,focusDenied:document.activeElement!==x,value:x?.value}})()");
  check('native disabled TimeField input cannot focus and retains independent value',
