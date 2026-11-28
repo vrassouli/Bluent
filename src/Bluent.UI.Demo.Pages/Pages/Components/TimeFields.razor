@@ -1,0 +1,181 @@
+@page "/components/time-fields"
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 m-auto">
+        <ShowcaseHeader Title="TimeField"
+                        Purpose="Enter a typed clock time, calendar date-time or elapsed duration using a predictable 24-hour text field."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="TimeOnly / DateTime / TimeSpan and nullable bindings, Seconds, Culture, ParsingErrorMessage, BindValueEvent, inherited field sizes, addons and EditContext validation."
+                        SourcePath="TimeFields.razor"
+                        SourceBranch="v3/issue-439-timefield"
+                        Notes="TimeField is a masked native textbox. The browser owns caret and text editing; no custom popup or AM/PM picker is introduced. Use TimeSpan for elapsed duration, not a time of day." />
+
+        <h2 class="h4 mt-5">Clock time · TimeOnly</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <EditForm Model="_clockModel">
+                <Label Text="Start time" for="timefield-clock" Class="d-block mb-1" />
+                <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_clockModel.Appointment"
+                           id="timefield-clock"
+                           Size="FieldSize.Medium"
+                           aria-describedby="timefield-clock-help">
+                    <EndAddon><span aria-hidden="true">24 HOUR</span></EndAddon>
+                </TimeField>
+                <p id="timefield-clock-help" class="text-secondary small mt-2 mb-0">24-hour time. The value contains no date or time zone.</p>
+
+                <Label Text="Appointment time with seconds" for="timefield-clock-seconds" Class="d-block mb-1 mt-4" />
+                <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_clockModel.Appointment"
+                           id="timefield-clock-seconds"
+                           Seconds
+                           Size="FieldSize.Medium">
+                    <EndAddon><span aria-hidden="true">SECONDS</span></EndAddon>
+                </TimeField>
+                <p id="timefield-clock-value" role="status" class="small mt-3 mb-0">Bound TimeOnly: @_clockModel.Appointment?.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</p>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Date and time · DateTime</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Scheduled at" for="timefield-datetime" Class="d-block mb-1" />
+            <TimeField TValue="DateTime" Style="width: 100%;" @bind-Value="_scheduledAt"
+                       id="timefield-datetime"
+                       Seconds
+                       aria-describedby="timefield-datetime-help" />
+            <p id="timefield-datetime-help" class="text-secondary small mt-2 mb-0">
+                Editing changes the time portion only; year, month, day and DateTime.Kind are preserved.
+            </p>
+            <p id="timefield-datetime-value" role="status" class="small mt-2 mb-0">
+                Bound value: @_scheduledAt.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) · Kind: @_scheduledAt.Kind
+            </p>
+        </section>
+
+        <h2 class="h4 mt-5">Elapsed duration · TimeSpan</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Service duration" for="timefield-duration" Class="d-block mb-1" />
+            <TimeField TValue="TimeSpan" Style="width: 100%;" @bind-Value="_duration"
+                       id="timefield-duration"
+                       Seconds
+                       aria-describedby="timefield-duration-help">
+                <EndAddon><span aria-hidden="true">TIMESPAN</span></EndAddon>
+            </TimeField>
+            <p id="timefield-duration-help" class="text-secondary small mt-2 mb-0">
+                Durations above one day use a day prefix. For example, 1.03:05:09 means 27 hours, 5 minutes and 9 seconds.
+            </p>
+            <p id="timefield-duration-value" role="status" class="small mt-2 mb-0">Bound TimeSpan: @_duration.ToString("c", CultureInfo.InvariantCulture)</p>
+        </section>
+
+        <h2 class="h4 mt-5">Binding event and culture</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Updates on each input event" for="timefield-oninput" Class="d-block mb-1" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_liveTime"
+                       BindValueEvent="oninput"
+                       id="timefield-oninput"
+                       Size="FieldSize.Small" />
+            <p id="timefield-oninput-value" role="status" class="small mt-2 mb-0">Current typed value: @_liveTime?.ToString("HH:mm", CultureInfo.InvariantCulture)</p>
+
+            <Label Text="German culture" for="timefield-culture" Class="d-block mb-1 mt-4" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_localizedTime"
+                       Culture="@_germanCulture"
+                       id="timefield-culture"
+                       Size="FieldSize.Small" />
+            <p id="timefield-culture-value" class="small mt-2 mb-0">Culture: @_germanCulture.Name · Displayed separator follows Culture.DateTimeFormat.TimeSeparator.</p>
+        </section>
+
+        <h2 class="h4 mt-5">Sizes, addons and disabled</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Small" for="timefield-small" Class="d-block mb-1" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_liveTime" id="timefield-small" Size="FieldSize.Small" />
+
+            <Label Text="Medium" for="timefield-medium" Class="d-block mb-1 mt-4" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_liveTime" id="timefield-medium" Size="FieldSize.Medium" />
+
+            <Label Text="Large" for="timefield-large" Class="d-block mb-1 mt-4" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_liveTime" id="timefield-large" Size="FieldSize.Large" />
+
+            <Label Text="With addons" for="timefield-addons" Class="d-block mb-1 mt-4" />
+            <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_liveTime" id="timefield-addons">
+                <StartAddon><span aria-hidden="true">UTC</span></StartAddon>
+                <EndAddon><span aria-hidden="true">24h</span></EndAddon>
+            </TimeField>
+
+            <Label Text="Disabled" for="timefield-disabled" Class="d-block mb-1 mt-4" />
+            <TimeField TValue="TimeOnly" Style="width: 100%;" Value="@_disabledTime" id="timefield-disabled" disabled />
+        </section>
+
+        <h2 class="h4 mt-5">EditForm validation</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <EditForm id="timefield-validation-form" Model="_validationModel" OnValidSubmit="SubmitValidation">
+                <DataAnnotationsValidator />
+                <Label Text="Required start time" for="timefield-required" Class="d-block mb-1" Required="LabelRequiredState.Required" />
+                <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_validationModel.StartTime"
+                           id="timefield-required"
+                           Seconds
+                           aria-describedby="timefield-required-help" />
+                <p id="timefield-required-help" class="text-secondary small mt-2 mb-1">Leave empty to see required-field validation.</p>
+                <ValidationMessage For="@(() => _validationModel.StartTime)" />
+                <div class="mt-3 d-flex align-items-center gap-3 flex-wrap">
+                    <button id="timefield-validation-submit" type="submit" class="bui-button primary">Save schedule</button>
+                    <span id="timefield-validation-status" class="small" role="status">@_validationStatus</span>
+                </div>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Persian RTL host</h2>
+        <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa">
+            <Label Text="زمان شروع" for="timefield-rtl" Class="d-block mb-1" />
+            <TimeField TValue="TimeOnly" Style="width: 100%;" @bind-Value="_rtlTime"
+                       id="timefield-rtl"
+                       Seconds
+                       aria-describedby="timefield-rtl-help" />
+            <p id="timefield-rtl-help" class="small text-secondary mt-2 mb-0">چیدمان بیرونی از جهت میزبان پیروی می‌کند؛ متن ساعت از چپ به راست باقی می‌ماند.</p>
+            <p class="small mt-2 mb-0" role="status">زمان انتخاب‌شده: @_rtlTime.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</p>
+        </section>
+
+        <h2 class="h4 mt-5">Consumer usage</h2>
+        <pre class="p-3 rounded-3 bg-body-tertiary"><code>&lt;TimeField @@bind-Value="Model.StartTime" /&gt;
+
+&lt;TimeField @@bind-Value="Model.Duration" Seconds /&gt;
+
+&lt;TimeField @@bind-Value="Model.StartTime"
+           BindValueEvent="oninput" /&gt;</code></pre>
+        <p class="text-secondary small mt-3">
+            Package: <code>Bluent.UI</code> · Namespace: <code>Bluent.UI.Components</code>.
+            Use TimeOnly for clock time, DateTime when the calendar date is meaningful, and TimeSpan for elapsed duration.
+        </p>
+    </div>
+</div>
+
+@code {
+    private readonly ClockFormModel _clockModel = new()
+    {
+        Appointment = new TimeOnly(9, 30)
+    };
+
+    private DateTime _scheduledAt = new(2026, 11, 28, 9, 30, 0, DateTimeKind.Unspecified);
+    private TimeSpan _duration = TimeSpan.FromHours(27).Add(TimeSpan.FromMinutes(5)).Add(TimeSpan.FromSeconds(9));
+    private TimeOnly? _liveTime = new(14, 15);
+    private TimeOnly? _localizedTime = new(9, 5);
+    private TimeOnly _disabledTime = new(8, 0);
+    private TimeOnly _rtlTime = new(10, 30, 0);
+    private readonly CultureInfo _germanCulture = CultureInfo.GetCultureInfo("de-DE");
+    private readonly TimeValidationModel _validationModel = new();
+    private string _validationStatus = "Submit the form to see validation feedback.";
+
+    private void SubmitValidation() =>
+        _validationStatus = $"Saved: {_validationModel.StartTime:HH:mm:ss}";
+
+    private sealed class ClockFormModel
+    {
+        public TimeOnly? Appointment { get; set; }
+    }
+
+    private sealed class TimeValidationModel
+    {
+        [Required(ErrorMessage = "Choose a start time.")]
+        public TimeOnly? StartTime { get; set; }
+    }
+}

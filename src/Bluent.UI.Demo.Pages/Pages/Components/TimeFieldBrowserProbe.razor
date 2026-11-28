@@ -1,0 +1,136 @@
+@page "/compatibility/timefield-probe"
+@layout Bluent.UI.Demo.Pages.Layout.EmptyLayout
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>TimeField browser probe</PageTitle>
+
+<main id="timefield-browser-probe" class="p-5">
+    <h1>TimeField browser probe</h1>
+    <p>This isolated route validates the same TimeField component used by the public showcase.</p>
+
+    <section class="mb-4">
+        <Label Text="Clock time" for="timefield-probe-clock" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_clockTime" id="timefield-probe-clock" />
+        <output id="timefield-probe-clock-value">@_clockTime.ToString("HH:mm", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Clock time with seconds" for="timefield-probe-seconds" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_clockTimeWithSeconds" Seconds id="timefield-probe-seconds" />
+        <output id="timefield-probe-seconds-value">@_clockTimeWithSeconds.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Clock time with oninput" for="timefield-probe-oninput" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly?" @bind-Value="_onInputTime" BindValueEvent="oninput" id="timefield-probe-oninput" />
+        <output id="timefield-probe-oninput-value">@_onInputTime?.ToString("HH:mm", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="UTC DateTime" for="timefield-probe-datetime" Class="d-block mb-1" />
+        <TimeField TValue="DateTime" @bind-Value="_dateTime" Seconds id="timefield-probe-datetime" />
+        <output id="timefield-probe-datetime-value">@_dateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)|@_dateTime.Kind</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Elapsed duration" for="timefield-probe-duration" Class="d-block mb-1" />
+        <TimeField TValue="TimeSpan" @bind-Value="_duration" id="timefield-probe-duration" />
+        <output id="timefield-probe-duration-value">@_duration.ToString("c", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Negative duration with seconds" for="timefield-probe-negative-duration" Class="d-block mb-1" />
+        <TimeField TValue="TimeSpan" @bind-Value="_negativeDuration" Seconds id="timefield-probe-negative-duration" />
+        <output id="timefield-probe-negative-duration-value">@_negativeDuration.ToString("c", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Culture-specific separator" for="timefield-probe-culture" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_cultureTime" Culture="@_customCulture" id="timefield-probe-culture" />
+        <output id="timefield-probe-culture-value">@_cultureTime.ToString("HH:mm", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Small with addons" for="timefield-probe-addons" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_addonTime" Size="FieldSize.Small" id="timefield-probe-addons">
+            <StartAddon><span aria-hidden="true">UTC</span></StartAddon>
+            <EndAddon><span aria-hidden="true">24h</span></EndAddon>
+        </TimeField>
+        <output id="timefield-probe-addons-value">@_addonTime.ToString("HH:mm", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Large" for="timefield-probe-large" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_largeTime" Size="FieldSize.Large" id="timefield-probe-large" />
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Disabled" for="timefield-probe-disabled" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" Value="@_disabledTime" disabled id="timefield-probe-disabled" />
+    </section>
+
+    <section class="mb-4" dir="rtl" lang="fa">
+        <Label Text="زمان شروع" for="timefield-probe-rtl" Class="d-block mb-1" />
+        <TimeField TValue="TimeOnly" @bind-Value="_rtlTime" Seconds id="timefield-probe-rtl" />
+        <output id="timefield-probe-rtl-value">@_rtlTime.ToString("HH:mm:ss", CultureInfo.InvariantCulture)</output>
+    </section>
+
+    <section class="mb-4">
+        <EditForm Model="_validationModel" OnValidSubmit="OnValidSubmit">
+            <DataAnnotationsValidator />
+            <Label Text="Required clock time" for="timefield-probe-required" Class="d-block mb-1" />
+            <TimeField TValue="TimeOnly?" @bind-Value="_validationModel.RequiredTime" id="timefield-probe-required" aria-describedby="timefield-probe-required-help" />
+            <p id="timefield-probe-required-help">A required field used to test parse and EditContext feedback.</p>
+            <ValidationMessage For="@(() => _validationModel.RequiredTime)" />
+            <button type="submit" id="timefield-probe-submit">Submit</button>
+            <output id="timefield-probe-validation-status">@_validationStatus</output>
+        </EditForm>
+    </section>
+
+    <span id="timefield-probe-ready" hidden data-ready="@(_interactiveReady ? "true" : "false")"></span>
+</main>
+
+@code {
+    private TimeOnly _clockTime = new(9, 30);
+    private TimeOnly _clockTimeWithSeconds = new(9, 30, 45);
+    private TimeOnly? _onInputTime = new(14, 15);
+    private DateTime _dateTime = new(2026, 4, 9, 9, 30, 15, DateTimeKind.Utc);
+    private TimeSpan _duration = TimeSpan.FromHours(27).Add(TimeSpan.FromMinutes(5));
+    private TimeSpan _negativeDuration = -(TimeSpan.FromHours(27).Add(TimeSpan.FromMinutes(5)).Add(TimeSpan.FromSeconds(9)));
+    private TimeOnly _cultureTime = new(9, 5);
+    private TimeOnly _addonTime = new(9, 30);
+    private TimeOnly _largeTime = new(9, 30);
+    private TimeOnly _disabledTime = new(8, 0);
+    private TimeOnly _rtlTime = new(10, 30, 15);
+    private readonly CultureInfo _customCulture = CreateDotSeparatorCulture();
+    private readonly ValidationModel _validationModel = new() { RequiredTime = new TimeOnly(10, 0) };
+    private string _validationStatus = "Ready";
+    private bool _interactiveReady;
+
+    private static CultureInfo CreateDotSeparatorCulture()
+    {
+        var culture = (CultureInfo)CultureInfo.InvariantCulture.Clone();
+        culture.DateTimeFormat.TimeSeparator = ".";
+        return culture;
+    }
+
+    private void OnValidSubmit() => _validationStatus = "Submitted";
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private sealed class ValidationModel
+    {
+        [Required(ErrorMessage = "Choose a clock time.")]
+        public TimeOnly? RequiredTime { get; set; }
+    }
+}

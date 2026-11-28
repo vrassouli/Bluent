@@ -1,3 +1,17 @@
+## 2026-11-28 TimeField #439 — implementation in progress
+
+Issue [#439](https://github.com/vrassouli/Bluent/issues/439) is **In progress** in GitHub Project #5 on the isolated task branch `v3/issue-439-timefield`, based directly on `origin/bluent-v3` at DateField #438 merge `3107b0396c0213319e5ca68957d27de0a3e3dd06`. The local `bluent-v3` branch was divergent; it was not reset or rewritten. No stable Dev/main or v2.x branch was touched.
+
+- Added a typed TimeField parser/formatter for `TimeOnly`, `DateTime`, and `TimeSpan` plus nullable forms. Clock values use 24-hour zero-padded `HH:mm[:ss]` and the Culture time separator; elapsed durations use an invariant optional-day prefix and preserve negative values. DateTime edits retain calendar date and Kind. The inherited `BindValueEvent` now reaches MaskedField using the same cascade contract as DateField.
+- Added parser, typed-pipeline and HtmlRenderer suites: **56/56** focused tests. Full Release solution test suite: **275/275**, zero failures and zero skipped.
+- Bluent.UI and Bluent.UI.Demo.Pages Release builds with warnings as errors: **0 warnings / 0 errors**; full Release solution tests: **275/275**. A later whole-solution build was blocked by already-running SSR hosts locking the shared Demo.Pages DLL; the relevant changed projects built independently, and no existing host process was terminated.
+- v3 docs and API evidence: docs/v3/components/time-field.md, docs/v3/design/TIMEFIELD-DESIGN-AND-API-CONTRACT.md, docs/v3/quality/evidence/BLUENT-TIMEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md, M26 migration ledger and the v3 README. Docs contract: 0 findings; Skills contract: 6 reviewed files / 0 errors; Component Lab regression 12/12; Markdown link scan: 259 files. #421 historical Component Lab TimeField row stays representative_only and retains its 177/177 pilot data; #439 current-source coverage is recorded separately.
+- Editable design: owned Penpot file **Bluent v3 Design System**, page 62 `e9bc1d7c-fd28-80dc-8009-038ef99e5d8a`; boards `e9bc1d7c-fd28-80dc-8009-038ef9c7fa2b`, `e9bc1d7c-fd28-80dc-8009-038efe116d5e`, `e9bc1d7c-fd28-80dc-8009-038f037b1110`. They are visually inspected DRAFT / DESIGN IN PROGRESS, not maintainer-approved.
+- Added /components/time-fields, isolated /compatibility/timefield-probe and /compatibility/timefield-server, scripts/quality/run_v3_timefield.ps1 and scripts/quality/probe_v3_timefield.mjs. Current-source real-browser matrix: **Chrome/Edge × WebAssembly/production-published InteractiveServer = 68/68** (17 assertions per cell). All four reports have empty failures, JS errors and network errors. Four full public-showcase screenshots and four JSON reports are retained under docs/v3/quality/evidence/BLUENT-TIMEFIELD-*. The showcase fields use full-width shared Field shells and 24 HOUR / SECONDS / TIMESPAN EndAddon cues.
+- Still open: maintainer design approval (Penpot boards remain DESIGN IN PROGRESS), human-reviewed screenshot-to-Penpot visual parity, native Windows contrast-theme and spoken screen-reader acceptance, exact-head hosted CI, and final migration/API sign-off. Keep #439 **In progress**; do not mark Review/Done or claim maintainer/AT/CI acceptance yet.
+
+No 2.x package, stable release, deployment or stable branch was modified.
+
 # Bluent Handoff
 
 This file is the operational entry point for continuing the current Bluent work with Codex or another coding agent.
