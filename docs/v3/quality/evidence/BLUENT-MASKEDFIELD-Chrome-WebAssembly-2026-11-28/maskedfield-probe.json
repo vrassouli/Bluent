@@ -3,7 +3,7 @@
   "component": "MaskedField",
   "browser": "Chrome",
   "renderMode": "WebAssembly",
-  "origin": "http://127.0.0.1:64721",
+  "origin": "http://127.0.0.1:56707",
   "probeRoute": "/compatibility/maskedfield-probe",
   "showcaseRoute": "/components/masked-fields",
   "date": "2026-11-28",
@@ -17,7 +17,7 @@
     {
       "name": "Chrome / WebAssembly probe route and Blazor interactivity",
       "passed": true,
-      "details": "http://127.0.0.1:64721/compatibility/maskedfield-probe"
+      "details": "http://127.0.0.1:56707/compatibility/maskedfield-probe"
     },
     {
       "name": "native textbox, associated label and description",

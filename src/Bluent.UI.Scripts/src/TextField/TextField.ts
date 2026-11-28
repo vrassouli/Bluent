@@ -49,9 +49,9 @@ export function trackTextSelection(element: TextFieldInputElement): void {
         }
     };
 
-    const inputListener: EventListener = (event: Event) => {
-        const selection = readNativeSelection(element);
-        if (!selection) {
+    const listener: EventListener = (event: Event) => {
+        const nativeSelection = readNativeSelection(element);
+        if (!nativeSelection) {
             return;
         }
 
@@ -59,19 +59,20 @@ export function trackTextSelection(element: TextFieldInputElement): void {
         beforeInputSnapshots.delete(element);
 
         const inputEvent = event instanceof InputEvent ? event : null;
-        selectionSnapshots.set(element, {
-            ...selection,
+        const selection: TextFieldSelection = {
+            ...nativeSelection,
             inputType: inputEvent?.inputType ?? null,
             data: inputEvent?.data ?? null,
             previousStart: before?.start ?? null,
             previousEnd: before?.end ?? null
-        });
+        };
+        selectionSnapshots.set(element, selection);
     };
 
     element.addEventListener("beforeinput", beforeListener, true);
-    element.addEventListener("input", inputListener, true);
+    element.addEventListener("input", listener, true);
     beforeInputListeners.set(element, beforeListener);
-    selectionListeners.set(element, inputListener);
+    selectionListeners.set(element, listener);
 }
 
 /**
@@ -120,7 +121,7 @@ export function setTextSelection(
     valueOrStart: string | null | number,
     startOrEnd: number,
     endOrDirection: number | TextFieldSelectionDirection,
-    direction: TextFieldSelectionDirection = "none"
+    requestedDirection: TextFieldSelectionDirection = "none"
 ): boolean {
     if (!element || typeof element.setSelectionRange !== "function") {
         return false;
@@ -132,8 +133,8 @@ export function setTextSelection(
     const value = hasValue ? valueOrStart : null;
     const start = hasValue ? startOrEnd : valueOrStart;
     const end = hasValue ? endOrDirection as number : startOrEnd;
-    const selectionDirection = hasValue
-        ? direction
+    const direction = hasValue
+        ? requestedDirection
         : typeof endOrDirection === "string" ? endOrDirection : "none";
 
     try {
@@ -141,7 +142,7 @@ export function setTextSelection(
             element.value = value;
         }
 
-        element.setSelectionRange(start, end, selectionDirection);
+        element.setSelectionRange(start, end, direction);
         return true;
     } catch {
         return false;
@@ -154,9 +155,9 @@ export function stopTrackingTextSelection(element: TextFieldInputElement): void 
         return;
     }
 
-    const inputListener = selectionListeners.get(element);
-    if (inputListener) {
-        element.removeEventListener("input", inputListener, true);
+    const listener = selectionListeners.get(element);
+    if (listener) {
+        element.removeEventListener("input", listener, true);
         selectionListeners.delete(element);
     }
 
