@@ -1,0 +1,120 @@
+@page "/components/masked-fields"
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="MaskedField"
+                        Purpose="Collect structured text with a native textbox, predictable formatting literals, typed binding and normal browser editing."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="Required Mask; inherited string Value/ValueChanged/ValueExpression, EditContext, Name, addons, Size, BindValueEvent, Class/Style and native attributes; AsciiDigits and ArabicToPersianConversion are explicit transforms."
+                        SourcePath="MaskedFields.razor"
+                        SourceBranch="v3/issue-440-maskedfield"
+                        Notes="The v3 mask grammar is an explicitly documented subset, not full .NET Regex. The bound value is the formatted string. No separate raw-value API is introduced." />
+
+        <h2 class="h4 mt-5">Telephone number · fixed prefix and separators</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Mobile number" for="masked-phone" Class="d-block mb-1" />
+            <MaskedField Mask="^09\d{2}-\d{3}-\d{4}$" @bind-Value="_phone" BindValueEvent="oninput"
+                         id="masked-phone" Style="width: 100%;" aria-describedby="masked-phone-help" />
+            <p id="masked-phone-help" class="text-secondary small mt-2 mb-0">Type 11 digits. The 09 prefix and hyphens are inserted once. Typing an expected separator is consumed instead of duplicated.</p>
+            <p id="masked-phone-value" class="small mt-2 mb-0" role="status">Bound formatted value: @_phone</p>
+        </section>
+
+        <h2 class="h4 mt-5">Mask patterns · character classes, escaped literals and alternatives</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Postal code" for="masked-postal" Class="d-block mb-1" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_postalCode" id="masked-postal"
+                         Style="width: 100%;" aria-describedby="masked-postal-help" />
+            <p id="masked-postal-help" class="text-secondary small mt-2 mb-0">Default binding event is onchange. The model receives a formatted value after the change commits.</p>
+
+            <Label Text="Reference code (AB or CD)" for="masked-reference" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^(?:AB|CD)-\d{2}$" @bind-Value="_reference" BindValueEvent="oninput"
+                         id="masked-reference" Style="width: 100%;" aria-describedby="masked-reference-help" />
+            <p id="masked-reference-help" class="text-secondary small mt-2 mb-0">Alternation groups let a mask express one of several fixed prefixes.</p>
+
+            <Label Text="Month and year" for="masked-month" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^\d{2}\.\d{4}$" @bind-Value="_monthYear" BindValueEvent="oninput"
+                         id="masked-month" Style="width: 100%;" />
+        </section>
+
+        <h2 class="h4 mt-5">Sizes, addons and disabled</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Small" for="masked-small" Class="d-block mb-1" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_small" Size="FieldSize.Small" id="masked-small" />
+            <Label Text="Medium" for="masked-medium" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_medium" Size="FieldSize.Medium" id="masked-medium" />
+            <Label Text="Large" for="masked-large" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_large" Size="FieldSize.Large" id="masked-large" />
+
+            <Label Text="With addons" for="masked-addons" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_addon" id="masked-addons">
+                <StartAddon><span aria-hidden="true">ID</span></StartAddon>
+                <EndAddon><span aria-hidden="true">US</span></EndAddon>
+            </MaskedField>
+
+            <Label Text="Disabled" for="masked-disabled" Class="d-block mb-1 mt-4" />
+            <MaskedField Mask="^\d{3}-\d{2}$" Value="123-45" id="masked-disabled" disabled />
+        </section>
+
+        <h2 class="h4 mt-5">EditForm validation and accessible description</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <EditForm id="masked-validation-form" Model="_validationModel" OnValidSubmit="SubmitValidation">
+                <DataAnnotationsValidator />
+                <Label Text="Required account code" for="masked-required" Class="d-block mb-1" Required="LabelRequiredState.Required" />
+                <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_validationModel.AccountCode"
+                             BindValueEvent="oninput" id="masked-required"
+                             aria-describedby="masked-required-help masked-required-error" />
+                <p id="masked-required-help" class="text-secondary small mt-2 mb-1">Enter a five-digit account code; formatting is added automatically.</p>
+                <ValidationMessage For="@(() => _validationModel.AccountCode)" id="masked-required-error" />
+                <div class="mt-3 d-flex align-items-center gap-3 flex-wrap">
+                    <button id="masked-validation-submit" type="submit" class="bui-button primary">Validate</button>
+                    <span id="masked-validation-status" class="small" role="status">@_validationStatus</span>
+                </div>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Persian RTL host with an LTR identifier</h2>
+        <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa">
+            <Label Text="کد پیگیری" for="masked-rtl" Class="d-block mb-1" />
+            <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_rtlCode" BindValueEvent="oninput"
+                         id="masked-rtl" dir="ltr" Style="width: 100%;"
+                         aria-describedby="masked-rtl-help" />
+            <p id="masked-rtl-help" class="small text-secondary mt-2 mb-0">برچسب و متن راهنما از جهت صفحه پیروی می‌کنند؛ شناسهٔ عددی از چپ به راست نمایش داده می‌شود.</p>
+        </section>
+
+        <h2 class="h4 mt-5">Consumer usage</h2>
+        <pre class="p-3 rounded-3 bg-body-tertiary"><code>&lt;MaskedField Mask="^09\d{2}-\d{3}-\d{4}$"
+             &#64;bind-Value="Model.Phone"
+             BindValueEvent="oninput" /&gt;
+
+&lt;MaskedField Mask="^\d{3}-\d{2}$"
+             &#64;bind-Value="Model.Code" /&gt;</code></pre>
+        <p class="text-secondary small mt-3">Package: <code>Bluent.UI</code> · Namespace: <code>Bluent.UI.Components</code>. Use the formatted string as the bound value.</p>
+    </div>
+</div>
+
+@code {
+    private string? _phone;
+    private string? _postalCode;
+    private string? _reference;
+    private string? _monthYear;
+    private string? _small = "12345";
+    private string? _medium = "45678";
+    private string? _large = "98765";
+    private string? _addon = "12345";
+    private string? _rtlCode = "12345";
+    private string _validationStatus = "Submit the form to see validation feedback.";
+    private readonly ValidationModel _validationModel = new();
+
+    private void SubmitValidation() =>
+        _validationStatus = $"Saved account code: {_validationModel.AccountCode}";
+
+    private sealed class ValidationModel
+    {
+        [Required(ErrorMessage = "Enter an account code.")]
+        public string? AccountCode { get; set; }
+    }
+}

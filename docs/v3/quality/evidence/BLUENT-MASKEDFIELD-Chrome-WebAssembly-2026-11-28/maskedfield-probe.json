@@ -1,0 +1,195 @@
+{
+  "issue": 440,
+  "component": "MaskedField",
+  "browser": "Chrome",
+  "renderMode": "WebAssembly",
+  "origin": "http://127.0.0.1:64721",
+  "probeRoute": "/compatibility/maskedfield-probe",
+  "showcaseRoute": "/components/masked-fields",
+  "date": "2026-11-28",
+  "passed": 22,
+  "total": 22,
+  "failures": [],
+  "errors": [],
+  "networkFailures": [],
+  "screenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\BLUENT-MASKEDFIELD-Chrome-WebAssembly-2026-11-28\\maskedfield-showcase.png",
+  "checks": [
+    {
+      "name": "Chrome / WebAssembly probe route and Blazor interactivity",
+      "passed": true,
+      "details": "http://127.0.0.1:64721/compatibility/maskedfield-probe"
+    },
+    {
+      "name": "native textbox, associated label and description",
+      "passed": true,
+      "details": {
+        "type": "text",
+        "id": "maskedfield-probe-phone",
+        "describedBy": "maskedfield-probe-phone-help",
+        "label": "Phone number",
+        "value": ""
+      }
+    },
+    {
+      "name": "TextField retains its original four-argument selection-helper behavior",
+      "passed": true,
+      "details": {
+        "value": "123",
+        "model": "123",
+        "caret": 3
+      }
+    },
+    {
+      "name": "fixed prefix completes after the leading zero",
+      "passed": true,
+      "details": "09"
+    },
+    {
+      "name": "typing the expected fixed literal does not duplicate it",
+      "passed": true,
+      "details": {
+        "value": "09",
+        "start": 2,
+        "model": "09"
+      }
+    },
+    {
+      "name": "typed phone formats once and preserves end caret",
+      "passed": true,
+      "details": {
+        "value": "0912-345-6789",
+        "caret": 13
+      }
+    },
+    {
+      "name": "typing an already-present format separator does not duplicate it",
+      "passed": true,
+      "details": {
+        "value": "0912-345-6789",
+        "caret": 5
+      }
+    },
+    {
+      "name": "typing an existing format separator before its current position does not duplicate it",
+      "passed": true,
+      "details": {
+        "value": "0912-345-6789",
+        "caret": 5
+      }
+    },
+    {
+      "name": "replacing a selected editable span maps caret",
+      "passed": true,
+      "details": {
+        "value": "0977-345-6789",
+        "caret": 4
+      }
+    },
+    {
+      "name": "Backspace on a literal deletes the previous editable character",
+      "passed": true,
+      "details": {
+        "value": "0973-456-789",
+        "start": 3,
+        "model": "0973-456-789"
+      }
+    },
+    {
+      "name": "pasting unformatted digits inserts mask literals",
+      "passed": true,
+      "details": "0912-345-6789"
+    },
+    {
+      "name": "Delete on a literal deletes the next editable character",
+      "passed": true,
+      "details": {
+        "value": "0912-456-789",
+        "caret": 5
+      }
+    },
+    {
+      "name": "invalid input rolls back without corrupting last accepted value",
+      "passed": true,
+      "details": {
+        "input": "0912-456-789",
+        "model": "0912-456-789"
+      }
+    },
+    {
+      "name": "Backspace over a literal preserves the remaining digit order",
+      "passed": true,
+      "details": {
+        "value": "0913-456-789",
+        "model": "0913-456-789"
+      }
+    },
+    {
+      "name": "default onchange does not commit while typing",
+      "passed": true,
+      "details": {
+        "input": "12345",
+        "model": ""
+      }
+    },
+    {
+      "name": "default onchange formats and commits on blur",
+      "passed": true,
+      "details": "123-45"
+    },
+    {
+      "name": "EditForm exposes one aria-invalid and linked helper/error",
+      "passed": true,
+      "details": {
+        "requiredMessage": "Enter a required code.",
+        "invalid": "true",
+        "invalidCount": 1,
+        "describedBy": "maskedfield-probe-required-help maskedfield-probe-required-error",
+        "label": "Required code",
+        "className": "bui-field invalid bui-text-field",
+        "help": "Required code help text.",
+        "error": "Enter a required code."
+      }
+    },
+    {
+      "name": "required field has a named native textbox in Chromium AX",
+      "passed": true,
+      "details": {
+        "role": "textbox",
+        "name": "Required code"
+      }
+    },
+    {
+      "name": "RTL host keeps numeric identifier LTR",
+      "passed": true,
+      "details": {
+        "dir": "ltr",
+        "sectionDir": "rtl",
+        "value": ""
+      }
+    },
+    {
+      "name": "showcase covers patterns, sizes, addons, disabled, validation and RTL",
+      "passed": true,
+      "details": {
+        "title": "MaskedField",
+        "phone": true,
+        "reference": true,
+        "small": true,
+        "disabled": true,
+        "addons": true,
+        "form": true,
+        "rtl": "ltr"
+      }
+    },
+    {
+      "name": "no unhandled browser console/runtime exceptions",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "no failed browser network requests",
+      "passed": true,
+      "details": []
+    }
+  ]
+}
