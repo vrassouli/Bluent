@@ -40,6 +40,8 @@ python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_markdown_links.py
 ```
 
+The current four-cell Chrome/Edge × WebAssembly/InteractiveServer matrix passes **21/21 per cell (84/84 total)**. The Forced Colors browser-emulation gate verifies the media query and system `CanvasText` border mapping separately from reduced-motion behavior; native Windows Contrast Themes and spoken screen-reader sessions remain unverified.
+
 ## Migration and branch isolation
 
 - See [migration impact M28](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).

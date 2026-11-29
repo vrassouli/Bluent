@@ -204,15 +204,33 @@ try {
     await poll(async () => (await textOf("otp-probe-rtl-value")) === "053", "rtl persian typing");
     check("rtl_persian_arabic_digit_typing", (await textOf("otp-probe-rtl-value")) === "053", await textOf("otp-probe-rtl-value"));
 
-    // 11. Emulated prefers-reduced-motion & forced-colors CSS rules active
+    // 11. Verify reduced motion and actual system-color resolution under emulated forced-colors.
+    const normalBorderColor = await evaluate(`getComputedStyle(document.querySelector("#otp-probe-basic .otp-cell")).borderTopColor`);
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }, { name: "forced-colors", value: "active" }] });
     await delay(150);
     const mediaOk = await evaluate(`(() => {
         const cell = document.querySelector("#otp-probe-basic .otp-cell");
         const after = getComputedStyle(cell, "::after");
-        return { transitionDuration: after.transitionDuration, borderStyle: getComputedStyle(cell).borderStyle };
+        const probe = document.createElement("span");
+        probe.style.color = "CanvasText";
+        document.body.appendChild(probe);
+        const systemTextColor = getComputedStyle(probe).color;
+        probe.remove();
+        return {
+            transitionDuration: after.transitionDuration,
+            borderStyle: getComputedStyle(cell).borderStyle,
+            forcedColorsActive: matchMedia("(forced-colors: active)").matches,
+            borderTopColor: getComputedStyle(cell).borderTopColor,
+            systemTextColor
+        };
     })()`);
-    check("reduced_motion_and_forced_colors_media_applied", mediaOk.transitionDuration === "0s", mediaOk);
+    check("reduced_motion_applies_zero_transition", mediaOk.transitionDuration === "0s", mediaOk);
+    check("forced_colors_media_query_is_active", mediaOk.forcedColorsActive === true, mediaOk);
+    check("forced_colors_border_uses_system_canvas_text",
+        mediaOk.forcedColorsActive === true &&
+        mediaOk.borderTopColor === mediaOk.systemTextColor &&
+        mediaOk.borderTopColor !== normalBorderColor,
+        { ...mediaOk, normalBorderColor });
     await send("Emulation.setEmulatedMedia", { features: [] });
 
     // 12. 320px narrow viewport no horizontal overflow (6-digit and 8-digit)

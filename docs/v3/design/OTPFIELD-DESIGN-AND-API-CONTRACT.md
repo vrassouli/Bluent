@@ -40,6 +40,10 @@
 - **Keyboard & paste:** Single bound update per user action across typing, `Backspace`, `Delete`, and `paste`; supports `ArrowLeft`, `ArrowRight`, `Home`, and `End`.
 - **#418 token boundary:** Uses only existing shipped CSS variables (`--colorNeutral*`, `--colorCompoundBrandStroke`, `--colorPaletteRedBorder2`, `--borderRadiusMedium`, `--fontFamilyBase`, `--duration*`, `--curve*`) plus component-local `--bui-otp-*` sizing variables. Zero `--bui-v3-*` draft aliases are consumed or introduced.
 
+## Updated browser evidence (2026-11-29)
+
+The current-source Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes **21/21 assertions per cell (84/84 total)**. The expanded forced-colors probe separately checks `(forced-colors: active)`, the cell border's computed color against a `CanvasText` system-color probe, and that this differs from the normal theme border; reduced motion is independently checked for a zero-second transition. These are browser-emulated results only. Native Windows Contrast Themes and spoken screen-reader sessions remain separate, unverified acceptance gates. Per-mode JSON reports and screenshots are retained under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
+
 ## Open decisions and non-claims
 
 - #418 retains ownership of the global v3 token schema.

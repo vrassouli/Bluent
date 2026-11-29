@@ -67,9 +67,10 @@ Package: `Bluent.UI`. Requires standard Bluent services (`builder.Services.AddBl
 - **Browser probes:** `/compatibility/otpfield-probe` (WebAssembly) and `/compatibility/otpfield-server` (InteractiveServer), automated via `scripts/quality/run_v3_otpfield.ps1` and `scripts/quality/probe_v3_otpfield.mjs`.
 - **Unit & render semantics tests:** `tests/RegexSampleGeneratorTest/OtpFieldRenderSemanticsTests.cs` — **317/317** solution tests passed (`RegexSampleGeneratorTest`, Release).
 - **Real browser matrix (2026-11-29):**
-  - Chrome / WebAssembly: **19/19** (`failures=0`, `errors=0`, `networkFailures=0`)
-  - Chrome / InteractiveServer (published Release): **19/19** (`failures=0`, `errors=0`, `networkFailures=0`)
-  - Edge / WebAssembly: **19/19** (`failures=0`, `errors=0`, `networkFailures=0`)
-  - Edge / InteractiveServer (published Release): **19/19** (`failures=0`, `errors=0`, `networkFailures=0`)
-  - Retained JSON reports and desktop showcase PNGs under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
+  - Chrome / WebAssembly: **21/21** (`failures=0`, `errors=0`, `networkFailures=0`)
+  - Chrome / InteractiveServer (published Release): **21/21** (`failures=0`, `errors=0`, `networkFailures=0`)
+  - Edge / WebAssembly: **21/21** (`failures=0`, `errors=0`, `networkFailures=0`)
+  - Edge / InteractiveServer (published Release): **21/21** (`failures=0`, `errors=0`, `networkFailures=0`)
+  - All four modes pass **21/21 each (84/84 total)** with zero failures, console/runtime errors, or network failures. The expanded checks separately assert reduced-motion zero transition, active forced-colors media query, and the cell border resolving to the system `CanvasText` color (different from its normal theme color). These are browser-emulated Forced Colors results, not native Windows Contrast Themes or screen-reader acceptance.
+- Retained JSON reports and desktop showcase PNGs under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
 - **Explicit unverified gates:** Native Windows OS Contrast Themes and spoken screen-reader (Narrator/NVDA/VoiceOver) testing were not run in this automated environment and remain separate acceptance gates.

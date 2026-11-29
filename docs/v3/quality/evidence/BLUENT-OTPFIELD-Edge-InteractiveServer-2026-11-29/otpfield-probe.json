@@ -2,9 +2,9 @@
   "browser": "Edge",
   "renderMode": "InteractiveServer",
   "route": "/compatibility/otpfield-server",
-  "timestamp": "2026-11-29T06:21:28.653Z",
-  "passed": 19,
-  "total": 19,
+  "timestamp": "2026-11-29T09:14:23.227Z",
+  "passed": 21,
+  "total": 21,
   "failures": [],
   "errors": [],
   "networkFailures": [],
@@ -105,11 +105,37 @@
       "details": "053"
     },
     {
-      "name": "reduced_motion_and_forced_colors_media_applied",
+      "name": "reduced_motion_applies_zero_transition",
       "passed": true,
       "details": {
         "transitionDuration": "0s",
-        "borderStyle": "solid"
+        "borderStyle": "solid",
+        "forcedColorsActive": true,
+        "borderTopColor": "rgb(255, 255, 255)",
+        "systemTextColor": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "forced_colors_media_query_is_active",
+      "passed": true,
+      "details": {
+        "transitionDuration": "0s",
+        "borderStyle": "solid",
+        "forcedColorsActive": true,
+        "borderTopColor": "rgb(255, 255, 255)",
+        "systemTextColor": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "forced_colors_border_uses_system_canvas_text",
+      "passed": true,
+      "details": {
+        "transitionDuration": "0s",
+        "borderStyle": "solid",
+        "forcedColorsActive": true,
+        "borderTopColor": "rgb(255, 255, 255)",
+        "systemTextColor": "rgb(255, 255, 255)",
+        "normalBorderColor": "rgb(209, 209, 209)"
       }
     },
     {
