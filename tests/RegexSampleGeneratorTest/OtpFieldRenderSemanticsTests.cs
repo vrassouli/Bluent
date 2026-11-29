@@ -108,6 +108,7 @@ public sealed class OtpFieldRenderSemanticsTests
         var markup = await RenderOtpFieldAsync(new Dictionary<string, object?>
         {
             [nameof(OtpField.Class)] = "custom-otp",
+            [nameof(OtpField.Style)] = "margin-block: 0.75rem;",
             [nameof(OtpField.Size)] = FieldSize.Small,
             [nameof(OtpField.Password)] = true,
             [nameof(OtpField.AutoSubmit)] = true,
@@ -125,6 +126,7 @@ public sealed class OtpFieldRenderSemanticsTests
             Assert.That(GetAttribute(outerTag, "class"), Does.Contain("bui-otp-field"));
             Assert.That(GetAttribute(outerTag, "class"), Does.Contain("small"));
             Assert.That(GetAttribute(outerTag, "class"), Does.Contain("disabled"));
+            Assert.That(GetAttribute(outerTag, "style"), Does.Contain("margin-block: 0.75rem"));
             Assert.That(outerTag, Does.Not.Contain("disabled="));
             Assert.That(GetAttribute(groupTag, "data-otp-auto-submit"), Is.EqualTo("true"));
             Assert.That(cellInputs.All(i => i.Contains("type=\"password\"", StringComparison.Ordinal)), Is.True);
