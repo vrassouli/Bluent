@@ -71,6 +71,19 @@ async function triggerAxEvidence(cdp){
   controls:attr("controls")?.value,
   controlsTargetIds:attr("controls")?.relatedNodes?.map(x=>x.idref)||[]};
 }
+async function fullTreeSurfaceAxEvidence(cdp,surfaceId){
+ const obj=await cdp.send("Runtime.evaluate",{
+  expression:`document.getElementById(${JSON.stringify(surfaceId)})`
+ });
+ if(!obj.result?.objectId)throw Error("Detached Popover surface has no CDP remote object: "+surfaceId);
+ const desc=await cdp.send("DOM.describeNode",{objectId:obj.result.objectId});
+ const backendId=desc.node?.backendNodeId;
+ if(!backendId)throw Error("Detached Popover surface missing backendNodeId: "+surfaceId);
+ const full=await cdp.send("Accessibility.getFullAXTree",{});
+ const node=(full.nodes||[]).find(n=>!n.ignored&&n.backendDOMNodeId===backendId);
+ if(!node)throw Error("Detached Popover surface absent from Accessibility.getFullAXTree: "+surfaceId);
+ return {role:node.role?.value,name:node.name?.value,backendDOMNodeId:backendId};
+}
 async function surfaceAxEvidence(cdp,surfaceId){
  const obj=await cdp.send("Runtime.evaluate",{
   expression:`document.getElementById(${JSON.stringify(surfaceId)})`
@@ -246,6 +259,43 @@ try{
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  const namedSurfaceClosed=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()"),"named Popover closes and returns focus to its exact trigger",9000);
  result("named Popover Escape dismissal restores trigger focus",namedSurfaceClosed);
+ // #418 D5 full AX tree + live parameter refresh + consumer keyboard interaction:
+ // Open live-named Popover via real keyboard Enter, verify Accessibility.getFullAXTree
+ // resolves aria-labelledby on {TriggerId}_surface, switch SurfaceRole/SurfaceAriaLabelledBy
+ // live, reopen via keyboard Enter, verify updated full AX tree role/name, then Escape.
+ await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
+ await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ const liveSurfaceInitialOpen=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!b||!s||!s.classList.contains('show')||b.getAttribute('aria-expanded')!=='true')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live-named Popover opens via keyboard Enter",14000);
+ const liveFullAxInitial=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceInitialOpen.surfaceId);
+ result("Accessibility.getFullAXTree resolves initial aria-labelledby on detached Popover surface",
+   liveSurfaceInitialOpen.role==='group'&&liveSurfaceInitialOpen.labelledBy==='popover-live-initial-name'&&
+   liveSurfaceInitialOpen.modal===null&&liveFullAxInitial.role==='group'&&
+   liveFullAxInitial.name==='Initial live Popover group',{dom:liveSurfaceInitialOpen,ax:liveFullAxInitial});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+ const liveClosedInitial=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()"),"initial live Popover closes on Escape and restores focus",9000);
+ result("live Popover initial Escape dismissal restores trigger focus",liveClosedInitial);
+ await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Switch live surface semantics');b?.click();return !!b;})()");
+ const liveSurfaceRefreshed=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!s||s.getAttribute('role')!=='dialog'||s.getAttribute('aria-labelledby')!=='popover-live-updated-name')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live parameter refresh updates detached surface root",12000);
+ result("live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
+   liveSurfaceRefreshed.surfaceId===liveSurfaceInitialOpen.surfaceId&&
+   liveSurfaceRefreshed.role==='dialog'&&liveSurfaceRefreshed.labelledBy==='popover-live-updated-name'&&
+   liveSurfaceRefreshed.modal===null,liveSurfaceRefreshed);
+ await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
+ await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ const liveReopened=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&s.classList.contains('show')&&b.getAttribute('aria-expanded')==='true');})()"),"live-refreshed Popover reopens via keyboard Enter",14000);
+ const liveFullAxUpdated=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceRefreshed.surfaceId);
+ result("Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",
+   liveReopened&&liveFullAxUpdated.role==='dialog'&&liveFullAxUpdated.name==='Updated Popover dialog',
+   liveFullAxUpdated);
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+ const liveClosedUpdated=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()"),"live-refreshed Popover closes on Escape and restores focus",9000);
+ result("live-refreshed Popover Escape dismissal restores trigger focus",liveClosedUpdated);
 
  const reopened=await until(async()=>{
   await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));b?.click();return !!b;})()");

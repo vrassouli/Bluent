@@ -45,40 +45,64 @@ class Issue418PublicTokenBridgeTests(unittest.TestCase):
         self.assertNotIn("bluent.source.", self.css)
         self.assertNotIn("bluent.component.", self.css)
 
-    def test_semantic_allowlist_is_limited_to_accepted_text_consumers(self):
+    def test_semantic_allowlist_is_limited_to_accepted_text_and_d2_foreground_roles(self):
         expected = {
             "--bui-v3-text-primary: var(--bui-v3-color-foreground1);",
             "--bui-v3-text-disabled: var(--colorNeutralForegroundDisabled);",
             "--bui-v3-text-placeholder: var(--bui-v3-color-foreground4);",
+            "--bui-v3-action-foreground: var(--bui-v3-color-brand-foreground1);",
+            "--bui-v3-semantic-link-foreground-rest: var(--bui-v3-color-brand-foreground-link);",
+            "--bui-v3-semantic-link-foreground-hover: var(--bui-v3-color-brand-foreground-link-hover);",
+            "--bui-v3-semantic-link-foreground-pressed: var(--bui-v3-color-brand-foreground-link-pressed);",
         }
         for declaration in expected:
             self.assertIn(declaration, self.css)
         for forbidden in (
             "--bui-v3-text-danger-accessible:",
             "--bui-v3-status-danger:",
-            "--bui-v3-semantic-link-foreground-rest:",
-            "--bui-v3-semantic-link-foreground-hover:",
-            "--bui-v3-semantic-link-foreground-pressed:",
-            "--bui-v3-action-foreground:",
             "--bui-v3-text-validation:",
         ):
             self.assertNotIn(forbidden, self.css)
         self.assertIn("Label #430", (ROOT / "docs/v3/tokens/PUBLIC-TOKEN-VOCABULARY-PROPOSAL.md").read_text(encoding="utf-8"))
 
-    def test_dark_candidates_remain_review_only_and_are_not_promoted_to_bundle(self):
+    def test_dark_brand_foreground_matrix_is_locked_only_inside_opt_in_scope(self):
         candidates = self.matrix["darkBrandForegroundCandidates"]
         brands = self.schema["supportedBrands"]
         self.assertEqual(len(brands), 10)
         self.assertEqual(candidates["minimumContrastRatio"], 4.5)
         self.assertEqual(candidates["targetContrastRatio"], 4.6)
+        role_aliases = {
+            "action": "--bui-v3-action-foreground",
+            "linkRest": "--bui-v3-semantic-link-foreground-rest",
+            "linkHover": "--bui-v3-semantic-link-foreground-hover",
+            "linkPressed": "--bui-v3-semantic-link-foreground-pressed",
+        }
         for brand in brands:
             entry = candidates[brand]
-            self.assertEqual(set(entry["roles"]), {"action", "linkRest", "linkHover", "linkPressed"})
+            self.assertEqual(set(entry["roles"]), set(role_aliases))
             self.assertEqual(entry["background"], "#292929")
-            for role in entry["roles"].values():
+            selector = (
+                '[data-bui-v3-tokens][data-bui-theme="dark"]:not([data-bui-brand])'
+                if brand == "default"
+                else f'[data-bui-v3-tokens][data-bui-brand="{brand}"][data-bui-theme="dark"]'
+            )
+            self.assertIn(selector, self.css)
+            start = self.css.index(selector)
+            opening = self.css.index("{", start)
+            closing = self.css.index("}", opening)
+            block = self.css[opening:closing]
+            for role_name, role in entry["roles"].items():
                 self.assertGreaterEqual(role["contrastRatio"], 4.6)
-        self.assertNotIn("darkBrandForegroundCandidates", self.css)
-        self.assertNotIn("--bui-v3-action-foreground:", self.css)
+                expected_decl = f"{role_aliases[role_name]}: {role['candidate']};"
+                self.assertIn(expected_decl, block, f"Missing D2 declaration for {brand}/{role_name}")
+        # Never redefine unscoped legacy --color* variables in the v3 opt-in bridge.
+        for legacy_var in (
+            "--colorBrandForeground1:",
+            "--colorBrandForegroundLink:",
+            "--colorBrandForegroundLinkHover:",
+            "--colorBrandForegroundLinkPressed:",
+        ):
+            self.assertNotIn(legacy_var, self.css)
 
     def test_focus_host_metadata_is_same_painted_host_and_fail_closed(self):
         hosts = ("neutral", "brand", "brandHover", "danger", "inverted")

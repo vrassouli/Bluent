@@ -1,3 +1,12 @@
+## 2026-11-29 Issue #418 — Foundation completion readiness
+
+Issue [#418](https://github.com/vrassouli/Bluent/issues/418) follow-up completion is ready for maintainer review on isolated branch `v3/issue-418-completion` targeting `bluent-v3`; physical GitHub Project #5 Status is **Review** (unmerged, unreleased; `Dev`/`main`/`2.x` untouched).
+
+- **D1–D5 contracts:** `_v3-token-contract.scss` locks the 9 public `bluent.color.*` aliases, 3 first-wave semantic text aliases, all 40 per-brand Dark foreground values (`>= 4.6:1`, min `4.6001:1`), and Focus Option A (`data-bui-v3-focus-mode` / `data-bui-v3-focus-host` + `forced-colors: active` `Highlight`) strictly inside `[data-bui-v3-tokens]` without mutating legacy `--color*` themes. Shipped CLR APIs (`PortalThemeScope`, `DialogConfigurator`, `Popover.SurfaceRole`/`SurfaceAriaLabel`/`SurfaceAriaLabelledBy`) remain intact with zero regressions across Components 01–14 (`#428–#441`).
+- **Penpot:** `Bluent v3 Design System` (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`, rev `927`) Pages 45, 52, 53, 54, and 55 (7 boards) reconciled, PNG-inspected, and marked `AI REVIEWED · READY FOR SIGN-OFF`; live TokenSet audit **1,285/1,285 PASS**.
+- **Verification:** Release build `-warnaserror` **0 warnings / 0 errors**; `.NET` tests **317/317**; `#418` Python contract/contrast/focus suites **105/105**; generators `--check` PASS; docs contract **0 findings**, Skills **6/6**, Markdown links clean; real-browser Popover D5 `Accessibility.getFullAXTree` + live refresh + keyboard `Enter`/`Escape` **83/83 per cell (332/332 total)** across Chrome/Edge × WebAssembly/Published InteractiveServer.
+- **Gate transfer:** Non-automatable human/OS gates (spoken Narrator/NVDA/VoiceOver, physical keyboard hardware, custom Windows Contrast Themes, native Safari.app, OS Persian IME) are explicitly transferred to `#427`, `#457`, and `#459`. See `docs/v3/tokens/ISSUE418-COMPLETION-READINESS-2026-11-29.md`.
+
 ## 2026-11-29 OtpField #441 — completed and merged
 
 Issue [#441](https://github.com/vrassouli/Bluent/issues/441) is **closed as completed**. [PR #572](https://github.com/vrassouli/Bluent/pull/572) was accepted under the user's delegated maintainer review and squash-merged only into `bluent-v3` at `573d424fdda909f652525128f38ab88555430ae7`. Physical GitHub Project #5 Status is **Done**. The component remains unreleased until the wider v3 release process. No stable Dev/main, v2.x package, release, or deployment was modified.
