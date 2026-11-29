@@ -63,7 +63,7 @@ Package: `Bluent.UI`. Requires standard Bluent services (`builder.Services.AddBl
 
 ## Demo & verification evidence
 
-- **Runnable showcase:** `/components/otp-fields` (`src/Bluent.UI.Demo.Pages/Pages/Components/OtpFields.razor`) and updated section in `/components/fields` (`Fields.razor`).
+- **Runnable showcase:** `/components/otp-fields` (`src/Bluent.UI.Demo.Pages/Pages/Components/OtpFields.razor`) and updated section in `/components/fields` (`Fields.razor`). The showcase includes a live consumer `Class` + `Style` forwarding specimen; inherited slot parameters `StartAddon`/`EndAddon` are explicitly classified as unsupported visual output.
 - **Browser probes:** `/compatibility/otpfield-probe` (WebAssembly) and `/compatibility/otpfield-server` (InteractiveServer), automated via `scripts/quality/run_v3_otpfield.ps1` and `scripts/quality/probe_v3_otpfield.mjs`.
 - **Unit & render semantics tests:** `tests/RegexSampleGeneratorTest/OtpFieldRenderSemanticsTests.cs` — **317/317** solution tests passed (`RegexSampleGeneratorTest`, Release).
 - **Real browser matrix (2026-11-29):**
