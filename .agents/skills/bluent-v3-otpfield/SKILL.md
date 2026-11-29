@@ -40,7 +40,10 @@ python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_markdown_links.py
 ```
 
-The current four-cell Chrome/Edge × WebAssembly/InteractiveServer matrix passes **21/21 per cell (84/84 total)**. The Forced Colors browser-emulation gate verifies the media query and system `CanvasText` border mapping separately from reduced-motion behavior; native Windows Contrast Themes and spoken screen-reader sessions remain unverified.
+The current four-cell Chrome/Edge × WebAssembly/InteractiveServer matrix passes **21/21 per cell (84/84 total)**. The Forced Colors browser-emulation gate verifies the media query and system `CanvasText` border mapping separately from reduced-motion behavior.
+- Native Windows 11 High Contrast visual mode was activated and observed through the Windows API; live OtpField cell boundaries and the focused-cell system cue remained visible. Original OS settings were restored (`HighContrast=false`, `Flags=126`).
+- With Narrator launched, the complete 119-node Windows UIA tree exposed the OTP group/per-digit names and disabled states correctly. Actual spoken Narrator output was not captured/listened to; NVDA/VoiceOver and native OS clipboard/autofill remain unverified.
+- Penpot Page 64: independent visual QA exported all three boards, corrected title collisions (34px titles; Themes title frame 1080px), and rechecked the exports and board text bounds. Boards remain labelled **AI REVIEWED · V3 PROPOSAL**, not formal human sign-off.
 
 ## Migration and branch isolation
 

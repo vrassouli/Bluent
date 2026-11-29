@@ -42,10 +42,19 @@
 
 ## Updated browser evidence (2026-11-29)
 
-The current-source Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes **21/21 assertions per cell (84/84 total)**. The expanded forced-colors probe separately checks `(forced-colors: active)`, the cell border's computed color against a `CanvasText` system-color probe, and that this differs from the normal theme border; reduced motion is independently checked for a zero-second transition. These are browser-emulated results only. Native Windows Contrast Themes and spoken screen-reader sessions remain separate, unverified acceptance gates. Per-mode JSON reports and screenshots are retained under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
+The current-source Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes **21/21 assertions per cell (84/84 total)**. The expanded forced-colors probe separately checks `(forced-colors: active)`, the cell border's computed color against a `CanvasText` system-color probe, and that this differs from the normal theme border; reduced motion is independently checked for a zero-second transition. These are browser-emulated Forced Colors results; native Windows High Contrast visual verification is recorded in the native QA section below. Spoken screen-reader output remains unverified. Per-mode JSON reports and screenshots are retained under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
 
+## Native Windows Contrast and accessibility smoke checks (2026-11-29)
+
+- **OS-level High Contrast:** On Windows 11, enabled High Contrast through `SystemParametersInfoW` and observed `SystemInformation.HighContrast = true`. The live OtpField probe rendered with the native system palette; cell boundaries remained distinguishable and the focused first digit cell had a visible system focus cue. The previous OS setting was restored and re-read as `HighContrast = false`, `Flags = 126`, with the original High Contrast Black scheme unchanged.
+- **Native UI Automation:** With Narrator launched, inspected the full 119-node Windows UIA tree for the live probe. The OTP group and per-digit textboxes exposed names such as `Basic verification code` and `Digit 1 of 4`; disabled cells were exposed with `enabled = false`. This is a structure/name/state smoke check only.
+- **Not certified:** Spoken Narrator output was not captured or listened to; NVDA and VoiceOver were not tested. Native OS clipboard/autofill was not exercised; the existing user clipboard was not overwritten for a test. Browser paste evidence remains a synthetic `ClipboardEvent` path.
+
+## Independent Penpot visual review (2026-11-29)
+
+All three editable boards on Page 64 were exported and visually inspected. Two title/subtitle collisions were found on the Interaction and Themes boards. All three board titles were normalized to 34 px, and the Themes title frame was widened to 1080 px. The three boards were exported again; all titles now render on one line, subtitle baselines align, and a geometry audit found no text outside the board bounds. The boards remain labelled **AI REVIEWED · V3 PROPOSAL**; this records the review state and does not itself constitute formal human approval or approval of #418 global tokens.
 ## Open decisions and non-claims
 
 - #418 retains ownership of the global v3 token schema.
-- Independent maintainer review and acceptance of PR and Penpot Page 64 remain pending.
-- Native OS Windows High Contrast themes and spoken screen-reader (Narrator/NVDA/VoiceOver) certification are separate gates not claimed by headless Chromium probes.
+- Independent visual QA of PR implementation and all three Penpot Page 64 boards is complete; the editable boards remain AI-reviewed proposals, so formal design approval is still open.
+- Native Windows High Contrast visual mode and the Windows UIA names/states were smoke-tested as described above; spoken screen-reader output (Narrator/NVDA/VoiceOver) and native clipboard/autofill remain unverified.
