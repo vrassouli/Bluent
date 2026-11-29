@@ -2,12 +2,37 @@
 @inherits BluentUiComponentBase
 @typeparam TValue
 
-<div @attributes=AdditionalAttributes
+<div @attributes="AdditionalAttributes"
      id="@Id"
      class="@GetComponentClass()"
-     style="@GetStyle()"
-     @onpointerdown="OnPointerDown">
-    
-    <div class="rail"></div>
-    <div class="thumb"></div>
+     style="@GetStyle()">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="slider-label" id="@LabelId">@Label</span>
+    }
+
+    <div class="control @(Orientation == Orientation.Vertical ? "vertical" : "horizontal")"
+         @onpointerdown="OnPointerDown">
+        <div class="rail">
+            <div class="fill"></div>
+            <div class="thumb"
+                 @ref="_thumbElement"
+                 role="slider"
+                 tabindex="@(Disabled ? -1 : 0)"
+                 aria-valuemin="@AriaValueMin"
+                 aria-valuemax="@AriaValueMax"
+                 aria-valuenow="@AriaValueNow"
+                 aria-valuetext="@ValueText"
+                 aria-orientation="@AriaOrientation"
+                 aria-disabled="@Disabled.ToString().ToLowerInvariant()"
+                 aria-labelledby="@AccessibleLabelledBy"
+                 aria-label="@AccessibleLabel"
+                 aria-describedby="@AccessibleDescribedBy"
+                 @onkeydown="HandleKeyDown"></div>
+        </div>
+    </div>
+    @if (ShowValue)
+    {
+        <output class="value" aria-hidden="true">@VisibleValue</output>
+    }
 </div>

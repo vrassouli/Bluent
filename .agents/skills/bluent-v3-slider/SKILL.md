@@ -1,0 +1,38 @@
+# Bluent v3 Slider — task handoff
+
+> **Issue #442 · implementation on v3/issue-442-slider · unreleased.** Do not present this as a stable consumer API. The existing [2.x consumer Skill](../bluent/SKILL.md) and [2.x Slider reference](../../../docs/components/slider.md) remain authoritative for released Bluent packages.
+
+## Source of truth
+
+1. [Canonical v3 Slider record](../../../docs/v3/components/slider.md) — public contract, samples, browser evidence and limitations.
+2. [Design/API contract](../../../docs/v3/design/SLIDER-DESIGN-AND-API-CONTRACT.md) — task-specific decisions and Penpot page/board provenance.
+3. [Issue #442](https://github.com/vrassouli/Bluent/issues/442); intended PR base is bluent-v3.
+4. Product-owned Penpot file **Bluent v3 Design System** (b64f6665-c9ab-80b5-8008-c4ac99d9d000), page 03 · Quality & migration (07c521b9-e441-80bd-8008-c4ad87df93c3), Slider board deabb4f4-bae0-800e-8008-d55884e4ac27. This task-specific delegated review is not independent third-party approval.
+5. Source: src/Bluent.UI/Components/SliderComponent/, _slider.scss, DomHelper.ts and wwwroot/bluent.ui.slider.js.
+6. Demo: /components/sliders; production-published InteractiveServer fixture: /compatibility/sliders-server.
+7. Tests/probes: SliderRenderSemanticsTests.cs, run_v3_slider.ps1, probe_v3_slider.mjs; evidence under docs/v3/quality/evidence/BLUENT-SLIDER-*.
+8. Migration: M29 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md.
+
+## API and usage rules
+
+- Component: Slider<TValue> in Bluent.UI.Components.
+- Numeric generic TValue; reuse the supported numeric type rules in NumericFieldValuePipeline.
+- Keep the existing Min, Max, Value, ValueChanged and ThumbSize names. New/current direct options include Step, Disabled, Label, ValueText, ShowValue, Orientation and Size.
+- Min/Max default to 0/100. Min must be finite and < Max. A supplied Step must be positive and finite.
+- Null Step means continuous pointer input and one numeric unit per arrow key. Supplied Step snaps pointer input and keyboard increments from Min.
+- An omitted Value starts at Min, even when Min is non-zero. Do not treat an unbound value type's CLR default as the control's starting value.
+- Orientation is the shared Horizontal/Vertical enum. SliderSize is Medium/Small; ThumbSize explicitly overrides the default pixel size.
+- Label renders a visible label; otherwise pass aria-label or aria-labelledby. ValueText is aria-valuetext; ShowValue is a separate visual output.
+- The thumb is role=slider. Horizontal physical left/right movement reverses in RTL; vertical ArrowUp increases and ArrowDown decreases; Home/End set Min/Max. Disabled ignores updates and is removed from Tab order.
+- The component is not InputBase<TValue>; do not promise EditContext, validation or native form-name behavior.
+- RangeSlider is a distinct two-thumb product component tracked by #443. Do not mix its API or acceptance into #442.
+
+## Verification
+
+Focused HtmlRenderer tests: **9/9**, including exact `ulong.MaxValue` rendering, full-range `double` interpolation and overflow-safe `decimal` Step snapping. Current-source dedicated browser matrix: **92/92** (Chrome/Edge × WebAssembly/production-published InteractiveServer, 23 per cell). This matrix includes pointer, keyboard, RTL, non-zero unbound Min retained across a parent re-render, decimal Step, custom ThumbSize, culture-formatted visible output, ARIA tree roles, Disabled, vertical orientation, Forced Colors emulation, Dark theme and mobile layout. Native OS contrast themes, spoken screen-reader output, independent pixel-diff parity and independent design sign-off remain unverified. See the canonical record for exact test commands and evidence filenames.
+
+## Release and migration boundaries
+
+- No stable v3 package has been released. Never recommend a v3 NuGet install.
+- Keep this task on the v3 integration line only. Never merge to Dev, main or v2.x; do not publish packages.
+- See M29 for 2.x impact; existing 2.x consumer documentation remains authoritative.

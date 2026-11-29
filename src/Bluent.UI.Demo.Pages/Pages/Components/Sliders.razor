@@ -3,28 +3,109 @@
 <PageTitle>Sliders</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <h1>Slider</h1>
+        <p>Choose a value from a bounded numeric range with pointer or keyboard input.</p>
 
-        <h3>Default</h3>
+        <h3>Continuous value</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Slider @bind-Value="_intValue" Min="-50" Max="+50"/>
-            <pre>
-                Value: @_intValue
-            </pre>
+            <Slider @bind-Value="_volume"
+                    Min="0"
+                    Max="100"
+                    Label="Volume"
+                    ShowValue="true"
+                    ValueText="@($"{_volume} percent")" />
+            <pre>Value: @_volume</pre>
         </section>
 
-        <h3>Range</h3>
+        <h3>Unbound value starts at Min</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <RangeSlider @bind-Value="_valueRange" Min="0" Max="@decimal.MaxValue"/>
-            <pre>
-                Value: (@_valueRange.Min , @_valueRange.Max)
-            </pre>
+            <Slider TValue="int" Min="10"
+                    Max="40"
+                    Label="Starts at Min"
+                    ValueChanged="OnStartingValueChanged"
+                    ShowValue="true" />
+            <pre>Last changed value: @_startingValue</pre>
+        </section>
+
+        <h3>Stepped decimal value</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <Slider @bind-Value="_playback"
+                    Min="0d"
+                    Max="1d"
+                    Step="0.05d"
+                    Label="Playback position"
+                    ShowValue="true"
+                    ValueText="@($"{_playback:P0}")" />
+            <pre>Value: @_playback.ToString("P0")</pre>
+        </section>
+
+        <h3>Vertical and compact</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex align-items-end gap-8">
+            <Slider @bind-Value="_zoom"
+                    Min="25"
+                    Max="200"
+                    Step="5"
+                    Orientation="Orientation.Vertical"
+                    Size="SliderSize.Small"
+                    Label="Zoom"
+                    ShowValue="true" />
+            <pre>Zoom: @_zoom%</pre>
+        </section>
+
+        <h3>Custom thumb size</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <Slider @bind-Value="_thumbSizeValue"
+                    Min="0"
+                    Max="100"
+                    ThumbSize="28"
+                    Label="Custom thumb size"
+                    ShowValue="true" />
+        </section>
+
+        <h3>Disabled</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <Slider @bind-Value="_disabledValue"
+                    Min="0"
+                    Max="100"
+                    Label="Locked setting"
+                    Disabled="true"
+                    ShowValue="true" />
+        </section>
+
+        <h3>Accessible name from an attribute</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <Slider @bind-Value="_balance"
+                    Min="-100"
+                    Max="100"
+                    aria-label="Audio balance"
+                    aria-describedby="balance-help"
+                    ShowValue="true" />
+            <small id="balance-help">Negative values move audio left; positive values move it right.</small>
+            <pre>Balance: @_balance</pre>
+        </section>
+
+        <h3>RangeSlider</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <RangeSlider @bind-Value="_valueRange" Min="0" Max="@decimal.MaxValue" />
+            <pre>Value: (@_valueRange.Min, @_valueRange.Max)</pre>
         </section>
     </div>
 </div>
 
 @code {
-    private int _intValue = -15;
+    private int? _startingValue;
+    private Task OnStartingValueChanged(int value)
+    {
+        _startingValue = value;
+        return Task.CompletedTask;
+    }
+
+    private int _thumbSizeValue = 50;
+    private int _volume = 62;
+    private double _playback = 0.35d;
+    private int _zoom = 100;
+    private int _disabledValue = 35;
+    private int _balance = 0;
     private ValueRange<decimal> _valueRange = new(10, 90);
 }

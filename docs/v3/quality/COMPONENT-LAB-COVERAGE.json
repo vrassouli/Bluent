@@ -783,7 +783,22 @@
         "Chrome/Server Dev01: 2026-10-19 actual published InteractiveServer 206/206 PASS render/layout only; pointer mutation not verified: real CDP press left Slider bound value unchanged; #442 remains open",
         "Edge/Server Dev01: 2026-10-19 actual published InteractiveServer 206/206 PASS render/layout only; pointer mutation not verified: real CDP press left Slider bound value unchanged; #442 remains open"
       ],
-      "remaining": "Real pointer-driven ValueChanged observed in Chrome and Edge WebAssembly only. In published InteractiveServer a real CDP press left initial -15 unchanged despite hydration; this is explicitly excluded from Server pass counts. ScreenX and getBoundingClientRect.left appear to use inconsistent coordinates in the observed headless WebAssembly execution: 75% rail click yielded integer 46 instead of expected near 25. Product-level pointer geometry, keyboard, ARIA role/value semantics, RTL interaction, disabled behavior, native OS/AT and Fluent2 Penpot design all remain #442."
+      "remaining": "The dedicated #442 issue-owned showcase now passes the four-cell Chrome/Edge x WebAssembly/production-published InteractiveServer matrix (92/92 current-source assertions) and nine focused HtmlRenderer tests, including 64-bit unsigned integer precision and full-range floating/decimal edge cases. The shared Component Lab specimen remains representative_only and is not upgraded to full family acceptance by this issue-scoped matrix. Native Windows Contrast Themes, spoken screen-reader acceptance, approved pixel-diff Fluent parity, maintainer design sign-off and the separate two-thumb RangeSlider #443 remain separate gates.",
+      "dedicatedIssue442Evidence": {
+        "route": "/components/sliders",
+        "serverRoute": "/compatibility/sliders-server",
+        "focusedHtmlRenderer": "9/9",
+        "currentSourceBrowserMatrix": [
+          "Issue #442 dedicated showcase / Chrome WebAssembly: 2026-11-29 current source 23/23 PASS; pointer, keyboard, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Chrome production-published InteractiveServer: 2026-11-29 current source 23/23 PASS; real SignalR-interactive pointer and keyboard ValueChanged, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Edge WebAssembly: 2026-11-29 current source 23/23 PASS; pointer, keyboard, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive.",
+          "Issue #442 dedicated showcase / Edge production-published InteractiveServer: 2026-11-29 current source 23/23 PASS; real SignalR-interactive pointer and keyboard ValueChanged, ARIA, non-zero unbound Min, custom ThumbSize, RTL, vertical, disabled, Forced Colors emulation, Dark and 360px responsive."
+        ],
+        "totalChecks": 92,
+        "classification": "issue_specific_evidence_not_shared_component_lab_acceptance",
+        "limitations": "Native Windows Contrast Themes, spoken AT, approved pixel-diff parity and independent maintainer design approval remain open; RangeSlider is tracked separately in #443.",
+        "unboundRerenderCheck": "On each Chrome/Edge × WebAssembly/InteractiveServer cell, a callback-only slider with Min=10 changes 10→11, causes an event-only parent re-render, and then changes 11→12 without losing its locally updated value. The check is included in the 23 assertions per cell."
+      }
     },
     {
       "id": "range",
@@ -893,7 +908,7 @@
       {
         "issue": 442,
         "family": "Slider",
-        "gap": "InteractiveServer pointer-driven ValueChanged remains unverified; do not describe the shared Lab matrix as Slider pointer acceptance."
+        "gap": "The shared Component Lab specimen remains representative_only. Dedicated issue #442 now has its own current-source Chrome/Edge x WebAssembly/production-published InteractiveServer pointer/keyboard/ARIA/RTL matrix (92/92); do not reinterpret that as full Component Lab or RangeSlider acceptance."
       },
       {
         "issue": 443,

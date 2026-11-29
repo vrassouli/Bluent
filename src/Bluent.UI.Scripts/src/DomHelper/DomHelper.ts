@@ -135,10 +135,10 @@ export class DomHelper {
         return 'Unknown';
     }
 
-    public getBoundingClientRect(selector: string): DOMRect | null {
+    public getBoundingClientRect(selector: string): (DOMRect & { direction: string }) | null {
         const el = document.querySelector(selector);
         if (el) {
-            return el.getBoundingClientRect();
+            return { ...el.getBoundingClientRect().toJSON(), direction: window.getComputedStyle(el).direction } as DOMRect & { direction: string };
         }
         return null;
     }
@@ -187,9 +187,11 @@ export class DomHelper {
         if (this._pointerUpHandlers.size > 0 && !this._pointerUpListener) {
             this._pointerUpListener = this.triggerPointerUpEvent.bind(this);
             document.addEventListener('pointerup', this._pointerUpListener);
+            document.addEventListener('pointercancel', this._pointerUpListener);
         }
         else if (this._pointerUpHandlers.size == 0 && this._pointerUpListener) {
             document.removeEventListener('pointerup', this._pointerUpListener);
+            document.removeEventListener('pointercancel', this._pointerUpListener);
             this._pointerUpListener = null;
         }
     }
