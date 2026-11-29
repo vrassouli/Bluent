@@ -91,8 +91,42 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 795)
-        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 196)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 802)
+        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 197)
+
+    def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        slider = payload["Components"]["Bluent.UI::Bluent.UI.Components.Slider`1"]
+        self.assertEqual(slider["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        expected = {
+            "Min": "!0 | get=True set=True | ParameterAttribute",
+            "Max": "!0 | get=True set=True | ParameterAttribute",
+            "Value": "!0 | get=True set=True | ParameterAttribute",
+            "ValueChanged": "Microsoft.AspNetCore.Components.EventCallback`1<!0> | get=True set=True | ParameterAttribute",
+            "ThumbSize": "System.Nullable`1<Int32> | get=True set=True | ParameterAttribute",
+            "Step": "!0 | get=True set=True | ParameterAttribute",
+            "Disabled": "Boolean | get=True set=True | ParameterAttribute",
+            "Label": "String | get=True set=True | ParameterAttribute",
+            "ValueText": "String | get=True set=True | ParameterAttribute",
+            "ShowValue": "Boolean | get=True set=True | ParameterAttribute",
+            "Orientation": "Bluent.UI.Components.Orientation | get=True set=True | ParameterAttribute",
+            "Size": "Bluent.UI.Components.SliderSize | get=True set=True | ParameterAttribute",
+        }
+        self.assertEqual(slider["Properties"], expected)
+        self.assertEqual(slider["Methods"], [
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            "GetClasses():System.Collections.Generic.IEnumerable`1<String> | generic=0",
+            "OnPointerMove(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
+            "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
+            "SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView):System.Threading.Tasks.Task | generic=0",
+        ])
+        # SliderSize is the public v3 enum (Medium/Small); Orientation reuses the
+        # existing shared enum. DisposeAsync overrides the inherited public lifecycle
+        # method to release the Slider-owned pointer/JS resources.
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 802)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 197)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))

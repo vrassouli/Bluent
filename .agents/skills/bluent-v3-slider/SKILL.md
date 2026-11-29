@@ -11,7 +11,7 @@
 5. Source: src/Bluent.UI/Components/SliderComponent/, _slider.scss, DomHelper.ts and wwwroot/bluent.ui.slider.js.
 6. Demo: /components/sliders; production-published InteractiveServer fixture: /compatibility/sliders-server.
 7. Tests/probes: SliderRenderSemanticsTests.cs, run_v3_slider.ps1, probe_v3_slider.mjs; evidence under docs/v3/quality/evidence/BLUENT-SLIDER-*.
-8. Migration: M29 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md.
+8. Migration: M29 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md; the reviewed CLR API delta is pinned in docs/v3/inventory/public-component-contracts.json and test_v3_compiled_contract.py.
 
 ## API and usage rules
 
@@ -21,7 +21,7 @@
 - Min/Max default to 0/100. Min must be finite and < Max. A supplied Step must be positive and finite.
 - Null Step means continuous pointer input and one numeric unit per arrow key. Supplied Step snaps pointer input and keyboard increments from Min.
 - An omitted Value starts at Min, even when Min is non-zero. Do not treat an unbound value type's CLR default as the control's starting value.
-- Orientation is the shared Horizontal/Vertical enum. SliderSize is Medium/Small; ThumbSize explicitly overrides the default pixel size.
+- Orientation is the shared Horizontal/Vertical enum. `SliderSize` is a new public v3 enum (`Medium`, `Small`); `ThumbSize` explicitly overrides the default pixel size.
 - Label renders a visible label; otherwise pass aria-label or aria-labelledby. ValueText is aria-valuetext; ShowValue is a separate visual output.
 - The thumb is role=slider. Horizontal physical left/right movement reverses in RTL; vertical ArrowUp increases and ArrowDown decreases; Home/End set Min/Max. Disabled ignores updates and is removed from Tab order.
 - The component is not InputBase<TValue>; do not promise EditContext, validation or native form-name behavior.
