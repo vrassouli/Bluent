@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - Dev
+      - dev
     paths:
       - '.github/workflows/static.yml'
       - 'src/Bluent.Core/**'
