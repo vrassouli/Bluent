@@ -46,6 +46,12 @@
 
             <Label Text="Large" Class="d-block mb-2 mt-3" />
             <OtpField Value="@("0482")" Length="4" Size="FieldSize.Large" id="otp-demo-large" aria-label="Large OTP" />
+
+            <Label Text="Consumer Class and Style attributes" Class="d-block mb-2 mt-3" />
+            <OtpField Value="@("0427")" Length="4" Class="otp-demo-custom"
+                      Style="margin-block: 0.75rem; outline: 1px dashed var(--colorNeutralStroke1); outline-offset: 4px;"
+                      id="otp-demo-custom-class-style" aria-label="Custom styled verification code" />
+            <p class="small mt-2 mb-0">Demonstrates inherited Class and Style forwarding on the outer field wrapper.</p>
         </section>
 
         <h2 class="h4 mt-5">AutoSubmit &amp; pre-populated safety</h2>
