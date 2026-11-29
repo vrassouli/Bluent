@@ -1,5 +1,8 @@
 # #418 — Source → semantic → component token bridge, first design/implementation checkpoint
 
+> **Completion-readiness checkpoint (2026-11-29):** See [ISSUE418-COMPLETION-READINESS-2026-11-29.md](ISSUE418-COMPLETION-READINESS-2026-11-29.md) for the finalized D1–D5 contracts on `v3/issue-418-completion`. D2's 40 Dark brand foreground values (`>= 4.6:1`, min `4.6001:1`) are locked inside opt-in `[data-bui-v3-tokens]` in `_v3-token-contract.scss` without modifying legacy `--color*` themes. Penpot Pages 45 and 52–55 (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`, rev `927`) are reconciled, PNG-inspected, and marked `AI REVIEWED · READY FOR SIGN-OFF` (`1,285/1,285` TokenSet audit PASS). Real-browser Popover D5 `Accessibility.getFullAXTree` + live parameter refresh + keyboard `Enter`/`Escape` focus return passed **83/83 per cell (332/332 total)** across Chrome/Edge × WebAssembly/Published InteractiveServer. Spoken AT, physical keyboard, custom Windows Contrast Themes, native Safari.app, and OS Persian IME gates are formally transferred to `#427`, `#457`, and `#459`.
+
+
 **Status:** In progress · **implementation contract updated 2026-11-25** · previous committed head `5e42cbe` passed 56/56 checks; newer D1/D3/D4/D5 runtime and CSS work requires exact-head CI validation before merge or release. Native/design/public-contract acceptance and production promotion remain gated. [Maintainer decision packet](ISSUE418-MAINTAINER-DECISION-PACKET-2026-11-25.md) · [Epic #416](https://github.com/vrassouli/Bluent/issues/416) · [Accepted ADR #417](../architecture/ADR-0001-styling-boundaries.md) · [Issue #418](https://github.com/vrassouli/Bluent/issues/418) · [PR #500](https://github.com/vrassouli/Bluent/pull/500) remains open/unmerged with no formal approving review.
 
 

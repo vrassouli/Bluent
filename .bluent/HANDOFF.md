@@ -1,3 +1,12 @@
+## 2026-11-29 Issue #418 — Foundation completion & closure-readiness PR
+
+- Branch: `v3/issue-418-completion` (from `origin/bluent-v3` at `a7bbeaf5`); PR targeting `bluent-v3` is open, non-draft, and ready for maintainer sign-off. GitHub Project #5 Status: **Review** (not Done; no merge/publish/deployment; `Dev`/`main`/`2.x` untouched).
+- Canonical record: `docs/v3/tokens/ISSUE418-COMPLETION-READINESS-2026-11-29.md`; Skill `.agents/skills/bluent-v3-foundations/SKILL.md`.
+- D1–D5 contracts finalized: 9 `bluent.color.*` + 3 semantic text roles + 40 Dark brand foreground values (`>= 4.6:1`, min `4.6001:1`) + Focus Option A locked inside opt-in `[data-bui-v3-tokens]` (`_v3-token-contract.scss`); legacy `--color*` themes untouched (zero regressions for Components 01–14 `#428–#441`).
+- Penpot (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`, rev `927`): Pages 45, 52, 53, 54, and 55 (7 boards) reconciled, PNG-inspected, and marked `AI REVIEWED · READY FOR SIGN-OFF`; live TokenSet audit **1,285/1,285 PASS**.
+- Verification: Release build `-warnaserror` **0 warnings / 0 errors**; `.NET` suite **317/317 PASS**; `#418` Python suites **105/105 PASS**; generators `--check` PASS; docs/skills/links PASS; real-browser Popover D5 `Accessibility.getFullAXTree` + live refresh + keyboard `Enter`/`Escape` **83/83 per cell (332/332 total)** across Chrome/Edge × WebAssembly/Published InteractiveServer. Native Safari.app was not run locally (`MacBook` MCP `401 Unauthorized`; Playwright WebKit CI remains the automated WebKit lane).
+- Remaining non-automatable human/native OS gates (spoken AT, physical keyboard, custom Windows Contrast Themes, native Safari.app, OS Persian IME) are explicitly transferred to `#427`, `#457`, and `#459`.
+
 ## 2026-11-29 OtpField #441 — completed and merged
 
 - Actual Project #5 Status: **Review**; task branch v3/issue-441-otpfield from origin/bluent-v3 (b2aba2a1). PR targeting bluent-v3 is open, unmerged, and unreleased. No stable/released branch or 2.x package has been changed.

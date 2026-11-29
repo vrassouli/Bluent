@@ -1,6 +1,5 @@
-/* Bluent v3 #418 opt-in public token bridge.
-   This file is scoped to explicit v3 roots and does not redefine legacy --color* names.
-   Dark branded Action/Link candidates remain in the documentation preview only until exact-value visual acceptance.
+/* Bluent v3 #418 opt-in public token bridge (D1 + D2 + D3).
+   Scoped strictly to explicit [data-bui-v3-tokens] roots; legacy --color* variables and 2.x themes are never modified.
 */
 [data-bui-v3-tokens][data-bui-theme],
 [data-bui-v3-tokens] [data-bui-theme] {
@@ -15,13 +14,97 @@
   --bui-v3-color-brand-foreground-link-hover: var(--colorBrandForegroundLinkHover);
   --bui-v3-color-brand-foreground-link-pressed: var(--colorBrandForegroundLinkPressed);
 
-  /* First-wave semantic roles: each retains its accepted consumer boundary. */
+  /* First-wave semantic text roles: each retains its accepted consumer boundary. */
   --bui-v3-text-primary: var(--bui-v3-color-foreground1);
   --bui-v3-text-disabled: var(--colorNeutralForegroundDisabled);
   --bui-v3-text-placeholder: var(--bui-v3-color-foreground4);
+
+  /* D2 semantic Action/Link foreground roles: Light inherits Fluent source roles;
+     Dark overrides per brand below with >=4.6:1 contrast on opaque Dark --colorNeutralBackground1. */
+  --bui-v3-action-foreground: var(--bui-v3-color-brand-foreground1);
+  --bui-v3-semantic-link-foreground-rest: var(--bui-v3-color-brand-foreground-link);
+  --bui-v3-semantic-link-foreground-hover: var(--bui-v3-color-brand-foreground-link-hover);
+  --bui-v3-semantic-link-foreground-pressed: var(--bui-v3-color-brand-foreground-link-pressed);
 }
 
-/* Focus Option A: the actual painted, opaque host declares both mode and kind.
+/* D2 finalized per-brand Dark foregrounds (10 brands x 4 roles = 40 values; min 4.6001:1 on opaque Dark #292929).
+   Opt-in only inside [data-bui-v3-tokens]; unscoped legacy --color* themes stay untouched for zero regression. */
+[data-bui-v3-tokens][data-bui-theme="dark"]:not([data-bui-brand]),
+[data-bui-v3-tokens][data-bui-brand=""][data-bui-theme="dark"],
+[data-bui-v3-tokens][data-bui-brand="default"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-theme="dark"]:not([data-bui-brand]),
+[data-bui-v3-tokens] [data-bui-brand=""][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="default"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #6793CF;
+  --bui-v3-semantic-link-foreground-rest: #6793CF;
+  --bui-v3-semantic-link-foreground-hover: #6A93D0;
+  --bui-v3-semantic-link-foreground-pressed: #6094D0;
+}
+[data-bui-v3-tokens][data-bui-brand="excel"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="excel"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #5B9F71;
+  --bui-v3-semantic-link-foreground-rest: #5B9F71;
+  --bui-v3-semantic-link-foreground-hover: #60A072;
+  --bui-v3-semantic-link-foreground-pressed: #5A9F73;
+}
+[data-bui-v3-tokens][data-bui-brand="office"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="office"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #E56E46;
+  --bui-v3-semantic-link-foreground-rest: #E56E46;
+  --bui-v3-semantic-link-foreground-hover: #E86C40;
+  --bui-v3-semantic-link-foreground-pressed: #DC744D;
+}
+[data-bui-v3-tokens][data-bui-brand="outlook"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="outlook"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #5394DD;
+  --bui-v3-semantic-link-foreground-rest: #5394DD;
+  --bui-v3-semantic-link-foreground-hover: #5E92DE;
+  --bui-v3-semantic-link-foreground-pressed: #4197DB;
+}
+[data-bui-v3-tokens][data-bui-brand="powerapps"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="powerapps"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #B082AD;
+  --bui-v3-semantic-link-foreground-rest: #B082AD;
+  --bui-v3-semantic-link-foreground-hover: #B082AD;
+  --bui-v3-semantic-link-foreground-pressed: #B082AE;
+}
+[data-bui-v3-tokens][data-bui-brand="powerbi"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="powerbi"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #A79036;
+  --bui-v3-semantic-link-foreground-rest: #A79036;
+  --bui-v3-semantic-link-foreground-hover: #AC8F1A;
+  --bui-v3-semantic-link-foreground-pressed: #A3904A;
+}
+[data-bui-v3-tokens][data-bui-brand="powerpoint"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="powerpoint"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #D8765A;
+  --bui-v3-semantic-link-foreground-rest: #D8765A;
+  --bui-v3-semantic-link-foreground-hover: #DA7555;
+  --bui-v3-semantic-link-foreground-pressed: #D6775E;
+}
+[data-bui-v3-tokens][data-bui-brand="stream"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="stream"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #D77382;
+  --bui-v3-semantic-link-foreground-rest: #D77382;
+  --bui-v3-semantic-link-foreground-hover: #D9727F;
+  --bui-v3-semantic-link-foreground-pressed: #D67386;
+}
+[data-bui-v3-tokens][data-bui-brand="teams"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="teams"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #8A89D7;
+  --bui-v3-semantic-link-foreground-rest: #8A89D7;
+  --bui-v3-semantic-link-foreground-hover: #8B89D8;
+  --bui-v3-semantic-link-foreground-pressed: #898AD6;
+}
+[data-bui-v3-tokens][data-bui-brand="word"][data-bui-theme="dark"],
+[data-bui-v3-tokens] [data-bui-brand="word"][data-bui-theme="dark"] {
+  --bui-v3-action-foreground: #788FD4;
+  --bui-v3-semantic-link-foreground-rest: #788FD4;
+  --bui-v3-semantic-link-foreground-hover: #7A8ED4;
+  --bui-v3-semantic-link-foreground-pressed: #7490D4;
+}
+
+/* Focus Option A (D3): the actual painted, opaque host declares both mode and kind.
    Unknown, translucent, gradient, image and composited hosts receive no override.
    The existing Button :focus-visible ring remains visible through its legacy fallback. */
 [data-bui-v3-tokens][data-bui-v3-focus-mode="light"][data-bui-v3-focus-host="neutral"],

@@ -34,7 +34,7 @@
 
         @* #418 D5: explicit semantics and accessible-name source on the detached surface root. *@
         <h3>Named surface accessibility contract</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-4">
             <Popover KeepSurface="true"
                      AccessibleTriggerState="true"
                      SurfaceRole="group"
@@ -47,6 +47,30 @@
                     <p>Consumer-supplied surface semantics are applied to this controlled root.</p>
                 </Surface>
             </Popover>
+
+            <div class="d-flex gap-3 align-items-center">
+                <Popover KeepSurface="true"
+                         AccessibleTriggerState="true"
+                         SurfaceRole="@_liveSurfaceRole"
+                         SurfaceAriaLabelledBy="@_liveSurfaceLabelledBy">
+                    <Trigger>
+                        <Button Text="Open live named surface" />
+                    </Trigger>
+                    <Surface>
+                        @if (_liveSurfaceRole == "dialog")
+                        {
+                            <h4 id="popover-live-updated-name" class="mt-0">Updated Popover dialog</h4>
+                            <p>Live parameter refresh updated role and aria-labelledby on the same detached root.</p>
+                        }
+                        else
+                        {
+                            <h4 id="popover-live-initial-name" class="mt-0">Initial live Popover group</h4>
+                            <p>Initial consumer semantics before live refresh.</p>
+                        }
+                    </Surface>
+                </Popover>
+                <Button Text="Switch live surface semantics" OnClick="ToggleLiveSurfaceSemantics" />
+            </div>
         </section>
 
         @* #420 RightEnd placement must retain the CSS entry transform
@@ -150,9 +174,25 @@
 @code {
     private bool _motionOverlayVisible;
     private bool _motionOverlayProbeReady;
+    private string _liveSurfaceRole = "group";
+    private string _liveSurfaceLabelledBy = "popover-live-initial-name";
     private string? _popoverCommand;
     private Popover? _manualPopover;
     private TextField? _cmdTextField;
+
+    private void ToggleLiveSurfaceSemantics()
+    {
+        if (_liveSurfaceRole == "group")
+        {
+            _liveSurfaceRole = "dialog";
+            _liveSurfaceLabelledBy = "popover-live-updated-name";
+        }
+        else
+        {
+            _liveSurfaceRole = "group";
+            _liveSurfaceLabelledBy = "popover-live-initial-name";
+        }
+    }
 
     protected override void OnAfterRender(bool firstRender)
     {
