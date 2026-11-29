@@ -1,0 +1,164 @@
+@page "/components/otp-fields"
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="OtpField"
+                        Purpose="Capture fixed-length numeric verification codes across individual digit cells while binding a single normalized string."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="Length (default 4), Password (false), AutoSubmit (false); inherited string? Value/ValueChanged/ValueExpression, EditContext, Size, BindValueEvent, Class, Style, and native attributes."
+                        SourcePath="OtpFields.razor"
+                        SourceBranch="v3/issue-441-otpfield"
+                        Notes="Deliberate Bluent-specific extension aligned with Fluent 2 TextField primitives. Inherited StartAddon and EndAddon are not rendered visually by OtpField." />
+
+        <h2 class="h4 mt-5">Default 4-digit &amp; alternative lengths (6, 8, and &le; 0)</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="4-digit code (default, live oninput)" Class="d-block mb-2" />
+            <OtpField @bind-Value="_code4" BindValueEvent="oninput" id="otp-demo-4" aria-label="4-digit verification code" />
+            <p id="otp-demo-4-value" class="small mt-2 mb-3" role="status">Bound string value: <code>@(_code4 ?? "(null)")</code></p>
+
+            <Label Text="6-digit verification code (pre-populated with leading zero)" Class="d-block mb-2" />
+            <OtpField @bind-Value="_code6" Length="6" BindValueEvent="oninput" id="otp-demo-6" aria-label="6-digit verification code" />
+            <p id="otp-demo-6-value" class="small mt-2 mb-3" role="status">Bound string value: <code>@(_code6 ?? "(null)")</code></p>
+
+            <Label Text="8-digit recovery code" Class="d-block mb-2" />
+            <OtpField @bind-Value="_code8" Length="8" BindValueEvent="oninput" id="otp-demo-8" aria-label="8-digit recovery code" />
+            <p id="otp-demo-8-value" class="small mt-2 mb-3" role="status">Bound string value: <code>@(_code8 ?? "(null)")</code></p>
+
+            <Label Text="Normalized non-positive length (Length=0 → EffectiveLength=1)" Class="d-block mb-2" />
+            <OtpField @bind-Value="_codeMin" Length="0" BindValueEvent="oninput" id="otp-demo-min" aria-label="Single digit code" />
+        </section>
+
+        <h2 class="h4 mt-5">Password masking &amp; sizes</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Masked PIN (Password=true)" Class="d-block mb-2" />
+            <OtpField @bind-Value="_pin" Length="4" Password="true" BindValueEvent="oninput" id="otp-demo-password" aria-label="Masked PIN" />
+            <p class="small mt-2 mb-3">Bound PIN: <code>@(_pin ?? "(null)")</code></p>
+
+            <Label Text="Small" Class="d-block mb-2" />
+            <OtpField Value="@("0482")" Length="4" Size="FieldSize.Small" id="otp-demo-small" aria-label="Small OTP" />
+
+            <Label Text="Medium (default)" Class="d-block mb-2 mt-3" />
+            <OtpField Value="@("0482")" Length="4" Size="FieldSize.Medium" id="otp-demo-medium" aria-label="Medium OTP" />
+
+            <Label Text="Large" Class="d-block mb-2 mt-3" />
+            <OtpField Value="@("0482")" Length="4" Size="FieldSize.Large" id="otp-demo-large" aria-label="Large OTP" />
+        </section>
+
+        <h2 class="h4 mt-5">AutoSubmit &amp; pre-populated safety</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <EditForm Model="_autoSubmitModel" OnValidSubmit="HandleAutoSubmit">
+                <Label Text="Complete all 4 digits to auto-submit once" Class="d-block mb-2" />
+                <OtpField @bind-Value="_autoSubmitModel.Code" Length="4" AutoSubmit="true" BindValueEvent="oninput"
+                          id="otp-demo-autosubmit" aria-label="Auto-submit verification code" />
+                <p id="otp-demo-autosubmit-status" class="small mt-2 mb-0" role="status">
+                    Auto-submit count: @_autoSubmitCount (last code: @(_lastAutoSubmittedCode ?? "none"))
+                </p>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Disabled &amp; EditForm validation</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Disabled OTP field" Class="d-block mb-2" />
+            <OtpField Value="@("0192")" Length="4" disabled id="otp-demo-disabled" aria-label="Disabled verification code" />
+
+            <EditForm Model="_validationModel" OnValidSubmit="HandleValidSubmit" class="mt-4">
+                <DataAnnotationsValidator />
+                <Label Text="Required 6-digit code" Class="d-block mb-2" Required="LabelRequiredState.Required" />
+                <OtpField @bind-Value="_validationModel.Code" Length="6" BindValueEvent="oninput"
+                          id="otp-demo-validation"
+                          aria-label="Required 6-digit code"
+                          aria-describedby="otp-demo-validation-error" />
+                <ValidationMessage For="@(() => _validationModel.Code)" id="otp-demo-validation-error" />
+                <div class="mt-3 d-flex align-items-center gap-3">
+                    <button id="otp-demo-validate-btn" type="submit" class="bui-button primary">Validate</button>
+                    <span class="small" role="status">@_validationStatus</span>
+                </div>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Dynamic length updates</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex gap-2 mb-3">
+                <button type="button" class="bui-button" @onclick="@(() => _dynamicLength = 4)">4 digits</button>
+                <button type="button" class="bui-button" @onclick="@(() => _dynamicLength = 6)">6 digits</button>
+                <button type="button" class="bui-button" @onclick="@(() => _dynamicLength = 8)">8 digits</button>
+            </div>
+            <OtpField @bind-Value="_dynamicCode" Length="@_dynamicLength" BindValueEvent="oninput"
+                      id="otp-demo-dynamic" aria-label="Dynamic length verification code" />
+            <p class="small mt-2 mb-0">Current length: @_dynamicLength · Value: <code>@(_dynamicCode ?? "(null)")</code></p>
+        </section>
+
+        <h2 class="h4 mt-5">Persian RTL host &amp; Persian/Arabic-Indic digit normalization</h2>
+        <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa">
+            <Label Text="کد تأیید پیامکی (ورود یا چسباندن ارقام فارسی ۰-۹ و عربی ٠-٩)" Class="d-block mb-2" />
+            <OtpField @bind-Value="_persianCode" Length="6" BindValueEvent="oninput" id="otp-demo-rtl" />
+            <p class="text-secondary small mt-2 mb-0">
+                چیدمان خانه‌ها برای خوانایی عدد از چپ به راست باقی می‌ماند و ارقام فارسی/عربی به 0–9 استاندارد تبدیل می‌شوند. مقدار: <code dir="ltr">@(_persianCode ?? "(empty)")</code>
+            </p>
+        </section>
+
+        <h2 class="h4 mt-5">Narrow viewport preview (320px container)</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <div style="width: 320px; max-width: 100%; border: 1px dashed var(--colorNeutralStroke1); padding: 12px; box-sizing: border-box;">
+                <p class="small text-secondary mb-2">6-digit inside 320px:</p>
+                <OtpField Value="@("048291")" Length="6" id="otp-demo-320-6" aria-label="Narrow 6-digit code" />
+                <p class="small text-secondary mt-3 mb-2">8-digit inside 320px:</p>
+                <OtpField Value="@("48151623")" Length="8" id="otp-demo-320-8" aria-label="Narrow 8-digit code" />
+            </div>
+        </section>
+
+        <h2 class="h4 mt-5">Keyboard &amp; paste reference</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <ul class="small mb-0">
+                <li>Type ASCII (<code>0–9</code>), Persian (<code>۰–۹</code>), or Arabic-Indic (<code>٠–٩</code>) digits; focus advances automatically.</li>
+                <li>Paste mixed strings (e.g. <code>۰۹-٤٢ 81</code>) into any cell to normalize and distribute digits in a single bound update.</li>
+                <li>Use <strong>ArrowLeft</strong>, <strong>ArrowRight</strong>, <strong>Home</strong>, <strong>End</strong>, <strong>Backspace</strong>, and <strong>Delete</strong> to navigate and edit.</li>
+                <li><strong>Inherited addons note:</strong> <code>StartAddon</code> and <code>EndAddon</code> are inherited from <code>BluentFieldComponentBase</code> but are intentionally not rendered visually by <code>OtpField</code>.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private string? _code4;
+    private string? _code6 = "048291";
+    private string? _code8 = "48151623";
+    private string? _codeMin;
+    private string? _pin = "0042";
+    private string? _persianCode;
+    private int _dynamicLength = 4;
+    private string? _dynamicCode = "0123";
+    private int _autoSubmitCount;
+    private string? _lastAutoSubmittedCode;
+    private string _validationStatus = "Submit to validate.";
+
+    private readonly AutoSubmitModel _autoSubmitModel = new();
+    private readonly ValidationModel _validationModel = new();
+
+    private void HandleAutoSubmit()
+    {
+        _autoSubmitCount++;
+        _lastAutoSubmittedCode = _autoSubmitModel.Code;
+    }
+
+    private void HandleValidSubmit()
+    {
+        _validationStatus = $"Validated code: {_validationModel.Code}";
+    }
+
+    private sealed class AutoSubmitModel
+    {
+        public string? Code { get; set; }
+    }
+
+    private sealed class ValidationModel
+    {
+        [Required(ErrorMessage = "Enter the 6-digit verification code.")]
+        [StringLength(6, MinimumLength = 6, ErrorMessage = "Verification code must be 6 digits.")]
+        public string? Code { get; set; }
+    }
+}

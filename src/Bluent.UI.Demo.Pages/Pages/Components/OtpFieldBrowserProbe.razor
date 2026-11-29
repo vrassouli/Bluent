@@ -1,0 +1,151 @@
+@page "/compatibility/otpfield-probe"
+@layout Bluent.UI.Demo.Pages.Layout.EmptyLayout
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>OtpField browser probe</PageTitle>
+<main id="otpfield-browser-probe" class="p-5">
+    <h1>OtpField browser probe</h1>
+
+    <section class="mb-4">
+        <Label Text="Interactive 4-digit OTP" Class="d-block mb-1" />
+        <OtpField Value="@_basicValue"
+                  ValueChanged="OnBasicValueChanged"
+                  ValueExpression="@(() => _basicValue)"
+                  BindValueEvent="oninput"
+                  Length="4"
+                  id="otp-probe-basic"
+                  aria-label="Basic verification code" />
+        <output id="otp-probe-basic-value">@_basicValue</output>
+        <output id="otp-probe-basic-events">@_basicEventCount</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Pre-populated AutoSubmit (must not submit on init)" Class="d-block mb-1" />
+        <EditForm Model="_prepopulatedModel" OnValidSubmit="OnPrepopulatedSubmit">
+            <OtpField @bind-Value="_prepopulatedModel.Code"
+                      Length="4"
+                      AutoSubmit="true"
+                      BindValueEvent="oninput"
+                      id="otp-probe-prepop"
+                      aria-label="Prepopulated code" />
+            <output id="otp-probe-prepop-submits">@_prepopSubmitCount</output>
+        </EditForm>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="User-driven AutoSubmit" Class="d-block mb-1" />
+        <EditForm Model="_autoModel" OnValidSubmit="OnAutoSubmit">
+            <OtpField @bind-Value="_autoModel.Code"
+                      Length="4"
+                      AutoSubmit="true"
+                      BindValueEvent="oninput"
+                      id="otp-probe-autosubmit"
+                      aria-label="Auto submit code" />
+            <output id="otp-probe-autosubmit-count">@_autoSubmitCount</output>
+            <output id="otp-probe-autosubmit-value">@_lastAutoCode</output>
+        </EditForm>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Dynamic length" Class="d-block mb-1" />
+        <button id="otp-probe-grow-btn" type="button" @onclick="@(() => _dynamicLength = 6)">Grow to 6</button>
+        <OtpField @bind-Value="_dynamicValue"
+                  Length="@_dynamicLength"
+                  BindValueEvent="oninput"
+                  id="otp-probe-dynamic"
+                  aria-label="Dynamic OTP" />
+        <output id="otp-probe-dynamic-value">@_dynamicValue</output>
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Mount/Unmount disposal check" Class="d-block mb-1" />
+        <button id="otp-probe-toggle-btn" type="button" @onclick="@(() => _showDisposable = !_showDisposable)">Toggle</button>
+        @if (_showDisposable)
+        {
+            <OtpField @bind-Value="_disposableValue" Length="4" BindValueEvent="oninput" id="otp-probe-disposable" aria-label="Disposable OTP" />
+        }
+    </section>
+
+    <section class="mb-4">
+        <Label Text="Disabled &amp; validation" Class="d-block mb-1" />
+        <OtpField Value="@("0429")" Length="4" disabled id="otp-probe-disabled" aria-label="Disabled OTP" />
+        <EditForm Model="_validationModel">
+            <DataAnnotationsValidator />
+            <OtpField @bind-Value="_validationModel.Code"
+                      Length="4"
+                      BindValueEvent="oninput"
+                      id="otp-probe-validation"
+                      aria-label="Validated OTP"
+                      aria-describedby="otp-probe-validation-error" />
+            <ValidationMessage For="@(() => _validationModel.Code)" id="otp-probe-validation-error" />
+            <button id="otp-probe-validate-submit" type="submit">Validate</button>
+        </EditForm>
+    </section>
+
+    <section class="mb-4" dir="rtl" lang="fa">
+        <Label Text="کد تأیید" Class="d-block mb-1" />
+        <OtpField @bind-Value="_rtlValue" Length="6" BindValueEvent="oninput" id="otp-probe-rtl" />
+        <output id="otp-probe-rtl-value">@_rtlValue</output>
+    </section>
+
+    <section class="mb-4" id="otp-probe-narrow" style="width: 320px; padding: 16px; box-sizing: border-box;">
+        <OtpField Value="@("048291")" Length="6" id="otp-probe-narrow-6" aria-label="Narrow 6" />
+        <OtpField Value="@("48151623")" Length="8" id="otp-probe-narrow-8" aria-label="Narrow 8" />
+    </section>
+
+    <span id="otpfield-probe-ready" hidden data-ready="@(_interactiveReady ? "true" : "false")"></span>
+</main>
+
+@code {
+    private string? _basicValue;
+    private int _basicEventCount;
+    private readonly CodeModel _prepopulatedModel = new() { Code = "0123" };
+    private int _prepopSubmitCount;
+    private readonly CodeModel _autoModel = new();
+    private int _autoSubmitCount;
+    private string? _lastAutoCode;
+    private int _dynamicLength = 4;
+    private string? _dynamicValue;
+    private bool _showDisposable = true;
+    private string? _disposableValue;
+    private readonly ValidatedModel _validationModel = new();
+    private string? _rtlValue;
+    private bool _interactiveReady;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+    }
+
+    private void OnBasicValueChanged(string? value)
+    {
+        _basicValue = value;
+        _basicEventCount++;
+    }
+
+    private void OnPrepopulatedSubmit() => _prepopSubmitCount++;
+
+    private void OnAutoSubmit()
+    {
+        _autoSubmitCount++;
+        _lastAutoCode = _autoModel.Code;
+    }
+
+    private sealed class CodeModel
+    {
+        public string? Code { get; set; }
+    }
+
+    private sealed class ValidatedModel
+    {
+        [Required(ErrorMessage = "Code is required.")]
+        [StringLength(4, MinimumLength = 4, ErrorMessage = "Enter 4 digits.")]
+        public string? Code { get; set; }
+    }
+}

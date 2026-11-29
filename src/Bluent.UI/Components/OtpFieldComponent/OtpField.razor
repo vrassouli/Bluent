@@ -1,36 +1,50 @@
 @namespace Bluent.UI.Components
 @inherits BluentFieldComponentBase<string?>
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <div id="@($"otp{Id}")"
-         class="otp @Class"
+@{
+    var effectiveLength = EffectiveLength;
+    var digits = Digits;
+    var isDisabled = IsOtpDisabled;
+    var isInvalid = IsFieldInvalid;
+}
+
+<div @attributes="GetWrapperAttributes()" id="@Id" class="@GetOtpFieldComponentClass()" style="@Style">
+    <div id="@HostId"
+         class="otp"
          data-otp
-         data-otp-id="@($"otp{Id}")"
-         data-otp-hidden="hidden@(Id)"
-         data-otp-length="@Length"
-         data-otp-blazor-event="@BindValueEvent"
-         data-otp-auto-submit="@AutoSubmit.ToString().ToLower()"
+         data-otp-managed="blazor"
+         data-otp-id="@HostId"
+         data-otp-hidden="@HiddenInputId"
+         data-otp-length="@effectiveLength"
+         data-otp-blazor-event="@EffectiveBindValueEvent"
+         data-otp-auto-submit="@AutoSubmit.ToString().ToLowerInvariant()"
          role="group"
-         aria-label="Verification code">
-        @for (var i = 0; i < Math.Max(1, Length); i++)
+         aria-label="@GetGroupAriaLabel()"
+         aria-labelledby="@GetGroupAriaLabelledBy()"
+         aria-describedby="@GetAriaDescribedBy()"
+         aria-invalid="@(isInvalid ? "true" : null)">
+        @for (var i = 0; i < effectiveLength; i++)
         {
             <div class="otp-cell">
                 <input type="@(Password ? "password" : "text")"
                        class="otp-cell-input"
                        inputmode="numeric"
                        autocomplete="one-time-code"
-                       pattern="\d*"
+                       pattern="[0-9\u06F0-\u06F9\u0660-\u0669]*"
                        maxlength="1"
-                       value="@(i < Digits.Length ? Digits[i] : string.Empty)"
-                       aria-label="Digit @(i + 1) of @Length"
-                       data-idx="@i"/>
+                       disabled="@isDisabled"
+                       value="@(i < digits.Length ? digits[i] : string.Empty)"
+                       aria-label="@GetDigitAriaLabel(i, effectiveLength)"
+                       aria-invalid="@(isInvalid ? "true" : null)"
+                       data-idx="@i" />
             </div>
         }
     </div>
     <input type="hidden"
-           @ref=Element
-           id="hidden@(Id)"
+           @ref="Element"
+           id="@HiddenInputId"
            name="@NameAttributeValue"
-           @bind-value="CurrentValueAsString" 
-           @bind-value:event="@BindValueEvent"/>
+           disabled="@isDisabled"
+           @bind-value="CurrentValueAsString"
+           @bind-value:event="@EffectiveBindValueEvent" />
 </div>

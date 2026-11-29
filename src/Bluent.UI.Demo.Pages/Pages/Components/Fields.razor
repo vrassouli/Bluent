@@ -270,15 +270,22 @@
 
         <h3>OTP Field</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <OtpField @bind-Value="_otpToken"/>
-            <pre>OTP: @_otpToken</pre>
+            <Label Text="4-digit verification code" Class="d-block mb-1" />
+            <OtpField @bind-Value="_otpToken" BindValueEvent="oninput" aria-label="4-digit verification code" />
+            <pre class="mt-2">OTP: @_otpToken</pre>
+
+            <Label Text="6-digit password-masked code" Class="d-block mb-1 mt-3" />
+            <OtpField @bind-Value="_otpPin" Length="6" Password="true" BindValueEvent="oninput" aria-label="6-digit masked code" />
+            <p class="small text-secondary mt-2 mb-0">
+                See the full interactive <a href="components/otp-fields">OtpField showcase</a> for AutoSubmit, dynamic lengths, validation, Persian/Arabic-Indic digit normalization, RTL, and 320px responsive examples.
+            </p>
         </section>
 
     </div>
 </div>
 
 @code {
-    [Display(Name = "Example text field")] private string? _otpToken;
+    [Display(Name = "Verification code")] private string? _otpToken; private string? _otpPin;
 
     [Display(Name = "Example text field")] private string? _textField;
     [Display(Name = "Digit only Text")] private string? _digitOnlyText;

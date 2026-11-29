@@ -1,0 +1,128 @@
+{
+  "browser": "Chrome",
+  "renderMode": "InteractiveServer",
+  "route": "/compatibility/otpfield-server",
+  "timestamp": "2026-11-29T06:26:22.030Z",
+  "passed": 19,
+  "total": 19,
+  "failures": [],
+  "errors": [],
+  "networkFailures": [],
+  "checks": [
+    {
+      "name": "initial_render_no_synthetic_events",
+      "passed": true,
+      "details": "0"
+    },
+    {
+      "name": "prepopulated_autosubmit_does_not_fire_on_init",
+      "passed": true,
+      "details": "0"
+    },
+    {
+      "name": "typing_preserves_leading_zero_and_advances",
+      "passed": true,
+      "details": "0482"
+    },
+    {
+      "name": "typing_dispatches_one_event_per_digit",
+      "passed": true,
+      "details": "4"
+    },
+    {
+      "name": "keyboard_home_focuses_first_cell",
+      "passed": true,
+      "details": "0"
+    },
+    {
+      "name": "keyboard_end_focuses_last_cell",
+      "passed": true,
+      "details": "3"
+    },
+    {
+      "name": "keyboard_arrow_left_moves_previous",
+      "passed": true,
+      "details": "2"
+    },
+    {
+      "name": "keyboard_arrow_right_moves_next",
+      "passed": true,
+      "details": "3"
+    },
+    {
+      "name": "backspace_non_empty_single_event",
+      "passed": true,
+      "details": "5"
+    },
+    {
+      "name": "backspace_empty_clears_previous_and_focuses",
+      "passed": true,
+      "details": {
+        "idx": "2",
+        "events": "6"
+      }
+    },
+    {
+      "name": "paste_normalizes_persian_arabic_indic_single_event",
+      "passed": true,
+      "details": {
+        "value": "0942",
+        "events": "7",
+        "expectedEvents": 7
+      }
+    },
+    {
+      "name": "autosubmit_fires_once_on_user_completion",
+      "passed": true,
+      "details": {
+        "count": "1",
+        "value": "1234"
+      }
+    },
+    {
+      "name": "dynamic_length_syncs_new_cells",
+      "passed": true,
+      "details": "123479"
+    },
+    {
+      "name": "disposal_and_remount_clean",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "disabled_forwarded_to_all_cell_inputs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "validation_sets_invalid_class_and_aria_invalid",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "rtl_persian_arabic_digit_typing",
+      "passed": true,
+      "details": "053"
+    },
+    {
+      "name": "reduced_motion_and_forced_colors_media_applied",
+      "passed": true,
+      "details": {
+        "transitionDuration": "0s",
+        "borderStyle": "solid"
+      }
+    },
+    {
+      "name": "narrow_320px_no_horizontal_overflow_6_and_8_digits",
+      "passed": true,
+      "details": {
+        "cWidth": 320,
+        "cScroll": 320,
+        "r6Scroll": 284,
+        "r6Client": 284,
+        "r8Scroll": 288,
+        "r8Client": 288
+      }
+    }
+  ]
+}
