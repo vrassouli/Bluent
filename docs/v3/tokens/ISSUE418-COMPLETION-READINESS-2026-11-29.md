@@ -1,13 +1,13 @@
 # Issue #418 — Foundation Completion & Closure-Readiness Record (2026-11-29)
 
-> **Status: AI REVIEWED · READY FOR MAINTAINER SIGN-OFF & MERGE INTO `bluent-v3` (unreleased).**
+> **Record purpose:** consolidated engineering completion evidence for Issue #418 and PR [#575](https://github.com/vrassouli/Bluent/pull/575). The record distinguishes automated evidence from human/native-OS acceptance; GitHub remains the source of truth for the live PR and issue lifecycle.
 > This record consolidates the finalized D1–D5 contracts, Penpot design reconciliation, automatable verification evidence, zero-regression confirmation for Components 01–14 (`#428–#441`), and the explicit transfer of remaining non-automatable human/native OS gates to `#427`, `#457`, and `#459`. No stable `Dev`, `main`, or `2.x` branch, NuGet package publication, or deployment is touched.
 
 - **Issue:** [#418 — `[v3/Foundation] Create Fluent 2 design language, token schema and themes`](https://github.com/vrassouli/Bluent/issues/418)
 - **Parent Epic:** [#416 — Bluent v3 — Fluent by Design](https://github.com/vrassouli/Bluent/issues/416)
 - **Prior merged PR:** [#500](https://github.com/vrassouli/Bluent/pull/500) (merged into `bluent-v3` at `284fd1e7c712caf629865c5102c0ce8d9007ed63`)
 - **Follow-up completion branch:** `v3/issue-418-completion` (based directly on `origin/bluent-v3` at `a7bbeaf554de4fc6bc3435fe53388d0a0ab329c3`)
-- **GitHub Project #5 Status:** `Review` (awaiting independent maintainer sign-off and merge; not `Done`)
+- **Workflow at handoff (2026-11-29):** `Review`; move to `Done` only after PR #575 is approved and merged into `bluent-v3`.
 
 ---
 
@@ -63,7 +63,7 @@
 
 ## 2. Authoritative Penpot Reconciliation (`Bluent v3 Design System`)
 
-- **Working file:** `Bluent v3 Design System` — File ID `b64f6665-c9ab-80b5-8008-c4ac99d9d000` (verified at revision **927**; active themes restored to `Light · Draft` + `default / light`).
+- **Working file:** `Bluent v3 Design System` — File ID `b64f6665-c9ab-80b5-8008-c4ac99d9d000` (live-verified at revision **928** on 2026-11-29; active themes observed as `Light · Draft` + `default / light`).
 - **Upstream read-only reference:** `Microsoft Fluent 2 Web (Community)` — File ID `b64f6665-c9ab-80b5-8008-c3cd9685a0a0` (untouched).
 - **Live TokenSet audit (`scripts/quality/penpot_v3_issue418_token_schema_audit.js`):** **1,285/1,285 assertions PASS**, `0` failures across both Mode themes and all `20` Brand×Mode preview themes.
 - **Reconciled & PNG-inspected pages/boards (all marked `AI REVIEWED · READY FOR SIGN-OFF` — delegated technical review, not independent human sign-off):**
@@ -85,7 +85,7 @@
 
 ---
 
-## 4. Verification Matrix Executed on Dev01 (2026-11-29)
+## 4. Verification Matrix — local evidence and exact-head GitHub CI (2026-11-29)
 
 | Suite / Command | Result | Scope / Notes |
 |---|---|---|
@@ -100,7 +100,11 @@
 | `audit_v3_token_preview_contrast.py` & `audit_v3_validation_text_contrast.py` | **PASS** | 360 token contrast checks + 60/60 neutral validation pairs (min `5.2036:1`). |
 | `check_v3_docs_contract.py` / `check_v3_skill_contract.py` / `check_markdown_links.py` | **PASS** | 0 findings / 6/6 reviewed files / 0 broken links. |
 | Real-browser Popover + D5 `Accessibility.getFullAXTree` matrix (`probe_v3_popover_runtime.mjs`) | **PASS** | **Chrome/WASM 83/83**, **Edge/WASM 83/83**, **Chrome/Published InteractiveServer 83/83**, **Edge/Published InteractiveServer 83/83** (**332/332 total**, 0 failures, 0 JS exceptions, owned browser cleanup `remaining=0`). |
-| Safari / WebKit check | **Delegated to CI** | Local `MacBook` MCP returned `401 Unauthorized`; native Safari.app was not executed locally. Automated WebKit coverage runs via GitHub Actions `v3-webkit-portal-lab.yml` (Playwright WebKit). |
+| Native Safari.app / VoiceOver | **Not run locally** | Local MacBook MCP returned `401 Unauthorized`; no native Safari.app or VoiceOver speech session is claimed. |
+
+### Exact-head GitHub Actions
+
+All **10/10** workflow runs associated with commit `7c5ed216f02bf6968908aad1a3e654dd831b8a04` completed successfully, including Token Contract, Documentation Contract, Skill Routing Contract, Local Package Boundary, Baseline Quality Gate, Interaction Source Contract, WebKit Portal Lab, Firefox Portal Lab, Component Lab Pilot, and Real Compatibility Browsers. The Real Compatibility Browsers workflow completed **30/30 jobs successfully**. This is hosted CI evidence for that exact SHA; it does not replace native OS or spoken assistive-technology testing.
 
 ---
 
