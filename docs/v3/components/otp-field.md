@@ -1,6 +1,6 @@
 # OtpField (Bluent v3 — task-branch record, #441)
 
-> **Review-ready v3 task-branch record — unreleased.** Tracked under [#441](https://github.com/vrassouli/Bluent/issues/441) on branch `v3/issue-441-otpfield` targeting `bluent-v3`. Existing 2.x consumers should continue to rely on the shipped package until v3 is formally released.
+> **Completed and merged into `bluent-v3` — unreleased.** [Issue #441](https://github.com/vrassouli/Bluent/issues/441) is closed and GitHub Project #5 Status is **Done**. [PR #572](https://github.com/vrassouli/Bluent/pull/572) squash-merged at `573d424fdda909f652525128f38ab88555430ae7`. Existing 2.x consumers should continue to rely on the shipped package until v3 is formally released.
 
 ## Purpose & Fluent 2 crosswalk
 
@@ -76,3 +76,4 @@ Package: `Bluent.UI`. Requires standard Bluent services (`builder.Services.AddBl
 - **Native Windows UI Automation smoke check:** With Narrator launched, inspected the complete 119-node UI Automation tree for the live probe. The OTP group and each digit textbox exposed accessible names (for example, `Basic verification code` and `Digit 1 of 4` through `Digit 4 of 4`); disabled OTP cell inputs were reported as disabled. This verifies the exposed UIA structure and state, **not spoken Narrator output**.
 - Retained JSON reports and desktop showcase PNGs under `docs/v3/quality/evidence/BLUENT-OTPFIELD-*-2026-11-29/`.
 - **Still unverified:** Actual spoken screen-reader output (Narrator speech was not captured or listened to; NVDA and VoiceOver were not tested) and native OS clipboard/autofill integration. Browser paste coverage uses a synthetic `ClipboardEvent`; it does not claim native clipboard acceptance.
+- **Final exact-head hosted CI:** 13/13 workflows succeeded with zero failures, including Real Compatibility Browsers 30/30, Real Browser Lab 4/4, Component Lab 4/4, Interaction Source 5/5, Button Runtime 1/1 and Baseline Quality Gate 2/2. Final reviewed source head: `bb0785f88599f9c9aab8fbcdbfe96b962bb82568`.
