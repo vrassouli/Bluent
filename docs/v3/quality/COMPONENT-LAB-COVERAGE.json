@@ -821,7 +821,65 @@
         "Chrome/Server Dev01: 2026-10-19 real published InteractiveServer 213/213 PASS for rendering, initial bound ranges, copyable Razor, 320px RTL layout and queue; RangeSlider pointer binding deliberately NOT asserted",
         "Edge/Server Dev01: 2026-10-19 real published InteractiveServer 213/213 PASS for rendering, initial bound ranges, copyable Razor, 320px RTL layout and queue; RangeSlider pointer binding deliberately NOT asserted"
       ],
-      "remaining": "Source-backed RangeSlider ValueRange<int> and ValueRange<decimal> two-thumb rendering and WASM CDP pointer ValueChanged verified. InteractiveServer pointer ValueChanged deliberately UNVERIFIED because sibling Slider #442 failed server pointer activation. Also precision in mixed ScreenX vs getBoundingClientRect() coordinates, handle collision/crossing, keyboard, ARIA role/value, RTL drag policy, native OS AT and full Penpot Fluent2 parity remain #443 product acceptance scope."
+      "remaining": "The Component Lab route itself still demonstrates only the five listed properties and remains representative_only. Issue #443 now has separate task-specific 14/14 Renderer evidence and a 84/84 Chrome/Edge × WebAssembly/production-published InteractiveServer matrix covering pointer click/drag, stable non-crossing thumbs, keyboard/ARIA, RTL/vertical, disabled state, target sizing (including the custom 36px thumb), Chromium accessibility tree, browser-emulated Forced Colors and 360px reflow. This separate evidence does not mark the Lab specimen exhaustive or accepted and does not update the 66-family Component Lab queue. Native Windows High Contrast, spoken screen-reader output and touch assistive technology remain unverified.",
+      "taskEvidence": {
+        "issue": 443,
+        "taskBranch": "v3/issue-443-range-slider",
+        "status": "dedicated_component_matrix_passed_pending_pr_acceptance",
+        "canonicalReference": "docs/v3/components/range-slider.md",
+        "reviewRecord": "docs/v3/quality/evidence/RANGESLIDER-REVIEW-2026-11-30.md",
+        "design": {
+          "platform": "Penpot",
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "07c521b9-e441-80bd-8008-c4ad87df93c3",
+          "boards": [
+            "deabb4f4-bae0-800e-8008-d5588803df4e",
+            "34bb0146-5016-80a7-8009-0620fd1d3e78"
+          ]
+        },
+        "focusedRenderer": {
+          "testClass": "RangeSliderRenderSemanticsTests",
+          "passed": 14,
+          "failed": 0
+        },
+        "browserMatrix": [
+          {
+            "browser": "Chrome",
+            "version": "158.0.8127.88",
+            "renderMode": "WebAssembly",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Chrome-WebAssembly-2026-11-30T09-10-15-163Z.json"
+          },
+          {
+            "browser": "Edge",
+            "version": "158.0.4370.45",
+            "renderMode": "WebAssembly",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Edge-WebAssembly-2026-11-30T09-10-48-399Z.json"
+          },
+          {
+            "browser": "Chrome",
+            "version": "158.0.8127.88",
+            "renderMode": "Production-published InteractiveServer",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Chrome-InteractiveServer-2026-11-30T09-11-38-865Z.json"
+          },
+          {
+            "browser": "Edge",
+            "version": "158.0.4370.45",
+            "renderMode": "Production-published InteractiveServer",
+            "passed": 21,
+            "failed": 0,
+            "report": "BLUENT-RANGESLIDER-Edge-InteractiveServer-2026-11-30T09-12-06-074Z.json"
+          }
+        ],
+        "totalBrowserAssertionsPassed": 84,
+        "browserSignals": 0,
+        "scopeBoundary": "Task-specific RangeSlider acceptance evidence is separate from the Component Lab's own representative demo route. It does not change this family's representative_only classification, the Lab's acceptedFamilyCount, or the 66-family queue. Native Windows High Contrast, spoken Narrator/NVDA/VoiceOver and touch assistive technology remain unverified."
+      }
     },
     {
       "id": "file",

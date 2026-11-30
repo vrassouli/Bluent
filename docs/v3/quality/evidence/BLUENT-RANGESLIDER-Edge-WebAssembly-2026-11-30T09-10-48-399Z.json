@@ -1,0 +1,1969 @@
+{
+  "issue": 443,
+  "branch": "v3/issue-443-range-slider",
+  "browser": "Edge",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:65324/components/sliders",
+  "timestamp": "2026-11-30T09:10:55.196Z",
+  "checks": [
+    {
+      "name": "showcase renders five RangeSlider examples with ten independent slider roles",
+      "pass": true,
+      "detail": {
+        "price": {
+          "classes": "bui-range-slider ",
+          "lower": {
+            "min": "0",
+            "max": "800",
+            "now": "200",
+            "text": null,
+            "label": "Price range, Minimum price",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 427.40625,
+              "y": 1446.5,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "upper": {
+            "min": "200",
+            "max": "1000",
+            "now": "800",
+            "text": null,
+            "label": "Price range, Maximum price",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 561.875,
+              "y": 1446.5,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "output": "200 – 800",
+          "rootBounds": {
+            "x": 305,
+            "y": 1446.5,
+            "width": 410,
+            "height": 32,
+            "right": 715
+          },
+          "rail": {
+            "x": 398.59375,
+            "y": 1460.5,
+            "width": 224.109375,
+            "height": 4
+          },
+          "control": {
+            "x": 388.59375,
+            "y": 1446.5,
+            "width": 244.109375,
+            "height": 32
+          },
+          "direction": "ltr"
+        },
+        "decimal": {
+          "classes": "bui-range-slider ",
+          "lower": {
+            "min": "0",
+            "max": "90",
+            "now": "10",
+            "text": "10",
+            "label": "Playback selection, From",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 446.484375,
+              "y": 1611.25,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "upper": {
+            "min": "10",
+            "max": "100",
+            "now": "90",
+            "text": "90",
+            "label": "Playback selection, To",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 602.734375,
+              "y": 1611.25,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "output": "10 – 90",
+          "rootBounds": {
+            "x": 305,
+            "y": 1611.25,
+            "width": 410,
+            "height": 32,
+            "right": 715
+          },
+          "rail": {
+            "x": 442.953125,
+            "y": 1625.25,
+            "width": 195.3125,
+            "height": 4
+          },
+          "control": {
+            "x": 432.953125,
+            "y": 1611.25,
+            "width": 215.3125,
+            "height": 32
+          },
+          "direction": "ltr"
+        },
+        "vertical": {
+          "classes": "bui-range-slider small vertical ",
+          "lower": {
+            "min": "0",
+            "max": "75",
+            "now": "25",
+            "text": null,
+            "label": "Temperature range, Minimum value",
+            "orientation": "vertical",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 352.140625,
+              "y": 1912,
+              "width": 24,
+              "height": 24
+            }
+          },
+          "upper": {
+            "min": "25",
+            "max": "100",
+            "now": "75",
+            "text": null,
+            "label": "Temperature range, Maximum value",
+            "orientation": "vertical",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 352.140625,
+              "y": 1840,
+              "width": 24,
+              "height": 24
+            }
+          },
+          "output": "25 – 75",
+          "rootBounds": {
+            "x": 305,
+            "y": 1776,
+            "width": 118.296875,
+            "height": 232,
+            "right": 423.296875
+          },
+          "rail": {
+            "x": 362.140625,
+            "y": 1816,
+            "width": 4,
+            "height": 144
+          },
+          "control": {
+            "x": 352.140625,
+            "y": 1808,
+            "width": 24,
+            "height": 160
+          },
+          "direction": "ltr"
+        },
+        "disabled": {
+          "classes": "bui-range-slider disabled ",
+          "lower": {
+            "min": "0",
+            "max": "80",
+            "now": "20",
+            "text": null,
+            "label": "Locked range, Minimum value",
+            "orientation": "horizontal",
+            "disabled": "true",
+            "tabIndex": -1,
+            "bounds": {
+              "x": 441.125,
+              "y": 2261.5,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "upper": {
+            "min": "20",
+            "max": "100",
+            "now": "80",
+            "text": null,
+            "label": "Locked range, Maximum value",
+            "orientation": "horizontal",
+            "disabled": "true",
+            "tabIndex": -1,
+            "bounds": {
+              "x": 576.96875,
+              "y": 2261.5,
+              "width": 32,
+              "height": 32
+            }
+          },
+          "output": "20 – 80",
+          "rootBounds": {
+            "x": 305,
+            "y": 2261.5,
+            "width": 410,
+            "height": 32,
+            "right": 715
+          },
+          "rail": {
+            "x": 411.84375,
+            "y": 2275.5,
+            "width": 226.421875,
+            "height": 4
+          },
+          "control": {
+            "x": 401.84375,
+            "y": 2261.5,
+            "width": 246.421875,
+            "height": 32
+          },
+          "direction": "ltr"
+        },
+        "custom": {
+          "classes": "bui-range-slider ",
+          "lower": {
+            "min": "0",
+            "max": "70",
+            "now": "30",
+            "text": null,
+            "label": "Large thumb range, Lower endpoint",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 488.390625,
+              "y": 2092.75,
+              "width": 36,
+              "height": 36
+            }
+          },
+          "upper": {
+            "min": "30",
+            "max": "100",
+            "now": "70",
+            "text": null,
+            "label": "Large thumb range, Upper endpoint",
+            "orientation": "horizontal",
+            "disabled": "false",
+            "tabIndex": 0,
+            "bounds": {
+              "x": 559.171875,
+              "y": 2092.75,
+              "width": 36,
+              "height": 36
+            }
+          },
+          "output": "30 – 70",
+          "rootBounds": {
+            "x": 305,
+            "y": 2092.75,
+            "width": 410,
+            "height": 36,
+            "right": 715
+          },
+          "rail": {
+            "x": 453.3125,
+            "y": 2108.75,
+            "width": 176.953125,
+            "height": 4
+          },
+          "control": {
+            "x": 435.3125,
+            "y": 2092.75,
+            "width": 212.953125,
+            "height": 36
+          },
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "lower and upper thumbs expose stable names and dependent ARIA bounds",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "800",
+          "now": "200",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 427.40625,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "200",
+          "max": "1000",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "200 – 800",
+        "rootBounds": {
+          "x": 305,
+          "y": 1446.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 1460.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 1446.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "both thumbs have distinct 32px minimum interaction targets",
+      "pass": true,
+      "detail": {
+        "lower": {
+          "x": 427.40625,
+          "y": 1446.5,
+          "width": 32,
+          "height": 32
+        },
+        "upper": {
+          "x": 561.875,
+          "y": 1446.5,
+          "width": 32,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "vertical compact example uses vertical semantics and 24px targets",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider small vertical ",
+        "lower": {
+          "min": "0",
+          "max": "75",
+          "now": "25",
+          "text": null,
+          "label": "Temperature range, Minimum value",
+          "orientation": "vertical",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 352.140625,
+            "y": 1912,
+            "width": 24,
+            "height": 24
+          }
+        },
+        "upper": {
+          "min": "25",
+          "max": "100",
+          "now": "75",
+          "text": null,
+          "label": "Temperature range, Maximum value",
+          "orientation": "vertical",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 352.140625,
+            "y": 1840,
+            "width": 24,
+            "height": 24
+          }
+        },
+        "output": "25 – 75",
+        "rootBounds": {
+          "x": 305,
+          "y": 1776,
+          "width": 118.296875,
+          "height": 232,
+          "right": 423.296875
+        },
+        "rail": {
+          "x": 362.140625,
+          "y": 1816,
+          "width": 4,
+          "height": 144
+        },
+        "control": {
+          "x": 352.140625,
+          "y": 1808,
+          "width": 24,
+          "height": 160
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "disabled range removes both thumbs from Tab order",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider disabled ",
+        "lower": {
+          "min": "0",
+          "max": "80",
+          "now": "20",
+          "text": null,
+          "label": "Locked range, Minimum value",
+          "orientation": "horizontal",
+          "disabled": "true",
+          "tabIndex": -1,
+          "bounds": {
+            "x": 441.125,
+            "y": 2261.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "20",
+          "max": "100",
+          "now": "80",
+          "text": null,
+          "label": "Locked range, Maximum value",
+          "orientation": "horizontal",
+          "disabled": "true",
+          "tabIndex": -1,
+          "bounds": {
+            "x": 576.96875,
+            "y": 2261.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "20 – 80",
+        "rootBounds": {
+          "x": 305,
+          "y": 2261.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 411.84375,
+          "y": 2275.5,
+          "width": 226.421875,
+          "height": 4
+        },
+        "control": {
+          "x": 401.84375,
+          "y": 2261.5,
+          "width": 246.421875,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "custom ThumbSize expands both endpoint interaction targets to at least 36px",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "70",
+          "now": "30",
+          "text": null,
+          "label": "Large thumb range, Lower endpoint",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 488.390625,
+            "y": 2092.75,
+            "width": 36,
+            "height": 36
+          }
+        },
+        "upper": {
+          "min": "30",
+          "max": "100",
+          "now": "70",
+          "text": null,
+          "label": "Large thumb range, Upper endpoint",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 559.171875,
+            "y": 2092.75,
+            "width": 36,
+            "height": 36
+          }
+        },
+        "output": "30 – 70",
+        "rootBounds": {
+          "x": 305,
+          "y": 2092.75,
+          "width": 410,
+          "height": 36,
+          "right": 715
+        },
+        "rail": {
+          "x": 453.3125,
+          "y": 2108.75,
+          "width": 176.953125,
+          "height": 4
+        },
+        "control": {
+          "x": 435.3125,
+          "y": 2092.75,
+          "width": 212.953125,
+          "height": 36
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "lower thumb ArrowRight advances by configured Step",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "800",
+          "now": "210",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 429.65625,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "210",
+          "max": "1000",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "210 – 800",
+        "rootBounds": {
+          "x": 305,
+          "y": 1446.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 1460.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 1446.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "lower thumb End clamps to upper endpoint and allows equality",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "800",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "800",
+          "max": "1000",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "800 – 800",
+        "rootBounds": {
+          "x": 305,
+          "y": 1446.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 1460.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 1446.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "upper thumb PageUp advances ten configured steps",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "900",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "800",
+          "max": "1000",
+          "now": "900",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 584.28125,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "800 – 900",
+        "rootBounds": {
+          "x": 305,
+          "y": 1446.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 1460.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 1446.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "upper thumb Home clamps to lower endpoint",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "800",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "800",
+          "max": "1000",
+          "now": "800",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 561.875,
+            "y": 1446.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "800 – 800",
+        "rootBounds": {
+          "x": 305,
+          "y": 1446.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 1460.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 1446.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "track pointer selects the nearest upper thumb and maps client coordinates",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "750",
+          "now": "0",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 382.59375,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "0",
+          "max": "1000",
+          "now": "750",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 562.34375,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "0 – 750",
+        "rootBounds": {
+          "x": 305,
+          "y": 224.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 238.5,
+          "width": 239.671875,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 224.5,
+          "width": 259.671875,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "dragging the lower thumb clamps at the upper thumb without swapping identity",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "750",
+          "now": "750",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 550.671875,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "750",
+          "max": "1000",
+          "now": "750",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 550.671875,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "750 – 750",
+        "rootBounds": {
+          "x": 305,
+          "y": 224.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 398.59375,
+          "y": 238.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 388.59375,
+          "y": 224.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "decimal range keyboard uses decimal Step without floating point drift",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "90",
+          "now": "10.5",
+          "text": "10.5",
+          "label": "Playback selection, From",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 446.234375,
+            "y": 389.25,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "10.5",
+          "max": "100",
+          "now": "90",
+          "text": "90",
+          "label": "Playback selection, To",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 592.21875,
+            "y": 389.25,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "10.5 – 90",
+        "rootBounds": {
+          "x": 305,
+          "y": 389.25,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 442.953125,
+          "y": 403.25,
+          "width": 183.640625,
+          "height": 4
+        },
+        "control": {
+          "x": 432.953125,
+          "y": 389.25,
+          "width": 203.640625,
+          "height": 32
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "horizontal RTL reverses physical ArrowLeft while preserving lower identity",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider ",
+        "lower": {
+          "min": "0",
+          "max": "750",
+          "now": "750",
+          "text": null,
+          "label": "Price range, Minimum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 437.3125,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "upper": {
+          "min": "750",
+          "max": "1000",
+          "now": "750",
+          "text": null,
+          "label": "Price range, Maximum price",
+          "orientation": "horizontal",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 437.3125,
+            "y": 224.5,
+            "width": 32,
+            "height": 32
+          }
+        },
+        "output": "750 – 750",
+        "rootBounds": {
+          "x": 305,
+          "y": 224.5,
+          "width": 410,
+          "height": 32,
+          "right": 715
+        },
+        "rail": {
+          "x": 397.296875,
+          "y": 238.5,
+          "width": 224.109375,
+          "height": 4
+        },
+        "control": {
+          "x": 387.296875,
+          "y": 224.5,
+          "width": 244.109375,
+          "height": 32
+        },
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "vertical ArrowUp increases the lower endpoint",
+      "pass": true,
+      "detail": {
+        "classes": "bui-range-slider small vertical ",
+        "lower": {
+          "min": "0",
+          "max": "75",
+          "now": "26",
+          "text": null,
+          "label": "Temperature range, Minimum value",
+          "orientation": "vertical",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 352.140625,
+            "y": 688.546875,
+            "width": 24,
+            "height": 24
+          }
+        },
+        "upper": {
+          "min": "26",
+          "max": "100",
+          "now": "75",
+          "text": null,
+          "label": "Temperature range, Maximum value",
+          "orientation": "vertical",
+          "disabled": "false",
+          "tabIndex": 0,
+          "bounds": {
+            "x": 352.140625,
+            "y": 618,
+            "width": 24,
+            "height": 24
+          }
+        },
+        "output": "26 – 75",
+        "rootBounds": {
+          "x": 305,
+          "y": 554,
+          "width": 118.296875,
+          "height": 232,
+          "right": 423.296875
+        },
+        "rail": {
+          "x": 362.140625,
+          "y": 594,
+          "width": 4,
+          "height": 144
+        },
+        "control": {
+          "x": 352.140625,
+          "y": 586,
+          "width": 24,
+          "height": 160
+        },
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "Forced Colors provides visible rail, selected segment and thumb outline",
+      "pass": true,
+      "detail": {
+        "media": true,
+        "rail": "rgb(255, 255, 255)",
+        "fill": "rgb(26, 235, 255)",
+        "thumbBorder": "rgb(255, 255, 255)",
+        "thumbBg": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "Dark theme keeps a resolved track and selected range",
+      "pass": true,
+      "detail": {
+        "theme": "dark",
+        "foreground": "rgb(255, 255, 255)",
+        "rail": "rgb(173, 173, 173)",
+        "fill": "rgb(79, 130, 200)"
+      }
+    },
+    {
+      "name": "360px viewport has no RangeSlider horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 360,
+        "documentWidth": 360,
+        "left": 26,
+        "right": 334,
+        "parentRight": 350
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes separate named lower and upper slider nodes",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Price range, Minimum price",
+          "value": 750
+        },
+        {
+          "name": "Price range, Maximum price",
+          "value": 750
+        },
+        {
+          "name": "Playback selection, From",
+          "value": 10.5
+        },
+        {
+          "name": "Playback selection, To",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "name": "RangeSlider keyboard module is served as a static web asset",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "type": "text/javascript"
+      }
+    },
+    {
+      "name": "no uncaught browser console/runtime/network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "signals": [],
+  "initial": {
+    "price": {
+      "classes": "bui-range-slider ",
+      "lower": {
+        "min": "0",
+        "max": "800",
+        "now": "200",
+        "text": null,
+        "label": "Price range, Minimum price",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 427.40625,
+          "y": 1446.5,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "upper": {
+        "min": "200",
+        "max": "1000",
+        "now": "800",
+        "text": null,
+        "label": "Price range, Maximum price",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 561.875,
+          "y": 1446.5,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "output": "200 – 800",
+      "rootBounds": {
+        "x": 305,
+        "y": 1446.5,
+        "width": 410,
+        "height": 32,
+        "right": 715
+      },
+      "rail": {
+        "x": 398.59375,
+        "y": 1460.5,
+        "width": 224.109375,
+        "height": 4
+      },
+      "control": {
+        "x": 388.59375,
+        "y": 1446.5,
+        "width": 244.109375,
+        "height": 32
+      },
+      "direction": "ltr"
+    },
+    "decimal": {
+      "classes": "bui-range-slider ",
+      "lower": {
+        "min": "0",
+        "max": "90",
+        "now": "10",
+        "text": "10",
+        "label": "Playback selection, From",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 446.484375,
+          "y": 1611.25,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "upper": {
+        "min": "10",
+        "max": "100",
+        "now": "90",
+        "text": "90",
+        "label": "Playback selection, To",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 602.734375,
+          "y": 1611.25,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "output": "10 – 90",
+      "rootBounds": {
+        "x": 305,
+        "y": 1611.25,
+        "width": 410,
+        "height": 32,
+        "right": 715
+      },
+      "rail": {
+        "x": 442.953125,
+        "y": 1625.25,
+        "width": 195.3125,
+        "height": 4
+      },
+      "control": {
+        "x": 432.953125,
+        "y": 1611.25,
+        "width": 215.3125,
+        "height": 32
+      },
+      "direction": "ltr"
+    },
+    "vertical": {
+      "classes": "bui-range-slider small vertical ",
+      "lower": {
+        "min": "0",
+        "max": "75",
+        "now": "25",
+        "text": null,
+        "label": "Temperature range, Minimum value",
+        "orientation": "vertical",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 352.140625,
+          "y": 1912,
+          "width": 24,
+          "height": 24
+        }
+      },
+      "upper": {
+        "min": "25",
+        "max": "100",
+        "now": "75",
+        "text": null,
+        "label": "Temperature range, Maximum value",
+        "orientation": "vertical",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 352.140625,
+          "y": 1840,
+          "width": 24,
+          "height": 24
+        }
+      },
+      "output": "25 – 75",
+      "rootBounds": {
+        "x": 305,
+        "y": 1776,
+        "width": 118.296875,
+        "height": 232,
+        "right": 423.296875
+      },
+      "rail": {
+        "x": 362.140625,
+        "y": 1816,
+        "width": 4,
+        "height": 144
+      },
+      "control": {
+        "x": 352.140625,
+        "y": 1808,
+        "width": 24,
+        "height": 160
+      },
+      "direction": "ltr"
+    },
+    "disabled": {
+      "classes": "bui-range-slider disabled ",
+      "lower": {
+        "min": "0",
+        "max": "80",
+        "now": "20",
+        "text": null,
+        "label": "Locked range, Minimum value",
+        "orientation": "horizontal",
+        "disabled": "true",
+        "tabIndex": -1,
+        "bounds": {
+          "x": 441.125,
+          "y": 2261.5,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "upper": {
+        "min": "20",
+        "max": "100",
+        "now": "80",
+        "text": null,
+        "label": "Locked range, Maximum value",
+        "orientation": "horizontal",
+        "disabled": "true",
+        "tabIndex": -1,
+        "bounds": {
+          "x": 576.96875,
+          "y": 2261.5,
+          "width": 32,
+          "height": 32
+        }
+      },
+      "output": "20 – 80",
+      "rootBounds": {
+        "x": 305,
+        "y": 2261.5,
+        "width": 410,
+        "height": 32,
+        "right": 715
+      },
+      "rail": {
+        "x": 411.84375,
+        "y": 2275.5,
+        "width": 226.421875,
+        "height": 4
+      },
+      "control": {
+        "x": 401.84375,
+        "y": 2261.5,
+        "width": 246.421875,
+        "height": 32
+      },
+      "direction": "ltr"
+    },
+    "custom": {
+      "classes": "bui-range-slider ",
+      "lower": {
+        "min": "0",
+        "max": "70",
+        "now": "30",
+        "text": null,
+        "label": "Large thumb range, Lower endpoint",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 488.390625,
+          "y": 2092.75,
+          "width": 36,
+          "height": 36
+        }
+      },
+      "upper": {
+        "min": "30",
+        "max": "100",
+        "now": "70",
+        "text": null,
+        "label": "Large thumb range, Upper endpoint",
+        "orientation": "horizontal",
+        "disabled": "false",
+        "tabIndex": 0,
+        "bounds": {
+          "x": 559.171875,
+          "y": 2092.75,
+          "width": 36,
+          "height": 36
+        }
+      },
+      "output": "30 – 70",
+      "rootBounds": {
+        "x": 305,
+        "y": 2092.75,
+        "width": 410,
+        "height": 36,
+        "right": 715
+      },
+      "rail": {
+        "x": 453.3125,
+        "y": 2108.75,
+        "width": 176.953125,
+        "height": 4
+      },
+      "control": {
+        "x": 435.3125,
+        "y": 2092.75,
+        "width": 212.953125,
+        "height": 36
+      },
+      "direction": "ltr"
+    }
+  },
+  "afterLower": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "800",
+      "now": "210",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 429.65625,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "210",
+      "max": "1000",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "210 – 800",
+    "rootBounds": {
+      "x": 305,
+      "y": 1446.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 1460.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 1446.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "equal": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "800",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "800",
+      "max": "1000",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "800 – 800",
+    "rootBounds": {
+      "x": 305,
+      "y": 1446.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 1460.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 1446.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "pageUp": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "900",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "800",
+      "max": "1000",
+      "now": "900",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 584.28125,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "800 – 900",
+    "rootBounds": {
+      "x": 305,
+      "y": 1446.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 1460.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 1446.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "homeUpper": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "800",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "800",
+      "max": "1000",
+      "now": "800",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 561.875,
+        "y": 1446.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "800 – 800",
+    "rootBounds": {
+      "x": 305,
+      "y": 1446.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 1460.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 1446.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "afterTrack": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "750",
+      "now": "0",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 382.59375,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "0",
+      "max": "1000",
+      "now": "750",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 562.34375,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "0 – 750",
+    "rootBounds": {
+      "x": 305,
+      "y": 224.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 238.5,
+      "width": 239.671875,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 224.5,
+      "width": 259.671875,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "afterDrag": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "750",
+      "now": "750",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 550.671875,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "750",
+      "max": "1000",
+      "now": "750",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 550.671875,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "750 – 750",
+    "rootBounds": {
+      "x": 305,
+      "y": 224.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 398.59375,
+      "y": 238.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 388.59375,
+      "y": 224.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "decimalStep": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "90",
+      "now": "10.5",
+      "text": "10.5",
+      "label": "Playback selection, From",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 446.234375,
+        "y": 389.25,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "10.5",
+      "max": "100",
+      "now": "90",
+      "text": "90",
+      "label": "Playback selection, To",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 592.21875,
+        "y": 389.25,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "10.5 – 90",
+    "rootBounds": {
+      "x": 305,
+      "y": 389.25,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 442.953125,
+      "y": 403.25,
+      "width": 183.640625,
+      "height": 4
+    },
+    "control": {
+      "x": 432.953125,
+      "y": 389.25,
+      "width": 203.640625,
+      "height": 32
+    },
+    "direction": "ltr"
+  },
+  "rtl": {
+    "classes": "bui-range-slider ",
+    "lower": {
+      "min": "0",
+      "max": "750",
+      "now": "750",
+      "text": null,
+      "label": "Price range, Minimum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 437.3125,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "upper": {
+      "min": "750",
+      "max": "1000",
+      "now": "750",
+      "text": null,
+      "label": "Price range, Maximum price",
+      "orientation": "horizontal",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 437.3125,
+        "y": 224.5,
+        "width": 32,
+        "height": 32
+      }
+    },
+    "output": "750 – 750",
+    "rootBounds": {
+      "x": 305,
+      "y": 224.5,
+      "width": 410,
+      "height": 32,
+      "right": 715
+    },
+    "rail": {
+      "x": 397.296875,
+      "y": 238.5,
+      "width": 224.109375,
+      "height": 4
+    },
+    "control": {
+      "x": 387.296875,
+      "y": 224.5,
+      "width": 244.109375,
+      "height": 32
+    },
+    "direction": "rtl"
+  },
+  "verticalUp": {
+    "classes": "bui-range-slider small vertical ",
+    "lower": {
+      "min": "0",
+      "max": "75",
+      "now": "26",
+      "text": null,
+      "label": "Temperature range, Minimum value",
+      "orientation": "vertical",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 352.140625,
+        "y": 688.546875,
+        "width": 24,
+        "height": 24
+      }
+    },
+    "upper": {
+      "min": "26",
+      "max": "100",
+      "now": "75",
+      "text": null,
+      "label": "Temperature range, Maximum value",
+      "orientation": "vertical",
+      "disabled": "false",
+      "tabIndex": 0,
+      "bounds": {
+        "x": 352.140625,
+        "y": 618,
+        "width": 24,
+        "height": 24
+      }
+    },
+    "output": "26 – 75",
+    "rootBounds": {
+      "x": 305,
+      "y": 554,
+      "width": 118.296875,
+      "height": 232,
+      "right": 423.296875
+    },
+    "rail": {
+      "x": 362.140625,
+      "y": 594,
+      "width": 4,
+      "height": 144
+    },
+    "control": {
+      "x": 352.140625,
+      "y": 586,
+      "width": 24,
+      "height": 160
+    },
+    "direction": "ltr"
+  },
+  "forced": {
+    "media": true,
+    "rail": "rgb(255, 255, 255)",
+    "fill": "rgb(26, 235, 255)",
+    "thumbBorder": "rgb(255, 255, 255)",
+    "thumbBg": "rgb(0, 0, 0)"
+  },
+  "dark": {
+    "theme": "dark",
+    "foreground": "rgb(255, 255, 255)",
+    "rail": "rgb(173, 173, 173)",
+    "fill": "rgb(79, 130, 200)"
+  },
+  "responsive": {
+    "viewport": 360,
+    "documentWidth": 360,
+    "left": 26,
+    "right": 334,
+    "parentRight": 350
+  },
+  "accessibilitySliderCount": 4
+}

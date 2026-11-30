@@ -180,3 +180,14 @@ The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/com
 - [v3 Chrome browser real Bluent consumer CSS compatibility probe](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/scripts/quality/probe_v3_consumer_css_overrides.py): actual compiled theme/components CSS and unlayered/layered/important/variable override behavior; seven browser checks; representative only.
 - [v3 Release-published SSR/Production static asset smoke](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/scripts/quality/probe_v3_ssr_publish.ps1): local published DLL is launched from output directory, then HTML/CSS/JS HTTP200, MIME and nonempty bodies are checked; clean temp teardown.
 - [v3 CSS architecture audit and initial experiment](https://github.com/vrassouli/Bluent/blob/v3/issue-417-css-architecture/docs/v3/architecture/css-architecture-audit.md): source-only inventory and browser evidence for issue #417; the ADR was accepted and merged to bluent-v3; experiment-only CSS remains not a public product API.
+
+## Unreleased Bluent v3 development
+
+The following pages describe an isolated, unreleased integration line. They are not consumer API documentation for the current stable 2.x NuGet packages.
+
+- [Bluent v3 canonical index](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/README.md)
+- [RangeSlider v3 component record (#443)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/range-slider.md)
+- [RangeSlider design/API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RANGESLIDER-DESIGN-AND-API-CONTRACT.md)
+- [RangeSlider implementation Skill](https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-rangeslider/SKILL.md)
+
+RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValue>; the existing 2.x reference remains authoritative for released consumers.
