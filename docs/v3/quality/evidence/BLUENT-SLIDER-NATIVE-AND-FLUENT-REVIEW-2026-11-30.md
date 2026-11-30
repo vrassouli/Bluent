@@ -6,7 +6,7 @@ Implementation source head tested: `ea4184ea8328c9cd61732c6047677af215651082`
 Task branch: `v3/issue-442-slider` → `bluent-v3`
 Published test route: `http://127.0.0.1:53342/compatibility/sliders-server`
 
-This evidence supplements the dedicated 92/92 Chrome/Edge × WebAssembly/production-published InteractiveServer Slider matrix. It does not change product source code or claim independent human sign-off.
+This evidence supplements the dedicated 104/104 Chrome/Edge × WebAssembly/production-published InteractiveServer Slider matrix. It does not change product source code or claim independent human sign-off.
 
 ## 1. Native Windows Contrast Themes
 
@@ -71,10 +71,10 @@ The differences concentrate around the track/thumb rendering and product styling
 Authoritative editable design source:
 
 - Penpot file `Bluent v3 Design System`: `b64f6665-c9ab-80b5-8008-c4ac99d9d000`
-- Page `03 · Quality & migration`: `07c521b9-e441-80bd-8008-c4ad87df93c3`
-- Slider board: `deabb4f4-bae0-800e-8008-d55884e4ac27`
+- Page `65 · Slider · Fluent design decision & contract`: `8067d431-800c-8049-8009-0528027ab60a`
+- Slider board: `8067d431-800c-8049-8009-052802a74cad`
 
-The board was exported and inspected. It remains explicitly `REVIEW DRAFT` and identifies its contents as an agent-executed delegated design review, not independent human approval. No status or approval label was changed.
+The board was re-exported after replacing its stale text nodes and the final image was inspected. It remains explicitly `REVIEW DRAFT` and identifies its contents as an agent-executed delegated design review, not independent human approval. Its visible chip now reads DELEGATED REVIEW · SIGN-OFF PENDING; no DESIGN APPROVED or acceptance status was assigned.
 
 Independent PR reviews were requested from repository collaborators `farhamnikfar` and `kianradmanesh` on PR #577 on 2026-11-30. At the time of this checkpoint no review had been submitted. Their design/API parity review and acceptance therefore remain pending; the requests are not approvals.
 
@@ -87,3 +87,11 @@ Independent PR reviews were requested from repository collaborators `farhamnikfa
 - RangeSlider (#443), global token/foundation acceptance (#418), and the representative-only Component Lab Slider pilot remain separate scopes.
 
 No merge, release, stable package publication, `Dev`/`main` change or 2.x asset change was performed in this checkpoint.
+
+## 6. Updated design and source verification — 2026-11-30
+
+The Penpot board export was rechecked after replacing the existing text nodes with new, styled text shapes (the connected Penpot Text.characters field is read-only). The exported board visibly reflects the implemented custom DOM, source-backed API, supported states, and pointer-target dimensions. The last exported board image is not represented as independent acceptance: its status remains REVIEW DRAFT / DELEGATED REVIEW · SIGN-OFF PENDING.
+
+The updated source browser matrix is 104/104 (26 checks in each of Chrome/Edge × WebAssembly/production-published InteractiveServer). It includes the 32px Medium / 24px Small pointer-target checks and the Audio balance description in the Chromium accessibility tree. Release full-solution build: 0 warnings / 0 errors; full solution tests: 326/326.
+
+The remaining native Edge UIA/Narrator HelpText limitation and untested NVDA/VoiceOver remain explicit acceptance boundaries.

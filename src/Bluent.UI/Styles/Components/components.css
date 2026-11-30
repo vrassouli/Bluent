@@ -4007,7 +4007,7 @@
   align-items: center;
   flex: 1 1 auto;
   min-width: 48px;
-  height: var(--thumb-size);
+  height: var(--hit-target-size);
   padding-inline: calc(var(--thumb-size) / 2);
   touch-action: pan-y;
   cursor: pointer;
@@ -4070,9 +4070,11 @@
 }
 .bui-slider:not(.small) {
   --thumb-size: 20px;
+  --hit-target-size: max(32px, var(--thumb-size));
 }
 .bui-slider.small {
   --thumb-size: 16px;
+  --hit-target-size: max(24px, var(--thumb-size));
 }
 .bui-slider.vertical {
   flex-direction: column;
@@ -4083,9 +4085,9 @@
   align-self: center;
   display: flex;
   flex-direction: column;
-  width: var(--thumb-size);
+  width: var(--hit-target-size);
   height: 160px;
-  min-width: var(--thumb-size);
+  min-width: var(--hit-target-size);
   padding-inline: 0;
   padding-block: calc(var(--thumb-size) / 2);
   touch-action: pan-x;

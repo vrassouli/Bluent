@@ -5,9 +5,9 @@
 ## Design provenance
 
 - Product-owned Penpot file: **Bluent v3 Design System**, b64f6665-c9ab-80b5-8008-c4ac99d9d000
-- Page: 03 · Quality & migration, 07c521b9-e441-80bd-8008-c4ad87df93c3
-- Slider board: deabb4f4-bae0-800e-8008-d55884e4ac27
-- Board title: #442 · Slider design · AI REVIEWED · DELEGATED DECISIONS
+- Page: 65 · Slider · Fluent design decision & contract · #442, 8067d431-800c-8049-8009-0528027ab60a
+- Slider board: 8067d431-800c-8049-8009-052802a74cad
+- Board title: #442 · Slider · source-backed API, states, sizes & orientations · AI REVIEWED
 - Related upstream reference: Fluent 2 Slider usage guidance; pinned @fluentui/web-components@3.1.3 fluent-slider and fluent-slider-label; related Fluent UI React Slider API.
 - The pinned Web Components version contains no separate RangeSlider. Bluent RangeSlider remains separately scoped to #443.
 
@@ -17,9 +17,9 @@
 | --- | --- |
 | Root | Bluent component root; receives Id, Class, Style and unmatched caller attributes. |
 | Label | Optional visible label, associated with the focusable slider thumb. If omitted, caller supplies aria-label or aria-labelledby. |
-| Track/rail | Shows the full Min–Max interval with a solid semantic fallback in Forced Colors. |
+| Pointer target | The .control owns pointer geometry; 32px minimum height for Medium and 24px minimum width for vertical Small. A larger custom ThumbSize expands the target. |
 | Selected segment | Tracks normalized current progress and respects horizontal RTL or vertical orientation. |
-| Thumb | The single focusable role=slider target; receives range/current-value ARIA. |
+| Thumb | The 20px Medium / 16px Small (or explicit ThumbSize) focusable .thumb[role=slider]; receives range/current-value ARIA. |
 | Current value | Optional visible output (ShowValue) and optional spoken text (ValueText). |
 | Size | Medium (20px thumb) or Small (16px thumb); explicit ThumbSize overrides the preset. |
 | Orientation | Horizontal (default) or Vertical; vertical Max is at the top. |
@@ -41,7 +41,7 @@ Keep the existing source-backed typed contract Min, Max, Value, ValueChanged and
 - Orientation: shared Orientation enum, default Horizontal.
 - Size: SliderSize enum, default Medium.
 
-The common Bluent component base continues to supply inherited Id, Class, Style, unmatched attributes and base lifecycle/disposal. The component is not InputBase<TValue> and does not claim EditContext/form-name integration.
+The rendered control is a custom .bui-slider > .control > .rail/.fill + .thumb[role=slider] structure, not a native input type=range or hidden form field. The .control is the actual pointer target. The common Bluent component base continues to supply inherited Id, Class, Style, unmatched attributes and base lifecycle/disposal. The component is not InputBase<TValue> and does not claim ValueExpression, EditContext validation, BindValueEvent or native form-name integration.
 
 ## Behavior decisions
 
@@ -88,12 +88,12 @@ This is not DOM or API identity with Fluent React/Web Components. The following 
 - Do not consume draft #418 token aliases from this component.
 - Do not infer native Windows Contrast Themes or screen-reader acceptance from Chromium media emulation/AX tree results.
 - Do not infer pixel-perfect Fluent parity from the captured PNGs; no approved pixel-diff baseline exists.
-- Treat this Penpot update as delegated task-specific review. Its board label AI REVIEWED is not independent maintainer approval for global foundations or release.
+- Treat this Penpot update as delegated task-specific design/API reconciliation. Its board label AI REVIEWED is not independent maintainer approval; independent PR/design reviews are still pending.
 - Keep this task isolated to bluent-v3; no Dev, main, stable 2.x or NuGet publication.
 
 ## Browser evidence
 
-Current source matrix: Chrome/Edge × WebAssembly/InteractiveServer, **23 checks each / 92 total**. Reports and screenshots: docs/v3/quality/evidence/BLUENT-SLIDER-*. Exact commands:
+Current source matrix: Chrome/Edge × WebAssembly/production-published InteractiveServer, **26 checks per cell / 104 total**. This includes 32px Medium and 24px Small pointer-target assertions and Chromium AX description resolution for Audio balance. Reports and screenshots: docs/v3/quality/evidence/BLUENT-SLIDER-*. Exact commands:
 
     pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_slider.ps1 -Mode WebAssembly -Browser Chrome
     pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_slider.ps1 -Mode Server -Browser Chrome

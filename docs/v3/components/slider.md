@@ -13,7 +13,7 @@
 - Published InteractiveServer fixture: /compatibility/sliders-server
 - Focused renderer tests: tests/RegexSampleGeneratorTest/SliderRenderSemanticsTests.cs
 - Browser runner/probe: scripts/quality/run_v3_slider.ps1, scripts/quality/probe_v3_slider.mjs
-- Design file: **Bluent v3 Design System**, Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000; page 03 · Quality & migration (07c521b9-e441-80bd-8008-c4ad87df93c3); Slider board (deabb4f4-bae0-800e-8008-d55884e4ac27).
+- Design file: **Bluent v3 Design System**, Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000; page 65 · Slider · Fluent design decision & contract (8067d431-800c-8049-8009-0528027ab60a); Slider board (8067d431-800c-8049-8009-052802a74cad).
 - Design/API decisions: [Slider design and API contract](../design/SLIDER-DESIGN-AND-API-CONTRACT.md)
 - Migration impact: [M29](../design/MIGRATION-IMPACT-LEDGER.md)
 - Task handoff: [Bluent v3 Slider Skill](../../../.agents/skills/bluent-v3-slider/SKILL.md)
@@ -162,7 +162,7 @@ The runnable showcase contains these examples plus decimal stepping, custom 28px
 
 ## Validation evidence
 
-Focused HtmlRenderer coverage is **9/9**, including exact `ulong.MaxValue` rendering, full-range `double` interpolation and `decimal` Step snapping across the complete signed decimal interval. The dedicated source-owning browser matrix on the current task source is **92/92**: Chrome/WebAssembly 23/23, Chrome/InteractiveServer 23/23, Edge/WebAssembly 23/23 and Edge/InteractiveServer 23/23. The matrix exercises the bound and unbound non-zero-Min cases, ARIA and accessibility-tree slider roles, pointer and keyboard updates, decimal Step snapping, RTL pointer/keyboard direction, vertical behavior, disabled focus behavior, browser-emulated Forced Colors, Dark theme, mobile viewport fit, static JS asset availability, and absence of unexpected browser console/runtime/application HTTP errors. Each cell retains a JSON report and three PNG captures (Forced Colors, Dark, and mobile Dark) under docs/v3/quality/evidence/BLUENT-SLIDER-*.
+Focused HtmlRenderer coverage is **9/9**, including exact `ulong.MaxValue` rendering, full-range `double` interpolation and `decimal` Step snapping across the complete signed decimal interval. The dedicated source-owning browser matrix on the current task source is **104/104**: Chrome/WebAssembly 26/26, Chrome/InteractiveServer 26/26, Edge/WebAssembly 26/26 and Edge/InteractiveServer 26/26. The matrix exercises the bound and unbound non-zero-Min cases, ARIA and accessibility-tree slider roles, pointer and keyboard updates, decimal Step snapping, RTL pointer/keyboard direction, vertical behavior, disabled focus behavior, browser-emulated Forced Colors, Dark theme, mobile viewport fit, static JS asset availability, and absence of unexpected browser console/runtime/application HTTP errors. Each cell retains a JSON report and three PNG captures (Forced Colors, Dark, and mobile Dark) under docs/v3/quality/evidence/BLUENT-SLIDER-*.
 
 The browser matrix also verifies a callback-only unbound slider across an event-only parent re-render (10 → 11 → 12); a newly supplied Value parameter still takes control. Parameter-presence tracking is read from each ParameterView, avoiding stale CLR defaults when optional generic values are omitted.
 
@@ -173,7 +173,7 @@ The Bluent.UI, Demo.Pages and production-published Demo.SSR Release builds have 
 - Native Windows 11 High Contrast Black and High Contrast White were exercised on the published InteractiveServer page; see [the native/Fluent acceptance checkpoint](../quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md). Browser Forced Colors emulation remains a separate test scope.
 - Native Narrator Speech Recap verified the core Slider name, current value, keyboard changes, vertical behavior and disabled state. The Audio balance visible helper linked with `aria-describedby` was not exposed as UIA HelpText or spoken in the tested Edge/Narrator combination. NVDA and VoiceOver were not tested; do not claim full screen-reader certification.
 - A pinned Fluent 3.1.3 card/track pixel comparison is now retained in the evidence directory. It quantifies visual differences and does **not** certify pixel parity or WCAG conformance.
-- The Penpot board remains REVIEW DRAFT and the task-specific design review is delegated/agent-executed, not independent human/third-party design sign-off. Independent reviews are requested on PR #577 and remain pending until reviewers submit them.
+- The Penpot board has been reconciled against the shipped DOM/API; its task-specific review is delegated/agent-executed, not independent human/third-party design sign-off. Independent reviews are requested on PR #577 and remain pending.
 - The #421 Component Lab entry remains representative_only; this standalone #442 matrix must not be interpreted as acceptance of all Lab scenarios or all v3 families.
 - Global #418 token/foundation acceptance and broader component acceptance under #421/#425 remain separate gates.
 - RangeSlider and its two-thumb keyboard/pointer/collision/RTL contract are issue #443, not #442.
