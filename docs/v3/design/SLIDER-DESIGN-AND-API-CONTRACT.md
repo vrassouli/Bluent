@@ -88,7 +88,7 @@ This is not DOM or API identity with Fluent React/Web Components. The following 
 - Do not consume draft #418 token aliases from this component.
 - Do not infer native Windows Contrast Themes or screen-reader acceptance from Chromium media emulation/AX tree results.
 - Do not infer pixel-perfect Fluent parity from the captured PNGs; no approved pixel-diff baseline exists.
-- Treat this Penpot update as delegated task-specific design/API reconciliation. Its board label AI REVIEWED is not independent maintainer approval; independent PR/design reviews are still pending.
+- Treat this Penpot update as delegated task-specific design/API reconciliation. Its board label AI REVIEWED · TASK ACCEPTED records the maintainer-delegated review for #442; it is not independent third-party certification or global #418 foundation approval.
 - Keep this task isolated to bluent-v3; no Dev, main, stable 2.x or NuGet publication.
 
 ## Browser evidence

@@ -1,11 +1,11 @@
 # Slider — v3 implementation record (#442)
 
-> **Task-branch implementation; unreleased.** This page describes the experimental implementation on the v3/issue-442-slider branch. The existing [2.x Slider reference](../../components/slider.md) remains authoritative for released packages. This is not a stable v3 NuGet API or an assertion of independent design, native OS accessibility, or Fluent pixel-parity approval.
+> **Merged into bluent-v3 via PR #577 on 2026-11-30; unreleased.** This page describes the v3 Slider implementation. The existing [2.x Slider reference](../../components/slider.md) remains authoritative for released packages. This is not a stable v3 NuGet API or an assertion of independent design, native OS accessibility, or Fluent pixel-parity approval.
 
 ## Source of truth
 
 - Issue: [#442 — Slider](https://github.com/vrassouli/Bluent/issues/442)
-- Task branch: v3/issue-442-slider; intended integration base: bluent-v3
+- Merge: PR #577; merge commit 0df020e526c8d16373f0bb6c72da03cc6c7febfd on bluent-v3
 - Implementation: src/Bluent.UI/Components/SliderComponent/Slider.razor and Slider.razor.cs
 - Styles: src/Bluent.UI/Styles/Components/_slider.scss; generated package stylesheet: src/Bluent.UI/wwwroot/bluent.ui.components.min.css
 - Browser interop: src/Bluent.UI.Scripts/src/DomHelper/DomHelper.ts; Slider keyboard listener: src/Bluent.UI/wwwroot/bluent.ui.slider.js
@@ -166,14 +166,14 @@ Focused HtmlRenderer coverage is **9/9**, including exact `ulong.MaxValue` rende
 
 The browser matrix also verifies a callback-only unbound slider across an event-only parent re-render (10 → 11 → 12); a newly supplied Value parameter still takes control. Parameter-presence tracking is read from each ParameterView, avoiding stale CLR defaults when optional generic values are omitted.
 
-The Bluent.UI, Demo.Pages and production-published Demo.SSR Release builds have been run with warnings as errors. Full-solution build/test, docs/skills contract checks and exact-head hosted CI must be recorded separately before review.
+The Bluent.UI, Demo.Pages and production-published Demo.SSR Release builds have been run with warnings as errors. Full Release solution build passed (0 warnings/errors), full solution tests passed (326/326), and all 13 exact-head hosted CI workflows passed on 7530eda2.
 
 ## Explicit evidence limits and remaining acceptance
 
 - Native Windows 11 High Contrast Black and High Contrast White were exercised on the published InteractiveServer page; see [the native/Fluent acceptance checkpoint](../quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md). Browser Forced Colors emulation remains a separate test scope.
 - Native Narrator Speech Recap verified the core Slider name, current value, keyboard changes, vertical behavior and disabled state. The Audio balance visible helper linked with `aria-describedby` was not exposed as UIA HelpText or spoken in the tested Edge/Narrator combination. NVDA and VoiceOver were not tested; do not claim full screen-reader certification.
 - A pinned Fluent 3.1.3 card/track pixel comparison is now retained in the evidence directory. It quantifies visual differences and does **not** certify pixel parity or WCAG conformance.
-- The Penpot board has been reconciled against the shipped DOM/API; its task-specific review is delegated/agent-executed, not independent human/third-party design sign-off. Independent reviews are requested on PR #577 and remain pending.
+- The Penpot board was reconciled against the shipped DOM/API and marked AI REVIEWED · TASK ACCEPTED after the maintainer delegated project review to the owner and ChatGPT. The task-scoped delegated review is complete; it is not third-party certification.
 - The #421 Component Lab entry remains representative_only; this standalone #442 matrix must not be interpreted as acceptance of all Lab scenarios or all v3 families.
 - Global #418 token/foundation acceptance and broader component acceptance under #421/#425 remain separate gates.
 - RangeSlider and its two-thumb keyboard/pointer/collision/RTL contract are issue #443, not #442.
