@@ -91,8 +91,8 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 802)
-        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 197)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 198)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -125,8 +125,44 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 802)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 197)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+
+    def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        key = "Bluent.UI::Bluent.UI.Components.RangeSlider`1"
+        range_slider = payload["Components"][key]
+        self.assertEqual(range_slider["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        self.assertEqual(range_slider["Properties"], {
+            "Min": "!0 | get=True set=True | ParameterAttribute",
+            "Max": "!0 | get=True set=True | ParameterAttribute",
+            "Value": "Bluent.UI.Components.ValueRange`1<!0> | get=True set=True | ParameterAttribute",
+            "ValueChanged": "Microsoft.AspNetCore.Components.EventCallback`1<Bluent.UI.Components.ValueRange`1<!0>> | get=True set=True | ParameterAttribute",
+            "ThumbSize": "System.Nullable`1<Int32> | get=True set=True | ParameterAttribute",
+            "Step": "!0 | get=True set=True | ParameterAttribute",
+            "Disabled": "Boolean | get=True set=True | ParameterAttribute",
+            "Label": "String | get=True set=True | ParameterAttribute",
+            "MinThumbLabel": "String | get=True set=True | ParameterAttribute",
+            "MaxThumbLabel": "String | get=True set=True | ParameterAttribute",
+            "MinValueText": "String | get=True set=True | ParameterAttribute",
+            "MaxValueText": "String | get=True set=True | ParameterAttribute",
+            "ShowValue": "Boolean | get=True set=True | ParameterAttribute",
+            "Orientation": "Bluent.UI.Components.Orientation | get=True set=True | ParameterAttribute",
+            "Size": "Bluent.UI.Components.SliderSize | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(range_slider["Methods"], [
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            "GetClasses():System.Collections.Generic.IEnumerable`1<String> | generic=0",
+            "OnPointerMove(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
+            "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
+            "SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView):System.Threading.Tasks.Task | generic=0",
+        ])
+        # #443 adds ten parameters and one explicit lifecycle cleanup override.
+        # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))

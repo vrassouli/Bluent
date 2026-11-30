@@ -2486,13 +2486,24 @@
       "BaseType": "Bluent.UI.Components.BluentUiComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "Disabled": "Boolean | get=True set=True | ParameterAttribute",
+        "Label": "String | get=True set=True | ParameterAttribute",
         "Max": "!0 | get=True set=True | ParameterAttribute",
+        "MaxThumbLabel": "String | get=True set=True | ParameterAttribute",
+        "MaxValueText": "String | get=True set=True | ParameterAttribute",
         "Min": "!0 | get=True set=True | ParameterAttribute",
+        "MinThumbLabel": "String | get=True set=True | ParameterAttribute",
+        "MinValueText": "String | get=True set=True | ParameterAttribute",
+        "Orientation": "Bluent.UI.Components.Orientation | get=True set=True | ParameterAttribute",
+        "ShowValue": "Boolean | get=True set=True | ParameterAttribute",
+        "Size": "Bluent.UI.Components.SliderSize | get=True set=True | ParameterAttribute",
+        "Step": "!0 | get=True set=True | ParameterAttribute",
         "ThumbSize": "System.Nullable`1<Int32> | get=True set=True | ParameterAttribute",
         "Value": "Bluent.UI.Components.ValueRange`1<!0> | get=True set=True | ParameterAttribute",
         "ValueChanged": "Microsoft.AspNetCore.Components.EventCallback`1<Bluent.UI.Components.ValueRange`1<!0>> | get=True set=True | ParameterAttribute"
       },
       "Methods": [
+        "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
         "GetClasses():System.Collections.Generic.IEnumerable`1<String> | generic=0",
         "OnPointerMove(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
         "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
@@ -2540,7 +2551,7 @@
     },
     "Bluent.UI::Bluent.UI.Components.Slider`1": {
       "Package": "Bluent.UI",
-      "Type": "Bluent.UI.Components.Slider\u00601",
+      "Type": "Bluent.UI.Components.Slider`1",
       "Classification": "public-candidate",
       "BaseType": "Bluent.UI.Components.BluentUiComponentBase",
       "IsAbstract": false,
@@ -2553,14 +2564,14 @@
         "ShowValue": "Boolean | get=True set=True | ParameterAttribute",
         "Size": "Bluent.UI.Components.SliderSize | get=True set=True | ParameterAttribute",
         "Step": "!0 | get=True set=True | ParameterAttribute",
-        "ThumbSize": "System.Nullable\u00601\u003CInt32\u003E | get=True set=True | ParameterAttribute",
+        "ThumbSize": "System.Nullable`1<Int32> | get=True set=True | ParameterAttribute",
         "Value": "!0 | get=True set=True | ParameterAttribute",
-        "ValueChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003C!0\u003E | get=True set=True | ParameterAttribute",
+        "ValueChanged": "Microsoft.AspNetCore.Components.EventCallback`1<!0> | get=True set=True | ParameterAttribute",
         "ValueText": "String | get=True set=True | ParameterAttribute"
       },
       "Methods": [
         "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
-        "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
+        "GetClasses():System.Collections.Generic.IEnumerable`1<String> | generic=0",
         "OnPointerMove(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
         "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
         "SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView):System.Threading.Tasks.Task | generic=0"

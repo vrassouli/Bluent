@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### RangeSlider (#443) — dual-thumb numeric interval
+
+- Preserve the ValueRange<TValue> model and existing Min/Max/Value/ValueChanged/ThumbSize signatures; add Step, orientation, size, disabled, endpoint labels/value text and optional visible output.
+- Implement stable lower/upper identities, non-crossing clamp-at-equality behavior, dependent per-thumb ARIA ranges, keyboard and pointer operation, RTL/vertical semantics, localized default endpoint names and explicit JS/pointer cleanup.
+- Add semantic token styling, Medium/Small hit-target minimums, browser-emulated Forced Colors and reduced-motion support, plus five interactive examples and a production-published InteractiveServer fixture.
+- Add canonical docs, task Skill, migration entry M30 and dedicated evidence. Native OS/screen-reader certification, EditContext/form validation support and broad Component Lab completion are not claimed.
+- No 2.x, Dev/main, stable v3 release, NuGet publication or deployment changes are part of #443.
+
 ### Slider (#442) — single-value control
 
 - Preserve the generic numeric Min, Max, Value, ValueChanged and ThumbSize API and add optional Step, Disabled, Label, ValueText, ShowValue, Orientation and Size.

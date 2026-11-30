@@ -2,13 +2,56 @@
 @inherits BluentUiComponentBase
 @typeparam TValue
 
-<div @attributes=AdditionalAttributes
+<div @attributes="AdditionalAttributes"
      id="@Id"
+     @ref="_rootElement"
      class="@GetComponentClass()"
      style="@GetStyle()"
-     @onpointerdown="OnPointerDown">
-    
-    <div class="rail"></div>
-    <div class="thumb min-thumb"></div>
-    <div class="thumb max-thumb"></div>
+     role="group"
+     aria-labelledby="@GroupLabelledBy">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <span class="slider-label" id="@LabelId">@Label</span>
+    }
+
+    <div class="rail" @onpointerdown="OnTrackPointerDown">
+        <div class="fill"></div>
+        <div class="thumb lower-thumb"
+             @ref="_lowerThumbElement"
+             role="slider"
+             tabindex="@(Disabled ? -1 : 0)"
+             aria-valuemin="@AriaLowerMin"
+             aria-valuemax="@AriaLowerMax"
+             aria-valuenow="@AriaLowerNow"
+             aria-valuetext="@MinValueText"
+             aria-orientation="@AriaOrientation"
+             aria-disabled="@Disabled.ToString().ToLowerInvariant()"
+             aria-label="@LowerAccessibleLabel"
+             aria-describedby="@AccessibleDescribedBy"
+             @onpointerdown="OnLowerPointerDown"
+             @onpointerdown:stopPropagation="true"
+             @onkeydown="OnLowerKeyDown"
+             @onkeydown:stopPropagation="true"></div>
+        <div class="thumb upper-thumb"
+             @ref="_upperThumbElement"
+             role="slider"
+             tabindex="@(Disabled ? -1 : 0)"
+             aria-valuemin="@AriaUpperMin"
+             aria-valuemax="@AriaUpperMax"
+             aria-valuenow="@AriaUpperNow"
+             aria-valuetext="@MaxValueText"
+             aria-orientation="@AriaOrientation"
+             aria-disabled="@Disabled.ToString().ToLowerInvariant()"
+             aria-label="@UpperAccessibleLabel"
+             aria-describedby="@AccessibleDescribedBy"
+             @onpointerdown="OnUpperPointerDown"
+             @onpointerdown:stopPropagation="true"
+             @onkeydown="OnUpperKeyDown"
+             @onkeydown:stopPropagation="true"></div>
+    </div>
+
+    @if (ShowValue)
+    {
+        <output class="value" aria-hidden="true">@LowerVisibleValue – @UpperVisibleValue</output>
+    }
 </div>

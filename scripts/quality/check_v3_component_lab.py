@@ -179,6 +179,20 @@ def check() -> int:
     assert set(data["families"][16]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "Min", "Max", "ThumbSize"
     }
+    range_task = data["families"][16]["taskEvidence"]
+    assert range_task["issue"] == 443
+    assert range_task["taskBranch"] == "v3/issue-443-range-slider"
+    assert range_task["status"] == "dedicated_component_matrix_passed_pending_pr_acceptance"
+    assert range_task["focusedRenderer"] == {"testClass": "RangeSliderRenderSemanticsTests", "passed": 14, "failed": 0}
+    assert range_task["totalBrowserAssertionsPassed"] == 84 and range_task["browserSignals"] == 0
+    assert {(x["browser"], x["renderMode"], x["passed"], x["failed"]) for x in range_task["browserMatrix"]} == {
+        ("Chrome", "WebAssembly", 21, 0),
+        ("Edge", "WebAssembly", 21, 0),
+        ("Chrome", "Production-published InteractiveServer", 21, 0),
+        ("Edge", "Production-published InteractiveServer", 21, 0),
+    }
+    assert data["families"][16]["classification"] == "representative_only"
+    assert data["status"] == "pilot_incomplete"
     range_source=(ROOT/"src/Bluent.UI/Components/RangeSliderComponent/RangeSlider.razor.cs").read_text(encoding="utf-8-sig")
     assert "public ValueRange<TValue>? Value" in range_source and "public int? ThumbSize" in range_source
     assert "public EventCallback<ValueRange<TValue>?> ValueChanged" in range_source

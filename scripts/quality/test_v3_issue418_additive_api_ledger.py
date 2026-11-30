@@ -55,9 +55,10 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         self.assertEqual(len(self.payload["SharedBaseContracts"]),8)
         property_count = sum(len(x["Properties"]) for x in types.values())
         # The current bluent-v3 base includes Label.InfoButtonAriaLabel, the
-        # reviewed #435 Switch migration, the #418 Dialog/Popover additions and
-        # the separately reviewed #442 Slider v3 API migration (+7 properties).
-        # The cumulative component snapshot is exactly 802.
+        # reviewed #435 Switch migration, the #418 Dialog/Popover additions,
+        # the #442 Slider v3 API migration (+7 properties), and the #443
+        # RangeSlider extension (+10 parameters and one lifecycle override).
+        # RangeSlider's additive task delta is also guarded independently below.
         label_properties = types["Bluent.UI::Bluent.UI.Components.Label"]["Properties"]
         base_label_signature = "String | get=True set=True | ParameterAttribute"
         self.assertEqual(label_properties["InfoButtonAriaLabel"], base_label_signature)
@@ -71,8 +72,23 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "LabelPosition": "Bluent.UI.Components.SwitchLabelPosition | get=True set=True | ParameterAttribute",
             "Required": "String | get=True set=True | ParameterAttribute",
         })
-        self.assertEqual(property_count, 802)
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()),197)
+        range_slider = types["Bluent.UI::Bluent.UI.Components.RangeSlider" + chr(96) + "1"]
+        self.assertEqual(len(range_slider["Properties"]), 15)
+        self.assertEqual(
+            set(range_slider["Properties"]),
+            {
+                "Min", "Max", "Value", "ValueChanged", "ThumbSize",
+                "Step", "Orientation", "Size", "Disabled", "Label",
+                "MinThumbLabel", "MaxThumbLabel", "MinValueText",
+                "MaxValueText", "ShowValue",
+            },
+        )
+        self.assertIn(
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            range_slider["Methods"],
+        )
+        self.assertEqual(property_count, 812)
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 198)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
