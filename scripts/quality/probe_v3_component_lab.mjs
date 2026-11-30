@@ -1060,13 +1060,13 @@ check('sixth TextField copyable Razor includes native states, transforms, addons
   JSON.stringify(sliderBefore.styles)===JSON.stringify(['20px','28px'])&&
   JSON.stringify(sliderBefore.values)===JSON.stringify(['Value: -15','Value: 4.0']),sliderBefore);
  if(renderMode==='WebAssembly') {
- const sliderIntPoint=await js("(()=>{const r=document.querySelector('#lab-slider-int>.rail').getBoundingClientRect();return {x:Math.round(r.left+r.width*.75),y:Math.round(r.top+r.height/2)}})()");
+ const sliderIntPoint=await js("(()=>{const rail=document.querySelector('#lab-slider-int .control > .rail');if(!rail)throw new Error('Slider integer control rail missing from current component DOM');const r=rail.getBoundingClientRect();return {x:Math.round(r.left+r.width*.75),y:Math.round(r.top+r.height/2)}})()");
  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:sliderIntPoint.x,y:sliderIntPoint.y,button:'left',clickCount:1});
  await wait(350); // real human-duration press permits InteractiveServer async pointerdown dispatch
  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:sliderIntPoint.x,y:sliderIntPoint.y,button:'left',clickCount:1});
  const sliderIntValue=await poll(()=>js("(()=>{const s=document.querySelector('.lab-slider-int-status')?.textContent?.trim();const v=Number(s?.replace('Value: ','')||'NaN');return Number.isFinite(v)&&v>=-50&&v<=50&&v!==-15})()"),12000);
  check('real CDP pointer activation changes generic integer Slider and invokes Blazor ValueChanged',sliderIntValue);
- const sliderDoublePoint=await js("(()=>{const r=document.querySelector('#lab-slider-double>.rail').getBoundingClientRect();return {x:Math.round(r.left+r.width*.20),y:Math.round(r.top+r.height/2)}})()");
+ const sliderDoublePoint=await js("(()=>{const rail=document.querySelector('#lab-slider-double .control > .rail');if(!rail)throw new Error('Slider double control rail missing from current component DOM');const r=rail.getBoundingClientRect();return {x:Math.round(r.left+r.width*.20),y:Math.round(r.top+r.height/2)}})()");
  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:sliderDoublePoint.x,y:sliderDoublePoint.y,button:'left',clickCount:1});
  await wait(350);
  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:sliderDoublePoint.x,y:sliderDoublePoint.y,button:'left',clickCount:1});
