@@ -1,0 +1,89 @@
+# Slider native accessibility and Fluent visual review checkpoint
+
+Date: 2026-11-30
+Repository: `vrassouli/Bluent`
+Implementation source head tested: `ea4184ea8328c9cd61732c6047677af215651082`
+Task branch: `v3/issue-442-slider` → `bluent-v3`
+Published test route: `http://127.0.0.1:53342/compatibility/sliders-server`
+
+This evidence supplements the dedicated 92/92 Chrome/Edge × WebAssembly/production-published InteractiveServer Slider matrix. It does not change product source code or claim independent human sign-off.
+
+## 1. Native Windows Contrast Themes
+
+Environment: Windows 11 Pro, build 28000; Microsoft Edge; the published Bluent InteractiveServer route above. The system High Contrast mode was enabled using the native Windows `SystemParametersInfoW(SPI_SETHIGHCONTRAST)` API, with `High Contrast Black` and then `High Contrast White`; the enabled state was read back from Windows after each change. This was native OS Contrast Themes, not CSS `forced-colors` emulation.
+
+Both screenshots were captured while the named system theme was active:
+
+- `BLUENT-SLIDER-NATIVE-HC-BLACK-2026-11-30.png`
+- `BLUENT-SLIDER-NATIVE-HC-WHITE-2026-11-30.png`
+
+Visual inspection: track, selected segment, thumb and keyboard-focus state remained distinguishable in both palettes. The disabled control remained visually distinct from enabled controls. This is a native visual check of this published page; it is not a complete contrast-ratio certification across all system colors, browsers, states or controls.
+
+The machine's initial High Contrast state was OFF (stored scheme `High Contrast Black`). After capture, High Contrast was restored to OFF and read back as OFF (`dwFlags=126`).
+
+## 2. Native Narrator speech
+
+Windows Narrator was started and its Speech Recap was inspected via the native UI Automation tree. The following utterances were observed in the actual Speech Recap while interacting with the published Slider page:
+
+| Action / target | Narrator Speech Recap |
+| --- | --- |
+| Focus Volume | `Volume, slider at 62 percent` |
+| ArrowRight on Volume | `63 percent` (rendered value changed from 62 to 63) |
+| Home on Volume | `0 percent` |
+| End on Volume | `100 percent` |
+| Focus vertical Zoom | `Zoom, slider at 100` |
+| ArrowDown on vertical Zoom | `95` (vertical value decreased) |
+| Focus disabled Locked setting | `Locked setting, slider at 35, disabled` |
+| ArrowRight on disabled Locked setting | no value change |
+| Focus Audio balance | `Audio balance, slider at 0` |
+
+Native UI Automation exposed the controls as Slider controls with their names, values and disabled state. The Audio balance helper sentence is visibly present in the DOM and linked through `aria-describedby="balance-help"`, but the Edge UI Automation `HelpText` property was empty and Narrator's Speech Recap did not announce that description, including after increasing Narrator's context verbosity and reading the focused item. This is recorded as a remaining assistive-technology interoperability gap; it is not concealed by the successful name/value announcements.
+
+Narrator was exercised on this Windows host only. NVDA and VoiceOver were not run. The evidence establishes a real Narrator speech path for core name/value/state/keyboard behavior, not full screen-reader certification.
+
+## 3. Pinned Fluent 3.1.3 visual comparison
+
+The comparison uses the exact upstream packages:
+
+- `@fluentui/web-components@3.1.3`
+- `@fluentui/tokens@1.0.0-alpha.24`, `webLightTheme`
+
+The official package was installed in an isolated temporary Vite fixture. The Bluent side used the published InteractiveServer Slider route. Both were captured in Microsoft Edge at `1026×740`, device scale factor `1`, Light theme, value `62`, with continuous pointer mode. The fixture aligns the content, card size, typography, label and value placement to the first Bluent sample; no Fluent package styles or Bluent product tokens were modified to tune the comparison.
+
+Artifacts:
+
+- `BLUENT-SLIDER-FLUENT-313-ALIGNED-2026-11-30.png`
+- `BLUENT-SLIDER-LOCAL-ALIGNED-2026-11-30.png`
+- `BLUENT-SLIDER-FLUENT-313-CARD-DIFF-2026-11-30.png`
+- `BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json`
+
+Pixel comparison (RGB, same coordinates and crop):
+
+| Region | Crop | Pixels | Identical RGB | Changed by more than 8/channel | Mean absolute channel error |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Full control card | `204,202` · `602×100` | 60,200 | 89.66% | 10.14% | 11.679 |
+| Track + thumb region | `285,210` · `460×40` | 18,400 | 78.77% | 21.11% | 30.937 |
+
+The differences concentrate around the track/thumb rendering and product styling. Fluent's slider host retains its upstream `32px` minimum height; Bluent's thumb is `20px`. The result is a quantified comparison, not pixel parity, a WCAG result, or a declaration that Bluent should copy Fluent's exact colors. Bluent's documented distinct visual identity remains intentional.
+
+## 4. Design review and independent acceptance
+
+Authoritative editable design source:
+
+- Penpot file `Bluent v3 Design System`: `b64f6665-c9ab-80b5-8008-c4ac99d9d000`
+- Page `03 · Quality & migration`: `07c521b9-e441-80bd-8008-c4ad87df93c3`
+- Slider board: `deabb4f4-bae0-800e-8008-d55884e4ac27`
+
+The board was exported and inspected. It remains explicitly `REVIEW DRAFT` and identifies its contents as an agent-executed delegated design review, not independent human approval. No status or approval label was changed.
+
+Independent PR reviews were requested from repository collaborators `farhamnikfar` and `kianradmanesh` on PR #577 on 2026-11-30. At the time of this checkpoint no review had been submitted. Their design/API parity review and acceptance therefore remain pending; the requests are not approvals.
+
+## 5. Remaining acceptance boundaries
+
+- The Audio balance `aria-describedby` text is present but was not surfaced in the tested Edge UIA `HelpText` / Narrator output; investigate and verify this with the reviewers before claiming complete description announcement support.
+- NVDA and VoiceOver were not tested.
+- Independent human review/approval of the Penpot board and visual differences is pending.
+- The pixel diff measures differences; it does not certify parity.
+- RangeSlider (#443), global token/foundation acceptance (#418), and the representative-only Component Lab Slider pilot remain separate scopes.
+
+No merge, release, stable package publication, `Dev`/`main` change or 2.x asset change was performed in this checkpoint.

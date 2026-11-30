@@ -170,10 +170,10 @@ The Bluent.UI, Demo.Pages and production-published Demo.SSR Release builds have 
 
 ## Explicit evidence limits and remaining acceptance
 
-- Browser Forced Colors emulation is not proof of native Windows High Contrast/Contrast Themes.
-- Chromium's accessibility tree and DOM semantics are not spoken screen-reader acceptance. Narrator/NVDA/VoiceOver have not been certified here.
-- The Penpot board and agent parity review are task-specific delegated design evidence, not independent human/third-party design sign-off.
-- The browser screenshots are retained evidence, not a pixel-diff comparison against an approved Fluent 2 baseline.
+- Native Windows 11 High Contrast Black and High Contrast White were exercised on the published InteractiveServer page; see [the native/Fluent acceptance checkpoint](../quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md). Browser Forced Colors emulation remains a separate test scope.
+- Native Narrator Speech Recap verified the core Slider name, current value, keyboard changes, vertical behavior and disabled state. The Audio balance visible helper linked with `aria-describedby` was not exposed as UIA HelpText or spoken in the tested Edge/Narrator combination. NVDA and VoiceOver were not tested; do not claim full screen-reader certification.
+- A pinned Fluent 3.1.3 card/track pixel comparison is now retained in the evidence directory. It quantifies visual differences and does **not** certify pixel parity or WCAG conformance.
+- The Penpot board remains REVIEW DRAFT and the task-specific design review is delegated/agent-executed, not independent human/third-party design sign-off. Independent reviews are requested on PR #577 and remain pending until reviewers submit them.
 - The #421 Component Lab entry remains representative_only; this standalone #442 matrix must not be interpreted as acceptance of all Lab scenarios or all v3 families.
 - Global #418 token/foundation acceptance and broader component acceptance under #421/#425 remain separate gates.
 - RangeSlider and its two-thumb keyboard/pointer/collision/RTL contract are issue #443, not #442.
