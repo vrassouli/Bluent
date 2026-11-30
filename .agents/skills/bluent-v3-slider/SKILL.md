@@ -1,6 +1,6 @@
 # Bluent v3 Slider — task handoff
 
-> **Issue #442 · implementation on v3/issue-442-slider · unreleased.** Do not present this as a stable consumer API. The existing [2.x consumer Skill](../bluent/SKILL.md) and [2.x Slider reference](../../../docs/components/slider.md) remain authoritative for released Bluent packages.
+> **Issue #442 · merged into bluent-v3 via PR #577 on 2026-11-30 · unreleased.** Do not present this as a stable consumer API. The existing [2.x consumer Skill](../bluent/SKILL.md) and [2.x Slider reference](../../../docs/components/slider.md) remain authoritative for released Bluent packages.
 
 ## Source of truth
 
@@ -29,7 +29,7 @@
 
 ## Verification
 
-Focused HtmlRenderer tests: **9/9**, including exact `ulong.MaxValue` rendering, full-range `double` interpolation and overflow-safe `decimal` Step snapping. Current-source dedicated browser matrix: **104/104** (Chrome/Edge × WebAssembly/production-published InteractiveServer, 26 per cell), including pointer-target dimensions and Chromium accessibility-tree description. This matrix includes pointer, keyboard, RTL, non-zero unbound Min retained across a parent re-render, decimal Step, custom ThumbSize, 32px Medium / 24px Small hit-target minimums, culture-formatted visible output, ARIA tree roles and Audio balance description, Disabled, vertical orientation, Forced Colors emulation, Dark theme and mobile layout. Native Windows High Contrast Black/White and a core Narrator Speech Recap pass were exercised on 2026-11-30; the Audio balance `aria-describedby` text was not surfaced through UIA/Narrator, and NVDA/VoiceOver remain untested. A pinned Fluent 3.1.3 pixel diff is recorded but is not parity certification. Task-specific Penpot design/API reconciliation is recorded; independent design acceptance from the two requested repository reviewers remains pending. See `docs/v3/quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md`.
+Focused HtmlRenderer tests: **9/9**, including exact `ulong.MaxValue` rendering, full-range `double` interpolation and overflow-safe `decimal` Step snapping. Current-source dedicated browser matrix: **104/104** (Chrome/Edge × WebAssembly/production-published InteractiveServer, 26 per cell), including pointer-target dimensions and Chromium accessibility-tree description. This matrix includes pointer, keyboard, RTL, non-zero unbound Min retained across a parent re-render, decimal Step, custom ThumbSize, 32px Medium / 24px Small hit-target minimums, culture-formatted visible output, ARIA tree roles and Audio balance description, Disabled, vertical orientation, Forced Colors emulation, Dark theme and mobile layout. Native Windows High Contrast Black/White and a core Narrator Speech Recap pass were exercised on 2026-11-30; the Audio balance `aria-describedby` text was not surfaced through UIA/Narrator, and NVDA/VoiceOver remain untested. A pinned Fluent 3.1.3 pixel diff is recorded but is not parity certification. Task-scoped Penpot design/API review was accepted under the maintainer's explicit delegation to the project owner and ChatGPT. PR #577 merged into bluent-v3; Issue #442 and Project #5 are Done. This is delegated AI review, not external third-party certification. See `docs/v3/quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md`.
 
 ## Release and migration boundaries
 
