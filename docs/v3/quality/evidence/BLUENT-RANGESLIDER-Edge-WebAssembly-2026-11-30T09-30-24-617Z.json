@@ -1,10 +1,10 @@
 {
   "issue": 443,
   "branch": "v3/issue-443-range-slider",
-  "browser": "Chrome",
+  "browser": "Edge",
   "renderMode": "WebAssembly",
-  "url": "http://127.0.0.1:65066/components/sliders",
-  "timestamp": "2026-11-30T09:10:20.742Z",
+  "url": "http://127.0.0.1:51554/components/sliders",
+  "timestamp": "2026-11-30T09:30:30.924Z",
   "checks": [
     {
       "name": "showcase renders five RangeSlider examples with ten independent slider roles",
@@ -22,7 +22,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 429.015625,
+              "x": 421.40625,
               "y": 1446.5,
               "width": 32,
               "height": 32
@@ -38,7 +38,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 568.28125,
+              "x": 567.875,
               "y": 1446.5,
               "width": 32,
               "height": 32
@@ -48,20 +48,14 @@
           "rootBounds": {
             "x": 305,
             "y": 1446.5,
-            "width": 418,
+            "width": 410,
             "height": 32,
-            "right": 723
+            "right": 715
           },
           "rail": {
-            "x": 398.59375,
-            "y": 1460.5,
-            "width": 232.109375,
-            "height": 4
-          },
-          "control": {
             "x": 388.59375,
             "y": 1446.5,
-            "width": 252.109375,
+            "width": 244.109375,
             "height": 32
           },
           "direction": "ltr"
@@ -78,7 +72,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 447.28125,
+              "x": 438.484375,
               "y": 1611.25,
               "width": 32,
               "height": 32
@@ -94,7 +88,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 609.921875,
+              "x": 610.734375,
               "y": 1611.25,
               "width": 32,
               "height": 32
@@ -104,20 +98,14 @@
           "rootBounds": {
             "x": 305,
             "y": 1611.25,
-            "width": 418,
+            "width": 410,
             "height": 32,
-            "right": 723
+            "right": 715
           },
           "rail": {
-            "x": 442.953125,
-            "y": 1625.25,
-            "width": 203.3125,
-            "height": 4
-          },
-          "control": {
             "x": 432.953125,
             "y": 1611.25,
-            "width": 223.3125,
+            "width": 215.3125,
             "height": 32
           },
           "direction": "ltr"
@@ -135,7 +123,7 @@
             "tabIndex": 0,
             "bounds": {
               "x": 352.140625,
-              "y": 1912,
+              "y": 1916,
               "width": 24,
               "height": 24
             }
@@ -151,7 +139,7 @@
             "tabIndex": 0,
             "bounds": {
               "x": 352.140625,
-              "y": 1840,
+              "y": 1836,
               "width": 24,
               "height": 24
             }
@@ -165,12 +153,6 @@
             "right": 423.296875
           },
           "rail": {
-            "x": 362.140625,
-            "y": 1816,
-            "width": 4,
-            "height": 144
-          },
-          "control": {
             "x": 352.140625,
             "y": 1808,
             "width": 24,
@@ -190,7 +172,7 @@
             "disabled": "true",
             "tabIndex": -1,
             "bounds": {
-              "x": 442.71875,
+              "x": 435.125,
               "y": 2261.5,
               "width": 32,
               "height": 32
@@ -206,7 +188,7 @@
             "disabled": "true",
             "tabIndex": -1,
             "bounds": {
-              "x": 583.375,
+              "x": 582.96875,
               "y": 2261.5,
               "width": 32,
               "height": 32
@@ -216,20 +198,14 @@
           "rootBounds": {
             "x": 305,
             "y": 2261.5,
-            "width": 418,
+            "width": 410,
             "height": 32,
-            "right": 723
+            "right": 715
           },
           "rail": {
-            "x": 411.84375,
-            "y": 2275.5,
-            "width": 234.421875,
-            "height": 4
-          },
-          "control": {
             "x": 401.84375,
             "y": 2261.5,
-            "width": 254.421875,
+            "width": 246.421875,
             "height": 32
           },
           "direction": "ltr"
@@ -246,7 +222,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 490.796875,
+              "x": 481.1875,
               "y": 2092.75,
               "width": 36,
               "height": 36
@@ -262,7 +238,7 @@
             "disabled": "false",
             "tabIndex": 0,
             "bounds": {
-              "x": 564.765625,
+              "x": 566.375,
               "y": 2092.75,
               "width": 36,
               "height": 36
@@ -272,20 +248,14 @@
           "rootBounds": {
             "x": 305,
             "y": 2092.75,
-            "width": 418,
+            "width": 410,
             "height": 36,
-            "right": 723
+            "right": 715
           },
           "rail": {
-            "x": 453.3125,
-            "y": 2108.75,
-            "width": 184.953125,
-            "height": 4
-          },
-          "control": {
             "x": 435.3125,
             "y": 2092.75,
-            "width": 220.953125,
+            "width": 212.953125,
             "height": 36
           },
           "direction": "ltr"
@@ -307,7 +277,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 429.015625,
+            "x": 421.40625,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -323,7 +293,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -333,20 +303,14 @@
         "rootBounds": {
           "x": 305,
           "y": 1446.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 1460.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
           "y": 1446.5,
-          "width": 252.109375,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -357,13 +321,13 @@
       "pass": true,
       "detail": {
         "lower": {
-          "x": 429.015625,
+          "x": 421.40625,
           "y": 1446.5,
           "width": 32,
           "height": 32
         },
         "upper": {
-          "x": 568.28125,
+          "x": 567.875,
           "y": 1446.5,
           "width": 32,
           "height": 32
@@ -386,7 +350,7 @@
           "tabIndex": 0,
           "bounds": {
             "x": 352.140625,
-            "y": 1912,
+            "y": 1916,
             "width": 24,
             "height": 24
           }
@@ -402,7 +366,7 @@
           "tabIndex": 0,
           "bounds": {
             "x": 352.140625,
-            "y": 1840,
+            "y": 1836,
             "width": 24,
             "height": 24
           }
@@ -416,12 +380,6 @@
           "right": 423.296875
         },
         "rail": {
-          "x": 362.140625,
-          "y": 1816,
-          "width": 4,
-          "height": 144
-        },
-        "control": {
           "x": 352.140625,
           "y": 1808,
           "width": 24,
@@ -445,7 +403,7 @@
           "disabled": "true",
           "tabIndex": -1,
           "bounds": {
-            "x": 442.71875,
+            "x": 435.125,
             "y": 2261.5,
             "width": 32,
             "height": 32
@@ -461,7 +419,7 @@
           "disabled": "true",
           "tabIndex": -1,
           "bounds": {
-            "x": 583.375,
+            "x": 582.96875,
             "y": 2261.5,
             "width": 32,
             "height": 32
@@ -471,20 +429,14 @@
         "rootBounds": {
           "x": 305,
           "y": 2261.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 411.84375,
-          "y": 2275.5,
-          "width": 234.421875,
-          "height": 4
-        },
-        "control": {
           "x": 401.84375,
           "y": 2261.5,
-          "width": 254.421875,
+          "width": 246.421875,
           "height": 32
         },
         "direction": "ltr"
@@ -505,7 +457,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 490.796875,
+            "x": 481.1875,
             "y": 2092.75,
             "width": 36,
             "height": 36
@@ -521,7 +473,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 564.765625,
+            "x": 566.375,
             "y": 2092.75,
             "width": 36,
             "height": 36
@@ -531,20 +483,14 @@
         "rootBounds": {
           "x": 305,
           "y": 2092.75,
-          "width": 418,
+          "width": 410,
           "height": 36,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 453.3125,
-          "y": 2108.75,
-          "width": 184.953125,
-          "height": 4
-        },
-        "control": {
           "x": 435.3125,
           "y": 2092.75,
-          "width": 220.953125,
+          "width": 212.953125,
           "height": 36
         },
         "direction": "ltr"
@@ -565,7 +511,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 431.328125,
+            "x": 423.84375,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -581,7 +527,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -591,20 +537,14 @@
         "rootBounds": {
           "x": 305,
           "y": 1446.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 1460.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
           "y": 1446.5,
-          "width": 252.109375,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -625,7 +565,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -641,7 +581,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -651,20 +591,14 @@
         "rootBounds": {
           "x": 305,
           "y": 1446.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 1460.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
           "y": 1446.5,
-          "width": 252.109375,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -685,7 +619,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -701,7 +635,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 591.484375,
+            "x": 592.28125,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -711,20 +645,14 @@
         "rootBounds": {
           "x": 305,
           "y": 1446.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 1460.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
           "y": 1446.5,
-          "width": 252.109375,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -745,7 +673,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -761,7 +689,7 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.28125,
+            "x": 567.875,
             "y": 1446.5,
             "width": 32,
             "height": 32
@@ -771,20 +699,14 @@
         "rootBounds": {
           "x": 305,
           "y": 1446.5,
-          "width": 418,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 1460.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
           "y": 1446.5,
-          "width": 252.109375,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -805,8 +727,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 382.59375,
-            "y": 218.5,
+            "x": 372.59375,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -821,8 +743,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 568.34375,
-            "y": 218.5,
+            "x": 567.34375,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -830,21 +752,15 @@
         "output": "0 – 750",
         "rootBounds": {
           "x": 305,
-          "y": 218.5,
-          "width": 418,
+          "y": 224.5,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 232.5,
-          "width": 247.671875,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
-          "y": 218.5,
-          "width": 267.671875,
+          "y": 224.5,
+          "width": 259.671875,
           "height": 32
         },
         "direction": "ltr"
@@ -865,8 +781,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 556.671875,
-            "y": 218.5,
+            "x": 555.671875,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -881,8 +797,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 556.671875,
-            "y": 218.5,
+            "x": 555.671875,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -890,21 +806,15 @@
         "output": "750 – 750",
         "rootBounds": {
           "x": 305,
-          "y": 218.5,
-          "width": 418,
+          "y": 224.5,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 398.59375,
-          "y": 232.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 388.59375,
-          "y": 218.5,
-          "width": 252.109375,
+          "y": 224.5,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "ltr"
@@ -925,8 +835,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 447.0625,
-            "y": 383.25,
+            "x": 438.328125,
+            "y": 389.25,
             "width": 32,
             "height": 32
           }
@@ -941,8 +851,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 599.421875,
-            "y": 383.25,
+            "x": 600.21875,
+            "y": 389.25,
             "width": 32,
             "height": 32
           }
@@ -950,21 +860,15 @@
         "output": "10.5 – 90",
         "rootBounds": {
           "x": 305,
-          "y": 383.25,
-          "width": 418,
+          "y": 389.25,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 442.953125,
-          "y": 397.25,
-          "width": 191.640625,
-          "height": 4
-        },
-        "control": {
           "x": 432.953125,
-          "y": 383.25,
-          "width": 211.640625,
+          "y": 389.25,
+          "width": 203.640625,
           "height": 32
         },
         "direction": "ltr"
@@ -985,8 +889,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 439.3125,
-            "y": 218.5,
+            "x": 432.3125,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -1001,8 +905,8 @@
           "disabled": "false",
           "tabIndex": 0,
           "bounds": {
-            "x": 439.3125,
-            "y": 218.5,
+            "x": 432.3125,
+            "y": 224.5,
             "width": 32,
             "height": 32
           }
@@ -1010,21 +914,15 @@
         "output": "750 – 750",
         "rootBounds": {
           "x": 305,
-          "y": 218.5,
-          "width": 418,
+          "y": 224.5,
+          "width": 410,
           "height": 32,
-          "right": 723
+          "right": 715
         },
         "rail": {
-          "x": 397.296875,
-          "y": 232.5,
-          "width": 232.109375,
-          "height": 4
-        },
-        "control": {
           "x": 387.296875,
-          "y": 218.5,
-          "width": 252.109375,
+          "y": 224.5,
+          "width": 244.109375,
           "height": 32
         },
         "direction": "rtl"
@@ -1046,7 +944,7 @@
           "tabIndex": 0,
           "bounds": {
             "x": 352.140625,
-            "y": 682.546875,
+            "y": 692.390625,
             "width": 24,
             "height": 24
           }
@@ -1062,7 +960,7 @@
           "tabIndex": 0,
           "bounds": {
             "x": 352.140625,
-            "y": 612,
+            "y": 614,
             "width": 24,
             "height": 24
           }
@@ -1070,20 +968,14 @@
         "output": "26 – 75",
         "rootBounds": {
           "x": 305,
-          "y": 548,
+          "y": 554,
           "width": 118.296875,
           "height": 232,
           "right": 423.296875
         },
         "rail": {
-          "x": 362.140625,
-          "y": 588,
-          "width": 4,
-          "height": 144
-        },
-        "control": {
           "x": 352.140625,
-          "y": 580,
+          "y": 586,
           "width": 24,
           "height": 160
         },
@@ -1107,7 +999,7 @@
       "detail": {
         "theme": "dark",
         "foreground": "rgb(255, 255, 255)",
-        "rail": "rgb(173, 173, 173)",
+        "rail": "rgba(0, 0, 0, 0)",
         "fill": "rgb(79, 130, 200)"
       }
     },
@@ -1172,7 +1064,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 429.015625,
+          "x": 421.40625,
           "y": 1446.5,
           "width": 32,
           "height": 32
@@ -1188,7 +1080,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 568.28125,
+          "x": 567.875,
           "y": 1446.5,
           "width": 32,
           "height": 32
@@ -1198,20 +1090,14 @@
       "rootBounds": {
         "x": 305,
         "y": 1446.5,
-        "width": 418,
+        "width": 410,
         "height": 32,
-        "right": 723
+        "right": 715
       },
       "rail": {
-        "x": 398.59375,
-        "y": 1460.5,
-        "width": 232.109375,
-        "height": 4
-      },
-      "control": {
         "x": 388.59375,
         "y": 1446.5,
-        "width": 252.109375,
+        "width": 244.109375,
         "height": 32
       },
       "direction": "ltr"
@@ -1228,7 +1114,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 447.28125,
+          "x": 438.484375,
           "y": 1611.25,
           "width": 32,
           "height": 32
@@ -1244,7 +1130,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 609.921875,
+          "x": 610.734375,
           "y": 1611.25,
           "width": 32,
           "height": 32
@@ -1254,20 +1140,14 @@
       "rootBounds": {
         "x": 305,
         "y": 1611.25,
-        "width": 418,
+        "width": 410,
         "height": 32,
-        "right": 723
+        "right": 715
       },
       "rail": {
-        "x": 442.953125,
-        "y": 1625.25,
-        "width": 203.3125,
-        "height": 4
-      },
-      "control": {
         "x": 432.953125,
         "y": 1611.25,
-        "width": 223.3125,
+        "width": 215.3125,
         "height": 32
       },
       "direction": "ltr"
@@ -1285,7 +1165,7 @@
         "tabIndex": 0,
         "bounds": {
           "x": 352.140625,
-          "y": 1912,
+          "y": 1916,
           "width": 24,
           "height": 24
         }
@@ -1301,7 +1181,7 @@
         "tabIndex": 0,
         "bounds": {
           "x": 352.140625,
-          "y": 1840,
+          "y": 1836,
           "width": 24,
           "height": 24
         }
@@ -1315,12 +1195,6 @@
         "right": 423.296875
       },
       "rail": {
-        "x": 362.140625,
-        "y": 1816,
-        "width": 4,
-        "height": 144
-      },
-      "control": {
         "x": 352.140625,
         "y": 1808,
         "width": 24,
@@ -1340,7 +1214,7 @@
         "disabled": "true",
         "tabIndex": -1,
         "bounds": {
-          "x": 442.71875,
+          "x": 435.125,
           "y": 2261.5,
           "width": 32,
           "height": 32
@@ -1356,7 +1230,7 @@
         "disabled": "true",
         "tabIndex": -1,
         "bounds": {
-          "x": 583.375,
+          "x": 582.96875,
           "y": 2261.5,
           "width": 32,
           "height": 32
@@ -1366,20 +1240,14 @@
       "rootBounds": {
         "x": 305,
         "y": 2261.5,
-        "width": 418,
+        "width": 410,
         "height": 32,
-        "right": 723
+        "right": 715
       },
       "rail": {
-        "x": 411.84375,
-        "y": 2275.5,
-        "width": 234.421875,
-        "height": 4
-      },
-      "control": {
         "x": 401.84375,
         "y": 2261.5,
-        "width": 254.421875,
+        "width": 246.421875,
         "height": 32
       },
       "direction": "ltr"
@@ -1396,7 +1264,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 490.796875,
+          "x": 481.1875,
           "y": 2092.75,
           "width": 36,
           "height": 36
@@ -1412,7 +1280,7 @@
         "disabled": "false",
         "tabIndex": 0,
         "bounds": {
-          "x": 564.765625,
+          "x": 566.375,
           "y": 2092.75,
           "width": 36,
           "height": 36
@@ -1422,20 +1290,14 @@
       "rootBounds": {
         "x": 305,
         "y": 2092.75,
-        "width": 418,
+        "width": 410,
         "height": 36,
-        "right": 723
+        "right": 715
       },
       "rail": {
-        "x": 453.3125,
-        "y": 2108.75,
-        "width": 184.953125,
-        "height": 4
-      },
-      "control": {
         "x": 435.3125,
         "y": 2092.75,
-        "width": 220.953125,
+        "width": 212.953125,
         "height": 36
       },
       "direction": "ltr"
@@ -1453,7 +1315,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 431.328125,
+        "x": 423.84375,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1469,7 +1331,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1479,20 +1341,14 @@
     "rootBounds": {
       "x": 305,
       "y": 1446.5,
-      "width": 418,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 1460.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
       "y": 1446.5,
-      "width": 252.109375,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "ltr"
@@ -1509,7 +1365,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1525,7 +1381,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1535,20 +1391,14 @@
     "rootBounds": {
       "x": 305,
       "y": 1446.5,
-      "width": 418,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 1460.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
       "y": 1446.5,
-      "width": 252.109375,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "ltr"
@@ -1565,7 +1415,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1581,7 +1431,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 591.484375,
+        "x": 592.28125,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1591,20 +1441,14 @@
     "rootBounds": {
       "x": 305,
       "y": 1446.5,
-      "width": 418,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 1460.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
       "y": 1446.5,
-      "width": 252.109375,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "ltr"
@@ -1621,7 +1465,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1637,7 +1481,7 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.28125,
+        "x": 567.875,
         "y": 1446.5,
         "width": 32,
         "height": 32
@@ -1647,20 +1491,14 @@
     "rootBounds": {
       "x": 305,
       "y": 1446.5,
-      "width": 418,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 1460.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
       "y": 1446.5,
-      "width": 252.109375,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "ltr"
@@ -1677,8 +1515,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 382.59375,
-        "y": 218.5,
+        "x": 372.59375,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1693,8 +1531,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 568.34375,
-        "y": 218.5,
+        "x": 567.34375,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1702,21 +1540,15 @@
     "output": "0 – 750",
     "rootBounds": {
       "x": 305,
-      "y": 218.5,
-      "width": 418,
+      "y": 224.5,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 232.5,
-      "width": 247.671875,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
-      "y": 218.5,
-      "width": 267.671875,
+      "y": 224.5,
+      "width": 259.671875,
       "height": 32
     },
     "direction": "ltr"
@@ -1733,8 +1565,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 556.671875,
-        "y": 218.5,
+        "x": 555.671875,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1749,8 +1581,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 556.671875,
-        "y": 218.5,
+        "x": 555.671875,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1758,21 +1590,15 @@
     "output": "750 – 750",
     "rootBounds": {
       "x": 305,
-      "y": 218.5,
-      "width": 418,
+      "y": 224.5,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 398.59375,
-      "y": 232.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 388.59375,
-      "y": 218.5,
-      "width": 252.109375,
+      "y": 224.5,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "ltr"
@@ -1789,8 +1615,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 447.0625,
-        "y": 383.25,
+        "x": 438.328125,
+        "y": 389.25,
         "width": 32,
         "height": 32
       }
@@ -1805,8 +1631,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 599.421875,
-        "y": 383.25,
+        "x": 600.21875,
+        "y": 389.25,
         "width": 32,
         "height": 32
       }
@@ -1814,21 +1640,15 @@
     "output": "10.5 – 90",
     "rootBounds": {
       "x": 305,
-      "y": 383.25,
-      "width": 418,
+      "y": 389.25,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 442.953125,
-      "y": 397.25,
-      "width": 191.640625,
-      "height": 4
-    },
-    "control": {
       "x": 432.953125,
-      "y": 383.25,
-      "width": 211.640625,
+      "y": 389.25,
+      "width": 203.640625,
       "height": 32
     },
     "direction": "ltr"
@@ -1845,8 +1665,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 439.3125,
-        "y": 218.5,
+        "x": 432.3125,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1861,8 +1681,8 @@
       "disabled": "false",
       "tabIndex": 0,
       "bounds": {
-        "x": 439.3125,
-        "y": 218.5,
+        "x": 432.3125,
+        "y": 224.5,
         "width": 32,
         "height": 32
       }
@@ -1870,21 +1690,15 @@
     "output": "750 – 750",
     "rootBounds": {
       "x": 305,
-      "y": 218.5,
-      "width": 418,
+      "y": 224.5,
+      "width": 410,
       "height": 32,
-      "right": 723
+      "right": 715
     },
     "rail": {
-      "x": 397.296875,
-      "y": 232.5,
-      "width": 232.109375,
-      "height": 4
-    },
-    "control": {
       "x": 387.296875,
-      "y": 218.5,
-      "width": 252.109375,
+      "y": 224.5,
+      "width": 244.109375,
       "height": 32
     },
     "direction": "rtl"
@@ -1902,7 +1716,7 @@
       "tabIndex": 0,
       "bounds": {
         "x": 352.140625,
-        "y": 682.546875,
+        "y": 692.390625,
         "width": 24,
         "height": 24
       }
@@ -1918,7 +1732,7 @@
       "tabIndex": 0,
       "bounds": {
         "x": 352.140625,
-        "y": 612,
+        "y": 614,
         "width": 24,
         "height": 24
       }
@@ -1926,20 +1740,14 @@
     "output": "26 – 75",
     "rootBounds": {
       "x": 305,
-      "y": 548,
+      "y": 554,
       "width": 118.296875,
       "height": 232,
       "right": 423.296875
     },
     "rail": {
-      "x": 362.140625,
-      "y": 588,
-      "width": 4,
-      "height": 144
-    },
-    "control": {
       "x": 352.140625,
-      "y": 580,
+      "y": 586,
       "width": 24,
       "height": 160
     },
@@ -1955,7 +1763,7 @@
   "dark": {
     "theme": "dark",
     "foreground": "rgb(255, 255, 255)",
-    "rail": "rgb(173, 173, 173)",
+    "rail": "rgba(0, 0, 0, 0)",
     "fill": "rgb(79, 130, 200)"
   },
   "responsive": {

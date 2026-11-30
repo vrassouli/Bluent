@@ -63,7 +63,7 @@ public partial class RangeSlider<TValue> : IPointerMoveEventHandler, IPointerUpE
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
     [Inject] private IStringLocalizer<RangeSliderResources> Localizer { get; set; } = default!;
 
-    private string RailSelector => $"#{Id} > .control > .rail";
+    private string RailSelector => $"#{Id} > .rail";
     private string LabelId => $"{Id}-label";
     private string AriaOrientation => Orientation == Orientation.Vertical ? "vertical" : "horizontal";
     private string AriaLowerMin => NumericFieldValuePipeline.FormatAriaValue(_effectiveMin) ?? "0";

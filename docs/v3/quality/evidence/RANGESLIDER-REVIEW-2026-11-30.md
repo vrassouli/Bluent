@@ -57,10 +57,10 @@ Assertions include five real RangeSlider examples and ten independent slider nod
 
 Machine-readable JSON reports and screenshots retained for these four final runs:
 
-- BLUENT-RANGESLIDER-Chrome-WebAssembly-2026-11-30T09-10-15-163Z.*
-- BLUENT-RANGESLIDER-Edge-WebAssembly-2026-11-30T09-10-48-399Z.*
-- BLUENT-RANGESLIDER-Chrome-InteractiveServer-2026-11-30T09-11-38-865Z.*
-- BLUENT-RANGESLIDER-Edge-InteractiveServer-2026-11-30T09-12-06-074Z.*
+- BLUENT-RANGESLIDER-Chrome-WebAssembly-2026-11-30T09-30-01-840Z.*
+- BLUENT-RANGESLIDER-Edge-WebAssembly-2026-11-30T09-30-24-617Z.*
+- BLUENT-RANGESLIDER-Chrome-InteractiveServer-2026-11-30T09-31-20-630Z.*
+- BLUENT-RANGESLIDER-Edge-InteractiveServer-2026-11-30T09-31-47-595Z.*
 
 Older exploratory and red/false-positive runs were removed; the retained four are the final 21/21 runs.
 

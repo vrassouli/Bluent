@@ -9,70 +9,93 @@
   min-width: 0;
   color: var(--colorNeutralForeground1);
 
-  > .slider-label { flex: 0 0 auto; color: inherit; }
+  > .slider-label {
+    flex: 0 0 auto;
+    color: inherit;
+  }
 
-  > .control {
+  > .rail {
     position: relative;
-    display: flex;
-    align-items: center;
+    display: block;
     flex: 1 1 auto;
     min-width: 48px;
     height: var(--hit-target-size);
-    padding-inline: calc(var(--thumb-size) / 2);
     touch-action: pan-y;
     cursor: pointer;
+    background-image: linear-gradient(
+      90deg,
+      var(--bui-slider-rail-color) 0%,
+      var(--bui-slider-rail-color) var(--range-start),
+      var(--bui-slider-progress-color) var(--range-start),
+      var(--bui-slider-progress-color) calc(var(--range-start) + var(--range-size)),
+      var(--bui-slider-rail-color) calc(var(--range-start) + var(--range-size)),
+      var(--bui-slider-rail-color) 100%
+    );
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 4px;
 
-    > .rail {
-      position: relative;
-      flex: 1 1 auto;
+    &::before {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
       height: 4px;
       border-radius: var(--borderRadiusCircular);
-      background-color: var(--bui-slider-rail-color);
+      background-color: transparent;
+      content: "";
+      transform: translateY(-50%);
+    }
 
-      > .fill {
-        position: absolute;
-        inset-block: 0;
-        left: var(--range-start);
-        width: var(--range-size);
-        border-radius: inherit;
-        background-color: var(--bui-slider-progress-color);
+    > .fill {
+      position: absolute;
+      top: 50%;
+      left: var(--range-start);
+      width: var(--range-size);
+      height: 4px;
+      border-radius: var(--borderRadiusCircular);
+      background-color: var(--bui-slider-progress-color);
+      transform: translateY(-50%);
+    }
+
+    > .thumb {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      width: var(--hit-target-size);
+      height: var(--hit-target-size);
+      min-width: var(--hit-target-size);
+      min-height: var(--hit-target-size);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      outline: none;
+      touch-action: none;
+
+      &::before {
+        box-sizing: border-box;
+        width: var(--thumb-size);
+        height: var(--thumb-size);
+        border: 1px solid var(--colorNeutralStroke1);
+        border-radius: var(--borderRadiusCircular);
+        background-color: var(--bui-slider-thumb-color);
+        box-shadow: 0 0 0 calc(var(--thumb-size) * .2) var(--colorNeutralBackground1) inset;
+        content: "";
       }
 
-      > .thumb {
-        position: absolute;
-        z-index: 1;
-        top: 50%;
-        width: var(--hit-target-size);
-        height: var(--hit-target-size);
-        min-width: var(--hit-target-size);
-        min-height: var(--hit-target-size);
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        display: grid;
-        place-items: center;
-        transform: translate(-50%, -50%);
-        cursor: grab;
-        outline: none;
-        touch-action: none;
-
-        &::before {
-          box-sizing: border-box;
-          width: var(--thumb-size);
-          height: var(--thumb-size);
-          border: 1px solid var(--colorNeutralStroke1);
-          border-radius: var(--borderRadiusCircular);
-          background-color: var(--bui-slider-thumb-color);
-          box-shadow: 0 0 0 calc(var(--thumb-size) * .2) var(--colorNeutralBackground1) inset;
-          content: "";
-        }
-
-        &:focus-visible { outline: 2px solid var(--colorBrandForeground1); outline-offset: 2px; }
-        &:active { cursor: grabbing; }
-        &.lower-thumb { left: var(--lower-progress); }
-        &.upper-thumb { left: var(--upper-progress); }
+      &:focus-visible {
+        outline: 2px solid var(--colorBrandForeground1);
+        outline-offset: 2px;
       }
+
+      &:active { cursor: grabbing; }
+      &.lower-thumb { left: var(--lower-progress); }
+      &.upper-thumb { left: var(--upper-progress); }
     }
   }
 
@@ -83,51 +106,74 @@
     font-variant-numeric: tabular-nums;
   }
 
-  &:not(.small) { --thumb-size: 20px; --hit-target-size: max(32px, var(--thumb-size)); }
-  &.small { --thumb-size: 16px; --hit-target-size: max(24px, var(--thumb-size)); }
+  &:not(.small) {
+    --thumb-size: 20px;
+    --hit-target-size: max(32px, var(--thumb-size));
+  }
+
+  &.small {
+    --thumb-size: 16px;
+    --hit-target-size: max(24px, var(--thumb-size));
+  }
 
   &.vertical {
     flex-direction: column;
     align-items: stretch;
-    > .control {
+
+    > .rail {
       flex: 0 0 160px;
       align-self: center;
-      display: flex;
-      flex-direction: column;
+      min-width: var(--hit-target-size);
       width: var(--hit-target-size);
       height: 160px;
-      min-width: var(--hit-target-size);
-      padding-inline: 0;
-      padding-block: calc(var(--thumb-size) / 2);
       touch-action: pan-x;
-      > .rail {
+      background-image: linear-gradient(
+        180deg,
+        var(--bui-slider-rail-color) 0%,
+        var(--bui-slider-rail-color) var(--range-start),
+        var(--bui-slider-progress-color) var(--range-start),
+        var(--bui-slider-progress-color) calc(var(--range-start) + var(--range-size)),
+        var(--bui-slider-rail-color) calc(var(--range-start) + var(--range-size)),
+        var(--bui-slider-rail-color) 100%
+      );
+      background-size: 4px 100%;
+
+      &::before {
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: 50%;
         width: 4px;
         height: auto;
-        min-height: 0;
-        flex: 1 1 auto;
-        margin-inline: auto;
-        > .fill {
-          inset-block: auto var(--lower-progress);
-          inset-inline: 0;
-          left: 0;
-          width: 100%;
-          height: var(--range-size);
-        }
-        > .thumb {
-          left: 50%;
-          transform: translate(-50%, -50%);
-          &.lower-thumb { top: calc(100% - var(--lower-progress)); }
-          &.upper-thumb { top: calc(100% - var(--upper-progress)); }
-        }
+        transform: translateX(-50%);
+      }
+
+      > .fill {
+        top: calc(100% - var(--upper-progress));
+        left: calc(50% - 2px);
+        width: 4px;
+        height: var(--range-size);
+        transform: none;
+      }
+
+      > .thumb {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        &.lower-thumb { top: calc(100% - var(--lower-progress)); }
+        &.upper-thumb { top: calc(100% - var(--upper-progress)); }
       }
     }
-    > .value { margin-inline-start: 0; margin-block-start: 8px; }
+
+    > .value {
+      margin-inline-start: 0;
+      margin-block-start: 8px;
+    }
   }
 
   &.disabled {
     cursor: not-allowed;
     opacity: .55;
-    > .control, > .control > .rail > .thumb { cursor: not-allowed; }
+    > .rail, > .rail > .thumb { cursor: not-allowed; }
   }
 }
 
@@ -136,10 +182,18 @@
     --bui-slider-rail-color: CanvasText;
     --bui-slider-progress-color: Highlight;
     --bui-slider-thumb-color: Canvas;
-    > .control > .rail {
-      border: 1px solid Canvas;
-      background-color: CanvasText;
-      > .fill { background-color: Highlight; forced-color-adjust: none; }
+
+    > .rail {
+      background-image: none;
+
+      &::before {
+        border: 1px solid Canvas;
+        background-color: CanvasText;
+      }
+      > .fill {
+        background-color: Highlight;
+        forced-color-adjust: none;
+      }
       > .thumb::before {
         border: 1px solid CanvasText;
         background-color: Canvas;
