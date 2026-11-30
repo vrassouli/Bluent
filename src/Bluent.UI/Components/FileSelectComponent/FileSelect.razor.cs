@@ -1,97 +1,215 @@
-﻿using Bluent.UI.Components.FileSelectComponent;
+using Bluent.UI.Components.FileSelectComponent;
+using Bluent.UI.Components.FileSelectComponent.Resources;
+using Bluent.UI.Services.Abstractions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.JSInterop;
-using Bluent.UI.Services.Abstractions;
+using Microsoft.Extensions.Localization;
 
 namespace Bluent.UI.Components;
 
 public partial class FileSelect
 {
     private InputFile? _filePicker;
-    private List<SelectedFile> _files = new();
+    private ElementReference _contentElement;
+    private ElementReference _fileListElement;
+    private readonly List<SelectedFile> _files = new();
+    private string? _validationMessage;
+    private bool _restoreFocusAfterRemoval;
 
     [Parameter] public string? Text { get; set; }
     [Parameter] public IconDefinition? Icon { get; set; }
     [Parameter] public string? Accept { get; set; }
     [Parameter] public bool ShowFileInfo { get; set; } = true;
     [Parameter] public bool AllowRemove { get; set; } = true;
-    [Parameter] public bool Disabled { get; set; } 
+    [Parameter] public bool Disabled { get; set; }
     [Parameter] public ButtonAppearance Appearance { get; set; } = ButtonAppearance.Default;
     [Parameter] public ButtonShape Shape { get; set; } = ButtonShape.Rounded;
     [Parameter] public EventCallback<IEnumerable<SelectedFile>> OnChange { get; set; }
     [Parameter] public EventCallback<SelectedFile> OnFileSelected { get; set; }
     [Parameter] public EventCallback<SelectedFile> OnFileRemoved { get; set; }
     [Parameter] public int MaxFiles { get; set; } = 1;
-    [Inject] private IJSRuntime Js { get; set; } = default!;
-    [Inject] private IDomHelper DomHelper { get; set; } = default!;
 
-    private bool Multiple => MaxFiles > 1;
+    [Inject] private IDomHelper DomHelper { get; set; } = default!;
+    [Inject] private IStringLocalizer<FileSelectResources> Localizer { get; set; } = default!;
+
+    private int EffectiveMaxFiles => Math.Max(0, MaxFiles);
+
+    // A single-file picker remains available so a user can replace the current file.
+    // In multiple mode, a full selection disables the trigger rather than hiding it.
+    private bool IsPickerDisabled =>
+        Disabled ||
+        EffectiveMaxFiles == 0 ||
+        (EffectiveMaxFiles > 1 && _files.Count >= EffectiveMaxFiles);
+
+    private bool HasMultipleSelection =>
+        !IsPickerDisabled &&
+        EffectiveMaxFiles > 1 &&
+        EffectiveMaxFiles - _files.Count > 1;
+
+    private string PickerAccessibleName =>
+        string.IsNullOrWhiteSpace(Text) ? Localizer["ChooseFiles"].Value : Text;
 
     public override IEnumerable<string> GetClasses()
     {
         yield return "bui-file-select";
     }
 
-    public void Remove(SelectedFile file)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_files.Contains(file))
+        if (_restoreFocusAfterRemoval)
         {
-            _files.Remove(file);
-            InvokeAsync(() => OnFileRemoved.InvokeAsync(file));
-            InvokeAsync(() => OnChange.InvokeAsync(_files));
+            _restoreFocusAfterRemoval = false;
+
+            if (ShowFileInfo && _files.Count > 0)
+                await _fileListElement.FocusAsync();
+            else
+                await _contentElement.FocusAsync();
         }
+
+        await base.OnAfterRenderAsync(firstRender);
     }
 
+    /// <summary>
+    /// Removes a selected item through the same ordered notification pipeline as the UI action.
+    /// The public synchronous signature is retained for existing consumers.
+    /// </summary>
+    public void Remove(SelectedFile file)
+    {
+        _ = InvokeAsync(() => RemoveCoreAsync(file));
+    }
+
+    /// <summary>
+    /// Clears every selected item through the same ordered notification pipeline as individual removal.
+    /// The public synchronous signature is retained for existing consumers.
+    /// </summary>
     public void Clear()
     {
-        foreach (var file in _files)
-            InvokeAsync(() => OnFileRemoved.InvokeAsync(file));
-        
-        _files.Clear();
-        InvokeAsync(() => OnChange.InvokeAsync(_files));
+        _ = InvokeAsync(ClearCoreAsync);
     }
 
     private async Task HandleOnClick()
     {
-        if (_filePicker?.Element is null)
+        if (IsPickerDisabled || _filePicker?.Element is null)
             return;
 
         await DomHelper.InvokeClickEvent(_filePicker.Element.Value);
     }
 
-    private void HandleFileChanged(InputFileChangeEventArgs args)
+    private async Task HandleFileChangedAsync(InputFileChangeEventArgs args)
     {
-        if (Multiple)
-        {
-            var browserFiles = args.GetMultipleFiles(args.FileCount);
-            var files = browserFiles.Select(x => new SelectedFile(x));
+        _validationMessage = null;
 
-            foreach (var file in files)
-            {
-                _files.Add(file);
-                InvokeAsync(() => OnFileSelected.InvokeAsync(file));
-            }
-        }
-        else
+        var incomingCount = args.FileCount;
+        if (incomingCount <= 0 || Disabled)
+            return;
+
+        var effectiveMaxFiles = EffectiveMaxFiles;
+        if (!CanAcceptBatch(effectiveMaxFiles, _files.Count, incomingCount))
         {
-            Clear();
-            var file = new SelectedFile(args.File);
-            _files.Add(file);
-            InvokeAsync(() => OnFileSelected.InvokeAsync(file));
+            SetCapacityError(effectiveMaxFiles);
+            return;
         }
 
-        InvokeAsync(() => OnChange.InvokeAsync(_files));
+        if (effectiveMaxFiles == 1)
+        {
+            await ReplaceSingleFileAsync(new SelectedFile(args.File));
+            return;
+        }
+
+        // Check FileCount and aggregate capacity before calling GetMultipleFiles.
+        // GetMultipleFiles throws when its maxAllowedFiles argument is smaller than FileCount.
+        var selected = args.GetMultipleFiles(incomingCount)
+            .Select(file => new SelectedFile(file))
+            .ToArray();
+
+        if (!CanAcceptBatch(effectiveMaxFiles, _files.Count, selected.Length))
+        {
+            SetCapacityError(effectiveMaxFiles);
+            return;
+        }
+
+        _files.AddRange(selected);
+
+        foreach (var file in selected)
+            await OnFileSelected.InvokeAsync(file);
+
+        await OnChange.InvokeAsync(CreateSnapshot());
     }
 
-    private void HandleFileRemove(SelectedFile file)
+    private async Task ReplaceSingleFileAsync(SelectedFile selectedFile)
     {
-        Remove(file);
+        var previousFiles = _files.ToArray();
+
+        _files.Clear();
+        _files.Add(selectedFile);
+
+        foreach (var previousFile in previousFiles)
+            await OnFileRemoved.InvokeAsync(previousFile);
+
+        await OnFileSelected.InvokeAsync(selectedFile);
+        await OnChange.InvokeAsync(CreateSnapshot());
+    }
+
+    private async Task HandleFileRemoveAsync(SelectedFile file)
+    {
+        await RemoveCoreAsync(file);
+    }
+
+    private async Task RemoveCoreAsync(SelectedFile file)
+    {
+        if (!_files.Remove(file))
+            return;
+
+        _validationMessage = null;
+        _restoreFocusAfterRemoval = true;
+
+        await OnFileRemoved.InvokeAsync(file);
+        await OnChange.InvokeAsync(CreateSnapshot());
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task ClearCoreAsync()
+    {
+        if (_files.Count == 0)
+            return;
+
+        var previousFiles = _files.ToArray();
+        _files.Clear();
+        _validationMessage = null;
+        _restoreFocusAfterRemoval = true;
+
+        foreach (var file in previousFiles)
+            await OnFileRemoved.InvokeAsync(file);
+
+        await OnChange.InvokeAsync(CreateSnapshot());
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void SetCapacityError(int maximum)
+    {
+        _validationMessage = Localizer["MaxFilesExceeded", maximum].Value;
+    }
+
+    private string GetRemoveAccessibleName(SelectedFile file) =>
+        Localizer["RemoveFile", file.File.Name].Value;
+
+    private IEnumerable<SelectedFile> CreateSnapshot() => _files.ToArray();
+
+    internal static bool CanAcceptBatch(int maxFiles, int selectedCount, int incomingCount)
+    {
+        if (maxFiles <= 0 || selectedCount < 0 || incomingCount <= 0)
+            return false;
+
+        if (maxFiles == 1)
+            return incomingCount == 1;
+
+        return (long)selectedCount + incomingCount <= maxFiles;
     }
 
     public static IconDefinition GetIcon(string fileExtension)
     {
-        var source = fileExtension switch
+        var extension = fileExtension?.ToLowerInvariant() ?? string.Empty;
+        var source = extension switch
         {
             ".7z" or ".zip" or ".rar" or ".tar" => "/_content/Bluent.UI/assets/file-types/archive.svg",
             ".mp3" or ".wav" => "/_content/Bluent.UI/assets/file-types/audio.svg",

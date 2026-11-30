@@ -141,12 +141,14 @@ def check() -> int:
         "Text", "Accept", "MaxFiles", "OnChange", "AllowRemove", "ShowFileInfo", "Disabled"
     }
     file_source=(ROOT/"src/Bluent.UI/Components/FileSelectComponent/FileSelect.razor.cs").read_text(encoding="utf-8-sig")
-    assert "[Parameter] public int MaxFiles" in file_source and "private bool Multiple => MaxFiles > 1" in file_source
+    assert "[Parameter] public int MaxFiles" in file_source and "private bool HasMultipleSelection =>" in file_source
+    assert "private bool IsPickerDisabled" in file_source and "EffectiveMaxFiles - _files.Count > 1" in file_source
+    assert "internal static bool CanAcceptBatch" in file_source and "args.FileCount" in file_source
     assert "[Parameter] public EventCallback<IEnumerable<SelectedFile>> OnChange" in file_source
     assert "public bool Multiple {" not in file_source, "old demo Multiple attribute is not a supported public parameter"
     for marker in ('new("file", "FileSelect"', 'class="lab-file-grid"', 'id="lab-file-single"',
                    'id="lab-file-multi"', 'id="lab-file-disabled"', 'SelectedFileRazor',
-                   'OnChange="OnLabSingleFilesChanged"', 'OnChange="OnLabMultipleFilesChanged"',
+                   'OnChange="OnLabSingleFilesChanged"', 'OnChange="OnLabMultipleFilesChanged"', 'OnFileSelected="OnLabSingleFileSelected"', 'OnFileRemoved="OnLabSingleFileRemoved"', 'OnFileSelected="OnLabMultipleFileSelected"', 'OnFileRemoved="OnLabMultipleFileRemoved"',
                    'MaxFiles="2"', 'ShowFileInfo="false"', 'Disabled'):
         assert marker in source, "missing real FileSelect public API pilot: "+marker
     probe_source = (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
@@ -157,14 +159,17 @@ def check() -> int:
     assert '.lab-file-card ::deep .files { display:grid;' in css
     assert '.lab-file-card ::deep .bui-file-select .files { row-gap:.625rem !important;' in css
     assert '.lab-canvas[dir="rtl"] .lab-file-card p { text-align:right; }' in css
-    for fixture in ('bluent-421-upload-one.txt', 'bluent-421-upload-two.md'):
+    for fixture in ('bluent-421-upload-one.txt', 'bluent-421-upload-two.md', 'bluent-421-upload-three.txt'):
         assert (ROOT/'scripts/quality/fixtures'/fixture).is_file()
     for gate in (
         "eighteenth real FileSelect renders three current public InputFile specimens",
         "FileSelect native multiple from MaxFiles plus Accept hint disabled button and independent initial status",
         "actual native synthetic text attachment updates FileSelect single file and Blazor OnChange",
         "actual two native synthetic uploads bind MaxFiles=2 names into Blazor and render file Cards",
-        "selected file Cards are separated >=8px, within bounds and full MaxFiles hides chooser",
+        "FileSelect removal frees exactly one aggregate slot and invokes one ordered removal callback",
+        "FileSelect rejects an over-capacity follow-up batch atomically, preserves the old file and emits no selection callbacks",
+        "FileSelect accepts the one remaining slot after an atomic rejection and awaits its selected callback",
+        "selected file Cards keep >=8px separation, single mode permits replacement and full multi mode disables chooser",
         "real FileSelect native Card remove restores single slot and OnChange empty model",
         "copyable public FileSelect Razor uses MaxFiles not removed Multiple API and real callbacks",
         "RTL 320px compact FileSelect three Cards stack with >=8px separation without overflow",
