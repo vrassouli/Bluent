@@ -1,10 +1,10 @@
 # RangeSlider #443 — implementation, approval and verification record
 
-**Date:** 2026-11-30  
-**Implementation branch:** v3/issue-443-range-slider  
-**Target:** bluent-v3 (unreleased)  
-**Implementation PR:** https://github.com/vrassouli/Bluent/pull/579  
-**Merge commit:** `b2dfb87bd083df6477ba10d7f1a528dd0cf7d1b4`  
+**Date:** 2026-11-30
+**Implementation branch:** v3/issue-443-range-slider
+**Target:** bluent-v3 (unreleased)
+**Implementation PR:** https://github.com/vrassouli/Bluent/pull/579
+**Merge commit:** `b2dfb87bd083df6477ba10d7f1a528dd0cf7d1b4`
 **Issue:** https://github.com/vrassouli/Bluent/issues/443
 
 ## Final design and product decision
