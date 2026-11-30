@@ -1,10 +1,10 @@
 # RangeSlider v3 — two-thumb numeric range
 
-> **Issue #443 · task branch `v3/issue-443-range-slider` · targets `bluent-v3` · unreleased.** The 2.x reference remains authoritative for released packages. Do not describe this as a stable NuGet API.
+> **Issue #443 · implementation merged by PR #579 into `bluent-v3` at `b2dfb87bd083df6477ba10d7f1a528dd0cf7d1b4` · unreleased.** The 2.x reference remains authoritative for released packages. Do not describe this as a stable NuGet API.
 
 ## Purpose and API
 
-`RangeSlider<TValue>` is Bluent's two-thumb numeric interval extension. Both thumbs are independently focusable and draggable; their semantic identities never swap. Bind the existing `ValueRange<TValue>` model:
+`RangeSlider<TValue>` is Bluent's approved two-thumb numeric interval extension. Both thumbs are independently focusable and draggable; their semantic identities never swap. This is a Bluent-specific extension, not a claim of one-to-one Fluent Web Components parity. Bind the existing `ValueRange<TValue>` model:
 
 ```razor
 @using Bluent.UI.Components
@@ -28,9 +28,9 @@ The existing public `Min`, `Max`, `Value`, `ValueChanged` and `ThumbSize` names 
 
 `TValue` must be one of the numeric types supported by `NumericFieldValuePipeline`. Overall bounds default to 0 and 100 and must be finite with `Min < Max`. `Value` must satisfy `Min ≤ Value.Min ≤ Value.Max ≤ Max`; equal endpoints are valid. An omitted/unbound value starts at `[Min, Max]`, including non-zero minima. A supplied `Step` must be positive and finite; a null step enables continuous pointer input and one numeric unit per arrow key. Pointer input snaps from `Min`, and keyboard increments from the active endpoint's current value.
 
-## Endpoint and keyboard behavior
+## Final endpoint and keyboard behavior
 
-The lower endpoint is always the lower thumb; the upper endpoint is always the upper thumb. The lower thumb is constrained to `[Min, current upper]`; the upper thumb is constrained to `[current lower, Max]`. Moving either thumb toward or beyond the other endpoint clamps it at that endpoint. Equal values are allowed; the two thumbs can occupy the same position without exchanging identity. The Tab sequence is always lower then upper, not visual-left then visual-right.
+The lower endpoint is always the lower thumb; the upper endpoint is always the upper thumb. The lower thumb is constrained to `[Min, current upper]`; the upper thumb is constrained to `[current lower, Max]`. Moving either thumb toward or beyond the other endpoint clamps it at that endpoint. Equal values are allowed; the two thumbs can occupy the same position without exchanging identity. This clamp-at-equality rule is the final accepted product behavior for #443, recorded on 2026-11-30. The Tab sequence is always lower then upper, not visual-left then visual-right.
 
 - Horizontal LTR: Left decreases, Right increases.
 - Horizontal RTL: physical Left increases, Right decreases; semantic lower/upper identity and Tab order do not change.
@@ -48,24 +48,25 @@ Visible output follows `CurrentCulture`; machine-readable ARIA numbers remain in
 
 This component intentionally does **not** derive from `InputBase<TValue>` and makes no `EditContext`, Blazor form validation, form-name or native form serialization claim. It is not a one-thumb `Slider<TValue>`; the separate `RangeSlider` two-thumb behavior is tracked only by #443.
 
-## Design source and decisions
+## Design source and approval
 
 Product-owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page **03 · Quality & migration** (`07c521b9-e441-80bd-8008-c4ad87df93c3`):
 
-- RangeSlider anatomy/state board: `deabb4f4-bae0-800e-8008-d5588803df4e`.
+- RangeSlider anatomy/state/product-decision board: `deabb4f4-bae0-800e-8008-d5588803df4e`.
 - Variants, themes and API board: `34bb0146-5016-80a7-8009-0620fd1d3e78`.
 
-The two boards record stable endpoint identity, dependent ARIA bounds, keyboard/pointer behavior, RTL/vertical semantics, target sizes, themes and narrow reflow. The task's lower/upper clamp-at-equality implementation is the chosen #443 behavior; do not generalize it as an independently approved Fluent or ARIA library rule. The delegated task-specific design review is not independent third-party certification.
+Both editable boards are marked **OWNER-DELEGATED APPROVED** and were visually inspected on 2026-11-30. The final product decision accepts stable lower/upper identities, non-crossing values, equality and active-thumb clamp at equality, dependent ARIA bounds, stable Lower→Upper Tab order, RTL/vertical keyboard semantics, ClientX/ClientY pointer mapping and the recorded target/theme/reflow contract. This is a delegated product/design approval for this component, not independent third-party approval or certification.
 
 ## Verification and limits
 
 - Focused HtmlRenderer contract tests: 14/14.
+- Full Release suite: 340/340 passed; Release build with warnings as errors: 0 warnings / 0 errors.
 - Dedicated real-browser matrix: Chrome/Edge × WebAssembly/production-published InteractiveServer, 21 assertions per cell, 84/84 total. It covers both endpoint interactions, click/drag clamping and identity, keyboard and Step behavior, decimal input, RTL, vertical, disabled, hit-target geometry, Chromium accessibility tree, browser-emulated Forced Colors, dark theme, 360px reflow and console/network errors.
-- Release component and demo-host builds use warnings-as-errors; source/API checks and the full solution suite are run before merge.
+- All 13 associated exact-head GitHub Actions workflows passed; the Real Compatibility Browsers workflow completed 32/32 jobs.
 - JSON reports and PNG screenshots are retained as `docs/v3/quality/evidence/BLUENT-RANGESLIDER-*`; the review summary distinguishes actual browser evidence from native assistive technology.
 
-Native Windows High Contrast/Contrast Themes, spoken Narrator, NVDA, VoiceOver, physical touch assistive technology, independent Fluent pixel-parity certification and blanket WCAG conformance are **not** claimed. Component Lab remains `representative_only`; the dedicated #443 evidence does not complete all Lab scenarios or all 66 component families.
+Native Windows High Contrast/Contrast Themes, spoken Narrator, NVDA, VoiceOver, physical touch assistive technology, independent Fluent pixel-parity certification and blanket WCAG conformance are **not** claimed. These remain release-verification gates. Component Lab remains `representative_only`; the dedicated #443 evidence does not complete all Lab scenarios or all 66 component families.
 
 ## Migration / release
 
-See [M30 in the migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md) and [the design/API contract](../design/RANGESLIDER-DESIGN-AND-API-CONTRACT.md). The 2.x consumer contract/assets are unchanged. This implementation is isolated to `bluent-v3`; no stable NuGet publication, deployment, `Dev`/`main` merge or v2.x change is part of #443.
+See [M30 in the migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md) and [the design/API contract](../design/RANGESLIDER-DESIGN-AND-API-CONTRACT.md). The 2.x consumer contract/assets are unchanged. The implementation is merged into `bluent-v3` by [PR #579](https://github.com/vrassouli/Bluent/pull/579); it is still unreleased v3 integration work. No stable NuGet publication, deployment, `Dev`/`main` merge or v2.x change is part of #443.
