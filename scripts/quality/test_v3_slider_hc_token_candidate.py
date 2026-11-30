@@ -112,14 +112,23 @@ class ForcedColorsSliderTokenCandidate(unittest.TestCase):
         self.assertNotIn("inset-inline-start",self.css)
         self.assertNotIn("forced-color-adjust: none",self.css)
 
-    def test_shipped_component_css_and_source_scss_are_not_modified_by_candidate(self):
-        css=(ROOT/"src/Bluent.UI/Styles/Components/components.css").read_text(encoding="utf8")
-        self.assertIn(".bui-slider > .rail",css)
-        self.assertNotIn("data-bui-v3-slider-hc-proposal",css)
-        for family in ("slider","range-slider"):
-            path=ROOT/"src/Bluent.UI/Styles/Components"/("_"+family+".scss")
-            value=path.read_text(encoding="utf-8-sig")
-            self.assertIn("background-image: linear-gradient",value)
+    def test_shipped_slider_styles_are_separate_from_the_forced_colors_candidate(self):
+        styles=ROOT/"src/Bluent.UI/Styles/Components"
+        css=(styles/"components.css").read_text(encoding="utf8")
+        slider_scss=(styles/"_slider.scss").read_text(encoding="utf-8-sig")
+        range_slider_scss=(styles/"_range-slider.scss").read_text(encoding="utf-8-sig")
+
+        # Issue #442 owns the single-thumb Slider DOM/CSS refresh. Keep this candidate
+        # guard aligned with that shipped structure; it must still reject any promotion
+        # of the separate, opt-in #418 forced-colors proposal into production styles.
+        self.assertIn(".bui-slider > .control > .rail",css)
+        self.assertIn(".bui-slider {",slider_scss)
+        self.assertIn("> .control {",slider_scss)
+        self.assertIn("> .rail {",slider_scss)
+        self.assertIn(".bui-range-slider > .rail",css)
+        self.assertIn("background-image: linear-gradient",range_slider_scss)
+
+        for value in (css,slider_scss,range_slider_scss):
             self.assertNotIn("data-bui-v3-slider-hc-proposal",value)
 
     def test_actual_eight_png_captures_and_scoped_browser_cleanup(self):

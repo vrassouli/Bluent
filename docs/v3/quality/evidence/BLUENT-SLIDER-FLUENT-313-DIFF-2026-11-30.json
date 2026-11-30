@@ -1,0 +1,35 @@
+{
+  "reference": "@fluentui/web-components@3.1.3",
+  "tokens": "@fluentui/tokens@1.0.0-alpha.24 / webLightTheme",
+  "appHost": "Bluent published InteractiveServer /compatibility/sliders-server",
+  "browser": "Microsoft Edge, same dedicated session",
+  "viewport": "1026x740, deviceScaleFactor 1",
+  "theme": "Light",
+  "value": 62,
+  "step": "continuous (no step attribute in Fluent fixture)",
+  "comparison": "same 602x100 card frame; explicit per-pixel RGB comparison",
+  "card": {
+    "region": "card",
+    "crop": "204,202 602x100",
+    "pixels": 60200,
+    "identicalPixelsPct": 89.66,
+    "pixelsChangedOver8Pct": 10.14,
+    "meanAbsoluteChannelError": 11.679,
+    "maxChannelDelta": 240
+  },
+  "trackAndThumb": {
+    "region": "track-thumb",
+    "crop": "285,210 460x40",
+    "pixels": 18400,
+    "identicalPixelsPct": 78.77,
+    "pixelsChangedOver8Pct": 21.11,
+    "meanAbsoluteChannelError": 30.937,
+    "maxChannelDelta": 240
+  },
+  "sourceHead": "ea4184ea8328c9cd61732c6047677af215651082",
+  "notes": [
+    "Fixture markup, typography, card geometry and label/output positions are aligned to the Bluent first Slider demo sample.",
+    "Fluent custom element retains its upstream 32px minimum host height; Bluent thumb role is 20px. A centered wrapper is used for the 20px row. No vendor CSS or product tokens were patched.",
+    "This is a quantified visual comparison, not a WCAG assessment or claim of pixel parity."
+  ]
+}

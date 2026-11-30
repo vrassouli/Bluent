@@ -54,9 +54,10 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         self.assertEqual(len(types),140)
         self.assertEqual(len(self.payload["SharedBaseContracts"]),8)
         property_count = sum(len(x["Properties"]) for x in types.values())
-        # The current bluent-v3 base includes Label.InfoButtonAriaLabel and the
-        # reviewed #435 Switch migration. Together with #418's twelve Dialog /
-        # Popover properties the cumulative component snapshot is exactly 795.
+        # The current bluent-v3 base includes Label.InfoButtonAriaLabel, the
+        # reviewed #435 Switch migration, the #418 Dialog/Popover additions and
+        # the separately reviewed #442 Slider v3 API migration (+7 properties).
+        # The cumulative component snapshot is exactly 802.
         label_properties = types["Bluent.UI::Bluent.UI.Components.Label"]["Properties"]
         base_label_signature = "String | get=True set=True | ParameterAttribute"
         self.assertEqual(label_properties["InfoButtonAriaLabel"], base_label_signature)
@@ -70,8 +71,8 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "LabelPosition": "Bluent.UI.Components.SwitchLabelPosition | get=True set=True | ParameterAttribute",
             "Required": "String | get=True set=True | ParameterAttribute",
         })
-        self.assertEqual(property_count, 795)
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()),196)
+        self.assertEqual(property_count, 802)
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()),197)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
