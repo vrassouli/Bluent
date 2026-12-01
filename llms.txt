@@ -191,3 +191,6 @@ The following pages describe an isolated, unreleased integration line. They are 
 - [RangeSlider implementation Skill](https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-rangeslider/SKILL.md)
 
 RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValue>; the existing 2.x reference remains authoritative for released consumers.
+- [Badge v3 component record (#445; task branch only)](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/docs/v3/components/badge.md)
+- [Badge v3 design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/docs/v3/design/BADGE-DESIGN-AND-API-CONTRACT.md)
+- [Badge v3 task Skill](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/.agents/skills/bluent-v3-badge/SKILL.md)

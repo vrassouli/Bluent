@@ -10,4 +10,9 @@ public enum BadgeColor
     Subtle,
     Success,
     Warning,
+
+    /// <summary>
+    /// Canonical Fluent spelling. <see cref="Sever"/> remains available for source compatibility.
+    /// </summary>
+    Severe,
 }

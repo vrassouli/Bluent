@@ -254,3 +254,17 @@ Acceptance limits remain explicit: no native Windows High Contrast/Contrast Them
 ### #444 local evidence checkpoint — 2026-11-30
 
 Focused FileSelect HtmlRenderer/contract tests pass 21/21; Bluent.UI and Demo.Pages Release builds passed with zero warnings/errors; the Component Lab source guard passes. The current-source browser probe passed Chrome/Edge × WebAssembly/production-published InteractiveServer (4/4 cells), including the newly added cumulative-overflow/callback assertions. Native OS picker, Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, endpoint upload-security policy, exact-head hosted CI and maintainer design/API approval are not claimed. Issue #444 remains In progress until the separate review/acceptance/merge gates are complete.
+
+## M32 — Badge semantics, compatibility and motion (#445; in progress; unreleased)
+
+| Area | Existing 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
+|---|---|---|---|
+| Public API | Appearance, Size, Shape, Color, IconDefinition?, Text, DropShadow, AnimateShadow and inherited base/Tooltip parameters. Sever is the existing enum spelling. | Retains current parameters and adds BadgeColor.Severe at the end, preserving Sever and its .sever class. | Additive enum name; existing enum ordinals and parameter signatures remain unchanged. |
+| Composition | Optional Icon then Text; no ChildContent, count binding or action callback. | Preserves composition; icon is decorative, text wrapper uses dir=auto; Button composition uses Button's Badge RenderFragment. | No nested arbitrary content, CounterBadge, or interactive Badge API implied. |
+| Tooltip / keyboard | Tooltip is inherited; root otherwise non-focusable. | Adds tabindex=0 only when Tooltip or TooltipContent exists; caller tabindex takes precedence. | Tooltip-bearing Badge is keyboard reachable; no click/activation/live-region behavior added. |
+| Motion | AnimateShadow pulses when DropShadow is enabled. | prefers-reduced-motion: reduce suppresses pulse and retains static shadow. | Accessibility improvement without changing default appearance. |
+| Color/token | Danger background exists; no approved Badge Danger text foreground under #418. | Retains existing styling and adds no guessed color/token or contrast claim. | Avoid Danger for meaningful text until shared contrast/token decision approves the foreground. |
+| Demo/evidence | Legacy examples lacked a complete variant gallery and tooltip focus path; one nested Badge/Button example did not match Button API. | Adds /components/badges live playground, galleries, reduced-motion note, tooltip and Button render-fragment composition. | Renderer/build evidence is separate from browser, OS, AT and visual acceptance. |
+| Design/release | No Badge-specific v3 record existed. | Owned Penpot page 67 with three proposal boards; canonical record, design/API contract and task Skill added. | AI-reviewed proposal only. No stable v3 package, merge or deployment. |
+
+Initial checkpoint before the latest icon/direction refinements: focused HtmlRenderer tests 7/7 and Demo.Pages Release build 0 warnings/errors. Rerun the focused tests, final Release builds, full solution suite and browser matrix on the final commit. Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver have not been tested. Exact-head hosted CI and human design sign-off are not claimed.

@@ -2,118 +2,224 @@
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Enums
 
+<PageTitle>Badge | Bluent UI</PageTitle>
+
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Badge</h1>
+    <div class="w-100 w-md-75 m-auto">
+        <header class="mb-8">
+            <h1>Badge</h1>
+            <p class="text-muted">
+                Compact, non-interactive markers for short status and category labels.
+                A Badge does not implement counting, overflow, or live announcements.
+            </p>
+        </header>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Badge></Badge>
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Live playground</h2>
+            <p class="text-muted">Change the parameters to preview the public Badge API.</p>
+
+            <div class="row g-5 align-items-start">
+                <div class="col-12 col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" for="badge-preview-text">Text</label>
+                            <input id="badge-preview-text" class="form-control" @bind="PreviewText" />
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" for="badge-preview-appearance">Appearance</label>
+                            <select id="badge-preview-appearance" class="form-select" @bind="PreviewAppearance">
+                                @foreach (var value in Enum.GetValues<BadgeAppearance>())
+                                {
+                                    <option value="@value">@value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" for="badge-preview-size">Size</label>
+                            <select id="badge-preview-size" class="form-select" @bind="PreviewSize">
+                                @foreach (var value in Enum.GetValues<BadgeSize>())
+                                {
+                                    <option value="@value">@value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" for="badge-preview-shape">Shape</label>
+                            <select id="badge-preview-shape" class="form-select" @bind="PreviewShape">
+                                @foreach (var value in Enum.GetValues<BadgeShape>())
+                                {
+                                    <option value="@value">@value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <label class="form-label" for="badge-preview-color">Color</label>
+                            <select id="badge-preview-color" class="form-select" @bind="PreviewColor">
+                                @foreach (var value in Enum.GetValues<BadgeColor>())
+                                {
+                                    <option value="@value">@value</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 d-flex flex-column justify-content-end gap-2">
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" @bind="PreviewDropShadow" />
+                                <span class="form-check-label">Drop shadow</span>
+                            </label>
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" @bind="PreviewAnimateShadow" disabled="@(!PreviewDropShadow)" />
+                                <span class="form-check-label">Animate shadow</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="h-100 min-vh-15 d-flex flex-column align-items-center justify-content-center gap-3 rounded-3 border p-5">
+                        <span class="text-muted small">Live result</span>
+                        @if (PreviewColor == BadgeColor.Danger)
+                        {
+                            <Badge Appearance="@PreviewAppearance"
+                                   Size="@PreviewSize"
+                                   Shape="@PreviewShape"
+                                   Color="@PreviewColor"
+                                   DropShadow="@PreviewDropShadow"
+                                   AnimateShadow="@PreviewAnimateShadow"
+                                   aria-hidden="true"
+                                   data-testid="badge-preview-result" />
+                            <span class="small text-muted">Danger swatch only; text foreground awaits the shared #418 decision.</span>
+                        }
+                        else
+                        {
+                            <Badge Text="@PreviewText"
+                                   Appearance="@PreviewAppearance"
+                                   Size="@PreviewSize"
+                                   Shape="@PreviewShape"
+                                   Color="@PreviewColor"
+                                   Icon="@FluentIcons.CheckmarkCircle"
+                                   DropShadow="@PreviewDropShadow"
+                                   AnimateShadow="@PreviewAnimateShadow"
+                                   data-testid="badge-preview-result" />
+                        }
+                        <code class="small text-center">Badge · @PreviewAppearance · @PreviewSize · @PreviewShape</code>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <h3>Appearance</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var appearance in Enum.GetValues<BadgeAppearance>())
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Appearance</h2>
+            <div class="d-flex flex-wrap align-items-center gap-5">
+                @foreach (var value in Enum.GetValues<BadgeAppearance>())
                 {
-                    <div>
-                        <div>@appearance</div>
-                        <div>
-                            <Badge Appearance="appearance" Text="+99"></Badge>
-                        </div>
+                    <div class="d-flex flex-column align-items-start gap-2">
+                        <span class="small text-muted">@value</span>
+                        <Badge Appearance="@value" Text="Approved" />
                     </div>
                 }
             </div>
         </section>
 
-        <h3>Size</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var size in Enum.GetValues<BadgeSize>())
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Sizes</h2>
+            <div class="d-flex flex-wrap align-items-center gap-5">
+                @foreach (var value in Enum.GetValues<BadgeSize>())
                 {
-                    <div>
-                        <div>@size</div>
-                        <div>
-                            <Badge Size="size"></Badge>
-                        </div>
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span class="small text-muted">@value</span>
+                        <Badge Size="@value" Text="42" />
+                    </div>
+                }
+            </div>
+            <p class="small text-muted mt-4 mb-0">Tiny and ExtraSmall are fixed dot-like markers; text is not intended to fit those sizes.</p>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Shapes</h2>
+            <div class="d-flex flex-wrap align-items-center gap-5">
+                @foreach (var value in Enum.GetValues<BadgeShape>())
+                {
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span class="small text-muted">@value</span>
+                        <Badge Shape="@value" Text="42" />
                     </div>
                 }
             </div>
         </section>
 
-        <h3>Shape</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var shape in Enum.GetValues<BadgeShape>())
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Colors</h2>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+                @foreach (var value in Enum.GetValues<BadgeColor>())
                 {
-                    <div>
-                        <div>@shape</div>
-                        <div>
-                            <Badge Shape="shape"></Badge>
-                        </div>
+                    <div class="d-flex flex-column align-items-center gap-2">
+                        <span class="small text-muted">@value</span>
+                        @if (value == BadgeColor.Danger)
+                        {
+                            <Badge Color="@value" Size="BadgeSize.Tiny" aria-hidden="true" />
+                            <span class="small text-muted">Swatch only</span>
+                        }
+                        else
+                        {
+                            <Badge Color="@value" Text="Status" />
+                        }
                     </div>
                 }
             </div>
+            <p class="small text-muted mt-4 mb-0">
+                <code>Sever</code> remains available for compatibility; <code>Severe</code> is the canonical spelling for new code.
+                Danger foreground contrast remains subject to the shared token decision.
+            </p>
         </section>
 
-        <h3>Color</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var color in Enum.GetValues<BadgeColor>())
-                {
-                    <div>
-                        <div>@color</div>
-                        <div>
-                            <Badge Color="color"/>
-                        </div>
-                    </div>
-                }
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Shadow and reduced motion</h2>
+            <div class="d-flex flex-wrap align-items-center gap-5">
+                <div class="d-flex flex-column gap-2">
+                    <span class="small text-muted">Static</span>
+                    <Badge Color="BadgeColor.Brand" Text="Saved" DropShadow />
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <span class="small text-muted">Animated (when motion is allowed)</span>
+                    <Badge Color="BadgeColor.Success" Text="Synced" DropShadow AnimateShadow />
+                </div>
             </div>
-        </section>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var color in Enum.GetValues<BadgeColor>())
-                {
-                    <div>
-                        <div>@color</div>
-                        <div>
-                            <Badge Color="color" DropShadow/>
-                        </div>
-                    </div>
-                }
-            </div>
-        </section>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var color in Enum.GetValues<BadgeColor>())
-                {
-                    <div>
-                        <div>@color</div>
-                        <div>
-                            <Badge Color="color" DropShadow AnimateShadow/>
-                        </div>
-                    </div>
-                }
-            </div>
+            <p class="small text-muted mt-4 mb-0">
+                The animated shadow stops when <code>prefers-reduced-motion: reduce</code> is active; the static shadow remains.
+            </p>
         </section>
 
-        <h3>Button Integration</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div class="d-flex gap-5">
-                @foreach (var h in Enum.GetValues<HorizontalSides>())
-                {
-                    @foreach (var v in Enum.GetValues<VerticalSides>())
-                    {
-                        <Button Icon="@FluentIcons.Alert"
-                                BadgeHorizontalPosition="h"
-                                BadgeVerticalPosition="v">
-                            <Badge>
-                                <Badge Text="+9"></Badge>
-                            </Badge>
-                        </Button>
-                    }
-                }
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Tooltip and composition</h2>
+            <div class="d-flex flex-wrap align-items-center gap-5">
+                <div class="d-flex flex-column gap-2">
+                    <span class="small text-muted">Keyboard-accessible tooltip</span>
+                    <Badge Text="More details" Color="BadgeColor.Informative" data-testid="badge-tooltip-example" Tooltip="This Badge becomes focusable so the inherited tooltip can open on focus." />
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <span class="small text-muted">Badge attached to a Button</span>
+                    <Button Text="Inbox" Badge="@NotificationBadge" BadgeHorizontalPosition="HorizontalSides.End" BadgeVerticalPosition="VerticalSides.Top" />
+                </div>
             </div>
+            <p class="small text-muted mt-4 mb-0">
+                A Badge is display-only. A surrounding Button owns keyboard activation and the action's accessible name.
+                The Badge itself has no count, overflow, or live-region behavior.
+            </p>
         </section>
     </div>
 </div>
+
+@code {
+    private string PreviewText { get; set; } = "Approved";
+    private BadgeAppearance PreviewAppearance { get; set; } = BadgeAppearance.Filled;
+    private BadgeSize PreviewSize { get; set; } = BadgeSize.Medium;
+    private BadgeShape PreviewShape { get; set; } = BadgeShape.Circular;
+    private BadgeColor PreviewColor { get; set; } = BadgeColor.Brand;
+    private bool PreviewDropShadow { get; set; }
+    private bool PreviewAnimateShadow { get; set; }
+
+    private RenderFragment NotificationBadge => @<Badge Text="+9"
+                                                         Color="BadgeColor.Informative"
+                                                         Size="BadgeSize.Small"
+                                                         Shape="BadgeShape.Circular" />;
+}

@@ -31,7 +31,7 @@
     --badge-bg-color: var(--colorBrandBackground);
     color: var(--colorNeutralForegroundOnBrand);
   }
-  
+
   &.danger {
     --badge-bg-color: var(--colorPaletteRedBackground3);
   }
@@ -46,30 +46,32 @@
     color: var(--colorNeutralForeground3);
   }
 
-  &.sever {
+  // Preserve the legacy .sever class while also supporting the canonical enum spelling.
+  &.sever,
+  &.severe {
     --badge-bg-color: var(--colorPaletteDarkOrangeBackground3);
     color: var(--colorNeutralForegroundOnBrand);
   }
-  
+
   &.subtle {
     --badge-bg-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
   }
-  
+
   &.success {
     --badge-bg-color: var(--colorPaletteGreenBackground3);
     color: var(--colorNeutralForegroundOnBrand);
   }
-  
+
   &.warning {
     --badge-bg-color: var(--colorPaletteYellowBackground3);
     color: var(--colorNeutralForeground1Static);
   }
-  
+
   &.drop-shadow {
     box-shadow: 0 0 15px 2px var(--badge-bg-color);
-    
-    &.animated{
+
+    &.animated {
       animation: badge-pulse-shadow 1.5s ease-in-out infinite alternate;
     }
   }
@@ -148,5 +150,11 @@
 
   &.rounded {
     border-radius: var(--borderRadiusMedium);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-badge.drop-shadow.animated {
+    animation: none;
   }
 }

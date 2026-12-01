@@ -1,10 +1,10 @@
 @namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="GetRootAttributes()" id="@Id" class="@GetComponentClass()" style="@Style">
     @if (Icon is not null)
     {
-        <Icon Value="@Icon"/>
+        <Icon Value="@Icon" aria-hidden="true" />
     }
-    <div class="text">@Text</div>
+    <div class="text" dir="auto">@Text</div>
 </div>

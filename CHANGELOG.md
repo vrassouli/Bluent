@@ -416,3 +416,4 @@ Future releases will add a dated section here and move the relevant entries from
 [2.0.0]: https://github.com/vrassouli/Bluent/compare/v1.0.368...v2.0.0
 [1.0.368]: https://github.com/vrassouli/Bluent/compare/v1.0.367...v1.0.368
 [1.0.367]: https://github.com/vrassouli/Bluent/compare/9056d1c5b3b9f0d714854da0a1712efa55fd3ed8...v1.0.367
+- [Bluent.UI, v3 development] Badge #445 retains the existing typed IconDefinition? plus Text composition and legacy enum/color vocabulary; adds BadgeColor.Severe without removing Sever, a focusable Tooltip trigger only when Tooltip content exists, decorative icon semantics, dir=auto text and reduced-motion handling for animated shadow. The /components/badges showcase, page-67 Penpot proposal, v3 record, design/API contract and M32 migration row are isolated to v3/issue-445-badge; renderer/build checkpoints are distinct from unrun browser, native OS and spoken AT acceptance. Released 2.x packages/docs remain unchanged.
