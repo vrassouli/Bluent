@@ -15,6 +15,25 @@ It does **not** upload, persist, parse, scan, authorize, or validate file conten
 - Component: `FileSelect`
 - Selected model: `Bluent.UI.Components.FileSelectComponent.SelectedFile`, a record wrapping `IBrowserFile`.
 
+
+### Inherited Bluent base surface
+
+FileSelect also inherits public members from `BluentUiComponentBase` / `BluentComponentBase`:
+
+| Member | Type / default | Meaning |
+| --- | --- | --- |
+| `Class` | `string?`, `null` | Additional component CSS class. |
+| `Style` | `string?`, `null` | Inline style string. |
+| `AdditionalAttributes` | `Dictionary<string, object>?`, `null` | Captures unmatched HTML attributes and forwards them to the component root. |
+| `Id` | `string` | Uses the supplied `id` attribute or generates an identifier. |
+| `Tooltip` and `TooltipContent` | `string?` / `RenderFragment?`, `null` | Optional inherited tooltip text or content. |
+| `TooltipPlacement` | `Placement`, `Top` | Placement of the inherited tooltip. |
+| `TooltipAppearance` | `PopoverAppearance`, `Default` | Appearance of the inherited tooltip. |
+| `DisplayTooltipArrow` | `bool`, `false` | Whether the inherited tooltip displays its arrow. |
+
+The inherited public methods `SetStateHasChanged()` and `DisposeAsync()` are also available. `DisposeAsync()` performs the inherited tooltip-service cleanup when a tooltip is configured.
+
+
 ### Parameters
 
 | Parameter | Type | Default | Meaning |
@@ -76,7 +95,7 @@ A full multi-file collection disables the picker trigger. Removing a file frees 
 | Clear | `OnFileRemoved` for every prior file (list order), then one `OnChange` with an empty snapshot. |
 | Reject a batch or cancel the chooser | No file callbacks and no `OnChange`. A rejected batch only updates the localized capacity alert. |
 
-All callbacks in the selection and UI removal paths are awaited in sequence. Consumer exceptions are not swallowed.
+Callbacks in selection and UI removal event paths are awaited sequentially. The compatibility methods `Remove(SelectedFile)` and `Clear()` retain their synchronous `void` signatures and enqueue that same asynchronous pipeline; callers cannot await completion through those methods. Callback exceptions are not intentionally swallowed.
 
 ## Accessibility and internationalization
 
@@ -129,6 +148,6 @@ Current implementation is on `v3/issue-444-fileselect`. The following local chec
 
 - `Bluent.UI` Release build: zero warnings and zero errors.
 - `Bluent.UI.Demo.Pages` Release build with `-warnaserror`: zero warnings and zero errors.
-- Focused FileSelect contract/render tests: **22/22**, including fa-IR resource lookup (HTML-decoded renderer output).
+- Focused FileSelect contract/render tests: **23/23**, including inherited base API/root-attribute regression coverage and fa-IR resource lookup (HTML-decoded renderer output).
 
-The design proposal is recorded on page 66 of the project-owned Penpot file. See the linked design contract for exact file/page/board IDs and its review boundary. The current Component Lab source/probe was rerun on **Chrome and Edge × WebAssembly and Production-published InteractiveServer (4/4 cells)**. In each cell, real hydrated Blazor InputFile components received deterministic synthetic files through Chromium CDP; the probe verified single-file replacement, multiple selection, aggregate-cap overflow rejection after removal, preservation of the prior selection, no callbacks for a rejected batch, acceptance into the remaining slot, selected/removed callback counts, focus destination, per-file accessible remove names, RTL, 320px layout and no HTTP/JavaScript runtime signals. Production Server cells completed a real SignalR/WebSocket handshake. This is browser-driven synthetic-file evidence, **not** opening the user native OS file picker, native Windows Contrast Themes, spoken screen-reader acceptance, or endpoint upload-security validation. Exact-head hosted CI, maintainer review, PR acceptance and merge remain separate gates.
+The editable design proposal is recorded on page 66 of the project-owned Penpot file. The three boards received a delegated technical/design-artifact audit on 2026-12-01 (209 text nodes; no text-box or board-bound overflow); they remain marked AI REVIEWED · V3 PROPOSAL and are not represented as separate human designer approval. See the linked design contract and [audit report](../quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md) for exact IDs and review boundaries. The current Component Lab source/probe was rerun on **Chrome and Edge × WebAssembly and Production-published InteractiveServer (4/4 cells)**. In each cell, real hydrated Blazor InputFile components received deterministic synthetic files through Chromium CDP; the probe verified single-file replacement, multiple selection, aggregate-cap overflow rejection after removal, preservation of the prior selection, no callbacks for a rejected batch, acceptance into the remaining slot, selected/removed callback counts, focus destination, per-file accessible remove names, RTL, 320px layout and no HTTP/JavaScript runtime signals. Production Server cells completed a real SignalR/WebSocket handshake. This is browser-driven synthetic-file evidence, **not** opening the user native OS file picker, native Windows Contrast Themes, spoken screen-reader acceptance, or endpoint upload-security validation. The local audit follow-up Release solution build completed with **0 warnings / 0 errors** and full solution tests passed **363/363**; focused FileSelect tests passed **23/23**. Documentation contract passed with 0 findings, Skill contract reviewed 6 files with 0 errors, and Markdown links were checked in 277 files. Hosted GitHub Actions on the original implementation source commit completed 11/11 workflows successfully; the audit follow-up commit requires its own exact-head CI run. Native OS picker parity, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, consuming-endpoint upload security and separate maintainer/platform acceptance remain open gates; the component is unreleased and PR #581 is not merged.

@@ -1,6 +1,6 @@
 # Bluent v3 FileSelect — #444 task-branch handoff
 
-> **Implementation and local four-cell browser matrix complete; design/maintainer review, exact-head CI and PR acceptance remain open.** Use this Skill only for the isolated v3 task branch v3/issue-444-fileselect targeting bluent-v3. FileSelect v3 is not released. The existing 2.x FileSelect reference and consumer Skill remain authoritative for released packages.
+> **Implementation, delegated source/design-artifact audit and hosted CI complete; native OS/assistive-technology acceptance and final maintainer sign-off remain open.** Use this Skill only for the isolated v3 task branch v3/issue-444-fileselect targeting bluent-v3. FileSelect v3 is not released. The existing 2.x FileSelect reference and consumer Skill remain authoritative for released packages.
 
 ## Source of truth
 
@@ -17,6 +17,8 @@
 - Package/namespace: Bluent.UI / Bluent.UI.Components.
 - Retain Text, Icon, Accept, ShowFileInfo, AllowRemove, Disabled, Appearance, Shape, MaxFiles, OnChange, OnFileSelected, OnFileRemoved, Remove, Clear, GetIcon.
 - SelectedFile.File wraps IBrowserFile.
+
+- Also inherited: `Class`, `Style`, `AdditionalAttributes`, computed `Id`, `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`, `SetStateHasChanged()` and `DisposeAsync()` from `BluentUiComponentBase` / `BluentComponentBase`. See the canonical reference for types/defaults and tooltip lifecycle ownership.
 - Do not invent a Multiple parameter: multi mode derives from MaxFiles > 1.
 - Do not add upload/persistence/virus-scan/server-authorization APIs, a custom drop zone, InputBase binding, upload progress or new global tokens.
 
@@ -28,7 +30,7 @@
 - Check InputFileChangeEventArgs.FileCount before GetMultipleFiles so the latter is never called with an insufficient maximum.
 - With one slot left, the picker enters single-select mode. At full capacity, the multi picker remains visible but disabled. Removing a file frees one slot.
 - Await OnFileSelected in input order then one final OnChange snapshot. Replacement awaits old removal(s), new selection, then snapshot. Removal/clear commits state first, awaits removal callbacks in previous order, then one snapshot. Rejected/cancelled selection emits no file callbacks.
-- Snapshot collections are copies; callback exceptions are not swallowed.
+- Snapshot collections are detached array copies, not immutable collections. UI event paths await callbacks sequentially. The legacy synchronous `void Remove/Clear` methods enqueue the same asynchronous pipeline, so callers cannot await completion through those methods.
 - Remove buttons have localized names/titles containing the actual filename. After removal, restore focus to the remaining file list or component content after the final item.
 - Accept is only a browser/OS chooser hint. The receiving application must validate authorization, byte-size, file content/type, safe storage name, scanning and persistence independently.
 
@@ -43,7 +45,7 @@ Run from the repository root:
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
 
-The 2026-11-30 local checkpoint: focused renderer/contract tests 22/22; library and Demo.Pages Release builds 0 warnings/errors; Chrome/Edge × WebAssembly/production-published InteractiveServer Component Lab matrix 4/4. The browser runner injects deterministic synthetic files through Chromium CDP into the real Blazor InputFile callback. It verifies selection/removal callbacks, aggregate overflow rejection and state preservation, remaining-slot acceptance, rendered remove name, focus destination, RTL and narrow layout. It does **not** open the OS native chooser or certify spoken AT, physical keyboard/OS chooser parity, native Windows Contrast Themes, endpoint authorization/content scanning or WCAG conformance. Exact-head GitHub Actions CI and maintainer acceptance remain separate gates.
+The 2026-12-01 audit follow-up local checkpoint: focused renderer/contract tests 23/23; full Release solution tests 363/363; Release solution build 0 warnings/errors; library and Demo.Pages Release builds 0 warnings/errors; Chrome/Edge × WebAssembly/production-published InteractiveServer Component Lab matrix 4/4. The browser runner injects deterministic synthetic files through Chromium CDP into the real Blazor InputFile callback. It verifies selection/removal callbacks, aggregate overflow rejection and state preservation, remaining-slot acceptance, rendered remove name, focus destination, RTL and narrow layout. It does **not** open the OS native chooser or certify spoken AT, physical keyboard/OS chooser parity, native Windows Contrast Themes, endpoint authorization/content scanning or WCAG conformance. Documentation contract passed with 0 findings, Skill contract reviewed 6 files with 0 errors, and Markdown links were checked in 277 files. Hosted GitHub Actions on the original implementation source commit completed 11/11 workflows successfully; rerun exact-head CI after the audit docs/test commit. A delegated source/design-artifact audit on 2026-12-01 is recorded in `docs/v3/quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md`; the three Penpot boards remain marked AI REVIEWED · V3 PROPOSAL rather than human-approved. Native OS picker parity, native Contrast Themes, spoken Narrator/NVDA/VoiceOver output, endpoint upload-security evidence and final maintainer acceptance remain separate gates.
 
 ## Version routing
 

@@ -45,6 +45,9 @@ Preserve the existing component surface in the v3 branch:
 - Public methods: `Remove(SelectedFile)`, `Clear()`, `GetIcon(string)`.
 - Selected model: `SelectedFile(IBrowserFile File)`.
 
+
+The direct list above is not the entire inherited consumer surface. `FileSelect` inherits `Class`, `Style`, capture-unmatched `AdditionalAttributes`, computed `Id`, `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`, `SetStateHasChanged()` and `DisposeAsync()` from `BluentUiComponentBase` / `BluentComponentBase`. The canonical component reference records their types and defaults. Tooltip registration/cleanup is owned by the inherited `ITooltipService` lifecycle.
+
 No upload API, progress contract, custom drop zone, file persistence, server-side validation, `InputBase` value binding or new parameter is introduced.
 
 ## 4. Decisions resolved for issue #444
@@ -70,7 +73,7 @@ No upload API, progress contract, custom drop zone, file persistence, server-sid
 | Clear | Commit empty list → `OnFileRemoved` in prior list order → one `OnChange(empty)`. |
 | Cancel/reject | No file callback and no `OnChange`. |
 
-The synchronous public `Remove` and `Clear` signatures are preserved and enqueue the same asynchronous callback pipeline on the component dispatcher.
+The synchronous public `void Remove` and `void Clear` signatures are preserved and enqueue the same sequential asynchronous callback pipeline on the component dispatcher. A consumer calling these compatibility methods cannot await completion through their return value; the interactive UI event paths do await the callback sequence.
 
 ## 6. Accessibility, localization and responsive rules
 
@@ -98,14 +101,14 @@ The synchronous public `Remove` and `Clear` signatures are preserved and enqueue
 
 ## 8. Local evidence checkpoint — 2026-11-30
 
-- Focused HtmlRenderer/contract tests: **22/22**.
+- Focused HtmlRenderer/contract tests: **23/23**, including inherited base API reflection and root Class/Style/id/aria attribute forwarding.
 - Bluent.UI Release build and Bluent.UI.Demo.Pages Release build with -warnaserror: **0 warnings / 0 errors** at the local checkpoint.
 - Component Lab real-browser matrix: **Chrome/Edge × WebAssembly/Production-published InteractiveServer, 4/4 cells passed** on the current working source. Each cell exercises the same FileSelect path with deterministic synthetic files injected into the real Blazor InputFile event through Chromium CDP.
 - New end-to-end gates in each cell: accepted selection callbacks, removal callback count, aggregate capacity after a removal, whole-batch rejection when one slot remains, preservation of the prior file and absence of selection callbacks on rejection, subsequent acceptance into the remaining slot, per-file accessible remove name, focus destination, single-file Replace mode, disabled full multi mode, RTL and 320px reflow.
 - All four browser runs completed with no observed application HTTP failures or unhandled JavaScript exceptions; disposable browser cleanup reported zero remaining processes. The Production-published Server runs completed a real SignalR/WebSocket handshake.
 - Browser probe runner and source guard: python scripts/quality/check_v3_component_lab.py passes.
 
-The evidence is not a native OS picker test: the browser real Blazor InputFile pipeline receives deterministic synthetic files using the browser debugging protocol. It does not certify native Windows Contrast Themes, spoken screen-reader output, physical keyboard behavior inside the OS file chooser, server endpoint authorization/content scanning/size policy, or comprehensive WCAG conformance. The three boards remain an editable proposal and have not received maintainer visual approval. Exact-head hosted CI, PR review/acceptance and merge remain open.
+The evidence is not a native OS picker test: the browser real Blazor InputFile pipeline receives deterministic synthetic files using the browser debugging protocol. It does not certify native Windows Contrast Themes, spoken screen-reader output, physical keyboard behavior inside the OS file chooser, server endpoint authorization/content scanning/size policy, or comprehensive WCAG conformance. The three boards remain an editable proposal marked AI REVIEWED · V3 PROPOSAL, not separate human designer approval. A delegated technical/design-artifact audit on 2026-12-01 inspected 209 text nodes across the three 1440 × 1660 boards with no text-box or board-bound overflow; the audit report is [BLUENT-FILESELECT-REVIEW-2026-12-01.md](../quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md). Local audit follow-up: Release solution build **0 warnings / 0 errors**; full Release solution tests **363/363**; docs contract **0 findings**; Skill contract **6 files / 0 errors**; Markdown links **277 files**. Hosted exact-source GitHub Actions on the original implementation head completed 11/11 workflows successfully; the follow-up documentation/test commit requires a fresh exact-head run. Native OS picker, native contrast, spoken assistive technology and consuming-endpoint upload-security acceptance remain open.
 
 ## 9. Non-claims and remaining proof
 

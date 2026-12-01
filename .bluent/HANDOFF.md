@@ -1,3 +1,11 @@
+## 2026-12-01 FileSelect #444 — delegated source/design audit checkpoint
+
+- PR [#581](https://github.com/vrassouli/Bluent/pull/581), branch `v3/issue-444-fileselect` → `bluent-v3`; remains Draft/open/unmerged/unreleased. Source head `d978c44d965df93b0718f8205ef751563eb128a3` hosted CI: **11/11 workflows passed** after rerunning only the Edge / en-US Label Info artifact-upload transient.
+- Audit report: `docs/v3/quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md`. Engineering/source and design-artifact review passed within the tested scope. The API inventory now includes inherited Bluent base parameters/methods and service/lifetime ownership; a regression test covers inherited parameters plus root Class/Style/id/aria attributes (**23/23 focused FileSelect tests**).
+- Penpot Page 66 in owned file `Bluent v3 Design System` saved version `FileSelect #444 · delegated technical and design audit · 2026-12-01`; 209 text nodes across three boards, zero geometry overflow. Two copy mismatches were corrected. Boards remain AI REVIEWED · V3 PROPOSAL, not separate human designer approval.
+- Native OS chooser, physical keyboard in OS picker, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, consumer upload security and final human/platform sign-off remain unverified. CDP synthetic files exercise Blazor InputFile but are not these native tests.
+- Issue #444 stays In progress; keep PR Draft until the remaining review gates are accepted. Audit follow-up local validation is complete: Release build 0 warnings/errors, full tests 363/363, docs contract 0 findings, Skill contract 6 files / 0 errors, Markdown links 277 files and git diff --check clean. Push the audit docs/test commit and verify fresh exact-head GitHub Actions before changing PR readiness. No merge, Done status, release, package publication or deployment.
+
 ## 2026-11-29 Issue #418 — Foundation completion & closure-readiness PR
 
 - Branch: `v3/issue-418-completion` (from `origin/bluent-v3` at `a7bbeaf5`); PR targeting `bluent-v3` is open, non-draft, and ready for maintainer sign-off. GitHub Project #5 Status: **Review** (not Done; no merge/publish/deployment; `Dev`/`main`/`2.x` untouched).

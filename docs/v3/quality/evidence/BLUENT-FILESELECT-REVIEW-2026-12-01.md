@@ -1,0 +1,124 @@
+# FileSelect (#444) — delegated technical and design audit
+
+**Review date:** 2026-12-01
+**Reviewed source head:** `d978c44d965df93b0718f8205ef751563eb128a3`
+**Task branch / target:** `v3/issue-444-fileselect` → `bluent-v3`
+**PR:** [#581](https://github.com/vrassouli/Bluent/pull/581)
+**Decision:** Source and design-structure audit pass within the verified scope. FileSelect remains an unreleased v3 proposal. Native OS picker and spoken assistive-technology acceptance are not claimed.
+
+## 1. Scope reviewed
+
+Reviewed the FileSelect Razor/C# implementation, selected-file model, SCSS and compiled component stylesheet, localization resources, HtmlRenderer contract tests, Component Lab fixture and CDP probe, showcase, canonical reference, design/API contract, migration row, task Skill, and Penpot Page 66. Compared the implementation with the original `bluent-v3` base and the approved atomic-overflow policy recorded on #444.
+
+The prior defects carried forward from #411/#552/#553 are addressed in the reviewed source:
+- remove actions expose a localized accessible name/title containing the specific filename;
+- `Accept` is a chooser hint, not a validation or security boundary;
+- `MaxFiles` is enforced cumulatively across picker openings;
+- an over-capacity batch is rejected atomically, prior state is preserved, and localized alert feedback is rendered.
+
+## 2. Public API inventory
+
+### Direct FileSelect surface
+
+**Parameters:** `Text` (null), `Icon` (null), `Accept` (null), `ShowFileInfo` (true), `AllowRemove` (true), `Disabled` (false), `Appearance` (`ButtonAppearance.Default`), `Shape` (`ButtonShape.Rounded`), and `MaxFiles` (1).
+
+**Callbacks:** `OnChange(EventCallback<IEnumerable<SelectedFile>>)`, `OnFileSelected(EventCallback<SelectedFile>)`, and `OnFileRemoved(EventCallback<SelectedFile>)`.
+
+**Public members:** `Remove(SelectedFile)`, `Clear()`, and `GetIcon(string)`. The selected-file model remains `SelectedFile(IBrowserFile File)`. Multi-select is derived from `MaxFiles > 1`; no new `Multiple`, upload, persistence, progress, drop-zone, or `InputBase` value-binding API is introduced.
+
+### Inherited public surface
+
+FileSelect inherits `BluentUiComponentBase` and `BluentComponentBase`. The complete consumer surface therefore also includes:
+- `Class` and `Style` (null by default);
+- `AdditionalAttributes` (capture-unmatched-values dictionary; null by default);
+- `Id` (public computed property; uses a supplied `id` attribute or generates an identifier);
+- `Tooltip` and `TooltipContent` (null by default), `TooltipPlacement` (`Placement.Top`), `TooltipAppearance` (`PopoverAppearance.Default`), and `DisplayTooltipArrow` (false);
+- inherited `SetStateHasChanged()` and `DisposeAsync()`.
+
+The published v3 API inventory was incomplete because it listed only FileSelect's direct members. The canonical reference and design contract are being corrected to include this inherited surface; no source API change is needed.
+
+### Runtime dependencies and lifetime
+
+- Blazor `InputFile` supplies the native browser file-selection event and `IBrowserFile` handles.
+- `IDomHelper` is injected by FileSelect and activates the hidden `InputFile` from the visible Bluent Button using the existing JS module's `invokeClickEvent` helper.
+- `IStringLocalizer<FileSelectResources>` supplies English and Persian (`fa-IR`) names and capacity feedback.
+- The inherited `BluentUiComponentBase` injects `ITooltipService`; it registers a tooltip when configured and destroys it in `DisposeAsync`.
+- Blazor's framework-managed InputFile interop is used; FileSelect adds no component-specific JS module or custom file-byte storage.
+
+## 3. Behavioral and interaction audit
+
+- `MaxFiles == 1`: the picker remains single-select; the next accepted one-file selection replaces the current collection.
+- `MaxFiles <= 0`: zero capacity; the chooser is disabled and no new selection is accepted.
+- `MaxFiles > 1`: acceptance requires `selectedCount + incomingCount <= MaxFiles`.
+- `FileCount` is inspected before `GetMultipleFiles`; the latter is called with the complete incoming count, avoiding its insufficient-capacity exception.
+- Over-capacity input is rejected atomically; the current selection remains intact and no selection/removal/`OnChange` callback is emitted for the rejected batch.
+- One remaining slot switches the chooser to single selection; a full multi-file chooser stays visible but disabled. Removing a file restores capacity.
+- Runtime cap reduction above one preserves already selected items and blocks additions until below the new cap. At one, the next accepted one-file selection follows the single-file replacement rule.
+- UI event paths await selection/removal callbacks in deterministic order and emit one copied final snapshot after a committed mutation. The snapshot is a detached array copy, not an immutable collection.
+- The legacy public synchronous `void Remove/Clear` signatures enqueue the same asynchronous notification pipeline. Callers cannot await that pipeline through those compatibility methods; UI event paths do await callbacks sequentially. Callback exceptions are not deliberately swallowed.
+- File names are encoded as text and rendered with `dir="auto"`. Remove buttons are localized per file. Focus returns to the remaining list or component content after the final item is removed.
+- `ShowFileInfo=false` hides selected-file rows without disabling capacity enforcement or rejection feedback. `AllowRemove=false` intentionally removes per-file remove actions.
+
+## 4. Visual and design audit
+
+The three editable boards on the project-owned **Bluent v3 Design System** Penpot file, Page 66, were exported and visually inspected:
+
+- Board 1 — anatomy, public API and visual states: 96 text nodes.
+- Board 2 — selection policy, callbacks, focus and ARIA: 71 text nodes.
+- Board 3 — themes, RTL, responsive behavior and Fluent crosswalk: 42 text nodes.
+
+**209 text nodes total; no text node exceeded its own text box or its board bounds.** Each board is 1440 × 1660. Title hierarchy, spacing, Light/Dark specimens, the 320px layout specimen, RTL specimen and Fluent crosswalk were reviewed. This is a design-artifact and geometry review, not pixel-diff certification or separate human designer approval.
+
+Three copy-level corrections were made to the editable boards:
+- “immutable snapshot” was changed to “copied snapshot,” accurately describing a detached array copy;
+- runtime cap reduction now distinguishes the `>1` preservation case from the `==1` replacement behavior;
+- the API section now calls out the inherited Bluent styling, attributes and tooltip parameters.
+
+The boards remain visibly marked **AI REVIEWED · V3 PROPOSAL**. The audit does not convert that proposal marker into human sign-off.
+
+### Theme contrast spot-check
+
+The shipped default theme text/background pair used by the rejection message was checked:
+- Light: `#bc2f32` on `#fdf6f6` — **5.48:1**.
+- Dark: `#e37d80` on `#3f1011` — **5.81:1**.
+
+These are the explicit source color pairs in the shipped theme CSS, not a claim about every theme, every state, or full WCAG conformance. The component uses existing shipped theme roles and no draft #418 aliases. Forced-colors uses system colors; reduced-motion overrides are present.
+
+### Fluent 2 decision
+
+The pinned `@fluentui/web-components@3.1.3` inventory has no dedicated FileSelect element. The chosen Bluent-specific composition—native Blazor `InputFile`, Bluent Button trigger, and styled semantic list rows—is deliberate. No one-to-one Fluent custom-element parity is claimed.
+
+## 5. Verification evidence
+
+### Local evidence at the implementation checkpoint
+
+- Focused FileSelect HtmlRenderer/contract tests after the inherited API regression addition: **23/23**.
+- Full Release solution build with `-warnaserror`: **0 warnings / 0 errors**. Full Release solution tests: **363/363**, no failures or skips.
+- Release solution build with warnings as errors: **0 warnings / 0 errors**.
+- Documentation contract: passed, 0 findings; docs tests 22/22.
+- Skill contract: passed, 6 files reviewed, 0 errors.
+- Component Lab source contract passed. Skill contract: 6 reviewed files, 0 errors. Markdown link check: 277 files, no broken local links. `git diff --check` passed.
+- Current-source browser matrix: **4/4** — Chrome/Edge × WebAssembly/production-published InteractiveServer. Synthetic files were injected into the real Blazor InputFile pipeline; selection/replacement, aggregate overflow rejection, prior-state preservation, callbacks, removal, capacity recovery, accessible remove names, focus destination, RTL and 320px layout were checked.
+
+### Hosted GitHub Actions on the reviewed commit
+
+The 11 workflow runs associated with the original implementation commit `d978c44d965df93b0718f8205ef751563eb128a3` all completed successfully: **11/11 success, 0 failed, 0 pending**. The audit follow-up includes documentation and regression-test changes; it requires a fresh exact-head hosted CI run after commit/push. Do not infer CI success for a commit that has not yet run.
+
+The one initial browser job failure was an artifact-upload `ECONNRESET` after its 18/18 browser assertions passed. Only that job was rerun; the rerun, including artifact finalization, passed.
+
+## 6. Explicit evidence limits / external acceptance
+
+The automated browser probes use CDP-injected synthetic files. They exercise the real hydrated Blazor InputFile pipeline but do not open the native OS file chooser. This review did not capture:
+- native Windows/macOS/Linux picker parity or physical keyboard operation inside the OS chooser;
+- native Windows Contrast Themes visual behavior for FileSelect;
+- spoken Narrator/NVDA/VoiceOver output;
+- upload endpoint authorization, byte-size enforcement, content inspection, scanning or safe storage behavior (consumer/server responsibility);
+- comprehensive WCAG certification or pixel-diff parity against Fluent.
+
+These are not represented as completed evidence. They remain separate platform/assistive-technology and consuming-application acceptance checks.
+
+## 7. Review decision
+
+**Engineering/source review: pass. Design-artifact review: pass within the documented proposal scope. Hosted CI: pass on the reviewed source commit.** No blocking defect was found in the reviewed source or tested behavior.
+
+This delegated AI audit does not turn the editable Penpot proposal into separately human-approved design. The component remains unreleased and unmerged. PR #581 can be handed to the maintainer for final platform/AT and product sign-off; Issue #444 must not be marked Done until required remaining acceptance and merge into `bluent-v3` are complete.

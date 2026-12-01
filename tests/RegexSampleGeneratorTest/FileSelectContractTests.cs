@@ -95,14 +95,48 @@ public sealed class FileSelectContractTests
     {
         var markup = await RenderAsync(new()
         {
+            [nameof(FileSelect.Class)] = "consumer-file-select",
+            [nameof(FileSelect.Style)] = "min-width: 12rem",
+            ["id"] = "contract-file-select",
             ["aria-label"] = "Contract attachments",
             ["aria-describedby"] = "attachments-help"
         });
         var root = Regex.Match(markup, @"^<div\b[^>]*>").Value;
         Assert.Multiple(() =>
         {
+            Assert.That(Attribute(root, "id"), Is.EqualTo("contract-file-select"));
+            Assert.That(Attribute(root, "class"), Does.Contain("consumer-file-select"));
+            Assert.That(Attribute(root, "style"), Does.Contain("min-width: 12rem"));
             Assert.That(Attribute(root, "aria-label"), Is.EqualTo("Contract attachments"));
             Assert.That(Attribute(root, "aria-describedby"), Is.EqualTo("attachments-help"));
+        });
+    }
+
+    [Test]
+    public void Retains_inherited_Bluent_component_parameters_and_lifecycle_methods()
+    {
+        var type = typeof(FileSelect);
+
+        Assert.Multiple(() =>
+        {
+            foreach (var property in new[]
+            {
+                "Class",
+                "Style",
+                "AdditionalAttributes",
+                "Id",
+                "Tooltip",
+                "TooltipContent",
+                "TooltipPlacement",
+                "TooltipAppearance",
+                "DisplayTooltipArrow"
+            })
+            {
+                Assert.That(type.GetProperty(property), Is.Not.Null, $"Missing inherited property: {property}");
+            }
+
+            Assert.That(type.GetMethod("SetStateHasChanged"), Is.Not.Null);
+            Assert.That(type.GetMethod("DisposeAsync"), Is.Not.Null);
         });
     }
 
