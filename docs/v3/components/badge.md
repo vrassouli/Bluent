@@ -1,6 +1,6 @@
 # Badge — v3 component record
 
-> **Unreleased v3 task-branch implementation.** This record documents Issue [#445](https://github.com/vrassouli/Bluent/issues/445) on branch **v3/issue-445-badge**, targeting **bluent-v3**. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
+> **Unreleased v3 implementation.** This record documents Issue [#445](https://github.com/vrassouli/Bluent/issues/445) and its integration PR [#582](https://github.com/vrassouli/Bluent/pull/582), targeting **bluent-v3** only. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
 
 ## Identity and provenance
 
@@ -14,7 +14,7 @@
 | Integration target | bluent-v3 only |
 | Design source | Owned Penpot file **Bluent v3 Design System**, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 67 a442c1f7-df34-80df-8009-075e82cc7deb |
 | Design boards | Anatomy/API a442c1f7-df34-80df-8009-075f257d8efc; variants a442c1f7-df34-80df-8009-075f28707445; accessibility/RTL a442c1f7-df34-80df-8009-075f3c9d42e3 |
-| Design status | AI-reviewed proposal under delegated technical review; **not independently human-approved** |
+| Design status | Three editable AI-reviewed proposal boards; qualitative visual inspection and delegated technical review recorded; **not independently human-approved and no pixel-diff certification claimed** |
 
 See the [design and API contract](../design/BADGE-DESIGN-AND-API-CONTRACT.md) for the source-to-design decisions and crosswalk.
 
@@ -116,7 +116,7 @@ The browser matrix verifies the shared demo and 27 rendered Badge specimens, liv
 
 ## 2.x → v3 impact
 
-No existing released 2.x package, source branch, CSS asset, or consumer reference is changed by this task branch. The new Severe enum name is additive and preserves Sever; reduced-motion and tooltip focus behavior are source-level v3 improvements; the optional icon's CLR type remains IconDefinition?. The v3 work is unmerged and unreleased. See [migration impact M32](../design/MIGRATION-IMPACT-LEDGER.md#m32--badge-semantics-compatibility-and-motion-issue-445-in-progress-unreleased).
+No existing released 2.x package, source branch, CSS asset, or consumer reference is changed by this task branch. The new Severe enum name is additive and preserves Sever; reduced-motion and tooltip focus behavior are source-level v3 improvements; the optional icon's CLR type remains IconDefinition?. The v3 work targets only the unreleased `bluent-v3` line through PR #582; it is not published as a stable NuGet API. See [migration impact M32](../design/MIGRATION-IMPACT-LEDGER.md#m32--badge-semantics-compatibility-and-motion-issue-445-implementation-complete-unreleased).
 
 ## Retained browser artifacts
 
@@ -127,4 +127,4 @@ No existing released 2.x package, source branch, CSS asset, or consumer referenc
 
 ## Acceptance boundary
 
-Implementation, source/API inventory, local Release/test gates, demo, browser evidence and migration/docs/Skill coverage are complete on the isolated task branch. The remaining gates are exact-head hosted CI, review of the delegated design proposal/parity and PR acceptance/merge into `bluent-v3`. Native OS contrast themes and spoken screen-reader output were not run and are not claimed. The broader #421 Component Lab completion and #418 token approval remain separate foundation issues. No stable package, release, merge into Dev/main, or deployment is implied.
+Implementation, source/API inventory, local Release/test gates, demo, browser evidence, migration/docs/Skill coverage, exact-head hosted CI and the PR integration path into unreleased `bluent-v3` are complete for #445. Native OS contrast themes and spoken screen-reader output were not run and are not claimed; the qualitative Penpot review is not a pixel-diff certification. The broader #421 Component Lab completion and #418 token approval remain separate foundation issues. No stable package, release, merge into Dev/main, or deployment is implied.

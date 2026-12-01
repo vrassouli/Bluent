@@ -47,7 +47,7 @@
 - [x] Final exact-head local .NET Release build (0 warnings/errors) and solution tests (372/372); focused Badge tests 9/9.
 - [x] Dedicated Chrome/Edge × WebAssembly/production InteractiveServer probe (15/15 per cell; 60/60) with eight retained desktop/mobile PNGs and four JSON reports.
 - [ ] Native OS contrast and spoken NVDA/Narrator/VoiceOver evidence (not run; not claimed).
-- [ ] Exact-head hosted CI and PR acceptance/merge into bluent-v3.
+- [x] Exact-head hosted CI: 13/13 workflows and 56/56 checks passed on `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb`; PR #582 is the integration path into `bluent-v3`.
 
 ## Evidence boundary
 

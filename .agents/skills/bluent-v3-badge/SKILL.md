@@ -1,6 +1,6 @@
 # Bluent v3 Badge — #445 task handoff
 
-> **Review-ready · PR #582 · exact-head hosted CI 13/13 green · unreleased.** Use only with `v3/issue-445-badge` targeting `bluent-v3`. This Skill does not replace the existing 2.x consumer reference or imply a stable package/API.
+> **Implementation and review evidence complete · PR #582 is the v3 integration path · unreleased.** Use this Skill for the v3 Badge implementation and migration record only; the existing 2.x consumer reference remains authoritative for released packages.
 
 ## Sources of truth
 - [Canonical v3 Badge record](../../../docs/v3/components/badge.md)
@@ -30,10 +30,10 @@ Run:
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
 
-Final local checkpoint (2026-12-01): focused Badge renderer tests 9/9; full Release solution build 0 warnings/errors; full solution tests 372/372; Chrome/Edge × WebAssembly/production InteractiveServer 15/15 per cell (60/60), with eight PNG screenshots and four JSON reports under docs/v3/quality/evidence/issue-445; docs contract 0 findings; Skill contract 0 errors; 280 Markdown files checked with zero broken local links. Exact-head hosted GitHub Actions on `ed7fb3b23ef57ce427b1849da40f077577f0f3c3` completed **13/13 workflows successfully**. The first Compatibility Browsers run had one unrelated transient NumericField forced-colors failure; rerunning that failed workflow passed all 30 jobs. Native OS contrast themes and spoken NVDA/Narrator/VoiceOver remain untested; browser forced styles or AX tree must not be presented as native AT evidence. #421 and #418 are separate issues.
+Final local checkpoint (2026-12-01): focused Badge renderer tests 9/9; full Release solution build 0 warnings/errors; full solution tests 372/372; Chrome/Edge × WebAssembly/production InteractiveServer 15/15 per cell (60/60), with eight PNG screenshots and four JSON reports under docs/v3/quality/evidence/issue-445; docs contract 0 findings; Skill contract 0 errors; 280 Markdown files checked with zero broken local links. Exact final task-head `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb` passed **13/13 hosted workflows and 56/56 check runs**, including the 30-job compatibility matrix and de-DE/fa-IR culture-specific checks. Native OS contrast themes and spoken NVDA/Narrator/VoiceOver remain untested; browser forced styles or AX tree must not be presented as native AT evidence. #421 and #418 remain separate issue/foundation scopes.
 
 ## Workflow
 - Work only on v3/issue-445-badge; PR base is bluent-v3.
-- PR #582 is ready for review after exact-head CI passed and the live Penpot boards were reconciled with the implementation; Project #5 Status transitions to Review.
-- Do not merge into bluent-v3, Dev or main, and do not publish packages.
+- PR #582 carries this implementation into `bluent-v3` through the repository-required PR-only integration path. It is an unreleased v3 component; the stable 2.x reference remains authoritative for consumers.
+- Never merge task work into `Dev`, `main` or stable/2.x branches, and do not publish packages or create a stable release from this task.
 - The existing [2.x Badge reference](../../../docs/components/badge.md) remains authoritative for released consumers.
