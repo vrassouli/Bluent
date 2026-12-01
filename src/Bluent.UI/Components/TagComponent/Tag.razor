@@ -1,33 +1,60 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    @if (OnClick.HasDelegate)
-    {
-        <button class="content" @onclick="OnClick">
+@if (IsSingleActionTag)
+{
+    <button @attributes="GetSingleActionAttributes()"
+            id="@Id"
+            class="@GetComponentClass()"
+            style="@Style"
+            type="button"
+            disabled="@IsDisabled"
+            @onclick="HandleSingleAction">
+        <span class="content">
             @if (Icon is not null)
             {
-                <span class="icon">
-                    <Icon Value="@Icon" />
+                <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+            }
+            <span class="title" dir="auto">@Title</span>
+            @if (IsDismissAction)
+            {
+                <span class="dismiss-visual" aria-hidden="true">
+                    <Icon Value="@FluentIcons.Dismiss" Class="icon" />
                 </span>
             }
-            <div class="title">@Title</div>
-        </button>
-    }
-    else
-    {
-        <div class="content">
-            @if (Icon is not null)
-            {
-                <Icon Value="@Icon" Class="icon" />
-            }
-            <div class="title">@Title</div>
-        </div>
-    }
-    @if (Dismissable)
-    {
-        <button class="dismiss" type="button" @onclick=OnDismiss>
-            <Icon Value="@FluentIcons.Dismiss" Class="icon" />
-        </button>
-    }
-</div>
+        </span>
+    </button>
+}
+else
+{
+    <div @attributes="GetRootAttributes()" id="@Id" class="@GetComponentClass()" style="@Style">
+        @if (IsInteractionTag)
+        {
+            <button class="content" type="button" disabled="@IsDisabled" @onclick="HandlePrimaryAction">
+                @if (Icon is not null)
+                {
+                    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                }
+                <span class="title" dir="auto">@Title</span>
+            </button>
+            <button class="dismiss"
+                    type="button"
+                    disabled="@IsDisabled"
+                    aria-label="@GetDismissButtonAccessibleName()"
+                    title="@GetDismissButtonAccessibleName()"
+                    @onclick="HandleDismiss">
+                <Icon Value="@FluentIcons.Dismiss" Class="icon" aria-hidden="true" />
+            </button>
+        }
+        else
+        {
+            <span class="content">
+                @if (Icon is not null)
+                {
+                    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                }
+                <span class="title" dir="auto">@Title</span>
+            </span>
+        }
+    </div>
+}
