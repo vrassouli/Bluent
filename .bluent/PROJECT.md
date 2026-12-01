@@ -1,3 +1,12 @@
+## 2026-12-01 Badge #445 — implementation and review evidence
+
+- Task branch `v3/issue-445-badge`; integration PR [#582](https://github.com/vrassouli/Bluent/pull/582) targets `bluent-v3` only. Final tested task head: `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb`.
+- **Delegated technical/product decision: ACCEPT.** The current Badge API/behavior and three editable Penpot proposal boards were accepted for this task under the maintainer delegation; no independent human signature is claimed.
+- Local evidence: Release solution build **0 warnings / 0 errors**; full tests **372/372**; focused Badge renderer tests **9/9**; Chrome/Edge × WebAssembly/production InteractiveServer **60/60**; docs contract **0 findings**; Skill contract **0 errors**; Markdown links **280 files / 0 broken links**. Eight browser screenshots and four JSON reports are retained in `docs/v3/quality/evidence/issue-445/`.
+- Exact final task-head hosted CI: **13/13 workflows and 56/56 check runs successful**, including Compatibility Browsers **30/30 jobs** and the `de-DE` / `fa-IR` culture-specific sessions.
+- Penpot source: **Bluent v3 Design System**, Page 67 `a442c1f7-df34-80df-8009-075e82cc7deb`, with the Anatomy/API, variants/theme, and accessibility/RTL boards. Live visual review reconciled tooltip keyboard semantics and the #418 Danger foreground boundary. No PNG export/pixel-diff certification is claimed.
+- Native OS contrast themes and spoken NVDA/Narrator/VoiceOver were not run and are not claimed. Danger text foreground remains owned by #418; the demo uses a dot-only swatch.
+- PR #582 is the integration record for this task; its final merge result and the Issue / Project status transition are recorded on GitHub. This work is for the unreleased `bluent-v3` line only; no `Dev`, `main`, stable/v2 source, NuGet publication, stable release or deployment is included.
 ## 2026-12-01 FileSelect #444 — delegated product/design decision accepted; evidence complete
 
 - Task branch v3/issue-444-fileselect; PR #581 targets bluent-v3. Latest previously pushed evidence head: 1b080e75c5867dc1c16ee96d9f25fdbb6e8a3bc6. Keep Draft until CI for the newest evidence commit is green; no separate human maintainer/designer approval is required.

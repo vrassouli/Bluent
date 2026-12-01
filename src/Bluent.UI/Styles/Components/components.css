@@ -355,7 +355,7 @@
   --badge-bg-color: var(--colorNeutralBackground5);
   color: var(--colorNeutralForeground3);
 }
-.bui-badge.sever {
+.bui-badge.sever, .bui-badge.severe {
   --badge-bg-color: var(--colorPaletteDarkOrangeBackground3);
   color: var(--colorNeutralForegroundOnBrand);
 }
@@ -450,6 +450,11 @@
   border-radius: var(--borderRadiusMedium);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .bui-badge.drop-shadow.animated {
+    animation: none;
+  }
+}
 .bui-breadcrumb {
   --bui-breadcrumb-item-height: 32px;
   --bui-breadcrumb-item-padding: var(--spacingHorizontalSNudge);

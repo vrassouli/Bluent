@@ -1,3 +1,4 @@
+using Bluent.UI.Icons;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
 
@@ -13,15 +14,14 @@ public partial class Badge
     [Parameter] public string? Text { get; set; }
     [Parameter] public bool DropShadow { get; set; }
     [Parameter] public bool AnimateShadow { get; set; }
-    
+
     public override IEnumerable<string> GetClasses()
     {
         yield return "bui-badge";
-        
-        yield return Appearance.ToString().ToLower();
+        yield return Appearance.ToString().ToLowerInvariant();
         yield return Size.ToString().Kebaberize();
-        yield return Shape.ToString().ToLower();
-        yield return Color.ToString().ToLower();
+        yield return Shape.ToString().ToLowerInvariant();
+        yield return Color.ToString().ToLowerInvariant();
 
         if (DropShadow)
         {
@@ -30,5 +30,24 @@ public partial class Badge
             if (AnimateShadow)
                 yield return "animated";
         }
+    }
+
+    private Dictionary<string, object>? GetRootAttributes()
+    {
+        var hasTooltip = TooltipContent is not null || !string.IsNullOrEmpty(Tooltip);
+        if (!hasTooltip || AdditionalAttributes?.Keys.Any(
+                key => string.Equals(key, "tabindex", StringComparison.OrdinalIgnoreCase)) == true)
+        {
+            return AdditionalAttributes;
+        }
+
+        var attributes = AdditionalAttributes is null
+            ? new Dictionary<string, object>()
+            : new Dictionary<string, object>(AdditionalAttributes);
+
+        // The inherited tooltip service listens for focus as well as pointer entry.
+        // A Badge only needs a sequential tab stop when that focus-triggered tooltip exists.
+        attributes["tabindex"] = 0;
+        return attributes;
     }
 }
