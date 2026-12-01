@@ -32,6 +32,14 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("140 fully qualified public CLR types", result.stdout)
 
+    def test_avatar_446_additive_separator_parameter_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        avatar = payload["Components"]["Bluent.UI::Bluent.UI.Components.Avatar"]
+        self.assertEqual(
+            avatar["Properties"]["InitialsSeparator"],
+            "String | get=True set=True | ParameterAttribute",
+        )
+
     def test_formatting_and_property_order_are_not_api_changes(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         # JSON indentation and object member order are not CLR metadata semantics.
@@ -91,7 +99,7 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
         self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 198)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
@@ -125,7 +133,7 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
@@ -161,7 +169,7 @@ class CompiledContractTests(unittest.TestCase):
         # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 812)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):
