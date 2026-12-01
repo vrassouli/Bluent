@@ -1,3 +1,15 @@
+## 2026-12-01 FileSelect #444 — delegated product/design decision accepted; evidence complete
+
+- Task branch v3/issue-444-fileselect; PR #581 targets bluent-v3. Latest previously pushed evidence head: 1b080e75c5867dc1c16ee96d9f25fdbb6e8a3bc6. Keep Draft until CI for the newest evidence commit is green; no separate human maintainer/designer approval is required.
+- **Delegated product/design/maintainer decision: ACCEPT.** Per the user's explicit delegation, accept the current component composition, direct and inherited public API, aggregate file capacity policy, callback sequence, localization/ARIA/focus behavior, and reviewed Penpot visual direction. This is the operative task decision; it does not claim a separate human signature.
+- Focused FileSelect tests **23/23**; full Release solution tests **363/363**; Release build **0 warnings / 0 errors**; docs contract **0 findings**; Skill contract **6 files / 0 errors**; Markdown link check **277 files**; Component Lab browser matrix **4/4**.
+- Windows 11 + Edge actual native Open dialog/keyboard smoke passed; Windows High Contrast Black spot-check passed and settings were restored. NVDA 2026.3.0.58174 Speech Viewer on Dev01 / Windows 11 / Edge 158.0.4370.45 captured trigger/empty-state speech, single selection/removal, the MaxFiles=3 atomic overflow alert, valid 3/3 selection and 2/3 count after removal. See docs/v3/quality/evidence/BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json.
+- Narrator and VoiceOver are not separate release gates for #444. No cross-reader parity, macOS/Linux native picker parity, exhaustive other-browser/native multi-picker behavior, consuming-endpoint upload security or full WCAG certification is claimed. These are scope boundaries, not pending human approvals or tasks for the user.
+- Penpot Page 66: 209 text nodes reviewed; no text-box/board-bound overflow. Existing AI REVIEWED · V3 PROPOSAL board badges remain archival provenance; the delegated ACCEPT decision is operative. The Penpot MCP connection was unavailable during this final update, so do not claim badge edits.
+- No stable Dev/main/2.x code, NuGet publication, release or deployment. Keep Issue #444 In progress until PR #581 is integrated into bluent-v3.
+
+## 2026-11-29 Issue #418
+
 ## 2026-11-29 Issue #418 — Foundation completion readiness
 
 Issue [#418](https://github.com/vrassouli/Bluent/issues/418) follow-up completion is ready for maintainer review on isolated branch `v3/issue-418-completion` targeting `bluent-v3`; physical GitHub Project #5 Status is **Review** (unmerged, unreleased; `Dev`/`main`/`2.x` untouched).

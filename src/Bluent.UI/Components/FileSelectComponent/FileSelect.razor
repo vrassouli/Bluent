@@ -1,48 +1,69 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @using Humanizer
 @using Microsoft.AspNetCore.Components.Forms
 @inherits BluentUiComponentBase
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@Style">
     <div class="input-wrapper">
-        <InputFile @ref="_filePicker" OnChange="HandleFileChanged" multiple="@Multiple" accept="@Accept"></InputFile>
+        <InputFile @ref="_filePicker"
+                   class="file-picker-input"
+                   OnChange="HandleFileChangedAsync"
+                   multiple="@HasMultipleSelection"
+                   accept="@Accept"
+                   disabled="@IsPickerDisabled"
+                   tabindex="-1"
+                   aria-hidden="true" />
     </div>
-    <div class="content">
-        @if (_files.Count < MaxFiles || !ShowFileInfo)
+
+    <div class="content"
+         @ref="_contentElement"
+         tabindex="-1"
+         role="group"
+         aria-label="@Localizer["GroupLabel"]">
+        <Button Text="@Text"
+                Icon="@Icon"
+                Appearance="@Appearance"
+                Shape="@Shape"
+                OnClick="HandleOnClick"
+                type="button"
+                disabled="@IsPickerDisabled"
+                aria-label="@PickerAccessibleName" />
+
+        @if (ShowFileInfo && _files.Count > 0)
         {
-            <Button Text="@Text" Icon="@Icon" Appearance="@Appearance" Shape="Shape"
-                    OnClick="HandleOnClick"
-                    type="button"
-                    disabled="@Disabled" />
-        }
-        @if (ShowFileInfo && _files.Any())
-        {
-            <div class="files">
+            <div class="files"
+                 @ref="_fileListElement"
+                 tabindex="-1"
+                 role="list"
+                 aria-label="@Localizer["FileListLabel"]">
                 @foreach (var file in _files)
                 {
-                    <Card Orientation="CardOrientation.Horizontal">
-                        <CardPreview>
-                            <Icon Value="@GetIcon(Path.GetExtension(file.File.Name))" Style="width: 50px; margin: 7px;" />
-                        </CardPreview>
-                        <CardHeader>
-                            <Header>
-                                @file.File.Name
-                            </Header>
-                            <Description>
-                                @file.File.Size.Bytes().Humanize()
-                            </Description>
-                            <Action>
-                                @if (AllowRemove)
-                                {
-                                    <Button Icon="@FluentIcons.Delete"
-                                            Appearance="ButtonAppearance.Transparent"
-                                            OnClick="()=>HandleFileRemove(file)" />
-                                }
-                            </Action>
-                        </CardHeader>
-
-                    </Card>
+                    <div class="file-item" role="listitem">
+                        <div class="file-preview" aria-hidden="true">
+                            <Icon Value="@GetIcon(Path.GetExtension(file.File.Name))" />
+                        </div>
+                        <div class="file-details">
+                            <div class="file-name" dir="auto">@file.File.Name</div>
+                            <div class="file-size">@file.File.Size.Bytes().Humanize()</div>
+                        </div>
+                        @if (AllowRemove)
+                        {
+                            <Button Icon="@FluentIcons.Delete"
+                                    Appearance="ButtonAppearance.Transparent"
+                                    Shape="ButtonShape.Rounded"
+                                    OnClick="() => HandleFileRemoveAsync(file)"
+                                    aria-label="@GetRemoveAccessibleName(file)"
+                                    title="@GetRemoveAccessibleName(file)" />
+                        }
+                    </div>
                 }
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(_validationMessage))
+        {
+            <div class="validation-message" role="alert">
+                @_validationMessage
             </div>
         }
     </div>

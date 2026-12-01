@@ -19,3 +19,12 @@
 - Add a current-culture visual value output while retaining invariant numeric aria-valuenow, plus browser-emulated Forced Colors and reduced-motion styling.
 - Add an interactive WebAssembly showcase and a production-published InteractiveServer fixture.
 - No 2.x source/package changes, stable v3 release, NuGet publication, or Dev/main merge is part of this entry. The two-thumb RangeSlider remains separate issue #443.
+
+### FileSelect (#444) — native browser file selection and aggregate-cap behavior
+
+- Preserve the existing FileSelect public parameter/callback/method shape and SelectedFile(IBrowserFile) model; do not add a public Multiple parameter.
+- Enforce MaxFiles cumulatively across picker openings and removal/reselection. Reject an over-capacity incoming batch atomically, preserve prior selections and show localized accessible feedback; retain single-file replacement semantics and make non-positive limits zero capacity.
+- Await selected/removed callbacks in a deterministic order, provide copied final OnChange snapshots, filename-specific localized remove names, and logical focus restoration.
+- Add a dedicated /components/file-selects showcase, an expanded Component Lab synthetic-file workflow, English/Persian resources, canonical v3 reference, Fluent composition/API crosswalk, task Skill and migration entry M31.
+- Local evidence: focused renderer/contract tests 21/21; Release library and Demo.Pages builds 0 warnings/errors; Chrome/Edge × WebAssembly/production-published InteractiveServer Component Lab matrix 4/4. The browser probe injects deterministic synthetic files into the real Blazor InputFile event; it does not exercise the native OS picker, spoken AT or consumer upload endpoint security.
+- No stable v3 package, 2.x source/package change, Dev/main merge, NuGet publication or deployment is part of #444.

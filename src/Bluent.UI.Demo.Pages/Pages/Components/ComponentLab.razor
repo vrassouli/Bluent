@@ -717,14 +717,14 @@
                     <div class="lab-file-card">
                         <span class="lab-file-label">Single .txt attachment</span>
                         <FileSelect id="lab-file-single" Text="Choose text file" Accept=".txt" MaxFiles="1"
-                                    OnChange="OnLabSingleFilesChanged" />
-                        <p class="lab-file-single-status" role="status" lang="en" dir="ltr">Files: @_labSingleFileCount; names: @_labSingleFileNames</p>
+                                    OnChange="OnLabSingleFilesChanged" OnFileSelected="OnLabSingleFileSelected" OnFileRemoved="OnLabSingleFileRemoved" />
+                        <p class="lab-file-single-status" role="status" lang="en" dir="ltr">Files: @_labSingleFileCount; names: @_labSingleFileNames</p><p class="lab-file-single-events" role="status">Selected callbacks: @_labSingleSelectedCount; removed callbacks: @_labSingleRemovedCount</p>
                     </div>
                     <div class="lab-file-card">
                         <span class="lab-file-label">Up to 2 text/markdown attachments</span>
                         <FileSelect id="lab-file-multi" Text="Choose up to two files" Accept=".txt,.md" MaxFiles="2"
-                                    OnChange="OnLabMultipleFilesChanged" />
-                        <p class="lab-file-multi-status" role="status" lang="en" dir="ltr">Files: @_labMultiFileCount; names: @_labMultiFileNames</p>
+                                    OnChange="OnLabMultipleFilesChanged" OnFileSelected="OnLabMultipleFileSelected" OnFileRemoved="OnLabMultipleFileRemoved" />
+                        <p class="lab-file-multi-status" role="status" lang="en" dir="ltr">Files: @_labMultiFileCount; names: @_labMultiFileNames</p><p class="lab-file-multi-events" role="status">Selected callbacks: @_labMultiSelectedCount; removed callbacks: @_labMultiRemovedCount</p>
                     </div>
                     <div class="lab-file-card">
                         <span class="lab-file-label">Disabled button and hidden file info</span>
@@ -732,7 +732,7 @@
                                     ShowFileInfo="false" AllowRemove="false" />
                     </div>
                 </div>
-                <p class="lab-controls-note">Accept is a browser chooser hint, not server-side file validation. Missing accessible remove names and exhaustive native picker cases remain #444.</p>
+                <p class="lab-controls-note">Accept is a browser chooser hint, not server-side validation. The Lab verifies aggregate rejection, preserved selection, per-file callbacks and file-specific remove names; native OS picker and assistive-technology acceptance remain separate.</p>
             }
             else if (_selected == "range")
             {
@@ -1177,7 +1177,7 @@
     private TimeOnly _labTimeDisabled = new(12, 40);
     private string SelectedTimeFieldRazor => "<TimeField id=\"lab-time-basic\" @bind-Value=\"_labTimeBasic\" Culture=\"System.Globalization.CultureInfo.InvariantCulture\" />\n<TimeField id=\"lab-time-seconds\" @bind-Value=\"_labTimeSeconds\" Culture=\"System.Globalization.CultureInfo.InvariantCulture\" Seconds />\n<TimeField id=\"lab-time-span\" @bind-Value=\"_labTimeSpan\" Culture=\"System.Globalization.CultureInfo.InvariantCulture\" />\n<TimeField id=\"lab-time-disabled\" Value=\"_labTimeDisabled\" Culture=\"System.Globalization.CultureInfo.InvariantCulture\" disabled />\n@code { private TimeOnly _labTimeBasic = new(9, 30); private TimeOnly _labTimeSeconds = new(14, 25, 6); private TimeSpan _labTimeSpan = new(2, 15, 0); private TimeOnly _labTimeDisabled = new(12, 40); }";
 
-    private int _labSingleFileCount;
+    private int _labSingleFileCount; private int _labSingleSelectedCount; private int _labSingleRemovedCount; private int _labMultiSelectedCount; private int _labMultiRemovedCount;
     private int _labMultiFileCount;
     private string _labSingleFileNames = "none";
     private string _labMultiFileNames = "none";
@@ -1193,10 +1193,10 @@
         _labMultiFileCount = items.Length;
         _labMultiFileNames = items.Length == 0 ? "none" : string.Join(", ", items.Select(x => x.File.Name));
     }
-    private string SelectedFileRazor => """
+    private Task OnLabSingleFileSelected(SelectedFile file) { _labSingleSelectedCount++; return Task.CompletedTask; } private Task OnLabSingleFileRemoved(SelectedFile file) { _labSingleRemovedCount++; return Task.CompletedTask; } private Task OnLabMultipleFileSelected(SelectedFile file) { _labMultiSelectedCount++; return Task.CompletedTask; } private Task OnLabMultipleFileRemoved(SelectedFile file) { _labMultiRemovedCount++; return Task.CompletedTask; } private string SelectedFileRazor => """
         @using Bluent.UI.Components.FileSelectComponent
-        <FileSelect id="lab-file-single" Text="Choose text file" Accept=".txt" MaxFiles="1" OnChange="OnLabSingleFilesChanged" />
-        <FileSelect id="lab-file-multi" Text="Choose up to two files" Accept=".txt,.md" MaxFiles="2" OnChange="OnLabMultipleFilesChanged" />
+        <FileSelect id="lab-file-single" Text="Choose text file" Accept=".txt" MaxFiles="1" OnChange="OnLabSingleFilesChanged" OnFileSelected="OnLabSingleFileSelected" OnFileRemoved="OnLabSingleFileRemoved" />
+        <FileSelect id="lab-file-multi" Text="Choose up to two files" Accept=".txt,.md" MaxFiles="2" OnChange="OnLabMultipleFilesChanged" OnFileSelected="OnLabMultipleFileSelected" OnFileRemoved="OnLabMultipleFileRemoved" />
         <FileSelect id="lab-file-disabled" Text="File picker disabled" Accept=".png" Disabled ShowFileInfo="false" AllowRemove="false" />
         @code {
             private string _singleNames = "none", _multiNames = "none";

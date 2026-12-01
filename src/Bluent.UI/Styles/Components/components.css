@@ -2850,23 +2850,113 @@
     transition: none;
   }
 }
-.bui-file-select > .input-wrapper > input[type=file] {
-  display: none;
+.bui-file-select {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.bui-file-select > .input-wrapper {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bui-file-select .file-picker-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 .bui-file-select > .content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalMNudge);
+  align-items: stretch;
+  gap: var(--spacingVerticalMNudge, 8px);
+  min-width: 0;
 }
 .bui-file-select > .content > .bui-button {
-  align-self: start;
+  align-self: flex-start;
 }
 .bui-file-select > .content > .files {
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalSNudge);
+  gap: var(--spacingVerticalMNudge, 8px);
+  min-width: 0;
+}
+.bui-file-select > .content > .files > .file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalSNudge, 8px);
+  min-width: 0;
+  padding: var(--spacingVerticalSNudge, 8px) var(--spacingHorizontalSNudge, 8px);
+  border: 1px solid var(--colorNeutralStroke1, #d1d1d1);
+  border-radius: var(--borderRadiusMedium, 6px);
+  background: var(--colorNeutralBackground1, #ffffff);
+}
+.bui-file-select > .content > .files > .file-item > .file-preview {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--borderRadiusSmall, 4px);
+  background: var(--colorNeutralBackground2, #f5f5f5);
+}
+.bui-file-select > .content > .files > .file-item > .file-details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bui-file-select > .content > .files > .file-item > .file-details > .file-name {
+  overflow-wrap: anywhere;
+  color: var(--colorNeutralForeground1, #242424);
+  font-weight: var(--fontWeightSemibold, 600);
+}
+.bui-file-select > .content > .files > .file-item > .file-details > .file-size {
+  margin-block-start: 2px;
+  color: var(--colorNeutralForeground2, #616161);
+  font-size: var(--fontSizeBase200, 12px);
+}
+.bui-file-select > .content > .files > .file-item > .bui-button {
+  flex: 0 0 auto;
+}
+.bui-file-select > .content > .validation-message {
+  padding: var(--spacingVerticalSNudge, 8px) var(--spacingHorizontalMNudge, 12px);
+  border: 1px solid var(--colorPaletteRedBorder1, #f1b7b7);
+  border-radius: var(--borderRadiusMedium, 6px);
+  background: var(--colorPaletteRedBackground1, #fdf3f4);
+  color: var(--colorPaletteRedForeground1, #a4262c);
+  font-size: var(--fontSizeBase200, 12px);
 }
 
+@media (forced-colors: active) {
+  .bui-file-select > .content > .files > .file-item,
+  .bui-file-select > .content > .validation-message {
+    border-color: CanvasText;
+  }
+  .bui-file-select > .content > .files > .file-item > .file-preview {
+    border: 1px solid CanvasText;
+  }
+  .bui-file-select > .content > .validation-message {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .bui-file-select > .content > .files > .file-item > .bui-button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-file-select,
+  .bui-file-select * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 .bui-label-with-info {
   display: inline-flex;
   align-items: baseline;
