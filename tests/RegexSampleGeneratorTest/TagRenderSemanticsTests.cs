@@ -183,7 +183,7 @@ public class TagRenderSemanticsTests
         var markup = await RenderTagAsync(new Dictionary<string, object?>
         {
             [nameof(Tag.Title)] = "Saved",
-            
+
             [nameof(Tag.Class)] = "custom-class",
             [nameof(Tag.Style)] = "margin-inline: 4px",
             [nameof(Tag.AdditionalAttributes)] = new Dictionary<string, object>

@@ -9,7 +9,7 @@
 - Preserve the existing Tag parameters; add DismissButtonAriaLabel and localized English/Persian dismissal names.
 - Use a single native button for a dismiss-only Tag, one native button for a primary-action-only Tag, and two sibling buttons for the combined InteractionTag; retain consumer ownership of collection removal.
 - Add logical RTL styling, wrapping (no truncation), Tooltip-aware focus behavior, disabled handling, reduced-motion/forced-colors CSS accommodations, and the owned Penpot page 69 proposal.
-- Add the /components/tags showcase, InteractiveServer fixture, canonical docs/API contract, task Skill and migration entry M34. Validation: 16/16 focused HtmlRenderer tests, 403/403 full solution tests, 112/112 Chrome/Edge × WebAssembly/InteractiveServer browser assertions and clean docs/Skill/link guards. Native OS contrast, spoken AT and independent human Penpot sign-off remain unclaimed; exact-head hosted CI awaits the PR.
+- Add the /components/tags showcase, InteractiveServer fixture, canonical docs/API contract, task Skill and migration entry M34. Validation: 16/16 focused HtmlRenderer tests, 403/403 full solution tests, 14/14 compiled API contract tests, 112/112 Chrome/Edge × WebAssembly/InteractiveServer browser assertions and clean docs/Skill/link guards. The compiled CLR census records the additive DismissButtonAriaLabel parameter as the only Tag API delta. Native OS contrast, spoken AT and independent human Penpot sign-off remain unclaimed; exact-head hosted CI awaits the PR.
 
 
 ### Avatar (#446) — identity fallback and accessible interaction

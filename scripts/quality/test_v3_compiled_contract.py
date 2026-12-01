@@ -40,6 +40,25 @@ class CompiledContractTests(unittest.TestCase):
             "String | get=True set=True | ParameterAttribute",
         )
 
+    def test_tag_447_additive_dismiss_accessible_name_parameter_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        tag = payload["Components"]["Bluent.UI::Bluent.UI.Components.Tag"]
+        self.assertEqual(tag["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        icon_type = "System.Nullable" + chr(96) + "1<Bluent.UI.Icons.IconDefinition>"
+        expected = {
+            "Dismissable": "Boolean | get=True set=True | ParameterAttribute",
+            "DismissButtonAriaLabel": "String | get=True set=True | ParameterAttribute",
+            "Icon": icon_type + " | get=True set=True | ParameterAttribute",
+            "OnClick": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",
+            "OnDismiss": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",
+            "Title": "String | get=True set=True | ParameterAttribute",
+        }
+        self.assertEqual(tag["Properties"], expected)
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 814)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+
     def test_formatting_and_property_order_are_not_api_changes(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         # JSON indentation and object member order are not CLR metadata semantics.
@@ -99,7 +118,7 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 814)
         self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 198)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
@@ -133,7 +152,7 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 814)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
@@ -169,7 +188,7 @@ class CompiledContractTests(unittest.TestCase):
         # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 813)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 814)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):

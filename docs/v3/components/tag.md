@@ -131,6 +131,7 @@ OnClick without dismissal is retained as a Bluent compatibility extension. No Ta
 | Focused HtmlRenderer tests | TagRenderSemanticsTests | 16/16 passed |
 | Full solution Release build | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Passed; 0 warnings / 0 errors |
 | Full solution tests | dotnet test Bluent.sln --configuration Release --no-build | 403/403 passed |
+| Compiled CLR API contract | v3_compiled_inventory --check-contracts and test_v3_compiled_contract.py | PASS; 14/14 contract tests; exactly one additive Tag property; 814 component properties / 198 methods |
 | Real browser matrix | Chrome/Edge × WebAssembly/InteractiveServer | 28/28 per cell; 112/112 total |
 | Documentation contract | check_v3_docs_contract.py | 0 findings |
 | Skill contract | check_v3_skill_contract.py | 0 errors |
@@ -164,7 +165,7 @@ Existing 2.x source, NuGet packages, CSS assets, and docs/components/tag.md are 
 | Theme/RTL/responsive styles | Internal implementation | Private descendant selectors may need review; public API is unchanged |
 | Localized dismissal names | Additive accessibility behavior | English/Persian fallback when no explicit override is passed |
 
-No existing parameter is removed or renamed. No stable v3 NuGet release, Dev/main merge, package publication, or deployment is part of #447. See [migration impact M34](../design/MIGRATION-IMPACT-LEDGER.md#m34--tag-fluent-model-dismissal-semantics-and-accessibility-issue-447-unreleased).
+No existing parameter is removed or renamed. No stable v3 NuGet release, Dev/main merge, package publication, or deployment is part of #447. The additive CLR parameter is pinned in the canonical public-component-contracts.json snapshot and tested by test_v3_compiled_contract.py. See [migration impact M34](../design/MIGRATION-IMPACT-LEDGER.md#m34--tag-fluent-model-dismissal-semantics-and-accessibility-issue-447-unreleased).
 
 ## Acceptance boundary
 

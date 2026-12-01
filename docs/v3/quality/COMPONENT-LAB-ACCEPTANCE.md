@@ -26,3 +26,9 @@ The source-owned artifact is in the `Bluent v3 Design System` Penpot file (`b64f
 ## Workflow consequence
 
 The Lab platform is sufficiently integrated to support a component's own work without waiting for all 66 families to be completed. It does **not** automatically promote any component issue, including Icon #429, from its current GitHub Project #5 status. A component may begin only after its own prerequisites and its actual Backlog → Ready → In progress gates are satisfied. The existing parity-debt-first direction for the 18 pilots remains in force; this update does not add a 19th pilot or weaken that decision.
+
+## Separate component-issue evidence (not a Lab pilot)
+
+Issue #447 Tag has a dedicated task branch and Draft PR #584 targeting bluent-v3. Its issue-specific evidence is recorded in the additive componentIssueEvidence section of COMPONENT-LAB-COVERAGE.json; it is deliberately not inserted into the families array.
+
+The Tag task independently records 16/16 focused HtmlRenderer tests, 403/403 full solution tests, 14/14 compiled API contract tests and 112/112 Chrome/Edge × WebAssembly/InteractiveServer assertions, with zero browser cleanup leftovers. Its editable Penpot proposal review and exact-head hosted CI remain pending. This does not create a 19th representative Lab pilot, change the 18 representative-pilot count, increase the 16 families with Lab browser specimens, or alter the 0 fully accepted component-family count. The per-family Definition of Done remains mandatory.

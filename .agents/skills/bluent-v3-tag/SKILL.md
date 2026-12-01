@@ -5,6 +5,7 @@
 ## Source of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/447
+- Draft PR: https://github.com/vrassouli/Bluent/pull/584 (head rerun pending after reviewed API snapshot and whitespace fixes)
 - Canonical reference: docs/v3/components/tag.md
 - Design/API contract: docs/v3/design/TAG-DESIGN-AND-API-CONTRACT.md
 - Migration ledger: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M34
@@ -39,6 +40,8 @@ Direct parameters are Title, Dismissable, Icon, OnClick, OnDismiss, and the addi
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
     python scripts/quality/check_markdown_links.py
+    python scripts/quality/test_v3_compiled_contract.py -v
+    dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj -c Release -- . --check-contracts
     node --check scripts/quality/probe_v3_tag.mjs
 
 Run one real browser cell with:
@@ -53,12 +56,13 @@ Run one real browser cell with:
 - Bluent.UI, Demo.Pages and Demo.SSR Release builds: 0 warnings / 0 errors each.
 - Full solution Release build: 0 warnings / 0 errors.
 - Full solution tests: 403/403; focused Tag HtmlRenderer tests: 16/16.
+- Compiled CLR inventory: 140 public component types, 8 owned public base contracts, 814 component properties; the #447 API regression suite passes 14/14 and pins the sole additive Tag parameter DismissButtonAriaLabel (String / Blazor Parameter).
 - Chrome/Edge × WebAssembly/InteractiveServer: 28/28 in each cell, 112/112 total. JSON and desktop/320px screenshots are retained under docs/v3/quality/evidence/issue-447/.
 - Browser checks cover native element semantics, Tooltip after real Tab focus and hover, Enter/Space and pointer callbacks, exactly-once event counts, disabled attributes, accessible names/Chromium AX tree, Persian RTL and 320px no-overflow wrapping.
 - Docs contract: 0 findings; Skill contract: 0 errors; 285 Markdown files scanned with no broken links.
 - Browser cleanup reported 0 remaining owned processes in all four runs; no unexpected JS exceptions, console errors or application network failures.
 - Not run / not claimed: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human Penpot approval, pixel-diff certification. The three Penpot boards are editable AI-reviewed proposals, not a human-signed acceptance record.
-- Exact-head hosted CI is pending creation of the PR; do not state CI is green before it runs.
+- Draft PR #584 exists and targets bluent-v3. Its initial exact-head CI caught the expected unreviewed Tag API snapshot delta and a trailing-whitespace defect; both are fixed locally, and exact-head hosted CI must be rerun on the new commit. Do not claim CI is green before that run completes.
 ## Release isolation
 
 PRs for #447 must target bluent-v3. Never merge this task into Dev, main, a stable/release branch or 2.x. Do not publish NuGet or deploy from the task branch. The bluent-v3 integration merge is the completion target; #421 wider Component Lab coverage and #418 token approval are separate owners/gates.
