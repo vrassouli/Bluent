@@ -420,10 +420,3 @@ try {
     if (browser && !browser.killed) browser.kill();
     await wait(350);
 }
-
-
-
-
-
-
-

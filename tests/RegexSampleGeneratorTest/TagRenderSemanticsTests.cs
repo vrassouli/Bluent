@@ -397,8 +397,3 @@ public class TagRenderSemanticsTests
             => ValueTask.FromResult(default(TValue)!);
     }
 }
-
-
-
-
-
