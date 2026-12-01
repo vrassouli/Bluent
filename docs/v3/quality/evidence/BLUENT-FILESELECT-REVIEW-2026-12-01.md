@@ -4,7 +4,7 @@
 **Reviewed source head:** `d978c44d965df93b0718f8205ef751563eb128a3`
 **Task branch / target:** `v3/issue-444-fileselect` → `bluent-v3`
 **PR:** [#581](https://github.com/vrassouli/Bluent/pull/581)
-**Decision:** Source and design-structure audit pass within the verified scope. FileSelect remains an unreleased v3 proposal. Native OS picker and spoken assistive-technology acceptance are not claimed.
+**Decision:** Source/design-structure audit passes; the Windows 11 native picker/keyboard and Windows High Contrast Black smoke checks also pass within the recorded scope. FileSelect remains an unreleased v3 proposal. Spoken screen-reader acceptance, cross-OS parity and independent human maintainer/design sign-off are not claimed.
 
 ## 1. Scope reviewed
 
@@ -100,25 +100,37 @@ The pinned `@fluentui/web-components@3.1.3` inventory has no dedicated FileSelec
 - Component Lab source contract passed. Skill contract: 6 reviewed files, 0 errors. Markdown link check: 277 files, no broken local links. `git diff --check` passed.
 - Current-source browser matrix: **4/4** — Chrome/Edge × WebAssembly/production-published InteractiveServer. Synthetic files were injected into the real Blazor InputFile pipeline; selection/replacement, aggregate overflow rejection, prior-state preservation, callbacks, removal, capacity recovery, accessible remove names, focus destination, RTL and 320px layout were checked.
 
-### Hosted GitHub Actions on the reviewed commit
+### Hosted GitHub Actions on exact reviewed heads
 
-The 11 workflow runs associated with the original implementation commit `d978c44d965df93b0718f8205ef751563eb128a3` all completed successfully: **11/11 success, 0 failed, 0 pending**. The audit follow-up includes documentation and regression-test changes; it requires a fresh exact-head hosted CI run after commit/push. Do not infer CI success for a commit that has not yet run.
+- Original implementation commit d978c44d965df93b0718f8205ef751563eb128a3: **11/11 workflows completed successfully** after the one transient Edge / en-US Label Info artifact-upload retry.
+- Audit documentation/test commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5: exact-head GitHub Actions also completed **11/11 workflows successfully, 0 failed**. The Real Compatibility Browsers workflow reports **30/30 jobs completed/success**.
+- Any later commit on this PR must receive its own exact-head workflow verification; do not carry forward a green status from a prior SHA.
 
-The one initial browser job failure was an artifact-upload `ECONNRESET` after its 18/18 browser assertions passed. Only that job was rerun; the rerun, including artifact finalization, passed.
+## 6. Platform smoke evidence and explicit acceptance limits
 
-## 6. Explicit evidence limits / external acceptance
+### Windows 11 native picker and keyboard smoke
 
-The automated browser probes use CDP-injected synthetic files. They exercise the real hydrated Blazor InputFile pipeline but do not open the native OS file chooser. This review did not capture:
-- native Windows/macOS/Linux picker parity or physical keyboard operation inside the OS chooser;
-- native Windows Contrast Themes visual behavior for FileSelect;
-- spoken Narrator/NVDA/VoiceOver output;
-- upload endpoint authorization, byte-size enforcement, content inspection, scanning or safe storage behavior (consumer/server responsibility);
-- comprehensive WCAG certification or pixel-diff parity against Fluent.
+The FileSelect showcase was run in Edge on the Dev01 Windows 11 host. Activating the visible Choose a document button opened the actual Windows common-item Open dialog, not a simulated browser dialog.
 
-These are not represented as completed evidence. They remain separate platform/assistive-technology and consuming-application acceptance checks.
+- Windows UI Automation exposed semantic roles/names for the navigation tree, File name, Files of type, Open, Cancel and Upload from mobile controls.
+- Starting from the filename field, physical Tab navigation reached Files of type → Upload from mobile → Open → Cancel. The dialog was then closed with Escape.
+- A temporary 16-byte PDF-named fixture was selected by its full path in the native dialog. Edge returned the selection through the real browser InputFile path; FileSelect displayed Selection updated · 1 file., the filename and size, and a filename-specific Remove audit-sample.pdf button. Activating that button removed the row and rendered Selection cleared.
+- This is a Windows 11 + Edge single-file native-picker smoke, including native dialog keyboard traversal and one real OS selection/removal round trip. It is not exhaustive native-dialog certification, native multi-file selection coverage or a claim about macOS/Linux behavior.
+
+### Windows High Contrast Black spot-check
+
+Windows High Contrast was enabled through the Windows system accessibility API using the High Contrast Black scheme. The Edge FileSelect showcase was visually inspected at 1500 × 950: page and component text, trigger labels/icons, status text, disabled state and the trigger focus border remained distinguishable against the high-contrast background. The original Windows setting was restored and verified after the check: HighContrast=False, flags 126. This is one Windows/Edge theme spot-check, not an all-state/all-theme or WCAG certification.
+
+### Remaining external proof
+
+- Spoken Narrator/NVDA/VoiceOver output remains unverified. Windows Narrator is present on the test host, but no spoken-output pass is claimed; UI Automation roles/names are supporting evidence, not a substitute for hearing and validating speech.
+- Native file-picker behavior on macOS/Linux, browser variants other than the tested Edge Windows session, and native Windows multi-file selection parity remain outside this smoke test.
+- The FileSelect component only selects browser file handles. Upload endpoint authorization, byte-size limits, content/type inspection, malware scanning, safe storage names and persistence belong to the consuming application/server and were not exercised here.
+- Full WCAG certification and pixel-diff parity against Fluent are not claimed.
+- Penpot boards remain marked AI REVIEWED · V3 PROPOSAL; separate human designer/maintainer acceptance is still outstanding.
 
 ## 7. Review decision
 
-**Engineering/source review: pass. Design-artifact review: pass within the documented proposal scope. Hosted CI: pass on the reviewed source commit.** No blocking defect was found in the reviewed source or tested behavior.
+**Engineering/source review: pass. Design-artifact review: pass within the documented proposal scope. Hosted CI: 11/11 success on exact audit commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5. Windows 11 native picker/keyboard and High Contrast Black smoke checks: pass within the scope above.** No blocking defect was found in the reviewed source or tested behavior.
 
 This delegated AI audit does not turn the editable Penpot proposal into separately human-approved design. The component remains unreleased and unmerged. PR #581 can be handed to the maintainer for final platform/AT and product sign-off; Issue #444 must not be marked Done until required remaining acceptance and merge into `bluent-v3` are complete.
