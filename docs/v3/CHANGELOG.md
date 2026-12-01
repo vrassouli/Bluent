@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+### Avatar (#446) — identity fallback and accessible interaction
+
+- Render one identity layer at a time with Blazor-owned image-error fallback: loaded image, explicit/name-derived initials, typed icon, then neutral empty marker.
+- Derive a root accessible name from aria-labelledby, aria-label, Name or displayed Initials; keep nested image/icon content decorative.
+- Use a native button only for OnClick/Popover, require an accessible name for interactive instances, and retain a keyboard focus path for inherited Tooltip.
+- Add InitialsSeparator while retaining InitialsSeperator as an obsolete compatibility alias. Preserve all 14 legacy size values, Circle/Square, Color/AutoColor behavior and existing Popover ownership.
+- Add the source-owned Penpot page 68, canonical v3 component record, API/migration contract, showcase, focused renderer tests and Chrome/Edge x WebAssembly/InteractiveServer evidence.
+- No Presence/Activity API, global token addition, stable 2.x change, package publication or deployment.
+
 ### RangeSlider (#443) — dual-thumb numeric interval
 
 - Preserve the ValueRange<TValue> model and existing Min/Max/Value/ValueChanged/ThumbSize signatures; add Step, orientation, size, disabled, endpoint labels/value text and optional visible output.

@@ -1,3 +1,10 @@
+## Avatar #446 — Bluent v3 task addendum (2026-12-01)
+
+- Isolated branch: v3/issue-446-avatar from bluent-v3; this task does not change Sprint 4's historical Dev / v2 scope.
+- Editable design: owned Penpot page 68 with three accepted, editable boards; decisions are recorded in docs/v3/design/AVATAR-DESIGN-AND-API-CONTRACT.md.
+- Implementation record: docs/v3/components/avatar.md; migration impact: M33; focused HtmlRenderer suite: 15/15.
+- Current-source Chrome/Edge x WebAssembly/production-published InteractiveServer browser matrix: 80/80; JSON and desktop/320px PNG evidence is under docs/v3/quality/evidence/issue-446/.
+- Native OS contrast and spoken screen-reader output were not run. #446 stays In progress until a bluent-v3 review PR is ready.
 # Sprint 4 — Canonical Examples and AI Readiness
 
 ## Tracking

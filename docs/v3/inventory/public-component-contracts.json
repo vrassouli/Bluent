@@ -853,6 +853,7 @@
         "Icon": "System.Nullable`1<Bluent.UI.Icons.IconDefinition> | get=True set=True | ParameterAttribute",
         "ImageSource": "String | get=True set=True | ParameterAttribute",
         "Initials": "String | get=True set=True | ParameterAttribute",
+        "InitialsSeparator": "String | get=True set=True | ParameterAttribute",
         "InitialsSeperator": "String | get=True set=True | ParameterAttribute",
         "Name": "String | get=True set=True | ParameterAttribute",
         "OnClick": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",

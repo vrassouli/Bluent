@@ -1,3 +1,11 @@
+## 2026-12-01 Avatar #446 — implementation and four-cell browser evidence
+
+- Task branch: v3/issue-446-avatar, based on bluent-v3; Project #5 Status remains In progress until a review PR is opened and accepted. The narrow exception to #552 is scoped only to this issue.
+- Accepted delegated design: owned Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 68 a83e5da0-ea5e-8019-8009-07add3ecfeae, with three editable anatomy/API, size/fallback, and accessibility/theme/RTL boards.
+- Implementation: single-layer Blazor-owned image fallback, root accessible-name precedence, native button only for OnClick/Popover, Tooltip keyboard reachability, InitialsSeparator plus obsolete InitialsSeperator alias, and preserved legacy sizes/shapes/colors.
+- Local evidence: focused Avatar renderer tests 15/15; Chrome/Edge x WebAssembly/production-published InteractiveServer 80/80 (20 assertions per cell); eight desktop/320px screenshots and four JSON reports retained under docs/v3/quality/evidence/issue-446/.
+- Native OS Contrast Themes and spoken Narrator/NVDA/VoiceOver were not run; browser forced-colors emulation and Chromium AX-tree checks are not native OS/AT certification.
+- No merge to Dev/main, no 2.x changes, stable NuGet publication or deployment.
 ## 2026-12-01 Badge #445 — implementation and review evidence
 
 - Task branch `v3/issue-445-badge`; integration PR [#582](https://github.com/vrassouli/Bluent/pull/582) targets `bluent-v3` only. Final tested task head: `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb`.
