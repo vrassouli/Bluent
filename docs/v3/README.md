@@ -45,3 +45,5 @@ For each v3 family, check **the current source, package, accepted Penpot page an
 5. Run `python scripts/quality/check_v3_docs_contract.py` and the relevant build/browser checks before requesting review.
 
 **Scope:** issue [#422](https://github.com/vrassouli/Bluent/issues/422). This index is information architecture, not a shipped component documentation library.
+
+The [Avatar v3 implementation record](components/avatar.md), [design/API contract](design/AVATAR-DESIGN-AND-API-CONTRACT.md) and [task Skill](../../.agents/skills/bluent-v3-avatar/SKILL.md) document #446 (implementation complete on the isolated task branch; unreleased): single-layer image/initials/icon/empty fallback, accessible root naming, native button semantics for OnClick/Popover, all 14 legacy sizes and both shapes. Its accepted Penpot page-68 boards are editable; focused renderer tests pass 15/15 and Chrome/Edge x WebAssembly/production-published InteractiveServer browser evidence is 76/76. Native OS contrast and spoken screen-reader output are not claimed. The existing 2.x Avatar reference remains authoritative for released packages.

@@ -3,94 +3,129 @@
 <PageTitle>Avatars</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <h1>Avatars</h1>
+        <p class="text-secondary">
+            Display a person or group with a single identity representation. Images fall back to initials, then a typed icon.
+            Static avatars are not controls; interactive avatars use native button semantics.
+        </p>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Initials="VR" />
+        <h3>Identity and fallback</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap align-items-center gap-5">
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Vahid Rassouli" data-testid="avatar-name-initials" />
+                <span>Initials from Name</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Initials="VR" data-testid="avatar-explicit-initials" />
+                <span>Explicit initials</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Vahid Rassouli" ImageSource="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' fill='%23dce8fb'/%3E%3Ccircle cx='48' cy='34' r='18' fill='%233157c8'/%3E%3Cpath d='M10 96c3-26 18-38 38-38s35 12 38 38' fill='%233157c8'/%3E%3C/svg%3E" data-testid="avatar-image-source" />
+                <span>Data image</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Vahid Rassouli" ImageSource="/assets/avatars/missing-profile-image.jpg" data-testid="avatar-image-fallback" />
+                <span>Image error falls back to initials</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Icon="@FluentIcons.People" aria-label="Group directory" data-testid="avatar-icon" />
+                <span>Typed icon with accessible name</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar data-testid="avatar-empty" />
+                <span>Decorative empty avatar</span>
+            </div>
         </section>
 
-        <h3>Name</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Name="Vahid Rassouli" />
+        <h3>Person and group</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap align-items-center gap-5">
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Ada Lovelace" Shape="AvatarShape.Circle" />
+                <span>Person · Circle</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Initials="ENG" Shape="AvatarShape.Square" aria-label="Engineering team" />
+                <span>Group · Square</span>
+            </div>
         </section>
 
-        <h3>Image</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Name="Vahid Rassouli" ImageSource="/assets/avatars/profile-image.jpg" />
-        </section>
-
-        <h3>Icon</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Name="Vahid Rassouli" Icon="@FluentIcons.People" />
-        </section>
-
-        <h3>Shape</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Name="Vahid Rassouli" Icon="@FluentIcons.People" Shape="UI.Components.AvatarShape.Square" />
-        </section>
-
-        <h3>Color</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <SelectField @bind-Value="_color">
-                @foreach (var color in Enum.GetValues<ColorPalette>())
-                {
-                    <option value="@color">@color</option>
-                }
-            </SelectField>
-            <Avatar Initials="VR" Color="_color" />
-        </section>
-
-        <h3>Seperator character</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Initials="VR" InitialsSeperator="." />
-            <Avatar Name="Bill Gates" InitialsSeperator="." />
-        </section>
-
-        <h3>Auto color</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Initials="VR" AutoColor />
-            <Avatar Initials="SHT" AutoColor />
-            <Avatar Initials="FR" AutoColor />
-            <Avatar Initials="KHN" AutoColor />
-            <Avatar Initials="RD" AutoColor />
-        </section>
-
-        <h3>Size</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Avatar Initials="16" Size="AvatarSize.Size16" />
-            <Avatar Initials="20" Size="AvatarSize.Size20" />
-            <Avatar Initials="24" Size="AvatarSize.Size24" />
-            <Avatar Initials="28" Size="AvatarSize.Size28" />
-            <Avatar Initials="32" Size="AvatarSize.Size32" />
-            <Avatar Initials="36" Size="AvatarSize.Size36" />
-            <Avatar Initials="40" Size="AvatarSize.Size40" />
-            <Avatar Initials="48" Size="AvatarSize.Size48" />
-            <Avatar Initials="56" Size="AvatarSize.Size56" />
-            <Avatar Initials="64" Size="AvatarSize.Size64" />
-            <Avatar Initials="72" Size="AvatarSize.Size72" />
-            <Avatar Initials="96" Size="AvatarSize.Size96" />
-            <Avatar Initials="120" Size="AvatarSize.Size120" />
-            <Avatar Initials="128" Size="AvatarSize.Size128" />
-        </section>
-
-        <h3>Popover Integration</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <h3>Interactive and tooltip behavior</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap align-items-center gap-5">
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Vahid Rassouli" Tooltip="Open profile details" data-testid="avatar-tooltip" />
+                <span>Static avatar with keyboard-reachable Tooltip</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <Avatar Name="Vahid Rassouli" OnClick="@OpenProfile" data-testid="avatar-interactive" />
+                <span>Native button · <span data-testid="avatar-click-count">@_profileClickCount</span> activations</span>
+            </div>
             <Popover>
                 <Trigger>
-                    <Avatar Name="Vahid Rassouli" Icon="@FluentIcons.People" />
+                    <Avatar Icon="@FluentIcons.People" aria-label="Open profile actions" data-testid="avatar-popover-trigger" />
                 </Trigger>
                 <Surface>
-                    <div>
-                        Popover surface
-                    </div>
+                    <div class="p-3" data-testid="avatar-popover-surface">Profile actions</div>
                 </Surface>
             </Popover>
+        </section>
+
+        <h3>Color and deterministic auto color</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <SelectField @bind-Value="_color">
+                    @foreach (var color in Enum.GetValues<ColorPalette>())
+                    {
+                        <option value="@color">@color</option>
+                    }
+                </SelectField>
+                <span>Explicit Color takes precedence over AutoColor.</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+                <Avatar Initials="VR" Color="_color" AutoColor />
+                <Avatar Initials="SHT" AutoColor />
+                <Avatar Initials="FR" AutoColor />
+                <Avatar Initials="KHN" AutoColor />
+                <Avatar Initials="RD" AutoColor />
+            </div>
+        </section>
+
+        <h3>Initials separator</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex align-items-center gap-4">
+            <Avatar Initials="VR" InitialsSeparator="." />
+            <Avatar Name="Bill Gates" InitialsSeparator="." />
+            <span>The corrected parameter is InitialsSeparator; InitialsSeperator remains as an obsolete compatibility alias.</span>
+        </section>
+
+        <h3>All supported sizes</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap align-items-end gap-4" data-testid="avatar-size-gallery">
+            <div class="text-center"><Avatar Initials="16" Size="AvatarSize.Size16" data-testid="avatar-size-16" /><div>16</div></div>
+            <div class="text-center"><Avatar Initials="20" Size="AvatarSize.Size20" data-testid="avatar-size-20" /><div>20</div></div>
+            <div class="text-center"><Avatar Initials="24" Size="AvatarSize.Size24" data-testid="avatar-size-24" /><div>24</div></div>
+            <div class="text-center"><Avatar Initials="28" Size="AvatarSize.Size28" data-testid="avatar-size-28" /><div>28</div></div>
+            <div class="text-center"><Avatar Initials="32" Size="AvatarSize.Size32" data-testid="avatar-size-32" /><div>32</div></div>
+            <div class="text-center"><Avatar Initials="36" Size="AvatarSize.Size36" data-testid="avatar-size-36" /><div>36</div></div>
+            <div class="text-center"><Avatar Initials="40" Size="AvatarSize.Size40" data-testid="avatar-size-40" /><div>40</div></div>
+            <div class="text-center"><Avatar Initials="48" Size="AvatarSize.Size48" data-testid="avatar-size-48" /><div>48</div></div>
+            <div class="text-center"><Avatar Initials="56" Size="AvatarSize.Size56" data-testid="avatar-size-56" /><div>56</div></div>
+            <div class="text-center"><Avatar Initials="64" Size="AvatarSize.Size64" data-testid="avatar-size-64" /><div>64</div></div>
+            <div class="text-center"><Avatar Initials="72" Size="AvatarSize.Size72" data-testid="avatar-size-72" /><div>72</div></div>
+            <div class="text-center"><Avatar Initials="96" Size="AvatarSize.Size96" data-testid="avatar-size-96" /><div>96</div></div>
+            <div class="text-center"><Avatar Initials="120" Size="AvatarSize.Size120" data-testid="avatar-size-120" /><div>120</div></div>
+            <div class="text-center"><Avatar Initials="128" Size="AvatarSize.Size128" data-testid="avatar-size-128" /><div>128</div></div>
+        </section>
+
+        <h3>Right-to-left content</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap align-items-center gap-4" dir="rtl">
+            <Avatar Name="وحید رسولی" data-testid="avatar-rtl" />
+            <span>وحید رسولی · نمونه‌ی فارسی</span>
         </section>
     </div>
 </div>
 
 @code {
     private ColorPalette _color = ColorPalette.Red;
+    private int _profileClickCount;
+
+    private void OpenProfile() => _profileClickCount++;
 }
