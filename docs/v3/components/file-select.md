@@ -144,19 +144,20 @@ Use the `IBrowserFile` handle from `SelectedFile.File` when the application is r
 
 ## Status and evidence
 
-Current implementation is on v3/issue-444-fileselect. The following local checks have passed at the time of this record:
+Current implementation is on v3/issue-444-fileselect. The delegated product/design decision for Issue #444 is ACCEPT: the selected native Blazor InputFile + Bluent Button/list composition, public API and cumulative selection policy are accepted for Bluent v3 under the user's explicit delegation to this agent. No separate human designer/maintainer approval is an acceptance gate.
 
+Verified evidence:
 - Bluent.UI and Bluent.UI.Demo.Pages Release builds: zero warnings and zero errors.
-- Focused FileSelect contract/render tests: **23/23**, including inherited base API/root-attribute regression coverage and fa-IR resource lookup (HTML-decoded renderer output).
+- Focused FileSelect contract/render tests: **23/23**, including inherited base API/root-attribute regression coverage and fa-IR resource lookup.
 - Full Release solution build: **0 warnings / 0 errors**; full Release solution tests: **363/363**.
-- Component Lab browser matrix: **Chrome/Edge × WebAssembly/production-published InteractiveServer, 4/4 cells passed** with deterministic synthetic files delivered through Chromium CDP to the real Blazor InputFile path. It checks single replacement, cumulative capacity, atomic rejection/state preservation, callback counts, focus destination, remove names, RTL and 320px layout.
+- Component Lab browser matrix: **Chrome/Edge × WebAssembly/production-published InteractiveServer, 4/4 cells passed**, using deterministic synthetic files through the real Blazor InputFile path. It covers single replacement, cumulative capacity, atomic rejection/state preservation, callbacks, focus, remove names, RTL and 320px layout.
+- Windows 11 + Edge native picker smoke: actual OS Open dialog, UI Automation roles/names, Tab traversal and a real selection/removal round trip.
+- Windows High Contrast Black visual spot-check passed; original OS setting restored (HighContrast=False, flags 126).
+- NVDA 2026.3.0.58174 Speech Viewer on Dev01 / Windows 11 / Edge 158.0.4370.45: transcript evidence confirms the empty FileSelect state/trigger, single selection and removal, atomic four-file rejection at MaxFiles=3 with spoken alert text, valid three-file selection and removal/capacity recovery. See the NVDA evidence JSON beside this reference.
+- v3 docs contract: 0 findings; Skill contract: 6 files / 0 errors; Markdown links: 277 files checked; git diff --check passed.
 
-A separate **Windows 11 + Edge native-picker smoke** opened the real OS Open dialog from the visible FileSelect trigger. Windows UI Automation exposed named/typed controls including File name, Files of type, Open, Cancel and Upload from mobile; Tab navigation reached Files of type → Upload from mobile → Open → Cancel. A temporary PDF-named fixture selected through the native dialog appeared in FileSelect with its filename/size and a filename-specific remove action; activating the remove action cleared the selection. This verifies one Windows/Edge single-file picker round trip, not all OS/browser variants or native multi-file parity.
+Penpot Page 66's three boards had 209 text nodes checked, no text-box/board-bound overflow, and corrections for copied-snapshot wording, runtime MaxFiles reduction and inherited API. Their AI REVIEWED · V3 PROPOSAL badges remain archival provenance; the delegated product/design decision above is the operative acceptance decision and no human approval is pending.
 
-A **Windows High Contrast Black** spot-check was also performed against the live Edge showcase. Text, trigger labels/icons, status feedback, disabled state and focus border remained distinguishable. The original Windows setting was restored and verified (HighContrast=False, flags 126). This is a bounded OS/theme spot-check, not full WCAG certification.
+Narrator and VoiceOver are not separate acceptance gates for this component; no cross-reader parity claim is made. macOS/Linux native picker behavior, exhaustive browser/native multi-select parity, consumer-owned upload endpoint security and comprehensive WCAG certification are outside this task's acceptance scope, not pending user tests. FileSelect selects browser file handles only; the consuming application/server owns upload authorization, size/content validation, malware scanning and persistence.
 
-The editable design proposal is recorded on page 66 of the project-owned Penpot file. The three boards received a delegated technical/design-artifact audit on 2026-12-01 (209 text nodes; no text-box or board-bound overflow); they remain marked AI REVIEWED · V3 PROPOSAL and are not represented as separate human designer approval. See the linked design contract and [audit report](../quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md) for exact IDs and review boundaries.
-
-Hosted GitHub Actions completed **11/11 workflows successfully** on exact audit commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5, including 30/30 compatibility-browser jobs. Any subsequent commit requires its own exact-head CI run. The original implementation commit also passed 11/11.
-
-Not claimed: spoken Narrator/NVDA/VoiceOver output; macOS/Linux native picker behavior; exhaustive native multi-file or other-browser parity; consuming-endpoint authorization, byte-size/type/content validation, scanning or persistence; or comprehensive WCAG conformance. Windows UI Automation names/roles do not prove spoken screen-reader output. The component is unreleased and PR #581 is not merged; final maintainer/designer sign-off remains required.
+Hosted exact-head CI must pass for the final PR head before integration. The component remains unreleased until PR #581 is merged into bluent-v3; no stable 2.x/Dev/main change is included.

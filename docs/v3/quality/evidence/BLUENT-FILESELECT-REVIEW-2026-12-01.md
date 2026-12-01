@@ -1,10 +1,10 @@
 # FileSelect (#444) — delegated technical and design audit
 
 **Review date:** 2026-12-01
-**Reviewed source head:** `d978c44d965df93b0718f8205ef751563eb128a3`
+**Reviewed source head:** `1b080e75c5867dc1c16ee96d9f25fdbb6e8a3bc6`
 **Task branch / target:** `v3/issue-444-fileselect` → `bluent-v3`
 **PR:** [#581](https://github.com/vrassouli/Bluent/pull/581)
-**Decision:** Source/design-structure audit passes; the Windows 11 native picker/keyboard and Windows High Contrast Black smoke checks also pass within the recorded scope. FileSelect remains an unreleased v3 proposal. Spoken screen-reader acceptance, cross-OS parity and independent human maintainer/design sign-off are not claimed.
+**Decision: ACCEPT.** Engineering/API and design-artifact review pass. The user explicitly delegated product, design and maintainer decisions to this agent; the selected FileSelect composition, public API and interaction policy are accepted for Bluent v3. Windows 11 native picker/keyboard, High Contrast Black and NVDA Speech Viewer checks pass within the recorded scope. No separate human designer or maintainer approval is an acceptance gate. FileSelect remains unreleased until the task PR is integrated into bluent-v3.
 
 ## 1. Scope reviewed
 
@@ -67,14 +67,14 @@ The three editable boards on the project-owned **Bluent v3 Design System** Penpo
 - Board 2 — selection policy, callbacks, focus and ARIA: 71 text nodes.
 - Board 3 — themes, RTL, responsive behavior and Fluent crosswalk: 42 text nodes.
 
-**209 text nodes total; no text node exceeded its own text box or its board bounds.** Each board is 1440 × 1660. Title hierarchy, spacing, Light/Dark specimens, the 320px layout specimen, RTL specimen and Fluent crosswalk were reviewed. This is a design-artifact and geometry review, not pixel-diff certification or separate human designer approval.
+**209 text nodes total; no text node exceeded its own text box or its board bounds.** Each board is 1440 × 1660. Title hierarchy, spacing, Light/Dark specimens, the 320px layout specimen, RTL specimen and Fluent crosswalk were reviewed. This is a design-artifact and geometry review, not pixel-diff certification. Delegated product/design decision: ACCEPT the selected composition, component anatomy, visual states, RTL and responsive direction for FileSelect v3.
 
 Three copy-level corrections were made to the editable boards:
 - “immutable snapshot” was changed to “copied snapshot,” accurately describing a detached array copy;
 - runtime cap reduction now distinguishes the `>1` preservation case from the `==1` replacement behavior;
 - the API section now calls out the inherited Bluent styling, attributes and tooltip parameters.
 
-The boards remain visibly marked **AI REVIEWED · V3 PROPOSAL**. The audit does not convert that proposal marker into human sign-off.
+The archival Penpot badges remain **AI REVIEWED · V3 PROPOSAL** as provenance labels; they are not an unresolved approval gate. The delegated decision recorded in this report is the operative product/design decision for Issue #444.
 
 ### Theme contrast spot-check
 
@@ -121,16 +121,28 @@ The FileSelect showcase was run in Edge on the Dev01 Windows 11 host. Activating
 
 Windows High Contrast was enabled through the Windows system accessibility API using the High Contrast Black scheme. The Edge FileSelect showcase was visually inspected at 1500 × 950: page and component text, trigger labels/icons, status text, disabled state and the trigger focus border remained distinguishable against the high-contrast background. The original Windows setting was restored and verified after the check: HighContrast=False, flags 126. This is one Windows/Edge theme spot-check, not an all-state/all-theme or WCAG certification.
 
-### Remaining external proof
+### NVDA Speech Viewer — Windows 11 / Edge
 
-- Spoken Narrator/NVDA/VoiceOver output remains unverified. Windows Narrator is present on the test host, but no spoken-output pass is claimed; UI Automation roles/names are supporting evidence, not a substitute for hearing and validating speech.
-- Native file-picker behavior on macOS/Linux, browser variants other than the tested Edge Windows session, and native Windows multi-file selection parity remain outside this smoke test.
-- The FileSelect component only selects browser file handles. Upload endpoint authorization, byte-size limits, content/type inspection, malware scanning, safe storage names and persistence belong to the consuming application/server and were not exercised here.
-- Full WCAG certification and pixel-diff parity against Fluent are not claimed.
-- Penpot boards remain marked AI REVIEWED · V3 PROPOSAL; separate human designer/maintainer acceptance is still outstanding.
+NVDA 2026.3.0.58174 was run against the live FileSelect Debug WebAssembly showcase on Dev01 (Microsoft Edge 158.0.4370.45). Speech Viewer text was inspected through Windows UI Automation, matching the previously used SelectField NVDA evidence method.
+
+The captured transcript confirms:
+- the FileSelect grouping, Choose a document button and No document selected empty state;
+- Selection updated · 1 file. after selecting audit-sample.pdf, and Selection cleared. after removing it, with focus returning to the trigger;
+- the accessible Add attachments button and the role=alert message You can select up to 3 files. The new selection was not added; previously selected files were kept. after an attempted four-file batch;
+- Selection updated · 3 of 3 files. and a three-item selected-files list after a valid three-file batch;
+- Selection updated · 2 of 3 files. after removing one of the selected files.
+
+Machine-readable transcript excerpts, test inputs, environment and scenario results are in [BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json](BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json). This is a focused NVDA Speech Viewer speech-text check, not an audio recording or a claim of cross-reader parity. Narrator and VoiceOver are not separate acceptance gates for FileSelect #444.
+
+### Scope boundaries — not pending review gates
+
+- Native picker coverage beyond Windows 11 + Edge, exhaustive browser/platform parity, and native multi-file behavior on other operating systems were not tested; they are not blockers for this component task.
+- FileSelect selects browser file handles only. Upload endpoint authorization, byte-size limits, content/type inspection, malware scanning, safe storage names and persistence are owned by the consuming application/server and are not part of FileSelect #444 acceptance.
+- Full WCAG certification and pixel-diff parity against Fluent are not claimed; neither is a separate human sign-off requirement.
+- The original Windows High Contrast settings, NVDA configuration, temporary fixtures and local demo process were restored/cleaned after the tests.
 
 ## 7. Review decision
 
-**Engineering/source review: pass. Design-artifact review: pass within the documented proposal scope. Hosted CI: 11/11 success on exact audit commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5. Windows 11 native picker/keyboard and High Contrast Black smoke checks: pass within the scope above.** No blocking defect was found in the reviewed source or tested behavior.
+**Engineering/source review: PASS. Product/design decision: ACCEPT under the user's explicit delegation. Windows native picker/keyboard, High Contrast Black and NVDA Speech Viewer checks: PASS within the scope above.** No blocking defect was found in the reviewed source or tested behavior. No human designer/maintainer approval is required as a follow-on gate.
 
-This delegated AI audit does not turn the editable Penpot proposal into separately human-approved design. The component remains unreleased and unmerged. PR #581 can be handed to the maintainer for final platform/AT and product sign-off; Issue #444 must not be marked Done until required remaining acceptance and merge into `bluent-v3` are complete.
+The component remains unreleased until PR #581 is integrated into bluent-v3. Narrator and VoiceOver are not separate task gates; the scoped NVDA transcript evidence is retained. The non-gating platform and consumer-upload boundaries above do not block FileSelect #444.

@@ -1,11 +1,12 @@
-## 2026-12-01 FileSelect #444 — delegated source/design and Windows platform audit checkpoint
+## 2026-12-01 FileSelect #444 — delegated decision and platform evidence checkpoint
 
-- PR #581, branch v3/issue-444-fileselect → bluent-v3; remains Draft/open/unmerged/unreleased. Exact audit commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5: hosted CI **11/11 workflows passed**, including the 30/30 compatibility-browser jobs.
-- Audit report: docs/v3/quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md. Source/API and Penpot artifact reviews pass within the documented scope. The inherited API/root Class/Style/id/aria regression coverage is **23/23 focused FileSelect tests**; full Release suite **363/363**; build **0 warnings/errors**; docs contract 0 findings; Skill contract 6 files / 0 errors; Markdown links checked in 277 files.
-- Windows 11 + Edge native-picker smoke passed: actual Open dialog; UI Automation names/roles; Tab traversal through Files of type, Upload from mobile, Open and Cancel; a temporary PDF-named fixture selected through the OS dialog, rendered with filename/size, then removed through FileSelect. Windows High Contrast Black spot-check passed and the original setting was restored (HighContrast=False, flags 126).
-- Penpot Page 66 in owned file Bluent v3 Design System saved version FileSelect #444 · delegated technical and design audit · 2026-12-01; 209 text nodes across three boards, zero geometry overflow. Boards remain AI REVIEWED · V3 PROPOSAL, not separate human designer approval.
-- Still unverified: spoken Narrator/NVDA/VoiceOver output; macOS/Linux or exhaustive other-browser/native multi-picker parity; consuming upload endpoint security; full WCAG certification; final human maintainer/designer sign-off. UI Automation roles/names do not prove spoken screen-reader output.
-- Issue #444 stays In progress; keep PR Draft until remaining review gates are accepted. No merge, Done status, release, package publication or deployment. No Dev/main/2.x changes.
+- PR #581, branch v3/issue-444-fileselect → bluent-v3; latest previously pushed evidence head 1b080e75c5867dc1c16ee96d9f25fdbb6e8a3bc6. PR remains Draft/open/unmerged until the newest evidence commit receives green exact-head CI; no human designer/maintainer approval gate remains.
+- **Delegated product/design decision: ACCEPT.** Under the user's explicit delegation, the FileSelect composition, public API, cumulative capacity behavior, callback contract, localization, accessibility and visual/responsive direction are accepted for Bluent v3. This decision is recorded in the canonical audit report/design contract and PR.
+- Evidence: full Release suite 363/363; focused FileSelect tests 23/23; Release build 0 warnings/errors; docs contract 0 findings; Skill contract 6 files / 0 errors; 277 Markdown files checked; Component Lab 4/4. Prior implementation/audit commits had 11/11 hosted workflows green; each newer PR head must pass its own exact-head CI.
+- Windows 11 + Edge native-picker/keyboard smoke and High Contrast Black spot-check passed, with original OS settings restored. NVDA 2026.3.0.58174 Speech Viewer on Dev01 / Windows 11 / Edge 158.0.4370.45 passed scoped FileSelect transcript scenarios: empty-state trigger, single selection/removal, atomic four-file overflow rejection at MaxFiles=3, valid three-file selection and removal/capacity recovery. JSON evidence: docs/v3/quality/evidence/BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json.
+- Narrator and VoiceOver are not separate acceptance gates. No cross-reader parity, macOS/Linux native picker, exhaustive platform parity, consuming-endpoint upload security or full WCAG certification is claimed; these are scope boundaries, not pending user actions or human approvals.
+- Penpot Page 66 was reviewed (209 text nodes; zero geometry overflow). Existing AI REVIEWED · V3 PROPOSAL badges are historical provenance; the delegated ACCEPT decision is operative. Penpot MCP was unavailable during this final decision update; no claim is made that the archival badges were edited.
+- Keep M31 and v3 branch isolation. No Dev/main/2.x changes, package publication, release or deployment.
 
 ## 2026-11-29 Issue #418
 
@@ -183,8 +184,3 @@ Documentation typos, broken links, and skill-routing drift should be fixed direc
 1. Get the final current-head Quality and Release-package workflows green after the latest dogfood/link/state changes.
 2. Reconcile canonical component pages with existing runtime evidence where it directly applies; leave stronger untested behavior explicitly unverified.
 3. Spot-check the remaining public service/helper/configuration classification
-
-
-## FileSelect #444 — handoff checkpoint (2026-11-30)
-
-Active branch v3/issue-444-fileselect targets bluent-v3; Project #5 remains In progress. Component/API implementation, resources, styles, showcase, task docs/Skill, migration M31 and expanded Component Lab probe are in the working tree. Local evidence: focused HtmlRenderer 22/22, library/Demo.Pages builds zero warnings/errors, Chrome/Edge × WASM/production-published InteractiveServer 4/4 using synthetic files delivered into real Blazor InputFile. Exact-head hosted CI and PR do not yet exist. Penpot page 66 remains proposal, not human-approved. Native OS picker, spoken AT, Windows Contrast Themes and consuming endpoint upload security remain unverified. Keep all work on the task branch; no stable 2.x/Dev/main changes.

@@ -1,13 +1,13 @@
 # Bluent v3 FileSelect — #444 task-branch handoff
 
-> **Implementation, source/design audit, exact-head hosted CI and bounded Windows 11 native-picker/keyboard plus High Contrast smoke checks complete; spoken assistive-technology and final maintainer sign-off remain open.** Use this Skill only for the isolated v3 task branch v3/issue-444-fileselect targeting bluent-v3. FileSelect v3 is not released. The existing 2.x FileSelect reference and consumer Skill remain authoritative for released packages.
+> **Implementation, delegated product/design decision, source/API audit, Windows 11 native-picker/keyboard, High Contrast Black and NVDA Speech Viewer checks complete. No human approval gate is required for FileSelect #444.** Use this Skill only for the isolated v3 task branch v3/issue-444-fileselect targeting bluent-v3. FileSelect v3 is not released. The existing 2.x FileSelect reference and consumer Skill remain authoritative for released packages.
 
 ## Source of truth
 
 1. [Canonical v3 FileSelect record](../../../docs/v3/components/file-select.md) — source-backed API, semantics, usage and evidence limits.
 2. [Design/API contract](../../../docs/v3/design/FILESELECT-DESIGN-AND-API-CONTRACT.md) — Penpot provenance, Fluent native-composition rationale and acceptance boundaries.
 3. [Issue #444](https://github.com/vrassouli/Bluent/issues/444) — task acceptance and workflow.
-4. Owned Penpot file **Bluent v3 Design System**, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 66 34bb0146-5016-80a7-8009-06632def04fc; boards 34bb0146-5016-80a7-8009-06632e1fc54f, 34bb0146-5016-80a7-8009-066337f9311c, 34bb0146-5016-80a7-8009-066346df7a49. These are editable design proposals, not maintainer-approved.
+4. Owned Penpot file **Bluent v3 Design System**, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 66 34bb0146-5016-80a7-8009-06632def04fc; boards 34bb0146-5016-80a7-8009-06632e1fc54f, 34bb0146-5016-80a7-8009-066337f9311c, 34bb0146-5016-80a7-8009-066346df7a49. These are editable design artifacts. The operative delegated product/design decision for FileSelect #444 is ACCEPT, recorded in the audit report and PR; no separate human approval gate applies.
 5. Component source: src/Bluent.UI/Components/FileSelectComponent/; style source src/Bluent.UI/Styles/Components/_file-select.scss.
 6. Showcase: /components/file-selects, src/Bluent.UI.Demo.Pages/Pages/Components/FileSelects.razor. Representative Lab specimen: /component-lab, src/Bluent.UI.Demo.Pages/Pages/Components/ComponentLab.razor.
 7. Renderer tests: tests/RegexSampleGeneratorTest/FileSelectContractTests.cs. Browser probe: scripts/quality/run_v3_component_lab.ps1 and scripts/quality/probe_v3_component_lab.mjs; source guard: scripts/quality/check_v3_component_lab.py.
@@ -49,9 +49,11 @@ The 2026-12-01 audit follow-up local checkpoint: focused renderer/contract tests
 
 A separate **Windows 11 + Edge native-picker smoke** now opens the actual OS Open dialog from the FileSelect trigger. UI Automation exposes semantic roles and names for File name, Files of type, Open, Cancel and Upload from mobile; physical Tab reaches the latter controls in sequence. A temporary PDF-named fixture selected through the dialog is rendered in FileSelect with filename/size and a filename-specific remove button; removing it clears the selection. A native **Windows High Contrast Black** spot-check also passed; the browser view remained distinguishable, and the system setting was restored (HighContrast=False, flags 126). These are bounded platform smoke tests, not full platform certification.
 
+NVDA 2026.3.0.58174 Speech Viewer was exercised on Dev01 / Windows 11 / Edge 158.0.4370.45 against /components/file-selects using the Debug WebAssembly demo. Speech Viewer transcripts confirm the empty-state group/trigger, single-file update and removal, capacity-three atomic overflow alert, valid three-file selection (Selection updated · 3 of 3 files.), and removal/capacity recovery (Selection updated · 2 of 3 files.). Machine-readable evidence: docs/v3/quality/evidence/BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json. Narrator and VoiceOver are not separate acceptance gates for #444; no cross-reader parity or raw audio recording is claimed.
+
 Hosted GitHub Actions passed **11/11 workflows** on audit commit 60f88988d8420e274e2cad32bd5ef9c0cd6c54f5; its compatibility browser workflow completed **30/30 jobs**. The original implementation commit also completed 11/11. Any later PR commit requires its own exact-head CI check.
 
-Not certified: spoken Narrator/NVDA/VoiceOver output; macOS/Linux picker behavior; exhaustive native multi-file/other-browser parity; receiving upload endpoint authorization, size/type/content validation, scanning and storage; or comprehensive WCAG conformance. Windows UI Automation role/name inspection is not evidence of spoken screen-reader output. The three Penpot boards remain **AI REVIEWED · V3 PROPOSAL**, not independently human/designer-approved. Final maintainer/design sign-off is still required. PR #581 remains Draft/open/unmerged and Issue #444 remains In progress.
+Not task blockers: macOS/Linux native picker parity, exhaustive native multi-file/other-browser behavior, consumer-owned upload endpoint authorization/content validation/scanning/storage, and comprehensive WCAG certification. These boundaries do not require a user-run test or external human approval. The delegated product/design decision for this task is ACCEPT; PR #581 should proceed through exact-head CI and integration without awaiting a human designer/maintainer sign-off.
 
 ## Version routing
 
