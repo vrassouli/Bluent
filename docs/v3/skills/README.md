@@ -27,4 +27,6 @@ The [FileSelect implementation handoff](../../../.agents/skills/bluent-v3-filese
 
 The [OtpField implementation handoff](../../../.agents/skills/bluent-v3-otpfield/SKILL.md) is the review-ready task-branch guide for #441. Use it with the [canonical v3 OtpField record](../components/otp-field.md) and [design/API contract](../design/OTPFIELD-DESIGN-AND-API-CONTRACT.md). Existing 2.x packages remain unchanged until v3 is formally released.
 
+The [Spinner implementation handoff](../../../.agents/skills/bluent-v3-spinner/SKILL.md) is the isolated task-branch guide for #448. Use it with the [canonical v3 Spinner record](../components/spinner.md) and [design/API contract](../design/SPINNER-DESIGN-AND-API-CONTRACT.md). The implementation is unreleased; the existing 2.x reference remains authoritative for released consumers.
+
 The [Avatar implementation handoff](../../../.agents/skills/bluent-v3-avatar/SKILL.md) is the task-branch guide for #446. Use it with the [canonical v3 Avatar record](../components/avatar.md) and [design/API contract](../design/AVATAR-DESIGN-AND-API-CONTRACT.md). The work is unreleased; the existing 2.x reference remains authoritative for released consumers. Native OS contrast themes and spoken screen-reader output remain untested.
