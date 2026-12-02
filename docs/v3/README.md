@@ -13,6 +13,7 @@
 | Interactive demos and quality gates | [Workflow](ISSUE-WORKFLOW.md) · [design workflow](PENPOT-WORKFLOW.md) · issues #421, #425 | Tests must identify source, build, real browser and assistive-technology evidence separately |
 | Migration and release | [Branch protection](BRANCHING.md) · [migration impact research](design/MIGRATION-IMPACT-LEDGER.md) · issues #424, #427 | No stable v3 NuGet release, Dev merge, or approved breaking API contract |
 
+- **Spinner (#448, in progress):** [canonical v3 Spinner record](components/spinner.md), [design/API contract](design/SPINNER-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-spinner/SKILL.md).
 - **Tag (#447, unreleased):** [canonical v3 Tag record](components/tag.md), [design/API contract](design/TAG-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-tag/SKILL.md).
 
 ## Documentation map

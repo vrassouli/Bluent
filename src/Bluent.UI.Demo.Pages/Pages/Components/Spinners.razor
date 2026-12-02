@@ -1,71 +1,175 @@
-﻿@page "/components/spinners"
+@page "/components/spinners"
 @namespace Bluent.UI.Demo.Pages.Components
-<PageTitle>Spinners</PageTitle>
+
+<PageTitle>Spinner | Bluent UI</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Spinners</h1>
+    <div class="w-100 w-md-75 m-auto">
+        <header class="mb-8">
+            <h1>Spinner</h1>
+            <p class="text-muted">
+                An indeterminate indicator for work whose duration is unknown. Keep it close to the content
+                being updated; use ProgressBar when measurable progress is available.
+            </p>
+        </header>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Spinner />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Live playground</h2>
+            <p class="text-muted">Change the existing public parameters to preview their combined effect.</p>
+
+            <div class="row g-3 mb-6">
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="spinner-preview-label">Label</label>
+                    <input id="spinner-preview-label" class="form-control" @bind="PreviewLabel" />
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="spinner-preview-size">Size</label>
+                    <select id="spinner-preview-size" class="form-select" @bind="PreviewSize">
+                        @foreach (var value in Enum.GetValues<SpinnerSize>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="spinner-preview-appearance">Appearance</label>
+                    <select id="spinner-preview-appearance" class="form-select" @bind="PreviewAppearance">
+                        @foreach (var value in Enum.GetValues<SpinnerAppearance>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="spinner-preview-position">Label position</label>
+                    <select id="spinner-preview-position" class="form-select" @bind="PreviewLabelPosition">
+                        @foreach (var value in Enum.GetValues<SpinnerLabelPosition>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="rounded-3 p-7 d-flex align-items-center justify-content-center"
+                 style="min-height: 180px; @(PreviewAppearance == SpinnerAppearance.Inverted ? "background-color: var(--colorBrandBackgroundStatic);" : string.Empty)">
+                <Spinner Size="@PreviewSize"
+                         Appearance="@PreviewAppearance"
+                         LabelPosition="@PreviewLabelPosition"
+                         Label="@PreviewLabel" />
+            </div>
         </section>
 
-        <h3>Appearance</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div style="padding: 20px;">
-                <Spinner Label="Primary Spinner" />
-            </div>
-            <div style="padding: 20px; background-color: var(--colorBrandBackgroundStatic)">
-                <Spinner Label="Inverted Spinner" Appearance="SpinnerAppearance.Inverted" />
-            </div>
-        </section>
-
-        <h3>Label Position</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div style="padding: 20px;">
-                <Spinner Label="Before" LabelPosition="SpinnerLabelPosition.Before" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="After" LabelPosition="SpinnerLabelPosition.After" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Above" LabelPosition="SpinnerLabelPosition.Above" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Below (Default)" LabelPosition="SpinnerLabelPosition.Below" />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Choose the right progress pattern</h2>
+            <div class="row g-5">
+                <div class="col-12 col-md-6">
+                    <h3>Unknown duration</h3>
+                    <p class="text-muted">Use Spinner when the task is ongoing but its completion percentage cannot be measured.</p>
+                    <div class="p-6 rounded-3 border d-flex justify-content-center">
+                        <Spinner Label="Loading account details" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3>Measurable progress</h3>
+                    <p class="text-muted">Use ProgressBar when the application knows a meaningful completed value.</p>
+                    <div class="p-6 rounded-3 border">
+                        <ProgressBar Value="65" Message="Uploading documents" />
+                    </div>
+                </div>
             </div>
         </section>
 
-        <h3>Sizes</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <div style="padding: 20px;">
-                <Spinner Label="Extra Tiny" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.ExtraTiny" />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Label and accessibility</h2>
+            <p class="text-muted">
+                A non-empty Label is visible and also names the status. The animated ring is decorative.
+                Without a Label, Spinner is visual-only; the host must provide a status message when the
+                operation needs to be announced.
+            </p>
+
+            <div class="row g-5">
+                <div class="col-12 col-md-6">
+                    <h3>Labelled status</h3>
+                    <div class="p-6 rounded-3 border" aria-busy="true">
+                        <Spinner Label="Refreshing order history" />
+                    </div>
+                    <code>aria-busy belongs to the affected host region.</code>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3>Host-owned announcement</h3>
+                    <div class="p-6 rounded-3 border" role="status">
+                        <Spinner />
+                        <span class="visually-hidden">Loading payment history</span>
+                    </div>
+                    <code>The host supplies status text when Spinner has no Label.</code>
+                </div>
             </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Tiny" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.Tiny" />
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Sizes</h2>
+            <p class="text-muted">All eight existing size values are retained.</p>
+            <div class="d-flex flex-column gap-5">
+                @foreach (var value in Enum.GetValues<SpinnerSize>())
+                {
+                    <div class="d-flex align-items-center justify-content-between gap-4 flex-wrap">
+                        <span>@value</span>
+                        <Spinner Size="@value" Label="@value.ToString()" LabelPosition="SpinnerLabelPosition.After" />
+                    </div>
+                }
             </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Extra Small" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.ExtraSmall" />
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Label positions</h2>
+            <div class="row g-5">
+                @foreach (var value in Enum.GetValues<SpinnerLabelPosition>())
+                {
+                    <div class="col-6 col-md-3">
+                        <div class="p-5 rounded-3 border h-100 d-flex justify-content-center">
+                            <Spinner Label="@value.ToString()" LabelPosition="@value" />
+                        </div>
+                        <p class="text-center text-muted mt-2 mb-0">@value</p>
+                    </div>
+                }
             </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Small" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.Small" />
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Appearances</h2>
+            <div class="row g-5">
+                <div class="col-12 col-md-6">
+                    <div class="p-6 rounded-3 border d-flex justify-content-center">
+                        <Spinner Label="Primary" Appearance="SpinnerAppearance.Primary" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="p-6 rounded-3 d-flex justify-content-center"
+                         style="background-color: var(--colorBrandBackgroundStatic);">
+                        <Spinner Label="Inverted" Appearance="SpinnerAppearance.Inverted" />
+                    </div>
+                </div>
             </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Medium" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.Medium" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Large" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.Large" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Extra Large" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.ExtraLarge" />
-            </div>
-            <div style="padding: 20px;">
-                <Spinner Label="Huge" LabelPosition="SpinnerLabelPosition.After" Size="SpinnerSize.Huge" />
-            </div>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2">
+            <h2>Usage notes</h2>
+            <ul>
+                <li>Keep the indicator near the content it describes; do not block unrelated page areas.</li>
+                <li>Prefer a concise, action-oriented label such as “Saving changes” or “Loading account details”.</li>
+                <li>Spinner is not a timer, cancellation mechanism or operation owner.</li>
+                <li>Reduced-motion users receive a static partial-ring indicator. Forced-colors users receive a system-color ring.</li>
+                <li>The component is non-interactive and is not a keyboard tab stop.</li>
+                <li>Package: <code>Bluent.UI</code>; namespace: <code>Bluent.UI.Components</code>.</li>
+            </ul>
         </section>
     </div>
 </div>
 
 @code {
+    private string PreviewLabel { get; set; } = "Loading account details";
+    private SpinnerSize PreviewSize { get; set; } = SpinnerSize.Medium;
+    private SpinnerAppearance PreviewAppearance { get; set; } = SpinnerAppearance.Primary;
+    private SpinnerLabelPosition PreviewLabelPosition { get; set; } = SpinnerLabelPosition.Below;
 }

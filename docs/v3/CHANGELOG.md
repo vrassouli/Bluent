@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Spinner (#448) — indeterminate activity and accessible status
+
+- Preserve the existing Appearance, LabelPosition and Size enums/defaults and optional Label; retain all eight sizes and four label positions without introducing delay, progress, overlay, busy or cancellation APIs.
+- A non-empty visible Label names role=status through aria-labelledby; the ring is decorative. An unlabeled Spinner stays visual-only and the host owns any needed announcement and aria-busy region.
+- Add reduced-motion static-ring and forced-colors system-color fallbacks, logical layout/dir=auto, a live public-parameter playground, canonical v3 component/design records and migration entry M35.
+- Focused HtmlRenderer tests: 6/6; full Release solution build: 0 warnings / 0 errors; full solution tests: 409/409. Chrome/Edge × WebAssembly/production-published InteractiveServer local browser matrix: 48/48, with four JSON reports and twenty PNG captures. Browser-emulated forced-colors is not native Windows Contrast Themes; spoken AT and independent human/pixel-diff design acceptance are not claimed. Exact-head hosted CI remains pending the PR; no released 2.x changes are claimed.
 ### Tag (#447) — Fluent 2 dismissal and InteractionTag semantics
 
 - Preserve the existing Tag parameters; add DismissButtonAriaLabel and localized English/Persian dismissal names.
