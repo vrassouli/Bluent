@@ -974,5 +974,51 @@
         "gap": "InteractiveServer pointer-driven ValueRange changes remain unverified; do not describe the shared Lab matrix as RangeSlider pointer acceptance."
       }
     ]
-  }
+  },
+  "componentIssueEvidence": [
+    {
+      "issue": 447,
+      "family": "Tag",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "implementation_complete_draft_pr",
+      "pullRequest": 584,
+      "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/584",
+      "pullRequestDraft": true,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-447-tag",
+      "validatedHead": "2c73c87559852643d1ed3db696133d0a793656bd",
+      "localEvidence": {
+        "fullSolutionTests": "403/403",
+        "focusedTagHtmlRenderer": "16/16",
+        "compiledClrContractTests": "14/14",
+        "compiledClrContractDelta": "one_additive_Tag_DismissButtonAriaLabel_parameter",
+        "chromeWebAssembly": "28/28",
+        "chromeInteractiveServer": "28/28",
+        "edgeWebAssembly": "28/28",
+        "edgeInteractiveServer": "28/28",
+        "totalBrowserAssertions": "112/112",
+        "documentationContract": "0_findings",
+        "skillContract": "0_errors",
+        "markdownLinks": "285_files_0_broken",
+        "cleanupRemainingOwnedBrowserProcesses": 0
+      },
+      "designReview": {
+        "status": "pending",
+        "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+        "page": 69,
+        "boards": [
+          "2d867da4-b22b-803b-8009-07cc76cc35e0",
+          "2d867da4-b22b-803b-8009-07cc7a6aa29e",
+          "2d867da4-b22b-803b-8009-07cc81141161"
+        ],
+        "approvalEvidence": "Editable AI-reviewed proposal boards exported and inspected; independent maintainer approval and pixel-diff acceptance are not recorded."
+      },
+      "hostedCi": {
+        "status": "rerun_required_after_reviewed_api_snapshot_and_whitespace_fix",
+        "note": "The original PR head exposed the expected Tag API snapshot delta and one trailing-whitespace defect. Both are fixed on the task branch; the updated head must pass exact-head CI."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "This issue-specific implementation evidence does not add a 19th Component Lab representative pilot and does not change the 18/66/0 family acceptance counts."
+    }
+  ]
 }

@@ -1206,3 +1206,18 @@ Issue [#443](https://github.com/vrassouli/Bluent/issues/443) is complete in GitH
 - Documentation integration PR #580 exact-head CI: Baseline Quality Gate and Documentation Contract succeeded; Real Compatibility Browser Lab succeeded across all 32 jobs, including Chrome/Edge, WebAssembly/InteractiveServer and fa-IR/de-DE culture-specific SelectField sessions.
 - Native Windows High Contrast/Contrast Themes, spoken Narrator/NVDA/VoiceOver, native touch assistive technology, blanket WCAG certification and independent third-party Fluent certification are not claimed. These remain release-verification gates. Component Lab remains `representative_only`.
 - No merge to `Dev`/`main`, no stable 2.x change, NuGet publication, release or deployment.
+## Tag #447 — implementation and local acceptance checkpoint — 2026-12-01
+
+The isolated v3/issue-447-tag branch contains the v3 Tag implementation and complete local evidence set:
+- Existing Title, Dismissable, Icon, OnClick and OnDismiss API is retained; DismissButtonAriaLabel is additive with English/Persian resources.
+- Static, dismiss-only, primary-only and combined InteractionTag use distinct native semantics; no nested buttons; parent retains collection-removal ownership.
+- Tooltip triggers, Tab focus, Enter/Space activation and native pointer callbacks verified in actual browsers.
+- Owned Penpot page 69 contains three editable AI-reviewed proposal boards (anatomy/API, visual states/themes, accessibility/RTL/responsive); they are not independently human-signed.
+- /components/tags and /compatibility/tags-server exercise shared WebAssembly and InteractiveServer implementations.
+- Local validation: Bluent.UI / Demo.Pages / Demo.SSR Release builds each 0 warnings / 0 errors; solution Release build 0 warnings / 0 errors; solution tests 403/403; focused Tag tests 16/16.
+- Chrome/Edge × WebAssembly/InteractiveServer: 28/28 per cell, 112/112 total. Four JSON reports and eight desktop/320px screenshots live under docs/v3/quality/evidence/issue-447/; no unexpected runtime/network failures and cleanup remaining=0.
+- Docs contract 0 findings; Skill contract 0 errors; 285 Markdown files checked, 0 broken links.
+- Draft PR #584 targets bluent-v3; its first CI run correctly caught the additive Tag CLR parameter snapshot and test-file whitespace. The snapshot now contains only the reviewed DismissButtonAriaLabel delta, its API regression test passes 14/14, and the #418 shared total-property assertion now accounts for the additive Tag parameter (its eight targeted tests pass). The task branch is ready for exact-head CI rerun.
+- Still pending: exact-head hosted CI on the revised commit, independent human Penpot acceptance, native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver. Do not mark Done until the issue's design/review gates and PR merge are complete. No stable Dev/main, v2.x, NuGet publication or deployment is included. #421 remains separate.
+
+Canonical v3 records: docs/v3/components/tag.md, docs/v3/design/TAG-DESIGN-AND-API-CONTRACT.md, migration ledger M34 and .agents/skills/bluent-v3-tag/SKILL.md.
