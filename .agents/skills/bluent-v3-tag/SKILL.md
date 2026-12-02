@@ -1,11 +1,11 @@
 # Bluent v3 Tag — Issue #447 handoff
 
-> Unreleased v3 implementation on v3/issue-447-tag, targeting bluent-v3 only. Existing 2.x consumer documentation and packages remain authoritative for released applications.
+> **Completed · merged into bluent-v3 on 2026-12-02.** PR #584 is the integration record for Issue #447. The implementation remains unreleased and isolated from stable 2.x packages and deployments.
 
 ## Source of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/447
-- Draft PR: https://github.com/vrassouli/Bluent/pull/584 (head rerun pending after reviewed API snapshot and whitespace fixes)
+- Merged PR: https://github.com/vrassouli/Bluent/pull/584 (squash merge 89fabc5459b2ce9caff4632461d43bb894f86060; exact-head hosted CI 13/13; Issue closed and Project #5 Status Done)
 - Canonical reference: docs/v3/components/tag.md
 - Design/API contract: docs/v3/design/TAG-DESIGN-AND-API-CONTRACT.md
 - Migration ledger: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M34
@@ -51,7 +51,7 @@ Run one real browser cell with:
     pwsh -NoProfile -File scripts/quality/run_v3_tag.ps1 -Browser Edge -Mode WebAssembly
     pwsh -NoProfile -File scripts/quality/run_v3_tag.ps1 -Browser Edge -Mode Server
 
-## Latest verified checkpoint — 2026-12-01
+## Final completion checkpoint — 2026-12-02
 
 - Bluent.UI, Demo.Pages and Demo.SSR Release builds: 0 warnings / 0 errors each.
 - Full solution Release build: 0 warnings / 0 errors.
@@ -62,7 +62,7 @@ Run one real browser cell with:
 - Docs contract: 0 findings; Skill contract: 0 errors; 285 Markdown files scanned with no broken links.
 - Browser cleanup reported 0 remaining owned processes in all four runs; no unexpected JS exceptions, console errors or application network failures.
 - Not run / not claimed: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human Penpot approval, pixel-diff certification. The three Penpot boards are editable AI-reviewed proposals, not a human-signed acceptance record.
-- Draft PR #584 exists and targets bluent-v3. Its initial exact-head CI caught the expected unreviewed Tag API snapshot delta and a trailing-whitespace defect; both are fixed locally, and exact-head hosted CI must be rerun on the new commit. Do not claim CI is green before that run completes.
+- PR #584 was marked Ready for review, technically reviewed under delegated maintainer authority, and squash-merged into bluent-v3 as 89fabc5459b2ce9caff4632461d43bb894f86060. Exact-head hosted CI completed 13/13 successfully; WebKit Portal Lab passed on rerun attempt 2 after an earlier cancelled attempt.
 ## Release isolation
 
 PRs for #447 must target bluent-v3. Never merge this task into Dev, main, a stable/release branch or 2.x. Do not publish NuGet or deploy from the task branch. The bluent-v3 integration merge is the completion target; #421 wider Component Lab coverage and #418 token approval are separate owners/gates.
