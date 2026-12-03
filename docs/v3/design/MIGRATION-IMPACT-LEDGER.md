@@ -316,3 +316,12 @@ Compiled API record: the canonical public-component-contracts.json snapshot reco
 Design/API contract: [Spinner design and API contract](SPINNER-DESIGN-AND-API-CONTRACT.md). Canonical v3 component record: [Spinner](../components/spinner.md). Task Skill: [Spinner handoff](../../../.agents/skills/bluent-v3-spinner/SKILL.md). Design provenance: owned Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 70 f430d751-d0e0-8079-8009-08f1562f887e, boards f430d751-d0e0-8079-8009-08f156601ddf, f430d751-d0e0-8079-8009-08f1589a805d and f430d751-d0e0-8079-8009-08f15cc1c001. These are editable AI-reviewed task proposals under delegated engineering/product review, not an independent human sign-off or pixel-diff certification.
 
 Current local evidence (2026-12-02): focused Spinner HtmlRenderer tests 6/6; Bluent.UI.Demo.Pages Release build 0 warnings / 0 errors; Sass compilation and component CSS bundling completed. Full solution build/tests, Chrome/Edge × WebAssembly/production-published InteractiveServer, native OS contrast, spoken Narrator/NVDA/VoiceOver and exact-head hosted CI have not yet been recorded. No Dev/main/v2.x merge, stable package publication or deployment is included.
+
+## M36 — Skeleton animation and decorative semantics (#450; implementation in progress; unreleased)
+
+- Existing Shape = Rectangle | Circle and its Rectangle default are unchanged. Animation = Wave | Pulse | None is additive and defaults to Wave, preserving the prior shimmer presentation; None is the new static-mode option.
+- Width/Height/Size remain CSS/layout-owned. No ChildContent, SVG pattern, Appearance, polymorphic root, loading lifecycle, completion callback or JS interop is added.
+- The root now has aria-hidden="true"; unmatched attributes cannot override aria-hidden or introduce role, aria-live, aria-busy or tabindex. Consumers attaching loading semantics directly to Skeleton must move those semantics to the containing host region.
+- CSS adds synchronized Pulse and static None modes, a prefers-reduced-motion fallback and a forced-colors system-color outline. Existing neutral stencil roles remain in use.
+- This is additive for source compilation; the intentional semantics boundary may change consumers that previously used Skeleton itself as a status/focusable element. 2.x source/docs/assets/packages are unchanged.
+- Local evidence: focused HtmlRenderer 5/5; Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix 64/64; full solution build/tests and hosted CI remain pending.
