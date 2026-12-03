@@ -40,6 +40,8 @@ Run from the repo root:
     dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
+    python scripts/quality/test_v3_compiled_contract.py -v
+    dotnet scripts/quality/v3_compiled_inventory/bin/Release/net10.0/V3CompiledInventory.dll . --check-contracts --contracts-path docs/v3/inventory/public-component-contracts.json
     python scripts/quality/check_markdown_links.py
     pwsh -NoProfile -File scripts/quality/run_v3_skeleton.ps1 -Browser Chrome -Mode WebAssembly
     pwsh -NoProfile -File scripts/quality/run_v3_skeleton.ps1 -Browser Chrome -Mode Server
@@ -48,6 +50,6 @@ Run from the repo root:
 
 Local evidence checkpoint: focused HtmlRenderer tests 5/5; Demo.Pages Release build 0 warnings/0 errors; browser matrix 64/64 across Chrome/Edge × WebAssembly/production InteractiveServer, with four JSON reports and twenty-four PNGs. The browser probe includes reduced-motion and forced-colors emulation, 320px/RTL reflow and runtime/network failures. Cleanup remaining=0 for all four cells.
 
-Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests and exact-head hosted CI remain separate gates.
+Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests passed (0 warnings/errors, 414/414). Compiled public API census regression passes 15/15; the approved snapshot delta is limited to Skeleton.Animation. Exact-head hosted CI remains a separate gate.
 
 Keep all changes on v3/issue-450-skeleton. Do not merge to Dev/main/stable, modify 2.x, publish NuGet or deploy. Do not mark Done until the PR is accepted and merged into bluent-v3.
