@@ -1,6 +1,6 @@
 # ProgressBar — Bluent v3 component record
 
-> Unreleased task-branch implementation for [Issue #449](https://github.com/vrassouli/Bluent/issues/449). Work is isolated to v3/issue-449-progressbar and targets bluent-v3. The existing [2.x reference](../../components/progress-bar.md) remains authoritative for released consumers.
+> Implementation complete and AI design review accepted for [Issue #449](https://github.com/vrassouli/Bluent/issues/449). Work is isolated to v3/issue-449-progressbar; PR [#587](https://github.com/vrassouli/Bluent/pull/587) targets bluent-v3. The component remains unreleased; the existing [2.x reference](../../components/progress-bar.md) remains authoritative for released consumers.
 
 ## Identity
 
@@ -27,7 +27,7 @@ See the [design/API contract](../design/PROGRESSBAR-DESIGN-AND-API-CONTRACT.md).
 | Size | ProgressBarSize | Small | Small (2 px) or Large (4 px). |
 | Indeterminate | bool | false | Unknown completion; omits aria-valuenow and percentage width. |
 
-The inherited Id, Class, Style, AdditionalAttributes and shared Tooltip surface remain with BluentUiComponentBase. No new operation, binding, callback, delay, busy, overlay, cancellation or completion API is introduced.
+The inherited Id, Class, Style, AdditionalAttributes and shared Tooltip surface remain with BluentUiComponentBase. No new operation, binding, callback, delay, busy, overlay, cancellation or completion API is introduced. Icon renders only alongside a non-empty Message and is always decorative (aria-hidden=true).
 
 ## DOM, accessibility and behavior
 
@@ -64,7 +64,7 @@ The first two examples use the visible message as the accessible name. The third
 
 ## Demo and local verification
 
-The /components/progress-bars page has a live value/color/size/indeterminate playground, color and size galleries, indeterminate behavior, Persian RTL examples and accessibility guidance.
+The /components/progress-bars page has a live value/color/size/indeterminate playground, color and size galleries, indeterminate behavior, Persian RTL examples and accessibility guidance. The Penpot state matrix uses the same 68% value across Brand, Success, Warning and Error to make the semantic color comparison fair; dark-theme rendering is a theme-token example, not an Inverted variant.
 
 - Focused HtmlRenderer tests: **17/17**.
 - Bluent.UI Release build with -warnaserror: **0 warnings / 0 errors**.
@@ -72,7 +72,7 @@ The /components/progress-bars page has a live value/color/size/indeterminate pla
 - Sass compilation and CSS bundling completed, with existing Sass deprecation notices from the repository/dependency chain.
 - Full Release solution build: **0 warnings / 0 errors**; full solution tests: **425/425**.
 - Chrome/Edge × WebAssembly/production-published InteractiveServer: **48/48 browser assertions** (12 per cell), with four JSON reports and twenty PNG captures under docs/v3/quality/evidence/issue-449/.
-- Browser-emulated reduced motion and forced-colors, RTL, Chromium accessibility-tree semantics and 320 px layout passed. Native OS contrast and spoken assistive-technology checks are not claimed; exact-head hosted CI remains pending the PR.
+- Browser-emulated reduced motion and forced-colors, RTL, Chromium accessibility-tree semantics and 320 px layout passed. Native OS contrast and spoken assistive-technology checks are not claimed. Exact-head hosted CI on implementation head bb7a0765f48232912b02afa294cec6504d45c98c passed 13/13 workflows and 56/56 check runs; the design-review documentation follow-up is re-running CI on its new head.
 
 Renderer tests and compilation are not browser, native OS or screen-reader acceptance.
 
@@ -80,4 +80,4 @@ Renderer tests and compilation are not browser, native OS or screen-reader accep
 
 The six direct parameters, enum members and defaults are unchanged. Invariant-culture CSS formatting is retained. DOM changes add progress range semantics and a visible-message naming relationship. Consumers depending on private descendant markup should recheck selectors. No 2.x docs, source or package is changed.
 
-Issue #449 remains In progress. The Penpot boards are editable proposals, not independent human sign-off or pixel-diff certification. Do not mark Done until remaining evidence, review and accepted merge into bluent-v3 are complete.
+Project #5 Status is Review and PR #587 is the review handoff. Penpot Page 71 boards are AI REVIEWED · DESIGN ACCEPTED after live PNG export inspection; this is delegated AI design acceptance, not a human sign-off. No automated pixel-diff, native OS contrast or spoken screen-reader acceptance is claimed. Do not mark Done until PR #587 is accepted and merged into bluent-v3.

@@ -1,13 +1,13 @@
 # Bluent v3 ProgressBar — #449 task handoff
 
-> Unreleased task work; In progress. Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. The 2.x ProgressBar reference remains authoritative for released packages.
+> **AI design review accepted · implementation complete · not merged or released.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is the review handoff. The 2.x ProgressBar reference remains authoritative for released packages.
 
 ## Sources of truth
 
 - Canonical record: ../../../docs/v3/components/progress-bar.md
 - Design/API contract: ../../../docs/v3/design/PROGRESSBAR-DESIGN-AND-API-CONTRACT.md
 - Issue: https://github.com/vrassouli/Bluent/issues/449
-- Owned Penpot file Bluent v3 Design System: b64f6665-c9ab-80b5-8008-c4ac99d9d000; Page 71 f430d751-d0e0-8079-8009-091000fc3afc; boards f430d751-d0e0-8079-8008-09104ffc87f8, f430d751-d0e0-8079-8009-091147ff7a4c, f430d751-d0e0-8079-8009-091148008fc2. Boards are proposals, not independent approval.
+- Owned Penpot file Bluent v3 Design System: b64f6665-c9ab-80b5-8008-c4ac99d9d000; Page 71 f430d751-d0e0-8079-8009-091000fc3afc; boards f430d751-d0e0-8079-8008-09104ffc87f8, f430d751-d0e0-8079-8009-091147ff7a4c, f430d751-d0e0-8079-8009-091148008fc2. All three are AI REVIEWED · DESIGN ACCEPTED; their PNG exports were visually reviewed on 2026-12-03. This delegated AI decision is not a human sign-off or automated pixel-diff/native OS/AT certification.
 - Source: src/Bluent.UI/Components/ProgressBarComponent/
 - Styles: src/Bluent.UI/Styles/Components/_progress-bar.scss
 - Demo: /components/progress-bars
@@ -38,8 +38,8 @@ Direct parameters: Value (float, 0), Message (string?, null), Icon (IconDefiniti
     python scripts/quality/check_v3_skill_contract.py
     python scripts/quality/check_markdown_links.py
 
-Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 425/425; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. Browser-emulated forced-colors is not native OS contrast, and no spoken AT acceptance is claimed. Exact-head hosted CI remains pending the PR.
+Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 425/425; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. The implementation head bb7a0765f48232912b02afa294cec6504d45c98c passed exact-head hosted CI: 13/13 workflows and 56/56 check runs. The documentation/design-review follow-up commit requires its own CI run. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed.
 
 ## Workflow boundary
 
-Stay on v3/issue-449-progressbar; PR base bluent-v3. Do not merge to Dev/main/stable, alter 2.x docs/packages, publish NuGet or deploy. Do not move #449 to Review or Done before required evidence and accepted merge. Do not broaden the one-issue exception under #552.
+Stay on v3/issue-449-progressbar; PR base bluent-v3. Do not merge to Dev/main/stable, alter 2.x docs/packages, publish NuGet or deploy. Project #5 Status is Review after the design and evidence gate. Do not mark #449 Done before PR #587 is accepted and merged into bluent-v3. Do not broaden the one-issue exception under #552.
