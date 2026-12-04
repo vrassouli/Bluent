@@ -1131,46 +1131,29 @@
     --bui-button-focus-ring-color: Highlight;
   }
 }
-.ltr .bui-button-group, [dir=ltr] .bui-button-group {
-  display: flex;
+.bui-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  vertical-align: middle;
 }
-.ltr .bui-button-group :first-child, [dir=ltr] .bui-button-group :first-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+.bui-button-group > .bui-button:first-child:not(:only-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
-.ltr .bui-button-group :last-child, [dir=ltr] .bui-button-group :last-child {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+.bui-button-group > .bui-button:last-child:not(:only-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
-.ltr .bui-button-group :not(:first-child):not(:last-child), [dir=ltr] .bui-button-group :not(:first-child):not(:last-child) {
+.bui-button-group > .bui-button:not(:first-child):not(:last-child) {
   border-radius: 0;
 }
-.ltr .bui-button-group :not(:first-child), [dir=ltr] .bui-button-group :not(:first-child) {
-  border-left-color: transparent;
+.bui-button-group > .bui-button + .bui-button {
+  border-inline-start-color: transparent;
 }
-.ltr .bui-button-group .bui-button.subtle:not(:first-child), .ltr .bui-button-group .bui-button.transparent:not(:first-child), [dir=ltr] .bui-button-group .bui-button.subtle:not(:first-child), [dir=ltr] .bui-button-group .bui-button.transparent:not(:first-child) {
-  border-left-color: var(--colorNeutralStroke1);
-}
-
-.rtl .bui-button-group, [dir=rtl] .bui-button-group {
-  display: flex;
-}
-.rtl .bui-button-group :first-child, [dir=rtl] .bui-button-group :first-child {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.rtl .bui-button-group :last-child, [dir=rtl] .bui-button-group :last-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.rtl .bui-button-group :not(:first-child):not(:last-child), [dir=rtl] .bui-button-group :not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-.rtl .bui-button-group :not(:first-child), [dir=rtl] .bui-button-group :not(:first-child) {
-  border-right-color: transparent;
-}
-.rtl .bui-button-group .bui-button.subtle:not(:first-child), .rtl .bui-button-group .bui-button.transparent:not(:first-child), [dir=rtl] .bui-button-group .bui-button.subtle:not(:first-child), [dir=rtl] .bui-button-group .bui-button.transparent:not(:first-child) {
-  border-right-color: var(--colorNeutralStroke1);
+.bui-button-group > .bui-button:not(:first-child).subtle,
+.bui-button-group > .bui-button:not(:first-child).transparent {
+  border-inline-start-color: var(--colorNeutralStroke1);
 }
 
 .bui-calendar > .sr-only {

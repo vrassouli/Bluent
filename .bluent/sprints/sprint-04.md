@@ -1,3 +1,10 @@
+## ButtonGroup #451 — Bluent v3 task addendum (2026-12-04)
+
+- This is isolated v3 work on `v3/issue-451-buttongroup` from `bluent-v3`; it does not change Sprint 4's historical Dev / v2 scope.
+- Project #5 is In progress after required foundations and the separately accepted #421 Component Lab platform prerequisite were verified.
+- Design provenance: owned Penpot page 73, with editable anatomy/API, states/themes and keyboard/RTL boards.
+- Initial source evidence: focused renderer 3/3, Bluent.UI Release build 0 warnings/errors, Demo.Pages Release build 0 warnings/errors, pinned Sass/bundle successful.
+- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: 96/96; focused renderer 3/3, contract regressions 12/12, Demo.Pages Release build 0 warnings/errors. Four JSON reports and 16 PNG QA captures are retained. Exact-head hosted CI, Penpot design/parity sign-off, native OS/AT and final review remain outstanding; no stable release or Dev/main merge.
 ## Avatar #446 — Bluent v3 task addendum (2026-12-01)
 
 - Isolated branch: v3/issue-446-avatar from bluent-v3; this task does not change Sprint 4's historical Dev / v2 scope.

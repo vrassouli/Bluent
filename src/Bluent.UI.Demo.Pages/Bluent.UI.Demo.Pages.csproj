@@ -40,6 +40,7 @@
       <AdditionalFiles Include="Pages\Components\Badges.razor" />
       <AdditionalFiles Include="Pages\Components\Breadcrumbs.razor" />
       <AdditionalFiles Include="Pages\Components\Buttons.razor" />
+      <AdditionalFiles Include="Pages\Components\ButtonGroups.razor" />
       <AdditionalFiles Include="Pages\Components\Calendars.razor" />
       <AdditionalFiles Include="Pages\Components\Cards.razor" />
       <AdditionalFiles Include="Pages\Components\Charts.razor" />
