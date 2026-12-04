@@ -1,6 +1,6 @@
 # Bluent v3 Skeleton — #450 task handoff
 
-> **Implementation is in progress and unreleased.** Work is isolated to v3/issue-450-skeleton and the PR target is bluent-v3. Existing 2.x docs, consumer Skill, source and packages remain authoritative for released applications.
+> **Review · PR #588 is ready for acceptance review · unreleased.** Work is isolated to v3/issue-450-skeleton and the PR targets bluent-v3. Existing 2.x docs, consumer Skill, source and packages remain authoritative for released applications.
 
 ## Sources of truth
 
@@ -51,6 +51,6 @@ Run from the repo root:
 
 Local evidence checkpoint: focused HtmlRenderer tests 5/5; Demo.Pages Release build 0 warnings/0 errors; browser matrix 64/64 across Chrome/Edge × WebAssembly/production InteractiveServer, with four JSON reports and twenty-four PNGs. The browser probe includes reduced-motion and forced-colors emulation, 320px/RTL reflow and runtime/network failures. Cleanup remaining=0 for all four cells.
 
-Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests passed (0 warnings/errors, 414/414). Compiled public API census regression passes 15/15; the Issue #418 additive ledger regression passes 8/8 against the updated aggregate. The approved snapshot delta is limited to Skeleton.Animation. Exact-head hosted CI remains a separate gate.
+Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests passed (0 warnings/errors, 414/414). Compiled public API census regression passes 15/15; the Issue #418 additive ledger regression passes 8/8 against the updated aggregate. The approved snapshot delta is limited to Skeleton.Animation. Exact-head hosted GitHub Actions for implementation commit bce503febc0e32565ec615f824b6d312ac6e9b1e completed 13/13 workflows successfully. Any subsequent documentation-only commit must pass its own exact-head checks before acceptance.
 
 Keep all changes on v3/issue-450-skeleton. Do not merge to Dev/main/stable, modify 2.x, publish NuGet or deploy. Do not mark Done until the PR is accepted and merged into bluent-v3.

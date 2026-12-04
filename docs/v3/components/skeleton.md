@@ -109,7 +109,9 @@ The root is now explicitly decorative and reserves conflicting ARIA/focus attrib
 - Each browser cell checks default appearance, all six Shape × Animation combinations via real Blazor-bound native selects, decorative ARIA/tab behavior, host-owned aria-busy, CSS sizing, reduced-motion Wave/Pulse, browser-emulated forced-colors, 320px reflow, RTL 320px reflow, and absence of unexpected exceptions, console errors and HTTP failures.
 - Four JSON reports and twenty-four desktop/reduced-motion/forced-colors/mobile PNG captures are retained under docs/v3/quality/evidence/issue-450/. All four runners completed cleanup with zero remaining owned browser processes.
 - Browser-emulated forced-colors is not native Windows Contrast Themes evidence. Native OS contrast and spoken Narrator/NVDA/VoiceOver output have not been tested.
-- Exact-head hosted GitHub Actions, full solution Release build/tests and final review are separate remaining gates.
+- Full solution Release build: **0 warnings / 0 errors**; full solution Release tests: **414/414**. Compiled public API census regression: **15/15**; Issue #418 additive API ledger regression: **8/8**.
+- Exact-head hosted GitHub Actions for implementation commit `bce503febc0e32565ec615f824b6d312ac6e9b1e`: **13/13 workflows succeeded**, with no failed jobs or steps. A later documentation-only follow-up must be verified on its own exact head.
+- PR #588 is in **Review** against `bluent-v3`; acceptance/merge remains separate from successful CI. No native Windows Contrast Themes or spoken assistive-technology acceptance is claimed.
 
 Run a local matrix cell with PowerShell, for example:
 
