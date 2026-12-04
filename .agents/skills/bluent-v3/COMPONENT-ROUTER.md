@@ -55,3 +55,11 @@ Current starting points: [canonical documentation entry](../../../docs/v3/README
 ## Avatar example: #446
 
 Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 only. Use the [Avatar v3 implementation record](../../../docs/v3/components/avatar.md), [design/API contract](../../../docs/v3/design/AVATAR-DESIGN-AND-API-CONTRACT.md) and [task Skill](../bluent-v3-avatar/SKILL.md). The accepted Penpot page 68 has three editable boards; source uses a single identity fallback chain, root-owned accessible name, a native button only for OnClick/Popover, and a corrected InitialsSeparator with an obsolete legacy alias. Focused renderer tests are 15/15; Chrome/Edge x WebAssembly/production InteractiveServer evidence is 80/80 across four cells. Native OS contrast and spoken screen-reader output were not run. The component is unreleased and the 2.x reference remains authoritative for released packages.
+
+## Skeleton (#450)
+
+- Source-backed component reference: docs/v3/components/skeleton.md
+- Approved design/API contract: docs/v3/design/SKELETON-DESIGN-AND-API-CONTRACT.md
+- Task Skill: .agents/skills/bluent-v3-skeleton/SKILL.md
+- Owned Penpot page 72; all three anatomy/composition/theme boards approved for #450.
+- Implementation is isolated to v3/issue-450-skeleton and remains unreleased.

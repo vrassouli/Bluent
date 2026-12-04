@@ -4128,27 +4128,62 @@
     background-position-x: 0%;
   }
 }
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
 .bui-skeleton {
   border-radius: 4px;
+  background-color: var(--colorNeutralStencil1);
   background-image: linear-gradient(to right, var(--colorNeutralStencil1) 0%, var(--colorNeutralStencil2) 50%, var(--colorNeutralStencil1) 100%);
-  animation-name: skeleton-wave;
-  animation-timing-function: linear;
-  animation-duration: 3s;
-  animation-iteration-count: infinite;
-  background-attachment: fixed;
+  background-repeat: no-repeat;
   background-position-y: 50%;
-  background-position-x: 50%;
+  background-position-x: 300%;
   background-size: 300% 100%;
   position: relative;
   height: 1rem;
   overflow: hidden;
   width: 100%;
 }
+.bui-skeleton.wave {
+  animation: skeleton-wave 3s linear infinite;
+}
+.bui-skeleton.pulse {
+  background-image: none;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+.bui-skeleton.none {
+  background-image: none;
+  animation: none;
+}
 .bui-skeleton.circle {
   width: 1rem;
   border-radius: var(--borderRadiusCircular);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .bui-skeleton.wave,
+  .bui-skeleton.pulse {
+    background-image: none;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .bui-skeleton,
+  .bui-skeleton.wave,
+  .bui-skeleton.pulse {
+    background-color: Canvas;
+    background-image: none;
+    animation: none;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    forced-color-adjust: none;
+  }
+}
 .bui-slider {
   --bui-slider-progress-color: var(--colorCompoundBrandBackground);
   --bui-slider-rail-color: var(--colorNeutralStrokeAccessible);

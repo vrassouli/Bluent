@@ -1,29 +1,149 @@
-﻿@page "/components/skeletons"
+@page "/components/skeletons"
 @namespace Bluent.UI.Demo.Pages.Components
-<PageTitle>Skeleton</PageTitle>
+
+<PageTitle>Skeleton | Bluent UI</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Skeleton</h1>
+    <div class="w-100 w-md-75 m-auto">
+        <header class="mb-8">
+            <h1>Skeleton</h1>
+            <p class="text-muted">
+                A decorative placeholder for content that is still loading. Compose simple shapes to
+                approximate the final layout while the host keeps ownership of loading state.
+            </p>
+        </header>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Skeleton />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Live playground</h2>
+            <p class="text-muted">
+                Explore the two shapes and three animation modes. Width and height remain ordinary CSS
+                so each placeholder can fit the content layout.
+            </p>
+
+            <div class="row g-3 mb-6">
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="skeleton-preview-shape">Shape</label>
+                    <select id="skeleton-preview-shape" class="form-select" @bind="PreviewShape">
+                        @foreach (var value in Enum.GetValues<SkeletonShape>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-label" for="skeleton-preview-animation">Animation</label>
+                    <select id="skeleton-preview-animation" class="form-select" @bind="PreviewAnimation">
+                        @foreach (var value in Enum.GetValues<SkeletonAnimation>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="rounded-3 p-7 d-flex align-items-center justify-content-center border"
+                 style="min-height: 180px;"
+                 data-testid="skeleton-playground">
+                @if (PreviewShape == SkeletonShape.Circle)
+                {
+                    <Skeleton Shape="@PreviewShape"
+                              Animation="@PreviewAnimation"
+                              Style="width: 4rem; height: 4rem;" />
+                }
+                else
+                {
+                    <Skeleton Shape="@PreviewShape"
+                              Animation="@PreviewAnimation"
+                              Style="width: min(100%, 24rem); height: 1.25rem;" />
+                }
+            </div>
         </section>
 
-        <h3>Circle</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Skeleton Shape="SkeletonShape.Circle" />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Composition patterns</h2>
+            <p class="text-muted">
+                Reuse Rectangle and Circle instances inside the same responsive layout as the loaded content.
+                Skeleton does not need separate profile, article or table APIs.
+            </p>
+
+            <div class="row g-5">
+                <div class="col-12 col-md-6">
+                    <h3>Profile row</h3>
+                    <div class="p-5 rounded-3 border d-flex align-items-center gap-4">
+                        <Skeleton Shape="SkeletonShape.Circle"
+                                  Animation="SkeletonAnimation.Wave"
+                                  Style="width: 3rem; height: 3rem; flex: 0 0 3rem;" />
+                        <div class="flex-grow-1">
+                            <Skeleton Class="mb-3" Style="width: 65%;" />
+                            <Skeleton Animation="SkeletonAnimation.None" Style="width: 42%; height: .65rem;" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3>Article card</h3>
+                    <div class="p-5 rounded-3 border">
+                        <Skeleton Animation="SkeletonAnimation.Pulse" Style="height: 7rem; margin-bottom: 1rem;" />
+                        <Skeleton Class="mb-3" />
+                        <Skeleton Class="mb-3" Style="width: 82%;" />
+                        <Skeleton Style="width: 58%; height: .65rem;" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    <h3>Data rows</h3>
+                    <div class="p-5 rounded-3 border">
+                        @for (var index = 0; index < 3; index++)
+                        {
+                            <div class="d-flex align-items-center gap-3 py-3 @(index < 2 ? "border-bottom" : string.Empty)">
+                                <Skeleton Shape="SkeletonShape.Circle"
+                                          Animation="SkeletonAnimation.None"
+                                          Style="width: 2rem; height: 2rem; flex: 0 0 2rem;" />
+                                <Skeleton Style="width: 28%;" />
+                                <Skeleton Style="width: 38%;" />
+                                <Skeleton Style="width: 4rem;" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <h3>Size</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Skeleton Class="mb-3" Style="width: 50%" />
-            <Skeleton Class="mb-3" Style="height: 40px; width: 50%" />
-            <Skeleton Class="mb-3" Shape="SkeletonShape.Circle" Style="height: 40px; width: 40px;" />
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Host-owned loading state</h2>
+            <p class="text-muted">
+                The host region owns aria-busy and any announcement. Each Skeleton is aria-hidden and
+                contributes no status or progress semantics of its own.
+            </p>
+
+            <div class="p-5 rounded-3 border" aria-busy="true" data-testid="skeleton-busy-region">
+                <div class="d-flex align-items-center gap-4 mb-4">
+                    <Skeleton Shape="SkeletonShape.Circle" Style="width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem;" />
+                    <div class="flex-grow-1">
+                        <Skeleton Class="mb-3" Style="width: 48%;" />
+                        <Skeleton Style="width: 28%; height: .65rem;" />
+                    </div>
+                </div>
+                <Skeleton Class="mb-3" />
+                <Skeleton Class="mb-3" Style="width: 88%;" />
+                <Skeleton Style="width: 62%;" />
+            </div>
+            <p class="mt-3 mb-0 text-muted" role="status">Loading profile and activity details.</p>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2">
+            <h2>Accessibility, motion and themes</h2>
+            <ul>
+                <li>Skeleton is decorative, contains no child content and is not a keyboard tab stop.</li>
+                <li>Place <code>aria-busy</code> on the affected host region and announce completion there when needed.</li>
+                <li>Wave is the default, Pulse is a quieter alternative, and None renders a static placeholder.</li>
+                <li><code>prefers-reduced-motion: reduce</code> disables Wave and Pulse.</li>
+                <li>Forced-colors mode replaces the shimmer with a visible system-color boundary.</li>
+                <li>Keep layout dimensions in CSS and use logical, responsive parent layout for RTL and narrow viewports.</li>
+            </ul>
         </section>
     </div>
 </div>
 
 @code {
+    private SkeletonShape PreviewShape { get; set; } = SkeletonShape.Rectangle;
+    private SkeletonAnimation PreviewAnimation { get; set; } = SkeletonAnimation.Wave;
 }
