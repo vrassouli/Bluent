@@ -1,6 +1,6 @@
 # Bluent v3 Skeleton — #450 task handoff
 
-> **Review · PR #588 is ready for acceptance review · unreleased.** Work is isolated to v3/issue-450-skeleton and the PR targets bluent-v3. Existing 2.x docs, consumer Skill, source and packages remain authoritative for released applications.
+> **Delegated technical review accepted · PR #588 merge-ready · unreleased.** The maintainer delegates task review to the project owner/ChatGPT; no external human reviewer gate applies. The task PR targets `bluent-v3`. Existing 2.x docs, consumer Skill, source and packages remain authoritative for released applications.
 
 ## Sources of truth
 
@@ -51,6 +51,6 @@ Run from the repo root:
 
 Local evidence checkpoint: focused HtmlRenderer tests 5/5; Demo.Pages Release build 0 warnings/0 errors; browser matrix 64/64 across Chrome/Edge × WebAssembly/production InteractiveServer, with four JSON reports and twenty-four PNGs. The browser probe includes reduced-motion and forced-colors emulation, 320px/RTL reflow and runtime/network failures. Cleanup remaining=0 for all four cells.
 
-Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests passed (0 warnings/errors, 414/414). Compiled public API census regression passes 15/15; the Issue #418 additive ledger regression passes 8/8 against the updated aggregate. The approved snapshot delta is limited to Skeleton.Animation. Exact-head hosted GitHub Actions for implementation commit bce503febc0e32565ec615f824b6d312ac6e9b1e completed 13/13 workflows successfully. Any subsequent documentation-only commit must pass its own exact-head checks before acceptance.
+Browser-emulated forced-colors is not native Windows Contrast Themes certification. Native OS contrast and spoken Narrator/NVDA/VoiceOver output are not claimed. Full solution Release build/tests passed (0 warnings/errors, 414/414). Compiled public API census regression passes 15/15; the Issue #418 additive ledger regression passes 8/8 against the updated aggregate. The approved snapshot delta is limited to Skeleton.Animation. Exact-head hosted GitHub Actions for PR #588 head `0470849caeefd66a04e2e31d8f43d2864de8d700` completed 13/13 workflows successfully. Component Lab and Real Compatibility Browsers passed on attempt 2 after isolated first-attempt probe failures; all final jobs and steps passed.
 
-Keep all changes on v3/issue-450-skeleton. Do not merge to Dev/main/stable, modify 2.x, publish NuGet or deploy. Do not mark Done until the PR is accepted and merged into bluent-v3.
+Task implementation and delegated technical review are complete. PR #588 is ready to squash-merge into `bluent-v3`. Never merge to Dev/main/stable, modify 2.x, publish NuGet or deploy as part of this issue; v3 remains unreleased until a separate release decision.

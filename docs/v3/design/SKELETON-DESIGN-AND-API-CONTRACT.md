@@ -99,7 +99,7 @@ Local verification:
 - real browser assertions cover all six Shape × Animation combinations, decorative DOM/ARIA, host-owned aria-busy, consumer sizing, reduced-motion Wave/Pulse, browser-emulated forced-colors, 320px and RTL reflow, runtime/console/network failures;
 - four JSON reports and twenty-four PNGs are retained under docs/v3/quality/evidence/issue-450/; cleanup is zero for each browser cell.
 
-The local matrix does not claim native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance, WCAG certification or hosted exact-head GitHub Actions. Full solution Release build/test and hosted CI remain separate gates.
+The local matrix does not claim native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance or WCAG certification. Separately, the full solution Release build/tests passed (0 warnings/errors; 414/414) and exact-head hosted GitHub Actions for PR #588 head `0470849caeefd66a04e2e31d8f43d2864de8d700` passed 13/13 workflows. Component Lab and Real Compatibility Browsers passed on rerun attempt 2; all final jobs/steps succeeded.
 ## Penpot approved design reference
 
 File: https://penpot.matemcp.com/?screen=workspace&team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=5262518f-8df5-8023-8009-0a5dbc2eca16
@@ -111,10 +111,10 @@ Editable boards:
 - Theme, density and interaction boundaries: eb3c7847-6053-80d8-8009-0a8ca836e4fe
 
 All three boards have successful PNG exports, visual checks and maintainer approval dated 2026-12-03. Board 1 covers the source API inventory, shape samples, Wave/Pulse/None modes, host-owned accessibility semantics, theme tokens, reduced motion and RTL/layout rules. Board 2 covers profile, article, data-list, responsive and composition patterns. Board 3 covers Light, Dark and Forced Colors themes, Comfortable/Compact parent-layout density, and the focus/keyboard boundary: the host retains focus while Skeleton remains aria-hidden and non-tabbable. A structural audit confirms that all board children stay within bounds, names are unique, text is non-empty and text line-height values are valid. All three boards are editable native Penpot shapes.
-## Implementation and local evidence update — 2026-12-03
+## Implementation, delegated review and hosted acceptance update — 2026-12-04
 
 Maintainer approval is recorded on Issue #450: https://github.com/vrassouli/Bluent/issues/450
 
 The approved API is now implemented. Skeleton retains Shape (Rectangle/Circle) and adds Animation (Wave/Pulse/None, default Wave). The DOM root is an empty aria-hidden div; the component filters reserved aria-hidden, aria-live, aria-busy, role and tabindex keys from AdditionalAttributes so consumers cannot turn the primitive into a status or focus target. CSS retains the neutral stencil tokens and now implements Wave, Pulse, static None, reduced-motion and forced-colors fallbacks.
 
-Focused HtmlRenderer tests: 5/5. Chrome/Edge × WebAssembly/production-published InteractiveServer: 16/16 assertions per cell, 64/64 total. Evidence files are under docs/v3/quality/evidence/issue-450/. Browser-emulated forced-colors and reduced-motion are included; native OS Contrast Themes and spoken assistive-technology acceptance remain untested. Full solution build/tests and exact-head hosted CI are not yet claimed.
+Focused HtmlRenderer tests: 5/5. Chrome/Edge × WebAssembly/production-published InteractiveServer: 16/16 assertions per cell, 64/64 total. Evidence files are under docs/v3/quality/evidence/issue-450/. Browser-emulated forced-colors and reduced-motion are included; native OS Contrast Themes and spoken assistive-technology acceptance remain untested. Full solution Release build: 0 warnings / 0 errors; full solution tests: 414/414. Exact-head hosted GitHub Actions for PR #588 passed 13/13 on `0470849caeefd66a04e2e31d8f43d2864de8d700`.

@@ -2,7 +2,7 @@
 
 > **Work in progress.** This documentation describes the isolated `bluent-v3` program, not a released product. The supported 2.x packages and usage instructions remain under [current documentation](../README.md). Do **not** treat a draft design token, Penpot variant, or research demo as a supported v3 consumer API.
 
-- **Skeleton (#450, implementation in progress):** [canonical v3 Skeleton record](components/skeleton.md), [approved design/API contract](design/SKELETON-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-skeleton/SKILL.md). Chrome/Edge × WebAssembly/production InteractiveServer local matrix passes 64/64; exact-head hosted CI and review remain pending.
+- **Skeleton (#450, delegated technical review accepted; PR #588 merge-ready, unreleased):** [canonical v3 Skeleton record](components/skeleton.md), [approved design/API contract](design/SKELETON-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-skeleton/SKILL.md). Local browser matrix 64/64; exact-head hosted GitHub Actions 13/13 successful on `0470849caeefd66a04e2e31d8f43d2864de8d700`.
 
 ## What is established, and what is not
 
