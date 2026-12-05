@@ -42,7 +42,7 @@ class SpacerContractTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
         docs = (ROOT / "docs/v3/components/spacer.md").read_text()
         self.assertIn("frame `165:2`", docs)
-        self.assertIn("not independent maintainer sign-off", docs)
+        self.assertIn("not independent third-party/human sign-off", docs)
 
 
 if __name__ == "__main__":
