@@ -15,8 +15,8 @@
 | Demo | /components/action-cards |
 | Tests | tests/RegexSampleGeneratorTest/ActionCardRenderSemanticsTests.cs |
 | Design | Owned Penpot file Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 74 f0396373-e533-80a1-8009-0ccab6d983b8 |
-| Design status | Three editable boards marked AI REVIEWED · V3 PROPOSAL; not independent human sign-off or pixel-diff acceptance |
-| Maturity | Local source/build/renderer checkpoint; browser parity and final product acceptance remain open |
+| Design status | Four editable boards marked AI REVIEWED · DESIGN ACCEPTED under maintainer-delegated task review for #453 (2026-12-05); board 4 records the single-size / no-density-variant contract; no independent human signature or pixel-diff certification is claimed |
+| Maturity | Local source/build/renderer, 64/64 cross-browser assertions, four approved task-scoped Penpot boards, and 8/8 native Windows Contrast Themes checks verified; exact-head hosted CI and spoken screen-reader acceptance remain outstanding |
 
 ## Source and public API inventory
 
@@ -101,6 +101,9 @@ Tooltip/TooltipContent attaches to the root through the shared base class. The r
 
 No new public global design token, size/appearance enum, selection model or custom keyboard manager is introduced.
 
+### Size and density decision
+
+ActionCard has one supported content size. The audited public API has no `Size` / `Density` parameter or variant enum, and the design intentionally does not invent Compact, Regular or Comfortable component modes. Title and description use the existing `fontSizeBase300` / `fontSizeBase200` tokens. Source CSS measurements are header inset 8px, primary padding 12px and min-height 64px, leading icon 32px, disclosure target 40px, and expanded panel inset 20px. At `max-width: 480px`, the header reflows (4px outer gap, 8px primary padding, 12px internal gap, HeaderAction can wrap below); this is responsive behavior, not a density variant. These are current source measurements, not public customization parameters. The editable Penpot sizing/density decision is board `f0396373-e533-80a1-8009-0cdac40c0890`.
 ## Verified consumer usage
 
 The source-backed showcase is /components/action-cards in Bluent.UI.Demo.Pages. It covers static information, @bind-IsExpanded, deferred content, HeaderAction, action-plus-disclosure, link-plus-disclosure, disabled action/link and ActionCardGroup.
@@ -114,9 +117,13 @@ The core action example is an ActionCard with Title="Monthly reports", Descripti
 | Library Release build | dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror | Pass; 0 warnings / 0 errors at local checkpoint. |
 | Demo Pages Release build | dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror | Pass; 0 warnings / 0 errors at local checkpoint. |
 | Focused renderer semantics | dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ActionCardRenderSemanticsTests | Pass; 8/8. |
+| Full solution Release build | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Pass; 0 warnings / 0 errors. |
+| Full solution tests | dotnet test Bluent.sln --configuration Release --no-build | Pass; 451/451. |
+| Real browser matrix | scripts/quality/run_v3_actioncard.ps1 | Pass; Chrome/Edge × WebAssembly/Production InteractiveServer = 16/16 per cell, 64/64 total; no runtime, console or network errors. |
+| Screenshot artifact integrity | node scripts/quality/inspect_v3_actioncard_evidence.mjs | Pass; 20/20 nonblank PNGs, viewport coverage and unique per-scenario SHA-256 digests. Integrity only; not approved visual parity. |
 | Sass source | npm run build:scss --prefix src/Bluent.UI | Pass; existing repository/dependency deprecation notices remain. |
-| Penpot | File/page/board IDs above | Three editable boards exist; AI-reviewed proposal only. |
-| Native Windows Contrast Themes and spoken AT | Not yet run for this issue | Open; Chromium emulation/AX is not native OS or screen-reader certification. |
+| Penpot | File/page/board IDs above | Four editable boards; AI REVIEWED · DESIGN ACCEPTED under maintainer-delegated task review for #453 (2026-12-05); not an independent human signature or pixel-diff certification. |
+| Native Windows Contrast Themes | scripts/quality/probe_v3_actioncard_native_windows.mjs | Pass; 8/8 on Windows 11 Pro build 28000, Chrome, production InteractiveServer; native system colors/focus, Chromium AX tree and 320px LTR/RTL. See retained JSON/PNG. |
 
 Renderer tests cover root attributes, button/link precedence, independent disclosure, aria-expanded/aria-controls, deferred-load persistence and the Boolean change callback, disabled controls/links, tooltip keyboard reachability and caller tabindex/name passthrough, and group semantics. Refresh results and exact branch head before Review.
 
@@ -130,4 +137,4 @@ The existing 2.x ActionCard reference remains authoritative for released package
 
 ## Acceptance boundary
 
-The three owned Penpot boards are AI-reviewed proposals. Human design sign-off, pixel-diff parity, real browser matrix, native Windows contrast themes, spoken Narrator/NVDA/VoiceOver acceptance and exact-head hosted CI are not claimed. Keep the issue In progress until these gates, maintainer review and PR merge into bluent-v3 are complete.
+The four owned Penpot boards are AI REVIEWED · DESIGN ACCEPTED under the maintainer-delegated task-level review for #453 on 2026-12-05. This is not an independent human signature or pixel-diff certification. The local Chrome/Edge × WebAssembly/Production InteractiveServer matrix is 64/64, with 20 integrity-checked PNG captures. Native Windows Contrast Themes passed 8/8 on Windows 11 Pro build 28000 / Chrome / production InteractiveServer. Spoken Narrator/NVDA/VoiceOver acceptance and pixel-diff parity against an approved baseline are not claimed; exact-head hosted CI awaits the synchronized final PR head. Keep the issue In progress until hosted CI, maintainer review and PR merge into bluent-v3 are complete.

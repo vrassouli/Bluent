@@ -43,8 +43,15 @@ Environment: .NET SDK 11.0.100; Node.js v24.19.0; Windows Dev01 QA host.
 
 Each session retains five full-page screenshots: desktop, expanded/collapsed, forced-colors, 320px LTR and 320px RTL. Total: 20 PNGs and four JSON reports. `scripts/quality/inspect_v3_actioncard_evidence.mjs` uses the repository PNG parser to verify PNG signature/chunks/CRC/decompression, image dimensions, nonblank pixel variation, and distinct SHA-256 digests. The 1440px CSS viewport captures are 1425–1440px wide depending on the browser scrollbar; mobile captures are 320px wide. All images cover at least the requested viewport height.
 
-This inspector proves artifact integrity only. It does **not** compare to a reviewed baseline or certify optical parity with Penpot. Browser-emulated forced-colors is not a native Windows Contrast Theme test. Chromium's accessibility tree is not a named screen-reader test; Narrator, NVDA and VoiceOver remain untested. The Penpot boards are still labelled **AI REVIEWED · V3 PROPOSAL** and require separate human design approval.
+This inspector proves artifact integrity only. It does **not** compare to a reviewed baseline or certify optical parity with Penpot. Browser-emulated forced-colors is not a native Windows Contrast Theme test. A separate native Windows Contrast Themes run now passes 8/8 checks; see the native evidence section above. Chromium's accessibility tree is not a named screen-reader test; spoken Narrator, NVDA and VoiceOver remain untested. The four Penpot boards are now labelled **AI REVIEWED · DESIGN ACCEPTED** under the maintainer-delegated task-level review for #453. This is not an independent human designer signature or pixel-diff certification.
 
+## Native Windows Contrast Themes
+
+A separate run used the actual Windows Contrast Themes setting already active on the Dev01 host, not Chromium's `Emulation.setEmulatedMedia` or a forced-colors test toggle. Environment: Windows 11 Pro build 28000, Chrome headed, production-published InteractiveServer route `/compatibility/action-cards-server`.
+
+**8/8 native checks passed, 0 browser/runtime/network errors.** The run verified native `forced-colors: active`; `Canvas` / `CanvasText` card surface and contrast border with elevation removed; `ButtonFace` / `ButtonText` disclosure palette; visible primary-action and disclosure focus indicators in the OS `Highlight` color; the named group and disclosure button in Chromium's accessibility tree; and 320px LTR plus RTL layouts without horizontal overflow. The evidence capture and exact machine-readable assertions are `windows-native-high-contrast.png` and `windows-native-high-contrast.json`. The original Windows theme/settings were not changed.
+
+This is native OS contrast/browser evidence for this host and route. It does **not** claim spoken Narrator/NVDA/VoiceOver acceptance, a numeric WCAG contrast audit, VoiceOver coverage, or an overall WCAG conformance result. Chromium's accessibility tree is not screen-reader speech testing.
 ## Reproduction
 
 Run from the repository root on the Windows Dev01 host:

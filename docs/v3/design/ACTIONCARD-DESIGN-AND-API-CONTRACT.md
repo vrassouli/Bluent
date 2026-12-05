@@ -1,6 +1,6 @@
 # ActionCard — Bluent v3 design and API contract (#453)
 
-> **AI-reviewed design proposal; not independent human sign-off.** The page and boards are editable artifacts in the owned Bluent v3 Penpot file. Their labels intentionally read AI REVIEWED · V3 PROPOSAL.
+> **AI-reviewed and design accepted under the explicit maintainer task-level delegation for #453 (2026-12-05).** The page and four boards are editable artifacts in the owned Bluent v3 Penpot file and now read AI REVIEWED · DESIGN ACCEPTED. This is delegated AI review, not an independent human designer signature or pixel-diff certification.
 
 ## Provenance
 
@@ -12,6 +12,7 @@
   - Anatomy & API — f0396373-e533-80a1-8009-0ccab70bb679.
   - States & themes — f0396373-e533-80a1-8009-0ccac3604936.
   - Keyboard, RTL & acceptance — f0396373-e533-80a1-8009-0ccad01d99b9.
+  - Sizing & density contract — f0396373-e533-80a1-8009-0cdac40c0890.
 - Upstream mapping: [Microsoft Fluent 2 Card usage](https://fluent2.microsoft.design/components/web/react/core/card/usage/). Fluent 2 supports cards containing actions and navigation; this Bluent component is a Blazor-native composition and does not claim a one-to-one React API or pixel identity.
 
 ## Design intent
@@ -50,7 +51,7 @@ IsExpandedChanged sends the next Boolean state, not an empty callback. Href has 
 | Responsive | Header wraps on narrow layouts | Maintains a separate target | Panel width remains constrained to parent |
 | Reduced motion | Shortened control transitions | Chevron motion reduced | No new motion primitive |
 
-The first board establishes anatomy, sibling controls and public API; the second defines control states and theme examples; the third defines keyboard order, RTL, responsive constraints and validation gates.
+The first board establishes anatomy, sibling controls and public API; the second defines control states and theme examples; the third defines keyboard order, RTL, responsive constraints and validation gates; the fourth records the source-backed single-size and no-density-variant decision, plus desktop/mobile geometry.
 
 ## Keyboard and accessibility
 
@@ -64,8 +65,13 @@ The DOM order is not manually reversed. Flex row direction follows the surroundi
 
 Styles consume existing neutral foreground/background/stroke, elevation, radius, typography, focus, motion-duration and easing variables. Forced-colors styling uses platform system colors. Browser-emulated forced colors are not a substitute for native Windows Contrast Themes testing.
 
+## Sizing and density contract
+
+The public API intentionally exposes **one ActionCard content size**. The audited source declares no `Size` or `Density` parameter, enum, or public size variant; the Penpot proposal does not invent Compact / Regular / Comfortable variants. This is a deliberate current-scope decision, not an unimplemented promise. Typography uses the existing `fontSizeBase300` / `fontSizeBase200` semantic tokens for title and description.
+
+The current component-owned CSS geometry is: outer header inset 8px; primary header padding 12px and minimum height 64px; leading icon 32px; disclosure target 40px; expanded panel inset 20px. At `max-width: 480px`, the header wraps, header gap becomes 4px, primary padding becomes 8px with 12px internal gap, and `HeaderAction` may move to its own row; this is responsive reflow, not a second density. See Penpot board **Sizing & density contract** (f0396373-e533-80a1-8009-0cdac40c0890). These values are source measurements, not configurable API guarantees.
 ## Implementation parity and open gates
 
 The canonical implementation is in src/Bluent.UI/Components/ActionCardComponent/; style sources are _action-card.scss and _action-card-group.scss. The demo route is /components/action-cards. Renderer tests are in ActionCardRenderSemanticsTests.cs.
 
-The local source/build/renderer and browser checkpoints are documented in [the component record](../components/action-card.md) and [browser evidence README](../quality/evidence/issue-453/README.md). Chrome/Edge × WebAssembly/Production InteractiveServer passed 64/64 local browser assertions; 20 screenshots passed byte/dimension/nonblank/hash integrity checks. This is not approved Penpot pixel-diff parity. Native OS contrast, spoken assistive technology, human design sign-off and exact-head hosted CI remain separate acceptance gates. A design board or successful build alone does not establish final acceptance.
+The local source/build/renderer and browser checkpoints are documented in [the component record](../components/action-card.md) and [browser evidence README](../quality/evidence/issue-453/README.md). Chrome/Edge × WebAssembly/Production InteractiveServer passed 64/64 local browser assertions; 20 screenshots passed byte/dimension/nonblank/hash integrity checks. A separate native Windows Contrast Themes run on Windows 11 Pro build 28000, Chrome and production-published InteractiveServer passed 8/8 checks: Canvas/CanvasText, ButtonFace/ButtonText, visible focus indicators using system Highlight, the Chromium accessibility tree, and 320px LTR/RTL overflow. Its JSON and PNG are retained beside the browser evidence. This does not claim spoken Narrator/NVDA/VoiceOver acceptance or WCAG certification. The task-scoped design gate is accepted under delegated AI review. Independent human sign-off and a reviewer-approved pixel-diff baseline are not claimed; exact-head hosted CI must pass on the final commit. A design board or successful build alone does not establish final acceptance.
