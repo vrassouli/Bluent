@@ -39,11 +39,11 @@ Spacer follows the parent Stack's main axis. Use `Stack.Orientation` for vertica
 
 The runnable `/components/spacers` page demonstrates horizontal toolbar push-end, vertical parent-axis behavior, multiple spacers, inherited attributes, and RTL parent composition. The production-published InteractiveServer probe at `/compatibility/spacers-server` renders this exact same page rather than a duplicate fixture. Non-interactive exclusions are explicit: there are no error/loading/disabled/selected/focus/keyboard states, no child content, and no Spacer-owned accessibility semantics.
 
-Source-level details and migration routing are in the [Spacer task Skill](../../../.agents/skills/bluent-v3-spacer/SKILL.md) and [migration impact M39](../design/MIGRATION-IMPACT-LEDGER.md).
+Source-level details and migration routing are in the [Spacer task Skill](../../../.agents/skills/bluent-v3-spacer/SKILL.md) and [migration impact M40](../design/MIGRATION-IMPACT-LEDGER.md).
 
 ## Design provenance and acceptance boundary
 
-The editable proposal is in the project-owned Bluent v3 Figma working file, page `26:2`, frame `165:2`: [Spacer — flexible space](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=165-2). The frame received delegated AI technical/design-parity review and a text-overflow correction; it is still explicitly a draft, not independent maintainer sign-off. Its decisions are intentionally limited to existing parent flex behavior; no new public API or tokenized visual surface is proposed.
+The editable proposal is in the project-owned Bluent v3 Figma working file, page `26:2`, frame `165:2`: [Spacer — flexible space](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=165-2). The frame received delegated technical/design-parity review, a text-overflow correction and final visual inspection. It is marked SOURCE-ALIGNED · AI REVIEWED · DESIGN ACCEPTED (DELEGATED). This records the delegated review outcome, not independent third-party/human sign-off or pixel-diff certification. Its decisions are intentionally limited to existing parent flex behavior; no new public API or tokenized visual surface is proposed.
 
 ## Migration and compatibility
 
@@ -54,6 +54,6 @@ No source API, DOM contract, CSS token, or dependency change is intended. Existi
 - Source contract: verified by direct source inspection.
 - Demo compilation: Release solution build passed.
 - Browser runtime: WebAssembly page loaded in Chrome; desktop and 390px mobile layouts inspected in light/LTR and dark/RTL. The exact same showcase is mounted in a production-published InteractiveServer probe at `/compatibility/spacers-server`; Chrome confirmed the `InteractiveServer ready` hydration status, all eight section headings, and zero browser diagnostics.
-- Visual parity: draft design frame; not independently approved and no pixel-diff certification claimed.
+- Visual parity: design accepted under delegated technical review after visual inspection; no independent third-party/human sign-off or pixel-diff certification claimed.
 - Native OS contrast and spoken screen-reader output: not run; Spacer has no interactive/focus surface.
-- Hosted exact-head CI: pending task PR.
+- Hosted exact-head CI: 47/47 check runs passed on commit c4ea757192326f2a2d0906a62b628da75e0332a8; the base-sync follow-up will receive a fresh exact-head run.

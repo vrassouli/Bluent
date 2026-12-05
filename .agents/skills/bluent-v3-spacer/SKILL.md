@@ -36,11 +36,11 @@ There are no error, loading, disabled, selected, keyboard, or focus states to de
 - Editable Bluent v3 Figma working file: `JfxkDgSbNr8W0ppUZPQPHc`.
 - Page `26:2`; Spacer proposal frame `165:2`.
 - [Open the Spacer design frame](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=165-2).
-- The frame is a design proposal/draft. It records the existing source contract, horizontal/vertical parent-axis examples, toolbar push-end and non-goals. It is not an independent maintainer approval or a pixel-diff certification.
+- The frame records the existing source contract, horizontal/vertical parent-axis examples, toolbar push-end and non-goals. It was visually reviewed and accepted under delegated technical review; the frame is marked SOURCE-ALIGNED · AI REVIEWED · DESIGN ACCEPTED (DELEGATED). This is not independent third-party/human sign-off or pixel-diff certification.
 
 ## Migration
 
-No public API or rendered behavior change is intended. Existing `<Spacer />` usage remains valid. The implementation retains `flex-fill` and adds no token, CSS variable, parameter, event, JS module, or package dependency. See [migration impact M39](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
+No public API or rendered behavior change is intended. Existing `<Spacer />` usage remains valid. The implementation retains `flex-fill` and adds no token, CSS variable, parameter, event, JS module, or package dependency. See [migration impact M40](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
 
 ## Evidence boundary
 

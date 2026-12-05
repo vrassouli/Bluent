@@ -1,43 +1,93 @@
 @page "/components/progress-bars"
 @namespace Bluent.UI.Demo.Pages.Components
+
 <PageTitle>Progress Bars</PageTitle>
-
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <h1>Progress Bars</h1>
-
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ProgressBar Value="50" Message="Default ProgressBar" />
+        <p class="text-secondary mb-8">
+            Show completion for work that takes more than a moment. Prefer a known percentage;
+            use indeterminate progress only when the duration cannot be estimated.
+        </p>
+        <h2 class="h4">Interactive playground</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-10">
+            <div class="d-flex flex-wrap gap-5 align-items-end mb-7">
+                <div class="flex-grow-1">
+                    <label for="progress-value" class="form-label">Progress: @_value%</label>
+                    <input id="progress-value" class="form-range" type="range" min="0" max="100" step="1"
+                           @bind="_value" @bind:event="oninput" disabled="@_indeterminate" />
+                </div>
+                <div>
+                    <label for="progress-color" class="form-label">Color</label>
+                    <select id="progress-color" class="form-select" @bind="_color">
+                        <option value="@ProgressBarColor.Brand">Brand</option>
+                        <option value="@ProgressBarColor.Success">Success</option>
+                        <option value="@ProgressBarColor.Warning">Warning</option>
+                        <option value="@ProgressBarColor.Error">Error</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="progress-size" class="form-label">Thickness</label>
+                    <select id="progress-size" class="form-select" @bind="_size">
+                        <option value="@ProgressBarSize.Small">Small</option>
+                        <option value="@ProgressBarSize.Large">Large</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-check mb-5">
+                <input id="progress-indeterminate" class="form-check-input" type="checkbox" @bind="_indeterminate" />
+                <label class="form-check-label" for="progress-indeterminate">Indeterminate (unknown completion)</label>
+            </div>
+            <ProgressBar Value="@_value" Message="@_message" Color="@_color" Size="@_size"
+                         Indeterminate="@_indeterminate" Class="mb-3" />
+            <p class="small text-secondary mb-0">
+                This playground changes existing public parameters only. The host owns task lifecycle and any separate status announcements.
+            </p>
         </section>
-
-        <h3>Color</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ProgressBar Class="mb-10" Value="20" Message="Brand (Default)" />
-            <ProgressBar Class="mb-10" Value="40" Message="Error" Color="ProgressBarColor.Error" Icon="@FluentIcons.ErrorCircle" />
-            <ProgressBar Class="mb-10" Value="60" Message="Warning" Color="ProgressBarColor.Warning" Icon="@FluentIcons.Warning" />
-            <ProgressBar Class="mb-10" Value="80" Message="Success" Color="ProgressBarColor.Success" Icon="@FluentIcons.CheckmarkCircle" />
+        <h2 class="h4">Semantic color variants</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-10">
+            <ProgressBar Class="mb-7" Value="28" Color="ProgressBarColor.Brand" Message="Uploading design assets" />
+            <ProgressBar Class="mb-7" Value="62" Color="ProgressBarColor.Success" Message="Validated records" Icon="@FluentIcons.CheckmarkCircle" />
+            <ProgressBar Class="mb-7" Value="74" Color="ProgressBarColor.Warning" Message="Processing with warnings" Icon="@FluentIcons.Warning" />
+            <ProgressBar Value="100" Color="ProgressBarColor.Error" Message="Upload failed — retry required" Icon="@FluentIcons.ErrorCircle" />
+            <ProgressBar Value="42" aria-label="Data migration progress" />
         </section>
-
-        <h3>Size</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ProgressBar Class="mb-10" Value="20" Size="ProgressBarSize.Small" Message="Small (Default)" />
-            <ProgressBar Class="mb-10" Value="20" Size="ProgressBarSize.Large" Message="Large" />
+        <h2 class="h4">Thickness</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-10">
+            <ProgressBar Class="mb-7" Value="42" Message="Small · 2 px" Size="ProgressBarSize.Small" />
+            <ProgressBar Value="42" Message="Large · 4 px" Size="ProgressBarSize.Large" />
         </section>
-
-        <h3>Indeterminate</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ProgressBar Class="mb-10" Indeterminate />
+        <h2 class="h4">Indeterminate</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-10">
+            <ProgressBar Class="mb-7" Indeterminate Message="Preparing report…" />
+            <p class="small text-secondary mb-0">
+                Prefer determinate progress when a meaningful total is available. Under reduced motion, the indicator completes one short movement and then rests.
+            </p>
         </section>
-
+        <h2 class="h4">Right-to-left composition</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-10">
+            <div dir="rtl" lang="fa">
+                <ProgressBar Class="mb-7" Value="68" Message="بارگذاری پرونده‌ها" />
+                <ProgressBar Indeterminate Message="در حال آماده‌سازی گزارش…" />
+            </div>
+        </section>
+        <h2 class="h4">Usage and accessibility</h2>
+        <section class="p-7 rounded-5 shadow-3">
+            <ul class="mb-0">
+                <li>ProgressBar is informational, not interactive, and is not a keyboard tab stop.</li>
+                <li>A visible Message provides the accessible name. Without a Message, supply <code>aria-label</code> or <code>aria-labelledby</code>.</li>
+                <li>Indeterminate progress omits <code>aria-valuenow</code>; do not expose a made-up percentage.</li>
+                <li>Set <code>aria-busy="true"</code> on the region being updated. The host owns live announcements and task completion/error messaging.</li>
+                <li>Keep progress continuous across task phases where possible; avoid moving a determinate bar backwards.</li>
+            </ul>
+        </section>
     </div>
 </div>
 
 @code {
-    string? _selectedItems;
-
-    private void SelectedItemsChanged(IEnumerable<ListItem> items)
-    {
-        _selectedItems = string.Join(", ", items.Select(x => x.Text));
-    }
+    private int _value = 42;
+    private bool _indeterminate;
+    private ProgressBarColor _color = ProgressBarColor.Brand;
+    private ProgressBarSize _size = ProgressBarSize.Small;
+    private string _message = "Uploading project files";
 }

@@ -3910,11 +3910,10 @@
 }
 .bui-progress-bar > .progress > .bar {
   background-color: var(--colorCompoundBrandBackground);
-  transition-timing-function: ease;
-  transition-duration: 0.3s;
-  transition-property: width;
+  transition: width 0.3s ease;
   border-radius: inherit;
   height: 100%;
+  margin-inline-end: auto;
 }
 .bui-progress-bar > .message-bar {
   display: flex;
@@ -3925,6 +3924,10 @@
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase200);
+}
+.bui-progress-bar > .message-bar > .message {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .bui-progress-bar.success > .progress > .bar {
   background-color: var(--colorPaletteGreenBackground3);
@@ -3946,10 +3949,7 @@
 }
 .bui-progress-bar.indeterminate > .progress > .bar {
   background-color: var(--colorCompoundBrandBackground);
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  animation-duration: 3s;
-  animation-name: marquee-ltr;
+  animation: marquee-ltr 3s linear infinite;
   background-image: linear-gradient(to right, var(--colorNeutralBackground6) 0%, var(--colorTransparentBackground) 50%, var(--colorNeutralBackground6) 100%);
   max-width: 33%;
   position: relative;
@@ -3962,6 +3962,54 @@
   animation-name: marquee-rtl;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .bui-progress-bar > .progress > .bar {
+    transition: none;
+  }
+  .bui-progress-bar.indeterminate > .progress > .bar {
+    animation-duration: 1.2s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+    animation-name: progressbar-reduced-once-ltr;
+  }
+  .rtl .bui-progress-bar.indeterminate > .progress > .bar, [dir=rtl] .bui-progress-bar.indeterminate > .progress > .bar {
+    animation-name: progressbar-reduced-once-rtl;
+  }
+}
+@keyframes progressbar-reduced-once-ltr {
+  from {
+    left: 0;
+  }
+  to {
+    left: 67%;
+  }
+}
+@keyframes progressbar-reduced-once-rtl {
+  from {
+    right: 0;
+  }
+  to {
+    right: 67%;
+  }
+}
+@media (forced-colors: active) {
+  .bui-progress-bar > .progress {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .bui-progress-bar > .progress > .bar {
+    background-color: Highlight;
+    background-image: none;
+    forced-color-adjust: none;
+  }
+  .bui-progress-bar > .message-bar {
+    color: CanvasText;
+  }
+  .bui-progress-bar > .message-bar > .icon {
+    color: CanvasText;
+  }
+}
 .bui-property-editor > .property-editor-content {
   padding: var(--spacingVerticalM) var(--spacingHorizontalM);
 }

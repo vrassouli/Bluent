@@ -11,6 +11,13 @@
 - Local evidence (2026-12-05): 10/10 focused renderer tests, 427/427 full solution tests, 0-warning/error full Release build, and Chrome/Edge × WebAssembly/production InteractiveServer 96/96 browser assertions. Four JSON reports and twenty PNG captures are stored under `docs/v3/quality/evidence/BLUENT-CARD-*`.
 - Browser forced-colors is emulation, not native Windows Contrast Themes; Chromium AX-tree is not spoken AT. Screenshots are diagnostic, not pixel-diff certification; Figma boards remain Draft. No independent human design sign-off or stable 2.x changes are claimed. Exact-head hosted CI awaits the task PR.
 
+### ProgressBar (#449) — determinate range semantics and accessible task progress
+
+- Preserve the existing Value, Message, Icon, Color, Size and Indeterminate parameters/enums; add no task lifecycle, delay, busy, overlay or cancellation API.
+- Expose truthful role=progressbar min/max/now semantics; visible Message names the range and message-less use requires a consumer aria-label/aria-labelledby. Indeterminate omits aria-valuenow and percentage width; icon is decorative and the component remains non-interactive.
+- Clamp visual and accessible determinate values consistently (NaN → 0; infinities to range endpoints) and serialize with invariant culture. Add RTL logical fill/motion, reduced-motion one-cycle and forced-colors system palette/track outline behavior.
+- Add a live value/color/size/indeterminate playground, semantic-state examples, RTL Persian composition, canonical docs/design record, task Skill and migration entry M39.
+- Local evidence: focused HtmlRenderer 17/17; full Release solution build 0 warnings / 0 errors; full solution tests 425/425; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), four JSON reports and twenty PNG captures. Browser-emulated Forced Colors is not native Windows Contrast Themes; spoken AT is not claimed. Exact-head hosted CI is pending the task PR; no stable 2.x change or release is included.
 ### Spinner (#448) — indeterminate activity and accessible status
 
 - Preserve the existing Appearance, LabelPosition and Size enums/defaults and optional Label; retain all eight sizes and four label positions without introducing delay, progress, overlay, busy or cancellation APIs.
