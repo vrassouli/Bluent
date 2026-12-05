@@ -59,7 +59,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # the #442 Slider v3 API migration (+7 properties), and the #443
         # RangeSlider extension (+10 parameters and one lifecycle override).
         # RangeSlider's additive task delta is also guarded independently below.
-        # Avatar adds the correctly spelled InitialsSeparator parameter in #446; #450 adds Skeleton.Animation.
+        # Avatar adds InitialsSeparator in #446; #450 adds Skeleton.Animation; #455 adds Stack.HorizontalGap and Stack.VerticalGap.
         label_properties = types["Bluent.UI::Bluent.UI.Components.Label"]["Properties"]
         base_label_signature = "String | get=True set=True | ParameterAttribute"
         self.assertEqual(label_properties["InfoButtonAriaLabel"], base_label_signature)
@@ -94,7 +94,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "String | get=True set=True | ParameterAttribute",
         )
         # Issue #447 adds one additive Tag parameter; the #418-specific contracts above remain unchanged.
-        self.assertEqual(property_count, 815)
+        self.assertEqual(property_count, 817)
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 198)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)

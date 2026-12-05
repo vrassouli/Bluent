@@ -4256,6 +4256,12 @@
     forced-color-adjust: none;
   }
 }
+.bui-stack {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .bui-slider {
   --bui-slider-progress-color: var(--colorCompoundBrandBackground);
   --bui-slider-rail-color: var(--colorNeutralStrokeAccessible);
