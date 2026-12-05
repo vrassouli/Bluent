@@ -9,7 +9,7 @@
 - Add nullable `HorizontalGap` / `VerticalGap` parameters for CSS `column-gap` / `row-gap`, accepting theme spacing variables or CSS lengths. Null values preserve existing consumer utility-class gap behavior.
 - Add the `bui-stack` flex root styling and explicit normal row direction; keep RTL host-owned, keep Reverse explicit, and avoid generated roles or composite keyboard behavior.
 - Expand `/components/stacks` into an interactive parameter playground with token gaps, wrap, overflow, RTL, child keyboard order and Tooltip. Add the canonical v3 record, design/API contract, task Skill and migration entry M41.
-- Focused renderer tests pass 11/11, including culture-invariant CSS values and conditional Tooltip focusability. Chrome production-published InteractiveServer and WebAssembly probes pass at 320px with no viewport overflow and clean final diagnostics. Edge was unavailable; dark/forced-colors, native OS contrast, spoken AT and exact-head hosted CI remain separate acceptance gates. This is unreleased v3 task-branch work; stable 2.x sources and packages are unchanged.
+- Focused renderer tests pass 11/11, including culture-invariant CSS values and conditional Tooltip focusability. Chrome production-published InteractiveServer and WebAssembly probes pass at 320px with no viewport overflow and clean final diagnostics. Edge was unavailable; dark/forced-colors, native OS contrast, spoken AT and exact-head hosted CI remain separate acceptance gates. This is merged into `bluent-v3` but remains unreleased; stable 2.x sources and packages are unchanged.
 
 ### Card (#452) — composition and native interaction semantics
 

@@ -376,7 +376,7 @@ Design/API contract: [Card design and API contract](CARD-DESIGN-AND-API-CONTRACT
 
 **Evidence (2026-12-05):** source contract verified; Release solution build and publish passed; 427/427 .NET tests passed; focused contract tests 4/4; v3 docs/Skill contracts and Markdown link check passed; WebAssembly Chrome layouts checked at desktop/mobile in light/LTR and dark/RTL; production-published InteractiveServer Chrome route hydrated successfully (`InteractiveServer ready`) with zero browser diagnostics. Exact-head hosted CI and independent maintainer design sign-off remain pending. No stable `Dev`/`main`, 2.x source, package, release or deployment is changed.
 
-## M41 — Stack spacing and flex-container behavior (#455; unreleased)
+## M41 — Stack spacing and flex-container behavior (#455; merged into bluent-v3, unreleased)
 
 | Area | Existing 2.x consumer contract | v3 task-branch contract | Migration impact |
 |---|---|---|---|
