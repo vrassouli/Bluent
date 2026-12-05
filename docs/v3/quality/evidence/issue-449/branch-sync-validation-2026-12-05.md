@@ -27,4 +27,4 @@ Browser forced-colors is an emulation, not native Windows Contrast Themes. Chrom
 
 ## Merge handoff
 
-The branch now contains the latest `bluent-v3` integration base, resolving the shared-file conflicts that previously made PR #587 `CONFLICTING`. The exact merge-sync commit must pass its own hosted CI before PR #587 is merged.
+The branch now contains the latest `bluent-v3` integration base, resolving the shared-file conflicts that previously made PR #587 `CONFLICTING`. The final task head 3262b4c0502d37a0c39667f0c4031f6b1618183f passed exact-head hosted GitHub Actions: 13/13 workflows, 54/54 workflow jobs and 56/56 check runs succeeded, with no pending or failed checks. The workflow rebuilds WebAssembly after SSR asset bundling and asserts the CSS SHA-256 integrity against the generated service-worker manifest. PR #587 is open, non-draft, mergeable and clean, targeting bluent-v3; Project #5 Status is Review. It remains unreleased until PR acceptance and merge.

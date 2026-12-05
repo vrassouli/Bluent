@@ -1,6 +1,6 @@
 # Bluent v3 ProgressBar — #449 task handoff
 
-> **AI design review accepted · implementation complete · not merged or released.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is the review handoff; the branch is being synchronized with the latest `bluent-v3` integration head to resolve shared-file merge conflicts. The 2.x ProgressBar reference remains authoritative for released packages.
+> **AI design review accepted · implementation and validation complete · awaiting acceptance/merge into bluent-v3.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is open, non-draft, mergeable and clean against the latest base. Exact-head hosted CI on 3262b4c0502d37a0c39667f0c4031f6b1618183f passed all 13 workflows and 56/56 check runs (54/54 workflow jobs). Project #5 Status is Review. This is unreleased v3 work; the 2.x ProgressBar reference remains authoritative for released packages.
 
 ## Sources of truth
 
@@ -38,7 +38,7 @@ Direct parameters: Value (float, 0), Message (string?, null), Icon (IconDefiniti
     python scripts/quality/check_v3_skill_contract.py
     python scripts/quality/check_markdown_links.py
 
-Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 425/425; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. The implementation head bb7a0765f48232912b02afa294cec6504d45c98c passed exact-head hosted CI: 13/13 workflows and 56/56 check runs. The documentation/design-review follow-up commit requires its own CI run. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed.
+Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 443/443; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. The current exact head 3262b4c0502d37a0c39667f0c4031f6b1618183f includes the shared-asset CI fix and the latest bluent-v3 synchronization. Hosted CI completed 13/13 workflows and 56/56 check runs (54/54 workflow jobs), all successful with no failures or pending checks. Local full-solution verification is 443/443 tests and 0 warnings/errors; the post-sync browser matrix is 48/48. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed.
 
 ## Workflow boundary
 
