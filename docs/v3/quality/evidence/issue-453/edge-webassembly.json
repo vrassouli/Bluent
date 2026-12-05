@@ -1,0 +1,249 @@
+{
+  "issue": 453,
+  "capturedAt": "2026-12-05T12:36:35.426Z",
+  "browser": "Edge",
+  "mode": "WebAssembly",
+  "route": "/components/action-cards",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tooltip root is a named keyboard-focusable group",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "group",
+        "tab": "0",
+        "label": "f178181e9-title",
+        "titleId": "f178181e9-title"
+      }
+    },
+    {
+      "name": "controlled disclosure is native button with collapsed ARIA and independent HeaderAction",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "BUTTON",
+        "expanded": "false",
+        "controls": "f411f9d7c-panel",
+        "panelId": "f411f9d7c-panel",
+        "hidden": true,
+        "select": true,
+        "outside": true,
+        "trigger": 0
+      }
+    },
+    {
+      "name": "action + expansion renders sibling button and disclosure",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "BUTTON",
+        "disclosure": true,
+        "siblingControls": true
+      }
+    },
+    {
+      "name": "navigation + expansion renders native anchor and sibling disclosure",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "A",
+        "href": "/components/action-cards?#Group",
+        "disclosure": true
+      }
+    },
+    {
+      "name": "disabled action and link expose native unavailable semantics",
+      "pass": true,
+      "detail": {
+        "button": true,
+        "buttonDisabled": true,
+        "linkTag": "SPAN",
+        "role": "link",
+        "aria": "true",
+        "href": null,
+        "tab": "-1"
+      }
+    },
+    {
+      "name": "ActionCardGroup is labelled and keeps three independent cards",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "group",
+        "label": "Workspace settings",
+        "count": 3
+      }
+    },
+    {
+      "name": "native action click invokes OnClick callback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Enter expands with ARIA state and visible panel content",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false,
+        "content": true
+      }
+    },
+    {
+      "name": "Space collapses disclosure without invoking the primary action",
+      "pass": true,
+      "detail": {
+        "state": {
+          "expanded": "false",
+          "hidden": true
+        },
+        "status": "The reports action was activated."
+      }
+    },
+    {
+      "name": "HeaderAction input remains independently interactive",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Chromium accessibility tree exposes named group and disclosure button",
+      "pass": true,
+      "detail": {
+        "groups": 1,
+        "buttons": 1
+      }
+    },
+    {
+      "name": "reduced-motion media query is honored",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "1e-05s"
+      }
+    },
+    {
+      "name": "forced-colors removes card elevation and enables system boundary",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "shadow": "none",
+        "border": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "RTL 320px layout remains within viewport",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "no unexpected runtime, console or network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "evidenceBoundary": "Browser-emulated forced-colors/reduced-motion is not native Windows Contrast Themes or spoken assistive technology certification.",
+  "imageEvidence": {
+    "count": 5,
+    "valid": true,
+    "classification": "valid-nonblank-png-only-not-approved-visual-parity",
+    "distinctSha256Count": 5,
+    "images": [
+      {
+        "file": "edge-webassembly-desktop.png",
+        "scenario": "desktop",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1440,
+        "height": 1200,
+        "bytes": 97218,
+        "sha256": "862593c6aafe2ad28ce7a3bbf64f1542bad529ce92d12cf608ac5bc427b38a43",
+        "sampledPixels": 12314,
+        "uniqueSampleColors": 100,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "edge-webassembly-expanded-collapsed.png",
+        "scenario": "expanded-collapsed",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1440,
+        "height": 1200,
+        "bytes": 97886,
+        "sha256": "17080d26a03414472914131e157751eb51bf838c819eebb90add5aa3d650610e",
+        "sampledPixels": 12314,
+        "uniqueSampleColors": 109,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "edge-webassembly-forced-colors.png",
+        "scenario": "forced-colors",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1440,
+        "height": 1200,
+        "bytes": 95803,
+        "sha256": "75007c103ca5d8c910c73752fdba7f5c06bb611a35b8f0dc090fcf0eae4c07b5",
+        "sampledPixels": 12314,
+        "uniqueSampleColors": 112,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "edge-webassembly-mobile-320.png",
+        "scenario": "mobile-320",
+        "viewport": {
+          "width": 320,
+          "height": 900
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 320,
+        "height": 900,
+        "bytes": 28273,
+        "sha256": "5ff54b03d7100127491dc2a094ea036ac7d9f56c35f076080e1dcc47eef2c06e",
+        "sampledPixels": 2130,
+        "uniqueSampleColors": 67,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "edge-webassembly-mobile-rtl-320.png",
+        "scenario": "mobile-rtl-320",
+        "viewport": {
+          "width": 320,
+          "height": 900
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 320,
+        "height": 900,
+        "bytes": 28376,
+        "sha256": "2b15ff4060be8e47d0e65ec55b3d9ce250325e47b13d2c0a6590cd909c46723b",
+        "sampledPixels": 2130,
+        "uniqueSampleColors": 65,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    ]
+  }
+}

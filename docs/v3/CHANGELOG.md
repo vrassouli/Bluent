@@ -65,3 +65,10 @@
 - Add a dedicated /components/file-selects showcase, an expanded Component Lab synthetic-file workflow, English/Persian resources, canonical v3 reference, Fluent composition/API crosswalk, task Skill and migration entry M31.
 - Local evidence: focused renderer/contract tests 21/21; Release library and Demo.Pages builds 0 warnings/errors; Chrome/Edge × WebAssembly/production-published InteractiveServer Component Lab matrix 4/4. The browser probe injects deterministic synthetic files into the real Blazor InputFile event; it does not exercise the native OS picker, spoken AT or consumer upload endpoint security.
 - No stable v3 package, 2.x source/package change, Dev/main merge, NuGet publication or deployment is part of #444.
+
+## 2026-12-05 — ActionCard (#453; in progress, unreleased)
+
+- Rework ActionCard interaction around native primary buttons, native navigation links and an independent disclosure control when actions/links coexist with expanded content; keep HeaderAction outside interactive descendants.
+- Correct IsExpandedChanged to deliver the next Boolean value and retain deferred panel content after first expansion.
+- Add group semantics, tooltip keyboard reachability, disabled-link behavior, focus-visible, reduced-motion and forced-colors styling, a source-backed demo and focused renderer tests.
+- Add an editable Penpot proposal page, canonical v3 component/design records, migration entry M41 and task-specific Skill. Design boards remain AI REVIEWED · V3 PROPOSAL; no human sign-off or real-browser/native AT acceptance is claimed.

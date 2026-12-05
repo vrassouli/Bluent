@@ -1,66 +1,66 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-@{
-    __builder.OpenElement(0, GetTag());
-    __builder.AddMultipleAttributes(1, AdditionalAttributes);
-    if (IsLink)
-        __builder.AddAttribute(2, "href", Href);
-
-    __builder.AddAttribute(3, "id", Id);
-    __builder.AddAttribute(4, "class", GetComponentClass());
-    __builder.AddAttribute(5, "style", Style);
-    __builder.OpenRegion(6);
-}
-
-<div class="header" @onclick="HeaderClickHandler">
-    @if (Icon.HasValue)
-    {
-        <Icon Class="icon" Value="@Icon" />
-    }
-    else if (IconContent != null)
-    {
-        <div class="icon">
-            @IconContent
-        </div>
-    }
-
-    <div class="titles">
-        <div class="title">@Title</div>
-        @if (!string.IsNullOrEmpty(Description))
+<div @attributes="GetRootAttributes()" role="group" id="@Id" class="@GetComponentClass()" style="@Style" aria-labelledby="@RootLabelledBy" tabindex="@RootTabIndex">
+    <div class="header">
+        @if (IsLink)
         {
-            <div class="description">@Description</div>
+            @if (IsDisabled)
+            {
+                <span class="header-primary disabled-link" role="link" aria-disabled="true" tabindex="-1" aria-labelledby="@TitleId" aria-describedby="@(HasDescription ? DescriptionId : null)">
+                    @PrimaryHeaderContent
+                </span>
+            }
+            else
+            {
+                <a class="header-primary" href="@Href" aria-labelledby="@TitleId" aria-describedby="@(HasDescription ? DescriptionId : null)">
+                    @PrimaryHeaderContent
+                </a>
+            }
         }
-        else if (DescriptionContent != null)
+        else if (HasPrimaryAction)
         {
-            <div class="description">@DescriptionContent</div>
+            <button class="header-primary" type="button" disabled="@IsDisabled" aria-labelledby="@TitleId" aria-describedby="@(HasDescription ? DescriptionId : null)" @onclick="HandlePrimaryClick">
+                @PrimaryHeaderContent
+            </button>
+        }
+        else if (IsExpandable)
+        {
+            <button class="header-primary" type="button" disabled="@IsDisabled" aria-expanded="@(IsExpanded ? "true" : "false")" aria-controls="@PanelId" aria-labelledby="@TitleId" aria-describedby="@(HasDescription ? DescriptionId : null)" @onclick="HandleDisclosureClick">
+                @PrimaryHeaderContent
+            </button>
+        }
+        else
+        {
+            <div class="header-primary">
+                @PrimaryHeaderContent
+            </div>
+        }
+
+        @if (HeaderAction is not null)
+        {
+            <div class="header-action">
+                @HeaderAction
+            </div>
+        }
+
+        @if (NeedsSeparateDisclosure)
+        {
+            <button class="disclosure-trigger" type="button" disabled="@IsDisabled" aria-label="@DisclosureLabel" aria-expanded="@(IsExpanded ? "true" : "false")" aria-controls="@PanelId" @onclick="HandleDisclosureClick">
+                <Icon Value="@FluentIcons.ChevronDown" />
+            </button>
         }
     </div>
-    @if (HeaderAction != null)
-    {
-        <div class="content">
-            @HeaderAction
-        </div>
-    }
+
     @if (IsExpandable)
     {
-        <Icon Class="icon expand-icon" Value="@FluentIcons.ChevronDown" />
-    }
-    @if (IsLink || OnClick.HasDelegate)
-    {
-        <Icon Class="icon nav-icon" Value="@FluentIcons.ChevronRight" />
+        <div class="panel" id="@PanelId" hidden="@(!IsExpanded)">
+            @if (!DeferredLoading || _hasLoaded)
+            {
+                <div class="panel-inner">
+                    @ChildContent
+                </div>
+            }
+        </div>
     }
 </div>
-@if (ChildContent != null && (!DeferredLoading || IsExpanded))
-{
-    <div class="panel">
-        <div class="panel-inner">
-            @ChildContent
-        </div>
-    </div>
-}
-
-@{
-    __builder.CloseRegion();
-    __builder.CloseElement();
-}

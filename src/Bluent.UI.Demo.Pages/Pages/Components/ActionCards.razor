@@ -1,88 +1,30 @@
 @page "/components/action-cards"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.Globalization
+
 <PageTitle>Action cards</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12 anim-slide-in-end anim-fade-in">
     <div class="w-100 w-md-50 m-auto">
         <h1>Action cards</h1>
+        <p class="body1">Action cards combine a concise description with a native action, navigation target or disclosure. Header actions and expandable content remain independent controls.</p>
 
-        <h3>Default</h3>
+        <h3>Static information</h3>
         <section class="p-7 rounded-5 shadow-3">
             <ActionCard Icon="@FluentIcons.GlobeLocation"
-                        Title="Regional format"
-                        Description="Windows and some apps format dates and times based on your regional format">
-                <HeaderAction>
-                    <SelectField @bind-Value="_selectedCulture" Style="width: 100px">
-                        @foreach (var culture in _cultures)
-                        {
-                            <option value="@culture.Name">@culture.DisplayName</option>
-                        }
-                    </SelectField>
-                </HeaderAction>
-            </ActionCard>
+                        Title="Regional preferences"
+                        Description="Choose the language, date and number formats for this workspace" Tooltip="Regional preferences are configured here" />
         </section>
 
-        <h3>Expandable</h3>
+        <h3>Expandable content with a header action</h3>
         <section class="p-7 rounded-5 shadow-3">
             <ActionCard Icon="@FluentIcons.GlobeLocation"
                         Title="Regional format"
-                        Description="Windows and some apps format dates and times based on your regional format">
-                <HeaderAction>
-                    <SelectField @bind-Value="_selectedCulture" Style="width: 100px">
-                        @foreach (var culture in _cultures)
-                        {
-                            <option value="@culture.Name">@culture.DisplayName</option>
-                        }
-                    </SelectField>
-                </HeaderAction>
-                <ChildContent>
-                    <table class="m-5 " cellpadding="5px">
-                        <tr>
-                            <td class="caption1Stronger">Regional Format:</td>
-                            <td class="caption1">@SelectedCulture.Name</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Calendar:</td>
-                            <td class="caption1">@SelectedCulture.Calendar.GetType().Name</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">First day of week:</td>
-                            <td class="caption1">@SelectedCulture.DateTimeFormat.FirstDayOfWeek</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Short date:</td>
-                            <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.ShortDatePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Long date:</td>
-                            <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.LongDatePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Short time:</td>
-                            <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.ShortTimePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Long time:</td>
-                            <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.LongTimePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Standard digits:</td>
-                            <td class="caption1">@((1234567890).ToString(SelectedCulture))</td>
-                        </tr>
-                    </table>
-                </ChildContent>
-            </ActionCard>
-        </section>
-
-        <h3>Expandable (Deferred Loading)</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ActionCard Icon="@FluentIcons.GlobeLocation"
-                        Title="Regional format"
-                        Description="Windows and some apps format dates and times based on your regional format"
+                        Description="Review the active culture and calendar settings"
+                        @bind-IsExpanded="_isExpanded"
                         DeferredLoading>
                 <HeaderAction>
-                    <SelectField @bind-Value="_selectedCulture" Style="width: 100px">
+                    <SelectField @bind-Value="_selectedCulture" Style="width: 132px">
                         @foreach (var culture in _cultures)
                         {
                             <option value="@culture.Name">@culture.DisplayName</option>
@@ -90,135 +32,97 @@
                     </SelectField>
                 </HeaderAction>
                 <ChildContent>
-                    <table class="m-5 " cellpadding="5px">
-                        <tr>
-                            <td class="caption1Stronger">Regional Format:</td>
-                            <td class="caption1">@SelectedCulture.Name</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Calendar:</td>
-                            <td class="caption1">@SelectedCulture.Calendar.GetType().Name</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">First day of week:</td>
-                            <td class="caption1">@SelectedCulture.DateTimeFormat.FirstDayOfWeek</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Short date:</td>
-                            <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.ShortDatePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Long date:</td>
-                            <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.LongDatePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Short time:</td>
-                            <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.ShortTimePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Long time:</td>
-                            <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.LongTimePattern)</td>
-                        </tr>
-                        <tr>
-                            <td class="caption1Stronger">Standard digits:</td>
-                            <td class="caption1">@((1234567890).ToString(SelectedCulture))</td>
-                        </tr>
-                    </table>
+                    <dl class="row mb-0">
+                        <dt class="col-5">Culture</dt><dd class="col-7">@SelectedCulture.Name</dd>
+                        <dt class="col-5">Calendar</dt><dd class="col-7">@SelectedCulture.Calendar.GetType().Name</dd>
+                        <dt class="col-5">First day</dt><dd class="col-7">@SelectedCulture.DateTimeFormat.FirstDayOfWeek</dd>
+                        <dt class="col-5">Short date</dt><dd class="col-7">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.ShortDatePattern, SelectedCulture)</dd>
+                        <dt class="col-5">Short time</dt><dd class="col-7">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.ShortTimePattern, SelectedCulture)</dd>
+                    </dl>
                 </ChildContent>
             </ActionCard>
         </section>
 
-        <h3>Link</h3>
+        <h3>Action and disclosure</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ActionCard Icon="@FluentIcons.GlobeLocation"
-                        Title="Regional format"
-                        Description="Windows and some apps format dates and times based on your regional format"
-                        Href="/components/action-cards?#Links">
+            <ActionCard Icon="@FluentIcons.DocumentBulletList"
+                        Title="Monthly reports"
+                        Description="Open reporting, or expand to see the available report types"
+                        OnClick="OpenReports">
+                <ChildContent>
+                    <ul class="mb-0">
+                        <li>Operational summary</li>
+                        <li>Usage and adoption</li>
+                        <li>Audit history</li>
+                    </ul>
+                </ChildContent>
+            </ActionCard>
+            <p class="caption1 mt-3 mb-0" role="status">@_actionFeedback</p>
+        </section>
+
+        <h3>Navigation and disclosure</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ActionCard Icon="@FluentIcons.PeopleTeam"
+                        Title="Workspace members"
+                        Description="Navigate to member management or expand to preview the current roles"
+                        Href="/components/action-cards?#Group">
+                <ChildContent>
+                    <p class="mb-0">Owners can manage members. Contributors can update shared workspace content.</p>
+                </ChildContent>
             </ActionCard>
         </section>
 
-        <h3>Group</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <ActionCardGroup>
-                <ActionCard Icon="@FluentIcons.GlobeLocation"
-                            Title="Regional format"
-                            Description="Windows and some apps format dates and times based on your regional format"
-                            Href="/components/action-cards?#Links">
-                </ActionCard>
-                <ActionCard Icon="@FluentIcons.GlobeLocation"
-                            Title="Regional format"
-                            Description="Windows and some apps format dates and times based on your regional format">
-                    <HeaderAction>
-                        <SelectField @bind-Value="_selectedCulture" Style="width: 100px">
-                            @foreach (var culture in _cultures)
-                            {
-                                <option value="@culture.Name">@culture.DisplayName</option>
-                            }
-                        </SelectField>
-                    </HeaderAction>
-                </ActionCard>
-                <ActionCard Icon="@FluentIcons.GlobeLocation"
-                            Title="Regional format"
-                            Description="Windows and some apps format dates and times based on your regional format">
-                    <HeaderAction>
-                        <SelectField @bind-Value="_selectedCulture" Style="width: 100px">
-                            @foreach (var culture in _cultures)
-                            {
-                                <option value="@culture.Name">@culture.DisplayName</option>
-                            }
-                        </SelectField>
-                    </HeaderAction>
-                    <ChildContent>
-                        <table class="m-5 " cellpadding="5px">
-                            <tr>
-                                <td class="caption1Stronger">Regional Format:</td>
-                                <td class="caption1">@SelectedCulture.Name</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Calendar:</td>
-                                <td class="caption1">@SelectedCulture.Calendar.GetType().Name</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">First day of week:</td>
-                                <td class="caption1">@SelectedCulture.DateTimeFormat.FirstDayOfWeek</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Short date:</td>
-                                <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.ShortDatePattern)</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Long date:</td>
-                                <td class="caption1">@DateTime.Today.ToString(SelectedCulture.DateTimeFormat.LongDatePattern)</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Short time:</td>
-                                <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.ShortTimePattern)</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Long time:</td>
-                                <td class="caption1">@DateTime.Now.ToString(SelectedCulture.DateTimeFormat.LongTimePattern)</td>
-                            </tr>
-                            <tr>
-                                <td class="caption1Stronger">Standard digits:</td>
-                                <td class="caption1">@((1234567890).ToString(SelectedCulture))</td>
-                            </tr>
-                        </table>
-                    </ChildContent>
-                </ActionCard>
-            </ActionCardGroup>
+        <h3>Disabled states</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <ActionCard Icon="@FluentIcons.LockClosed"
+                        Title="Restricted action"
+                        Description="This operation is currently unavailable"
+                        disabled
+                        OnClick="OpenReports" />
+            <ActionCard Icon="@FluentIcons.LockClosed"
+                        Title="Restricted destination"
+                        Description="This destination cannot currently be opened"
+                        disabled
+                        Href="/restricted" />
         </section>
 
+        <h3 id="Group">Grouped actions</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ActionCardGroup aria-label="Workspace settings">
+                <ActionCard Icon="@FluentIcons.PersonSettings"
+                            Title="Profile"
+                            Description="Manage your personal information"
+                            Href="/components/action-cards" />
+                <ActionCard Icon="@FluentIcons.ShieldCheckmark"
+                            Title="Security"
+                            Description="Review sign-in and security settings"
+                            Href="/components/action-cards" />
+                <ActionCard Icon="@FluentIcons.History"
+                            Title="Activity history"
+                            Description="Review recent workspace changes"
+                            OnClick="OpenReports" />
+            </ActionCardGroup>
+        </section>
     </div>
 </div>
 
 @code {
     private IEnumerable<CultureInfo> _cultures = Enumerable.Empty<CultureInfo>();
     private string _selectedCulture = CultureInfo.CurrentCulture.Name;
+    private bool _isExpanded;
+    private string _actionFeedback = "No action selected.";
+
     private CultureInfo SelectedCulture => CultureInfo.GetCultureInfo(_selectedCulture);
 
     protected override void OnInitialized()
     {
-        _cultures = CultureInfo.GetCultures(CultureTypes.AllCultures);
-        base.OnInitialized();
+        _cultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures)
+            .OrderBy(culture => culture.DisplayName);
+    }
+
+    private Task OpenReports()
+    {
+        _actionFeedback = "The reports action was activated.";
+        return Task.CompletedTask;
     }
 }
