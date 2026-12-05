@@ -3,6 +3,14 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Stack (#455) — flex layout and axis-specific spacing
+
+- Preserve the existing orientation, physical-axis alignment, Fill, Wrap, Reverse, Overflow, child-content, inherited common and Tooltip contracts.
+- Add nullable `HorizontalGap` / `VerticalGap` parameters for CSS `column-gap` / `row-gap`, accepting theme spacing variables or CSS lengths. Null values preserve existing consumer utility-class gap behavior.
+- Add the `bui-stack` flex root styling and explicit normal row direction; keep RTL host-owned, keep Reverse explicit, and avoid generated roles or composite keyboard behavior.
+- Expand `/components/stacks` into an interactive parameter playground with token gaps, wrap, overflow, RTL, child keyboard order and Tooltip. Add the canonical v3 record, design/API contract, task Skill and migration entry M41.
+- Focused renderer tests pass 11/11, including culture-invariant CSS values and conditional Tooltip focusability. Chrome production-published InteractiveServer and WebAssembly probes pass at 320px with no viewport overflow and clean final diagnostics. Edge was unavailable; dark/forced-colors, native OS contrast, spoken AT and exact-head hosted CI remain separate acceptance gates. This is unreleased v3 task-branch work; stable 2.x sources and packages are unchanged.
+
 ### Card (#452) — composition and native interaction semantics
 
 - Preserve the existing direct API, enum values, child slots and inherited component surface. Distinguish static/composite group, whole-card button-like action, selectable checkbox and native anchor semantics; `Href` takes precedence over button/checkbox interaction.
