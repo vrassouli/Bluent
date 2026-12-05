@@ -1,6 +1,6 @@
 # Card — v3 implementation record (#452)
 
-> **Development-only, unreleased v3 task branch.** This record describes the implementation on `v3/issue-452-card`, targeting `bluent-v3`. It does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status remains In progress until design/runtime evidence and the integration PR are ready.
+> **Development-only, unreleased v3 task branch.** This record describes the implementation on `v3/issue-452-card`, targeting `bluent-v3`. It does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status remains In progress. Draft integration PR [#591](https://github.com/vrassouli/Bluent/pull/591) targets `bluent-v3`; exact-head CI and remaining review gates must pass before moving to Review.
 
 ## Identity
 

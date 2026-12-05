@@ -4,6 +4,8 @@
 
 ## Sources of truth
 
+- Draft integration PR: [#591](https://github.com/vrassouli/Bluent/pull/591), base `bluent-v3`. Latest pushed head: `59993e637c2fdbcf8903a9f5806faba829531421`. Exact-head hosted CI is pending; keep the issue In progress and PR Draft until all required checks and remaining review gates pass.
+
 1. [Canonical Card implementation record](../../../docs/v3/components/card.md) — source-backed API, composition, semantics, styling, demo and local evidence.
 2. [Card design/API contract](../../../docs/v3/design/CARD-DESIGN-AND-API-CONTRACT.md) — Fluent 2 mapping, semantic decisions, Figma provenance and outstanding visual acceptance gates.
 3. [Issue #452](https://github.com/vrassouli/Bluent/issues/452) — task acceptance and workflow.

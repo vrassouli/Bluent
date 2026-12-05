@@ -338,7 +338,7 @@ Current local evidence (2026-12-02): focused Spinner HtmlRenderer tests 6/6; Blu
 
 Design/API contract: [ButtonGroup](BUTTONGROUP-DESIGN-AND-API-CONTRACT.md). Canonical v3 record: [ButtonGroup](../components/button-group.md). Task Skill: [ButtonGroup handoff](../../../.agents/skills/bluent-v3-buttongroup/SKILL.md). Editable design provenance: owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `2b13faca-63ae-8040-8009-0b5e05b545a2`, boards `2b13faca-63ae-8040-8009-0b5e05e01357`, `2b13faca-63ae-8040-8009-0b5e0a528584`, `2b13faca-63ae-8040-8009-0b5e18145d69`. The proposal boards were inspected under delegated engineering/visual review; no independent human signature or pixel-diff certification is claimed.
 
-## M38 — Card root semantics, keyboard activation, disabled navigation and composition (#452; implementation complete, PR/CI pending; unreleased)
+## M38 — Card root semantics, keyboard activation, disabled navigation and composition (#452; Draft PR #591 open, exact-head CI pending; unreleased)
 
 | Area | Existing 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
