@@ -2,425 +2,300 @@
 @namespace Bluent.UI.Demo.Pages.Components
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Card</h1>
-        <p>A card is a container that holds information and actions related to a single concept or object, like a document or a contact.</p>
-        <p>Cards can give information prominence and create predictable patterns. While they're very flexible, it's important to use them consistently for particular use cases across experiences.</p>
-        <Card Class="mb-5">
-            <CardHeader>
-                <Image>
-                    <img src="assets/avatars/avatar_elvia.svg" />
-                </Image>
-                <Header>
-                    <b>Elvia Atkins</b> mentioned you
-                </Header>
-                <Description>
-                    5h ago · About us - Overview
-                </Description>
-            </CardHeader>
-            <CardPreview>
-                <ChildContent>
-                    <img src="assets/card-preview/doc_template.png" class="w-100" />
-                </ChildContent>
-                <Logo>
-                    <img src="assets/file-types/docx.png" />
-                </Logo>
-            </CardPreview>
-            <CardFooter>
-                <Button Text="Reply" Icon="@FluentIcons.ArrowReply" />
-                <Button Text="Share" Icon="@FluentIcons.Share" />
-            </CardFooter>
-        </Card>
+    <div class="w-100 w-md-75 m-auto d-flex flex-column gap-5">
+        <header>
+            <h1>Card</h1>
+            <p>
+                Card is a composable surface for information about one concept or object.
+                Keep the card root static when it contains several independent actions; use a
+                whole-surface action, selection or link only when that is the card's single interaction.
+            </p>
+        </header>
 
-        <h2>Stories</h2>
-        <h3>Orientation</h3>
-        <p>Cards can have a different anatomy and be displayed either vertically (by default) or horizontally.</p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section>
-                <h4>'vertical' (Default)</h4>
-                <p>With image as part of header</p>
-                <Card Class="w-100 w-md-50">
-                    <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
-            <section>
-                <h4>'horizontal'</h4>
-                <p>With image as part of preview</p>
-                <Card Class="w-100 w-md-50" Orientation="CardOrientation.Horizontal">
-                    <CardPreview>
-                        <img src="assets/logos/app_logo.svg" class="w-100" />
-                    </CardPreview>
-                    <CardHeader>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                </Card>
-            </section>
-        </section>
-        
-        <h3>Contextual actions</h3>
-        <p>Action menu gets visible, only if user points on it.</p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section>
-                <Card Class="w-100 w-md-50">
-                    <CardHeader ContextualAction>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
+        <section>
+            <h2>Composition</h2>
+            <p>
+                The default card composes a header, preview, body, footer and an optional floating action.
+                The root remains a static group so each contained control keeps its own focus and keyboard behavior.
+            </p>
+            <Card Class="w-100" data-card-demo="composite" aria-label="Elvia Atkins document card">
+                <CardHeader ContextualAction>
+                    <Image>
+                        <svg viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Elvia Atkins avatar"><circle cx="22" cy="22" r="22" fill="#DCEBFA" /><text x="22" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#0F6CBD">EA</text></svg>
+                    </Image>
+                    <Header>
+                        <strong>Elvia Atkins</strong> mentioned you
+                    </Header>
+                    <Description>5h ago · About us - Overview</Description>
+                    <Action>
+                        <Button Icon="@FluentIcons.MoreHorizontal"
+                                Appearance="ButtonAppearance.Transparent"
+                                aria-label="More actions for Elvia's update" data-card-demo-child="more" />
+                    </Action>
+                </CardHeader>
+                <CardPreview>
+                    <ChildContent>
+                        <svg viewBox="0 0 600 220" role="img" aria-label="Preview of the shared document" style="width: 100%; height: auto; display: block;"><rect width="600" height="220" rx="8" fill="#EFF5FA" /><rect x="28" y="20" width="126" height="180" rx="5" fill="#FFFFFF" stroke="#C6D5E4" /><text x="48" y="58" font-size="14" font-weight="700" fill="#1267B4">DOCX</text><rect x="184" y="35" width="350" height="10" rx="5" fill="#AFC6DB" /><rect x="184" y="62" width="385" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="82" width="360" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="102" width="390" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="122" width="300" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="154" width="350" height="7" rx="3" fill="#CCD9E5" /></svg>
+                    </ChildContent>
+                    <Logo>
+                        <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Word document"><rect x="4" y="2" width="24" height="28" rx="3" fill="#185ABD" /><path d="M10 9h12v2H10zm0 5h12v2H10zm0 5h8v2h-8z" fill="#FFFFFF" /></svg>
+                    </Logo>
+                </CardPreview>
+                <CardContent>
+                    <p class="mb-2">Quarterly planning document</p>
+                    <p class="mb-0">
+                        Review the roadmap, align owners and capture the decisions needed for the next release.
+                    </p>
+                </CardContent>
+                <CardFooter>
+                    <Button Text="Reply" Icon="@FluentIcons.ArrowReply" data-card-demo-child="reply" />
+                    <Button Text="Share" Icon="@FluentIcons.Share" data-card-demo-child="share" />
+                </CardFooter>
+                <CardFloatingAction>
+                    <Button Icon="@FluentIcons.Pin"
+                            Appearance="ButtonAppearance.Transparent"
+                            aria-label="Pin this card" data-card-demo-child="pin" />
+                </CardFloatingAction>
+            </Card>
         </section>
 
-        <h3>Size</h3>
-        <p>
-            Size options are mainly to provide variety, and consistency when using cards for different usages. It
-            relates to padding and border-radius and not so much the actual dimensions of the card.
-        </p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section>
-                <h4>'small'</h4>
-                <Card Class="w-100 w-md-75" Size="CardSize.Small">
-                    <header class="d-flex gap-2">
-                        <img src="assets/logos/logo1.svg" class="rounded-2" style="width: 32px;" />
-                        <img src="assets/logos/logo2.svg" class="rounded-2" style="width: 32px;" />
-                    </header>
-                    <CardHeader>
-                        <Header>
-                            Alert in Teams when a new document is uploaded in channel
-                        </Header>
-                        <Description>
-                            By Microsoft
-                        </Description>
-                    </CardHeader>
-                    <footer class="d-flex justify-content-between">
-                        <span>Automated</span>
-                        <span>3290</span>
-                    </footer>
-                </Card>
-            </section>
-            <section>
-                <h4>'medium' (Default)</h4>
-                <Card Class="w-100 w-md-75">
-                    <header class="d-flex gap-2">
-                        <img src="assets/logos/logo1.svg" class="rounded-2" style="width: 32px;" />
-                        <img src="assets/logos/logo2.svg" class="rounded-2" style="width: 32px;" />
-                    </header>
-                    <CardHeader>
-                        <Header>
-                            Alert in Teams when a new document is uploaded in channel
-                        </Header>
-                        <Description>
-                            By Microsoft
-                        </Description>
-                    </CardHeader>
-                    <footer class="d-flex justify-content-between">
-                        <span>Automated</span>
-                        <span>3290</span>
-                    </footer>
-                </Card>
-            </section>
-            <section>
-                <h4>'large'</h4>
-                <Card Class="w-100 w-md-75" Size="CardSize.Large">
-                    <header class="d-flex gap-2">
-                        <img src="assets/logos/logo1.svg" class="rounded-2" style="width: 32px;" />
-                        <img src="assets/logos/logo2.svg" class="rounded-2" style="width: 32px;" />
-                    </header>
-                    <CardHeader>
-                        <Header>
-                            Alert in Teams when a new document is uploaded in channel
-                        </Header>
-                        <Description>
-                            By Microsoft
-                        </Description>
-                    </CardHeader>
-                    <footer class="d-flex justify-content-between">
-                        <span>Automated</span>
-                        <span>3290</span>
-                    </footer>
-                </Card>
-            </section>
-        </section>
-        <h3>Appearance</h3>
-        <p>
-            Cards can have different styles depending on the situation and where it is placed.
-        </p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section>
-                <h4>Filled (Default)</h4>
-                <p>This is the default style to use for cards. Use this style variant for most of your card designs.</p>
-                <Card Class="w-100 w-md-75" OnClick="()=>{}">
-                    <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
-            <section>
-                <h4>Filled Alternative</h4>
-                <p>Use if your card is being displayed on a lighter gray or white surface. This ensures that you have adequate contrast between the card surface and the background of the application.</p>
-                <Card Class="w-100 w-md-75" OnClick="()=>{}" Appearance="CardAppearance.FilledAlternative">
-                    <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
-            <section>
-                <h4>Outline</h4>
-                <p>Use when you don't want a filled background color but a discernable outline (border) on the card.</p>
-                <Card Class="w-100 w-md-75" OnClick="()=>{}" Appearance="CardAppearance.Outline">
-                    <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
-            <section>
-                <h4>Subtle</h4>
-                <p>This variant doesn't have a background or border for the card container. However, it does include interaction states that display a visible footprint when interacting with the card item.</p>
-                <Card Class="w-100 w-md-75" OnClick="()=>{}" Appearance="CardAppearance.Subtle">
-                    <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                </Card>
-            </section>
-        </section>
-        <h3>Selectable</h3>
-        <p>
-            Cards can be selectable and clicking the card surface can toggle its state to selected.
-        </p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section class="d-flex gap-7 flex-column flex-md-row">
-                <Card SelectedChanged="()=>{}">
+        <section>
+            <h2>Orientation</h2>
+            <p>Vertical is the default. Horizontal places the preview beside the header content.</p>
+            <div class="d-flex flex-column flex-md-row gap-4">
+                <Card Class="flex-fill">
                     <CardPreview>
                         <ChildContent>
-                            <img src="assets/card-preview/office1.png" class="w-100" />
+                            <svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="App logo"><rect x="4" y="4" width="88" height="88" rx="18" fill="#E8F2FA" /><path d="M48 18 76 72H20z" fill="#1267B4" /><circle cx="48" cy="52" r="9" fill="#FFFFFF" /></svg>
                         </ChildContent>
-                        <Logo>
-                            <img src="assets/logos/logo3.svg" />
-                        </Logo>
                     </CardPreview>
                     <CardHeader>
-                        <Header>
-                            iOS App Prototype
-                        </Header>
-                        <Description>
-                            You created 53m ago
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
+                        <Header>Vertical card</Header>
+                        <Description>Preview above the content</Description>
                     </CardHeader>
+                    <CardContent>A vertical layout for richer preview content.</CardContent>
                 </Card>
-                <Card SelectedChanged="()=>{}">
+                <Card Class="flex-fill" Orientation="CardOrientation.Horizontal" data-card-demo="horizontal" aria-label="Horizontal card">
                     <CardPreview>
                         <ChildContent>
-                            <img src="assets/card-preview/office1.png" class="w-100" />
+                            <svg viewBox="0 0 96 96" width="100%" height="100%" role="img" aria-label="App logo"><rect x="4" y="4" width="88" height="88" rx="18" fill="#E8F2FA" /><path d="M48 18 76 72H20z" fill="#1267B4" /><circle cx="48" cy="52" r="9" fill="#FFFFFF" /></svg>
                         </ChildContent>
-                        <Logo>
-                            <img src="assets/logos/logo3.svg" />
-                        </Logo>
                     </CardPreview>
                     <CardHeader>
-                        <Header>
-                            iOS App Prototype
-                        </Header>
-                        <Description>
-                            You created 53m ago
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
+                        <Header>Horizontal card</Header>
+                        <Description>Preview beside the content</Description>
                     </CardHeader>
                 </Card>
-            </section>
-        </section>
-        <h3>Selectable Indicator</h3>
-        <p>
-            By default, selectable cards do not include any element to represent its selection state. For example, checkboxes can be composed together as an additional element by using the <code>CardFloatingAction</code> component.
-        </p>
-        <section class="p-7 rounded-5 shadow-3">
-            <section class="d-flex gap-7 flex-column flex-md-row">
-                <Card @bind-Selected=_selected1>
-                    <CardPreview>
-                        <ChildContent>
-                            <img src="assets/card-preview/office1.png" class="w-100" />
-                        </ChildContent>
-                        <Logo>
-                            <img src="assets/logos/logo3.svg" />
-                        </Logo>
-                    </CardPreview>
-                    <CardHeader>
-                        <Header>
-                            iOS App Prototype
-                        </Header>
-                        <Description>
-                            You created 53m ago
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardFloatingAction>
-                        <Checkbox @bind-Value="_selected1" />
-                    </CardFloatingAction>
-                </Card>
-                <Card @bind-Selected=_selected2>
-                    <CardPreview>
-                        <ChildContent>
-                            <img src="assets/card-preview/office1.png" class="w-100" />
-                        </ChildContent>
-                        <Logo>
-                            <img src="assets/logos/logo3.svg" />
-                        </Logo>
-                    </CardPreview>
-                    <CardHeader>
-                        <Header>
-                            iOS App Prototype
-                        </Header>
-                        <Description>
-                            You created 53m ago
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
-                    </CardHeader>
-                    <CardFloatingAction>
-                        <Checkbox @bind-Value="_selected2" />
-                    </CardFloatingAction>
-                </Card>
-            </section>
+            </div>
         </section>
 
-        <h3>Action Cards</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <section>
-                <Card Class="w-100">
+        <section>
+            <h2>Size</h2>
+            <p>
+                Size changes the card's spacing and corner radius, not its overall width or height.
+            </p>
+            <div class="d-flex flex-column gap-3">
+                <Card Size="CardSize.Small">
                     <CardHeader>
-                        <Image>
-                            <img src="assets/logos/app_logo.svg" style="max-width: 44px;" />
-                        </Image>
-                        <Header>
-                            App Name
-                        </Header>
-                        <Description>
-                            Developer
-                        </Description>
-                        <Action>
-                            <Button Icon="@FluentIcons.MoreHorizontal" Appearance="ButtonAppearance.Transparent" />
-                        </Action>
+                        <Header>Small</Header>
+                        <Description>Compact spacing · 8 px card padding</Description>
                     </CardHeader>
-                    <CardContent>
-                        Donut chocolate bar oat cake. Dragée tiramisu lollipop bear claw. Marshmallow pastry jujubes toffee sugar plum.
-                    </CardContent>
-                    <ActionCardGroup>
-                        <ActionCard Title="More application from this developer"
-                                    Description="To see other apps developed by this developer, click here!"
-                                    Href="/components/cards?#more-apps" />
-                        <ActionCard Title="More application from this developer"
-                                    Description="To see other apps developed by this developer, click here!">
-                            <div class="p-3">
-                                A list of other apps...
-                            </div>
-                        </ActionCard>
-                    </ActionCardGroup>
+                    <CardContent>Use for dense supporting content.</CardContent>
                 </Card>
-            </section>
+                <Card>
+                    <CardHeader>
+                        <Header>Medium (default)</Header>
+                        <Description>Regular spacing · 12 px card padding</Description>
+                    </CardHeader>
+                    <CardContent>Use for everyday content surfaces.</CardContent>
+                </Card>
+                <Card Size="CardSize.Large">
+                    <CardHeader>
+                        <Header>Large</Header>
+                        <Description>Relaxed spacing · 16 px card padding</Description>
+                    </CardHeader>
+                    <CardContent>Use when the surrounding layout has more room.</CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <section>
+            <h2>Appearance</h2>
+            <p>All four existing appearances are retained.</p>
+            <div class="d-flex flex-column gap-3">
+                <Card>
+                    <CardHeader>
+                        <Header>Filled</Header>
+                        <Description>Default surface for most card content.</Description>
+                    </CardHeader>
+                </Card>
+                <Card Appearance="CardAppearance.FilledAlternative">
+                    <CardHeader>
+                        <Header>Filled alternative</Header>
+                        <Description>Uses the alternate neutral background token.</Description>
+                    </CardHeader>
+                </Card>
+                <Card Appearance="CardAppearance.Outline">
+                    <CardHeader>
+                        <Header>Outline</Header>
+                        <Description>Transparent surface with a visible outline.</Description>
+                    </CardHeader>
+                </Card>
+                <Card Appearance="CardAppearance.Subtle">
+                    <CardHeader>
+                        <Header>Subtle</Header>
+                        <Description>Low-emphasis surface; interaction feedback remains visible.</Description>
+                    </CardHeader>
+                </Card>
+            </div>
+        </section>
+
+        <section>
+            <h2>Whole-card action</h2>
+            <p>
+                Use OnClick only when the entire card is one action. Do not put buttons, links,
+                inputs or other interactive descendants inside this card.
+            </p>
+            <Card OnClick="HandleCardAction" Class="w-100" data-card-demo="action" aria-label="Open release summary">
+                <CardHeader>
+                    <Header>Open release summary</Header>
+                    <Description>Click, press Enter, or press Space while focused.</Description>
+                </CardHeader>
+                <CardContent>
+                    This card is one button-like action with no nested controls.
+                </CardContent>
+            </Card>
+            <p id="card-action-status" class="mt-2" role="status">@_actionStatus</p>
+        </section>
+
+        <section>
+            <h2>Selectable</h2>
+            <p>
+                SelectedChanged opts the card into checkbox semantics. Selection is exposed through
+                aria-checked and Space toggles the card.
+            </p>
+            <Card @bind-Selected="_isSelected" Class="w-100" data-card-demo="selectable" aria-label="Select iOS app prototype">
+                <CardPreview>
+                    <ChildContent>
+                        <svg viewBox="0 0 600 220" role="img" aria-label="Project preview" style="width: 100%; height: auto; display: block;"><rect width="600" height="220" rx="8" fill="#EEF4F9" /><rect x="28" y="20" width="126" height="180" rx="5" fill="#FFFFFF" stroke="#C6D5E4" /><text x="48" y="58" font-size="14" font-weight="700" fill="#107C10">PROJECT</text><rect x="184" y="35" width="350" height="10" rx="5" fill="#AFC6DB" /><rect x="184" y="62" width="385" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="82" width="360" height="7" rx="3" fill="#CCD9E5" /><rect x="184" y="102" width="390" height="7" rx="3" fill="#CCD9E5" /></svg>
+                    </ChildContent>
+                    <Logo>
+                        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#107C10" /><path d="M9 10h14v3H9zm0 6h14v3H9z" fill="#FFFFFF" /></svg>
+                    </Logo>
+                </CardPreview>
+                <CardHeader>
+                    <Header>iOS app prototype</Header>
+                    <Description>You created this 53 minutes ago</Description>
+                </CardHeader>
+                <CardContent>Choose this project to include it in the current selection.</CardContent>
+            </Card>
+            <p id="card-selection-status" class="mt-2" role="status">Selected: @_isSelected</p>
+        </section>
+
+        <section>
+            <h2>Native link</h2>
+            <p>
+                A non-empty Href renders a native anchor. Keep other interactive controls outside
+                the linked card.
+            </p>
+            <Card Href="/components/buttons" Class="w-100" data-card-demo="link" aria-label="Explore Button components">
+                <CardHeader>
+                    <Header>Explore Button components</Header>
+                    <Description>Open the Button component examples</Description>
+                </CardHeader>
+                <CardContent>This whole surface is a link to the Button showcase.</CardContent>
+            </Card>
+        </section>
+
+        <section>
+            <h2>Disabled states</h2>
+            <p>
+                Card has no dedicated Disabled parameter. The inherited HTML disabled attribute
+                disables a whole-surface action or removes navigation from a linked card.
+            </p>
+            <Card OnClick="HandleDisabledAction" @attributes="_disabledAttributes" Class="w-100" data-card-demo="disabled-action" aria-label="Unavailable action">
+                <CardHeader>
+                    <Header>Unavailable action</Header>
+                    <Description>Not focusable and does not invoke its callback.</Description>
+                </CardHeader>
+            </Card>
+            <Card Href="/components/buttons" @attributes="_disabledAttributes" Class="w-100 mt-3" data-card-demo="disabled-link" aria-label="Unavailable destination">
+                <CardHeader>
+                    <Header>Unavailable destination</Header>
+                    <Description>The link destination is removed while disabled.</Description>
+                </CardHeader>
+            </Card>
+            <p id="card-disabled-count-status" class="mt-2" role="status">Disabled callback count: @_disabledActionCount</p>
+        </section>
+
+        <section>
+            <h2>Tooltip and long content</h2>
+            <p>
+                Tooltip options are inherited from the common Bluent component base.
+                Long text should wrap without forcing the card beyond its available width.
+            </p>
+            <Card Tooltip="Additional context about this card" Class="w-100">
+                <CardHeader>
+                    <Header>A title that may wrap in a narrow layout</Header>
+                    <Description>Keyboard focus also exposes the card tooltip.</Description>
+                </CardHeader>
+                <CardContent>
+                    This deliberately long sample demonstrates content wrapping at narrow widths:
+                    a description can contain a long identifier such as
+                    release-notes-for-the-december-accessibility-and-layout-improvements without
+                    forcing horizontal overflow.
+                </CardContent>
+            </Card>
+        </section>
+
+        <section>
+            <h2>Implementation notes</h2>
+            <ul>
+                <li>Static/composite cards use a group role and leave child controls in the normal tab order.</li>
+                <li>OnClick uses button semantics; Enter and Space activate the whole surface.</li>
+                <li>SelectedChanged uses checkbox semantics; Space toggles selection.</li>
+                <li>Href uses native anchor navigation. A disabled Href has no destination and is removed from the tab order.</li>
+                <li>Card has no built-in loading, error or empty state. Compose those states in ChildContent.</li>
+                <li>Do not nest interactive descendants inside an OnClick, selectable or Href card.</li>
+            </ul>
         </section>
     </div>
 </div>
 
+    <div id="cards-interactive-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+
 @code {
-    bool _selected1;
-    bool _selected2;
+    private bool _isSelected;
+    private bool _interactiveReady;
+    private int _actionCount;
+    private int _disabledActionCount;
+    private string _actionStatus = "Card action count: 0";
+
+    private readonly Dictionary<string, object> _disabledAttributes = new()
+    {
+        ["disabled"] = true
+    };
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    private Task HandleCardAction()
+    {
+        _actionCount++;
+        _actionStatus = $"Card action count: {_actionCount}";
+        return Task.CompletedTask;
+    }
+
+    private Task HandleDisabledAction()
+    {
+        _disabledActionCount++;
+        return Task.CompletedTask;
+    }
 }

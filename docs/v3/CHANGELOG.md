@@ -3,6 +3,13 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Card (#452) — composition and native interaction semantics
+
+- Preserve the existing direct API, enum values, child slots and inherited component surface. Distinguish static/composite group, whole-card button-like action, selectable checkbox and native anchor semantics; `Href` takes precedence over button/checkbox interaction.
+- Add document-level Enter/Space activation, disabled action/link safeguards, tooltip keyboard discovery, component-owned root semantic attributes, focus-visible/RTL/Dark/reduced-motion/forced-colors styling, and keep contextual child actions available to keyboard and assistive-technology navigation.
+- Add the `/components/cards` gallery, production InteractiveServer fixture, canonical component record, Figma fallback design/API contract, task Skill and migration entry M38. Demo preview artwork uses inline SVG to remain self-contained in WebAssembly and published Server hosts.
+- Local evidence (2026-12-05): 10/10 focused renderer tests, 427/427 full solution tests, 0-warning/error full Release build, and Chrome/Edge × WebAssembly/production InteractiveServer 96/96 browser assertions. Four JSON reports and twenty PNG captures are stored under `docs/v3/quality/evidence/BLUENT-CARD-*`.
+- Browser forced-colors is emulation, not native Windows Contrast Themes; Chromium AX-tree is not spoken AT. Screenshots are diagnostic, not pixel-diff certification; Figma boards remain Draft. No independent human design sign-off or stable 2.x changes are claimed. Exact-head hosted CI awaits the task PR.
 
 ### Spinner (#448) — indeterminate activity and accessible status
 

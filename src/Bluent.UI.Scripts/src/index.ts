@@ -1,4 +1,5 @@
 import { AudioCapture } from './AudioCapture/AudioCapture';
+import { initializeCardKeyboard } from './Card/CardKeyboard';
 import { DataGrid } from './DataGrid/DataGrid';
 import { DomHelper } from './DomHelper/DomHelper';
 import { OtpField } from './OtpField/OtpField';
@@ -10,5 +11,5 @@ import { Theme } from './Theme/Theme';
 // Import initialization (was side-effect); export explicitly
 import { initializeBluentUI } from './autoInit';
 
-export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, Popover, ScrollSync, Theme, initializeBluentUI };
+export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, Popover, ScrollSync, Theme, initializeBluentUI, initializeCardKeyboard };
 export { getTextSelection, setTextSelection, trackTextSelection, stopTrackingTextSelection } from './TextField/TextField';
