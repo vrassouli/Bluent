@@ -1,8 +1,8 @@
 # Stack #455 — delegated design/engineering review and evidence
 
-**Date:** 2026-12-05  
-**Branch:** `v3/issue-455-stack` → `bluent-v3`  
-**Issue:** [#455 — Stack Fluent redesign and full coverage](https://github.com/vrassouli/Bluent/issues/455)  
+**Date:** 2026-12-05
+**Branch:** `v3/issue-455-stack` → `bluent-v3`
+**Issue:** [#455 — Stack Fluent redesign and full coverage](https://github.com/vrassouli/Bluent/issues/455)
 **Decision:** ACCEPT for task-level v3 integration review under the user's instruction to perform all work necessary. This is delegated AI design/engineering acceptance, not an independent human/third-party signature.
 
 ## Design source and parity decision
