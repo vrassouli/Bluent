@@ -1,6 +1,6 @@
 {
   "issue": 453,
-  "capturedAt": "2026-12-05T12:35:29.989Z",
+  "capturedAt": "2026-12-05T14:10:07.613Z",
   "browser": "Chrome",
   "mode": "WebAssembly",
   "route": "/components/action-cards",
@@ -14,8 +14,8 @@
         "found": true,
         "role": "group",
         "tab": "0",
-        "label": "f62f0c7-title",
-        "titleId": "f62f0c7-title"
+        "label": "f517843ec-title",
+        "titleId": "f517843ec-title"
       }
     },
     {
@@ -25,8 +25,8 @@
         "found": true,
         "tag": "BUTTON",
         "expanded": "false",
-        "controls": "f5cd1ffd5-panel",
-        "panelId": "f5cd1ffd5-panel",
+        "controls": "f4c510970-panel",
+        "panelId": "f4c510970-panel",
         "hidden": true,
         "select": true,
         "outside": true,
@@ -102,9 +102,22 @@
       }
     },
     {
-      "name": "HeaderAction input remains independently interactive",
+      "name": "HeaderAction culture selection updates locale-specific calendar and date/time output",
       "pass": true,
-      "detail": null
+      "detail": {
+        "cultureSelection": {
+          "selected": "fr-FR",
+          "label": "French (France)",
+          "options": 108
+        },
+        "cultureDetails": {
+          "Culture": "fr-FR",
+          "Calendar": "GregorianCalendar",
+          "First day": "Monday",
+          "Short date": "05/12/2026",
+          "Short time": "17:40"
+        }
+      }
     },
     {
       "name": "Chromium accessibility tree exposes named group and disclosure button",
@@ -174,10 +187,10 @@
         "capture": "full-page (captureBeyondViewport)",
         "width": 1440,
         "height": 1200,
-        "bytes": 97218,
-        "sha256": "862593c6aafe2ad28ce7a3bbf64f1542bad529ce92d12cf608ac5bc427b38a43",
+        "bytes": 94732,
+        "sha256": "e027fa17d9e662f31f351b9aee78d690627b9fe8b9c5f1011e9d124a81daa1e8",
         "sampledPixels": 12314,
-        "uniqueSampleColors": 100,
+        "uniqueSampleColors": 90,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
@@ -190,10 +203,10 @@
         "capture": "full-page (captureBeyondViewport)",
         "width": 1440,
         "height": 1200,
-        "bytes": 97886,
-        "sha256": "17080d26a03414472914131e157751eb51bf838c819eebb90add5aa3d650610e",
+        "bytes": 95333,
+        "sha256": "f688c36cbef4993806b9f81fd8a9161801bd063ffbd3172c84ed4fb801b38df3",
         "sampledPixels": 12314,
-        "uniqueSampleColors": 109,
+        "uniqueSampleColors": 94,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
@@ -206,10 +219,10 @@
         "capture": "full-page (captureBeyondViewport)",
         "width": 1440,
         "height": 1200,
-        "bytes": 95803,
-        "sha256": "75007c103ca5d8c910c73752fdba7f5c06bb611a35b8f0dc090fcf0eae4c07b5",
+        "bytes": 84544,
+        "sha256": "3878d08a30b9c810456bd151f7b0936c478cbf7ee63d8cf6274fd7dc4b3f3f99",
         "sampledPixels": 12314,
-        "uniqueSampleColors": 112,
+        "uniqueSampleColors": 75,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
@@ -222,10 +235,10 @@
         "capture": "full-page (captureBeyondViewport)",
         "width": 320,
         "height": 900,
-        "bytes": 28273,
-        "sha256": "5ff54b03d7100127491dc2a094ea036ac7d9f56c35f076080e1dcc47eef2c06e",
+        "bytes": 28095,
+        "sha256": "966579f83ba6b3142070f91b21a8296be7498cc853a5ab5e55e3d9138f8b5974",
         "sampledPixels": 2130,
-        "uniqueSampleColors": 67,
+        "uniqueSampleColors": 48,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
@@ -238,12 +251,18 @@
         "capture": "full-page (captureBeyondViewport)",
         "width": 320,
         "height": 900,
-        "bytes": 28285,
-        "sha256": "cb7ba1684c7b58b188cadc6238f75fef02cd9cd412cef8b49c8bec2194f26b79",
+        "bytes": 28832,
+        "sha256": "79c1eb7151a491825bd9b25d5c53097c4431cfcbe296d48ec2b477505ab67580",
         "sampledPixels": 2130,
-        "uniqueSampleColors": 70,
+        "uniqueSampleColors": 45,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       }
     ]
+  },
+  "captureEnvironment": {
+    "os": "Windows 11 Pro build 28000",
+    "nativeWindowsContrast": "High Contrast Black was enabled during capture",
+    "browserForcedColors": "Browser emulation was used for media-query assertions; OS-level contrast may also affect screenshot pixels",
+    "pixelParity": "No cross-host pixel-diff or Penpot parity claim; earlier baseline was captured before native High Contrast Black was enabled"
   }
 }

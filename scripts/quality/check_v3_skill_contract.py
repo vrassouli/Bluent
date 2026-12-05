@@ -17,6 +17,7 @@ REQUIRED = (
     ROOT / "docs/v3/skills/README.md",
     ROOT / ".agents/skills/bluent-v3-numericfield/SKILL.md",
     ROOT / ".agents/skills/bluent-v3-switch/SKILL.md",
+    ROOT / ".agents/skills/bluent-v3-stack/SKILL.md",
 )
 LEGACY = ROOT / ".agents/skills/bluent/SKILL.md"
 V3_INDEX = ROOT / "docs/v3/README.md"
@@ -74,6 +75,15 @@ def validate_switch_skill(body: str) -> list[str]:
     return errors
 
 
+def validate_stack_skill(body: str) -> list[str]:
+    errors = []
+    for phrase in ("#455", "HorizontalGap", "VerticalGap", "StackAlignment", "StackOverflow",
+                   "TooltipContent", "Penpot", "bluent-v3", "not a released API", "320px"):
+        if phrase not in body:
+            errors.append(f"Stack task Skill missing source-backed boundary: {phrase}")
+    return errors
+
+
 def validate_repo() -> list[str]:
     errors = []
     for path in REQUIRED:
@@ -92,6 +102,7 @@ def validate_repo() -> list[str]:
             errors.append("Existing 2.x legacy skill unexpected; confirm old Skill source")
         errors.extend(validate_numericfield_skill(REQUIRED[4].read_text(encoding="utf-8")))
         errors.extend(validate_switch_skill(REQUIRED[5].read_text(encoding="utf-8")))
+        errors.extend(validate_stack_skill(REQUIRED[6].read_text(encoding="utf-8")))
         if "../bluent-v3-numericfield/SKILL.md" not in REQUIRED[1].read_text(encoding="utf-8"):
             errors.append("NumericField task Skill is not reachable from the canonical component router")
         if "bluent-v3-switch/SKILL.md" not in REQUIRED[1].read_text(encoding="utf-8"):
@@ -100,6 +111,10 @@ def validate_repo() -> list[str]:
             errors.append("Switch task Skill is not linked from the v3 Skills index")
         if "bluent-v3-numericfield/SKILL.md" not in REQUIRED[3].read_text(encoding="utf-8"):
             errors.append("NumericField task Skill is not linked from the v3 Skills index")
+        if "bluent-v3-stack/SKILL.md" not in REQUIRED[1].read_text(encoding="utf-8"):
+            errors.append("Stack task Skill is not reachable from the canonical component router")
+        if "bluent-v3-stack/SKILL.md" not in REQUIRED[3].read_text(encoding="utf-8"):
+            errors.append("Stack task Skill is not linked from the v3 Skills index")
     else:
         errors.append("Missing legacy skill or canonical v3 documentation index")
     return errors

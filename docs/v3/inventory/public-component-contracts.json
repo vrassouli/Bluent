@@ -2723,10 +2723,12 @@
         "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "Fill": "Boolean | get=True set=True | ParameterAttribute",
         "HorizontalAlignment": "Bluent.UI.Components.StackAlignment | get=True set=True | ParameterAttribute",
+        "HorizontalGap": "String | get=True set=True | ParameterAttribute",
         "Orientation": "Bluent.UI.Components.Orientation | get=True set=True | ParameterAttribute",
         "Overflow": "Bluent.UI.Components.StackOverflow | get=True set=True | ParameterAttribute",
         "Reverse": "Boolean | get=True set=True | ParameterAttribute",
         "VerticalAlignment": "Bluent.UI.Components.StackAlignment | get=True set=True | ParameterAttribute",
+        "VerticalGap": "String | get=True set=True | ParameterAttribute",
         "Wrap": "Boolean | get=True set=True | ParameterAttribute"
       },
       "Methods": [

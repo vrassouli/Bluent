@@ -1,0 +1,36 @@
+{
+  "issue": 455,
+  "date": "2026-12-05",
+  "host": "Bluent.UI.Demo.SSR production publish",
+  "browser": "Chrome on MacBook3",
+  "viewport": { "width": 320, "height": 900, "deviceScaleFactor": 1 },
+  "interactiveServer": {
+    "route": "/compatibility/stacks-server",
+    "sharedShowcase": "/components/stacks",
+    "hydrationReadyTestId": "stack-server-ready",
+    "liveInteractions": ["Orientation", "HorizontalAlignment", "VerticalAlignment", "HorizontalGap", "VerticalGap", "Overflow", "Reverse", "Wrap", "Fill"],
+    "rtlSpecimen": "stack-rtl-root",
+    "explicitReverseSpecimen": "stack-reverse-root",
+    "visibleElementsOutsideViewport": 0,
+    "tooltipRootTabIndex": 0,
+    "nonTooltipStackRootsGenerateTabIndex": false,
+    "consoleAndNetworkDiagnosticsAfterSuccessfulReload": []
+  },
+  "interactiveWebAssembly": {
+    "route": "/compatibility/stacks-wasm",
+    "hydrationReadyTestId": "stack-wasm-ready",
+    "liveInteractions": ["Orientation", "Reverse", "Wrap"],
+    "consoleAndNetworkDiagnosticsAfterSuccessfulReload": []
+  },
+  "screenshots": [
+    "stack-showcase-320-playground.png",
+    "stack-showcase-320-rtl.png",
+    "stack-wasm-probe-320.png"
+  ],
+  "limits": [
+    "Edge browser channel unavailable on MacBook3; Edge not tested.",
+    "Dark theme and browser forced-colors emulation not exercised in this session.",
+    "Native OS contrast themes and spoken screen-reader sessions not run.",
+    "Screenshots are diagnostic visual-review captures, not an automated pixel-diff baseline."
+  ]
+}

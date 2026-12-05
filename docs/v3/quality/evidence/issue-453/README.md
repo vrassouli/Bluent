@@ -45,6 +45,9 @@ Each session retains five full-page screenshots: desktop, expanded/collapsed, fo
 
 This inspector proves artifact integrity only. It does **not** compare to a reviewed baseline or certify optical parity with Penpot. Browser-emulated forced-colors is not a native Windows Contrast Theme test. A separate native Windows Contrast Themes run now passes 8/8 checks; see the native evidence section above. Chromium's accessibility tree is not a named screen-reader test; spoken Narrator, NVDA and VoiceOver remain untested. The four Penpot boards are now labelled **AI REVIEWED · DESIGN ACCEPTED** under the maintainer-delegated task-level review for #453. This is not an independent human designer signature or pixel-diff certification.
 
+## Browser screenshot capture host condition
+
+The refreshed 20-image Chrome/Edge × WebAssembly/production InteractiveServer matrix was captured on **Windows 11 Pro build 28000 with native High Contrast Black enabled**. Browser emulation was still used for the explicit forced-colors/reduced-motion assertions, but the host OS contrast setting also influenced screenshot colors. These PNGs are valid environment-specific diagnostic captures and passed the artifact-integrity inspector; they are **not** pixel-comparable to the earlier pre-High-Contrast light-theme screenshots, and no cross-host pixel-parity claim is made. The native OS route test is reported separately below.
 ## Native Windows Contrast Themes
 
 A separate run used the actual Windows Contrast Themes setting already active on the Dev01 host, not Chromium's `Emulation.setEmulatedMedia` or a forced-colors test toggle. Environment: Windows 11 Pro build 28000, Chrome headed, production-published InteractiveServer route `/compatibility/action-cards-server`.

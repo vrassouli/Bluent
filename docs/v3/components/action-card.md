@@ -118,7 +118,7 @@ The core action example is an ActionCard with Title="Monthly reports", Descripti
 | Demo Pages Release build | dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror | Pass; 0 warnings / 0 errors at local checkpoint. |
 | Focused renderer semantics | dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ActionCardRenderSemanticsTests | Pass; 8/8. |
 | Full solution Release build | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Pass; 0 warnings / 0 errors. |
-| Full solution tests | dotnet test Bluent.sln --configuration Release --no-build | Pass; 451/451. |
+| Full solution tests | dotnet test Bluent.sln --configuration Release --no-build | Pass; 462/462. |
 | Real browser matrix | scripts/quality/run_v3_actioncard.ps1 | Pass; Chrome/Edge × WebAssembly/Production InteractiveServer = 16/16 per cell, 64/64 total; no runtime, console or network errors. |
 | Screenshot artifact integrity | node scripts/quality/inspect_v3_actioncard_evidence.mjs | Pass; 20/20 nonblank PNGs, viewport coverage and unique per-scenario SHA-256 digests. Integrity only; not approved visual parity. |
 | Sass source | npm run build:scss --prefix src/Bluent.UI | Pass; existing repository/dependency deprecation notices remain. |
