@@ -37,6 +37,8 @@ The [RangeSlider v3 implementation record](components/range-slider.md), [design/
 - **Quality:** [#425 baseline evidence and CI contract](quality/EVIDENCE-AND-GATES.md), [Issue status and acceptance rules](ISSUE-WORKFLOW.md), [Penpot/Figma work rules](PENPOT-WORKFLOW.md) and the actual CI evidence linked from each component/foundation PR. [Retrospective Fluent 2 parity plan for the 18 existing Lab pilots](quality/FLUENT-PARITY-RETRO-AUDIT.md) is a planned audit, **not** a completed parity or design approval.
 - **Migration:** [2.x consumer impact ledger](design/MIGRATION-IMPACT-LEDGER.md) and [branch/release isolation rules](BRANCHING.md). API changes must remain proposals until accepted.
 
+The [Spacer v3 task record](components/spacer.md), [editable Figma proposal](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=165-2), and [task Skill](../../.agents/skills/bluent-v3-spacer/SKILL.md) document #454 (unreleased): a non-interactive flex-grow primitive that retains the existing empty `div.flex-fill` contract. The dedicated `/components/spacers` showcase covers parent-axis behavior and explicitly excludes nonexistent interactive states. Runtime evidence is recorded in the component task record; design acceptance was recorded under delegated technical review; independent human sign-off and pixel-diff certification are not claimed.
+
 ## Public packages and source of truth
 
 Bluent currently uses these package IDs: `Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, and `Bluent.UI.Utilities`. The current [repository onboarding](../README.md) and individual package projects are the authority for **existing** installation/namespace/version statements. There is no approved v3 installation syntax or migration API yet.
