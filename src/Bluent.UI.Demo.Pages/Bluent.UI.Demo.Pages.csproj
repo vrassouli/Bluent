@@ -71,6 +71,7 @@
       <AdditionalFiles Include="Pages\Components\Radios.razor" />
       <AdditionalFiles Include="Pages\Components\Skeletons.razor" />
       <AdditionalFiles Include="Pages\Components\Spinners.razor" />
+      <AdditionalFiles Include="Pages\Components\Spacers.razor" />
       <AdditionalFiles Include="Pages\Components\Stacks.razor" />
       <AdditionalFiles Include="Pages\Components\SubComponents\TreeViewItemRenderer.razor" />
       <AdditionalFiles Include="Pages\Components\TabLists.razor" />

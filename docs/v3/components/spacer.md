@@ -1,0 +1,59 @@
+# Spacer — Bluent v3 task record (unreleased)
+
+**Issue:** [#454](https://github.com/vrassouli/Bluent/issues/454) · **Package:** `Bluent.UI` · **Namespace:** `Bluent.UI.Components` · **Status:** implementation work on an isolated task branch; not released.
+
+## Purpose and Fluent mapping
+
+Spacer is a minimal flex-layout primitive. It consumes remaining free space on the main axis of a flex parent. This is layout infrastructure rather than a user-facing Fluent control: the Fluent 2 mapping is the native flex-grow pattern, not a separate visual component. There is deliberately no color, density, size, focus, keyboard, or interactive state matrix. Parent layout controls direction, alignment, wrapping, gap, and available dimensions.
+
+## Public contract
+
+Current source: `src/Bluent.UI/Components/SpacerComponent/Spacer.razor`.
+
+| Surface | Contract |
+| --- | --- |
+| Component parameters | None specific to Spacer |
+| Events / binding | None |
+| Child content | None; root is empty |
+| Root element | `div` |
+| Component class | `flex-fill` (`flex: 1 1 auto`) |
+| Inherited attributes | Common Bluent base attributes and unmatched HTML attributes |
+| JavaScript / lifecycle | None |
+| Focus / keyboard | No focus stop or keyboard behavior |
+
+## Usage
+
+```razor
+@using Bluent.UI.Components
+
+<Stack Orientation="Orientation.Horizontal">
+    <span>Page title</span>
+    <Spacer />
+    <Button Text="Save" Appearance="ButtonAppearance.Primary" />
+</Stack>
+```
+
+Spacer follows the parent Stack's main axis. Use `Stack.Orientation` for vertical distribution; do not expect an orientation parameter on Spacer. It only consumes free space when the parent establishes a flex formatting context and has available space.
+
+## Showcase coverage
+
+The runnable `/components/spacers` page demonstrates horizontal toolbar push-end, vertical parent-axis behavior, multiple spacers, inherited attributes, and RTL parent composition. The production-published InteractiveServer probe at `/compatibility/spacers-server` renders this exact same page rather than a duplicate fixture. Non-interactive exclusions are explicit: there are no error/loading/disabled/selected/focus/keyboard states, no child content, and no Spacer-owned accessibility semantics.
+
+Source-level details and migration routing are in the [Spacer task Skill](../../../.agents/skills/bluent-v3-spacer/SKILL.md) and [migration impact M39](../design/MIGRATION-IMPACT-LEDGER.md).
+
+## Design provenance and acceptance boundary
+
+The editable proposal is in the project-owned Bluent v3 Figma working file, page `26:2`, frame `165:2`: [Spacer — flexible space](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=165-2). The frame received delegated AI technical/design-parity review and a text-overflow correction; it is still explicitly a draft, not independent maintainer sign-off. Its decisions are intentionally limited to existing parent flex behavior; no new public API or tokenized visual surface is proposed.
+
+## Migration and compatibility
+
+No source API, DOM contract, CSS token, or dependency change is intended. Existing `<Spacer />` markup and inherited attributes remain valid. No migration step is required. Released 2.x source, documentation, packages, and assets remain unchanged.
+
+## Verification status
+
+- Source contract: verified by direct source inspection.
+- Demo compilation: Release solution build passed.
+- Browser runtime: WebAssembly page loaded in Chrome; desktop and 390px mobile layouts inspected in light/LTR and dark/RTL. The exact same showcase is mounted in a production-published InteractiveServer probe at `/compatibility/spacers-server`; Chrome confirmed the `InteractiveServer ready` hydration status, all eight section headings, and zero browser diagnostics.
+- Visual parity: draft design frame; not independently approved and no pixel-diff certification claimed.
+- Native OS contrast and spoken screen-reader output: not run; Spacer has no interactive/focus surface.
+- Hosted exact-head CI: pending task PR.

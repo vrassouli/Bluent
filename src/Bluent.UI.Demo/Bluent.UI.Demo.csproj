@@ -83,6 +83,7 @@
       <_ContentIncludedByDefault Remove="Pages\Components\Radios.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Skeletons.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Spinners.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\Spacers.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Stacks.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\SubComponents\TreeViewItemRenderer.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\TabLists.razor" />
