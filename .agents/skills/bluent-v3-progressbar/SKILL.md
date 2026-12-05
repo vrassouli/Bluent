@@ -1,6 +1,6 @@
 # Bluent v3 ProgressBar — #449 task handoff
 
-> **AI design review accepted · implementation complete · not merged or released.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is the review handoff. The 2.x ProgressBar reference remains authoritative for released packages.
+> **AI design review accepted · implementation complete · not merged or released.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is the review handoff; the branch is being synchronized with the latest `bluent-v3` integration head to resolve shared-file merge conflicts. The 2.x ProgressBar reference remains authoritative for released packages.
 
 ## Sources of truth
 

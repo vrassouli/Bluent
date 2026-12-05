@@ -1,6 +1,6 @@
 {
   "issue": 449,
-  "capturedAt": "2026-12-02T15:10:59.475Z",
+  "capturedAt": "2026-12-05T08:54:41.277Z",
   "browser": "Edge",
   "mode": "WebAssembly",
   "route": "/components/progress-bars",
@@ -17,8 +17,8 @@
         "max": "100",
         "now": "42",
         "label": "Uploading project files",
-        "id": "f61a9b182-message",
-        "lid": "f61a9b182-message",
+        "id": "f270501bf-message",
+        "lid": "f270501bf-message",
         "tab": null,
         "live": null,
         "tabs": 0
@@ -34,8 +34,8 @@
         "max": "100",
         "now": "42",
         "label": "Uploading project files",
-        "id": "f61a9b182-message",
-        "lid": "f61a9b182-message",
+        "id": "f270501bf-message",
+        "lid": "f270501bf-message",
         "tab": null,
         "live": null,
         "tabs": 0
@@ -85,7 +85,7 @@
       "detail": {
         "now": null,
         "style": null,
-        "label": "f61a9b182-message"
+        "label": "f270501bf-message"
       }
     },
     {

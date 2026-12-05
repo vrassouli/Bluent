@@ -39,4 +39,4 @@ This is not a human sign-off. No automated pixel-diff, native Windows Contrast T
 - Tests: `tests/RegexSampleGeneratorTest/ProgressBarTests.cs`
 - Canonical record: `docs/v3/components/progress-bar.md`
 - Design/API contract: `docs/v3/design/PROGRESSBAR-DESIGN-AND-API-CONTRACT.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M36
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M39

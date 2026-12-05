@@ -1,6 +1,6 @@
 {
   "issue": 449,
-  "capturedAt": "2026-12-02T15:12:14.291Z",
+  "capturedAt": "2026-12-05T08:55:05.265Z",
   "browser": "Edge",
   "mode": "Server",
   "route": "/compatibility/progress-bars-server",
@@ -17,8 +17,8 @@
         "max": "100",
         "now": "42",
         "label": "Uploading project files",
-        "id": "f6e0161dc-message",
-        "lid": "f6e0161dc-message",
+        "id": "f78097bc4-message",
+        "lid": "f78097bc4-message",
         "tab": null,
         "live": null,
         "tabs": 0
@@ -34,8 +34,8 @@
         "max": "100",
         "now": "42",
         "label": "Uploading project files",
-        "id": "f6e0161dc-message",
-        "lid": "f6e0161dc-message",
+        "id": "f78097bc4-message",
+        "lid": "f78097bc4-message",
         "tab": null,
         "live": null,
         "tabs": 0
@@ -85,7 +85,7 @@
       "detail": {
         "now": null,
         "style": null,
-        "label": "f6e0161dc-message"
+        "label": "f78097bc4-message"
       }
     },
     {

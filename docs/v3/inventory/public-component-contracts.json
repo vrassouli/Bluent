@@ -2539,6 +2539,7 @@
       "BaseType": "Bluent.UI.Components.BluentUiComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "Animation": "Bluent.UI.Components.SkeletonAnimation | get=True set=True | ParameterAttribute",
         "Shape": "Bluent.UI.Components.SkeletonShape | get=True set=True | ParameterAttribute"
       },
       "Methods": [
