@@ -14,7 +14,7 @@
 | Showcase | `/components/stacks` — `src/Bluent.UI.Demo.Pages/Pages/Components/Stacks.razor` |
 | Design | Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `f0396373-e533-80a1-8009-0cd3592b9655` |
 | Design boards | Anatomy/API `f0396373-e533-80a1-8009-0cd3685ee271`; spacing/themes/RTL `f0396373-e533-80a1-8009-0cd36a55499b`; API/acceptance `f0396373-e533-80a1-8009-0cd48a155ef4` |
-| Public API maturity | Source-backed task-branch implementation; not released |
+| Public API maturity | Merged into `bluent-v3` via [PR #595](https://github.com/vrassouli/Bluent/pull/595) at `7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7`; still unreleased and not in stable NuGet packages |
 
 The three editable Penpot boards display **DESIGN APPROVED · AI REVIEW** following the user-delegated task-level design/technical review on 2026-12-05. The review accepted the layout anatomy, full source API, token gaps, RTL/reverse distinction, host-owned themes/forced-colors, responsive/wrap/overflow and conditional Tooltip focus behavior against the implemented component and browser evidence. This is delegated AI acceptance, not an independent human signature, third-party review or pixel-diff certification.
 

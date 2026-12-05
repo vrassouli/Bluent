@@ -1,8 +1,9 @@
 # Stack #455 — delegated design/engineering review and evidence
 
 **Date:** 2026-12-05
-**Branch:** `v3/issue-455-stack` → `bluent-v3`
+**Branch:** `v3/issue-455-stack` → `bluent-v3` (remote task branch deleted after merge)
 **Issue:** [#455 — Stack Fluent redesign and full coverage](https://github.com/vrassouli/Bluent/issues/455)
+**Merged PR:** [#595](https://github.com/vrassouli/Bluent/pull/595) → `bluent-v3` at `7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7`
 **Decision:** ACCEPT for task-level v3 integration review under the user's instruction to perform all work necessary. This is delegated AI design/engineering acceptance, not an independent human/third-party signature.
 
 ## Design source and parity decision
@@ -22,8 +23,12 @@ All three boards were exported and visually inspected after the final status edi
 - Full Release solution tests: **454/454 passed**.
 - Sass build: repository-pinned npm dependencies installed with `npm ci`; `npm run build:scss` passed. Generated `components.css` and `bluent.ui.components.min.css` contain `.bui-stack`.
 - Public compiled API inventory regenerated: Stack includes both additive `String` parameters; total inventoried parameters **817**.
-- Python quality checks: Stack source/demo/docs contract, compiled API contract, docs contract, Skill contract and Markdown local-link scan passed. Markdown link scan checked **302 files**.
+- Python quality checks: Stack source/demo/docs contract, compiled API contract, docs contract, Skill contract and Markdown local-link scan passed. Markdown link scan checked **303 files**.
 - Release publish: `Bluent.UI.Demo.SSR` and `Bluent.UI.Demo` completed successfully.
+
+## Hosted exact-head CI
+
+[PR #595](https://github.com/vrassouli/Bluent/pull/595) completed with all required GitHub Actions checks green. The first attempt had two unrelated browser-startup timeouts in the existing Button runtime and SelectField Chrome/Server probes; both failed jobs passed on rerun. The full Chrome/Edge Server/WebAssembly compatibility matrix, WebKit macOS InteractiveServer D2-D5, source/consumer compile, release build/test, token/API/docs/Skill/evidence gates all passed on the merged head.
 
 ## Published browser evidence
 

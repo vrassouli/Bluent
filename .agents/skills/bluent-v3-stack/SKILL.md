@@ -1,11 +1,11 @@
 # Stack — Bluent v3 task Skill (unreleased)
 
-> This Skill describes the isolated `bluent-v3` task branch only. It is not a released API or an installable NuGet feature. For released 2.x consumers, use the existing [Stack reference](../../../docs/components/stack.md).
+> This Skill describes the merged Bluent v3 development implementation from [PR #595](https://github.com/vrassouli/Bluent/pull/595) (`7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7`). It is not a released API or an installable NuGet feature. For released 2.x consumers, use the existing [Stack reference](../../../docs/components/stack.md).
 
 ## Provenance
 
 - Issue: [#455](https://github.com/vrassouli/Bluent/issues/455) — Stack Fluent redesign and coverage.
-- Branch: `v3/issue-455-stack` → `bluent-v3`.
+- Merged branch: `v3/issue-455-stack` → `bluent-v3` (PR #595; branch deleted after merge).
 - Package / namespace: `Bluent.UI` / `Bluent.UI.Components`.
 - Source: `src/Bluent.UI/Components/StackComponent/Stack.razor` and `.razor.cs`.
 - Styles: `src/Bluent.UI/Styles/Components/_stack.scss`.
