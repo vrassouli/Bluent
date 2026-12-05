@@ -1,6 +1,6 @@
 # ActionCard — Bluent v3 implementation record
 
-> **Unreleased v3 task-branch work.** This page documents Issue [#453](https://github.com/vrassouli/Bluent/issues/453) on branch v3/issue-453-actioncard targeting bluent-v3. It is not a released v3 or NuGet API. Existing 2.x consumers must use the [current ActionCard reference](../../components/action-card.md).
+> **Merged v3 component · unreleased.** This page documents Issue [#453](https://github.com/vrassouli/Bluent/issues/453), closed after PR [#594](https://github.com/vrassouli/Bluent/pull/594) was squash-merged into `bluent-v3` on 2026-12-05. It is not yet a released NuGet API. Existing 2.x consumers must use the [current ActionCard reference](../../components/action-card.md).
 
 ## Identity and maturity
 
@@ -16,7 +16,7 @@
 | Tests | tests/RegexSampleGeneratorTest/ActionCardRenderSemanticsTests.cs |
 | Design | Owned Penpot file Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 74 f0396373-e533-80a1-8009-0ccab6d983b8 |
 | Design status | Four editable boards marked AI REVIEWED · DESIGN ACCEPTED under maintainer-delegated task review for #453 (2026-12-05); board 4 records the single-size / no-density-variant contract; no independent human signature or pixel-diff certification is claimed |
-| Maturity | Local source/build/renderer, 64/64 cross-browser assertions, four approved task-scoped Penpot boards, and 8/8 native Windows Contrast Themes checks verified; exact-head hosted CI and spoken screen-reader acceptance remain outstanding |
+| Maturity | Merged into `bluent-v3` via PR #594; Issue #453 Closed / Project #5 Done. Local Release build/tests, 64/64 browser assertions, 8/8 native Windows Contrast Themes checks and 13/13 exact-head hosted workflows passed. Spoken screen-reader acceptance and approved pixel-diff parity are not claimed. |
 
 ## Source and public API inventory
 
@@ -137,4 +137,4 @@ The existing 2.x ActionCard reference remains authoritative for released package
 
 ## Acceptance boundary
 
-The four owned Penpot boards are AI REVIEWED · DESIGN ACCEPTED under the maintainer-delegated task-level review for #453 on 2026-12-05. This is not an independent human signature or pixel-diff certification. The local Chrome/Edge × WebAssembly/Production InteractiveServer matrix is 64/64, with 20 integrity-checked PNG captures. Native Windows Contrast Themes passed 8/8 on Windows 11 Pro build 28000 / Chrome / production InteractiveServer. Spoken Narrator/NVDA/VoiceOver acceptance and pixel-diff parity against an approved baseline are not claimed; exact-head hosted CI awaits the synchronized final PR head. Keep the issue In progress until hosted CI, maintainer review and PR merge into bluent-v3 are complete.
+The four owned Penpot boards are AI REVIEWED · DESIGN ACCEPTED under the maintainer-delegated task-level review for #453 on 2026-12-05. This is not an independent human signature or pixel-diff certification. The local Chrome/Edge × WebAssembly/Production InteractiveServer matrix is 64/64, with 20 integrity-checked PNG captures. Native Windows Contrast Themes passed 8/8 on Windows 11 Pro build 28000 / Chrome / production InteractiveServer. All 13 exact-head hosted GitHub Actions workflows and all reported jobs passed on task head `c7310e0728870470a4a342a7d4760c7eebf02f1c`; PR #594 was squash-merged into `bluent-v3` at `1e52484e67b6b9f9ba03d0f5850c81d20dd86726` on 2026-12-05. Issue #453 is Closed and Project #5 is Done. Spoken Narrator/NVDA/VoiceOver acceptance and pixel-diff parity against an approved baseline are not claimed; the PNGs are environment-specific diagnostics captured while native High Contrast Black was active.
