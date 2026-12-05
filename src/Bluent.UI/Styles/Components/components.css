@@ -1606,148 +1606,162 @@
 .bui-card {
   --bui-card-border-radius: var(--borderRadiusMedium);
   --bui-card-size: 12px;
-  box-shadow: var(--shadow4);
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-direction: column;
   gap: var(--bui-card-size);
   padding: var(--bui-card-size);
   border-radius: var(--bui-card-border-radius);
-  max-width: 100%;
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
   background-color: var(--colorNeutralBackground1);
   color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow4);
   text-decoration: none;
+  transition: background-color var(--durationFast) var(--curveEasyEase), box-shadow var(--durationFast) var(--curveEasyEase), border-color var(--durationFast) var(--curveEasyEase);
 }
-.bui-card:after {
+.bui-card::after {
+  position: absolute;
+  inset: 0;
   border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--bui-card-border-radius);
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
   content: "";
   pointer-events: none;
 }
-.bui-card.active {
+.bui-card.active:not([aria-disabled=true]) {
   cursor: pointer;
 }
-.bui-card.active:hover {
+.bui-card.active:not([aria-disabled=true]):hover {
   box-shadow: var(--shadow8);
   background-color: var(--colorNeutralBackground1Hover);
 }
-.bui-card.active:hover:active {
+.bui-card.active:not([aria-disabled=true]):active {
   background-color: var(--colorNeutralBackground1Pressed);
+}
+.bui-card:focus-visible {
+  outline: 2px solid var(--bui-button-focus-ring-color, var(--colorBrandBackground));
+  outline-offset: 2px;
+  z-index: 1;
+}
+.bui-card[aria-disabled=true] {
+  cursor: not-allowed;
+}
+.bui-card.disabled, .bui-card[aria-disabled=true] {
+  box-shadow: none;
 }
 .bui-card > .card-header {
   --bui-card-header-gap: 12px;
+  display: flex;
+  min-inline-size: 0;
   flex-shrink: 0;
   grid-auto-columns: min-content 1fr min-content;
-  display: flex;
   align-items: center;
   color: var(--colorNeutralForeground1);
 }
 .bui-card > .card-header > .image {
+  opacity: 1;
+  pointer-events: auto;
+  flex: 0 0 auto;
   margin-inline-end: var(--bui-card-header-gap);
-  display: inline-flex;
   color: var(--colorNeutralForeground1);
 }
 .bui-card > .card-header > .header-text {
   display: flex;
-  flex-direction: column;
+  min-inline-size: 0;
   flex: 1 1 auto;
+  flex-direction: column;
   justify-content: center;
 }
 .bui-card > .card-header > .header-text > .header {
-  color: var(--colorNeutralForeground1);
-  text-align: start;
   display: inline;
-  line-height: var(--lineHeightBase300);
-  font-weight: var(--fontWeightSemibold);
-  font-size: var(--fontSizeBase300);
-  font-family: var(--fontFamilyBase);
-  white-space: nowrap;
   overflow: hidden;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .bui-card > .card-header > .header-text > .description {
   display: flex;
-  color: var(--colorNeutralForeground3);
-  text-overflow: clip;
   overflow: visible;
-  white-space: normal;
-  text-align: start;
-  font-size: var(--fontSizeBase200);
-  line-height: var(--lineHeightBase200);
-  font-weight: var(--fontWeightRegular);
+  color: var(--colorNeutralForeground3);
   font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+  text-align: start;
+  text-overflow: clip;
+  white-space: normal;
 }
 .bui-card > .card-header > .action {
+  flex: 0 0 auto;
   margin-inline-start: var(--bui-card-header-gap);
 }
 .bui-card > .card-preview {
-  margin-right: calc(var(--bui-card-size) * -1);
-  margin-left: calc(var(--bui-card-size) * -1);
   position: relative;
+  min-inline-size: 0;
+  margin-inline: calc(var(--bui-card-size) * -1);
 }
 .bui-card > .card-preview > .logo {
   position: absolute;
-  height: 32px;
-  width: 32px;
-  left: 12px;
-  bottom: 12px;
+  inset-inline-start: 12px;
+  inset-block-end: 12px;
+  inline-size: 32px;
+  block-size: 32px;
 }
 .bui-card > .card-preview:first-child {
-  margin-top: calc(var(--bui-card-size) * -1);
+  margin-block-start: calc(var(--bui-card-size) * -1);
 }
 .bui-card > .card-footer {
-  flex-shrink: 0;
-  gap: 12px;
   display: flex;
+  min-inline-size: 0;
+  flex-shrink: 0;
   flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .bui-card > .card-content {
-  margin: 0px;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 .bui-card > .card-floating-action {
-  z-index: 1;
-  right: 4px;
-  top: 4px;
   position: absolute;
+  z-index: 1;
+  inset-inline-end: 4px;
+  inset-block-start: 4px;
 }
 .bui-card > .bui-action-card-group {
-  margin: 0 calc(-1 * var(--bui-card-size)) calc(-1 * var(--bui-card-size)) calc(-1 * var(--bui-card-size));
-  border-left: 0;
-  border-right: 0;
+  margin: 0 calc(-1 * var(--bui-card-size)) calc(-1 * var(--bui-card-size));
+  border-inline: 0;
   box-shadow: none;
 }
 .bui-card > .bui-action-card-group:not(:first-child) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
 }
 .bui-card > .bui-action-card-group:not(:last-child) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
 }
 .bui-card.horizontal {
   flex-direction: row;
 }
 .bui-card.horizontal > .card-header {
-  flex-grow: 1;
-  flex-shrink: 0;
-  flex: 1;
+  flex: 1 1 auto;
 }
 .bui-card.horizontal > .card-preview {
-  margin-top: calc(var(--bui-card-size) * -1);
-  margin-bottom: calc(var(--bui-card-size) * -1);
-  margin-right: unset;
-  margin-left: unset;
-  margin-inline-start: calc(var(--bui-card-size) * -1);
-  height: 64px;
-  width: 64px;
+  flex: 0 0 64px;
+  inline-size: 64px;
+  block-size: 64px;
+  margin-block: calc(var(--bui-card-size) * -1);
+  margin-inline: calc(var(--bui-card-size) * -1) 0;
 }
 .bui-card.small {
   --bui-card-border-radius: var(--borderRadiusSmall);
@@ -1761,44 +1775,71 @@
   background-color: var(--colorNeutralBackground2);
 }
 .bui-card.outline {
-  box-shadow: none;
   background-color: var(--colorTransparentBackground);
+  box-shadow: none;
 }
-.bui-card.outline:after {
+.bui-card.outline::after {
   border-color: var(--colorNeutralStroke1);
 }
-.bui-card.outline.active:hover {
+.bui-card.outline.active:not([aria-disabled=true]):hover {
   background-color: var(--colorTransparentBackgroundHover);
-  box-shadow: none;
 }
-.bui-card.outline.active:hover:active {
+.bui-card.outline.active:not([aria-disabled=true]):active {
   background-color: var(--colorTransparentBackgroundPressed);
 }
 .bui-card.subtle {
-  box-shadow: none;
   background-color: var(--colorSubtleBackground);
-}
-.bui-card.subtle.active:hover {
-  background-color: var(--colorSubtleBackgroundHover);
   box-shadow: none;
 }
-.bui-card.subtle.active:hover:active {
+.bui-card.subtle.active:not([aria-disabled=true]):hover {
+  background-color: var(--colorSubtleBackgroundHover);
+}
+.bui-card.subtle.active:not([aria-disabled=true]):active {
   background-color: var(--colorSubtleBackgroundPressed);
 }
 .bui-card.selected {
   background-color: var(--colorNeutralBackground1Selected);
 }
-.bui-card.selected:after {
+.bui-card.selected::after {
   border-color: var(--colorNeutralStroke1Selected);
 }
 
-/* Show when hovering row (desktop with mouse) */
 @media (hover: hover) and (pointer: fine) {
   .bui-card > .card-header.contextual-action > .action {
-    display: none;
+    opacity: 0;
+    pointer-events: none;
   }
-  .bui-card:hover > .card-header.contextual-action > .action {
-    display: inline-flex;
+  .bui-card:hover > .card-header.contextual-action > .action,
+  .bui-card:focus-within > .card-header.contextual-action > .action {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+[data-bui-theme=dark] .bui-card:focus-visible {
+  outline-color: var(--bui-button-focus-ring-color, var(--colorBrandForeground2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-card {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .bui-card {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .bui-card::after {
+    border-color: CanvasText;
+  }
+  .bui-card:focus-visible {
+    outline-color: Highlight;
+  }
+  .bui-card[aria-disabled=true], .bui-card.disabled {
+    border-color: GrayText;
+    color: GrayText;
   }
 }
 .bui-checkbox {
