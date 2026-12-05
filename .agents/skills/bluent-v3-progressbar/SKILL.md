@@ -1,6 +1,6 @@
 # Bluent v3 ProgressBar — #449 task handoff
 
-> **AI design review accepted · implementation and validation complete · awaiting acceptance/merge into bluent-v3.** Use only with Issue #449 and branch v3/issue-449-progressbar targeting bluent-v3. PR #587 is open, non-draft, mergeable and clean against the latest base. Exact-head hosted CI on 3262b4c0502d37a0c39667f0c4031f6b1618183f passed all 13 workflows and 56/56 check runs (54/54 workflow jobs). Project #5 Status is Review. This is unreleased v3 work; the 2.x ProgressBar reference remains authoritative for released packages.
+> **Completed · squash-merged into bluent-v3 · unreleased v3.** Issue [#449](https://github.com/vrassouli/Bluent/issues/449) is closed; PR [#587](https://github.com/vrassouli/Bluent/pull/587) was squash-merged as b946a66c422f557b09ecc751cdb6dc0bfcb23d78. GitHub Project #5 Status is Done. Exact final task head cc33c5bafa2c618ffc56f00e9451c978e035cac3 passed 13/13 workflows and 56/56 hosted check runs. The existing 2.x ProgressBar reference remains authoritative for released packages.
 
 ## Sources of truth
 
@@ -38,8 +38,8 @@ Direct parameters: Value (float, 0), Message (string?, null), Icon (IconDefiniti
     python scripts/quality/check_v3_skill_contract.py
     python scripts/quality/check_markdown_links.py
 
-Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 443/443; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. The current exact head 3262b4c0502d37a0c39667f0c4031f6b1618183f includes the shared-asset CI fix and the latest bluent-v3 synchronization. Hosted CI completed 13/13 workflows and 56/56 check runs (54/54 workflow jobs), all successful with no failures or pending checks. Local full-solution verification is 443/443 tests and 0 warnings/errors; the post-sync browser matrix is 48/48. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed. Browser-emulated forced-colors is not native OS contrast; no spoken AT acceptance is claimed.
+Current local result: focused tests 17/17; full Release solution build 0 warnings/errors; full solution tests 443/443; Chrome/Edge × WebAssembly/production-published InteractiveServer 48/48 (12 per cell), with JSON/PNG evidence in docs/v3/quality/evidence/issue-449/; Sass compilation/bundling completed with repository/dependency deprecation notices. The shared-asset CI fix is in commit 3262b4c0502d37a0c39667f0c4031f6b1618183f. Exact final PR head cc33c5bafa2c618ffc56f00e9451c978e035cac3 passed all 13 workflows and 56/56 check runs, with no failures or pending checks. PR #587 is merged into bluent-v3 as b946a66c422f557b09ecc751cdb6dc0bfcb23d78; Issue #449 is closed and Project #5 Status is Done. Browser-emulated Forced Colors is not native Windows Contrast Themes; spoken Narrator/NVDA/VoiceOver acceptance, pixel-diff certification and independent human design sign-off are not claimed.
 
 ## Workflow boundary
 
-Stay on v3/issue-449-progressbar; PR base bluent-v3. Do not merge to Dev/main/stable, alter 2.x docs/packages, publish NuGet or deploy. Project #5 Status is Review after the design and evidence gate. Do not mark #449 Done before PR #587 is accepted and merged into bluent-v3. Do not broaden the one-issue exception under #552.
+The task is merged into bluent-v3 and Issue #449 is closed as completed; Project #5 Status is Done. Do not merge this v3 work to Dev/main/stable, alter released 2.x packages, publish NuGet or deploy. The work remains part of the unreleased v3 line. Do not broaden the one-issue exception under #552.
