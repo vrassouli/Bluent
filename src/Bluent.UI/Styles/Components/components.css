@@ -6154,11 +6154,14 @@ button.bui-tag:disabled {
 .bui-tooltip {
   z-index: var(--zIndexTooltip);
   width: max-content;
+  max-width: min(240px, 100vw - 16px);
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: auto;
   position: absolute;
   top: 0;
   left: 0;
-  background-color: var(--colorNeutralBackground1);
-  color: var(--colorNeutralForeground1);
   padding: var(--spacingVerticalS) var(--spacingHorizontalS);
   box-shadow: var(--shadow16);
   border-radius: var(--borderRadiusMedium);
@@ -6171,7 +6174,7 @@ button.bui-tag:disabled {
   transition-timing-function: var(--curveDecelerateMid);
   opacity: 0;
 }
-.bui-tooltip.right, .bui-tooltip.right-start, .bui-tooltipright-end {
+.bui-tooltip.right, .bui-tooltip.right-start, .bui-tooltip.right-end {
   transform: translateX(-10px);
 }
 .bui-tooltip.left, .bui-tooltip.left-start, .bui-tooltip.left-end {
@@ -6189,10 +6192,28 @@ button.bui-tag:disabled {
 }
 .bui-tooltip > .arrow {
   position: absolute;
-  background-color: var(--colorNeutralBackground1);
+  background-color: inherit;
   width: 8px;
   height: 8px;
   transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-tooltip {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}
+@media (forced-colors: active) {
+  .bui-tooltip {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .bui-tooltip > .arrow {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+  }
 }
 
 .bui-tree {

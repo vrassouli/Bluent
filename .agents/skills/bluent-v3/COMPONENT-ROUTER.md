@@ -1,4 +1,4 @@
-# Version-aware component lookup for Bluent v3
+﻿# Version-aware component lookup for Bluent v3
 
 > **Not a v3 API reference and not released.** This is a routing contract; the existence of a component in the current inventory does not mean its v3 rewrite has been completed.
 
@@ -67,3 +67,12 @@ Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 on
 
 
 **Stack example:** #455 is complete and closed; [PR #595](https://github.com/vrassouli/Bluent/pull/595) merged `v3/issue-455-stack` into `bluent-v3` at `7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7`. The task branch was deleted after merge; this remains unreleased v3 development work. Use the [Stack task Skill](../bluent-v3-stack/SKILL.md), [canonical v3 component record](../../../docs/v3/components/stack.md) and [design/API contract](../../../docs/v3/design/STACK-DESIGN-AND-API-CONTRACT.md). It preserves the existing horizontal/vertical flex API and adds nullable `HorizontalGap` / `VerticalGap` CSS values; null gaps leave consumer CSS in control. The three owned Penpot page 75 boards are DESIGN APPROVED · AI REVIEW under delegated task-level review; focused HtmlRenderer tests pass 11/11, including culture-invariant CSS values and conditional Tooltip focusability. The existing [2.x Stack reference](../../../docs/components/stack.md) remains authoritative for released packages. Do not imply stable v3 availability; the v3 integration merge is not a stable NuGet release.
+
+## Tooltip — Bluent v3
+
+- v3 task Skill: [Tooltip #456](../bluent-v3-tooltip/SKILL.md)
+- Canonical v3 component record: [Tooltip](../../../docs/v3/components/tooltip.md)
+- Design/API contract: [Tooltip design](../../../docs/v3/design/TOOLTIP-DESIGN-AND-API-CONTRACT.md)
+- Issue: [#456](https://github.com/vrassouli/Bluent/issues/456)
+- Tooltip is an inherited, non-interactive capability on BluentUiComponentBase, not a standalone Tooltip component. It retains Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance and DisplayTooltipArrow. For links/actions/interactive descendants, route to Popover.
+- Released 2.x consumers continue to use [the existing Tooltip reference](../../../docs/components/tooltip.md). The v3 task branch is unreleased and targets bluent-v3 only.

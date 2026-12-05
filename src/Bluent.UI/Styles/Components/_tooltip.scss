@@ -1,11 +1,14 @@
-﻿.bui-tooltip {
+.bui-tooltip {
   z-index: var(--zIndexTooltip);
   width: max-content;
+  max-width: min(240px, calc(100vw - 16px));
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: auto;
   position: absolute;
   top: 0;
   left: 0;
-  background-color: var(--colorNeutralBackground1);
-  color: var(--colorNeutralForeground1);
   padding: var(--spacingVerticalS) var(--spacingHorizontalS);
   box-shadow: var(--shadow16);
   border-radius: var(--borderRadiusMedium);
@@ -18,7 +21,7 @@
   transition-timing-function: var(--curveDecelerateMid);
   opacity: 0;
 
-  &.right, &.right-start, &right-end {
+  &.right, &.right-start, &.right-end {
     transform: translateX(-10px);
   }
 
@@ -41,9 +44,26 @@
 
   > .arrow {
     position: absolute;
-    background-color: var(--colorNeutralBackground1);
+    background-color: inherit;
     width: 8px;
     height: 8px;
     transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+
+    > .arrow {
+      background-color: Canvas;
+      outline: 1px solid CanvasText;
+    }
   }
 }
