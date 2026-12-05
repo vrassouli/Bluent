@@ -104,7 +104,10 @@ export class Popover {
         }
         event.preventDefault();
         event.stopPropagation();
-        this.hideSurface(current, current.isTooltip !== true);
+        if (current.isTooltip)
+            this.hideSurface(current);
+        else
+            this.hideSurface(current, true);
     };
 
     constructor(dotNetRef: any) {
