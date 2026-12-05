@@ -1,0 +1,141 @@
+{
+  "issue": 449,
+  "capturedAt": "2026-12-05T08:54:41.277Z",
+  "browser": "Edge",
+  "mode": "WebAssembly",
+  "route": "/components/progress-bars",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "determinate role/range/value",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "progressbar",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "label": "Uploading project files",
+        "id": "f270501bf-message",
+        "lid": "f270501bf-message",
+        "tab": null,
+        "live": null,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "visible message names a non-interactive progressbar",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "progressbar",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "label": "Uploading project files",
+        "id": "f270501bf-message",
+        "lid": "f270501bf-message",
+        "tab": null,
+        "live": null,
+        "tabs": 0
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes named progress value",
+      "pass": true,
+      "detail": [
+        {
+          "role": "progressbar",
+          "name": "Uploading project files",
+          "value": 42
+        }
+      ]
+    },
+    {
+      "name": "message-less progress accepts consumer aria-label",
+      "pass": true,
+      "detail": {
+        "label": "Data migration progress",
+        "found": true
+      }
+    },
+    {
+      "name": "semantic colors and large size represented",
+      "pass": true,
+      "detail": {
+        "success": true,
+        "warning": true,
+        "error": true,
+        "large": true
+      }
+    },
+    {
+      "name": "interactive value, color and size controls update",
+      "pass": true,
+      "detail": {
+        "value": 76,
+        "color": "Success",
+        "size": "Large"
+      }
+    },
+    {
+      "name": "indeterminate omits value and percentage width",
+      "pass": true,
+      "detail": {
+        "now": null,
+        "style": null,
+        "label": "f270501bf-message"
+      }
+    },
+    {
+      "name": "RTL reverses indeterminate travel",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "dir": "rtl",
+        "name": "marquee-rtl"
+      }
+    },
+    {
+      "name": "reduced-motion limits indeterminate movement to one cycle",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "name": "progressbar-reduced-once-ltr",
+        "iterations": "1",
+        "duration": "1.2s",
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "forced-colors renders system fill and track boundary",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "adjust": "none",
+        "fill": "rgb(18, 103, 180)",
+        "track": "rgb(0, 0, 0)",
+        "outline": "solid",
+        "outlineWidth": "1px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "320px layout has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "doc": 320,
+        "body": 320
+      }
+    },
+    {
+      "name": "no unexpected runtime, console or network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "note": "Browser-emulated forced-colors is not native Windows Contrast Themes; no spoken screen-reader output is claimed."
+}

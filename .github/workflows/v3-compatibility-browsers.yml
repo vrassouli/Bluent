@@ -163,7 +163,31 @@ jobs:
           dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Debug --no-restore -warnaserror
-          exit $LASTEXITCODE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # The SSR project build runs BundlerMinifier for Bluent.UI after the
+          # first WASM build. Rebuild WASM last so its static assets and service-worker
+          # integrity manifest reflect the final shared CSS/JS bundles.
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $manifestPath = 'src/Bluent.UI.Demo/obj/Debug/net10.0/service-worker/service-worker-assets.js.build'
+          if (-not (Test-Path $manifestPath)) { throw "Missing WebAssembly service-worker asset manifest: $manifestPath" }
+          $manifestText = Get-Content $manifestPath -Raw
+          $jsonStart = $manifestText.IndexOf('{')
+          $jsonEnd = $manifestText.LastIndexOf('}')
+          if ($jsonStart -lt 0 -or $jsonEnd -le $jsonStart) { throw 'WebAssembly service-worker asset manifest is not valid JSON.' }
+          $assetManifest = $manifestText.Substring($jsonStart, $jsonEnd - $jsonStart + 1) | ConvertFrom-Json
+          $cssAsset = $assetManifest.assets | Where-Object { $_.url -eq '_content/Bluent.UI/bluent.ui.components.min.css' } | Select-Object -First 1
+          if (-not $cssAsset) { throw 'WebAssembly service-worker manifest does not contain Bluent component CSS.' }
+          $cssBytes = [IO.File]::ReadAllBytes('src/Bluent.UI/wwwroot/bluent.ui.components.min.css')
+          $sha256 = [Security.Cryptography.SHA256]::Create()
+          try { $expectedCssHash = 'sha256-' + [Convert]::ToBase64String($sha256.ComputeHash($cssBytes)) }
+          finally { $sha256.Dispose() }
+          if ($cssAsset.hash -ne $expectedCssHash) {
+            throw "WebAssembly static CSS manifest is stale. Manifest=$($cssAsset.hash); actual=$expectedCssHash"
+          }
+          Write-Host "WebAssembly CSS integrity verified: $expectedCssHash"
       - name: Select installed browser
         shell: pwsh
         run: |

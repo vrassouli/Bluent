@@ -1,6 +1,5 @@
-﻿.bui-progress-bar {
+.bui-progress-bar {
     display: block;
-
     > .progress {
         height: 2px;
         background-color: var(--colorNeutralBackground6);
@@ -8,17 +7,14 @@
         overflow: hidden;
         width: 100%;
         border-radius: var(--borderRadiusMedium);
-
         > .bar {
             background-color: var(--colorCompoundBrandBackground);
-            transition-timing-function: ease;
-            transition-duration: 0.3s;
-            transition-property: width;
+            transition: width 0.3s ease;
             border-radius: inherit;
             height: 100%;
+            margin-inline-end: auto;
         }
     }
-
     > .message-bar {
         display: flex;
         align-items: center;
@@ -28,78 +24,69 @@
         font-size: var(--fontSizeBase200);
         font-weight: var(--fontWeightRegular);
         line-height: var(--lineHeightBase200);
+        > .message { min-width: 0; overflow-wrap: anywhere; }
     }
-
     &.success {
-        > .progress {
-            > .bar {
-                background-color: var(--colorPaletteGreenBackground3);
-            }
-        }
-
-        > .message-bar {
-            > .icon {
-                color: var(--colorPaletteGreenForeground1);
-            }
-        }
+        > .progress > .bar { background-color: var(--colorPaletteGreenBackground3); }
+        > .message-bar > .icon { color: var(--colorPaletteGreenForeground1); }
     }
-
     &.warning {
-        > .progress {
-            > .bar {
-                background-color: var(--colorPaletteDarkOrangeBackground3);
-            }
-        }
-
-        > .message-bar {
-            > .icon {
-                color: var(--colorPaletteDarkOrangeForeground1);
-            }
-        }
+        > .progress > .bar { background-color: var(--colorPaletteDarkOrangeBackground3); }
+        > .message-bar > .icon { color: var(--colorPaletteDarkOrangeForeground1); }
     }
-
     &.error {
-        > .progress {
-            > .bar {
-                background-color: var(--colorPaletteRedBackground3);
-            }
-        }
-
-        > .message-bar {
-            color: var(--colorPaletteRedForeground1);
+        > .progress > .bar { background-color: var(--colorPaletteRedBackground3); }
+        > .message-bar { color: var(--colorPaletteRedForeground1); }
+    }
+    &.indeterminate > .progress > .bar {
+        background-color: var(--colorCompoundBrandBackground);
+        animation: marquee-ltr 3s linear infinite;
+        background-image: linear-gradient(to right, var(--colorNeutralBackground6) 0%, var(--colorTransparentBackground) 50%, var(--colorNeutralBackground6) 100%);
+        max-width: 33%;
+        position: relative;
+    }
+    &.large > .progress { height: 4px; }
+}
+.rtl, [dir="rtl"] {
+    .bui-progress-bar.indeterminate > .progress > .bar { animation-name: marquee-rtl; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bui-progress-bar {
+        > .progress > .bar { transition: none; }
+        &.indeterminate > .progress > .bar {
+            animation-duration: 1.2s;
+            animation-iteration-count: 1;
+            animation-fill-mode: forwards;
+            animation-name: progressbar-reduced-once-ltr;
         }
     }
-
-    &.indeterminate {
-        > .progress {
-            > .bar {
-                background-color: var(--colorCompoundBrandBackground);
-                animation-iteration-count: infinite;
-                animation-timing-function: linear;
-                animation-duration: 3s;
-                animation-name: marquee-ltr;
-                background-image: linear-gradient(to right, var(--colorNeutralBackground6) 0%, var(--colorTransparentBackground) 50%, var(--colorNeutralBackground6) 100%);
-                max-width: 33%;
-                position: relative;
-            }
-        }
-    }
-
-    &.large {
-        > .progress {
-            height: 4px;
-        }
+    .rtl, [dir="rtl"] {
+        .bui-progress-bar.indeterminate > .progress > .bar { animation-name: progressbar-reduced-once-rtl; }
     }
 }
-
-.rtl, [dir="rtl"] {
+@keyframes progressbar-reduced-once-ltr {
+    from { left: 0; }
+    to { left: 67%; }
+}
+@keyframes progressbar-reduced-once-rtl {
+    from { right: 0; }
+    to { right: 67%; }
+}
+@media (forced-colors: active) {
     .bui-progress-bar {
-        &.indeterminate {
-            > .progress {
-                > .bar {
-                    animation-name: marquee-rtl;
-                }
+        > .progress {
+            background-color: Canvas;
+            outline: 1px solid CanvasText;
+            outline-offset: -1px;
+            > .bar {
+                background-color: Highlight;
+                background-image: none;
+                forced-color-adjust: none;
             }
+        }
+        > .message-bar {
+            color: CanvasText;
+            > .icon { color: CanvasText; }
         }
     }
 }
