@@ -27,7 +27,7 @@ The Starter plan already had its three-page limit. No existing page was removed,
 
 The editable Card surface specimen component is node `161:10` within the anatomy board.
 
-The Figma file did not expose Segoe UI in the available font list, although the product CSS uses Segoe UI as its primary font. Editable board labels therefore use Roboto as a temporary preview fallback. This is explicitly called out on the visual board and is **not typography approval** or a pixel-parity claim. The boards remain design drafts until browser visual parity and typography are reviewed.
+The Figma file did not expose Segoe UI in the available font list, although the product CSS uses Segoe UI as its primary font. Editable board labels therefore use Roboto as a temporary preview fallback. This is explicitly called out on the visual board and is **not typography approval** or a pixel-parity claim. On 2026-12-05, the three boards received a delegated technical design review for the source-derived API, component anatomy, four root interaction models, appearance/size/orientation matrix, keyboard/focus and disabled contracts, composition boundaries, RTL and 320px responsive constraints. They are labeled **AI REVIEWED · V3 PROPOSAL**; the typography and pixel-diff limits remain open. This review is not an independent human sign-off.
 
 ## Source audit
 
@@ -88,6 +88,6 @@ Upstream reference: [Fluent 2 Card usage](https://fluent2.microsoft.design/compo
 
 ## Acceptance boundary
 
-The three editable boards were created and inspected for frame integrity and legibility. They remain draft artifacts: this is not separate human design sign-off or pixel-diff certification.
+The three editable boards were inspected for frame integrity and legibility and received delegated technical review on 2026-12-05; their canvas labels now read **AI REVIEWED · V3 PROPOSAL**. This acceptance is limited to the API, semantics, interaction states, composition, variant matrix, keyboard/focus, disabled behavior, RTL and responsive contract. It is not separate human design sign-off, typography approval or pixel-diff certification.
 
 Current local engineering evidence is documented in [the canonical Card reference](../components/card.md): the Chrome/Edge × WebAssembly/production InteractiveServer matrix passes 96/96 assertions, including 320px, RTL, accessibility-tree, keyboard, reduced-motion and browser-emulated forced-colors checks. These are behavior/layout captures, not a screenshot pixel-diff baseline or independent visual approval. Native Windows Contrast Themes, spoken assistive technology and independent human design sign-off remain unverified; browser emulation must not be presented as native OS/AT certification.
