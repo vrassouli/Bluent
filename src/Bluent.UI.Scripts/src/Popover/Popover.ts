@@ -1,4 +1,4 @@
-import { flip, shift, offset, arrow, size, computePosition, autoUpdate, type Middleware } from '@floating-ui/dom';
+﻿import { flip, shift, offset, arrow, size, computePosition, autoUpdate, type Middleware } from '@floating-ui/dom';
 import { PopoverSettings } from './PopoverSettings';
 export class Popover {
     private _dotNetRef: any;
@@ -64,6 +64,9 @@ export class Popover {
         }
     }
 
+    private readonly _tooltipDescriptions = new Map<string, { trigger: HTMLElement; original: string | null }>();
+    private readonly _tooltipSurfaceHandlers = new Map<string, { surface: HTMLElement; enter: EventListener; leave: EventListener }>();
+    private readonly _pendingTooltipHides = new Map<string, number>();
     private readonly _menuTypeahead = new Map<HTMLElement, { value: string; timer: number }>();
     private readonly _documentClickHandlers = new Map<string, EventListener>();
     // Label Info uses the shared Popover owner to dismiss when focus leaves its surface.
@@ -101,7 +104,10 @@ export class Popover {
         }
         event.preventDefault();
         event.stopPropagation();
-        this.hideSurface(current, true);
+        if (current.isTooltip)
+            this.hideSurface(current);
+        else
+            this.hideSurface(current, true);
     };
 
     constructor(dotNetRef: any) {
@@ -113,6 +119,9 @@ export class Popover {
             return;
         // Rebinding must not accumulate handlers on the same trigger across
         // Blazor redraws or reuse of an existing ID.
+        this.cancelTooltipHide(settings.triggerId);
+        this.unbindTooltipSurface(settings.triggerId);
+        this.updateTooltipDescription(settings.triggerId, false);
         this.unbindTrigger(settings.triggerId);
         const trigger = this.getTrigger(settings);
         const handlers: Array<{ target: Element; event: string; listener: EventListener }> = [];
@@ -126,6 +135,7 @@ export class Popover {
                         // a menu after its command has already closed it.
                         if (trigger.getAttribute('aria-haspopup') === 'menu' && event.type === 'click')
                             return;
+                        this.cancelTooltipHide(settings.triggerId);
                         const surface = <HTMLElement>this.getSurface(settings);
                         if (surface) {
                             void this.showSurface(settings);
@@ -145,7 +155,12 @@ export class Popover {
 
             if (settings.hideEvents) {
                 settings.hideEvents.forEach((hideEvent) => {
-                    const listener: EventListener = () => this.hideSurface(settings);
+                    const listener: EventListener = () => {
+                        if (settings.isTooltip && hideEvent === 'mouseleave')
+                            this.scheduleTooltipHide(settings);
+                        else
+                            this.hideSurface(settings);
+                    };
                     trigger.addEventListener(hideEvent, listener);
                     handlers.push({ target: trigger, event: hideEvent, listener });
                 });
@@ -160,6 +175,7 @@ export class Popover {
             target.removeEventListener(event, listener);
         this._triggerHandlers.delete(triggerId);
         this.unbindFocusLeave(triggerId);
+        this.updateTooltipDescription(triggerId, false);
         const managed = this._managedTriggerAria.get(triggerId);
         if (managed) {
             if (managed.expanded && ['true', 'false'].includes(
@@ -216,6 +232,74 @@ export class Popover {
         this._focusLeaveHandlers.delete(triggerId);
     }
 
+    private updateTooltipDescription(triggerId: string, visible: boolean): void {
+        const trigger = document.getElementById(triggerId) as HTMLElement | null;
+        if (visible) {
+            if (!trigger) return;
+            const existing = this._tooltipDescriptions.get(triggerId);
+            if (existing && existing.trigger !== trigger) this.updateTooltipDescription(triggerId, false);
+            if (!this._tooltipDescriptions.has(triggerId))
+                this._tooltipDescriptions.set(triggerId, { trigger, original: trigger.getAttribute('aria-describedby') });
+            const tokens = (trigger.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+            const surfaceId = triggerId + '_surface';
+            if (!tokens.includes(surfaceId)) tokens.push(surfaceId);
+            trigger.setAttribute('aria-describedby', tokens.join(' '));
+            return;
+        }
+        const entry = this._tooltipDescriptions.get(triggerId);
+        if (!entry) return;
+        const surfaceId = triggerId + '_surface';
+        const tokens = (entry.trigger.getAttribute('aria-describedby') || '').split(/\s+/).filter(token => token && token !== surfaceId);
+        const originalTokens = (entry.original || '').split(/\s+/).filter(Boolean);
+        for (const token of originalTokens) if (!tokens.includes(token)) tokens.push(token);
+        if (tokens.length > 0) entry.trigger.setAttribute('aria-describedby', tokens.join(' '));
+        else entry.trigger.removeAttribute('aria-describedby');
+        this._tooltipDescriptions.delete(triggerId);
+    }
+
+    private cancelTooltipHide(triggerId: string): void {
+        const timer = this._pendingTooltipHides.get(triggerId);
+        if (timer !== undefined) {
+            window.clearTimeout(timer);
+            this._pendingTooltipHides.delete(triggerId);
+        }
+    }
+
+    private scheduleTooltipHide(settings: PopoverSettings): void {
+        this.cancelTooltipHide(settings.triggerId);
+        const timer = window.setTimeout(() => {
+            this._pendingTooltipHides.delete(settings.triggerId);
+            if (this._disposed) return;
+            const trigger = this.getTrigger(settings) as HTMLElement | null;
+            const surface = this.getSurface(settings) as HTMLElement | null;
+            if (trigger?.matches(':hover') || document.activeElement === trigger || surface?.matches(':hover')) return;
+            this.hideSurface(settings);
+        }, 120);
+        this._pendingTooltipHides.set(settings.triggerId, timer);
+    }
+
+    private bindTooltipSurface(settings: PopoverSettings, surface: HTMLElement): void {
+        if (!settings.isTooltip) return;
+        const existing = this._tooltipSurfaceHandlers.get(settings.triggerId);
+        if (existing?.surface === surface) return;
+        this.unbindTooltipSurface(settings.triggerId);
+        const enter: EventListener = () => this.cancelTooltipHide(settings.triggerId);
+        const leave: EventListener = () => this.scheduleTooltipHide(settings);
+        surface.addEventListener('mouseenter', enter);
+        surface.addEventListener('mouseleave', leave);
+        this._tooltipSurfaceHandlers.set(settings.triggerId, { surface, enter, leave });
+    }
+
+    private unbindTooltipSurface(triggerId: string): void {
+        const handlers = this._tooltipSurfaceHandlers.get(triggerId);
+        if (handlers) {
+            handlers.surface.removeEventListener('mouseenter', handlers.enter);
+            handlers.surface.removeEventListener('mouseleave', handlers.leave);
+            this._tooltipSurfaceHandlers.delete(triggerId);
+        }
+        this.cancelTooltipHide(triggerId);
+    }
+
     private focusLabelInfoSurface(settings: PopoverSettings): void {
         if (!this.isLabelInfoTrigger(this.getTrigger(settings)))
             return;
@@ -242,6 +326,8 @@ export class Popover {
         if (this._openSurfaces.length === 0)
             document.removeEventListener('keydown', this._onDocumentKeyDown);
         this.cancelPendingHide(triggerId);
+        this.unbindTooltipSurface(triggerId);
+        this.updateTooltipDescription(triggerId, false);
         this.unbindOutsideClick(triggerId);
         this.unbindFocusLeave(triggerId);
         const surface = document.getElementById(triggerId + '_surface');
@@ -257,6 +343,10 @@ export class Popover {
         this._disposed = true;
         for (const id of Array.from(this._triggerHandlers.keys()))
             this.unbindTrigger(id);
+        for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
+            this.unbindTooltipSurface(id);
+        this._pendingTooltipHides.forEach(timer => window.clearTimeout(timer));
+        this._pendingTooltipHides.clear();
         for (const id of Array.from(this._documentClickHandlers.keys()))
             this.unbindOutsideClick(id);
         for (const id of Array.from(this._focusLeaveHandlers.keys()))
@@ -279,7 +369,8 @@ export class Popover {
     public async showSurface(settings: PopoverSettings) {
         if (this._disposed)
             return;
-        // A previous closing animation must never hide a reopened surface.
+        // A closing animation or pointer-leave timer must never hide a reopened surface.
+        this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
         let surface = <HTMLElement>this.getSurface(settings);
 
@@ -299,6 +390,10 @@ export class Popover {
             this.setSurfaceWidth(trigger, surface);
         }
         surface.classList.remove('hidden');
+        if (settings.isTooltip) {
+            this.updateTooltipDescription(settings.triggerId, true);
+            this.bindTooltipSurface(settings, surface);
+        }
         this.setDisclosureExpanded(settings, true);
 
         this.updatePosition(settings);
@@ -638,6 +733,7 @@ export class Popover {
     }
 
     public hideSurface(settings: PopoverSettings, restoreFocus = false) {
+        if (settings.isTooltip) this.cancelTooltipHide(settings.triggerId);
         const index = this._openSurfaces.findIndex(x => x.triggerId === settings.triggerId);
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
@@ -651,6 +747,10 @@ export class Popover {
 
         const surface = <HTMLElement>this.getSurface(settings);
         if (!surface) {
+            if (settings.isTooltip) {
+                this.updateTooltipDescription(settings.triggerId, false);
+                this.unbindTooltipSurface(settings.triggerId);
+            }
             this.cleanupGeometry(settings.triggerId, true);
             return;
         }
@@ -686,6 +786,10 @@ export class Popover {
     }
 
     private doHideSurface(settings: PopoverSettings, surface: HTMLElement) {
+        if (settings.isTooltip) {
+            this.updateTooltipDescription(settings.triggerId, false);
+            this.unbindTooltipSurface(settings.triggerId);
+        }
         surface?.classList.add('hidden');
         this._dotNetRef.invokeMethodAsync('HideSurface', settings);
 

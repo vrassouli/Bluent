@@ -29,6 +29,10 @@ public record PopoverSettings
     public int Offset { get; set; } = 6;
     public int Padding { get; set; } = 5;
     public bool SameWidth { get; set; }
+
+    [JsonInclude]
+    internal bool IsTooltip { get; set; }
+
     /// <summary>Only the opted-in v3 button trigger receives authoritative JS visibility callbacks.</summary>
     public bool AccessibleTriggerState { get; set; }
 }
