@@ -1,124 +1,267 @@
-﻿.bui-action-card {
+.bui-action-card {
   --bui-card-border-radius: var(--borderRadiusMedium);
   --bui-action-card-size: 20px;
-  box-shadow: var(--shadow4);
-  border-radius: var(--bui-card-border-radius);
   position: relative;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  overflow: clip;
+  border-radius: var(--bui-card-border-radius);
   background-color: var(--colorNeutralBackground1);
   color: var(--colorNeutralForeground1);
+  box-shadow: var(--shadow4);
   font-family: var(--fontFamilyBase);
-  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2, Highlight);
+    outline-offset: 2px;
+  }
 
   > .header {
     display: flex;
-    gap: var(--bui-action-card-size);
     align-items: center;
-    padding: var(--bui-action-card-size);
-    border-radius: var(--bui-card-border-radius);
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
 
-    > .icon {
-      font-size: 32px;
-      height: 32px;
-      width: 32px;
-    }
-
-    .expand-icon {
-      transition-property: transform;
-      transition-duration: var(--durationSlower);
-      transition-timing-function: var(--curveDecelerateMid);
-    }
-
-    > .titles {
-      flex: 1;
+    > .header-primary {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      flex: 1 1 auto;
+      align-items: center;
+      gap: var(--bui-action-card-size);
+      min-width: 0;
+      min-height: 64px;
+      padding: 12px;
+      border: 0;
+      border-radius: calc(var(--bui-card-border-radius) - 4px);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      text-decoration: none;
 
-      > .title {
-        color: var(--colorNeutralForeground1);
-        font-weight: var(--fontWeightSemibold);
-        font-size: var(--fontSizeBase300);
-        line-height: var(--lineHeightBase300);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      > .icon {
+        display: inline-flex;
+        flex: 0 0 32px;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        font-size: 32px;
       }
 
-      > .description {
-        color: var(--colorNeutralForeground3);
-        font-weight: var(--fontWeightSemibold);
-        font-size: var(--fontSizeBase200);
-        line-height: var(--lineHeightBase200);
+      > .titles {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 0;
+
+        > .title {
+          overflow: hidden;
+          color: var(--colorNeutralForeground1);
+          font-size: var(--fontSizeBase300);
+          font-weight: var(--fontWeightSemibold);
+          line-height: var(--lineHeightBase300);
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        > .description {
+          color: var(--colorNeutralForeground3);
+          font-size: var(--fontSizeBase200);
+          font-weight: var(--fontWeightRegular);
+          line-height: var(--lineHeightBase200);
+        }
+      }
+
+      > .expand-icon,
+      > .nav-icon {
+        display: inline-flex;
+        flex: 0 0 20px;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+      }
+
+      > .expand-icon {
+        transition: transform var(--durationSlower) var(--curveDecelerateMid);
+      }
+
+      &:is(a, button) {
+        cursor: pointer;
+        transition: background-color var(--durationFaster) var(--curveEasyEase);
+
+        &:hover:not(:disabled) {
+          background-color: var(--colorNeutralBackground1Hover);
+        }
+
+        &:active:not(:disabled) {
+          background-color: var(--colorNeutralBackground1Pressed);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--colorStrokeFocus2, Highlight);
+          outline-offset: 2px;
+        }
+      }
+
+      &:disabled,
+      &.disabled-link {
+        color: var(--colorNeutralForegroundDisabled);
+        cursor: not-allowed;
+      }
+    }
+
+    > .header-action {
+      display: flex;
+      flex: 0 1 auto;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+      gap: 8px;
+      padding-inline: 8px;
+    }
+
+    > .disclosure-trigger {
+      display: inline-flex;
+      flex: 0 0 40px;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border-radius: var(--borderRadiusMedium);
+      background-color: var(--colorNeutralBackground1);
+      color: var(--colorNeutralForeground1);
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background-color: var(--colorNeutralBackground1Hover);
+      }
+
+      &:active:not(:disabled) {
+        background-color: var(--colorNeutralBackground1Pressed);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--colorStrokeFocus2, Highlight);
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        color: var(--colorNeutralForegroundDisabled);
+        cursor: not-allowed;
       }
     }
   }
 
   > .panel {
-    display: none;
+    border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+
+    &[hidden] {
+      display: none !important;
+    }
+
+    > .panel-inner {
+      min-width: 0;
+      padding: var(--bui-action-card-size);
+    }
   }
 
   &:after {
+    position: absolute;
+    inset: 0;
     border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
     border-radius: var(--bui-card-border-radius);
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
     content: "";
     pointer-events: none;
-  }
-
-  &.active {
-    > .header {
-      cursor: pointer;
-
-      &:hover {
-        background-color: var(--colorNeutralBackground1Hover);
-
-        &:active {
-          background-color: var(--colorNeutralBackground1Pressed);
-        }
-      }
-    }
   }
 
   &.expanded {
     box-shadow: var(--shadow8);
 
+    > .header > .header-primary > .expand-icon {
+      transform: rotate(-180deg);
+    }
+
     > .header {
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
-
-      > .expand-icon {
-        transform: rotate(-180deg);
-      }
     }
+  }
 
-    > .panel {
-      border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-      display: block;
+  &.disabled {
+    box-shadow: var(--shadow4);
+  }
+}
+
+.rtl,
+[dir="rtl"] {
+  .bui-action-card {
+    &.expanded > .header > .header-primary > .expand-icon {
+      transform: rotate(180deg);
     }
   }
 }
 
-.rtl, [dir="rtl"] {
-  .bui-action-card {
-    > .header {
-      > .nav-icon {
-        transform: rotate(180deg);
-      }
+@media (max-width: 480px) {
+  .bui-action-card > .header {
+    flex-wrap: wrap;
+    gap: 4px;
+
+    > .header-primary {
+      flex-basis: calc(100% - 48px);
+      padding: 8px;
+      gap: 12px;
     }
 
-    &.expanded {
-      > .header {
-        > .expand-icon {
-          transform: rotate(180deg);
-        }
-      }
+    > .header-action {
+      flex: 1 1 auto;
+      justify-content: flex-start;
+      padding-inline: 8px;
     }
+
+    > .disclosure-trigger {
+      flex-basis: 40px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-action-card .expand-icon,
+  .bui-action-card .header-primary,
+  .bui-action-card .disclosure-trigger {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .bui-action-card,
+  .bui-action-card-group {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .bui-action-card:after {
+    border-color: CanvasText;
+  }
+
+  .bui-action-card > .header > .header-primary:focus-visible,
+  .bui-action-card > .header > .disclosure-trigger:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .bui-action-card > .header > .disclosure-trigger {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .bui-action-card > .panel {
+    border-color: CanvasText;
   }
 }

@@ -73,3 +73,10 @@
 - Add a dedicated /components/file-selects showcase, an expanded Component Lab synthetic-file workflow, English/Persian resources, canonical v3 reference, Fluent composition/API crosswalk, task Skill and migration entry M31.
 - Local evidence: focused renderer/contract tests 21/21; Release library and Demo.Pages builds 0 warnings/errors; Chrome/Edge × WebAssembly/production-published InteractiveServer Component Lab matrix 4/4. The browser probe injects deterministic synthetic files into the real Blazor InputFile event; it does not exercise the native OS picker, spoken AT or consumer upload endpoint security.
 - No stable v3 package, 2.x source/package change, Dev/main merge, NuGet publication or deployment is part of #444.
+
+## 2026-12-05 — ActionCard (#453; in progress, unreleased)
+
+- Rework ActionCard interaction around native primary buttons, native navigation links and an independent disclosure control when actions/links coexist with expanded content; keep HeaderAction outside interactive descendants.
+- Correct IsExpandedChanged to deliver the next Boolean value and retain deferred panel content after first expansion.
+- Add group semantics, tooltip keyboard reachability, disabled-link behavior, focus-visible, reduced-motion and forced-colors styling, a source-backed demo and focused renderer tests.
+- Add four editable Penpot boards labelled AI REVIEWED · DESIGN ACCEPTED under delegated task review, including the source-backed single-size/no-density-variant decision; add canonical v3 component/design records, migration entry M42 and task-specific Skill. Native Windows Contrast Themes on Windows 11 Pro build 28000 / Chrome / production InteractiveServer passed 8/8 checks. Local Chrome/Edge × WebAssembly/Production InteractiveServer probes passed 64/64 assertions, with 20 integrity-checked screenshots. Spoken Narrator/NVDA/VoiceOver, independent human designer signature and pixel-diff certification are not claimed; exact-head hosted CI is pending the synchronized final PR head.

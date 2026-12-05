@@ -1,0 +1,268 @@
+{
+  "issue": 453,
+  "capturedAt": "2026-12-05T13:59:36.381Z",
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/compatibility/action-cards-server",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "tooltip root is a named keyboard-focusable group",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "group",
+        "tab": "0",
+        "label": "f4b6d3018-title",
+        "titleId": "f4b6d3018-title"
+      }
+    },
+    {
+      "name": "controlled disclosure is native button with collapsed ARIA and independent HeaderAction",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "BUTTON",
+        "expanded": "false",
+        "controls": "f387a508d-panel",
+        "panelId": "f387a508d-panel",
+        "hidden": true,
+        "select": true,
+        "outside": true,
+        "trigger": 0
+      }
+    },
+    {
+      "name": "action + expansion renders sibling button and disclosure",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "BUTTON",
+        "disclosure": true,
+        "siblingControls": true
+      }
+    },
+    {
+      "name": "navigation + expansion renders native anchor and sibling disclosure",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "A",
+        "href": "/components/action-cards?#Group",
+        "disclosure": true
+      }
+    },
+    {
+      "name": "disabled action and link expose native unavailable semantics",
+      "pass": true,
+      "detail": {
+        "button": true,
+        "buttonDisabled": true,
+        "linkTag": "SPAN",
+        "role": "link",
+        "aria": "true",
+        "href": null,
+        "tab": "-1"
+      }
+    },
+    {
+      "name": "ActionCardGroup is labelled and keeps three independent cards",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "role": "group",
+        "label": "Workspace settings",
+        "count": 3
+      }
+    },
+    {
+      "name": "native action click invokes OnClick callback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Enter expands with ARIA state and visible panel content",
+      "pass": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false,
+        "content": true
+      }
+    },
+    {
+      "name": "Space collapses disclosure without invoking the primary action",
+      "pass": true,
+      "detail": {
+        "state": {
+          "expanded": "false",
+          "hidden": true
+        },
+        "status": "The reports action was activated."
+      }
+    },
+    {
+      "name": "HeaderAction culture selection updates locale-specific calendar and date/time output",
+      "pass": true,
+      "detail": {
+        "cultureSelection": {
+          "selected": "fr-FR",
+          "label": "French (France)",
+          "options": 605
+        },
+        "cultureDetails": {
+          "Culture": "fr-FR",
+          "Calendar": "GregorianCalendar",
+          "First day": "Monday",
+          "Short date": "05/12/2026",
+          "Short time": "17:29"
+        }
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes named group and disclosure button",
+      "pass": true,
+      "detail": {
+        "groups": 1,
+        "buttons": 1
+      }
+    },
+    {
+      "name": "reduced-motion media query is honored",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "1e-05s"
+      }
+    },
+    {
+      "name": "forced-colors removes card elevation and enables system boundary",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "shadow": "none",
+        "border": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304
+      }
+    },
+    {
+      "name": "RTL 320px layout remains within viewport",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "viewport": 320,
+        "document": 320,
+        "body": 311
+      }
+    },
+    {
+      "name": "no unexpected runtime, console or network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "evidenceBoundary": "Browser-emulated forced-colors/reduced-motion is not native Windows Contrast Themes or spoken assistive technology certification.",
+  "imageEvidence": {
+    "count": 5,
+    "valid": true,
+    "classification": "valid-nonblank-png-only-not-approved-visual-parity",
+    "distinctSha256Count": 5,
+    "images": [
+      {
+        "file": "chrome-server-desktop.png",
+        "scenario": "desktop",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1425,
+        "height": 1594,
+        "bytes": 78028,
+        "sha256": "e81a135f6f0752f4481002808e8132f4b266f1262829b5b5fe9ffd6325d9708b",
+        "sampledPixels": 16120,
+        "uniqueSampleColors": 74,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "chrome-server-expanded-collapsed.png",
+        "scenario": "expanded-collapsed",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1425,
+        "height": 1594,
+        "bytes": 78876,
+        "sha256": "3f9e36cbb9c8999452d567b1a611625115e3819cd80c1542ecbc7f17c4ba2806",
+        "sampledPixels": 16120,
+        "uniqueSampleColors": 77,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "chrome-server-forced-colors.png",
+        "scenario": "forced-colors",
+        "viewport": {
+          "width": 1440,
+          "height": 1200
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 1425,
+        "height": 1835,
+        "bytes": 84172,
+        "sha256": "5420986ade5f9c555b6f9bc67e6c0fb7fce129102920761cc1a910ab2fb6a040",
+        "sampledPixels": 18590,
+        "uniqueSampleColors": 87,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "chrome-server-mobile-320.png",
+        "scenario": "mobile-320",
+        "viewport": {
+          "width": 320,
+          "height": 900
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 320,
+        "height": 2065,
+        "bytes": 73105,
+        "sha256": "cfa95819b7aa009c1dcf4805434d52507a81ac979c830749868f2b24280b99c3",
+        "sampledPixels": 4800,
+        "uniqueSampleColors": 72,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "file": "chrome-server-mobile-rtl-320.png",
+        "scenario": "mobile-rtl-320",
+        "viewport": {
+          "width": 320,
+          "height": 900
+        },
+        "capture": "full-page (captureBeyondViewport)",
+        "width": 320,
+        "height": 2065,
+        "bytes": 73389,
+        "sha256": "517f042c8400dee06c50781cab1abe2e414156a0514472b724a4e893201c4a05",
+        "sampledPixels": 4800,
+        "uniqueSampleColors": 59,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    ]
+  },
+  "captureEnvironment": {
+    "os": "Windows 11 Pro build 28000",
+    "nativeWindowsContrast": "High Contrast Black was enabled during capture",
+    "browserForcedColors": "Browser emulation was used for media-query assertions; OS-level contrast may also affect screenshot pixels",
+    "pixelParity": "No cross-host pixel-diff or Penpot parity claim; earlier baseline was captured before native High Contrast Black was enabled"
+  }
+}

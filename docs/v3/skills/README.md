@@ -37,3 +37,5 @@ The [ButtonGroup #451 task Skill](../../../.agents/skills/bluent-v3-buttongroup/
 
 
 - **Stack (#455, merged into `bluent-v3`; unreleased):** [Stack task Skill](../../../.agents/skills/bluent-v3-stack/SKILL.md), [canonical v3 reference](../components/stack.md) and [design/API contract](../design/STACK-DESIGN-AND-API-CONTRACT.md). The task preserves the flex-layout API and adds nullable axis-specific token/CSS gaps; browser and native accessibility gates remain distinct.
+
+The [ActionCard #453 task Skill](../../../.agents/skills/bluent-v3-actioncard/SKILL.md) is the isolated v3 handoff for ActionCard/ActionCardGroup. Use it with the [canonical ActionCard implementation record](../components/action-card.md) and [design/API contract](../design/ACTIONCARD-DESIGN-AND-API-CONTRACT.md). It documents native button/link composition, independent disclosure, Boolean expansion callbacks and one-time deferred mounting. The work is unreleased; the existing 2.x reference remains authoritative for released packages.
