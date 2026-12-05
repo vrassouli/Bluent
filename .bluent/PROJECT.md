@@ -1,12 +1,14 @@
-## 2026-12-05 ButtonGroup #451 — delegated acceptance; review-ready
+## 2026-12-05 ButtonGroup #451 — completed
 
-- GitHub Project #5 Status: **Review**. PR #589 is Ready for review, open and unmerged; task branch v3/issue-451-buttongroup targets bluent-v3 only.
-- The user explicitly delegated the task-level design/technical approval. The three owned Penpot boards on page 73 were inspected against the implemented API, visual states, child-owned interactions, split-action composition, keyboard order, RTL seams/corners and host-owned narrow layout. The boards now display DESIGN APPROVED · AI REVIEW; the page is titled 73 · ButtonGroup anatomy, states & contract · #451 · AI APPROVED. This is delegated AI acceptance, not an independent human signature.
-- Six Penpot acceptance gates are recorded PASS. The design decision and its evidence boundaries are visible on the acceptance board.
-- Implementation: one direct ChildContent parameter plus inherited base API; root role=group; scoped logical seam/corner CSS; native child Button focus/action/toggle/disabled behavior; preserved Button/Popover split composition; no group-owned selection, roving tabindex, arrow-key handling, new JS or global tokens.
-- Local evidence: focused HtmlRenderer tests **3/3**; source/API contract **PASS**; Python contract regressions **12/12**; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**; pinned Sass/CSS bundle pass; Chrome/Edge × WebAssembly/production-published InteractiveServer **96/96** browser assertions.
-- Exact-head hosted GitHub Actions: **56/56 PR checks successful**, zero failures or pending; Compatibility Browsers **32/32 jobs successful**. The PNGs are diagnostic rather than a reviewed pixel-diff baseline. Browser forced-colors emulation is not native Windows High Contrast; spoken screen-reader/native AT acceptance is not claimed.
-- PR #589 is not merged; Issue #451 remains open and is in Review. Keep it in Review until the PR is accepted and merged into bluent-v3, then move to Done and close the issue. No stable Dev/main, 2.x package, NuGet release or deployment changes.
+- GitHub Project #5 Status: **Done**. Issue #451 is closed as completed; [PR #589](https://github.com/vrassouli/Bluent/pull/589) was squash-merged into `bluent-v3` at `4adc0cccc7c0ece6a6ba47a242230f7dcc715685`.
+- The user explicitly delegated the task-level design/technical review. The three owned Penpot boards on page 73 were exported, visually inspected and compared with the implementation; all three display **DESIGN APPROVED · AI REVIEW**. This is delegated AI acceptance, not an independent human signature.
+- Implementation: one direct ChildContent parameter plus inherited base API; root `role=group`; scoped logical seam/corner CSS; native child Button focus/action/toggle/disabled behavior; preserved Button/Popover split composition; no group-owned selection, roving tabindex, arrow-key handling, new JS or global tokens.
+- Local evidence: full Release solution tests **417/417**; full Release build **0 warnings / 0 errors**; focused HtmlRenderer tests **3/3**; source/API contract **PASS**; Python contract regressions **12/12**; docs contract **0 findings**; Skills contract **0 errors**; Chrome/Edge × WebAssembly/production-published InteractiveServer **96/96** browser assertions.
+- Exact-head hosted GitHub Actions: **56/56 successful**, including Compatibility Browser jobs **32/32**. Four evidence folders retain JSON reports and diagnostic PNG captures.
+- Evidence limits: PNGs are diagnostic, not a reviewed pixel-diff baseline; forced-colors was browser-emulated, not native Windows High Contrast; spoken screen-reader/native AT acceptance is not claimed.
+- Scope stayed on `bluent-v3`; no stable Dev/main, 2.x package, NuGet release or deployment changes. ButtonGroup v3 remains unreleased pending the separate v3 release decision.
+- Next sequence item is **Card #452 (25/66)**, currently in Project #5 **Backlog**; it has not been promoted or started.
+
 ## 2026-12-01 Avatar #446 — implementation and four-cell browser evidence
 
 - Task branch: v3/issue-446-avatar, based on bluent-v3; Project #5 Status remains In progress until a review PR is opened and accepted. The narrow exception to #552 is scoped only to this issue.
