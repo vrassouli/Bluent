@@ -5,7 +5,7 @@
 ## Ownership and scope
 
 - #461 owns the root `Menu` component: existing public parameters (`Trigger`, `Items`, `Placement`), inherited root identity/style/Tooltip, managed Bluent Button disclosure, root Popover container, accessible naming of the contained MenuList, root placement and open/close lifecycle.
-- [#462](https://github.com/vrassouli/Bluent/issues/462) owns `MenuList`; [#517](https://github.com/vrassouli/Bluent/issues/517) owns `MenuItem`. This PR does not change their public APIs or implement their internal keyboard/selection/visual behavior.
+- [#462](https://github.com/vrassouli/Bluent/issues/462) owns `MenuList`; [#517](https://github.com/vrassouli/Bluent/issues/517) owns `MenuItem`; [#526](https://github.com/vrassouli/Bluent/issues/526) owns `MenuDivider`; [#527](https://github.com/vrassouli/Bluent/issues/527) owns `MenuItemGroup`. This PR does not change their source, public APIs or implementation. The Menu showcase consumes `MenuItemGroup` and `MenuDivider` only as existing content-composition examples required by the source-census evidence policy.
 - Exactly one semantic `role="menu"` is emitted: by the existing MenuList. The Popover surface is the controlled detached container; it is not a second nested menu role.
 - No new public Menu parameter, enum, component type or design token is introduced. Existing Popover `AccessibleTriggerState` and the existing Bluent Button managed-menu cascade are reused.
 
@@ -27,6 +27,7 @@
 | Focused Menu HtmlRenderer tests | PASS, **5/5** | Managed Button disclosure attributes, host identity/style/unmatched attributes, accessible-name routing helpers, unchanged three-parameter public API, custom trigger content. Portal-created menu content is validated in the browser, not HtmlRenderer. |
 | Full solution tests | PASS, **472/472** | `dotnet test Bluent.sln --configuration Release --no-build`; 0 failed, 0 skipped. |
 | Public CLR inventory | PASS, **unchanged** | 140 fully-qualified public CLR types, 8 shared owned bases, 817 declared component properties; no public contract baseline change. |
+| Public source/family census | PASS | `scripts/quality/audit_v3_public_inventory.py --check`; 140 source candidates / 66 retrieval families. The Menu showcase retains usage evidence for the separately owned #526 MenuDivider and #527 MenuItemGroup without changing either component. |
 | Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
 | Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`. |
 | v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |

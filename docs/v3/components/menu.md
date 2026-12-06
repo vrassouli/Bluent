@@ -11,7 +11,7 @@ Issue #461 owns the `Menu` component: its public parameters, trigger contract, f
 - Package: `Bluent.UI`.
 - Namespace: `Bluent.UI.Components`.
 - Registration: `builder.Services.AddBluentUI()` and the shared `<Containers />` host are required for Popover-backed menus.
-- Demo: `/components/menus`.
+- Demo: `/components/menus` (includes existing `MenuItemGroup` and `MenuDivider` composition examples owned separately by #527 and #526).
 
 `Menu` composes a trigger with a Popover-owned surface. It supplies the existing `MenuList` and caller `Items` fragment as surface content. `MenuList` remains the single semantic `role="menu"` element; `Menu` routes its accessible name to that element, while Popover owns the detached surface and disclosure lifecycle. `MenuList`/`MenuItem` behavior remains defined by their own source and issues.
 

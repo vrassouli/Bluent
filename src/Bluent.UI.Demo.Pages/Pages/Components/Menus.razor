@@ -17,9 +17,13 @@
                     <Button Text="File actions" Icon="@FluentIcons.Document" />
                 </Trigger>
                 <Items>
-                    <MenuItem Title="New document" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => RecordAction("New document"))" />
-                    <MenuItem Title="Open…" Icon="@FluentIcons.FolderOpen" OnClick="@(() => RecordAction("Open"))" />
-                    <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => RecordAction("Save"))" />
+                    <MenuItemGroup Title="Document">
+                        <MenuItem Title="New document" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => RecordAction("New document"))" />
+                        <MenuItem Title="Open…" Icon="@FluentIcons.FolderOpen" OnClick="@(() => RecordAction("Open"))" />
+                        <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => RecordAction("Save"))" />
+                    </MenuItemGroup>
+                    <MenuDivider />
+                    <MenuItem Title="Help center" OnClick="@(() => RecordAction("Help"))" />
                 </Items>
             </Menu>
             <div aria-live="polite">Last action: @_lastMenuAction</div>
