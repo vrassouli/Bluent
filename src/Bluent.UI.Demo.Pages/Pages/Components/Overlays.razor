@@ -1,0 +1,106 @@
+@page "/components/overlays"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components.DrawerComponent
+@using Bluent.UI.Services.Abstractions
+@inject IDialogService DialogService
+@inject IDrawerService DrawerService
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-50 m-auto">
+        <ShowcaseHeader Title="Overlays"
+                        Purpose="Dim the application behind an owning surface. Overlay is a low-level scrim primitive; Dialog and Drawer own modal behavior."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="ChildContent and OnClick, plus the shared Bluent component and Tooltip base surface."
+                        SourcePath="Overlays.razor"
+                        Notes="OnClick is attached to the root element. Child-content clicks bubble unless the consumer stops propagation. Dialog and Drawer place the scrim beside their surface." />
+
+        <h3>Standalone scrim and click propagation</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p>
+                Open the scrim, then click inside its content. The panel stops propagation, so only a click
+                on the uncovered scrim reaches the Overlay root and closes this example.
+            </p>
+            <Button Text="Open standalone overlay" OnClick="OpenOverlay" />
+            @if (_overlayVisible)
+            {
+                <Overlay Class="overlay-demo-scrim"
+                         Style="display: grid; place-items: center; padding: 1rem;"
+                         data-testid="overlay-demo-root"
+                         OnClick="CloseOverlay">
+                    <section class="p-7 rounded-4 shadow-4 d-flex flex-column gap-3"
+                             data-testid="overlay-demo-panel"
+                             style="width: min(100%, 28rem); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);"
+                             @onclick:stopPropagation="true">
+                        <h4 class="mt-0">Overlay content</h4>
+                        <p>
+                            This content is a child of Overlay. Its click is deliberately stopped here;
+                            without stopPropagation, the root OnClick callback would also run.
+                        </p>
+                        <Button Text="Close from inside" OnClick="CloseOverlay" />
+                    </section>
+                </Overlay>
+            }
+            <p class="mb-0" role="status" aria-live="polite">@_overlayStatus</p>
+        </section>
+
+        <h3 class="mt-8">Dialog-owned overlay</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p>
+                The shared DialogContainer renders the Overlay and dialog surface as sibling layers.
+                The dialog owns modality, keyboard handling, focus management and stacking.
+            </p>
+            <Button Text="Open modal message box" OnClick="OpenModalDialog" />
+            <Button Text="Open modal drawer" OnClick="OpenModalDrawer" />
+        </section>
+
+        <h3 class="mt-8">Contract boundaries</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ul>
+                <li>Overlay is a fixed, full-viewport scrim with a generic <code>div</code> root.</li>
+                <li><code>OnClick</code> handles bubbled clicks on the root; it does not perform backdrop hit-testing.</li>
+                <li>Interactive ChildContent should stop propagation when clicks inside must not dismiss the owner.</li>
+                <li>Overlay does not add a role, accessible name, focus trap, Escape handling or modal lifecycle.</li>
+                <li>The owning Dialog or Drawer supplies surface semantics, focus behavior and stack order.</li>
+                <li>Light/Dark scrim opacity comes from <code>--colorBackgroundOverlay</code>; reduced motion disables the fade timing.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool _overlayVisible;
+    private string _overlayStatus = "The standalone overlay is closed.";
+
+    private void OpenOverlay()
+    {
+        _overlayVisible = true;
+        _overlayStatus = "The standalone overlay is open. Click outside the panel to close it.";
+    }
+
+    private void CloseOverlay()
+    {
+        _overlayVisible = false;
+        _overlayStatus = "The standalone overlay is closed.";
+    }
+
+    private async Task OpenModalDialog()
+    {
+        await DialogService.ShowMessageBoxAsync(
+            "Dialog-owned overlay",
+            "The DialogContainer owns this modal surface and its sibling Overlay layer.");
+    }
+
+    private async Task OpenModalDrawer()
+    {
+        RenderFragment content = builder =>
+        {
+            builder.OpenElement(0, "section");
+            builder.AddAttribute(1, "class", "p-6");
+            builder.AddContent(2, "The DrawerContainer owns this modal surface and its sibling Overlay layer.");
+            builder.CloseElement();
+        };
+
+        await DrawerService.ShowAsync(content, new DrawerConfiguration());
+    }
+}

@@ -3,6 +3,13 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Overlay (#458) — full-viewport scrim
+
+- Preserve the direct `ChildContent` and `OnClick` API and inherited Bluent base surface; do not turn the scrim into a modal/focus/keyboard owner.
+- Replace the hard-coded background with the existing `--colorBackgroundOverlay` token (Light 40% black / Dark 50% black), retaining viewport coverage, stacking, fade timing and reduced-motion behavior.
+- Document root click bubbling from ChildContent; demonstrate consumer-owned `@onclick:stopPropagation` and the existing Dialog sibling-layer composition in `/components/overlays`.
+- Add the canonical v3 record, Figma design/API contract, API/asset inventory, migration entry M45, task Skill and source/renderer regression tests. This work remains unreleased and isolated to `v3/issue-458-overlay`; browser/native OS/AT and final design acceptance are tracked separately.
+
 ### Popover (#457) — anchored contextual surface
 
 - Preserve the existing public Blazor API, 12 placements, three appearances and explicit caller-owned surface semantics; correct the missing-service diagnostic to name `IPopoverService`.

@@ -285,3 +285,12 @@ did not change.
 - Preserves the existing API, adds an `IPopoverService` diagnostic regression test, all-12-placement and nested-content showcase cases, canonical v3 docs, four-board Penpot Page 76 proposal, API/event/type/asset inventory, retained reports and task Skill.
 - Local checkpoint: focused tests 9/9; Bluent.UI and Demo.Pages Release builds clean with 0 warnings/errors; JS bundle build passed.
 - Acceptance follow-up (2026-12-06): all four Penpot boards completed delegated AI/agent self-review and are marked AI REVIEWED · DESIGN ACCEPTED (not an independent human designer signature or pixel-diff certification). Native Windows High Contrast Black/White passed with the detached Popover open and settings restored; NVDA 2026.3.0.58174 Speech Viewer confirmed trigger expanded/collapsed, detached grouping, Switch on/off and Escape focus restoration. Browser evidence: 394/394, 18 validated captures; exact-head hosted CI: 56/56 success. Detailed report: docs/v3/quality/evidence/issue-457/acceptance-2026-12-06/README.md. PR is ready for Review; Issue remains open until merge. No stable/v2.x package or deployment changes.
+
+## Overlay #458 — v3 task addendum (2026-12-06)
+
+- Project #5: **In progress**; task branch `v3/issue-458-overlay` targets `bluent-v3`. #552 exception is scoped to #458 only.
+- Preserve the minimal source API (`ChildContent`, `OnClick` + inherited base surface); consume the existing Light/Dark `--colorBackgroundOverlay` token. No new modal, focus, keyboard or positioning API.
+- Demo `/components/overlays`; click bubbling and child-owned stop-propagation are explicit. Dialog/Drawer own their own accessibility and lifecycle; this task tests the Dialog sibling composition.
+- Figma fallback board `210:155`, component set `209:170`, four Light/Dark × Standard/Reduced variants. Board is a design study, not a human sign-off or pixel-diff baseline.
+- Evidence: Bluent.UI and Demo.Pages Release builds 0 warnings/errors; focused renderer 3/3; source guard 5/5; docs/Skills contracts clean; Chrome WASM 16/16; evidence retained in `docs/v3/quality/evidence/issue-458/`.
+- Native OS contrast/spoken AT, full Drawer host parity, hosted CI and independent PR review remain unclaimed. No merge, v2.x/stable/package/deployment change.
