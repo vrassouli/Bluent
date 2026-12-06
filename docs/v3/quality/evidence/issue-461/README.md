@@ -59,7 +59,7 @@ Both local runs passed **38/38 assertions**:
 - WebAssembly / Chrome: `local-runtime/wasm-chrome/menu-wasm-chrome.json` and screenshots in `local-runtime/wasm-chrome/`.
 - InteractiveServer / Chrome: `local-runtime/server-chrome/menu-server-chrome.json` and screenshots in `local-runtime/server-chrome/`.
 
-The local MacBook3 host did not have Edge installed. The new GitHub Actions workflow `.github/workflows/v3-menu-runtime-contract.yml` runs the same dedicated probe across Chrome/Edge × WebAssembly/Server; hosted results are still pending for the current unpushed changes.
+The local MacBook3 host did not have Edge installed. The new GitHub Actions workflow `.github/workflows/v3-menu-runtime-contract.yml` runs the same dedicated probe across Chrome/Edge × WebAssembly/Server. The first cold Windows WASM run timed out during the implicit Debug build before Menu assertions began; the probe now separates a Debug build (up to 300 seconds) from host startup (`--no-build`). Exact-head hosted matrix results remain pending.
 
 ## Remaining evidence before Review/Done
 

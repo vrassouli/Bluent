@@ -222,7 +222,15 @@ try {
     app = launch('dotnet', ['Bluent.UI.Demo.SSR.dll'], publish, { ...process.env, ASPNETCORE_ENVIRONMENT: 'Production', ASPNETCORE_URLS: hostUrl });
   } else {
     // Debug index uses base href=/; Release index is deliberately based at /Bluent/ for GitHub Pages.
-    app = launch('dotnet', ['run', '--project', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-launch-profile', '--no-restore'], root, {
+    // Build separately with a cold-runner timeout; never mistake first-build latency for a host startup failure.
+    try {
+      execFileSync('dotnet', ['build', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-restore', '--nologo', '--verbosity', 'quiet'], {
+        cwd: root, windowsHide: true, timeout: 300000, stdio: 'pipe',
+      });
+    } catch (error) {
+      throw new Error(`WebAssembly demo Debug build failed: ${error.stderr?.toString() || error.stdout?.toString() || error.message}`);
+    }
+    app = launch('dotnet', ['run', '--project', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-launch-profile', '--no-restore', '--no-build'], root, {
       ...process.env,
       ASPNETCORE_ENVIRONMENT: 'Development',
       ASPNETCORE_URLS: hostUrl,
