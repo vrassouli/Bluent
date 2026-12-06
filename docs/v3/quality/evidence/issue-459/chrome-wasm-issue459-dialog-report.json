@@ -1,11 +1,15 @@
 {
   "issue": 459,
   "browser": "Chrome",
+  "browserProduct": "Chrome/158.0.8127.108",
+  "browserProtocolVersion": "1.3",
   "renderMode": "Blazor WebAssembly Debug",
-  "runtime": "v24.19.0",
-  "url": "http://127.0.0.1:52621/Bluent/components/dialogs",
-  "passed": 17,
-  "total": 17,
+  "runtime": "v26.14.0",
+  "sourceCommit": "afc2a4cbe14e587f4a5569fb2c2406dd7b12d630",
+  "testedAt": "2026-12-06T19:16:10.278Z",
+  "url": "http://127.0.0.1:5188/components/dialogs",
+  "passed": 25,
+  "total": 25,
   "checks": [
     {
       "name": "structured dialog launcher exists",
@@ -86,6 +90,58 @@
       "detail": null
     },
     {
+      "name": "Small size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Small Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 300,
+        "actual": 300
+      }
+    },
+    {
+      "name": "Medium size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Medium Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 600,
+        "actual": 600
+      }
+    },
+    {
+      "name": "Large size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Large Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 900,
+        "actual": 900
+      }
+    },
+    {
+      "name": "Full width size launcher exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Full width Dialog width matches the documented size",
+      "pass": true,
+      "detail": {
+        "expected": 1248,
+        "actual": 1248
+      }
+    },
+    {
       "name": "named modal launcher exists",
       "pass": true,
       "detail": null
@@ -125,7 +181,7 @@
     {
       "name": "Tab remains inside the active modal",
       "pass": true,
-      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f2c306bac\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f23aac5b\" class=\"bui-icon icon-ic_fluent_dismiss"
+      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f632e44e7\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f55e82a76\" class=\"bui-icon icon-ic_fluent_dismis"
     },
     {
       "name": "Shift+Tab remains inside the active modal",
@@ -233,9 +289,9 @@
     }
   },
   "screenshots": [
-    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-459\\chrome-wasm-dialog-390x480-long-content.png",
-    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-459\\chrome-wasm-dialog-named-desktop.png",
-    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-459\\chrome-wasm-dialog-reduced-motion.png"
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-wasm-dialog-390x480-long-content.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-wasm-dialog-named-desktop.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-wasm-dialog-reduced-motion.png"
   ],
   "runtimeErrors": []
 }
