@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f5700f69f_surface",
-        "surface": "f5700f69f_surface"
+        "controls": "f24625a20_surface",
+        "surface": "f24625a20_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f5700f69f_surface",
+        "id": "f24625a20_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f5700f69f_surface",
+        "controls": "f24625a20_surface",
         "controlsTargetIds": [
-          "f5700f69f_surface"
+          "f24625a20_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f309200f6_surface",
-        "surfaceId": "f309200f6_surface",
+        "controls": "f21e52255_surface",
+        "surfaceId": "f21e52255_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -212,7 +212,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f69e415c9_surface",
+          "surfaceId": "fd5c59be_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -220,7 +220,7 @@
         "ax": {
           "role": "group",
           "name": "Initial live Popover group",
-          "backendDOMNodeId": 15
+          "backendDOMNodeId": 17
         }
       }
     },
@@ -232,7 +232,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f69e415c9_surface",
+        "surfaceId": "fd5c59be_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -244,7 +244,7 @@
       "details": {
         "role": "dialog",
         "name": "Updated Popover dialog",
-        "backendDOMNodeId": 15
+        "backendDOMNodeId": 17
       }
     },
     {
@@ -318,7 +318,7 @@
       "pass": true,
       "details": {
         "visible": 1,
-        "inputs": 1
+        "inputs": 2
       }
     },
     {
@@ -505,7 +505,7 @@
   "cleanupAttempts": [
     {
       "supported": true,
-      "output": "killed=6 remaining=0"
+      "output": "killed=7 remaining=0"
     }
   ],
   "errors": [],
@@ -519,28 +519,28 @@
         "file": "popover-Edge.png",
         "width": 756,
         "height": 441,
-        "bytes": 18307,
-        "sha256": "d260a97ee8080e75e44a0e447c19387ff534855b26751314fb33ab48674b6f64",
+        "bytes": 21836,
+        "sha256": "37f3d92b897d56c7091317c4013bc2ae552fc64730ae377c753c61ea88693d21",
         "sampledPixels": 2415,
-        "uniqueSampleColors": 32,
+        "uniqueSampleColors": 58,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
         "file": "popover-rtl-emulated-contrast-Edge.png",
         "width": 756,
         "height": 441,
-        "bytes": 13670,
-        "sha256": "68c5e45aa3ddd1cfc1a18f9f532119911237cba660e7dff219c516e9e44a7555",
+        "bytes": 18776,
+        "sha256": "d5b73b9458fd7eb9d7ba141ad738299f835703d518fe54e7982b207be9695e22",
         "sampledPixels": 2415,
-        "uniqueSampleColors": 19,
+        "uniqueSampleColors": 50,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
         "file": "popover-stack-open-Edge.png",
         "width": 756,
         "height": 441,
-        "bytes": 13515,
-        "sha256": "03980a5dc4a0d7161ed4354b2f9b838c8e879cb37c96c301f5314ef3bc48581e",
+        "bytes": 13516,
+        "sha256": "8be02b69e9ce0fb48f57ea2f26eb37ced1593c648a07666a89b686d0cf7cd67b",
         "sampledPixels": 2415,
         "uniqueSampleColors": 56,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"

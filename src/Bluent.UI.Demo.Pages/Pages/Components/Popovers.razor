@@ -1,10 +1,34 @@
 @page "/components/popovers"
 @using Bluent.UI.Demo.Pages.Pages.Components.PopoverComponents
 @namespace Bluent.UI.Demo.Pages.Components
+@inject Bluent.UI.Interops.Abstractions.IBluentTheme Theme
 
 <div class="p-5 py-md-10 px-md-12">
     <div class="w-100 w-md-50 m-auto">
         <h1>Popover</h1>
+
+        <h3>Detached surface theme inheritance</h3>
+        <section class="p-7 rounded-5 shadow-3" data-popover-theme-probe>
+            <p>Change the theme from inside the detached surface. The same open surface must inherit the current theme without being recreated.</p>
+            <Popover KeepSurface="true"
+                     AccessibleTriggerState="true"
+                     SurfaceRole="group"
+                     SurfaceAriaLabel="Popover theme inheritance probe">
+                <Trigger>
+                    <Button Text="Open theme inheritance probe" />
+                </Trigger>
+                <Surface>
+                    <div class="p-3" data-popover-theme-content>
+                        <h4 class="mt-0">Live theme inheritance</h4>
+                        <p>The surface stays open while the theme changes.</p>
+                        <Switch Label="Dark theme while Popover is open"
+                                Value="@_popoverThemeDark"
+                                ValueChanged="@SetPopoverTheme"
+                                ValueExpression="@(() => _popoverThemeDark)" />
+                    </div>
+                </Surface>
+            </Popover>
+        </section>
 
         @* #420 actual Blazor Overlay used for reduced-motion gate.
            Hidden until requested, so it cannot occlude normal popover demos. *@
@@ -247,7 +271,7 @@
             </pre>
             <Popover @ref=_manualPopover TriggerEvents="@(null)" Placement="Placement.Bottom">
                 <Trigger>
-                    <TextField @ref="_cmdTextField" Value="@_popoverCommand" ValueChanged="OnShowCommandChanged" ValueExpression="()=>_popoverCommand" BindValueEvent="oninput" />
+                    <TextField @ref="_cmdTextField" Value="@_popoverCommand" ValueChanged="OnShowCommandChanged" ValueExpression="()=>_popoverCommand" BindValueEvent="oninput" data-popover-manual-command="true" />
                 </Trigger>
                 <Surface>
                     <div>
@@ -263,6 +287,7 @@
 @code {
     private static readonly Placement[] _popoverPlacements = Enum.GetValues<Placement>();
     private bool _activityAcknowledged;
+    private bool _popoverThemeDark;
     private bool _motionOverlayVisible;
     private bool _motionOverlayProbeReady;
     private string _liveSurfaceRole = "group";
@@ -275,6 +300,12 @@
 
     private void ToggleActivity() => _activityAcknowledged = !_activityAcknowledged;
 
+
+    private async Task SetPopoverTheme(bool isDark)
+    {
+        _popoverThemeDark = isDark;
+        await Theme.SetThemeModeAsync(isDark ? "dark" : "light");
+    }
     private void ToggleLiveSurfaceSemantics()
     {
         if (_liveSurfaceRole == "group")

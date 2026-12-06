@@ -1,36 +1,38 @@
 {
   "issue": 457,
   "branch": "v3/issue-457-popover",
-  "browserAssertions": 382,
-  "screenshots": 16,
+  "browserAssertions": 394,
+  "screenshots": 18,
   "classification": "valid-nonblank-png-only-not-approved-visual-parity",
   "runs": [
     {
       "browser": "Chrome",
       "mode": "WASM",
-      "checks": 108,
+      "checks": 114,
       "failed": 0,
       "cleanup": "remaining=0",
-      "screenshots": 4,
+      "screenshots": 5,
       "sha256": [
-        "34ef6fa15c3bf4384496986666eae50feabc8bcf8de1ace60cf6b636d5165868",
-        "2b5e7d51f643fd0d4ee34cf4bb960a62b315b6625a8e682a3bc8a6803e49ddf2",
+        "6886b8128ec52b9ffe26c7ccd9e059a3aafc3847d714dceceb60cb76b58c710c",
+        "5ca3118a2159406f2e6975075dc4d9bad99beac759609519c0d03d6b3133905a",
         "b19e72788f6232abbd3b79c6a0af6bbfe09b70f15cc7bdab5857eddb318a1d9b",
-        "61521d11d6e3e8432c61f59b4333b07b29f5e62902bc4fa7034e3c241ac8bccf"
+        "61521d11d6e3e8432c61f59b4333b07b29f5e62902bc4fa7034e3c241ac8bccf",
+        "97e9c4637f936fc31de1a79240af5e1683dfd2a6336539d6ef02c09961e5968d"
       ]
     },
     {
       "browser": "Edge",
       "mode": "WASM",
-      "checks": 108,
+      "checks": 114,
       "failed": 0,
       "cleanup": "remaining=0",
-      "screenshots": 4,
+      "screenshots": 5,
       "sha256": [
-        "9a4ecedd5e46de3e4eafd884cae9d1d13ab02451c2d77d359038dac94dbf0b1a",
-        "ba5e91bb6a7641c9a05813839b135b2c730a1438164f387cc63ba745f1229172",
+        "c52b705f571a46d698cb0a52f6eefbb14b6aad1827fc3052263e3d8fb199a334",
+        "5f8e448876ce68bf1d0fdb253533da0c3bbfc314a95fbea56db052cccf234248",
         "5801fd314e1e9e1fcc3e281cf44ca4e522eb5f0a755eaea2ae53dceabecdc4e1",
-        "0b7119dd3355164c2274eeb5a2b6b5d4d0a53f3994d203af041f73249428a28d"
+        "0b7119dd3355164c2274eeb5a2b6b5d4d0a53f3994d203af041f73249428a28d",
+        "5f5694047b480399d5661fea5fed13198f3b8b2340d48fd4be39078f8b643df0"
       ]
     },
     {
@@ -41,8 +43,8 @@
       "cleanup": "remaining=0",
       "screenshots": 4,
       "sha256": [
-        "f3ced0d4f2b9ed46bd7e0eb965beae9183946a4db641d48fd4316319abaeb8eb",
-        "b0bee1da96a580fedc314599095dc0e1e268e1f4f566b96fb82eb78d86f2b274",
+        "709fdb7e2e2b1cd36a7486eb7d0ec29d7508b61014ff04f24c0df4497a767743",
+        "c9a2d2f418acf6229860ce0bafbf7e448acbd4276739f7912776a008e3f34034",
         "bc31dff7b7a8932c0925bf8baeeb1a349519f9123b373c5de7a5d437b1bd3097",
         "7d26c2f74c26a7199b86087d2f89c1c818a1c3d7361032784b3f689905cf1e2d"
       ]
@@ -55,9 +57,9 @@
       "cleanup": "remaining=0",
       "screenshots": 4,
       "sha256": [
-        "d260a97ee8080e75e44a0e447c19387ff534855b26751314fb33ab48674b6f64",
-        "68c5e45aa3ddd1cfc1a18f9f532119911237cba660e7dff219c516e9e44a7555",
-        "03980a5dc4a0d7161ed4354b2f9b838c8e879cb37c96c301f5314ef3bc48581e",
+        "37f3d92b897d56c7091317c4013bc2ae552fc64730ae377c753c61ea88693d21",
+        "d5b73b9458fd7eb9d7ba141ad738299f835703d518fe54e7982b207be9695e22",
+        "8be02b69e9ce0fb48f57ea2f26eb37ced1593c648a07666a89b686d0cf7cd67b",
         "f0e77caa15c78d030e56bad91b8aa5eddcd60e86a0b53bbce52ac67dafc42815"
       ]
     }

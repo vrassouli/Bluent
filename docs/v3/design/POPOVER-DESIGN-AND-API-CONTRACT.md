@@ -23,7 +23,9 @@ All four boards are editable native Penpot shapes and text. They remain DRAFT pe
 
 ## Theme, responsive and RTL matrix
 
-The fourth editable Page 76 board (`cbe18687-07f7-8067-8009-0d3fd010649f`) records six appearance × host-theme specimens (Default/Brand/Inverted × Light/Dark), desktop and 320px mobile content bounds, LTR/RTL direction, and explicit states/exclusions. Colors are illustrative, not final token-value approval. `Start`/`End` logical alignment and physical `Left`/`Right` behavior must be confirmed in browser; no public `Size` or `MaxWidth` API is implied.
+The fourth editable Page 76 board (`cbe18687-07f7-8067-8009-0d3fd010649f`) records six appearance × host-theme specimens (Default/Brand/Inverted × Light/Dark), desktop and 320px mobile content bounds, LTR/RTL direction, and explicit states/exclusions. Colors are illustrative, not final token-value approval.
+
+Runtime follow-up (2026-12-06): real Chrome/Edge WebAssembly checks now switch Light → Dark → Light from an actual Bluent Switch inside the detached Popover. The same surface node and ARIA role remain mounted/open while computed foreground/background change and then return exactly to Light values. This closes the automated runtime-theme-propagation gap; it does not approve the illustrative Penpot colors or replace human design parity review. All four boards remain DRAFT. `Start`/`End` logical alignment and physical `Left`/`Right` behavior must be confirmed in browser; no public `Size` or `MaxWidth` API is implied.
 
 ## Fluent 2 crosswalk
 

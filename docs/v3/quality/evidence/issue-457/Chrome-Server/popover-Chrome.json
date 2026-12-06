@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f3515c01f_surface",
-        "surface": "f3515c01f_surface"
+        "controls": "f4f65e3eb_surface",
+        "surface": "f4f65e3eb_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f3515c01f_surface",
+        "id": "f4f65e3eb_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f3515c01f_surface",
+        "controls": "f4f65e3eb_surface",
         "controlsTargetIds": [
-          "f3515c01f_surface"
+          "f4f65e3eb_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f6805a257_surface",
-        "surfaceId": "f6805a257_surface",
+        "controls": "f7b03e563_surface",
+        "surfaceId": "f7b03e563_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -212,7 +212,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f4ac23fe8_surface",
+          "surfaceId": "f14cc71cf_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -220,7 +220,7 @@
         "ax": {
           "role": "group",
           "name": "Initial live Popover group",
-          "backendDOMNodeId": 110
+          "backendDOMNodeId": 118
         }
       }
     },
@@ -232,7 +232,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f4ac23fe8_surface",
+        "surfaceId": "f14cc71cf_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -244,7 +244,7 @@
       "details": {
         "role": "dialog",
         "name": "Updated Popover dialog",
-        "backendDOMNodeId": 110
+        "backendDOMNodeId": 118
       }
     },
     {
@@ -318,7 +318,7 @@
       "pass": true,
       "details": {
         "visible": 1,
-        "inputs": 1
+        "inputs": 2
       }
     },
     {
@@ -505,7 +505,7 @@
   "cleanupAttempts": [
     {
       "supported": true,
-      "output": "killed=6 remaining=0"
+      "output": "killed=9 remaining=0"
     }
   ],
   "errors": [],
@@ -519,20 +519,20 @@
         "file": "popover-Chrome.png",
         "width": 764,
         "height": 429,
-        "bytes": 16937,
-        "sha256": "f3ced0d4f2b9ed46bd7e0eb965beae9183946a4db641d48fd4316319abaeb8eb",
+        "bytes": 16964,
+        "sha256": "709fdb7e2e2b1cd36a7486eb7d0ec29d7508b61014ff04f24c0df4497a767743",
         "sampledPixels": 2380,
-        "uniqueSampleColors": 47,
+        "uniqueSampleColors": 45,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
         "file": "popover-rtl-emulated-contrast-Chrome.png",
         "width": 764,
         "height": 429,
-        "bytes": 13451,
-        "sha256": "b0bee1da96a580fedc314599095dc0e1e268e1f4f566b96fb82eb78d86f2b274",
+        "bytes": 16236,
+        "sha256": "c9a2d2f418acf6229860ce0bafbf7e448acbd4276739f7912776a008e3f34034",
         "sampledPixels": 2380,
-        "uniqueSampleColors": 26,
+        "uniqueSampleColors": 32,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
