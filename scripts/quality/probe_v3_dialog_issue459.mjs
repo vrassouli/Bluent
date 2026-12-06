@@ -5,10 +5,14 @@ import { join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const base=(process.argv[2]||"http://127.0.0.1:5081").replace(/\/$/,"");
+const route=process.env.BLUENT_DIALOG_ROUTE||"";
+const renderMode=process.env.BLUENT_DIALOG_RENDER_MODE||"Blazor WebAssembly";
+const browserName=process.env.BLUENT_DIALOG_BROWSER||"Chrome";
+const evidenceKey=process.env.BLUENT_DIALOG_EVIDENCE_KEY||"chrome-wasm";
 const dir=await mkdtemp(join(tmpdir(),"bluent-v3-459-"));
 const out=resolve("docs/v3/quality/evidence/issue-459");
 await mkdir(out,{recursive:true});
-const chrome=process.env.CHROME_PATH||"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const chrome=process.env.CHROME_PATH||(process.platform==="darwin"?"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
 let browser,ws,seq=0;
 const pending=new Map(),checks=[],errors=[];
 const check=(name,pass,detail=null)=>{checks.push({name,pass:!!pass,detail});console.log((pass?"PASS ":"FAIL ")+name);};
@@ -29,11 +33,16 @@ try{
  ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(Error(JSON.stringify(m.error)));else p.resolve(m.result||{});}});
  await send("Page.enable");await send("Runtime.enable");await send("Accessibility.enable");
  await send("Page.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
- await send("Page.navigate",{url:base+"/"});
- await poll(()=>js("[...document.querySelectorAll('a')].some(a=>a.textContent.trim()==='Dialogs')"),"Home navigation hydration",150);
- const dialogRoute=await js("(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Dialogs');if(!a)return null;const href=a.href;a.click();return href})()");
- if(!dialogRoute)throw Error("Dialog route link not found from the application navigation");
- await poll(()=>js("[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Show default dialog')"),"Dialog route hydration",150);
+ await send("Page.navigate",{url:base+(route||"/")});
+ if(route){
+  await poll(()=>js("document.querySelector('[data-testid=\"dialog-server-ready\"]')?.getAttribute('data-ready')==='true'"),"Dialog InteractiveServer circuit readiness",180);
+  await poll(()=>js("[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Show default dialog')"),"Dialog InteractiveServer showcase hydration",150);
+ }else{
+  await poll(()=>js("[...document.querySelectorAll('a')].some(a=>a.textContent.trim()==='Dialogs')"),"Home navigation hydration",150);
+  const dialogRoute=await js("(()=>{const a=[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Dialogs');if(!a)return null;const href=a.href;a.click();return href})()");
+  if(!dialogRoute)throw Error("Dialog route link not found from the application navigation");
+  await poll(()=>js("[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Show default dialog')"),"Dialog route hydration",150);
+ }
  await js("(()=>{window.__issue459Errors=[];addEventListener('error',e=>window.__issue459Errors.push(e.message));addEventListener('unhandledrejection',e=>window.__issue459Errors.push(String(e.reason)))})()");
 
  check("structured dialog launcher exists",await click("Show dialog with actions"));
@@ -48,7 +57,7 @@ try{
  const layout=await js("(()=>{const d=document.querySelector('.bui-dialog'),c=d?.querySelector('.dialog-content'),h=c?.querySelector(':scope > .header'),b=c?.querySelector(':scope > .content'),a=c?.querySelector(':scope > .actions');if(!d||!c||!h||!b||!a)return null;const dr=d.getBoundingClientRect(),hr=h.getBoundingClientRect(),br=b.getBoundingClientRect(),ar=a.getBoundingClientRect();return {vw:innerWidth,vh:innerHeight,scrollWidth:document.documentElement.scrollWidth,d:{x:dr.x,y:dr.y,right:dr.right,bottom:dr.bottom,width:dr.width,height:dr.height,maxHeight:getComputedStyle(d).maxHeight,overflow:getComputedStyle(d).overflow,display:getComputedStyle(d).display},c:{top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom,height:c.getBoundingClientRect().height,client:c.clientHeight,scroll:c.scrollHeight,maxHeight:getComputedStyle(c).maxHeight,heightStyle:getComputedStyle(c).height,minHeight:getComputedStyle(c).minHeight,overflow:getComputedStyle(c).overflow,display:getComputedStyle(c).display},h:{bottom:hr.bottom},b:{top:br.top,bottom:br.bottom,client:b.clientHeight,scroll:b.scrollHeight,overflow:getComputedStyle(b).overflowY,minHeight:getComputedStyle(b).minHeight,flex:getComputedStyle(b).flex},a:{top:ar.top,bottom:ar.bottom}}})()");
  const layoutPass=!!layout&&layout.d.x>=0&&layout.d.y>=0&&layout.d.right<=390.5&&layout.d.bottom<=480.5&&layout.scrollWidth<=391&&layout.b.overflow==="auto"&&layout.b.scroll>layout.b.client+20&&layout.h.bottom<=layout.b.top+1&&layout.b.bottom<=layout.a.top+1&&layout.a.bottom<=layout.d.bottom+1;
  check("390x480 clamps Dialog and scrolls only its body",layoutPass,layout);
- const mobileShot=await shot("chrome-wasm-dialog-390x480-long-content.png");
+ const mobileShot=await shot(`${evidenceKey}-dialog-390x480-long-content.png`);
 
  await js("(()=>{const p=document.querySelector('.bui-dialog-animation-boundary');const s=document.createElement('style');s.textContent='@keyframes issue459Child{from{opacity:1}to{opacity:.4}}';document.head.append(s);const c=document.createElement('span');c.style.animation='issue459Child 90ms linear 1';c.textContent='animated child';p.append(c)})()");
  await sleep(350);
@@ -56,6 +65,17 @@ try{
  await send("Page.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
  await js("document.querySelector('.bui-dialog button')?.click()");
  await poll(()=>js("!document.querySelector('.bui-dialog')"),"close default dialog");
+
+ const sizeCases=[["Small",300],["Medium",600],["Large",900],["Full width",1248]];
+ for(const [label,expectedWidth] of sizeCases){
+  check(`${label} size launcher exists`,await click(label));
+  await poll(()=>js("!!document.querySelector('.bui-dialog')"),`${label} dialog open`);
+  await poll(()=>js("(()=>{const d=document.querySelector('.bui-dialog');return !!d&&Math.abs(d.getBoundingClientRect().width-parseFloat(getComputedStyle(d).width))<2})()"),`${label} dialog entrance animation complete`);
+  const actualWidth=await js("Math.round(document.querySelector('.bui-dialog').getBoundingClientRect().width)");
+  check(`${label} Dialog width matches the documented size`,Math.abs(actualWidth-expectedWidth)<=2,{expected:expectedWidth,actual:actualWidth});
+  await js("document.querySelector('.bui-dialog button')?.click()");
+  await poll(()=>js("!document.querySelector('.bui-dialog')"),`close ${label} dialog`);
+ }
 
  check("named modal launcher exists",await click("Open named accessible modal"));
  await poll(()=>js("!!document.querySelector('.bui-dialog[role=dialog]')"),"named modal open");
@@ -72,7 +92,7 @@ try{
  await key("Tab","Tab",9,8);
  const reverseInside=await js("!!document.querySelector('.bui-dialog')?.contains(document.activeElement)");
  check("Shift+Tab remains inside the active modal",reverseInside,await js("document.activeElement?.outerHTML?.slice(0,200)||null"));
- const namedShot=await shot("chrome-wasm-dialog-named-desktop.png");
+ const namedShot=await shot(`${evidenceKey}-dialog-named-desktop.png`);
  await key("Escape","Escape",27);
  await poll(()=>js("!document.querySelector('.bui-dialog')"),"Escape closes named modal");
  await poll(()=>js("document.activeElement?.id==='dialog-accessible-launcher'"),"return focus");
@@ -97,15 +117,16 @@ try{
  const motion=await js("(()=>{const d=document.querySelector('.bui-dialog');return {matches:matchMedia('(prefers-reduced-motion: reduce)').matches,duration:getComputedStyle(d).animationDuration,delay:getComputedStyle(d).animationDelay}})()");
  const durations=(motion.duration||"").split(",").map(s=>s.trim());
  check("Dialog honors reduced motion",motion.matches&&durations.every(x=>["1e-05s","0.001s","1ms"].includes(x)),motion);
- const motionShot=await shot("chrome-wasm-dialog-reduced-motion.png");
+ const motionShot=await shot(`${evidenceKey}-dialog-reduced-motion.png`);
  await js("document.querySelector('.bui-dialog button')?.click()");
  await poll(()=>js("!document.querySelector('.bui-dialog')"),"close reduced motion");
  await send("Emulation.setEmulatedMedia",{features:[]});
 
  const errors=await js("window.__issue459Errors||[]");
  check("no uncaught browser runtime errors",errors.length===0,errors);
- const report={issue:459,browser:"Chrome",renderMode:"Blazor WebAssembly Debug",runtime:process.version,url:base+"/components/dialogs",passed:checks.filter(c=>c.pass).length,total:checks.length,checks,layout,screenshots:[mobileShot,namedShot,motionShot],runtimeErrors:errors};
- const reportPath=join(out,"chrome-wasm-issue459-dialog-report.json");
+ const browserInfo=await send("Browser.getVersion");
+ const report={issue:459,browser:browserName,browserProduct:browserInfo.product||null,browserProtocolVersion:browserInfo.protocolVersion||null,renderMode,runtime:process.version,sourceCommit:process.env.BLUENT_DIALOG_SOURCE_SHA||null,testedAt:new Date().toISOString(),url:base+(route||"/components/dialogs"),passed:checks.filter(c=>c.pass).length,total:checks.length,checks,layout,screenshots:[mobileShot,namedShot,motionShot],runtimeErrors:errors};
+ const reportPath=join(out,`${evidenceKey}-issue459-dialog-report.json`);
  await writeFile(reportPath,JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify(report,null,2));
  process.exitCode=checks.every(c=>c.pass)?0:1;

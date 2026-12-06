@@ -1,38 +1,60 @@
-# Dialog #459 — local browser evidence
+# Dialog #459 — real-browser evidence
 
-## Current run
+## Current local runs — 2026-12-06
 
-- Date: 2026-12-06
-- Build: Release Blazor WebAssembly publish, after compiling the tracked SCSS source and regenerating the bundled/minified component CSS
-- Browser: Chrome (Windows), WebAssembly, dedicated ephemeral Chromium profile
-- Probe: `scripts/quality/probe_v3_dialog_issue459.mjs`
-- Result: **17/17 local assertions passed**
-- Machine-readable report: [`chrome-wasm-issue459-dialog-report.json`](chrome-wasm-issue459-dialog-report.json)
+- Browser: **Chrome 158.0.8127.108** on macOS, with an isolated headless Chromium profile per run.
+- Probe: `scripts/quality/probe_v3_dialog_issue459.mjs` (25 independent assertions per run).
+- WebAssembly: **25/25 passed** against the live Debug WebAssembly demo at `/components/dialogs`.
+- InteractiveServer: **25/25 passed** against the production-published SSR host at `/compatibility/dialogs-server`. This route hosts the exact shared `Dialogs` showcase and the `Containers` portal, not a mock Dialog.
+- Runtime: Node `v26.14.0`; browser protocol `1.3`.
+- Machine-readable reports: [Chrome/WASM](chrome-wasm-issue459-dialog-report.json), [Chrome/InteractiveServer](chrome-server-issue459-dialog-report.json).
+
+Both runs verify legacy unnamed behavior, separate Overlay sibling, 390×480 safe viewport bounds, body-only scrolling, nested animation-end isolation, all four documented sizes, named-modal ARIA and Chromium AX tree, initial focus, Tab/Shift+Tab containment, Escape close, launcher focus restoration, modeless behavior, reduced motion and zero uncaught browser errors.
+
+## Size assertions
+
+The probe waits for the entrance transform to settle before measuring geometry, then verifies each official size against the rendered surface:
+
+| Size | Expected / observed width at 1280px viewport |
+|---|---:|
+| Small | 300px |
+| Medium | 600px |
+| Large | 900px |
+| FullWidth | 1248px (1280px less 16px on each side) |
 
 ## Captures
 
-- [`chrome-wasm-dialog-390x480-long-content.png`](chrome-wasm-dialog-390x480-long-content.png) — constrained viewport, independently scrollable body, visible header/actions
-- [`chrome-wasm-dialog-named-desktop.png`](chrome-wasm-dialog-named-desktop.png) — named opt-in modal
-- [`chrome-wasm-dialog-reduced-motion.png`](chrome-wasm-dialog-reduced-motion.png) — reduced-motion emulation
+Chrome/WASM:
 
-The run covers legacy unnamed modal semantics, Overlay sibling composition, responsive 390×480 bounds, body-only scrolling, nested animation-end isolation, experimental named-modal semantics/Chromium AX-tree exposure, initial focus, Tab and Shift+Tab containment, Escape close, explicit launcher focus restoration, reduced-motion CSS and uncaught browser errors.
+- [390×480 long content](chrome-wasm-dialog-390x480-long-content.png) — safe viewport gutters, independently scrolling body, reachable header/actions.
+- [Named modal](chrome-wasm-dialog-named-desktop.png) — accessible name/description and initial focus.
+- [Reduced motion](chrome-wasm-dialog-reduced-motion.png) — `prefers-reduced-motion` emulation.
 
-## Evidence limits / remaining gates
+Chrome/InteractiveServer:
 
-These are raw, locally generated browser captures and Chromium automation results. They are **not** cross-browser certification, InteractiveServer coverage, physical keyboard acceptance, native Windows contrast-theme acceptance, or spoken screen-reader testing. The owned Penpot page and three boards now carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; that is technical review, not independent designer sign-off or pixel-diff acceptance.
+- [390×480 long content](chrome-server-dialog-390x480-long-content.png).
+- [Named modal](chrome-server-dialog-named-desktop.png).
+- [Reduced motion](chrome-server-dialog-reduced-motion.png).
 
-Exact-head GitHub Actions at `cccb7c613aca3b9721d731420925533da43c95b7`: **11/12 workflows successful**. In the 30-job compatibility-browser workflow, **29/30 jobs passed**; the only failure is the unrelated LabelInfo / Chrome / `fa-IR` disclosure assertion (`expanded` and `controls` missing). The workflow remains red and must be resolved or explicitly accepted by the maintainer; it is not a Dialog regression. A Dialog-specific InteractiveServer attempt against the published SSR host did not open the dialog and is not counted as coverage. No separate Edge Dialog-specific pass is claimed. Designer review, native OS, physical keyboard and spoken assistive-technology gates remain open. Keep the issue In progress until all required gates are satisfied and the PR is merged into `bluent-v3`.
+## Persistent CI coverage
+
+The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 25-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and three screenshots. The first run for the updated workflow is pending until the new PR head completes; a locally passing run is not represented as hosted CI evidence.
+
+## Evidence boundaries and remaining acceptance
+
+The reports and captures are local automated browser evidence. They are not native Windows Contrast Themes, physical keyboard hardware, or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
+
+The existing compatibility workflow also has an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on the previous exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. Keep #459 In progress and PR #604 Draft until the required gates are accepted and the PR is merged into `bluent-v3`.
 
 ## Reproduction
 
-Run from the repository root on Windows with Node 24, Chrome and the repository's npm dependencies available:
+The probe accepts these optional environment variables:
 
-```powershell
-npm --prefix src/Bluent.UI ci --no-audit --no-fund
-npm --prefix src/Bluent.UI run build:scss
-dotnet publish src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Release --no-restore -warnaserror
-$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
-node scripts/quality/probe_v3_dialog_issue459.mjs http://127.0.0.1:52621/Bluent
-```
+- `CHROME_PATH`: exact Chrome or Edge executable.
+- `BLUENT_DIALOG_ROUTE`: direct route for an InteractiveServer fixture; leave empty for the normal WebAssembly demo route.
+- `BLUENT_DIALOG_RENDER_MODE`: label stored in the report.
+- `BLUENT_DIALOG_BROWSER`: browser name stored in the report.
+- `BLUENT_DIALOG_EVIDENCE_KEY`: unique filename prefix (`chrome-wasm`, `edge-server`, etc.).
+- `BLUENT_DIALOG_SOURCE_SHA`: source commit recorded in the report.
 
-The probe navigates from the application root into the Dialog route to support a static host without SPA deep-link fallback. Use a fresh loopback port and serve the published `wwwroot` at `/Bluent/`; the sample port above is illustrative and must be confirmed free before starting a host.
+The InteractiveServer fixture is `src/Bluent.UI.Demo.SSR/Components/Pages/DialogsInteractiveServerProbe.razor`. Run that host from its published output directory so its static web assets load from the production manifest; a DLL started from the non-publish build directory is not equivalent evidence.

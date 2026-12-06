@@ -33,7 +33,7 @@ No `IDialogService` signature, `DialogSize` enum value, `MessageBoxButton`/`Mess
 | Area | Design intent | Implementation evidence required |
 |---|---|---|
 | Anatomy | Header / content / actions, with separate Overlay sibling | Source review plus rendered DOM |
-| Sizes | Preserve 4 values and constrain to viewport | Each size at desktop and narrow viewport |
+| Sizes | Preserve 4 values and constrain to viewport | Browser probe measures 300/600/900/1248px (FullWidth at 1280px viewport); responsive 390×480 viewport also verified |
 | Long content | Body-only vertical scrolling, header/actions remain reachable | Browser computed layout/scroll tests |
 | Nesting | Top-owner behavior and close restoration | Parent/child live keyboard and focus sequence |
 | Modality | Modal includes Overlay; modeless leaves page interactive | Modal and non-modal runtime comparison |
@@ -42,6 +42,10 @@ No `IDialogService` signature, `DialogSize` enum value, `MessageBoxButton`/`Mess
 | Theme | Host tokens for Light/Dark and portal scope option | Actual theme switch/browser style inspection |
 | Motion | Reduced-motion media query | Browser emulation; native preference separately |
 | Trust | MessageBox HTML boundary documented | Source and consumer example review |
+
+## Runtime evidence checkpoint — 2026-12-06
+
+The same 25-assertion probe now passes in Chrome 158 on both live WebAssembly and the production-published InteractiveServer fixture. It measures all four size values after entrance animation completion and checks modal/modeless semantics, actual Chromium AX-tree exposure, focus, keyboard flow, short-viewport body scrolling, nested animation isolation and reduced motion. The persistent hosted matrix adds Chrome/Edge × both render modes; its first exact-head result is pending. See [retained JSON and screenshots](../quality/evidence/issue-459/README.md).
 
 ## Deliberate non-claims
 

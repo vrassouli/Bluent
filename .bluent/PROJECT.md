@@ -1323,3 +1323,18 @@ The Penpot page 79 and all three Dialog boards are now titled **AI REVIEWED · V
 Exact-head hosted CI at `cccb7c613aca3b9721d731420925533da43c95b7` completed **11/12 workflows**; 29/30 compatibility-browser jobs passed. The one remaining failure is unrelated LabelInfo / Chrome / `fa-IR` disclosure state (`expanded` and `controls` missing), not a Dialog regression. The workflow remains red. The dedicated InteractiveServer Dialog attempt did not open the dialog and is not recorded as a pass; no separate Edge Dialog-specific pass is claimed. Native OS contrast, physical keyboard and spoken AT still need acceptance. Keep #459 In progress and PR #604 Draft; no merge/release/publish until gates pass and approval is recorded.
 
 See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md) and the task Skill for reproduction and limitations.
+
+
+## 2026-12-06 — Issue #459 Dialog runtime coverage follow-up
+
+The earlier checkpoint above records the then-current 17/17 WebAssembly run and the first unsuccessful Server attempt. That state is superseded by a corrected, source-matched runtime probe and a real fixture:
+
+- Added `src/Bluent.UI.Demo.SSR/Components/Pages/DialogsInteractiveServerProbe.razor`, which hosts the exact shared `Dialogs` showcase and `Containers` portal at `/compatibility/dialogs-server` under `InteractiveServer`.
+- Re-ran the same 25-assertion probe in Chrome 158: **25/25 WebAssembly** and **25/25 production-published InteractiveServer**. Both prove the current shared Dialog implementation, not a mock.
+- Extended the browser probe to wait for entrance animation completion and measure all four size values: Small 300px, Medium 600px, Large 900px, FullWidth 1248px at a 1280px viewport (16px safe gutters). Short viewport/body-only scroll, nested animation isolation, modal/modeless semantics, AX tree, focus/key flow and reduced motion remain green.
+- Added the dedicated `dialog-runtime` four-cell Chrome/Edge × InteractiveServer/WebAssembly job to `.github/workflows/v3-compatibility-browsers.yml`; it retains JSON and PNG evidence per cell. First exact-head hosted results are pending.
+- Updated the canonical reference, design/API contract, task Skill, evidence README and component router. The Penpot source remains AI-reviewed proposal/technical parity, not a claim of independent visual sign-off or pixel-diff acceptance.
+
+The previous compatibility workflow's sole red result was Label Info / Chrome / `fa-IR` disclosure state, unrelated to Dialog. It remains out of scope for this task branch and must still be reported, not masked. Native OS Contrast Themes, physical keyboard and spoken screen-reader checks remain distinct and are not inferred from Chromium automation. #459 stays **In progress**, PR #604 stays Draft until latest exact-head hosted CI and applicable acceptance/merge gates are complete. No stable 2.x branch, NuGet package, release or deployment is changed.
+
+See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md), the [canonical component record](../docs/v3/components/dialog.md) and the task Skill for reproduction and limitations.

@@ -15,7 +15,7 @@
 | Showcase | `/components/dialogs` — `src/Bluent.UI.Demo.Pages/Pages/Components/Dialogs.razor` |
 | Design | Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `0a018e3b-8cb1-80f0-8009-0e3de20573c1` |
 | Design boards | Anatomy `0a018e3b-8cb1-80f0-8009-0e3e4524c39c`; size/stack `0a018e3b-8cb1-80f0-8009-0e3e47a4d023`; responsive/a11y `0a018e3b-8cb1-80f0-8009-0e3e4cbe7745` |
-| Status | In progress; implementation and local tests pass; previous implementation-head CI had one unrelated LabelInfo failure, and exact-head CI for the documentation follow-up is running. Human/platform acceptance remains open. PR [#604](https://github.com/vrassouli/Bluent/pull/604) is Draft. |
+| Status | In progress; local Chrome/WASM and production-published InteractiveServer probes each pass 25/25. A four-cell Chrome/Edge × Server/WASM CI lane has been added; hosted results for the latest head are pending. The previous exact-head compatibility run had one unrelated Label Info / Chrome / `fa-IR` failure. PR [#604](https://github.com/vrassouli/Bluent/pull/604) remains Draft. |
 
 The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed.
 
@@ -84,6 +84,17 @@ Inherited from `BluentComponentBase`: `AdditionalAttributes` (`Dictionary<string
 - `DialogAction` exposes `Text`, `Result`, `Primary`, `FormToSubmit` and optional `Callback`.
 
 A result action without a callback closes the Dialog and resolves its service task with `Result`. A callback action is caller-owned and does **not** close automatically; the callback must call `Dialog.Close(result)` when appropriate. Form submission remains native HTML form submission.
+
+### Size and viewport behavior
+
+| `DialogSize` | Surface width |
+|---|---:|
+| `Small` | 300px |
+| `Medium` | 600px |
+| `Large` | 900px |
+| `FullWidth` | Available viewport width minus the 16px safe inset on each inline edge |
+
+Every size is viewport-clamped; at a 1280px viewport, `FullWidth` measures 1248px. Short viewports constrain the surface height, while only the content body scrolls. A real Chrome browser probe measures all four sizes after the entrance animation has settled in both WebAssembly and production-published InteractiveServer.
 
 ## Usage
 
