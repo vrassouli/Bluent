@@ -128,7 +128,7 @@
       "name": "#457 detached theme probe opens and exposes its real Bluent Switch",
       "pass": true,
       "details": {
-        "id": "f26acf769_surface",
+        "id": "fff28479_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -144,7 +144,7 @@
       "name": "#457 native Switch is a descendant of the open detached Popover surface",
       "pass": true,
       "details": {
-        "id": "f26acf769_surface",
+        "id": "fff28479_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -160,7 +160,7 @@
       "name": "#457 detached surface provides a stable Light-theme baseline",
       "pass": true,
       "details": {
-        "id": "f26acf769_surface",
+        "id": "fff28479_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -177,7 +177,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f26acf769_surface",
+          "id": "fff28479_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -189,7 +189,7 @@
           "inside": true
         },
         "after": {
-          "id": "f26acf769_surface",
+          "id": "fff28479_surface",
           "checked": true,
           "mode": "dark",
           "background": "rgb(41, 41, 41)",
@@ -207,7 +207,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f26acf769_surface",
+          "id": "fff28479_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -219,7 +219,7 @@
           "inside": true
         },
         "after": {
-          "id": "f26acf769_surface",
+          "id": "fff28479_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -313,15 +313,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f45b4c9f3_surface",
-        "surface": "f45b4c9f3_surface"
+        "controls": "f1d5263ee_surface",
+        "surface": "f1d5263ee_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f45b4c9f3_surface",
+        "id": "f1d5263ee_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -336,9 +336,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f45b4c9f3_surface",
+        "controls": "f1d5263ee_surface",
         "controlsTargetIds": [
-          "f45b4c9f3_surface"
+          "f1d5263ee_surface"
         ]
       }
     },
@@ -375,8 +375,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f669bc997_surface",
-        "surfaceId": "f669bc997_surface",
+        "controls": "f75d0f606_surface",
+        "surfaceId": "f75d0f606_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -441,7 +441,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f6d1667f3_surface",
+          "surfaceId": "f5957baa4_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -449,7 +449,7 @@
         "ax": {
           "role": "group",
           "name": "Initial live Popover group",
-          "backendDOMNodeId": 448
+          "backendDOMNodeId": 445
         }
       }
     },
@@ -461,7 +461,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f6d1667f3_surface",
+        "surfaceId": "f5957baa4_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -473,7 +473,7 @@
       "details": {
         "role": "dialog",
         "name": "Updated Popover dialog",
-        "backendDOMNodeId": 448
+        "backendDOMNodeId": 445
       }
     },
     {
@@ -758,8 +758,8 @@
         "file": "popover-rtl-emulated-contrast-Chrome.png",
         "width": 764,
         "height": 429,
-        "bytes": 27745,
-        "sha256": "5ca3118a2159406f2e6975075dc4d9bad99beac759609519c0d03d6b3133905a",
+        "bytes": 28579,
+        "sha256": "c78fca49e08b65b8dcde09855228f8124f300c4f76cdfc369efcbc277378a053",
         "sampledPixels": 2380,
         "uniqueSampleColors": 58,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
@@ -788,10 +788,10 @@
         "file": "popover-theme-dark-open-Chrome.png",
         "width": 764,
         "height": 429,
-        "bytes": 30217,
-        "sha256": "97e9c4637f936fc31de1a79240af5e1683dfd2a6336539d6ef02c09961e5968d",
+        "bytes": 31353,
+        "sha256": "02cfe8a0ee8442cc17b1d5e5df0cd18200d50dfe663d65841775a6533f460988",
         "sampledPixels": 2380,
-        "uniqueSampleColors": 80,
+        "uniqueSampleColors": 83,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       }
     ]

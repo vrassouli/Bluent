@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f24625a20_surface",
-        "surface": "f24625a20_surface"
+        "controls": "f4d0be29c_surface",
+        "surface": "f4d0be29c_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f24625a20_surface",
+        "id": "f4d0be29c_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f24625a20_surface",
+        "controls": "f4d0be29c_surface",
         "controlsTargetIds": [
-          "f24625a20_surface"
+          "f4d0be29c_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f21e52255_surface",
-        "surfaceId": "f21e52255_surface",
+        "controls": "f3cf686ef_surface",
+        "surfaceId": "f3cf686ef_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -212,7 +212,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "fd5c59be_surface",
+          "surfaceId": "f7e226cd2_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -232,7 +232,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "fd5c59be_surface",
+        "surfaceId": "f7e226cd2_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -505,7 +505,7 @@
   "cleanupAttempts": [
     {
       "supported": true,
-      "output": "killed=7 remaining=0"
+      "output": "killed=6 remaining=0"
     }
   ],
   "errors": [],
@@ -519,20 +519,20 @@
         "file": "popover-Edge.png",
         "width": 756,
         "height": 441,
-        "bytes": 21836,
-        "sha256": "37f3d92b897d56c7091317c4013bc2ae552fc64730ae377c753c61ea88693d21",
+        "bytes": 22786,
+        "sha256": "c84c827039ee9c9f861a797eed78547c5f1cac27dd8d68ab046e9b340974e26e",
         "sampledPixels": 2415,
-        "uniqueSampleColors": 58,
+        "uniqueSampleColors": 59,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {
         "file": "popover-rtl-emulated-contrast-Edge.png",
         "width": 756,
         "height": 441,
-        "bytes": 18776,
-        "sha256": "d5b73b9458fd7eb9d7ba141ad738299f835703d518fe54e7982b207be9695e22",
+        "bytes": 16646,
+        "sha256": "cbc38a108897ec13065c9920fb335176e9ad888f7ae2b9fd94a1c0244a128508",
         "sampledPixels": 2415,
-        "uniqueSampleColors": 50,
+        "uniqueSampleColors": 43,
         "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
       },
       {

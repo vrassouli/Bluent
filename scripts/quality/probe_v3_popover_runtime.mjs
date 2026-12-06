@@ -149,11 +149,14 @@ try{
   await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",buttons:1,clickCount:1});
   await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:point.x,y:point.y,button:"left",buttons:0,clickCount:1});
   const getThemeProbe=()=>cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor),root=content?.closest('.bui-popover-surface');if(!content||!label||!input||!root)return false;const c=getComputedStyle(root),r=root.getBoundingClientRect();return {id:root.id,checked:input.checked,mode:document.documentElement.getAttribute('data-bui-theme')||'light',background:c.backgroundColor,foreground:c.color,width:r.width,height:r.height,role:root.getAttribute('role'),open:root.classList.contains('show')&&!root.classList.contains('hidden'),inside:root.contains(input)};})()");
-  const clickThemeLabel=async()=>{
-   const p=await until(()=>cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),l=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open');if(!l)return null;const r=l.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2&&document.elementFromPoint(x,y)?.closest('label')===l?{x,y}:null;})()"),"visible in-surface native Switch label",12000);
-   await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:p.x,y:p.y,button:"none",buttons:0});
-   await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:p.x,y:p.y,button:"left",buttons:1,clickCount:1});
-   await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:p.x,y:p.y,button:"left",buttons:0,clickCount:1});
+  const toggleThemeBySpace=async()=>{
+   const id=await cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor);return input?.type==='checkbox'&&input.getAttribute('role')==='switch'?input.id:null;})()");
+   if(!id)throw Error("Detached Popover Switch input was not found");
+   await cdp.js("document.getElementById("+JSON.stringify(id)+").focus({preventScroll:true})");
+   const focused=await cdp.js("document.activeElement?.id==="+JSON.stringify(id));
+   if(!focused)throw Error("Detached Popover Switch did not receive keyboard focus");
+   await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
+   await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
   };
   const opened=await until(getThemeProbe,"theme probe surface and native Switch mounted",12000);
   result("#457 detached theme probe opens and exposes its real Bluent Switch",!!opened,opened);
@@ -161,18 +164,18 @@ try{
   result("#457 native Switch is a descendant of the open detached Popover surface",controlOk,opened);
   // Two real in-surface toggles always leave the per-component value false
   // and the document in Light, regardless of the Header's saved initial theme.
-  await clickThemeLabel();
+  await toggleThemeBySpace();
   await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked;},"first in-surface theme toggle",10000);
-  await clickThemeLabel();
+  await toggleThemeBySpace();
   const light=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"normalized Light theme with detached surface open",12000);
   const lightValid=!!light&&light.width>0&&light.height>0&&light.inside&&light.role==="group";
   result("#457 detached surface provides a stable Light-theme baseline",lightValid,light);
-  await clickThemeLabel();
-  const dark=await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},"live Dark theme propagation",15000);
+  await toggleThemeBySpace();
+  let dark; try { dark=await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},"live Dark theme propagation",15000); } catch(error) { const latest=await getThemeProbe(); throw Error(String(error)+"; last theme state="+JSON.stringify(latest)); }
   const darkValid=!!dark&&dark.id===light.id&&dark.background!==light.background&&dark.foreground!==light.foreground&&dark.width>0&&dark.height>0&&dark.role===light.role&&dark.inside;
   result("#457 Dark theme updates the still-open detached surface without replacing its DOM identity",darkValid,{before:light,after:dark});
   if(dark){const shot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync(join(evidence,"popover-theme-dark-open-"+brand+".png"),Buffer.from(shot.data,"base64"));}
-  await clickThemeLabel();
+  await toggleThemeBySpace();
   const restored=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"live Light theme restoration",15000);
   const restoredValid=!!restored&&restored.id===light.id&&restored.background===light.background&&restored.foreground===light.foreground&&restored.width>0&&restored.height>0&&restored.inside;
   result("#457 returning to Light restores original colors and preserves the open Popover",restoredValid,{before:light,after:restored});
