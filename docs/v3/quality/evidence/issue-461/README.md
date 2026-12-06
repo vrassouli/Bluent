@@ -7,7 +7,7 @@
 - Issue: [#461](https://github.com/vrassouli/Bluent/issues/461).
 - Task branch: `v3/issue-461-menu`, based on `origin/bluent-v3` at `78473816`.
 - Design: [Figma anatomy/API board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-169), [keyboard/focus board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305), [state/theme/RTL board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375). Existing Bluent working file, page `14:2`; Figma fallback was used because the Penpot connection was unavailable. Boards are editable and remain **DRAFT · SOURCE REVIEW** pending a separate design-to-code parity review. Roboto is only a temporary Figma canvas font because Segoe UI is absent from the file font catalogue; runtime typography remains the existing Segoe UI stack.
-- Source inventory and component contract: [Menu v3 reference](../../components/menu.md) and [design/API contract](../../design/MENU-DESIGN-AND-API-CONTRACT.md).
+- Source inventory and component contract: [Menu v3 reference](../../../components/menu.md) and [design/API contract](../../../design/MENU-DESIGN-AND-API-CONTRACT.md).
 
 ## Automated validation
 
