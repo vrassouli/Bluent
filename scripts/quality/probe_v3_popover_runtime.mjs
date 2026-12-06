@@ -328,6 +328,8 @@ try{
  const namedSurfaceAx=await surfaceAxEvidence(cdp,namedSurfaceDom.surfaceId);
  result("Chromium AX tree computes the named detached surface from aria-labelledby",
    namedSurfaceAx.role==='group'&&namedSurfaceAx.name==='Named Popover surface',namedSurfaceAx);
+ const namedTriggerFocusedForEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("named opt-in Popover trigger owns focus before Escape",namedTriggerFocusedForEscape);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  const namedSurfaceClosed=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()"),"named Popover closes and returns focus to its exact trigger",9000);

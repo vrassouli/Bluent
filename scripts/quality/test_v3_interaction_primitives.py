@@ -210,6 +210,7 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn("if(verified){point=verified;break;}",probe)
         self.assertIn("hit===b||b.contains(hit)",probe)
         self.assertIn('return state&&state.open?state:false;',probe)
+        self.assertIn('named opt-in Popover trigger owns focus before Escape',probe)
         self.assertIn('live opt-in Popover trigger owns focus before Escape',probe)
         self.assertIn('live refreshed opt-in Popover trigger owns focus before Escape',probe)
         self.assertIn("b.focus();return document.activeElement===b;",probe)
