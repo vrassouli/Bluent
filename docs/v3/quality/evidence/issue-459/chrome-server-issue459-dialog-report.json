@@ -5,11 +5,11 @@
   "browserProtocolVersion": "1.3",
   "renderMode": "InteractiveServer (production published)",
   "runtime": "v26.14.0",
-  "sourceCommit": "376b531099e4f741528447387d31e849178776ca",
-  "testedAt": "2026-12-06T19:48:31.467Z",
+  "sourceCommit": "92c9f15f90684453737dc3e46ace4e46f1944273",
+  "testedAt": "2026-12-06T20:29:49.382Z",
   "url": "http://127.0.0.1:5189/compatibility/dialogs-server",
-  "passed": 25,
-  "total": 25,
+  "passed": 31,
+  "total": 31,
   "checks": [
     {
       "name": "structured dialog launcher exists",
@@ -185,7 +185,7 @@
     {
       "name": "Tab remains inside the active modal",
       "pass": true,
-      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f9eb24d0\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f6a36226a\" class=\"bui-icon icon-ic_fluent_dismiss"
+      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f392206e0\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f2a328c4f\" class=\"bui-icon icon-ic_fluent_dismis"
     },
     {
       "name": "Shift+Tab remains inside the active modal",
@@ -232,6 +232,84 @@
         "matches": true,
         "duration": "0.001s",
         "delay": "0s"
+      }
+    },
+    {
+      "name": "RTL direction reaches the portal Dialog and action row",
+      "pass": true,
+      "detail": {
+        "documentDirection": "rtl",
+        "dialogDirection": "rtl",
+        "actionsDirection": "rtl",
+        "dialog": {
+          "left": 407.4761657714844,
+          "right": 872.5238037109375
+        },
+        "actions": {
+          "left": 426.8531494140625,
+          "right": 853.1468505859375
+        },
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    {
+      "name": "RTL Dialog and actions remain inside the layout viewport",
+      "pass": true,
+      "detail": {
+        "documentDirection": "rtl",
+        "dialogDirection": "rtl",
+        "actionsDirection": "rtl",
+        "dialog": {
+          "left": 407.4761657714844,
+          "right": 872.5238037109375
+        },
+        "actions": {
+          "left": 426.8531494140625,
+          "right": 853.1468505859375
+        },
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    {
+      "name": "Light theme token is applied to the Dialog surface",
+      "pass": true,
+      "detail": {
+        "token": "#fff",
+        "surface": "rgb(255, 255, 255)",
+        "foreground": "rgb(36, 36, 36)"
+      }
+    },
+    {
+      "name": "Dark theme token changes and is applied to the Dialog surface",
+      "pass": true,
+      "detail": {
+        "token": "#292929",
+        "surface": "rgb(41, 41, 41)",
+        "foreground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Forced Colors exposes system surface, text and a visible edge",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "background": "rgb(0, 0, 0)",
+        "foreground": "rgb(255, 255, 255)",
+        "borderColor": "rgb(255, 255, 255)",
+        "borderWidth": "1px",
+        "shadow": "none",
+        "visible": true
+      }
+    },
+    {
+      "name": "Forced Colors Dialog text contrast is at least 4.5:1",
+      "pass": true,
+      "detail": {
+        "contrast": 21,
+        "background": "rgb(0, 0, 0)",
+        "foreground": "rgb(255, 255, 255)"
       }
     },
     {
@@ -287,7 +365,11 @@
   "screenshots": [
     "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-390x480-long-content.png",
     "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-named-desktop.png",
-    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-reduced-motion.png"
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-reduced-motion.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-rtl.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-light.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-dark.png",
+    "/private/tmp/Bluent-459-dialog/docs/v3/quality/evidence/issue-459/chrome-server-dialog-forced-colors.png"
   ],
   "runtimeErrors": []
 }
