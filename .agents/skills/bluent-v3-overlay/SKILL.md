@@ -17,7 +17,7 @@
 - Inherited Tooltip members: `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`; Tooltip service lifecycle is owned by `BluentUiComponentBase`.
 - Root is a generic `div.bui-overlay`. Do not add a role, aria-modal, accessible name, tabindex, Escape listener, focus trap or keyboard model to this scrim.
 - `OnClick` is attached to the root `div`. Descendant clicks bubble to it. Consumers with nested content that should not dismiss the surface must use `@onclick:stopPropagation="true"` on the child surface.
-- DialogContainer and DrawerContainer render Overlay and their content as siblings; their owners retain modality, focus, Escape and stack responsibilities.
+- DialogContainer and DrawerContainer render Overlay and their content as siblings. The current Dialog supports opt-in accessible naming, keyboard/Escape behavior and focus return through DialogConfiguration. The current Drawer does not yet expose equivalent semantics/focus/Escape behavior; track that separate component gap in #460. Do not claim Drawer accessibility based on sibling composition.
 - No new token: use `--colorBackgroundOverlay` from the Light/Dark brand palettes.
 
 ## Styling invariants

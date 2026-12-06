@@ -20,7 +20,7 @@ The file already had its three-page Starter limit; the new Overlay board is a de
 
 Overlay is the low-level full-viewport scrim behind an owning surface. It is not Dialog, Drawer, Popover, Portal or a generic modal manager. Fluent 2 alignment applies to the visual role of a dimming surface, while Bluent preserves its established minimal Blazor API.
 
-The component does not own visibility state, a surface position, modality, focus, keyboard handling, accessible name, role, or stack management. Those responsibilities remain with the actual consumer. This intentionally avoids inventing public surface members to make the scrim behave like a Dialog.
+The component does not own visibility state, a surface position, modality, focus, keyboard handling, accessible name, role, or stack management. Those responsibilities remain outside the scrim. The Dialog has an opt-in owner configuration; Drawer parity is not yet implemented and remains tracked in #460. This intentionally avoids inventing public surface members to make the scrim behave like a Dialog.
 
 ## Source-verified API
 
@@ -48,7 +48,7 @@ The actual Razor source places `@onclick=OnClick` on the root `div` and renders 
 
 For a custom surface nested inside Overlay, the consumer places `@onclick:stopPropagation="true"` on the interactive child surface if clicks within that surface must not trigger dismissal. The dedicated `/components/overlays` demo demonstrates this pattern.
 
-DialogContainer and DrawerContainer render the Overlay and Dialog/Drawer content as sibling layers. This existing composition preserves outside/backdrop click behavior without changing Overlay's handler. This distinction must remain explicit in docs and tests.
+DialogContainer and DrawerContainer render the Overlay and their content as sibling layers. This existing composition preserves outside/backdrop click behavior without changing Overlay's handler. The current Dialog opt-in configuration can provide dialog name/description, Escape handling and focus return. The current Drawer does not expose an equivalent semantic/focus/keyboard contract; those component-level gaps are tracked in [Issue #460](https://github.com/vrassouli/Bluent/issues/460). This distinction must remain explicit in docs and tests.
 
 ## Visual and motion decisions
 

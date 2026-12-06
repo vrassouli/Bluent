@@ -288,9 +288,11 @@ did not change.
 
 ## Overlay #458 — v3 task addendum (2026-12-06)
 
-- Project #5: **In progress**; task branch `v3/issue-458-overlay` targets `bluent-v3`. #552 exception is scoped to #458 only.
+- Project #5: **Review**; PR #602 is open and task branch `v3/issue-458-overlay` targets `bluent-v3`. #552 exception is scoped to #458 only.
 - Preserve the minimal source API (`ChildContent`, `OnClick` + inherited base surface); consume the existing Light/Dark `--colorBackgroundOverlay` token. No new modal, focus, keyboard or positioning API.
-- Demo `/components/overlays`; click bubbling and child-owned stop-propagation are explicit. Dialog/Drawer own their own accessibility and lifecycle; this task tests the Dialog sibling composition.
+- Demo `/components/overlays`; click bubbling and child-owned stop-propagation are explicit. Dialog has opt-in accessible name/description, Escape and focus return; Drawer accessibility/focus/Escape parity is tracked separately in #460. The #458 scope tests its sibling backdrop only.
 - Figma fallback board `210:155`, component set `209:170`, four Light/Dark × Standard/Reduced variants. Board is a design study, not a human sign-off or pixel-diff baseline.
-- Evidence: Bluent.UI and Demo.Pages Release builds 0 warnings/errors; focused renderer 3/3; source guard 5/5; docs/Skills contracts clean; Chrome WASM 16/16; evidence retained in `docs/v3/quality/evidence/issue-458/`.
+- Evidence: Bluent.UI and Demo.Pages Release builds 0 warnings/errors; focused renderer 3/3; source guard 6/6; docs/Skills contracts clean; Chrome WASM 21/21; evidence retained in `docs/v3/quality/evidence/issue-458/`.
 - Native OS contrast/spoken AT, full Drawer host parity, hosted CI and independent PR review remain unclaimed. No merge, v2.x/stable/package/deployment change.
+
+- Acceptance follow-up (2026-12-06): source guard 6/6; browser probe 21/21 including named Dialog role/name/description/aria-modal, Escape and trigger focus return; native High Contrast Black screenshot and earlier NVDA name/description transcript are retained with the transcript launcher limitation explained in evidence README. Figma board 210:155 ownership/contrast notes corrected. #460 receives the Drawer semantic/focus/Escape gap. Existing PR #602 needs a fresh exact-head CI run after the evidence commit; human visual-parity signoff still pending. Project #5 Review; no merge or v2.x/stable changes.

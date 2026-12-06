@@ -49,12 +49,26 @@ class OverlaySourceContractTests(unittest.TestCase):
         demo = read("src/Bluent.UI.Demo.Pages/Pages/Components/Overlays.razor")
         self.assertIn('@onclick:stopPropagation="true"', demo)
         self.assertIn('OnClick="CloseOverlay"', demo)
-        self.assertIn("DialogService.ShowMessageBoxAsync", demo)
-        self.assertIn("sibling layers", demo)
+        self.assertIn("DialogService.ShowAsync", demo)
+        self.assertIn('AccessibleName = "Overlay demonstration dialog"', demo)
+        self.assertIn("sibling backdrop composition", demo)
         project = read("src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj")
         self.assertIn('Pages\\Components\\Overlays.razor', project)
         nav = read("src/Bluent.UI.Demo.Pages/Layout/Side.razor")
         self.assertIn('Href="components/overlays"', nav)
+
+    def test_demo_opts_into_named_accessible_dialog_and_explicit_focus_return(self):
+        demo = read("src/Bluent.UI.Demo.Pages/Pages/Components/Overlays.razor")
+        for member in (
+            'AccessibleName = "Overlay demonstration dialog"',
+            'AccessibleDescription = "This modal dialog owns the sibling Overlay. Press Escape to close it."',
+            'CloseButtonLabel = "Close dialog"',
+            'ReturnFocusTargetId = "overlay-dialog-launcher"',
+            'EnableModalKeyboard = true',
+        ):
+            with self.subTest(member=member):
+                self.assertIn(member, demo)
+        self.assertNotIn("ShowMessageBoxAsync", demo)
 
 
 if __name__ == "__main__":

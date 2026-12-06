@@ -1,11 +1,11 @@
 ## 2026-12-06 Overlay #458 — task-branch implementation checkpoint
 
-- Branch `v3/issue-458-overlay` → `bluent-v3`; Project #5 remains **In progress**. The user authorized #458 specifically; the wider post-first-18 queue remains paused.
+- Branch `v3/issue-458-overlay` → `bluent-v3`; Project #5 is **Review**; PR #602 is open and unmerged. The user authorized #458 specifically; the wider post-first-18 queue remains paused.
 - Overlay API remains `ChildContent` + `OnClick` plus inherited base/Tooltip members. Theme scrim now consumes `--colorBackgroundOverlay` (Light .4 / Dark .5); viewport/z-index/fade/reduced-motion invariants remain.
-- `/components/overlays` demonstrates root click bubbling, child-owned stop-propagation and Dialog sibling composition. Dialog/Drawer own modality, keyboard and focus; those are not Overlay API features.
+- `/components/overlays` demonstrates root click bubbling, child-owned stop-propagation and Dialog sibling composition. Dialog supports opt-in accessible naming, Escape and focus return; current Drawer parity gaps are tracked separately in #460.
 - Figma fallback board `210:155` / set `209:170` is an editable four-variant design study, not human sign-off/pixel-diff approval.
-- Local gates: Bluent.UI and Demo.Pages Release builds 0/0; focused renderer 3/3; source contract 5/5; docs/Skills checks clean. Real Chrome WASM 16/16, no runtime exceptions. Evidence README/report/PNG in `docs/v3/quality/evidence/issue-458/`.
-- Native OS contrast/spoken AT, exhaustive Drawer host acceptance, human design approval, hosted CI and PR review are not claimed. No merge or stable/v2.x/package/deployment changes.
+- Local gates: Bluent.UI and Demo.Pages Release builds 0/0; focused renderer 3/3; source contract 6/6; docs/Skills checks clean. Real Chrome WASM 21/21, no runtime exceptions. Native HC/NVDA evidence is scoped in the evidence README; the saved transcript is from the earlier MessageBox trigger. Evidence README/report/PNG in `docs/v3/quality/evidence/issue-458/`.
+- Current browser probe verifies named Dialog ARIA semantics, Escape and focus restoration. Targeted native HC screenshot and prior NVDA name/description announcement are recorded; do not claim native focus restoration for the current trigger. Drawer semantics/focus/Escape remain in #460; human design approval and fresh exact-head CI are pending. No merge or stable/v2.x/package/deployment changes.
 
 ## 2026-12-03 ProgressBar #449 — AI design acceptance and review handoff
 

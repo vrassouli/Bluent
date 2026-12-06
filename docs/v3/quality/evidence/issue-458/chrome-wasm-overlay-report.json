@@ -3,14 +3,14 @@
   "browser": "Chrome headless",
   "renderMode": "Blazor WebAssembly Debug",
   "route": "/components/overlays",
-  "passed": 18,
-  "total": 18,
+  "passed": 21,
+  "total": 21,
   "checks": [
     {
       "name": "Blazor WebAssembly Overlay showcase loaded",
       "pass": true,
       "detail": {
-        "url": "http://127.0.0.1:62440/components/overlays"
+        "url": "http://127.0.0.1:59466/components/overlays"
       }
     },
     {
@@ -146,6 +146,26 @@
     {
       "name": "Dialog container renders its own Overlay and Dialog surface",
       "pass": true
+    },
+    {
+      "name": "named Dialog exposes role, accessible name/description, aria-modal and programmatic focus",
+      "pass": true,
+      "detail": {
+        "role": "dialog",
+        "name": "Overlay demonstration dialog",
+        "description": "This modal dialog owns the sibling Overlay. Press Escape to close it.",
+        "modal": "true",
+        "tabIndex": "-1"
+      }
+    },
+    {
+      "name": "named modal Dialog closes on Escape",
+      "pass": true
+    },
+    {
+      "name": "Dialog restores focus to its explicit launcher",
+      "pass": true,
+      "detail": "overlay-dialog-launcher"
     },
     {
       "name": "no uncaught Chromium runtime exceptions",

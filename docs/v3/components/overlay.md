@@ -56,7 +56,7 @@ When interactive content is placed inside Overlay and should not dismiss its own
 
 Without `@onclick:stopPropagation="true"`, clicks from descendants bubble and invoke the root `OnClick` callback. This is consumer-owned behavior; the primitive's event wiring and public API remain unchanged.
 
-The existing `DialogContainer` and `DrawerContainer` render Overlay as a sibling layer beside the dialog/drawer content. The dedicated showcase and Chromium runtime evidence exercise both the Dialog and modal Drawer container composition. This keeps surface clicks outside the Overlay event subtree. The owning Dialog/Drawer remains responsible for modal semantics, accessible naming, focus entry/restoration, Escape handling, modality and stack order.
+The existing `DialogContainer` and `DrawerContainer` render Overlay as a sibling layer beside their surface content. This keeps surface clicks outside the Overlay event subtree. The Dialog path has an opt-in named/keyboard-enabled configuration and is exercised by this issue with an accessible name/description, Escape handling and explicit focus return. The current Drawer source has no equivalent dialog role/name, focus lifecycle or Escape model; its acceptance is tracked separately in [Issue #460](https://github.com/vrassouli/Bluent/issues/460). Do not infer Drawer accessibility from the sibling-layer composition or backdrop-dismissal demo.
 
 Overlay itself does not add `role="dialog"`, `aria-modal`, an accessible name, a `tabindex`, a focus trap, Escape handling, or a keyboard interaction model. A scrim is not a modal surface and must not be used as the sole indication of modality.
 
@@ -88,7 +88,7 @@ The consumer owns the visible lifecycle. If `ChildContent` contains a panel, the
 
 ### Dialog/Drawer backdrop
 
-Use `IDialogService` / `IDrawerService` and render the shared `<Containers />` component in the application layout. Do not mount a second Overlay manually for a Dialog or Drawer. Their container manages the sibling overlay and surface stack.
+Use `IDialogService` / `IDrawerService` and render the shared `<Containers />` component in the application layout. Do not mount a second Overlay manually. Both containers currently compose a sibling Overlay layer; the Dialog has an opt-in accessibility/keyboard configuration, while the current Drawer accessibility/focus/Escape gaps are tracked in [#460](https://github.com/vrassouli/Bluent/issues/460).
 
 ## Migration impact
 

@@ -7,8 +7,8 @@
 
 - Preserve the direct `ChildContent` and `OnClick` API and inherited Bluent base surface; do not turn the scrim into a modal/focus/keyboard owner.
 - Replace the hard-coded background with the existing `--colorBackgroundOverlay` token (Light 40% black / Dark 50% black), retaining viewport coverage, stacking, fade timing and reduced-motion behavior.
-- Document root click bubbling from ChildContent; demonstrate consumer-owned `@onclick:stopPropagation` and the existing Dialog sibling-layer composition in `/components/overlays`.
-- Add the canonical v3 record, Figma design/API contract, API/asset inventory, migration entry M45, task Skill and source/renderer regression tests. This work remains unreleased and isolated to `v3/issue-458-overlay`; browser/native OS/AT and final design acceptance are tracked separately.
+- Document root click bubbling from ChildContent; demonstrate consumer-owned `@onclick:stopPropagation` and a named modal Dialog with opt-in accessible name/description, Escape and focus return in `/components/overlays`. Drawer semantics/focus/Escape remain separately tracked in #460.
+- Add the canonical v3 record, Figma design/API contract, API/asset inventory, migration entry M45, task Skill and source/renderer regression tests. This work remains unreleased and isolated to `v3/issue-458-overlay`; browser verification is 21/21; targeted native High Contrast/NVDA evidence is scoped in the evidence README; independent design approval remains open.
 
 ### Popover (#457) — anchored contextual surface
 

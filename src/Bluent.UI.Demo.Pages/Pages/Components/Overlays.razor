@@ -47,10 +47,10 @@
         <h3 class="mt-8">Dialog-owned overlay</h3>
         <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
             <p>
-                The shared DialogContainer renders the Overlay and dialog surface as sibling layers.
-                The dialog owns modality, keyboard handling, focus management and stacking.
+                The named modal Dialog renders beside the Overlay and opts into an announced name/description, Escape handling and focus return.
+                Drawer uses the same sibling backdrop composition; its full semantics and keyboard/focus behavior are tracked separately in #460.
             </p>
-            <Button Text="Open modal message box" OnClick="OpenModalDialog" />
+            <Button Text="Open modal dialog" Id="overlay-dialog-launcher" OnClick="OpenModalDialog" />
             <Button Text="Open modal drawer" OnClick="OpenModalDrawer" />
         </section>
 
@@ -61,7 +61,7 @@
                 <li><code>OnClick</code> handles bubbled clicks on the root; it does not perform backdrop hit-testing.</li>
                 <li>Interactive ChildContent should stop propagation when clicks inside must not dismiss the owner.</li>
                 <li>Overlay does not add a role, accessible name, focus trap, Escape handling or modal lifecycle.</li>
-                <li>The owning Dialog or Drawer supplies surface semantics, focus behavior and stack order.</li>
+                <li>The named Dialog can supply modal semantics and focus/keyboard behavior; Drawer accessibility and focus behavior are tracked separately in #460.</li>
                 <li>Light/Dark scrim opacity comes from <code>--colorBackgroundOverlay</code>; reduced motion disables the fade timing.</li>
             </ul>
         </section>
@@ -86,9 +86,22 @@
 
     private async Task OpenModalDialog()
     {
-        await DialogService.ShowMessageBoxAsync(
-            "Dialog-owned overlay",
-            "The DialogContainer owns this modal surface and its sibling Overlay layer.");
+        RenderFragment content = builder =>
+        {
+            builder.OpenElement(0, "section");
+            builder.AddAttribute(1, "class", "p-6");
+            builder.AddContent(2, "The DialogContainer owns this modal surface and its sibling Overlay layer.");
+            builder.CloseElement();
+        };
+
+        await DialogService.ShowAsync(content, new DialogConfiguration(modal: true)
+        {
+            AccessibleName = "Overlay demonstration dialog",
+            AccessibleDescription = "This modal dialog owns the sibling Overlay. Press Escape to close it.",
+            CloseButtonLabel = "Close dialog",
+            ReturnFocusTargetId = "overlay-dialog-launcher",
+            EnableModalKeyboard = true
+        });
     }
 
     private async Task OpenModalDrawer()
