@@ -222,13 +222,17 @@ try {
     app = launch('dotnet', ['Bluent.UI.Demo.SSR.dll'], publish, { ...process.env, ASPNETCORE_ENVIRONMENT: 'Production', ASPNETCORE_URLS: hostUrl });
   } else {
     // Debug index uses base href=/; Release index is deliberately based at /Bluent/ for GitHub Pages.
-    app = launch('dotnet', ['run', '--project', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-launch-profile', '--urls', hostUrl], root);
+    app = launch('dotnet', ['run', '--project', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-launch-profile', '--no-restore'], root, {
+      ...process.env,
+      ASPNETCORE_ENVIRONMENT: 'Development',
+      ASPNETCORE_URLS: hostUrl,
+    });
   }
   await poll(async () => {
     if (app.exitCode !== null) throw new Error(`Demo host exited: ${app.tail()}`);
-    const response = await fetch(url, { signal: AbortSignal.timeout(1500) });
-    return response.ok;
-  }, `Menu ${mode} demo host`);
+    const response = await fetch(url, { signal: AbortSignal.timeout(1500) }).catch(() => null);
+    return response?.ok === true;
+  }, `Menu ${mode} demo host at ${url} (last host output: ${app.tail() || '<no output>'})`);
 
   const profile = join(work, 'browser');
   browser = launch(browserPath, ['--headless=new','--no-sandbox','--disable-gpu','--disable-extensions','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--remote-allow-origins=*',`--user-data-dir=${profile}`,'about:blank']);
@@ -421,7 +425,7 @@ try {
   report.summary ??= { passed: checks.filter(x=>x.pass).length, failed: checks.filter(x=>!x.pass).length };
   const outputFile = join(output, `menu-${mode.toLowerCase()}-${engine}.json`);
   writeFileSync(outputFile, JSON.stringify(report, null, 2));
-  console.log(JSON.stringify({ summary: report.summary, output: outputFile, checks: checks.filter(x=>!x.pass), error: report.error }, null, 2));
+  console.log(JSON.stringify({ summary: report.summary, output: outputFile, checks: checks.filter(x=>!x.pass), error: report.error, appTail: report.appTail }, null, 2));
   if (process.env.BLUENT_V3_EVIDENCE_DIR) {
     const destination = join(resolve(process.env.BLUENT_V3_EVIDENCE_DIR), `${mode.toLowerCase()}-${engine}`);
     mkdirSync(destination, { recursive: true });
