@@ -15,7 +15,7 @@
 | Issue / branch | [#458](https://github.com/vrassouli/Bluent/issues/458) / `v3/issue-458-overlay` |
 | Integration target | `bluent-v3` only |
 | Design artifact | [Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=210-155), existing page `14:2`, board `210:155`, component set `209:170` |
-| Design maturity | Editable design study; not an independent human sign-off or pixel-diff acceptance |
+| Design maturity | Delegated Fluent-aligned design decision recorded; Figma-only Roboto preview fallback; no separate human sign-off gate; pixel-diff certification not claimed |
 
 See the [design/API contract](../design/OVERLAY-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../design/OVERLAY-API-ASSET-INVENTORY.md) for source evidence and the exact Figma variants.
 
