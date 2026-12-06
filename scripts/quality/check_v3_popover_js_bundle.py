@@ -69,6 +69,8 @@ def check_implementation_typescript(src:str)->None:
               "this.installFocusLeave(settings)",
               "this.focusLabelInfoSurface(settings)",
               "this.focusOpenedSubmenu(activeItem)",
+              "this._openSurfaces.some(open => open.triggerId === settings.triggerId)",
+              "currentSurface.contains(active)",
               "this.observeMenuDirectionChanges()",
               "this.syncMenuSurfaceDirection(settings, surface)",
               "attributeFilter: ['dir']",

@@ -37,10 +37,12 @@ export class Popover {
             return;
         const expanded = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-expanded');
         const controls = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-controls');
-        // Blazor may rebind a trigger while its KeepSurface is still open.
-        // Reconstruct the disclosure state from the live surface instead of
-        // resetting an already-open managed menu to aria-expanded=false.
-        const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true;
+        // Blazor Server can rebind a KeepSurface trigger while its detached
+        // portal is open. The render may briefly observe the portal between
+        // visibility updates, so preserve the shared owner's live open state
+        // as well as the surface class instead of collapsing aria-expanded.
+        const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true ||
+            this._openSurfaces.some(open => open.triggerId === settings.triggerId);
         if (expanded)
             trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false');
         // Explicit #418 opt-in with mounted KeepSurface retains its IDREF
@@ -840,8 +842,21 @@ export class Popover {
         this.unbindOutsideClick(settings.triggerId);
         this.unbindFocusLeave(settings.triggerId);
         this.setDisclosureExpanded(settings, false);
-        if (restoreFocus)
+        if (restoreFocus) {
             this.restoreFocus(settings);
+            // A Blazor Server render can replace the trigger immediately after
+            // this synchronous hide call. Retry only when focus was lost back
+            // to the document or remains inside the closing portal; never steal
+            // focus from a different control the user has moved to.
+            window.setTimeout(() => {
+                const trigger = this.getTrigger(settings) as HTMLElement | null;
+                const active = document.activeElement;
+                const currentSurface = this.getSurface(settings) as HTMLElement | null;
+                if (trigger && (active === document.body || active === document.documentElement ||
+                    (!!currentSurface && currentSurface.contains(active))))
+                    this.restoreFocus(settings);
+            }, 0);
+        }
 
         const surface = <HTMLElement>this.getSurface(settings);
         if (!surface) {
