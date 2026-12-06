@@ -1,7 +1,8 @@
-@namespace Bluent.UI.Components
+﻿@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<div @attributes="GetGroupAdditionalAttributes()" id="@Id" class="@GetComponentClass()" style="@Style" role="group" aria-labelledby="@($"{Id}_label")">
-    <div class="title" id="@($"{Id}_label")">@Title</div>
+<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+    <div class="title">@Title</div>
     @ChildContent
 </div>
+

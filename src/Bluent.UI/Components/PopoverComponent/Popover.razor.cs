@@ -1,4 +1,4 @@
-﻿using Bluent.Core;
+using Bluent.Core;
 using Bluent.UI.Extensions;
 using Bluent.UI.Services.Abstractions;
 using Microsoft.AspNetCore.Components;
@@ -11,9 +11,6 @@ public partial class Popover : IDisposable
     private PopoverSettings? _settings;
     private PopoverConfiguration? _configuration;
     private RenderFragment? _registeredSurface;
-    private readonly List<Popover> _childPopovers = [];
-
-    [CascadingParameter] private Popover? ParentPopover { get; set; }
 
     [Parameter, EditorRequired] public RenderFragment Trigger { get; set; } = default!;
     [Parameter, EditorRequired] public RenderFragment Surface { get; set; } = default!;
@@ -48,7 +45,6 @@ public partial class Popover : IDisposable
         if (PopoverService == null)
             throw new InvalidOperationException($"Required '{nameof(IPopoverService)}' service is not found. You should register '{nameof(Bluent)}' services using 'services.{nameof(ServiceCollectionExtensions.AddBluentUI)}' extension method.");
 
-        ParentPopover?._childPopovers.Add(this);
         base.OnInitialized();
     }
 
@@ -146,23 +142,6 @@ public partial class Popover : IDisposable
 
     internal Task CloseAsync() => CloseAsync(restoreFocus: false);
 
-    internal async Task CloseMenuStackAsync()
-    {
-        // Close deepest surfaces first, then return focus only to the root menu trigger.
-        foreach (var child in _childPopovers.ToArray().Reverse())
-            await child.CloseDescendantTreeAsync();
-
-        await CloseAsync(restoreFocus: true);
-    }
-
-    private async Task CloseDescendantTreeAsync()
-    {
-        foreach (var child in _childPopovers.ToArray().Reverse())
-            await child.CloseDescendantTreeAsync();
-
-        await CloseAsync(restoreFocus: false);
-    }
-
     internal Task CloseAsync(bool restoreFocus)
     {
         if (_settings is null)
@@ -188,7 +167,6 @@ public partial class Popover : IDisposable
 
     public void Dispose()
     {
-        ParentPopover?._childPopovers.Remove(this);
         if (_settings != null)
             PopoverService.Destroy(_settings.TriggerId);
     }

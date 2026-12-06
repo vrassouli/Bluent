@@ -1,163 +1,109 @@
 # Menu — Bluent v3 implementation reference (#461)
 
-> **Unreleased v3 task-branch contract.** This page describes source on `v3/issue-461-menu`; it is not the released 2.x contract and does not imply a v3 NuGet release. For released consumers, continue using [Menu, MenuList and MenuItem (2.x)](../../components/menu.md).
+> **Unreleased v3 task-branch contract.** This page describes `Menu` on `v3/issue-461-menu`; it is not the released 2.x contract and does not imply a v3 NuGet release. For released consumers, continue using [Menu (2.x)](../../components/menu.md).
+
+## Scope and ownership
+
+Issue #461 owns the `Menu` component: its public parameters, trigger contract, floating surface, placement, accessible naming, open/close lifecycle and root-menu keyboard entry/exit. `MenuList` is the separately tracked [#462 component](https://github.com/vrassouli/Bluent/issues/462); `MenuItem` is the separately tracked [#517 component](https://github.com/vrassouli/Bluent/issues/517). This task consumes those components but does not expand their public APIs or take over their component-specific design/implementation.
 
 ## Purpose and package
 
 - Package: `Bluent.UI`.
 - Namespace: `Bluent.UI.Components`.
-- Additional enum namespace: `Bluent.UI.Enums` (`MenuItemRole`).
 - Registration: `builder.Services.AddBluentUI()` and the shared `<Containers />` host are required for Popover-backed menus.
 - Demo: `/components/menus`.
 
-Use `Menu` for a compact set of commands or choices attached to a trigger. Use `MenuList` as the semantic list surface and `MenuItem` for actions, checkable choices, links and nested submenu triggers.
+`Menu` composes a trigger with a Popover-owned surface. It supplies the existing `MenuList` and caller `Items` fragment as surface content. `MenuList` remains the single semantic `role="menu"` element; `Menu` routes its accessible name to that element, while Popover owns the detached surface and disclosure lifecycle. `MenuList`/`MenuItem` behavior remains defined by their own source and issues.
 
-## Minimal action menu
+## Minimal usage
 
 ```razor
 @using Bluent.UI.Components
 
-<Menu Placement="Placement.BottomStart">
+<Menu Placement="Placement.BottomStart" aria-label="File commands">
     <Trigger>
-        <Button Text="Actions" Icon="@FluentIcons.MoreHorizontal" />
+        <Button Text="File" Icon="@FluentIcons.Document" />
     </Trigger>
     <Items>
-        <MenuItem Title="Edit" Icon="@FluentIcons.Edit" OnClick="Edit" />
-        <MenuItem Title="Delete" Icon="@FluentIcons.Delete" OnClick="Delete" />
+        <MenuItem Title="Open" OnClick="OpenFile" />
+        <MenuItem Title="Save" OnClick="SaveFile" />
     </Items>
 </Menu>
 ```
 
-`Menu` wraps its `Items` fragment in `MenuList`. The recommended trigger is a Bluent `Button`; `Menu` cascades a managed-menu marker to that button so it exposes the root menu disclosure state (`aria-haspopup="menu"`, live `aria-expanded`, and `aria-controls`). The trigger remains the consumer's focusable control. A custom trigger that is not a Bluent Button must implement the equivalent accessible disclosure contract itself.
+A Bluent `Button` is the recommended trigger. `Menu` cascades the existing managed-menu marker to that button; its button markup then exposes `aria-haspopup="menu"`, live `aria-expanded` and `aria-controls` for the detached surface. A custom trigger remains consumer-owned and must provide the equivalent focusable disclosure semantics; the `Trigger` fragment itself is not automatically given keyboard semantics when it is not a Bluent Button.
 
 ## Public API inventory
 
-### Menu
+| Member | Type | Required / default | Contract |
+| --- | --- | --- | --- |
+| `Trigger` | `RenderFragment` | Required | Content for the trigger control. |
+| `Items` | `RenderFragment` | Required | Content rendered inside the MenuList within the Popover surface. |
+| `Placement` | `Placement` | `Bottom` | Existing Popover placement passed to the root surface. |
+| inherited `Id` | `string?` | Base default | Stable root identity and surface/trigger association through the existing Popover implementation. |
+| inherited `Class` / `Style` | `string?` | Base default | Root host customization; the host uses `display: contents` so it does not add a layout box. |
+| inherited `AdditionalAttributes` | unmatched attributes | None | Unrelated attributes pass to the root host. `aria-label` and `aria-labelledby` are routed to the existing `MenuList` inside the floating surface instead of the host. |
+| inherited Tooltip members | Base contract | Base defaults | Existing `BluentUiComponentBase` Tooltip behavior is retained on the Menu host. |
 
-| Member | Type | Default / contract |
-| --- | --- | --- |
-| `Trigger` | `RenderFragment` | Required trigger content. |
-| `Items` | `RenderFragment` | Required menu content; wrapped in `MenuList`. |
-| `Placement` | `Placement` | `Bottom`; passed to the internal Popover. |
-| inherited base | `Id`, `Class`, `Style`, `AdditionalAttributes`, Tooltip settings | Kept on the transparent menu host; unrelated native/ARIA/data attributes pass through. |
+There are no new `Menu` public parameters or enum values in this issue. The public contract stays at the three existing component parameters (`Trigger`, `Items`, `Placement`) plus inherited base members. The MenuItem/MenuList parameter and asset inventories belong to #462/#517.
 
-### MenuList
+## Surface accessibility and naming
 
-| Member | Type | Default / contract |
-| --- | --- | --- |
-| `ChildContent` | `RenderFragment?` | Menu entries. |
-| inherited base | `Id`, `Class`, `Style`, `AdditionalAttributes`, Tooltip settings | Root attributes/styles; component-owned `role`, id, class, style and accessible naming are protected. |
+The existing `Popover` public parameter `AccessibleTriggerState` is used internally by `Menu`. The accessible name is routed to the existing `MenuList` component, which already owns `role="menu"`:
 
-The root renders `role="menu"`. It accepts a caller `aria-label` or `aria-labelledby`; when neither is supplied the default name is `Menu`. `MenuList` cascades its instance to descendant `MenuItem` entries so the list can align optional icon/selection columns.
+- There is exactly one semantic `role="menu"` element in the root surface: the `MenuList`.
+- A caller-provided `aria-label` on `Menu` is passed to the `MenuList`.
+- A caller-provided `aria-labelledby` on `Menu` is passed to the `MenuList`.
+- When neither is provided, the `MenuList` receives the fallback name `Menu`.
+- `aria-label` and `aria-labelledby` are mutually exclusive in the Menu API; use one naming source.
+- The Popover's outer surface is a controlled container, not a second nested menu role.
+- The root Bluent Button trigger uses `AccessibleTriggerState=true` through the existing managed-menu marker and exposes the Popover's surface ID.
 
-### MenuItem
-
-| Member | Type | Default / contract |
-| --- | --- | --- |
-| `Title` | `string` | Required visible item label. |
-| `OnClick` | `EventCallback` | Invoked for action and checkable item activation. |
-| `ChildContent` | `RenderFragment?` | `null`; when present, the item is a nested submenu trigger. |
-| `Icon` | `IconDefinition?` | `null`; decorative leading icon. |
-| `Checked` | `bool` | `false`; existing visual selection value, now used as the controlled state for checkable roles. |
-| `CheckedChanged` | `EventCallback<bool>` | Additive callback; receives the next checked value. |
-| `Role` | `MenuItemRole` | `MenuItem`; action item by default. |
-| `Data` | `object?` | Optional consumer-associated payload; not automatically passed to `OnClick`. |
-| `Href` | `string?` | Non-empty enabled links render as native anchors. |
-| inherited base | `Id`, `Class`, `Style`, `AdditionalAttributes`, Tooltip settings | Item root attributes/styles; owned role/focus/checked/disabled/submenu attributes are protected. |
-
-`MenuItemRole` values:
-
-| Value | Native accessibility role | Activation |
-| --- | --- | --- |
-| `MenuItem` | `menuitem` | Runs the command and closes the menu. |
-| `MenuItemCheckbox` | `menuitemcheckbox` | Toggles `aria-checked`; leaves the menu open. |
-| `MenuItemRadio` | `menuitemradio` | Sets `aria-checked="true"`; leaves the menu open. |
-
-Use a checkable item like this:
-
-```razor
-@using Bluent.UI.Enums
-
-<MenuItem Title="Show ruler"
-          Role="MenuItemRole.MenuItemCheckbox"
-          @bind-Checked="_showRuler" />
-```
-
-Radio items are controlled by their parent choice state. The menu item does not maintain or enforce mutual exclusion across siblings:
-
-```razor
-<MenuItem Title="Align left"
-          Role="MenuItemRole.MenuItemRadio"
-          Checked="@(_alignment == Alignment.Left)"
-          CheckedChanged="@(value => SetAlignment(Alignment.Left, value))" />
-```
-
-When `CheckedChanged` is supplied, `Checked` is the authoritative value and `CheckedChanged` receives the proposed next value. Without a callback, the item toggles an internal value for a self-contained menu. For radio roles, activation reports `true`; the parent updates the selected sibling values. `OnClick` runs after `CheckedChanged` for checkable items.
-
-A checkable role cannot be combined with a submenu (`ChildContent`) or a link (`Href`); the component throws an explanatory `InvalidOperationException`. `Data` remains caller-owned and is not included in callback arguments.
-
-### MenuItemGroup and MenuDivider
-
-- `MenuItemGroup`: required `Title`, optional `ChildContent`, and inherited base members. It renders a `role="group"` root whose accessible name comes from its visible title (`aria-labelledby`).
-- `MenuDivider`: no component-specific public parameters; inherited base members remain available. It renders a horizontal `role="separator"` and is not keyboard focusable.
-
-### Rendered CSS hooks and icon usage
-
-| Component | Root / state classes |
-| --- | --- |
-| `Menu` | `bui-menu` (transparent host; `display: contents`). |
-| `MenuList` | `bui-menu-list`. |
-| `MenuItem` | `menu-item`, `disabled`, `checkable`, `radio`; internal slots include `title`, `icon`, `active-icon`, `checked`, `radio-indicator`, and `sub-menu-icon`. |
-| `MenuItemGroup` | `item-group`, with a `title` slot. |
-| `MenuDivider` | `menu-divider`. |
-
-These names document the current rendered source hooks; they are not a promise that every nested slot class is a stable consumer customization API. Menu item artwork uses the existing `IconDefinition` contract and the bundled Fluent icon definitions; the check/radio indicators are component-owned and decorative (`aria-hidden`). No new menu-specific icon catalogue or external asset dependency is introduced.
+The `Menu` wrapper retains its own inherited identity/class/style/Tooltip lifecycle without changing the layout of its child trigger. The Popover continues to own the portal surface and disposal lifecycle; this issue adds no parallel JS surface registry.
 
 ## Interaction and focus contract
 
-Menu keyboard behavior reuses the shared Popover controller instead of adding a second, competing keydown system.
+The root trigger delegates to the existing shared Popover keyboard controller. When the trigger is a managed Bluent Button:
 
-| Key | Behavior |
+| Key | Root-menu behavior |
 | --- | --- |
-| `ArrowDown` / `ArrowUp` | Move to the next / previous enabled item; wrap within the current menu. On the root trigger, open at first / last item. |
-| `Home` / `End` | Move to the first / last enabled item in the current menu. |
-| `Enter` / `Space` | Open the root menu or submenu; activate an action; toggle a checkbox; select a radio. |
-| `ArrowRight` / `ArrowLeft` | Open / close a submenu; logical direction reverses in RTL. |
-| `Escape` | Close the active level and restore focus to its trigger. |
-| `Tab` / `Shift+Tab` | Close every open menu level without trapping focus; allow native tab navigation to continue. |
-| Type-ahead | Prefix-match visible item text using the shared 700 ms buffer; repeated characters cycle. |
+| `Enter` / `Space` | Open the root menu. |
+| `ArrowDown` | Open the root menu and request the first enabled menu item. |
+| `ArrowUp` | Open the root menu and request the last enabled menu item. |
+| `Escape` | Close the root menu and restore focus to its trigger. |
+| `Tab` / `Shift+Tab` | Dismiss the root surface and retain native tab navigation; no focus trap is introduced. |
+| Outside pointer interaction | Close the surface through the existing Popover owner. |
 
-Disabled items are skipped by the existing Bluent shared-menu focus policy and activation is blocked. This is a documented Bluent choice; the WAI-ARIA APG Menu and Menubar Pattern notes that disabled menu items may remain focusable, so Bluent must not be described as copying that specific example. Focused items are scrolled into view in bounded/overflowing menus. A submenu is a non-modal sibling surface, not a nested focus trap. Escape from a submenu restores focus to its parent item; Escape from the root restores it to the root trigger.
+Once focus enters the menu, item-level navigation, nested submenu behavior, checked/selection roles and item-specific dismissal are provided by `MenuList` and `MenuItem`. They are explicitly out of scope for #461 and are tracked in #462 and #517; this page does not claim their complete accessibility acceptance as part of the Menu root task.
 
-Nested menus use the shared Popover portal/positioning lifecycle. Their placement changes to the logical opposite side in RTL, and the submenu chevron mirrors. `Tab` dismissal removes the entire open menu stack rather than only the deepest surface.
+## Placement, themes, RTL and responsive behavior
 
-## Appearance, responsive layout and direction
-
-- The current public API exposes one row density only; the rendered minimum row height is 32px. There is no `Size`, `Appearance`, `Density`, `MaxHeight` or menu-specific animation parameter.
-- Surface width is content-based up to 300px and viewport-bounded. Long menus receive a bounded block size and internal vertical scrolling; horizontal overflow is clipped.
-- Light and Dark colors continue to come from the established Bluent theme tokens. No new global token namespace is introduced.
-- Focus-visible uses a 2px outline and has a forced-colors `Highlight` fallback. Disabled items use system `GrayText` in forced-colors mode. The divider and radio indicator also use system colors.
-- Logical RTL layout mirrors the nested submenu affordance and opening/closing arrow direction. Item titles use `dir="auto"`.
-- `prefers-reduced-motion` is not used to invent a new menu animation contract; the component relies on the shared Popover surface behavior.
+- `Placement` uses the existing Popover placement enum; this issue does not add placement aliases or a new direction/size API.
+- The floating surface continues to use the current Popover theme/portal scope propagation; Menu introduces no new global design tokens or parallel theme service.
+- RTL is supported through the existing logical Popover `Placement` values (for example `BottomStart`), and the root demo includes Persian RTL usage.
+- Viewport collision handling, clipping/overflow and responsive surface dimensions are owned by the shared Popover/portal and MenuList layers. Menu adds no second positioning implementation.
+- There is no Menu-specific `Size`, `Appearance`, `Density` or animation parameter in this issue.
 
 ## Fluent 2 mapping and Bluent-specific composition
 
-This component uses the [Fluent 2 Menu interaction and usage guidance](https://fluent2.microsoft.design/components/web/react/core/menu/usage) as a reference, but it is not a wrapper around a one-to-one Fluent Web Component. Bluent-specific composition includes `Menu`/`Popover`, fragment-based `Trigger` and `Items`, `MenuItemGroup`, `MenuDivider`, `IconDefinition`, inherited Tooltip behavior and the optional caller `Data` payload. The three semantic item roles are modeled explicitly. The [WAI-ARIA APG Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) informs the menu roles, keyboard and focus model; explicit Bluent differences are recorded above. See the [design/API contract](../design/MENU-DESIGN-AND-API-CONTRACT.md) for the source crosswalk and departures.
+The root `Menu` follows the Fluent 2 composition model of a trigger and a transient command surface, but it is not a wrapper around a one-to-one Fluent Web Component. Bluent-specific API composition is `RenderFragment Trigger`, `RenderFragment Items`, `Placement`, `Popover`, `MenuList` and inherited Tooltip behavior. The item role/selection model is deliberately not duplicated here; see [MenuList #462](https://github.com/vrassouli/Bluent/issues/462) and [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517).
+
+References: [Fluent 2 Menu usage guidance](https://fluent2.microsoft.design/components/web/react/core/menu/usage), [Fluent UI Web Components Storybook](https://storybooks.fluentui.dev/web-components/), and [WAI-ARIA APG Menu and Menubar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/). These are reference models; Bluent API/composition and its separately owned child component contracts remain authoritative.
 
 ## Compatibility and migration
 
-The existing released 2.x source/package contract is unchanged. For the unreleased v3 task branch:
+The existing released 2.x `Menu` source/API is unchanged. For the unreleased v3 task branch:
 
-- Existing `MenuItem` members are retained; `Role` and `CheckedChanged` are additive.
-- Existing `Checked=true` visual behavior remains available on the default action role. Consumers that want toggle semantics should opt into `MenuItemCheckbox` or `MenuItemRadio`.
-- `MenuList`, `MenuItemGroup` and `MenuDivider` render stronger ARIA semantics. DOM snapshots that previously expected unnamed generic containers/dividers should be updated.
-- Bluent Button triggers receive managed disclosure state automatically. Custom trigger controls must provide equivalent accessible disclosure semantics.
-- Nested submenu navigation and full-stack Tab dismissal use the shared keyboard controller; consumers should remove duplicate custom menu key handlers.
+- No new public Menu parameter, component type or enum is added.
+- The existing `Trigger`, `Items` and `Placement` parameters remain source-compatible.
+- The existing `MenuList` remains the single `role="menu"` element inside the root floating surface.
+- Caller `aria-label` / `aria-labelledby` attributes on `Menu` are assigned to that `MenuList`; unrelated attributes and inherited root `Id`/`Class`/`Style` remain on the host.
+- The recommended Bluent Button trigger receives managed disclosure state (`aria-haspopup`, `aria-expanded`, `aria-controls`). Custom triggers must provide equivalent disclosure behavior themselves.
 
-The explicit before/after record is [migration impact M45](../design/MIGRATION-IMPACT-LEDGER.md). The release 2.x page [remains authoritative for released packages](../../components/menu.md).
+The before/after record is [migration impact M45](../design/MIGRATION-IMPACT-LEDGER.md). The released 2.x page [remains authoritative for released packages](../../components/menu.md).
 
 ## Validation and known boundaries
 
-The canonical issue and task branch are [#461](https://github.com/vrassouli/Bluent/issues/461) and `v3/issue-461-menu`. The implementation is not released and has not been merged into `bluent-v3`. Local build, renderer, full-suite, source-contract, browser and hosted CI evidence is tracked in [Issue #461 evidence](../quality/evidence/issue-461/README.md).
+The canonical issue and task branch are [#461](https://github.com/vrassouli/Bluent/issues/461) and `v3/issue-461-menu`. The implementation is unreleased and not merged into `bluent-v3`. Local build, renderer, full-suite, source-contract, browser and hosted CI evidence is tracked in [Issue #461 evidence](../quality/evidence/issue-461/README.md).
 
-Renderer tests and browser-emulated forced-colors/AX checks are not a substitute for native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance or independent visual/pixel-diff certification. These are reported separately and are not claimed unless evidence is recorded.
+This issue does not claim complete MenuList/MenuItem keyboard/selection acceptance, pixel-diff design approval, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance or WebAssembly/Edge browser certification without separate evidence. See #462/#517 for the child component acceptance scope.

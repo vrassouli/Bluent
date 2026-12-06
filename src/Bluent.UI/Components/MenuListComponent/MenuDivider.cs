@@ -17,8 +17,6 @@ public class MenuDivider : BluentUiComponentBase
         builder.AddAttribute(3, "id", Id);
         builder.AddAttribute(4, "class", GetComponentClass());
         builder.AddAttribute(5, "style", Style);
-        builder.AddAttribute(6, "role", "separator");
-        builder.AddAttribute(7, "aria-orientation", "horizontal");
 
         builder.CloseElement();
     }

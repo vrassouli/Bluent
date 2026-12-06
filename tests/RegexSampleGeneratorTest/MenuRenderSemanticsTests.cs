@@ -1,21 +1,20 @@
 using Bluent.UI.Components;
-using Bluent.UI.Enums;
 using Bluent.UI.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using System.Reflection;
 
 namespace RegexSampleGeneratorTest;
 
 public sealed class MenuRenderSemanticsTests
 {
     [Test]
-    public async Task MenuWithBluentButtonTriggerExposesManagedMenuDisclosureAttributes()
+    public async Task MenuWithBluentButtonTriggerExposesManagedDisclosureAttributes()
     {
-        var markup = await RenderAsync<Menu>(new Dictionary<string, object?>
+        var markup = await RenderMenuAsync(new Dictionary<string, object?>
         {
             [nameof(Menu.Trigger)] = (RenderFragment)(builder =>
             {
@@ -32,182 +31,110 @@ public sealed class MenuRenderSemanticsTests
             Assert.That(markup, Does.Contain("aria-expanded=\"false\""));
             Assert.That(markup, Does.Contain("aria-controls=\""));
             Assert.That(markup, Does.Contain("File actions"));
+            Assert.That(markup, Does.Contain("data-bui-managed-menu-trigger=\"true\""));
         });
     }
 
     [Test]
-    public async Task MenuListUsesFallbackAccessibleNameWhenCallerDoesNotProvideOne()
+    public async Task MenuHostPreservesIdentityStyleAndUnrelatedAttributes()
     {
-        var markup = await RenderMenuListAsync(MenuItems());
-
-        Assert.Multiple(() =>
+        var markup = await RenderMenuAsync(new Dictionary<string, object?>
         {
-            Assert.That(markup, Does.Contain("role=\"menu\""));
-            Assert.That(markup, Does.Contain("aria-label=\"Menu\""));
-            Assert.That(markup, Does.Not.Contain("aria-labelledby="));
-        });
-    }
-
-    [Test]
-    public async Task MenuListHasNamedMenuSemanticsAndPreservesUnrelatedAttributes()
-    {
-        var markup = await RenderMenuListAsync(MenuItems(), new Dictionary<string, object>
-        {
-            ["aria-label"] = "Document commands",
-            ["data-testid"] = "document-menu"
+            [nameof(Menu.Trigger)] = (RenderFragment)(builder => builder.AddContent(0, "Trigger")),
+            [nameof(Menu.Items)] = MenuItems(),
+            [nameof(Menu.Class)] = "custom-menu",
+            [nameof(Menu.Style)] = "--custom-token: 1;",
+            ["id"] = "file-menu",
+            ["data-testid"] = "menu-root",
+            ["aria-label"] = "File commands"
         });
 
         Assert.Multiple(() =>
         {
-            Assert.That(markup, Does.Contain("role=\"menu\""));
-            Assert.That(markup, Does.Contain("aria-label=\"Document commands\""));
-            Assert.That(markup, Does.Contain("data-testid=\"document-menu\""));
+            Assert.That(markup, Does.Contain("id=\"file-menu\""));
+            Assert.That(markup, Does.Contain("bui-menu"));
+            Assert.That(markup, Does.Contain("custom-menu"));
+            Assert.That(markup, Does.Contain("display: contents;"));
+            Assert.That(markup, Does.Contain("--custom-token: 1;"));
+            Assert.That(markup, Does.Contain("data-testid=\"menu-root\""));
+            Assert.That(markup, Does.Not.Contain("aria-label=\"File commands\""));
         });
     }
 
     [Test]
-    public async Task ActionItemKeepsMenuitemRoleAndProtectsComponentOwnedAttributes()
+    public void MenuRoutesAccessibleNameToMenuListWithoutAddingPublicParameters()
     {
-        var markup = await RenderMenuListAsync(builder =>
+        var explicitLabel = new Menu();
+        SetAdditionalAttributes(explicitLabel, new Dictionary<string, object>
         {
-            builder.OpenComponent<MenuItem>(0);
-            builder.AddAttribute(1, nameof(MenuItem.Title), "Open");
-            builder.AddAttribute(2, nameof(MenuItem.AdditionalAttributes), new Dictionary<string, object>
+            ["aria-label"] = "File commands"
+        });
+
+        var labelledBy = new Menu();
+        SetAdditionalAttributes(labelledBy, new Dictionary<string, object>
+        {
+            ["aria-labelledby"] = "file-menu-heading"
+        });
+
+        var unnamed = new Menu();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(InvokeMenuListLabel(explicitLabel), Is.EqualTo("File commands"));
+            Assert.That(InvokeMenuListLabelledBy(labelledBy), Is.EqualTo("file-menu-heading"));
+            Assert.That(InvokeMenuListLabel(labelledBy), Is.Null);
+            Assert.That(InvokeMenuListLabel(unnamed), Is.EqualTo("Menu"));
+            Assert.That(typeof(Menu).GetProperty(nameof(Menu.Trigger))!.PropertyType, Is.EqualTo(typeof(RenderFragment)));
+            Assert.That(typeof(Menu).GetProperty(nameof(Menu.Items))!.PropertyType, Is.EqualTo(typeof(RenderFragment)));
+            Assert.That(typeof(Menu).GetProperty(nameof(Menu.Placement))!.PropertyType, Is.EqualTo(typeof(Placement)));
+            Assert.That(typeof(Menu).GetProperty("Role"), Is.Null);
+            Assert.That(typeof(Menu).GetProperty("AccessibleTriggerState"), Is.Null);
+        });
+    }
+
+    [Test]
+    public void MenuDefaultsToBottomPlacementAndKeepsTheOriginalThreeParameters()
+    {
+        var menu = new Menu();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(menu.Placement, Is.EqualTo(Placement.Bottom));
+            Assert.That(typeof(Menu).GetProperties(BindingFlags.Instance | BindingFlags.Public)
+                .Where(property => property.DeclaringType == typeof(Menu))
+                .Select(property => property.Name)
+                .OrderBy(name => name), Is.EqualTo(new[] { "Items", "Placement", "Trigger" }));
+        });
+    }
+
+    [Test]
+    public async Task MenuCanUseCustomTriggerContent()
+    {
+        var markup = await RenderMenuAsync(new Dictionary<string, object?>
+        {
+            [nameof(Menu.Trigger)] = (RenderFragment)(builder =>
             {
-                ["role"] = "button",
-                ["tabindex"] = "0",
-                ["aria-checked"] = "true",
-                ["data-command"] = "open"
-            });
-            builder.CloseComponent();
-        });
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(markup, Does.Contain("role=\"menuitem\""));
-            Assert.That(markup, Does.Contain("tabindex=\"-1\""));
-            Assert.That(markup, Does.Not.Contain("role=\"button\""));
-            Assert.That(markup, Does.Not.Contain("aria-checked=\"true\""));
-            Assert.That(markup, Does.Contain("data-command=\"open\""));
-        });
-    }
-
-    [Test]
-    public async Task CheckboxMenuItemExposesCheckedStateAndSelectionIndicator()
-    {
-        var selected = await RenderMenuListAsync(builder => AddCheckableItem(builder, MenuItemRole.MenuItemCheckbox, true));
-        var unselected = await RenderMenuListAsync(builder => AddCheckableItem(builder, MenuItemRole.MenuItemCheckbox, false));
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(selected, Does.Contain("role=\"menuitemcheckbox\""));
-            Assert.That(selected, Does.Contain("aria-checked=\"true\""));
-            Assert.That(selected, Does.Contain("bui-icon"));
-            Assert.That(unselected, Does.Contain("role=\"menuitemcheckbox\""));
-            Assert.That(unselected, Does.Contain("aria-checked=\"false\""));
-        });
-    }
-
-    [Test]
-    public void CheckableMenuItemCannotAlsoOwnASubmenu()
-    {
-        var exception = Assert.ThrowsAsync<InvalidOperationException>(async () =>
-            await RenderMenuListAsync(builder =>
-            {
-                builder.OpenComponent<MenuItem>(0);
-                builder.AddAttribute(1, nameof(MenuItem.Title), "Options");
-                builder.AddAttribute(2, nameof(MenuItem.Role), MenuItemRole.MenuItemCheckbox);
-                builder.AddAttribute(3, nameof(MenuItem.ChildContent), (RenderFragment)(child => child.AddContent(0, "Nested")));
-                builder.CloseComponent();
-            }));
-
-        Assert.That(exception!.Message, Does.Contain("submenu"));
-    }
-
-    [Test]
-    public void CheckableMenuItemCannotAlsoBeALink()
-    {
-        var exception = Assert.ThrowsAsync<InvalidOperationException>(async () =>
-            await RenderMenuListAsync(builder =>
-            {
-                builder.OpenComponent<MenuItem>(0);
-                builder.AddAttribute(1, nameof(MenuItem.Title), "Open website");
-                builder.AddAttribute(2, nameof(MenuItem.Role), MenuItemRole.MenuItemRadio);
-                builder.AddAttribute(3, nameof(MenuItem.Href), "https://example.com/");
-                builder.CloseComponent();
-            }));
-
-        Assert.That(exception!.Message, Does.Contain("linked"));
-    }
-
-    [Test]
-    public async Task RadioMenuItemExposesCheckedStateAndRadioIndicator()
-    {
-        var selected = await RenderMenuListAsync(builder => AddCheckableItem(builder, MenuItemRole.MenuItemRadio, true));
-        var unselected = await RenderMenuListAsync(builder => AddCheckableItem(builder, MenuItemRole.MenuItemRadio, false));
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(selected, Does.Contain("role=\"menuitemradio\""));
-            Assert.That(selected, Does.Contain("aria-checked=\"true\""));
-            Assert.That(selected, Does.Contain("radio-indicator"));
-            Assert.That(unselected, Does.Contain("role=\"menuitemradio\""));
-            Assert.That(unselected, Does.Contain("aria-checked=\"false\""));
-        });
-    }
-
-    [Test]
-    public async Task GroupUsesItsVisibleTitleAsAccessibleName()
-    {
-        var markup = await RenderAsync<MenuItemGroup>(new Dictionary<string, object?>
-        {
-            [nameof(MenuItemGroup.Title)] = "File actions",
-            [nameof(MenuItemGroup.ChildContent)] = (RenderFragment)(builder =>
-            {
-                builder.OpenElement(0, "span");
-                builder.AddContent(1, "Open");
+                builder.OpenElement(0, "button");
+                builder.AddAttribute(1, "type", "button");
+                builder.AddContent(2, "Custom trigger");
                 builder.CloseElement();
-            })
+            }),
+            [nameof(Menu.Items)] = MenuItems()
         });
 
-        Assert.Multiple(() =>
-        {
-            Assert.That(markup, Does.Contain("role=\"group\""));
-            Assert.That(markup, Does.Contain("aria-labelledby=\""));
-            Assert.That(markup, Does.Contain(">File actions</div>"));
-            Assert.That(markup, Does.Contain("Open"));
-        });
+        Assert.That(markup, Does.Contain("Custom trigger"));
     }
 
-    [Test]
-    public async Task DividerIsAHorizontalNonInteractiveSeparator()
+    private static void SetAdditionalAttributes(Menu menu, IReadOnlyDictionary<string, object> attributes)
     {
-        var markup = await RenderAsync<MenuDivider>(new Dictionary<string, object?>());
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(markup, Does.Contain("role=\"separator\""));
-            Assert.That(markup, Does.Contain("aria-orientation=\"horizontal\""));
-            Assert.That(markup, Does.Contain("class=\"menu-divider"));
-            Assert.That(markup, Does.Not.Contain("tabindex="));
-        });
+        typeof(BluentUiComponentBase).GetProperty("AdditionalAttributes")!.SetValue(menu, attributes);
     }
 
-    [Test]
-    public void PublicSelectionApiIsAdditiveAndRetainsExistingParameters()
-    {
-        Assert.Multiple(() =>
-        {
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.Title))!.PropertyType, Is.EqualTo(typeof(string)));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.OnClick))!.PropertyType, Is.EqualTo(typeof(EventCallback)));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.Checked))!.PropertyType, Is.EqualTo(typeof(bool)));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.CheckedChanged))!.PropertyType, Is.EqualTo(typeof(EventCallback<bool>)));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.Role))!.PropertyType, Is.EqualTo(typeof(MenuItemRole)));
-            Assert.That(Enum.GetNames<MenuItemRole>(), Is.EqualTo(new[] { "MenuItem", "MenuItemCheckbox", "MenuItemRadio" }));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.Href))!.PropertyType, Is.EqualTo(typeof(string)));
-            Assert.That(typeof(MenuItem).GetProperty(nameof(MenuItem.ChildContent))!.PropertyType, Is.EqualTo(typeof(RenderFragment)));
-        });
-    }
+    private static string? InvokeMenuListLabel(Menu menu)
+        => (string?)typeof(Menu).GetMethod("GetMenuListAriaLabel", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(menu, null);
+
+    private static string? InvokeMenuListLabelledBy(Menu menu)
+        => (string?)typeof(Menu).GetMethod("GetMenuListAriaLabelledBy", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(menu, null);
 
     private static RenderFragment MenuItems() => builder =>
     {
@@ -216,21 +143,8 @@ public sealed class MenuRenderSemanticsTests
         builder.CloseComponent();
     };
 
-    private static void AddCheckableItem(RenderTreeBuilder builder, MenuItemRole role, bool isChecked)
-    {
-        builder.OpenComponent<MenuItem>(0);
-        builder.AddAttribute(1, nameof(MenuItem.Title), "Show rulers");
-        builder.AddAttribute(2, nameof(MenuItem.Role), role);
-        builder.AddAttribute(3, nameof(MenuItem.Checked), isChecked);
-        builder.CloseComponent();
-    }
-
-    private static Task<string> RenderMenuListAsync(RenderFragment content, IReadOnlyDictionary<string, object>? attributes = null)
-        => RenderAsync<MenuList>(new Dictionary<string, object?>
-        {
-            [nameof(MenuList.ChildContent)] = content,
-            [nameof(MenuList.AdditionalAttributes)] = attributes
-        });
+    private static Task<string> RenderMenuAsync(Dictionary<string, object?> parameters)
+        => RenderAsync<Menu>(parameters);
 
     private static async Task<string> RenderAsync<TComponent>(Dictionary<string, object?> parameters)
         where TComponent : IComponent

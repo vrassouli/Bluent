@@ -379,14 +379,6 @@ export class Popover {
             surface = <HTMLElement>this.getSurface(settings);
         }
 
-        const portalDirectionTrigger = this.getTrigger(settings) as HTMLElement | null;
-        if (portalDirectionTrigger?.getAttribute('aria-haspopup') === 'menu') {
-            // Menu surfaces are portalled outside the trigger's dir=... ancestry.
-            // Snapshot the trigger's computed direction onto each open menu level
-            // so nested triggers, CSS affordances and logical positioning stay RTL.
-            surface.setAttribute('dir', window.getComputedStyle(portalDirectionTrigger).direction);
-        }
-
         if (settings.sameWidth) {
             const trigger = this.getTrigger(settings);
 
@@ -427,9 +419,8 @@ export class Popover {
             window.requestAnimationFrame(() => {
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
                 const menu = currentSurface?.querySelector('[role="menu"]') as HTMLElement | null;
-                if (menu) {
+                if (menu)
                     this.focusMenuItem(menu, false);
-                }
             });
         }
 
@@ -461,21 +452,11 @@ export class Popover {
         const surface = this.getSurface(menuSettings) as HTMLElement | null;
         const menu = surface?.querySelector('[role="menu"]') as HTMLElement | null;
         const trigger = this.getTrigger(menuSettings) as HTMLElement | null;
-        const activeItem = activeElement.closest('[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]') as HTMLElement | null;
+        const activeItem = activeElement.closest('[role="menuitem"]') as HTMLElement | null;
 
         if (event.key === 'Tab') {
-            // A menu can be a stack of independently portalled Popovers. Tab exits
-            // the entire menu interaction, not merely the deepest submenu surface.
-            const openMenus = this._openSurfaces.slice().reverse().filter(settings => {
-                const candidateSurface = this.getSurface(settings) as HTMLElement | null;
-                const candidateTrigger = this.getTrigger(settings) as HTMLElement | null;
-                const containsMenu = candidateSurface?.querySelector('[role="menu"]') !== null;
-                const isMenuTrigger = candidateTrigger?.getAttribute('aria-haspopup') === 'menu';
-                return candidateSurface !== null && candidateSurface.classList.contains('show') &&
-                    (containsMenu || isMenuTrigger);
-            });
-            openMenus.forEach(settings => this.hideSurface(settings, false));
-            return openMenus.length > 0;
+            this.hideSurface(menuSettings, false);
+            return true;
         }
 
         if (trigger?.getAttribute('role') === 'menuitem' && menu) {
@@ -506,19 +487,18 @@ export class Popover {
                     next = index < 0 ? 0 : (index + 1) % items.length;
                 else
                     next = index < 0 ? items.length - 1 : (index - 1 + items.length) % items.length;
-                this.focusMenuItemInView(items[next]);
+                items[next].focus({ preventScroll: true });
                 return true;
             }
 
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                // Submenu triggers open through their own registered Popover key handler.
+                // A submenu's own Blazor callback opens its nested Popover.
                 if (activeItem.getAttribute('aria-haspopup') === 'menu' ||
                     activeItem.getAttribute('aria-disabled') === 'true')
                     return true;
                 activeItem.click();
-                // Blazor item callbacks own dismissal (including the complete nested
-                // stack). Checkable items deliberately leave the menu open.
+                this.hideSurface(menuSettings, true);
                 return true;
             }
 
@@ -539,7 +519,7 @@ export class Popover {
                     const match = rotated.find(item => (item.textContent ?? '').trim().toLocaleLowerCase().startsWith(value));
                     if (match) {
                         event.preventDefault();
-                        this.focusMenuItemInView(match);
+                        match.focus({ preventScroll: true });
                         return true;
                     }
                 }
@@ -556,7 +536,7 @@ export class Popover {
         if (submenu) {
             const rtl = window.getComputedStyle(trigger).direction === 'rtl';
             const openKey = rtl ? 'ArrowLeft' : 'ArrowRight';
-            if (event.key === openKey || event.key === 'Enter' || event.key === ' ') {
+            if (event.key === openKey) {
                 event.preventDefault();
                 void this.openMenu(settings, false);
             }
@@ -599,7 +579,7 @@ export class Popover {
     }
 
     private getEnabledMenuItems(menu: HTMLElement): HTMLElement[] {
-        return Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]')).filter(item =>
+        return Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]')).filter(item =>
             item.closest('[role="menu"]') === menu &&
             item.getAttribute('aria-disabled') !== 'true' &&
             !item.hidden && window.getComputedStyle(item).display !== 'none');
@@ -607,16 +587,7 @@ export class Popover {
 
     private focusMenuItem(menu: HTMLElement, last: boolean): void {
         const items = this.getEnabledMenuItems(menu);
-        const item = last ? items[items.length - 1] : items[0];
-        if (!item)
-            return;
-        item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        item.focus({ preventScroll: true });
-    }
-
-    private focusMenuItemInView(item: HTMLElement): void {
-        item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        item.focus({ preventScroll: true });
+        (last ? items[items.length - 1] : items[0])?.focus({ preventScroll: true });
     }
 
     private restoreFocus(settings: PopoverSettings): void {
@@ -635,12 +606,6 @@ export class Popover {
             return;
 
         const isDateFieldCalendar = surface.querySelector('.datefield-calendar-popup') !== null;
-        const isMenuSubmenu = trigger.getAttribute('role') === 'menuitem' &&
-            trigger.getAttribute('aria-haspopup') === 'menu';
-        const isRtlSubmenu = isMenuSubmenu && window.getComputedStyle(trigger).direction === 'rtl';
-        const logicalPlacement = isRtlSubmenu && settings.placement.startsWith('right-')
-            ? (`left-${settings.placement.slice('right-'.length)}` as typeof settings.placement)
-            : settings.placement;
         const middleware: Middleware[] = [
             flip(),
             shift({ padding: settings.padding }),
@@ -666,7 +631,7 @@ export class Popover {
         middleware.push(arrow({ element: arrowElement }));
 
         computePosition(trigger, surface, {
-            placement: logicalPlacement,
+            placement: settings.placement,
             middleware,
         }).then(({ x, y, placement, middlewareData }) => {
             Object.assign(surface.style, {
@@ -726,25 +691,7 @@ export class Popover {
         var surface = this.getSurface(settings);
 
         if (trigger && surface) {
-            const target = args.target as Node | null;
-            const ownSurfaceContainsTarget = !!target &&
-                (trigger.contains(target) || surface.contains(target));
-            const currentIndex = this._openSurfaces.findIndex(
-                open => open.triggerId === settings.triggerId);
-            const clickedInDescendantMenu = !!target && currentIndex >= 0 &&
-                this._openSurfaces.slice(currentIndex + 1).some(descendant => {
-                    const descendantTrigger = this.getTrigger(descendant) as HTMLElement | null;
-                    const descendantSurface = this.getSurface(descendant) as HTMLElement | null;
-                    // Nested menus are independently portalled. Their trigger remains
-                    // in the parent menu, but their child surface is outside the parent
-                    // DOM subtree. A click in that child surface must not dismiss its
-                    // still-open ancestors. Unrelated Popovers are not treated as a
-                    // nested menu unless their trigger explicitly owns a menu disclosure.
-                    return descendantTrigger !== null && surface.contains(descendantTrigger) &&
-                        (descendantTrigger.contains(target) || descendantSurface?.contains(target) === true);
-                });
-
-            if (ownSurfaceContainsTarget || clickedInDescendantMenu || args.defaultPrevented) {
+            if (trigger.contains(<Node>args.target) || surface.contains(<Node>args.target) || args.defaultPrevented) {
                 this.installOutsideClick(settings);
             }
             else {

@@ -1,48 +1,63 @@
-# Issue #461 — Menu evidence ledger
+# Issue #461 — Menu root evidence ledger
 
-> Current status: active implementation on `v3/issue-461-menu`. The task is unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** until the design/code review gate and a reviewable PR are complete.
+> Active implementation on `v3/issue-461-menu`; unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** pending a separate design-to-code parity review and green exact-head hosted PR checks.
 
-## Design and source provenance
+## Ownership and scope
+
+- #461 owns the root `Menu` component: existing public parameters (`Trigger`, `Items`, `Placement`), inherited root identity/style/Tooltip, managed Bluent Button disclosure, root Popover container, accessible naming of the contained MenuList, root placement and open/close lifecycle.
+- [#462](https://github.com/vrassouli/Bluent/issues/462) owns `MenuList`; [#517](https://github.com/vrassouli/Bluent/issues/517) owns `MenuItem`. This PR does not change their public APIs or implement their internal keyboard/selection/visual behavior.
+- Exactly one semantic `role="menu"` is emitted: by the existing MenuList. The Popover surface is the controlled detached container; it is not a second nested menu role.
+- No new public Menu parameter, enum, component type or design token is introduced. Existing Popover `AccessibleTriggerState` and the existing Bluent Button managed-menu cascade are reused.
+
+## Design provenance
 
 - Issue: [#461](https://github.com/vrassouli/Bluent/issues/461).
-- Task branch: `v3/issue-461-menu`, based on `origin/bluent-v3` at `78473816`.
-- Design: [Figma anatomy/API board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-169), [keyboard/focus board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305), [state/theme/RTL board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375). Existing Bluent working file, page `14:2`; Figma fallback was used because the Penpot connection was unavailable. Boards are editable and remain **DRAFT · SOURCE REVIEW** pending a separate design-to-code parity review. Roboto is only a temporary Figma canvas font because Segoe UI is absent from the file font catalogue; runtime typography remains the existing Segoe UI stack.
-- Source inventory and component contract: [Menu v3 reference](../../../components/menu.md) and [design/API contract](../../../design/MENU-DESIGN-AND-API-CONTRACT.md).
+- Task branch: `v3/issue-461-menu`; based on `origin/bluent-v3` at `78473816`.
+- Draft PR: [#601](https://github.com/vrassouli/Bluent/pull/601), target `bluent-v3`.
+- Existing working file: [Bluent v3 working Figma file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `14:2`; boards [root anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-169), [root trigger/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305), [root states/placement/theme/RTL](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375). Figma fallback was used because the Penpot connection was unavailable. All three editable boards were updated and visually inspected for root-only scope; they remain **DRAFT · SOURCE REVIEW**. Roboto is a temporary canvas font only; runtime typography remains unchanged.
+- API/reference: [Menu v3 root reference](../../../components/menu.md) and [design/API contract](../../../design/MENU-DESIGN-AND-API-CONTRACT.md).
 
-## Automated validation
+## Local automated validation
 
 | Check | Result | Scope / boundary |
 | --- | --- | --- |
-| TypeScript / Webpack ESM + Global | PASS | Both production bundles built from `src/Bluent.UI.Scripts/src`; generated `dist` artifacts synced to package `wwwroot`. |
-| Sass component CSS | PASS | `npm --prefix src/Bluent.UI run build:scss`; no compile errors. |
+| TypeScript / Webpack ESM + Global | PASS | Both production bundles and source maps generated from the root trigger Enter/Space handler. |
+| Sass component CSS | No Menu-specific Sass change | No #461 item/list styling changes; existing CSS asset consistency is covered by the Popover bundle gate. |
 | Full Release solution build with warnings as errors | PASS, **0 warnings / 0 errors** | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror`. |
-| Focused Menu HtmlRenderer tests | PASS, **11/11** | Root Button disclosure ARIA, named MenuList, protected action-item attributes, checkbox/radio roles and state indicators, checkable-item validation, group/separator semantics and additive API contract. |
-| Full solution tests | PASS, **478/478** | `dotnet test Bluent.sln --configuration Release --no-build`; 0 failed, 0 skipped. |
+| Focused Menu HtmlRenderer tests | PASS, **5/5** | Managed Button disclosure attributes, host identity/style/unmatched attributes, accessible-name routing helpers, unchanged three-parameter public API, custom trigger content. Portal-created menu content is validated in the browser, not HtmlRenderer. |
+| Full solution tests | PASS, **472/472** | `dotnet test Bluent.sln --configuration Release --no-build`; 0 failed, 0 skipped. |
+| Public CLR inventory | PASS, **unchanged** | 140 fully-qualified public CLR types, 8 shared owned bases, 817 declared component properties; no public contract baseline change. |
+| Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
+| Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`. |
+| v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |
+| Markdown links | PASS | 316 Markdown files checked. |
+| v3 Skills contract | PASS, 0 errors | 7 reviewed files. |
 | Git whitespace validation | PASS | `git diff --check`. |
 
 ## Real-browser validation — Chrome / InteractiveServer
 
-Validated manually against the dedicated `/compatibility/menus-server` probe, which renders the shared demo page with a live Blazor InteractiveServer circuit. This avoids treating the ordinary static-SSR `/components/menus` route as an interactive test.
+Validated against the dedicated `/compatibility/menus-server` route, which renders the shared showcase under a live Blazor InteractiveServer circuit. The ordinary `/components/menus` SSR route is not counted as an interactive browser test.
 
 | Scenario | Result | Evidence |
 | --- | --- | --- |
-| Root menu opening | PASS | Click, keyboard `Enter`, keyboard `Space` and `ArrowDown` from a focused root trigger. `ArrowUp` is implemented to open at the last item; no separate final browser assertion is recorded. |
-| Keyboard activation | PASS | Tab to root trigger → ArrowDown → Enter activates first action; click/focus an item → Enter invokes its callback; Space toggles a focused checkbox and leaves the surface open; Enter selects a radio and leaves it open. |
-| Nested portal lifecycle | PASS | Three visible menu levels remain open while entering the third level; activating a leaf closes the entire stack. |
-| Escape focus/dismissal | PASS | Escape closes one active level at a time; the root closes on the final Escape; root trigger can reopen with ArrowDown. |
-| Tab exit | PASS | Tab from a three-level open menu dismisses the entire menu stack without a focus trap. |
-| Checkbox / radio | PASS | Checkbox toggles its bound state and remains open; radio selects the requested value and remains open. |
-| RTL submenu | PASS | Persian RTL submenu surface is positioned to the logical left of its trigger; detached surfaces inherit computed direction. |
-| Narrow / overflowing menu | PASS | At a 320px-wide viewport, menu width remains bounded; a long menu is height-bounded and End scrolls the focused last item into view. |
-| Accessible roles / labels | PASS | Browser snapshots expose named `menu`, `menuitem`, `menuitemcheckbox` and `menuitemradio` roles. |
+| Root disclosure via pointer | PASS | Click on `File actions` opens exactly one `role=menu` node named `File commands`. |
+| Managed trigger entry via keyboard | PASS | Enter, Space, ArrowDown and ArrowUp each open the focused root trigger's menu. |
+| Accessible name — explicit label | PASS | `aria-label="File commands"` is exposed as the accessible name of the one semantic menu node. |
+| Accessible name — labelled by | PASS | `aria-labelledby="custom-menu-label"` produces the menu name `Account commands`; the icon-only trigger separately has `aria-label="Account options"`. |
+| Root Escape dismissal | PASS | Escape closes the root surface; subsequent keyboard entry reopens it. |
+| Root Tab exit | PASS | Tab closes the open root menu without a focus trap. |
+| RTL root disclosure | PASS | Persian RTL trigger opens a single named menu surface, with its caller-provided Persian accessible name. |
+| Root placement | PASS | BottomStart, TopEnd (above its trigger) and RightStart (to the right of its trigger) were checked from live browser bounds. |
 
 ## Remaining evidence before Review/Done
 
-- Edge was not installed on MacBook3 (`/Applications/Microsoft Edge.app` was absent); repeat the browser matrix in Edge on a capable host.
-- The WebAssembly host was started, but its local run displayed the Blazor error overlay together with 404/service-worker asset failures. Its interactions are not counted as a WebAssembly pass. Repeat the matrix on a correctly based/deployed host; Chrome InteractiveServer remains the validated browser runtime in this task session.
-- Capture Light/Dark visual comparisons and browser-emulated forced-colors checks; the token/forced-colors styling exists, but these modes have not yet been claimed as browser-validated.
-- Capture visual snapshots/pixel-diff evidence and obtain a separate design review that can move the Figma boards from DRAFT. The canvas substitute font is not typography-parity evidence.
-- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance and native UI Automation remain unverified; browser CSS/DOM tests are not substitutes.
-- Hosted exact-head GitHub Actions remain pending until the PR is pushed and CI completes.
+- Edge was not installed on MacBook3; repeat the browser matrix in Edge on a capable host.
+- The local WebAssembly host displayed a Blazor error overlay with service-worker/asset 404s; no WebAssembly pass is claimed. Repeat on a correctly based/deployed host.
+- Capture root-menu placement bounds across BottomStart/TopEnd/RightStart, Light/Dark comparison and browser-emulated forced-colors checks. These are not claimed as browser-validated by this run.
+- The Figma boards remain DRAFT. Obtain a separate design-to-code parity review and record it before moving the issue to Review. The canvas font substitute is not typography-parity evidence.
+- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and native UI Automation remain unverified; browser DOM/CSS tests are not substitutes.
+- Exact-head hosted GitHub Actions must complete successfully on the corrected scope commit before this PR can leave Draft.
 
-No stable 2.x package, release, deployment, `Dev` or `main` branch is modified by this task.
+## Acceptance boundary
+
+Do not claim MenuList/MenuItem keyboard, item selection, deep submenu, checkbox/radio, item focus or item-overflow acceptance under #461; these belong to #462/#517. Do not claim independent human designer approval, pixel-diff certification, native OS contrast, spoken AT or hosted CI unless evidence is recorded. No stable 2.x package, release, deployment, `Dev` or `main` branch is modified.
