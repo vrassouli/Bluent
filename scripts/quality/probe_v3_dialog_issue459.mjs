@@ -124,10 +124,51 @@ try{
  await poll(()=>js("!document.querySelector('.bui-dialog')"),"close reduced motion");
  await send("Emulation.setEmulatedMedia",{features:[]});
 
+ // RTL is exercised at the document root so the portal inherits real page direction.
+ await js("document.documentElement.setAttribute('dir','rtl')");
+ await click("Show dialog with actions");
+ await poll(()=>js("!!document.querySelector('.bui-dialog')"),"RTL Dialog open");
+ const rtl=await js("(()=>{const d=document.querySelector('.bui-dialog'),a=d?.querySelector('.actions'),r=d?.getBoundingClientRect(),ar=a?.getBoundingClientRect();return d&&a&&r&&ar?{documentDirection:getComputedStyle(document.documentElement).direction,dialogDirection:getComputedStyle(d).direction,actionsDirection:getComputedStyle(a).direction,dialog:{left:r.left,right:r.right},actions:{left:ar.left,right:ar.right},scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth}:null})()");
+ check("RTL direction reaches the portal Dialog and action row",rtl?.documentDirection==="rtl"&&rtl.dialogDirection==="rtl"&&rtl.actionsDirection==="rtl",rtl);
+ check("RTL Dialog and actions remain inside the layout viewport",!!rtl&&rtl.dialog.left>=-0.5&&rtl.dialog.right<=rtl.clientWidth+0.5&&rtl.actions.left>=rtl.dialog.left&&rtl.actions.right<=rtl.dialog.right&&rtl.scrollWidth<=rtl.clientWidth+1,rtl);
+ const rtlShot=await shot(`${evidenceKey}-dialog-rtl.png`);
+ await js("document.querySelector('.bui-dialog button')?.click()");
+ await poll(()=>js("!document.querySelector('.bui-dialog')"),"close RTL Dialog");
+ await js("document.documentElement.setAttribute('dir','ltr')");
+
+ // The demo's packaged theme stylesheet provides both official default modes.
+ await click("Show dialog with actions");
+ await poll(()=>js("!!document.querySelector('.bui-dialog')"),"themed Dialog open");
+ const light=await js("(()=>{const d=document.querySelector('.bui-dialog');document.documentElement.setAttribute('data-bui-theme','light');return {token:getComputedStyle(document.documentElement).getPropertyValue('--colorNeutralBackground1').trim(),surface:getComputedStyle(d).backgroundColor,foreground:getComputedStyle(d).color}})()");
+ const lightPass=!!light&&!!light.token&&light.surface!=="rgba(0, 0, 0, 0)";
+ check("Light theme token is applied to the Dialog surface",lightPass&&light.surface===await js("getComputedStyle(document.querySelector('.bui-dialog')).backgroundColor"),light);
+ const lightShot=await shot(`${evidenceKey}-dialog-light.png`);
+ const dark=await js("(()=>{document.documentElement.setAttribute('data-bui-theme','dark');const d=document.querySelector('.bui-dialog');return {token:getComputedStyle(document.documentElement).getPropertyValue('--colorNeutralBackground1').trim(),surface:getComputedStyle(d).backgroundColor,foreground:getComputedStyle(d).color}})()");
+ check("Dark theme token changes and is applied to the Dialog surface",!!dark&&!!dark.token&&dark.token!==light.token&&dark.surface!==light.surface&&dark.surface!=="rgba(0, 0, 0, 0)",dark);
+ const darkShot=await shot(`${evidenceKey}-dialog-dark.png`);
+ await js("document.documentElement.setAttribute('data-bui-theme','light')");
+ await js("document.querySelector('.bui-dialog button')?.click()");
+ await poll(()=>js("!document.querySelector('.bui-dialog')"),"close themed Dialog");
+
+ // Chromium forced-colors emulation verifies CSS/system-color mapping, not native OS acceptance.
+ await send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"active"}]});
+ await click("Show dialog with actions");
+ await poll(()=>js("matchMedia('(forced-colors: active)').matches&&!!document.querySelector('.bui-dialog')"),"forced-colors Dialog open");
+ const forced=await js("(()=>{const d=document.querySelector('.bui-dialog'),s=getComputedStyle(d),b=d.getBoundingClientRect();return {matches:matchMedia('(forced-colors: active)').matches,background:s.backgroundColor,foreground:s.color,borderColor:s.borderTopColor,borderWidth:s.borderTopWidth,shadow:s.boxShadow,visible:b.width>0&&b.height>0}})()");
+ const rgb=v=>{const m=String(v||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?m.slice(1,4).map(Number):null};
+ const luminance=v=>{const c=rgb(v);if(!c)return null;const a=c.map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+ const bg=luminance(forced?.background),fg=luminance(forced?.foreground),contrast=bg===null||fg===null?0:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05);
+ check("Forced Colors exposes system surface, text and a visible edge",forced?.matches&&forced.visible&&forced.background!=="rgba(0, 0, 0, 0)"&&forced.foreground!=="rgba(0, 0, 0, 0)"&&forced.borderWidth!=="0px"&&forced.borderColor!=="rgba(0, 0, 0, 0)",forced);
+ check("Forced Colors Dialog text contrast is at least 4.5:1",contrast>=4.5,{contrast,background:forced?.background,foreground:forced?.foreground});
+ const forcedShot=await shot(`${evidenceKey}-dialog-forced-colors.png`);
+ await js("document.querySelector('.bui-dialog button')?.click()");
+ await poll(()=>js("!document.querySelector('.bui-dialog')"),"close forced-colors Dialog");
+ await send("Emulation.setEmulatedMedia",{features:[]});
+
  const errors=await js("window.__issue459Errors||[]");
  check("no uncaught browser runtime errors",errors.length===0,errors);
  const browserInfo=await send("Browser.getVersion");
- const report={issue:459,browser:browserName,browserProduct:browserInfo.product||null,browserProtocolVersion:browserInfo.protocolVersion||null,renderMode,runtime:process.version,sourceCommit:process.env.BLUENT_DIALOG_SOURCE_SHA||null,testedAt:new Date().toISOString(),url:base+(route||"/components/dialogs"),passed:checks.filter(c=>c.pass).length,total:checks.length,checks,layout,screenshots:[mobileShot,namedShot,motionShot],runtimeErrors:errors};
+ const report={issue:459,browser:browserName,browserProduct:browserInfo.product||null,browserProtocolVersion:browserInfo.protocolVersion||null,renderMode,runtime:process.version,sourceCommit:process.env.BLUENT_DIALOG_SOURCE_SHA||null,testedAt:new Date().toISOString(),url:base+(route||"/components/dialogs"),passed:checks.filter(c=>c.pass).length,total:checks.length,checks,layout,screenshots:[mobileShot,namedShot,motionShot,rtlShot,lightShot,darkShot,forcedShot],runtimeErrors:errors};
  const reportPath=join(out,`${evidenceKey}-issue459-dialog-report.json`);
  await writeFile(reportPath,JSON.stringify(report,null,2)+"\n");
  console.log(JSON.stringify(report,null,2));

@@ -2339,6 +2339,15 @@
     animation-delay: 0s;
   }
 }
+@media (forced-colors: active) {
+  .bui-dialog {
+    forced-color-adjust: auto;
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}
 .bui-dock-container {
   display: flex;
   flex-direction: column;

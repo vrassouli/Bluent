@@ -3,13 +3,13 @@
 ## Current local runs — 2026-12-06
 
 - Browser: **Chrome 158.0.8127.108** on macOS, with an isolated headless Chromium profile per run.
-- Probe: `scripts/quality/probe_v3_dialog_issue459.mjs` (25 independent assertions per run).
-- WebAssembly: **25/25 passed** against the live Debug WebAssembly demo at `/components/dialogs`.
-- InteractiveServer: **25/25 passed** against the production-published SSR host at `/compatibility/dialogs-server`. This route hosts the exact shared `Dialogs` showcase and the `Containers` portal, not a mock Dialog.
+- Probe: `scripts/quality/probe_v3_dialog_issue459.mjs` (31 independent assertions per run).
+- WebAssembly: **31/31 passed** against the live Debug WebAssembly demo at `/components/dialogs`.
+- InteractiveServer: **31/31 passed** against the production-published SSR host at `/compatibility/dialogs-server`. This route hosts the exact shared `Dialogs` showcase and the `Containers` portal, not a mock Dialog.
 - Runtime: Node `v26.14.0`; browser protocol `1.3`.
 - Machine-readable reports: [Chrome/WASM](chrome-wasm-issue459-dialog-report.json), [Chrome/InteractiveServer](chrome-server-issue459-dialog-report.json).
 
-Both runs verify legacy unnamed behavior, separate Overlay sibling, 390×480 safe viewport bounds, body-only scrolling, nested animation-end isolation, all four documented sizes, named-modal ARIA and Chromium AX tree, initial focus, Tab/Shift+Tab containment, Escape close, launcher focus restoration, modeless behavior, reduced motion and zero uncaught browser errors.
+Both runs verify legacy unnamed behavior, separate Overlay sibling, 390×480 safe viewport bounds, body-only scrolling, nested animation-end isolation, all four documented sizes, named-modal ARIA and Chromium AX tree, initial focus, Tab/Shift+Tab containment, Escape close, launcher focus restoration, modeless behavior, reduced motion, RTL portal inheritance and bounds, actual Light/Dark token application, Forced Colors system surface/border and 4.5:1 text contrast (21:1 observed), and zero uncaught browser errors.
 
 ## Size assertions
 
@@ -29,20 +29,26 @@ Chrome/WASM:
 - [390×480 long content](chrome-wasm-dialog-390x480-long-content.png) — safe viewport gutters, independently scrolling body, reachable header/actions.
 - [Named modal](chrome-wasm-dialog-named-desktop.png) — accessible name/description and initial focus.
 - [Reduced motion](chrome-wasm-dialog-reduced-motion.png) — `prefers-reduced-motion` emulation.
+- [RTL](chrome-wasm-dialog-rtl.png) — portal inherits `dir=rtl`, actions stay inside the viewport.
+- [Light theme](chrome-wasm-dialog-light.png) and [Dark theme](chrome-wasm-dialog-dark.png) — live theme token application.
+- [Forced Colors](chrome-wasm-dialog-forced-colors.png) — system Canvas/CanvasText, visible edge and text contrast.
 
 Chrome/InteractiveServer:
 
 - [390×480 long content](chrome-server-dialog-390x480-long-content.png).
 - [Named modal](chrome-server-dialog-named-desktop.png).
 - [Reduced motion](chrome-server-dialog-reduced-motion.png).
+- [RTL](chrome-server-dialog-rtl.png).
+- [Light theme](chrome-server-dialog-light.png) and [Dark theme](chrome-server-dialog-dark.png).
+- [Forced Colors](chrome-server-dialog-forced-colors.png).
 
 ## Persistent CI coverage
 
-The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 25-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and three screenshots. The first run for the updated workflow is pending until the new PR head completes; a locally passing run is not represented as hosted CI evidence.
+The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 31-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and seven screenshots. The earlier exact-head run completed the former 25-check Dialog matrix 4/4; this expanded 31-check probe requires a fresh exact-head hosted run.
 
 ## Evidence boundaries and remaining acceptance
 
-The reports and captures are local automated browser evidence. They are not native Windows Contrast Themes, physical keyboard hardware, or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
+The reports and captures are local automated browser evidence. The 21:1 contrast and system colors are from Chromium CDP `forced-colors: active` emulation, not native Windows Contrast Themes. These results are not physical keyboard hardware or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
 
 An initial Windows InteractiveServer run on the intermediate head exposed the expected FullWidth geometry difference caused by the 15px classic scrollbar. The probe now calculates FullWidth from `document.documentElement.clientWidth`; this is the intended viewport-safe contract, not a platform-specific width exception.
 

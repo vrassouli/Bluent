@@ -1338,3 +1338,10 @@ The earlier checkpoint above records the then-current 17/17 WebAssembly run and 
 The previous compatibility workflow's sole red result was Label Info / Chrome / `fa-IR` disclosure state, unrelated to Dialog. It remains out of scope for this task branch and must still be reported, not masked. Native OS Contrast Themes, physical keyboard and spoken screen-reader checks remain distinct and are not inferred from Chromium automation. #459 stays **In progress**, PR #604 stays Draft until latest exact-head hosted CI and applicable acceptance/merge gates are complete. No stable 2.x branch, NuGet package, release or deployment is changed.
 
 See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md), the [canonical component record](../docs/v3/components/dialog.md) and the task Skill for reproduction and limitations.
+
+
+## 2026-12-06 — Issue #459 Dialog RTL/theme/Forced Colors follow-up
+
+The local probe was expanded from 25 to **31 assertions** for both Chrome render modes. The six added checks exercise RTL direction and portal bounds, actual Light/Dark host-token changes, and Forced Colors system surface/text/border plus a calculated text contrast ratio of 21:1 in Chromium emulation. The matching Dialog surface CSS now uses `Canvas`/`CanvasText`, a visible system-color border and no shadow under `forced-colors: active`; Sass output and packaged CSS were regenerated.
+
+Current local results: **31/31 WebAssembly** and **31/31 production-published InteractiveServer**. Both reports and seven captures per mode are retained under `docs/v3/quality/evidence/issue-459/`. These are browser emulation results, not native Windows Contrast Themes, physical keyboard, or spoken screen-reader acceptance. The previous hosted four-cell 25-assertion matrix passed 4/4; the expanded 31-assertion probe must be verified on a fresh exact source head before review. No status promotion, merge, package publication or deployment is implied by these local passes.

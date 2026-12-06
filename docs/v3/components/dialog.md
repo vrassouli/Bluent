@@ -15,7 +15,7 @@
 | Showcase | `/components/dialogs` — `src/Bluent.UI.Demo.Pages/Pages/Components/Dialogs.razor` |
 | Design | Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `0a018e3b-8cb1-80f0-8009-0e3de20573c1` |
 | Design boards | Anatomy `0a018e3b-8cb1-80f0-8009-0e3e4524c39c`; size/stack `0a018e3b-8cb1-80f0-8009-0e3e47a4d023`; responsive/a11y `0a018e3b-8cb1-80f0-8009-0e3e4cbe7745` |
-| Status | In progress; local Chrome/WASM and production-published InteractiveServer probes each pass 25/25. A four-cell Chrome/Edge × Server/WASM CI lane has been added; hosted results for the latest head are pending. The previous exact-head compatibility run had one unrelated Label Info / Chrome / `fa-IR` failure. PR [#604](https://github.com/vrassouli/Bluent/pull/604) remains Draft. |
+| Status | In progress; local Chrome/WASM and production-published InteractiveServer probes each pass 31/31, including RTL, actual Light/Dark themes and browser-emulated Forced Colors. A four-cell Chrome/Edge × Server/WASM CI lane has been added; hosted results for the latest head are pending. The previous exact-head compatibility run had one unrelated Label Info / Chrome / `fa-IR` failure. PR [#604](https://github.com/vrassouli/Bluent/pull/604) remains Draft. |
 
 The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed.
 
@@ -95,6 +95,10 @@ A result action without a callback closes the Dialog and resolves its service ta
 | `FullWidth` | Available viewport width minus the 16px safe inset on each inline edge |
 
 Every size is viewport-clamped; at an available layout viewport width of 1280px, `FullWidth` measures 1248px. Browsers with a classic 15px vertical scrollbar expose a 1265px layout client width inside a 1280px physical viewport, so the resulting surface is 1233px while preserving the same 16px inset on both sides. Short viewports constrain the surface height, while only the content body scrolls. A real Chrome browser probe measures all four sizes after the entrance animation has settled in both WebAssembly and production-published InteractiveServer.
+
+### Theme, RTL and Forced Colors
+
+Dialog surface colors continue to use host Light/Dark theme tokens; the portal inherits the document's logical direction and the action row follows RTL without creating horizontal overflow. Under `@media (forced-colors: active)`, the Dialog opts into system color adjustment, uses `Canvas`/`CanvasText`, exposes a `CanvasText` border and removes the shadow that may disappear in high-contrast modes. The 31-check Chrome probe verifies real theme token changes, RTL geometry and Chromium Forced Colors emulation; it is not native Windows Contrast Themes or spoken assistive-technology acceptance.
 
 ## Usage
 
