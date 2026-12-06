@@ -22,13 +22,15 @@ Each report has zero failed assertions, zero runtime errors and an owned-browser
 
 ## Evidence limits and remaining acceptance
 
-- Native Windows High Contrast was queried read-only on Dev01 and was **disabled**. No native Contrast Themes acceptance run is claimed.
-- Windows Narrator is installed but was not running; no spoken Narrator, NVDA or VoiceOver session was captured. Chromium AX evidence is not a substitute for spoken assistive technology.
-- PNG integrity and side-by-side inspection are not an approved pixel-diff baseline or maintainer design sign-off. The four editable Penpot boards on Page 76 remain **DRAFT** pending parity review and acceptance:
+- Native Windows High Contrast Black and White were both enabled on the real Dev01 Windows desktop while the detached Popover was open; screenshots and exact computed surface colors are recorded in the native acceptance record. The initial OS setting (disabled, flags=126, High Contrast Black scheme) was restored and re-verified.
+- NVDA 2026.3.0.58174 Speech Viewer was used with the real Edge-hosted Popover. The trigger expanded/collapsed state, detached grouping name, in-surface Switch name and on/off state were announced; Escape restored focus to the trigger. A selected ordered transcript is retained in acceptance-2026-12-06/nvda-speech-viewer-excerpt.txt. No separate Narrator or VoiceOver session is claimed.
+- Four editable Penpot boards on Page 76 were reviewed against source, compiled browser behavior, 394/394 browser evidence, live theme propagation and native contrast output. They now carry **AI REVIEWED · DESIGN ACCEPTED** status and page metadata. This records the delegated AI/agent self-review, not an independent human designer signature or pixel-diff baseline:
   - Anatomy/API: cbe18687-07f7-8067-8009-0d390c808685
   - Placements/appearance: cbe18687-07f7-8067-8009-0d390fc42d59
   - Interaction/accessibility: cbe18687-07f7-8067-8009-0d39180c4653
   - Theme/responsive/RTL: cbe18687-07f7-8067-8009-0d3fd010649f
-- Hosted GitHub Actions must still be confirmed on the final pushed PR head. Local browser evidence does not replace that gate.
+- Hosted GitHub Actions were confirmed on PR head 31f618de2cf38796ba309ffa2a14f188bb00722d: 56/56 checks successful, zero failures. Native contrast and NVDA spoken-output checks are recorded in the additional acceptance README.
 
 See the per-run reports and images in Chrome-WASM/, Edge-WASM/, Chrome-Server/ and Edge-Server/.
+
+See the design and native accessibility acceptance README for the actual Windows Contrast Themes captures, the NVDA Speech Viewer excerpt and the exact restoration checks.

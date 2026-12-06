@@ -19,13 +19,13 @@ Page: `76 · Popover anatomy, states & interaction · #457 · DRAFT` (`cbe18687-
 | Interaction and accessibility | `cbe18687-07f7-8067-8009-0d39180c4653` | Open/dismiss/dispose lifecycle, Escape/focus, outside click, keyboard and consumer-owned semantics |
 | Theme, responsive and RTL | `cbe18687-07f7-8067-8009-0d3fd010649f` | Light/Dark × appearance specimens, desktop/mobile content bounds and LTR/RTL behavior |
 
-All four boards are editable native Penpot shapes and text. They remain DRAFT pending design/parity review. Their existence is not approval, a pixel-diff baseline, native OS contrast acceptance, or spoken AT certification.
+All four boards are editable native Penpot shapes and text. They have now completed the maintainer-delegated AI/agent self-review and are marked AI REVIEWED · DESIGN ACCEPTED. This task-scoped acceptance is not an independent human designer signature or pixel-diff baseline. Native Windows Contrast Themes and spoken NVDA evidence are recorded in the Issue #457 acceptance report.
 
 ## Theme, responsive and RTL matrix
 
 The fourth editable Page 76 board (`cbe18687-07f7-8067-8009-0d3fd010649f`) records six appearance × host-theme specimens (Default/Brand/Inverted × Light/Dark), desktop and 320px mobile content bounds, LTR/RTL direction, and explicit states/exclusions. Colors are illustrative, not final token-value approval.
 
-Runtime follow-up (2026-12-06): real Chrome/Edge WebAssembly checks now switch Light → Dark → Light from an actual Bluent Switch inside the detached Popover. The same surface node and ARIA role remain mounted/open while computed foreground/background change and then return exactly to Light values. This closes the automated runtime-theme-propagation gap; it does not approve the illustrative Penpot colors or replace human design parity review. All four boards remain DRAFT. `Start`/`End` logical alignment and physical `Left`/`Right` behavior must be confirmed in browser; no public `Size` or `MaxWidth` API is implied.
+Runtime follow-up (2026-12-06): real Chrome/Edge WebAssembly checks now switch Light → Dark → Light from an actual Bluent Switch inside the detached Popover. The same surface node and ARIA role remain mounted/open while computed foreground/background change and then return exactly to Light values. This closes the automated runtime-theme-propagation gap; it does not approve the illustrative Penpot colors or replace human design parity review. All four boards now carry AI REVIEWED · DESIGN ACCEPTED status from the delegated agent self-review; this is not an independent human designer signature or pixel-diff sign-off. `Start`/`End` logical alignment and physical `Left`/`Right` behavior must be confirmed in browser; no public `Size` or `MaxWidth` API is implied.
 
 ## Fluent 2 crosswalk
 
@@ -85,4 +85,5 @@ The transition-completion fallback accounts for zero-duration/reduced-motion and
 - Shared interaction regression: `scripts/quality/probe_v3_popover_runtime.mjs`.
 - Source checks: `scripts/quality/check_v3_popover_js_bundle.py`, `scripts/quality/test_v3_popover_js_bundle.py`, and `scripts/quality/test_v3_popover_foundation_compatibility.py`.
 
-Do not describe HtmlRenderer as browser validation. Real browser checks must report browser, render mode, RTL, appearance/theme, keyboard/pointer interaction, viewport and cleanup evidence separately. Native Windows contrast, spoken AT and reviewed pixel-diff baselines remain separate gates.
+Do not describe HtmlRenderer as browser validation. Real browser checks must report browser, render mode, RTL, appearance/theme, keyboard/pointer interaction, viewport and cleanup evidence separately. For Issue #457, native Windows High Contrast Black/White and spoken NVDA acceptance are recorded in the task acceptance evidence; independent human pixel-diff approval is not claimed.
+Native accessibility acceptance (2026-12-06): actual Windows High Contrast Black and White were both exercised with the detached surface open; NVDA 2026.3.0.58174 Speech Viewer announced the trigger expanded/collapsed state, detached grouping, in-surface Switch name and on/off change. Space toggled the native Switch; Escape restored trigger focus. See the Issue #457 acceptance README under docs/v3/quality/evidence/issue-457/acceptance-2026-12-06. The original High Contrast OS state and NVDA configuration were both restored after testing.
