@@ -210,6 +210,9 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn("if(verified){point=verified;break;}",probe)
         self.assertIn("hit===b||b.contains(hit)",probe)
         self.assertIn('return state&&state.open?state:false;',probe)
+        self.assertIn('live opt-in Popover trigger owns focus before Escape',probe)
+        self.assertIn('live refreshed opt-in Popover trigger owns focus before Escape',probe)
+        self.assertIn("b.focus();return document.activeElement===b;",probe)
         self.assertIn('v.checked&&v.mode==="dark"&&v.open?v:false;',probe)
 
     def test_popover_events_are_synchronously_queued_then_awaited_after_render(self):

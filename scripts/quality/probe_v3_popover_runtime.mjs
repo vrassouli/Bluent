@@ -341,6 +341,8 @@ try{
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveSurfaceInitialOpen=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!b||!s||!s.classList.contains('show')||b.getAttribute('aria-expanded')!=='true')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live-named Popover opens via keyboard Enter",14000);
  const liveFullAxInitial=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceInitialOpen.surfaceId);
+ const liveTriggerFocusedForEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("live opt-in Popover trigger owns focus before Escape",liveTriggerFocusedForEscape);
  result("Accessibility.getFullAXTree resolves initial aria-labelledby on detached Popover surface",
    liveSurfaceInitialOpen.role==='group'&&liveSurfaceInitialOpen.labelledBy==='popover-live-initial-name'&&
    liveSurfaceInitialOpen.modal===null&&liveFullAxInitial.role==='group'&&
@@ -360,6 +362,8 @@ try{
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveReopened=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&s.classList.contains('show')&&b.getAttribute('aria-expanded')==='true');})()"),"live-refreshed Popover reopens via keyboard Enter",14000);
  const liveFullAxUpdated=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceRefreshed.surfaceId);
+ const liveTriggerFocusedForUpdatedEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("live refreshed opt-in Popover trigger owns focus before Escape",liveTriggerFocusedForUpdatedEscape);
  result("Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",
    liveReopened&&liveFullAxUpdated.role==='dialog'&&liveFullAxUpdated.name==='Updated Popover dialog',
    liveFullAxUpdated);
