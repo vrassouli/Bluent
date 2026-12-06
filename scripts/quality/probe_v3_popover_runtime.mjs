@@ -144,8 +144,20 @@ try{
  // #457: toggle the actual Bluent Switch from inside the detached surface.
  // This avoids an outside click: the surface must remain mounted throughout.
  if(mode==="WASM"){
-  const point=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2?{x,y}:null;})()"),"detached theme probe trigger",12000);
-  await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:point.x,y:point.y,button:"none",buttons:0});
+  // Scroll first, then settle the hover state before selecting the final
+  // coordinate. The Bluent Button hover treatment can move its box; using a
+  // pre-hover rectangle can land on the surrounding section instead.
+  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
+  let point=null;
+  for(let attempt=0;attempt<5;attempt++){
+   const candidate=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;const r=b.getBoundingClientRect();const x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2?{x,y}:null;})()");
+   if(!candidate)throw Error("Detached theme probe trigger has no visible hit target");
+   await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:candidate.x,y:candidate.y,button:"none",buttons:0});
+   await wait(180);
+   const verified=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2),hit=document.elementFromPoint(x,y);return hit===b||b.contains(hit)?{x,y}:null;})()");
+   if(verified){point=verified;break;}
+  }
+  if(!point)throw Error("Could not stabilize the theme probe trigger beneath the pointer");
   await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",buttons:1,clickCount:1});
   await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:point.x,y:point.y,button:"left",buttons:0,clickCount:1});
   const getThemeProbe=()=>cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor),root=content?.closest('.bui-popover-surface');if(!content||!label||!input||!root)return false;const c=getComputedStyle(root),r=root.getBoundingClientRect();return {id:root.id,checked:input.checked,mode:document.documentElement.getAttribute('data-bui-theme')||'light',background:c.backgroundColor,foreground:c.color,width:r.width,height:r.height,role:root.getAttribute('role'),open:root.classList.contains('show')&&!root.classList.contains('hidden'),inside:root.contains(input)};})()");
@@ -158,14 +170,19 @@ try{
    await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
    await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
   };
-  const opened=await until(getThemeProbe,"theme probe surface and native Switch mounted",12000);
+  const opened=await until(async()=>{const state=await getThemeProbe();return state&&state.open?state:false;},"theme probe surface opens and native Switch mounts inside it",15000);
   result("#457 detached theme probe opens and exposes its real Bluent Switch",!!opened,opened);
   const controlOk=!!opened&&opened.inside&&opened.role==="group"&&opened.open;
   result("#457 native Switch is a descendant of the open detached Popover surface",controlOk,opened);
   // Two real in-surface toggles always leave the per-component value false
   // and the document in Light, regardless of the Header's saved initial theme.
   await toggleThemeBySpace();
-  await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked;},"first in-surface theme toggle",10000);
+  // Native input.checked changes before Blazor's async ValueChanged callback
+  // has completed its IBluentTheme JS interop. Wait for both state channels
+  // before issuing the next Space; otherwise two rapid key activations can
+  // race the consumer callback and leave the document in Light.
+  await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},
+   "first in-surface theme toggle and document theme propagation",15000);
   await toggleThemeBySpace();
   const light=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"normalized Light theme with detached surface open",12000);
   const lightValid=!!light&&light.width>0&&light.height>0&&light.inside&&light.role==="group";
@@ -320,9 +337,8 @@ try{
  // resolves aria-labelledby on {TriggerId}_surface, switch SurfaceRole/SurfaceAriaLabelledBy
  // live, reopen via keyboard Enter, verify updated full AX tree role/name, then Escape.
  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
- await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveSurfaceInitialOpen=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!b||!s||!s.classList.contains('show')||b.getAttribute('aria-expanded')!=='true')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live-named Popover opens via keyboard Enter",14000);
  const liveFullAxInitial=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceInitialOpen.surfaceId);
  result("Accessibility.getFullAXTree resolves initial aria-labelledby on detached Popover surface",
@@ -340,9 +356,8 @@ try{
    liveSurfaceRefreshed.role==='dialog'&&liveSurfaceRefreshed.labelledBy==='popover-live-updated-name'&&
    liveSurfaceRefreshed.modal===null,liveSurfaceRefreshed);
  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
- await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveReopened=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&s.classList.contains('show')&&b.getAttribute('aria-expanded')==='true');})()"),"live-refreshed Popover reopens via keyboard Enter",14000);
  const liveFullAxUpdated=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceRefreshed.surfaceId);
  result("Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",

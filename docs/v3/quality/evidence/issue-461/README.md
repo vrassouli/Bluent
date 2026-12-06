@@ -1,6 +1,6 @@
 # Issue #461 — Menu root evidence ledger
 
-> Active implementation on `v3/issue-461-menu`; unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** pending maintainer sign-off and green exact-head hosted PR checks.
+> Active implementation on `v3/issue-461-menu`; unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** pending maintainer/design-owner sign-off and the remaining native accessibility/design review gates; exact-head hosted CI is green.
 
 ## Ownership and scope
 
@@ -31,8 +31,9 @@
 | Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
 | Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`; the compiled Popover assets include trigger-direction propagation for detached Menu surfaces. |
 | Dedicated Menu root browser probe | PASS, **40/40 per run** | `scripts/quality/probe_v3_menu_runtime.mjs`; Chrome WASM and Chrome published InteractiveServer, each with a fresh headless browser profile. |
+| Generic Popover runtime regression probe | PASS, **83/83 Server; 114/114 WASM** | Real Chrome on MacBook3, covering Popover keyboard/ARIA, detached surface lifecycle, live accessible-name refresh, nested surface stack, positioning, reduced motion, theme propagation and async Calendar callbacks. This is shared-infrastructure evidence, not MenuList/MenuItem acceptance. |
 | v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |
-| Markdown links | PASS | 316 Markdown files checked. |
+| Markdown links | PASS | 317 Markdown files checked. |
 | v3 Skills contract | PASS, 0 errors | 7 reviewed files. |
 | Git whitespace validation | PASS | `git diff --check`. |
 
@@ -62,11 +63,11 @@ The two additional checks exercise the shared Popover disclosure-rebind edge in 
 - WebAssembly / Chrome: `local-runtime/wasm-chrome/menu-wasm-chrome.json` and screenshots in `local-runtime/wasm-chrome/`.
 - InteractiveServer / Chrome: `local-runtime/server-chrome/menu-server-chrome.json` and screenshots in `local-runtime/server-chrome/`.
 
-The local MacBook3 host did not have Edge installed. The new GitHub Actions workflow `.github/workflows/v3-menu-runtime-contract.yml` runs the same dedicated probe across Chrome/Edge × WebAssembly/Server. The first cold Windows WASM run timed out during the implicit Debug build before Menu assertions began; the probe now separates a Debug build (up to 300 seconds) from host startup (`--no-build`). Exact-head hosted matrix results remain pending.
+The local MacBook3 host did not have Edge installed. The new GitHub Actions workflow `.github/workflows/v3-menu-runtime-contract.yml` runs the same dedicated probe across Chrome/Edge × WebAssembly/Server. The first cold Windows WASM run timed out during the implicit Debug build before Menu assertions began; the probe now separates a Debug build (up to 300 seconds) from host startup (`--no-build`). The exact-head matrix subsequently completed **4/4 PASS** on commit `5ca9f666c4cb4880fa666bc6a73072e88d264a57`: [Menu Runtime CI](https://github.com/vrassouli/Bluent/actions/runs/47676532125).
 
 ## Remaining evidence before Review/Done
 
-- Exact-head GitHub Actions, including the dedicated Chrome/Edge × WebAssembly/Server matrix, must complete successfully before the PR leaves Draft.
+- Exact-head GitHub Actions are green: the dedicated Menu Chrome/Edge × WebAssembly/Server matrix passed 4/4 and the Button managed-menu runtime workflow passed. PR #601 remains Draft for the documented design-owner sign-off and remaining native accessibility/design review gates.
 - The Figma boards are still deliberately DRAFT. They are updated to **ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING**; a human maintainer/designer must record the separate acceptance decision. The Figma canvas font remains a temporary Roboto substitute because Segoe UI is absent from the connected font catalog; the runtime font is unchanged and no typography pixel-diff is claimed.
 - Browser-emulated forced-colors is covered. Native Windows Contrast Themes, native OS UI Automation, and spoken Narrator/NVDA/VoiceOver verification remain unavailable in this run and are not claimed.
 - No Edge executable was installed on the local MacBook3; the new hosted workflow is responsible for that half of the browser matrix.
@@ -77,4 +78,13 @@ Do not claim MenuList/MenuItem keyboard, item selection, deep submenu, checkbox/
 
 ## Shared Popover follow-up boundary
 
-The separate generic Popover fixture was also exercised locally but did **not** pass in full: its Chrome/InteractiveServer run times out in the existing live-named-surface Enter scenario before reaching the newly added synthetic rebind section; its WebAssembly run fails in the existing #457 Switch-focus fixture. These are retained as separate Popover/#457 fixture gaps, not counted as Menu-root successes. The Menu root probe itself executes both rebind regression cases in both renderers, and the Button managed-menu runtime probe passes 52/52 in Chrome for both InteractiveServer and WebAssembly. Do not claim the entire generic Popover fixture has passed on this branch.
+The separate generic Popover runtime fixture now passes in full on MacBook3 / real Chrome:
+
+- InteractiveServer: **83/83 PASS** — `local-runtime/popover-server-chrome/popover-chrome.json` plus screenshots in the same folder.
+- WebAssembly: **114/114 PASS** — `local-runtime/popover-wasm-chrome/popover-chrome.json` plus screenshots in the same folder.
+
+All nine new Popover PNG captures passed the repository's fail-closed PNG integrity inspector: valid CRC/chunks, nonblank decoded pixel data and **756×413** dimensions. This is file-integrity evidence only, not a visual-parity or design-approval claim.
+
+The harness fixes were test-only: Enter is dispatched with a browser-valid `keyDown` + `keyUp` sequence (rather than a mismatched `rawKeyDown` / `char` sequence); the #457 theme-probe click recalculates and verifies its hit target after hover layout settles; and the test waits for both the native Switch state and the asynchronous Blazor theme update before issuing the next key. The probe now explicitly waits for the detached surface to be open before asserting its Switch is usable. No product Popover change was needed for these failures.
+
+These runs cover shared Popover mechanics and the existing #457 WASM scenarios; they do not represent Edge, native Windows contrast, or spoken screen-reader approval, and they are not MenuList/MenuItem acceptance under #462/#517. The Menu root probe remains 40/40 for both renderers, the Button managed-menu probe remains 52/52 for both renderers, and the exact-head hosted Menu and Button workflows are green.

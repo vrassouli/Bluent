@@ -199,6 +199,19 @@ class InteropSourceContractTests(unittest.TestCase):
                      "manual Popover Close","Page.captureScreenshot","Runtime.evaluate"):
             self.assertIn(item,probe)
 
+    def test_popover_browser_probe_uses_valid_keyboard_and_waits_for_async_theme_state(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[2]
+        probe=(root/"scripts/quality/probe_v3_popover_runtime.mjs").read_text(encoding="utf-8-sig")
+        self.assertIn('type:"keyDown",key:"Enter",code:"Enter"',probe)
+        self.assertIn('type:"keyUp",key:"Enter",code:"Enter"',probe)
+        self.assertNotIn('type:"rawKeyDown",key:"Enter"',probe)
+        self.assertNotIn('type:"char",text:"\\r"',probe)
+        self.assertIn("if(verified){point=verified;break;}",probe)
+        self.assertIn("hit===b||b.contains(hit)",probe)
+        self.assertIn('return state&&state.open?state:false;',probe)
+        self.assertIn('v.checked&&v.mode==="dark"&&v.open?v:false;',probe)
+
     def test_popover_events_are_synchronously_queued_then_awaited_after_render(self):
         interop=self.source["PopoverInterop.cs"]
         container=(__import__("pathlib").Path(__file__).resolve().parents[2]/
