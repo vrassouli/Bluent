@@ -19,7 +19,9 @@ The run covers legacy unnamed modal semantics, Overlay sibling composition, resp
 
 ## Evidence limits / remaining gates
 
-These are raw, locally generated browser captures and Chromium automation results. They are **not** designer-reviewed Penpot parity, cross-browser certification, InteractiveServer coverage, physical keyboard acceptance, native Windows contrast-theme acceptance, or spoken screen-reader testing. The associated Penpot page and boards remain DRAFT. Exact-head GitHub Actions must pass before moving the issue to Review; designer review and remaining platform/assistive-technology gates must be recorded before Done.
+These are raw, locally generated browser captures and Chromium automation results. They are **not** cross-browser certification, InteractiveServer coverage, physical keyboard acceptance, native Windows contrast-theme acceptance, or spoken screen-reader testing. The owned Penpot page and three boards now carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; that is technical review, not independent designer sign-off or pixel-diff acceptance.
+
+Exact-head GitHub Actions at `cccb7c613aca3b9721d731420925533da43c95b7`: **11/12 workflows successful**. In the 30-job compatibility-browser workflow, **29/30 jobs passed**; the only failure is the unrelated LabelInfo / Chrome / `fa-IR` disclosure assertion (`expanded` and `controls` missing). The workflow remains red and must be resolved or explicitly accepted by the maintainer; it is not a Dialog regression. A Dialog-specific InteractiveServer attempt against the published SSR host did not open the dialog and is not counted as coverage. No separate Edge Dialog-specific pass is claimed. Designer review, native OS, physical keyboard and spoken assistive-technology gates remain open. Keep the issue In progress until all required gates are satisfied and the PR is merged into `bluent-v3`.
 
 ## Reproduction
 

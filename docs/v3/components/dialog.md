@@ -15,9 +15,9 @@
 | Showcase | `/components/dialogs` — `src/Bluent.UI.Demo.Pages/Pages/Components/Dialogs.razor` |
 | Design | Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `0a018e3b-8cb1-80f0-8009-0e3de20573c1` |
 | Design boards | Anatomy `0a018e3b-8cb1-80f0-8009-0e3e4524c39c`; size/stack `0a018e3b-8cb1-80f0-8009-0e3e47a4d023`; responsive/a11y `0a018e3b-8cb1-80f0-8009-0e3e4cbe7745` |
-| Status | In progress; implementation and local builds/tests recorded in task handoff; browser/hosted CI and review gates must be recorded before Review |
+| Status | In progress; implementation and local tests pass; hosted CI is 11/12 workflows with one unrelated LabelInfo failure; human/platform acceptance remains open. PR [#604](https://github.com/vrassouli/Bluent/pull/604) is Draft. |
 
-The three boards are editable design proposals, currently titled **DRAFT**. They record anatomy, the existing four size values, nested/modal/modeless compositions, small viewports, Light/Dark, RTL, forced-colors and reduced-motion behavior. No independent designer signature, pixel-diff certification or blanket accessibility acceptance is claimed.
+The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed.
 
 ## Fluent 2 mapping and deliberate Bluent scope
 

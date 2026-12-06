@@ -7,11 +7,11 @@
 - Issue: [#459](https://github.com/vrassouli/Bluent/issues/459) — Dialog Fluent redesign and full coverage.
 - Branch: `v3/issue-459-dialog` → `bluent-v3`.
 - Owned Penpot file: **Bluent v3 Design System**, `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
-- Editable page: `79 · Dialog anatomy, states & interaction · #459 · DRAFT`, `0a018e3b-8cb1-80f0-8009-0e3de20573c1`.
+- Editable page: `79 · Dialog anatomy, states & interaction · AI REVIEWED · V3 PROPOSAL`, `0a018e3b-8cb1-80f0-8009-0e3de20573c1`.
 - Boards: `0a018e3b-8cb1-80f0-8009-0e3e4524c39c` (anatomy), `0a018e3b-8cb1-80f0-8009-0e3e47a4d023` (sizes/stack), `0a018e3b-8cb1-80f0-8009-0e3e4cbe7745` (responsive/accessibility).
 - Read-only reference: page 12 (`07c521b9-e441-80bd-8008-c4d6ead3600b`) in the same Penpot file. Earlier #418 keyboard/focus boards and Overlay #458 page were left intact.
 
-The editable boards are **DRAFT**. They are the actual design source for this issue, not exported diagrams. The board text records design intent and constraints; the source implementation and browser comparison are separate evidence. No independent designer sign-off, pixel-diff certification or native assistive-technology acceptance is inferred from board creation.
+The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed. The boards are the actual editable design source for this issue, not exported diagrams; source and browser captures remain separate evidence.
 
 ## Design decisions
 
