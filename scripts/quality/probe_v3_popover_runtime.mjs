@@ -127,6 +127,20 @@ try{
  cdp=new CDP(tab.webSocketDebuggerUrl);await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");await cdp.send("Page.navigate",{url});
  const mounted=await until(()=>cdp.js("(()=>{const a=[...document.querySelectorAll('button')].filter(x=>x.textContent.includes('Popover trigger'));return document.querySelector('h1')?.textContent==='Popover'&&a.length>=3;})()"),"Blazor WASM popover demo",85000);
  result("real interactive Popover page mounted",mounted);
+ if(mode==="WASM"){
+ const issue457Placements=["Top","TopStart","TopEnd","Bottom","BottomStart","BottomEnd","Left","LeftStart","LeftEnd","Right","RightStart","RightEnd"];
+ const issue457Inventory=await cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');if(!root)return {count:0,labels:[]};return {count:root.querySelectorAll('button').length,labels:[...root.querySelectorAll('button')].map(x=>x.textContent.trim())};})()");
+ result("#457 live showcase contains all twelve existing Placement triggers",issue457Placements.every(x=>issue457Inventory.labels.includes(x)),issue457Inventory);
+ for(const placement of issue457Placements){
+  const clicked=await cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');const b=[...root?.querySelectorAll('button')||[]].find(x=>x.textContent.trim()==="+JSON.stringify(placement)+");if(!b)return false;b.click();return true;})()");
+  const geometry=clicked?await until(()=>cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');const b=[...root?.querySelectorAll('button')||[]].find(x=>x.textContent.trim()==="+JSON.stringify(placement)+");const s=[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].find(x=>x.textContent.includes("+JSON.stringify(placement)+"));if(!b||!s)return false;const a=b.getBoundingClientRect(),r=s.getBoundingClientRect();return Number.isFinite(r.x)&&Number.isFinite(r.y)&&r.width>0&&r.height>0&&a.width>0&&a.height>0;})()"),"#457 placement "+placement+" opens with valid geometry",12000):false;
+  result("#457 "+placement+" opens with finite, visible anchored geometry",!!geometry);
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  const hidden=await until(()=>cdp.js("(() => {const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes("+JSON.stringify(placement)+"));return !!s&&!s.classList.contains('show');})()"),"#457 placement "+placement+" Escape closes",9000);
+  result("#457 "+placement+" closes cleanly after Escape",!!hidden);
+ }
+ }
  await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
  // D5 baseline defect: an actual Blazor Overlay / Dialog backdrop
  // previously animated for 250 ms even with prefers-reduced-motion.

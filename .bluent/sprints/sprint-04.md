@@ -278,3 +278,10 @@ Run on 2026-07-26 on macOS 26.5.2, Apple Silicon, with .NET SDK
 Runtime, visual, deployment, package, tag, release, and external CI validation
 were not run or claimed. Packing was not applicable because package content
 did not change.
+
+## Popover #457 — v3 task addendum (2026-12-05)
+
+- Task branch `v3/issue-457-popover` targets `bluent-v3`; Project #5 Status is In progress.
+- Preserves the existing API, adds an `IPopoverService` diagnostic regression test, all-12-placement and nested-content showcase cases, canonical v3 docs, four-board Penpot Page 76 proposal, API/event/type/asset inventory, retained reports and task Skill.
+- Local checkpoint: focused tests 9/9; Bluent.UI and Demo.Pages Release builds clean with 0 warnings/errors; JS bundle build passed.
+- Chrome/Edge browser matrix passed 382/382 (WASM 108 each including all placements; production InteractiveServer compatibility fixture 83 each), 16 validated PNG captures, zero cleanup residue. Still required: human design/parity review, native OS/AT where required, exact-head PR CI and final maintainer acceptance. No stable/v2.x package or deployment changes.

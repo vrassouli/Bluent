@@ -1,0 +1,65 @@
+{
+  "issue": 457,
+  "branch": "v3/issue-457-popover",
+  "browserAssertions": 382,
+  "screenshots": 16,
+  "classification": "valid-nonblank-png-only-not-approved-visual-parity",
+  "runs": [
+    {
+      "browser": "Chrome",
+      "mode": "WASM",
+      "checks": 108,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "34ef6fa15c3bf4384496986666eae50feabc8bcf8de1ace60cf6b636d5165868",
+        "2b5e7d51f643fd0d4ee34cf4bb960a62b315b6625a8e682a3bc8a6803e49ddf2",
+        "b19e72788f6232abbd3b79c6a0af6bbfe09b70f15cc7bdab5857eddb318a1d9b",
+        "61521d11d6e3e8432c61f59b4333b07b29f5e62902bc4fa7034e3c241ac8bccf"
+      ]
+    },
+    {
+      "browser": "Edge",
+      "mode": "WASM",
+      "checks": 108,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "9a4ecedd5e46de3e4eafd884cae9d1d13ab02451c2d77d359038dac94dbf0b1a",
+        "ba5e91bb6a7641c9a05813839b135b2c730a1438164f387cc63ba745f1229172",
+        "5801fd314e1e9e1fcc3e281cf44ca4e522eb5f0a755eaea2ae53dceabecdc4e1",
+        "0b7119dd3355164c2274eeb5a2b6b5d4d0a53f3994d203af041f73249428a28d"
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "mode": "Server",
+      "checks": 83,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "f3ced0d4f2b9ed46bd7e0eb965beae9183946a4db641d48fd4316319abaeb8eb",
+        "b0bee1da96a580fedc314599095dc0e1e268e1f4f566b96fb82eb78d86f2b274",
+        "bc31dff7b7a8932c0925bf8baeeb1a349519f9123b373c5de7a5d437b1bd3097",
+        "7d26c2f74c26a7199b86087d2f89c1c818a1c3d7361032784b3f689905cf1e2d"
+      ]
+    },
+    {
+      "browser": "Edge",
+      "mode": "Server",
+      "checks": 83,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "d260a97ee8080e75e44a0e447c19387ff534855b26751314fb33ab48674b6f64",
+        "68c5e45aa3ddd1cfc1a18f9f532119911237cba660e7dff219c516e9e44a7555",
+        "03980a5dc4a0d7161ed4354b2f9b838c8e879cb37c96c301f5314ef3bc48581e",
+        "f0e77caa15c78d030e56bad91b8aa5eddcd60e86a0b53bbce52ac67dafc42815"
+      ]
+    }
+  ]
+}

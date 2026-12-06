@@ -3,6 +3,12 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Popover (#457) — anchored contextual surface
+
+- Preserve the existing public Blazor API, 12 placements, three appearances and explicit caller-owned surface semantics; correct the missing-service diagnostic to name `IPopoverService`.
+- Expand `/components/popovers` with interactive coverage for all placements, optional arrow, trigger-width matching, bounded structured content and nested surfaces; add the canonical v3 record, design/API contract, complete public API/event/type/asset inventory, migration M44 and task Skill.
+- Add an editable Penpot Page 76 proposal with anatomy/API, placements/appearance, interaction/accessibility, and theme/responsive/RTL boards. All four remain DRAFT pending design/parity review.
+- Local checkpoint: focused Popover tests 9/9; Bluent.UI and Demo.Pages Release builds 0 warnings/0 errors; JavaScript bundle build succeeded. Real Chrome/Edge browser evidence is 382/382 across WASM showroom (108 each, including all 12 placement open/geometry/Escape checks) and production InteractiveServer compatibility fixture (83 each), with 16 validated PNG captures. Native OS/AT, reviewed design parity and exact-head CI are still pending; no stable 2.x change or package release is included.
 ### Stack (#455) — flex layout and axis-specific spacing
 
 - Preserve the existing orientation, physical-axis alignment, Fill, Wrap, Reverse, Overflow, child-content, inherited common and Tooltip contracts.
