@@ -1,6 +1,6 @@
 # Bluent v3 Popover — Issue #457 task Skill
 
-> **Development-only, unreleased task branch:** `v3/issue-457-popover` targeting `bluent-v3`. The existing 2.x Popover reference remains authoritative for released consumers.
+> **Completed · PR #599 squash-merged into `bluent-v3` · Issue #457 closed · Project #5 Status Done.** Popover v3 remains unreleased until the wider v3 release process is approved. The existing 2.x Popover reference remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -8,7 +8,7 @@
 2. [Design/API contract](../../../docs/v3/design/POPOVER-DESIGN-AND-API-CONTRACT.md) for Fluent mapping, Penpot page/board IDs and semantic boundaries.
 3. [Public API, event, type and asset inventory](../../../docs/v3/design/POPOVER-API-ASSET-INVENTORY.md) for complete source-checked classifications.
 4. [Issue #457](https://github.com/vrassouli/Bluent/issues/457) for acceptance and task status.
-5. Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 76 `cbe18687-07f7-8067-8009-0d38c79abe1d`; anatomy/API board `cbe18687-07f7-8067-8009-0d390c808685`, placement/appearance board `cbe18687-07f7-8067-8009-0d390fc42d59`, interaction/accessibility board `cbe18687-07f7-8067-8009-0d39180c4653`, theme/responsive/RTL board `cbe18687-07f7-8067-8009-0d3fd010649f`. Editable boards are DRAFT until parity review is recorded.
+5. Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 76 `cbe18687-07f7-8067-8009-0d38c79abe1d`; anatomy/API board `cbe18687-07f7-8067-8009-0d390c808685`, placement/appearance board `cbe18687-07f7-8067-8009-0d390fc42d59`, interaction/accessibility board `cbe18687-07f7-8067-8009-0d39180c4653`, theme/responsive/RTL board `cbe18687-07f7-8067-8009-0d3fd010649f`. All four editable boards were reviewed against the source-backed API and implementation evidence and are marked **AI REVIEWED · DESIGN ACCEPTED**. This is delegated AI/agent review, not an independent human designer signature or pixel-diff certification.
 6. Component source: `src/Bluent.UI/Components/PopoverComponent/`; JS: `src/Bluent.UI.Scripts/src/Popover/`; style: `src/Bluent.UI/Styles/Components/_popover.scss`.
 7. Showcase: `/components/popovers`, `src/Bluent.UI.Demo.Pages/Pages/Components/Popovers.razor`; stack probe: `/components/popover-stack-probe`.
 8. Renderer tests: `PopoverSurfaceAccessibilityContractTests.cs` and `PopoverInitializationContractTests.cs` under `tests/RegexSampleGeneratorTest/`.
@@ -44,3 +44,10 @@ node scripts/quality/inspect_v3_issue457_evidence.mjs
 Local Dev01 browser evidence: Chrome/Edge WebAssembly showroom 114/114 each, including all 12 placement open/geometry/Escape checks and six live detached-surface Light/Dark/Light theme assertions; Chrome/Edge production-published InteractiveServer compatibility fixture 83/83 each. Total 394/394 and 18 validated PNG captures (five per WASM run, including Dark with the detached Popover open), with cleanup remaining=0. The theme assertion focuses the real Bluent Switch native checkbox inside the detached surface and toggles it with Space, proving computed foreground/background change while the same DOM node and ARIA role stay open, followed by exact Light restoration. See docs/v3/quality/evidence/issue-457/README.md. The /components/popovers route is static SSR in the SSR host and is not claimed as interactive Server. Native Windows High Contrast Black and White were tested with the detached Popover open, then the original OS state was restored. NVDA 2026.3.0.58174 Speech Viewer announced the expanded/collapsed trigger, detached grouping, in-surface Switch name and on/off status; Space toggled the Switch and Escape restored focus. The original NVDA configuration was byte-for-byte restored. This is task-scoped NVDA acceptance, not a full-library WCAG certification or Narrator/VoiceOver certification. See the Issue #457 acceptance README under docs/v3/quality/evidence/issue-457/acceptance-2026-12-06. Browser-emulated forced-colors is not native OS contrast; Chromium AX is not spoken assistive technology.
 
 Project #5 reaches Review only when a `bluent-v3` PR and reviewable evidence are ready, and Done only after acceptance/merge into `bluent-v3`. Never merge into `Dev` / `main`, publish a stable NuGet package or deploy from this task.
+
+## Completion record
+
+- PR [#599](https://github.com/vrassouli/Bluent/pull/599) was technically reviewed (COMMENT review) and squash-merged into `bluent-v3` at `784738166eae915f7dc1a34c0e3f76a914355694` on 2026-12-06.
+- Issue [#457](https://github.com/vrassouli/Bluent/issues/457) is closed as completed; GitHub Project #5 Status is **Done**.
+- Exact-head CI: **56/56 successful**; full Release tests **467/467**; browser assertions **394/394**.
+- No merge to `Dev` / `main` / stable, no NuGet publication, release or deployment.
