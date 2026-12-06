@@ -100,7 +100,7 @@ The existing released 2.x `Menu` source/API is unchanged. For the unreleased v3 
 - Caller `aria-label` / `aria-labelledby` attributes on `Menu` are assigned to that `MenuList`; unrelated attributes and inherited root `Id`/`Class`/`Style` remain on the host.
 - The recommended Bluent Button trigger receives managed disclosure state (`aria-haspopup`, `aria-expanded`, `aria-controls`). Custom triggers must provide equivalent disclosure behavior themselves.
 
-The before/after record is [migration impact M45](../design/MIGRATION-IMPACT-LEDGER.md). The released 2.x page [remains authoritative for released packages](../../components/menu.md).
+The before/after record is [migration impact M46](../design/MIGRATION-IMPACT-LEDGER.md). The released 2.x page [remains authoritative for released packages](../../components/menu.md).
 
 ## Validation and known boundaries
 
