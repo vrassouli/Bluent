@@ -79,6 +79,7 @@ export class Popover {
     private readonly _pendingHides = new Map<string, {
         surface: HTMLElement; listener: EventListener; timer: number;
     }>();
+    private readonly _pendingFocusRestores = new Map<string, number>();
     private _disposed = false;
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
         if (event.defaultPrevented || event.isComposing || event.repeat)
@@ -334,6 +335,7 @@ export class Popover {
         if (this._openSurfaces.length === 0)
             document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.cancelPendingHide(triggerId);
+        this.cancelPendingFocusRestore(triggerId);
         this.unbindTooltipSurface(triggerId);
         this.updateTooltipDescription(triggerId, false);
         this.unbindOutsideClick(triggerId);
@@ -363,6 +365,8 @@ export class Popover {
             this.unbindFocusLeave(id);
         document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
+        this._pendingFocusRestores.forEach(timer => window.clearTimeout(timer));
+        this._pendingFocusRestores.clear();
         this._openSurfaces.length = 0;
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
         this._menuTypeahead.clear();
@@ -382,6 +386,7 @@ export class Popover {
         // A closing animation or pointer-leave timer must never hide a reopened surface.
         this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
+        this.cancelPendingFocusRestore(settings.triggerId);
         let surface = <HTMLElement>this.getSurface(settings);
 
         if (!surface) {
@@ -813,6 +818,33 @@ export class Popover {
         this._pendingHides.delete(triggerId);
     }
 
+    private cancelPendingFocusRestore(triggerId: string): void {
+        const timer = this._pendingFocusRestores.get(triggerId);
+        if (timer === undefined)
+            return;
+        window.clearTimeout(timer);
+        this._pendingFocusRestores.delete(triggerId);
+    }
+
+    private scheduleFocusRestore(settings: PopoverSettings, delay: number): void {
+        this.cancelPendingFocusRestore(settings.triggerId);
+        const timer = window.setTimeout(() => {
+            this._pendingFocusRestores.delete(settings.triggerId);
+            if (this._disposed || this._openSurfaces.some(open => open.triggerId === settings.triggerId))
+                return;
+
+            const active = document.activeElement as HTMLElement | null;
+            const surface = this.getSurface(settings) as HTMLElement | null;
+            const focusWasLost = !active || !active.isConnected || active === document.body ||
+                active === document.documentElement || (!!surface && surface.contains(active));
+            // Restore only when hiding the portal dropped focus. A real focus
+            // move to another connected control belongs to the user and wins.
+            if (focusWasLost)
+                this.restoreFocus(settings);
+        }, Math.max(16, delay));
+        this._pendingFocusRestores.set(settings.triggerId, timer);
+    }
+
     private static transitionMilliseconds(surface: HTMLElement): number {
         // A computed CSS duration may be 0s under forced/reduced motion and
         // transitionend is not guaranteed to fire. Follow the longest track.
@@ -844,22 +876,24 @@ export class Popover {
         this.setDisclosureExpanded(settings, false);
         if (restoreFocus) {
             this.restoreFocus(settings);
-            // A Blazor Server render can replace the trigger immediately after
-            // this synchronous hide call. Retry only when focus was lost back
-            // to the document or remains inside the closing portal; never steal
-            // focus from a different control the user has moved to.
+            // First retry after the synchronous Blazor Server render handoff.
+            // A second guarded retry is scheduled after the CSS transition
+            // below, because some browsers drop focus when the portal receives
+            // its final hidden class rather than when `.show` is removed.
             window.setTimeout(() => {
                 const trigger = this.getTrigger(settings) as HTMLElement | null;
-                const active = document.activeElement;
+                const active = document.activeElement as HTMLElement | null;
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
-                if (trigger && (active === document.body || active === document.documentElement ||
-                    (!!currentSurface && currentSurface.contains(active))))
+                if (trigger && (!active || !active.isConnected || active === document.body ||
+                    active === document.documentElement || (!!currentSurface && currentSurface.contains(active))))
                     this.restoreFocus(settings);
             }, 0);
         }
 
         const surface = <HTMLElement>this.getSurface(settings);
         if (!surface) {
+            if (restoreFocus)
+                this.scheduleFocusRestore(settings, 16);
             if (settings.isTooltip) {
                 this.updateTooltipDescription(settings.triggerId, false);
                 this.unbindTooltipSurface(settings.triggerId);
@@ -870,11 +904,15 @@ export class Popover {
         if (!surface.classList.contains('show')) {
             if (!this._pendingHides.has(settings.triggerId))
                 this.doHideSurface(settings, surface);
+            if (restoreFocus)
+                this.scheduleFocusRestore(settings, 16);
             return;
         }
 
         this.cancelPendingHide(settings.triggerId);
         const duration = Popover.transitionMilliseconds(surface);
+        if (restoreFocus)
+            this.scheduleFocusRestore(settings, Math.ceil(duration) + 100);
         surface.classList.remove('show');
         if (duration <= 0) {
             this.doHideSurface(settings, surface);

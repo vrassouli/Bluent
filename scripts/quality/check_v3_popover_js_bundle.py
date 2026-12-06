@@ -71,6 +71,8 @@ def check_implementation_typescript(src:str)->None:
               "this.focusOpenedSubmenu(activeItem)",
               "this._openSurfaces.some(open => open.triggerId === settings.triggerId)",
               "currentSurface.contains(active)",
+              "this.scheduleFocusRestore(settings, Math.ceil(duration) + 100)",
+              "this.cancelPendingFocusRestore(settings.triggerId)",
               "this.observeMenuDirectionChanges()",
               "this.syncMenuSurfaceDirection(settings, surface)",
               "attributeFilter: ['dir']",
