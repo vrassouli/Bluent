@@ -30,7 +30,7 @@
 | Public source/family census | PASS | `scripts/quality/audit_v3_public_inventory.py --check`; 140 source candidates / 66 retrieval families. The Menu showcase retains usage evidence for the separately owned #526 MenuDivider and #527 MenuItemGroup without changing either component. |
 | Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
 | Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`; the compiled Popover assets include trigger-direction propagation for detached Menu surfaces. |
-| Dedicated Menu root browser probe | PASS, **38/38 per run** | `scripts/quality/probe_v3_menu_runtime.mjs`; Chrome WASM and Chrome published InteractiveServer, each with a fresh headless browser profile. |
+| Dedicated Menu root browser probe | PASS, **40/40 per run** | `scripts/quality/probe_v3_menu_runtime.mjs`; Chrome WASM and Chrome published InteractiveServer, each with a fresh headless browser profile. |
 | v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |
 | Markdown links | PASS | 316 Markdown files checked. |
 | v3 Skills contract | PASS, 0 errors | 7 reviewed files. |
@@ -53,8 +53,11 @@ The dedicated probe starts a fresh local host and an isolated real Chrome proces
 | Light / Dark | PASS | Computed Menu surface backgrounds/foregrounds differ as expected while the single named menu remains visible. |
 | Forced-colors browser emulation | PASS | `forced-colors: active` is emulated in Chrome; the open root surface remains visible with one semantic menu role and system color values. This is not a native Windows Contrast Themes test. |
 | JavaScript / application resource diagnostics | PASS | No JS exceptions or failed app resource requests; the optional Debug hot-reload settings 404 is recorded separately as development tooling only. |
+| Popover disclosure rebind during open/close | PASS | Two additional real-Chromium checks rebind the managed trigger while the surface is opening (CSS show precedes registry insertion) and while a KeepSurface close transition retains its show class after logical close. Opening remains aria-expanded=true; closing remains aria-expanded=false. |
 
-Both local runs passed **38/38 assertions**:
+Both local runs passed **40/40 assertions**:
+
+The two additional checks exercise the shared Popover disclosure-rebind edge in the live Chromium session: the trigger is rebound once while opening (the surface CSS show class is set before it enters the logical open registry) and once during closing (the KeepSurface retains its class during transition after logical close). A dedicated closing-surfaces marker prevents the latter rebind from restoring aria-expanded=true, without treating the opening transition as collapsed.
 
 - WebAssembly / Chrome: `local-runtime/wasm-chrome/menu-wasm-chrome.json` and screenshots in `local-runtime/wasm-chrome/`.
 - InteractiveServer / Chrome: `local-runtime/server-chrome/menu-server-chrome.json` and screenshots in `local-runtime/server-chrome/`.
@@ -71,3 +74,7 @@ The local MacBook3 host did not have Edge installed. The new GitHub Actions work
 ## Acceptance boundary
 
 Do not claim MenuList/MenuItem keyboard, item selection, deep submenu, checkbox/radio, item focus or item-overflow acceptance under #461; these belong to #462/#517. Do not claim independent human designer approval, pixel-diff certification, native OS contrast, spoken AT or hosted CI unless evidence is recorded. No stable 2.x package, release, deployment, `Dev` or `main` branch is modified.
+
+## Shared Popover follow-up boundary
+
+The separate generic Popover fixture was also exercised locally but did **not** pass in full: its Chrome/InteractiveServer run times out in the existing live-named-surface Enter scenario before reaching the newly added synthetic rebind section; its WebAssembly run fails in the existing #457 Switch-focus fixture. These are retained as separate Popover/#457 fixture gaps, not counted as Menu-root successes. The Menu root probe itself executes both rebind regression cases in both renderers, and the Button managed-menu runtime probe passes 52/52 in Chrome for both InteractiveServer and WebAssembly. Do not claim the entire generic Popover fixture has passed on this branch.

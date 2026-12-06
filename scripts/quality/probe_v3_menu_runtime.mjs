@@ -79,20 +79,44 @@ const launch = (exe, args, cwd = root, env = process.env) => {
   child.tail = () => tail;
   return child;
 };
+const waitForChildClose = async (child, timeoutMs = 6000) => {
+  if (child.exitCode !== null || child.signalCode !== null) return true;
+  return await new Promise(resolveDone => {
+    let settled = false;
+    const finish = value => {
+      if (settled) return;
+      settled = true;
+      child.off('close', onClose);
+      clearTimeout(timer);
+      resolveDone(value);
+    };
+    const onClose = () => finish(true);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    timer.unref?.();
+    child.once('close', onClose);
+  });
+};
 const stop = async child => {
-  if (!child || child.exitCode !== null) return;
+  if (!child) return true;
+  if (child.exitCode !== null || child.signalCode !== null) return true;
   if (process.platform === 'win32' && child.pid) {
+    const exited = waitForChildClose(child, 7000);
     await new Promise(resolveDone => {
       const killer = spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
       killer.once('error', resolveDone);
       killer.once('close', resolveDone);
-      setTimeout(resolveDone, 2500).unref();
+      setTimeout(resolveDone, 3500).unref();
     });
-  } else {
-    child.kill('SIGTERM');
-    await Promise.race([new Promise(resolveDone => child.once('close', resolveDone)), sleep(2500)]);
-    if (child.exitCode === null) child.kill('SIGKILL');
+    return await exited;
   }
+
+  child.kill('SIGTERM');
+  let exited = await waitForChildClose(child, 2500);
+  if (!exited) {
+    child.kill('SIGKILL');
+    exited = await waitForChildClose(child, 2500);
+  }
+  return exited;
 };
 
 class CDP {
@@ -436,6 +460,67 @@ try {
   check('no browser JavaScript exceptions during Menu root checks', cdp.exceptions.length === 0, cdp.exceptions);
   check('no browser console errors from application resources', unexpectedConsoleErrors.length === 0, unexpectedConsoleErrors);
   check('no failed application network requests during Menu root checks', unexpectedNetworkErrors.length === 0, unexpectedNetworkErrors);
+
+  // Exercise the shared Popover disclosure rebind edge directly in Chromium:
+  // an opening surface can have show before registry insertion, while a
+  // closing KeepSurface can keep show after it has left the registry.
+  const disclosureRebind = await cdp.evaluate(String.raw`(async() => {
+    const { Popover } = await import('/_content/Bluent.UI/bluent.ui.js');
+    const host = document.createElement('section');
+    host.id = 'v3-menu-disclosure-rebind-probe';
+    const triggerId = 'v3-menu-disclosure-rebind-trigger';
+    const surface = document.createElement('div');
+    surface.id = triggerId + '_surface';
+    surface.className = 'bui-popover-surface hidden';
+    const makeTrigger = () => {
+      const button = document.createElement('button');
+      button.id = triggerId;
+      button.type = 'button';
+      button.textContent = 'Disclosure rebind probe';
+      return button;
+    };
+    let trigger = makeTrigger();
+    host.append(trigger, surface);
+    document.body.append(host);
+    const popover = new Popover({ invokeMethodAsync: async () => {} });
+    const settings = {
+      triggerId,
+      triggerEvents: [],
+      hideEvents: [],
+      sameWidth: false,
+      offset: 0,
+      padding: 0,
+      placement: 'bottom',
+      accessibleTriggerState: true
+    };
+    try {
+      popover.setPopover(settings);
+      const initiallyCollapsed = trigger.getAttribute('aria-expanded') === 'false';
+      surface.classList.remove('hidden');
+      surface.classList.add('show');
+      const openingReplacement = makeTrigger();
+      trigger.replaceWith(openingReplacement);
+      trigger = openingReplacement;
+      popover.setPopover(settings);
+      const openingRebindExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      popover._closingSurfaces.add(triggerId);
+      const closingReplacement = makeTrigger();
+      trigger.replaceWith(closingReplacement);
+      trigger = closingReplacement;
+      popover.setPopover(settings);
+      const closingRebindCollapsed = trigger.getAttribute('aria-expanded') === 'false' &&
+        trigger.getAttribute('aria-controls') === triggerId + '_surface' &&
+        surface.classList.contains('show');
+      return { initiallyCollapsed, openingRebindExpanded, closingRebindCollapsed };
+    } finally {
+      popover.destroyPopover(triggerId);
+      popover.dispose();
+      host.remove();
+    }
+  })()`);
+  check('Popover disclosure remains expanded when rebind occurs during opening', disclosureRebind.initiallyCollapsed && disclosureRebind.openingRebindExpanded, disclosureRebind);
+  check('Popover disclosure remains collapsed when KeepSurface rebind occurs during closing transition', disclosureRebind.closingRebindCollapsed, disclosureRebind);
+
   report.summary = { passed: checks.filter(x=>x.pass).length, failed: checks.filter(x=>!x.pass).length, screenshots: ['menu-open.png','menu-rtl-open.png','menu-light-open.png','menu-dark-open.png','menu-forced-colors-open.png'] };
 } catch (error) {
   report.error = error?.stack || String(error);
@@ -443,8 +528,8 @@ try {
   console.error(report.error);
 } finally {
   cdp?.close();
-  await stop(browser);
-  await stop(app);
+  const browserStopped = await stop(browser);
+  const appStopped = await stop(app);
   report.summary ??= { passed: checks.filter(x=>x.pass).length, failed: checks.filter(x=>!x.pass).length };
   const outputFile = join(output, `menu-${mode.toLowerCase()}-${engine}.json`);
   writeFileSync(outputFile, JSON.stringify(report, null, 2));
@@ -457,7 +542,21 @@ try {
       writeFileSync(target, readFileSync(file));
     }
   }
-  if (!report.error && report.summary.failed === 0) rmSync(work, { recursive:true, force:true });
-  else console.error(`[menu] failing evidence retained at ${work}`);
+  if (!report.error && report.summary.failed === 0 && browserStopped && appStopped) {
+    try {
+      rmSync(work, { recursive:true, force:true, maxRetries:8, retryDelay:250 });
+    } catch (error) {
+      // A Windows runner can transiently retain a handle after the process
+      // tree exits. All assertions and evidence are already complete; retain
+      // the temporary folder for diagnosis rather than failing on cleanup.
+      report.cleanupWarning = (error?.code || 'cleanup') + ': ' + (error?.message || String(error));
+      console.warn('[menu] assertions passed; temporary evidence retained after cleanup warning: ' + work + ' (' + report.cleanupWarning + ')');
+    }
+  } else if (report.error || report.summary.failed > 0) {
+    console.error('[menu] failing evidence retained at ' + work);
+  } else {
+    console.warn('[menu] assertions passed; temporary evidence retained because a child process did not confirm exit: ' + work);
+  }
+
 }
 if (report.error || report.summary.failed > 0) process.exitCode = 1;

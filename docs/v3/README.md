@@ -19,7 +19,7 @@
 
 - **Spinner (#448, in progress):** [canonical v3 Spinner record](components/spinner.md), [design/API contract](design/SPINNER-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-spinner/SKILL.md).
 - **Tag (#447, unreleased):** [canonical v3 Tag record](components/tag.md), [design/API contract](design/TAG-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-tag/SKILL.md).
-- **Menu (#461, in progress; unreleased):** [canonical v3 Menu-root reference](components/menu.md), [Figma-backed design/API contract](design/MENU-DESIGN-AND-API-CONTRACT.md), [issue evidence](quality/evidence/issue-461/README.md), and task [Skill](../../.agents/skills/bluent-v3-menu/SKILL.md). MenuList (#462) and MenuItem (#517) remain separate component contracts. The working Figma fallback uses three editable issue boards on existing page `14:2`; they remain DRAFT pending parity review.
+- **Menu (#461, in progress; unreleased):** [canonical v3 Menu-root reference](components/menu.md), [Figma-backed design/API contract](design/MENU-DESIGN-AND-API-CONTRACT.md), [issue evidence](quality/evidence/issue-461/README.md), and task [Skill](../../.agents/skills/bluent-v3-menu/SKILL.md). MenuList (#462) and MenuItem (#517) remain separate component contracts. The draft [Menu family integration contract](design/MENU-FAMILY-INTEGRATION-CONTRACT.md) records the shared ownership and cross-component test boundary; it does not promote either child issue. The working Figma fallback uses three editable issue boards on existing page `14:2`; they remain DRAFT pending parity review.
 
 ## Documentation map
 

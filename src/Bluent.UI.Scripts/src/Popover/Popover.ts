@@ -12,6 +12,9 @@ export class Popover {
     // Non-modal popovers use Escape to dismiss only the most recently opened
     // surface. Only Escape returns focus to its trigger; an outside click does not.
     private readonly _openSurfaces: PopoverSettings[] = [];
+    // A closing KeepSurface can retain its CSS show class through transitionend.
+    // Track logical close separately so rebinds do not resurrect aria-expanded.
+    private readonly _closingSurfaces = new Set<string>();
     private readonly _triggerHandlers = new Map<string, Array<{ target: Element; event: string; listener: EventListener }>>();
     // Only generic click-trigger disclosures own ARIA state. Hover/focus
     // Tooltip triggers and author-supplied ARIA attributes remain untouched.
@@ -37,12 +40,14 @@ export class Popover {
             return;
         const expanded = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-expanded');
         const controls = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-controls');
-        // Blazor Server can rebind a KeepSurface trigger while its detached
-        // portal is open. The render may briefly observe the portal between
-        // visibility updates, so preserve the shared owner's live open state
-        // as well as the surface class instead of collapsing aria-expanded.
-        const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true ||
-            this._openSurfaces.some(open => open.triggerId === settings.triggerId);
+        // The logical registry is authoritative once a surface is open. During
+        // the short opening sequence the CSS show class can precede registry
+        // insertion, so retain it only when the surface is not marked closing.
+        // A KeepSurface closing transition may keep show briefly after hideSurface
+        // has removed it from the registry; that must not resurrect disclosure.
+        const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||
+            (this.getSurface(settings)?.classList.contains('show') === true &&
+                !this._closingSurfaces.has(settings.triggerId));
         if (expanded)
             trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false');
         // Explicit #418 opt-in with mounted KeepSurface retains its IDREF
@@ -336,6 +341,7 @@ export class Popover {
             document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.cancelPendingHide(triggerId);
         this._restoreFocusAfterHide.delete(triggerId);
+        this._closingSurfaces.delete(triggerId);
         this.unbindTooltipSurface(triggerId);
         this.updateTooltipDescription(triggerId, false);
         this.unbindOutsideClick(triggerId);
@@ -367,6 +373,7 @@ export class Popover {
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
         this._restoreFocusAfterHide.clear();
         this._openSurfaces.length = 0;
+        this._closingSurfaces.clear();
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
         this._menuTypeahead.clear();
         // The library intentionally compiles TypeScript to ES5, so avoid
@@ -382,6 +389,7 @@ export class Popover {
     public async showSurface(settings: PopoverSettings) {
         if (this._disposed)
             return;
+        this._closingSurfaces.delete(settings.triggerId);
         // A closing animation or pointer-leave timer must never hide a reopened surface.
         this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
@@ -838,6 +846,11 @@ export class Popover {
 
     public hideSurface(settings: PopoverSettings, restoreFocus = false) {
         if (settings.isTooltip) this.cancelTooltipHide(settings.triggerId);
+        const surface = this.getSurface(settings) as HTMLElement | null;
+        if (surface)
+            this._closingSurfaces.add(settings.triggerId);
+        else
+            this._closingSurfaces.delete(settings.triggerId);
         const index = this._openSurfaces.findIndex(x => x.triggerId === settings.triggerId);
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
@@ -851,8 +864,8 @@ export class Popover {
             this.restoreFocus(settings);
         }
 
-        const surface = <HTMLElement>this.getSurface(settings);
         if (!surface) {
+            this._closingSurfaces.delete(settings.triggerId);
             this._restoreFocusAfterHide.delete(settings.triggerId);
             if (settings.isTooltip) {
                 this.updateTooltipDescription(settings.triggerId, false);
@@ -893,6 +906,7 @@ export class Popover {
     }
 
     private doHideSurface(settings: PopoverSettings, surface: HTMLElement) {
+        this._closingSurfaces.delete(settings.triggerId);
         if (settings.isTooltip) {
             this.updateTooltipDescription(settings.triggerId, false);
             this.unbindTooltipSurface(settings.triggerId);

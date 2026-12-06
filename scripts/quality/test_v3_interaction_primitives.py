@@ -168,6 +168,7 @@ class InteropSourceContractTests(unittest.TestCase):
             "explicit opt-in collapsed ARIA preserves mounted controls",
             "explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",
             "explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",
+            "optInRebindWhileClosing",
             "nested opt-in Popover leaves outside Escape to parent Modal",
             "nested opt-in Popover consumes own Escape and restores trigger focus",
             "ordinary click trigger starts collapsed with no dangling controls",
@@ -490,7 +491,11 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn("private isLabelInfoTrigger(trigger: Element | null)",popover)
         self.assertIn("const expanded = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-expanded')",popover)
         self.assertIn("const controls = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-controls')",popover)
-        self.assertIn("const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true",popover)
+        self.assertIn("private readonly _closingSurfaces = new Set<string>()",popover)
+        self.assertIn("const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||",popover)
+        self.assertIn("!this._closingSurfaces.has(settings.triggerId)",popover)
+        self.assertIn("this._closingSurfaces.delete(settings.triggerId)",popover)
+        self.assertIn("this._closingSurfaces.add(settings.triggerId)",popover)
         self.assertIn("trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false')",popover)
         self.assertIn("const persistentControls = this.isOptInDisclosure(settings) || componentOwnsDisclosureState || labelInfoTrigger",popover)
         self.assertIn("!settings.triggerEvents?.includes('click') && !componentOwnsDisclosureState && !labelInfoTrigger",popover)

@@ -469,6 +469,18 @@ try{
    const closedReplacement=document.createElement('button');closedReplacement.id=id;closedReplacement.textContent=id;
    pair.b.replaceWith(closedReplacement);pair.b=closedReplacement;instance.setPopover(config);
    result.optInRebindWhileClosed=pair.b.getAttribute('aria-expanded')==='false'&&pair.b.getAttribute('aria-controls')===id+'_surface';
+   // A KeepSurface closing transition can keep the CSS class while the
+   // logical disclosure has already been removed from the open-surface stack.
+   // Rebinding during that window must remain collapsed.
+   const closingId='v3_qa_closing_button',closingPair=newPair(closingId,false),closingConfig=settings(closingId,true,false);
+   instance.setPopover(closingConfig);
+   closingPair.s.classList.add('show');closingPair.s.classList.remove('hidden');
+   instance._closingSurfaces.add(closingId);
+   const closingReplacement=document.createElement('button');closingReplacement.id=closingId;closingReplacement.textContent=closingId;
+   closingPair.b.replaceWith(closingReplacement);closingPair.b=closingReplacement;instance.setPopover(closingConfig);
+   result.optInRebindWhileClosing=closingPair.b.getAttribute('aria-expanded')==='false'&&
+    closingPair.b.getAttribute('aria-controls')===closingId+'_surface'&&closingPair.s.classList.contains('show');
+   instance.destroyPopover(closingId);
    const modalSibling=document.createElement('button');modalSibling.textContent='outside opt-in popover';host.append(modalSibling);
    pair.s.classList.add('show');pair.s.classList.remove('hidden');
    instance._openSurfaces.push(config);

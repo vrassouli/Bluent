@@ -22,6 +22,10 @@ Roboto is a temporary Figma canvas font because Segoe UI is absent from the conn
 
 The Menu root consumes the child components but does not add their roles, selection API, events or CSS contract. The existing Component Lab foundation was accepted via #421 / merged PR #557; the remaining census there does not block this component. Child component redesign stays with its own issue and workflow state.
 
+## Family integration reference
+
+The coordination contract for root Menu (#461), MenuList (#462), MenuItem (#517) and shared Popover is maintained separately in [MENU-FAMILY-INTEGRATION-CONTRACT.md](MENU-FAMILY-INTEGRATION-CONTRACT.md). That document is **DRAFT**: it records current source discrepancies and the target cross-component interaction matrix, but does not approve child APIs or change their workflow status.
+
 ## Source/API inventory
 
 Canonical implementation sources:

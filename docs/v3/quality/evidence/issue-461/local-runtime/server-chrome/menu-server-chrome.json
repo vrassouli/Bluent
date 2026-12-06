@@ -5,20 +5,20 @@
   "browser": "chrome",
   "platform": "darwin-arm64",
   "node": "v26.14.0",
-  "timestamp": "2026-12-06T11:49:13.125Z",
+  "timestamp": "2026-12-06T16:57:50.101Z",
   "checks": [
     {
       "name": "default managed trigger exposes its menu disclosure relationship",
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -27,6 +27,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\nDocument\n    New document\n                        Open…\n                        Save\n                    \n                    Help centerFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsایجاد سند جدید\n                    باز کردن سند",
         "items": [
           {
@@ -84,13 +88,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -99,6 +103,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -130,22 +138,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 293.1571044921875,
+          "y": 286.25,
           "width": 155.671875,
           "height": 191,
-          "top": 293.1571044921875,
+          "top": 286.25,
           "right": 677.828125,
-          "bottom": 484.1571044921875,
+          "bottom": 477.25,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 302.1571044921875,
+          "y": 295.25,
           "width": 137.671875,
           "height": 173,
-          "top": 302.1571044921875,
+          "top": 295.25,
           "right": 668.828125,
-          "bottom": 475.1571044921875,
+          "bottom": 468.25,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -156,13 +164,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -171,6 +179,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -202,22 +214,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 293.1571044921875,
+          "y": 286.25,
           "width": 155.671875,
           "height": 191,
-          "top": 293.1571044921875,
+          "top": 286.25,
           "right": 677.828125,
-          "bottom": 484.1571044921875,
+          "bottom": 477.25,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 302.1571044921875,
+          "y": 295.25,
           "width": 137.671875,
           "height": 173,
-          "top": 302.1571044921875,
+          "top": 295.25,
           "right": 668.828125,
-          "bottom": 475.1571044921875,
+          "bottom": 468.25,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -228,13 +240,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -243,6 +255,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -274,22 +290,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 293.1571044921875,
+          "y": 286.25,
           "width": 155.671875,
           "height": 191,
-          "top": 293.1571044921875,
+          "top": 286.25,
           "right": 677.828125,
-          "bottom": 484.1571044921875,
+          "bottom": 477.25,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 302.1571044921875,
+          "y": 295.25,
           "width": 137.671875,
           "height": 173,
-          "top": 302.1571044921875,
+          "top": 295.25,
           "right": 668.828125,
-          "bottom": 475.1571044921875,
+          "bottom": 468.25,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -309,13 +325,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -324,6 +340,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": true,
         "activeInside": false,
+        "activeId": "f6ef8ec87",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
         "activeText": "File actions",
         "items": [
           {
@@ -355,22 +375,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.23638916015625,
+          "y": 287.58154296875,
           "width": 155.671875,
           "height": 191,
-          "top": 287.23638916015625,
+          "top": 287.58154296875,
           "right": 677.828125,
-          "bottom": 478.23638916015625,
+          "bottom": 478.58154296875,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.23638916015625,
+          "y": 296.58154296875,
           "width": 137.671875,
           "height": 173,
-          "top": 296.23638916015625,
+          "top": 296.58154296875,
           "right": 668.828125,
-          "bottom": 469.23638916015625,
+          "bottom": 469.58154296875,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -381,13 +401,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -396,6 +416,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -427,22 +451,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 295.29620361328125,
+          "y": 295.41986083984375,
           "width": 155.671875,
           "height": 191,
-          "top": 295.29620361328125,
+          "top": 295.41986083984375,
           "right": 677.828125,
-          "bottom": 486.29620361328125,
+          "bottom": 486.41986083984375,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 304.29620361328125,
+          "y": 304.41986083984375,
           "width": 137.671875,
           "height": 173,
-          "top": 304.29620361328125,
+          "top": 304.41986083984375,
           "right": 668.828125,
-          "bottom": 477.29620361328125,
+          "bottom": 477.41986083984375,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -461,13 +485,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -476,6 +500,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": true,
         "activeInside": false,
+        "activeId": "f6ef8ec87",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
         "activeText": "File actions",
         "items": [
           {
@@ -507,22 +535,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.21435546875,
+          "y": 287.26019287109375,
           "width": 155.671875,
           "height": 191,
-          "top": 287.21435546875,
+          "top": 287.26019287109375,
           "right": 677.828125,
-          "bottom": 478.21435546875,
+          "bottom": 478.26019287109375,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.21435546875,
+          "y": 296.26019287109375,
           "width": 137.671875,
           "height": 173,
-          "top": 296.21435546875,
+          "top": 296.26019287109375,
           "right": 668.828125,
-          "bottom": 469.21435546875,
+          "bottom": 469.26019287109375,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -533,13 +561,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -548,6 +576,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -579,22 +611,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 295.2878723144531,
+          "y": 295.23065185546875,
           "width": 155.671875,
           "height": 191,
-          "top": 295.2878723144531,
+          "top": 295.23065185546875,
           "right": 677.828125,
-          "bottom": 486.2878723144531,
+          "bottom": 486.23065185546875,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 304.2878723144531,
+          "y": 304.23065185546875,
           "width": 137.671875,
           "height": 173,
-          "top": 304.2878723144531,
+          "top": 304.23065185546875,
           "right": 668.828125,
-          "bottom": 477.2878723144531,
+          "bottom": 477.23065185546875,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -613,13 +645,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -628,6 +660,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": true,
         "activeInside": false,
+        "activeId": "f6ef8ec87",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
         "activeText": "File actions",
         "items": [
           {
@@ -659,22 +695,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.2113342285156,
+          "y": 287.1913757324219,
           "width": 155.671875,
           "height": 191,
-          "top": 287.2113342285156,
+          "top": 287.1913757324219,
           "right": 677.828125,
-          "bottom": 478.2113342285156,
+          "bottom": 478.1913757324219,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.2113342285156,
+          "y": 296.1913757324219,
           "width": 137.671875,
           "height": 173,
-          "top": 296.2113342285156,
+          "top": 296.1913757324219,
           "right": 668.828125,
-          "bottom": 469.2113342285156,
+          "bottom": 469.1913757324219,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -685,13 +721,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -700,6 +736,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1bb32039",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "New document",
         "items": [
           {
@@ -731,22 +771,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 295.28594970703125,
+          "y": 295.2807312011719,
           "width": 155.671875,
           "height": 191,
-          "top": 295.28594970703125,
+          "top": 295.2807312011719,
           "right": 677.828125,
-          "bottom": 486.28594970703125,
+          "bottom": 486.2807312011719,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 304.28594970703125,
+          "y": 304.2807312011719,
           "width": 137.671875,
           "height": 173,
-          "top": 304.28594970703125,
+          "top": 304.2807312011719,
           "right": 668.828125,
-          "bottom": 477.28594970703125,
+          "bottom": 477.2807312011719,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -765,13 +805,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -780,6 +820,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": true,
         "activeInside": false,
+        "activeId": "f6ef8ec87",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
         "activeText": "File actions",
         "items": [
           {
@@ -811,22 +855,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.2110290527344,
+          "y": 287.2099609375,
           "width": 155.671875,
           "height": 191,
-          "top": 287.2110290527344,
+          "top": 287.2099609375,
           "right": 677.828125,
-          "bottom": 478.2110290527344,
+          "bottom": 478.2099609375,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.2110290527344,
+          "y": 296.2099609375,
           "width": 137.671875,
           "height": 173,
-          "top": 296.2110290527344,
+          "top": 296.2099609375,
           "right": 668.828125,
-          "bottom": 469.2110290527344,
+          "bottom": 469.2099609375,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -837,13 +881,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "true",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": true,
         "menuCount": 1,
         "menuRole": "menu",
@@ -852,6 +896,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": true,
+        "activeId": "f1b4ded2b",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "Help center",
         "items": [
           {
@@ -883,22 +931,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 295.2878723144531,
+          "y": 295.2866516113281,
           "width": 155.671875,
           "height": 191,
-          "top": 295.2878723144531,
+          "top": 295.2866516113281,
           "right": 677.828125,
-          "bottom": 486.2878723144531,
+          "bottom": 486.2866516113281,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 304.2878723144531,
+          "y": 304.2866516113281,
           "width": 137.671875,
           "height": 173,
-          "top": 304.2878723144531,
+          "top": 304.2866516113281,
           "right": 668.828125,
-          "bottom": 477.2878723144531,
+          "bottom": 477.2866516113281,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -917,13 +965,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -932,6 +980,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": true,
         "activeInside": false,
+        "activeId": "f6ef8ec87",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
         "activeText": "File actions",
         "items": [
           {
@@ -963,22 +1015,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.2126159667969,
+          "y": 287.2841491699219,
           "width": 155.671875,
           "height": 191,
-          "top": 287.2126159667969,
+          "top": 287.2841491699219,
           "right": 677.828125,
-          "bottom": 478.2126159667969,
+          "bottom": 478.2841491699219,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.2126159667969,
+          "y": 296.2841491699219,
           "width": 137.671875,
           "height": 173,
-          "top": 296.2126159667969,
+          "top": 296.2841491699219,
           "right": 668.828125,
-          "bottom": 469.2126159667969,
+          "bottom": 469.2841491699219,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -989,13 +1041,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -1004,6 +1056,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\nDocument\n    New document\n                        Open…\n                        Save\n                    \n                    Help centerFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsایجاد سند جدید\n                    باز کردن سند",
         "items": [
           {
@@ -1035,22 +1091,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 286.8998718261719,
+          "y": 287.09063720703125,
           "width": 155.671875,
           "height": 191,
-          "top": 286.8998718261719,
+          "top": 287.09063720703125,
           "right": 677.828125,
-          "bottom": 477.8998718261719,
+          "bottom": 478.09063720703125,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 295.8998718261719,
+          "y": 296.09063720703125,
           "width": 137.671875,
           "height": 173,
-          "top": 295.8998718261719,
+          "top": 296.09063720703125,
           "right": 668.828125,
-          "bottom": 468.8998718261719,
+          "bottom": 469.09063720703125,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -1061,13 +1117,13 @@
       "pass": true,
       "observed": {
         "triggerFound": true,
-        "triggerId": "f438f9d19",
+        "triggerId": "f6ef8ec87",
         "triggerLabel": "File actions",
         "hasPopup": "menu",
         "expanded": "false",
-        "controls": "f438f9d19_surface",
+        "controls": "f6ef8ec87_surface",
         "controlsExists": true,
-        "surfaceId": "f438f9d19_surface",
+        "surfaceId": "f6ef8ec87_surface",
         "visible": false,
         "menuCount": 1,
         "menuRole": "menu",
@@ -1076,6 +1132,10 @@
         "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    \n                    Help center",
         "triggerFocused": false,
         "activeInside": false,
+        "activeId": "f359328a8",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
         "activeText": "First command",
         "items": [
           {
@@ -1107,22 +1167,22 @@
         },
         "surfaceBounds": {
           "x": 522.15625,
-          "y": 287.02392578125,
+          "y": 286.9296569824219,
           "width": 155.671875,
           "height": 191,
-          "top": 287.02392578125,
+          "top": 286.9296569824219,
           "right": 677.828125,
-          "bottom": 478.02392578125,
+          "bottom": 477.9296569824219,
           "left": 522.15625
         },
         "menuBounds": {
           "x": 531.15625,
-          "y": 296.02392578125,
+          "y": 295.9296569824219,
           "width": 137.671875,
           "height": 173,
-          "top": 296.02392578125,
+          "top": 295.9296569824219,
           "right": 668.828125,
-          "bottom": 469.02392578125,
+          "bottom": 468.9296569824219,
           "left": 531.15625
         },
         "rtlDirection": "ltr"
@@ -1140,7 +1200,7 @@
         "label": null,
         "labelledBy": "custom-menu-label",
         "labelText": "Account commands",
-        "surfaceId": "fcef35a0_surface"
+        "surfaceId": "f4edc7e69_surface"
       }
     },
     {
@@ -1161,7 +1221,7 @@
         "role": "menu",
         "label": "Menu",
         "labelledBy": null,
-        "surfaceId": "f6cbcbb98_surface"
+        "surfaceId": "f2040e42c_surface"
       }
     },
     {
@@ -1177,9 +1237,9 @@
       "name": "Bottom start uses visible bottom placement",
       "pass": true,
       "observed": {
-        "triggerId": "f459e72de",
-        "controls": "f459e72de_surface",
-        "surfaceId": "f459e72de_surface",
+        "triggerId": "f2b86677a",
+        "controls": "f2b86677a_surface",
+        "surfaceId": "f2b86677a_surface",
         "expanded": "true",
         "trigger": {
           "left": 256,
@@ -1204,9 +1264,9 @@
       "name": "Top end uses visible top placement",
       "pass": true,
       "observed": {
-        "triggerId": "fe62c97c",
-        "controls": "fe62c97c_surface",
-        "surfaceId": "fe62c97c_surface",
+        "triggerId": "fcd0e383",
+        "controls": "fcd0e383_surface",
+        "surfaceId": "fcd0e383_surface",
         "expanded": "true",
         "trigger": {
           "left": 379.21875,
@@ -1217,8 +1277,8 @@
         "surface": {
           "left": 324.609375,
           "right": 475.203125,
-          "top": 317.26361083984375,
-          "bottom": 401.26361083984375,
+          "top": 324.625,
+          "bottom": 408.625,
           "width": 150.59375,
           "height": 84
         },
@@ -1231,9 +1291,9 @@
       "name": "Right start uses visible right placement",
       "pass": true,
       "observed": {
-        "triggerId": "f1bd376e",
-        "controls": "f1bd376e_surface",
-        "surfaceId": "f1bd376e_surface",
+        "triggerId": "f4a92ed30",
+        "controls": "f4a92ed30_surface",
+        "surfaceId": "f4a92ed30_surface",
         "expanded": "true",
         "trigger": {
           "left": 487.21875,
@@ -1393,7 +1453,7 @@
           "role": "button",
           "hasPopup": "menu",
           "expanded": "true",
-          "controls": "f438f9d19_surface"
+          "controls": "f6ef8ec87_surface"
         },
         "surfaceCount": 1,
         "menuRole": "menu",
@@ -1414,17 +1474,35 @@
       "name": "no failed application network requests during Menu root checks",
       "pass": true,
       "observed": []
+    },
+    {
+      "name": "Popover disclosure remains expanded when rebind occurs during opening",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
+    },
+    {
+      "name": "Popover disclosure remains collapsed when KeepSurface rebind occurs during closing transition",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
     }
   ],
   "exceptions": [],
-  "hostUrl": "http://127.0.0.1:50257",
-  "url": "http://127.0.0.1:50257/compatibility/menus-server",
+  "hostUrl": "http://127.0.0.1:50325",
+  "url": "http://127.0.0.1:50325/compatibility/menus-server",
   "runtimeExceptions": [],
   "consoleErrors": [],
   "networkErrors": [],
   "ignoredDevelopmentTooling404s": [],
   "summary": {
-    "passed": 38,
+    "passed": 40,
     "failed": 0,
     "screenshots": [
       "menu-open.png",
