@@ -1,4 +1,4 @@
-﻿# Version-aware component lookup for Bluent v3
+# Version-aware component lookup for Bluent v3
 
 > **Not a v3 API reference and not released.** This is a routing contract; the existence of a component in the current inventory does not mean its v3 rewrite has been completed.
 
@@ -78,4 +78,4 @@ Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 on
 - Released 2.x consumers continue to use [the existing Tooltip reference](../../../docs/components/tooltip.md). The v3 task branch is unreleased and targets bluent-v3 only.
 
 
-**Dialog example:** #459 is **In progress** on v3/issue-459-dialog, targeting bluent-v3. Use the [Dialog task Skill](../bluent-v3-dialog/SKILL.md), [canonical v3 reference](../../../docs/v3/components/dialog.md), [design/API contract](../../../docs/v3/design/DIALOG-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/DIALOG-API-ASSET-INVENTORY.md). Existing service signatures and size/action enums remain unchanged; #418 keyboard/ARIA behavior is explicit named-modal opt-in. The page-79 Penpot boards are DRAFT, browser and hosted CI evidence are pending, and released 2.x Dialog remains authoritative for current consumers.
+**Dialog example:** #459 is **In progress** on v3/issue-459-dialog, targeting bluent-v3. Use the [Dialog task Skill](../bluent-v3-dialog/SKILL.md), [canonical v3 reference](../../../docs/v3/components/dialog.md), [design/API contract](../../../docs/v3/design/DIALOG-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/DIALOG-API-ASSET-INVENTORY.md). Existing service signatures and size/action enums remain unchanged; #418 keyboard/ARIA behavior is explicit named-modal opt-in. The page-79 Penpot boards remain DRAFT; local Chrome/WebAssembly runtime evidence is 17/17, while hosted exact-head CI remains pending. Released 2.x Dialog remains authoritative for current consumers.
