@@ -78,6 +78,7 @@ def check_implementation_typescript(src:str)->None:
               "!this._closingSurfaces.has(settings.triggerId)",
               "this._closingSurfaces.add(settings.triggerId)",
               "this._closingSurfaces.delete(settings.triggerId)",
+              "this._openSurfaces.push(settings);\n        this.setDisclosureExpanded(settings, true)",
               "surface.contains(active)",
               "this._restoreFocusAfterHide.add(settings.triggerId)",
               "this._restoreFocusAfterHide.delete(settings.triggerId)",

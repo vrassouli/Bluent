@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f20980ea8_surface",
-        "surface": "f20980ea8_surface"
+        "controls": "ff03c3ab_surface",
+        "surface": "ff03c3ab_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f20980ea8_surface",
+        "id": "ff03c3ab_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f20980ea8_surface",
+        "controls": "ff03c3ab_surface",
         "controlsTargetIds": [
-          "f20980ea8_surface"
+          "ff03c3ab_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f366f2799_surface",
-        "surfaceId": "f366f2799_surface",
+        "controls": "f458107cb_surface",
+        "surfaceId": "f458107cb_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -224,7 +224,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f185e979_surface",
+          "surfaceId": "f1faa0016_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -244,7 +244,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f185e979_surface",
+        "surfaceId": "f1faa0016_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -367,6 +367,10 @@
     },
     {
       "name": "closing disclosure updates the re-rendered trigger element by its stable ID",
+      "pass": true
+    },
+    {
+      "name": "opening disclosure updates a re-rendered trigger after the open stack is committed",
       "pass": true
     },
     {

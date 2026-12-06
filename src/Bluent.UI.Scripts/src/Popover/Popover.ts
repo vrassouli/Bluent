@@ -435,10 +435,14 @@ export class Popover {
             this.updateTooltipDescription(settings.triggerId, true);
             this.bindTooltipSurface(settings, surface);
         }
-        this.setDisclosureExpanded(settings, true);
-
         this.updatePosition(settings);
 
+        // Publish the visible surface and its logical open state before
+        // synchronizing disclosure ARIA. Blazor Server may rebind/replace the
+        // trigger during updatePosition or the opening render. If that rebind
+        // happens before the surface is visible/registered, bindDisclosure
+        // correctly starts collapsed; the final write below must then update
+        // the current trigger after the open stack has been committed.
         if (!surface.classList.contains('show'))
             surface.classList.add('show');
         this.installOutsideClick(settings);
@@ -449,6 +453,7 @@ export class Popover {
         if (this._openSurfaces.length === 0)
             document.addEventListener('keydown', this._onDocumentKeyDown, true);
         this._openSurfaces.push(settings);
+        this.setDisclosureExpanded(settings, true);
         this.installFocusLeave(settings);
         this.focusLabelInfoSurface(settings);
 

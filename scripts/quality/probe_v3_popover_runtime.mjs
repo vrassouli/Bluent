@@ -472,8 +472,9 @@ try{
   const {Popover}=await import('/_content/Bluent.UI/bluent.ui.js');
   const result={module:typeof Popover==='function'};
   const host=document.createElement('section');host.id='v3-interaction-optin-contract';
-  const newPair=(id,existing)=>{
+  const newPair=(id,existing,managedMenu=false)=>{
    const b=document.createElement('button');b.id=id;b.textContent=id;
+   if(managedMenu){b.setAttribute('data-bui-managed-menu-trigger','true');b.setAttribute('aria-haspopup','menu');}
    if(existing){b.setAttribute('aria-expanded','author');b.setAttribute('aria-controls','author-surface');}
    const s=document.createElement('div');s.id=id+'_surface';s.className='bui-popover-surface hidden';s.style.transitionDuration='0s';
    host.append(b,s);return {b,s};
@@ -526,6 +527,33 @@ try{
    result.disclosureAfterTriggerReplacement=rerenderPair.b.getAttribute('aria-expanded')==='false'&&
     rerenderPair.b.getAttribute('aria-controls')===rerenderId+'_surface'&&!rerenderPair.s.classList.contains('show');
    instance.destroyPopover(rerenderId);
+
+   // Force a Blazor Server-like render replacement during showSurface,
+   // after disclosure setup starts but before the surface is registered open.
+   // The final ARIA write must run after the registry commit and target the
+   // replacement element resolved by the stable trigger ID.
+   const openingRaceId='v3_qa_trigger_replaced_during_open',openingRacePair=newPair(openingRaceId,false,true),openingRaceConfig=settings(openingRaceId,true,false);
+   instance.setPopover(openingRaceConfig);
+   const originalUpdatePosition=instance.updatePosition.bind(instance);
+   let openingTriggerReplaced=false;
+   instance.updatePosition=(currentSettings)=>{
+    if(currentSettings.triggerId===openingRaceId&&!openingTriggerReplaced){
+     openingTriggerReplaced=true;
+     const replacement=openingRacePair.b.cloneNode(true);
+     openingRacePair.b.replaceWith(replacement);openingRacePair.b=replacement;
+     instance.setPopover(openingRaceConfig);
+    }
+    originalUpdatePosition(currentSettings);
+   };
+   await instance.showSurface(openingRaceConfig);
+   instance.updatePosition=originalUpdatePosition;
+   result.disclosureAfterTriggerReplacementDuringOpen=openingTriggerReplaced&&
+    instance._openSurfaces.some(open=>open.triggerId===openingRaceId)&&
+    openingRacePair.s.classList.contains('show')&&
+    openingRacePair.b.getAttribute('aria-expanded')==='true'&&
+    openingRacePair.b.getAttribute('aria-controls')===openingRaceId+'_surface';
+   instance.hideSurface(openingRaceConfig,false);
+   instance.destroyPopover(openingRaceId);
    const modalSibling=document.createElement('button');modalSibling.textContent='outside opt-in popover';host.append(modalSibling);
    pair.s.classList.add('show');pair.s.classList.remove('hidden');
    instance._openSurfaces.push(config);
@@ -562,6 +590,7 @@ try{
   ["explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",optinRuntime.optInRebindWhileOpen],
   ["explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",optinRuntime.optInRebindWhileClosed],
   ["closing disclosure updates the re-rendered trigger element by its stable ID",optinRuntime.disclosureAfterTriggerReplacement],
+  ["opening disclosure updates a re-rendered trigger after the open stack is committed",optinRuntime.disclosureAfterTriggerReplacementDuringOpen],
   ["nested opt-in Popover leaves outside Escape to parent Modal",optinRuntime.optInEscapeOutside],
   ["nested opt-in Popover consumes own Escape and restores trigger focus",optinRuntime.optInEscapeInside],
   ["ordinary click trigger starts collapsed with no dangling controls",optinRuntime.regularInitial],

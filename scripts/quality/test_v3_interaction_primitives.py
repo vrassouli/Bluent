@@ -514,6 +514,7 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn("const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||",popover)
         self.assertIn("!this._closingSurfaces.has(settings.triggerId)",popover)
         self.assertIn("this._closingSurfaces.delete(settings.triggerId)",popover)
+        self.assertIn("this._openSurfaces.push(settings);\n        this.setDisclosureExpanded(settings, true)",popover)
         self.assertIn("this._closingSurfaces.add(settings.triggerId)",popover)
         self.assertIn("const trigger = this.getTrigger(settings) as HTMLElement | null",popover)
         self.assertIn("if (entry.trigger !== trigger)",popover)
