@@ -196,3 +196,15 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - [Badge v3 design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/docs/v3/design/BADGE-DESIGN-AND-API-CONTRACT.md)
 - [Badge v3 task Skill](https://github.com/vrassouli/Bluent/blob/v3/issue-445-badge/.agents/skills/bluent-v3-badge/SKILL.md)
 - [ActionCard v3 implementation record (#453, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-453-actioncard/docs/v3/components/action-card.md): native button/link and independent disclosure composition, EventCallback<bool> next-state behavior, deferred panel retention, Chrome/Edge × WebAssembly/Production InteractiveServer local matrix (64/64), and 20 integrity-checked browser screenshots; editable Penpot boards are AI-reviewed proposals and native Windows/AT, human design sign-off and exact-head hosted CI remain separate gates. Not released; the existing 2.x ActionCard reference remains authoritative for released consumers.
+
+
+## Popover v3 implementation record (#457; in progress, unreleased)
+
+- Canonical v3 component contract and example: docs/v3/components/popover.md
+- Fluent/design, anatomy, interaction, states, theme, responsive and RTL contract: docs/v3/design/POPOVER-DESIGN-AND-API-CONTRACT.md
+- Public API, service commands, event/callback, public/internal CLR type and package asset inventory: docs/v3/design/POPOVER-API-ASSET-INVENTORY.md
+- Retained real-browser matrix, 4 JSON reports, 16 PNG captures and evidence verifier: docs/v3/quality/evidence/issue-457/README.md
+- Design source: canonical Penpot file Bluent v3 Design System, Page 76 (`cbe18687-07f7-8067-8009-0d38c79abe1d`), four editable DRAFT boards; parity review is pending.
+- Local browser evidence: Chrome/Edge WASM showroom 108/108 each (all 12 placements); Chrome/Edge production InteractiveServer compatibility fixture 83/83 each; 382/382 total. Native Windows Contrast Themes, spoken AT, human-approved pixel parity and exact-head hosted CI are separate pending gates.
+- Task Skill: .agents/skills/bluent-v3-popover/SKILL.md
+- Existing released 2.x documentation remains authoritative until a v3 release.

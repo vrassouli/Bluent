@@ -127,7 +127,63 @@ try{
  cdp=new CDP(tab.webSocketDebuggerUrl);await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");await cdp.send("Page.navigate",{url});
  const mounted=await until(()=>cdp.js("(()=>{const a=[...document.querySelectorAll('button')].filter(x=>x.textContent.includes('Popover trigger'));return document.querySelector('h1')?.textContent==='Popover'&&a.length>=3;})()"),"Blazor WASM popover demo",85000);
  result("real interactive Popover page mounted",mounted);
- await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+ if(mode==="WASM"){
+ const issue457Placements=["Top","TopStart","TopEnd","Bottom","BottomStart","BottomEnd","Left","LeftStart","LeftEnd","Right","RightStart","RightEnd"];
+ const issue457Inventory=await cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');if(!root)return {count:0,labels:[]};return {count:root.querySelectorAll('button').length,labels:[...root.querySelectorAll('button')].map(x=>x.textContent.trim())};})()");
+ result("#457 live showcase contains all twelve existing Placement triggers",issue457Placements.every(x=>issue457Inventory.labels.includes(x)),issue457Inventory);
+ for(const placement of issue457Placements){
+  const clicked=await cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');const b=[...root?.querySelectorAll('button')||[]].find(x=>x.textContent.trim()==="+JSON.stringify(placement)+");if(!b)return false;b.click();return true;})()");
+  const geometry=clicked?await until(()=>cdp.js("(() => {const root=document.querySelector('[data-popover-placement-matrix]');const b=[...root?.querySelectorAll('button')||[]].find(x=>x.textContent.trim()==="+JSON.stringify(placement)+");const s=[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].find(x=>x.textContent.includes("+JSON.stringify(placement)+"));if(!b||!s)return false;const a=b.getBoundingClientRect(),r=s.getBoundingClientRect();return Number.isFinite(r.x)&&Number.isFinite(r.y)&&r.width>0&&r.height>0&&a.width>0&&a.height>0;})()"),"#457 placement "+placement+" opens with valid geometry",12000):false;
+  result("#457 "+placement+" opens with finite, visible anchored geometry",!!geometry);
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  const hidden=await until(()=>cdp.js("(() => {const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes("+JSON.stringify(placement)+"));return !!s&&!s.classList.contains('show');})()"),"#457 placement "+placement+" Escape closes",9000);
+  result("#457 "+placement+" closes cleanly after Escape",!!hidden);
+ }
+ }
+ // #457: toggle the actual Bluent Switch from inside the detached surface.
+ // This avoids an outside click: the surface must remain mounted throughout.
+ if(mode==="WASM"){
+  const point=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2?{x,y}:null;})()"),"detached theme probe trigger",12000);
+  await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:point.x,y:point.y,button:"none",buttons:0});
+  await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",buttons:1,clickCount:1});
+  await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:point.x,y:point.y,button:"left",buttons:0,clickCount:1});
+  const getThemeProbe=()=>cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor),root=content?.closest('.bui-popover-surface');if(!content||!label||!input||!root)return false;const c=getComputedStyle(root),r=root.getBoundingClientRect();return {id:root.id,checked:input.checked,mode:document.documentElement.getAttribute('data-bui-theme')||'light',background:c.backgroundColor,foreground:c.color,width:r.width,height:r.height,role:root.getAttribute('role'),open:root.classList.contains('show')&&!root.classList.contains('hidden'),inside:root.contains(input)};})()");
+  const toggleThemeBySpace=async()=>{
+   const id=await cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor);return input?.type==='checkbox'&&input.getAttribute('role')==='switch'?input.id:null;})()");
+   if(!id)throw Error("Detached Popover Switch input was not found");
+   await cdp.js("document.getElementById("+JSON.stringify(id)+").focus({preventScroll:true})");
+   const focused=await cdp.js("document.activeElement?.id==="+JSON.stringify(id));
+   if(!focused)throw Error("Detached Popover Switch did not receive keyboard focus");
+   await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
+   await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
+  };
+  const opened=await until(getThemeProbe,"theme probe surface and native Switch mounted",12000);
+  result("#457 detached theme probe opens and exposes its real Bluent Switch",!!opened,opened);
+  const controlOk=!!opened&&opened.inside&&opened.role==="group"&&opened.open;
+  result("#457 native Switch is a descendant of the open detached Popover surface",controlOk,opened);
+  // Two real in-surface toggles always leave the per-component value false
+  // and the document in Light, regardless of the Header's saved initial theme.
+  await toggleThemeBySpace();
+  await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked;},"first in-surface theme toggle",10000);
+  await toggleThemeBySpace();
+  const light=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"normalized Light theme with detached surface open",12000);
+  const lightValid=!!light&&light.width>0&&light.height>0&&light.inside&&light.role==="group";
+  result("#457 detached surface provides a stable Light-theme baseline",lightValid,light);
+  await toggleThemeBySpace();
+  let dark; try { dark=await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},"live Dark theme propagation",15000); } catch(error) { const latest=await getThemeProbe(); throw Error(String(error)+"; last theme state="+JSON.stringify(latest)); }
+  const darkValid=!!dark&&dark.id===light.id&&dark.background!==light.background&&dark.foreground!==light.foreground&&dark.width>0&&dark.height>0&&dark.role===light.role&&dark.inside;
+  result("#457 Dark theme updates the still-open detached surface without replacing its DOM identity",darkValid,{before:light,after:dark});
+  if(dark){const shot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync(join(evidence,"popover-theme-dark-open-"+brand+".png"),Buffer.from(shot.data,"base64"));}
+  await toggleThemeBySpace();
+  const restored=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"live Light theme restoration",15000);
+  const restoredValid=!!restored&&restored.id===light.id&&restored.background===light.background&&restored.foreground===light.foreground&&restored.width>0&&restored.height>0&&restored.inside;
+  result("#457 returning to Light restores original colors and preserves the open Popover",restoredValid,{before:light,after:restored});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  const closed=await until(()=>cdp.js("(()=>{const root=document.querySelector('[data-popover-theme-content]')?.closest('.bui-popover-surface');return !!root&&!root.classList.contains('show')&&root.classList.contains('hidden');})()"),"theme probe surface Escape dismissal",9000);
+  result("#457 theme probe surface dismisses cleanly after round-trip",!!closed);
+ } await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
  // D5 baseline defect: an actual Blazor Overlay / Dialog backdrop
  // previously animated for 250 ms even with prefers-reduced-motion.
  // Probe the COMPILED/SHIPPED CSS on the real component in both modes.
@@ -362,12 +418,12 @@ try{
  },"inner Popover action rerender",16000);
  result("Popover inner action rerenders actual surface",changed);
  const manual=await until(async()=>{
-  await cdp.js("(()=>{const a=[...document.querySelectorAll('input')];const x=a[a.length-1];if(!x)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'show');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'show'}));return true;})()");
+  await cdp.js("(()=>{const x=document.querySelector('input[data-popover-manual-command]');if(!x)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'show');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'show'}));return true;})()");
   return cdp.js("!![...document.querySelectorAll('.bui-popover-surface.show')].find(x=>x.textContent.includes('You have entered'))");
  },"manual Show after Set",19000);
  result("manual Popover Show follows registration",manual);
  const closed=await until(async()=>{
-  await cdp.js("(()=>{const a=[...document.querySelectorAll('input')];const x=a[a.length-1];if(!x)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'close');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'close'}));return true;})()");
+  await cdp.js("(()=>{const x=document.querySelector('input[data-popover-manual-command]');if(!x)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'close');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'close'}));return true;})()");
   return cdp.js("![...document.querySelectorAll('.bui-popover-surface.show')].find(x=>x.textContent.includes('You have entered'))");
  },"manual Popover Close after Show",17000);
  result("manual Popover Close hides requested surface",closed);

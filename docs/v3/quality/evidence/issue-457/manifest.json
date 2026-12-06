@@ -1,0 +1,67 @@
+{
+  "issue": 457,
+  "branch": "v3/issue-457-popover",
+  "browserAssertions": 394,
+  "screenshots": 18,
+  "classification": "valid-nonblank-png-only-not-approved-visual-parity",
+  "runs": [
+    {
+      "browser": "Chrome",
+      "mode": "WASM",
+      "checks": 114,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 5,
+      "sha256": [
+        "6886b8128ec52b9ffe26c7ccd9e059a3aafc3847d714dceceb60cb76b58c710c",
+        "c78fca49e08b65b8dcde09855228f8124f300c4f76cdfc369efcbc277378a053",
+        "b19e72788f6232abbd3b79c6a0af6bbfe09b70f15cc7bdab5857eddb318a1d9b",
+        "61521d11d6e3e8432c61f59b4333b07b29f5e62902bc4fa7034e3c241ac8bccf",
+        "02cfe8a0ee8442cc17b1d5e5df0cd18200d50dfe663d65841775a6533f460988"
+      ]
+    },
+    {
+      "browser": "Edge",
+      "mode": "WASM",
+      "checks": 114,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 5,
+      "sha256": [
+        "c52b705f571a46d698cb0a52f6eefbb14b6aad1827fc3052263e3d8fb199a334",
+        "1fb562bcec8433770bf037754351c80047ea605e71d5e598008fb5eb8f20b921",
+        "5801fd314e1e9e1fcc3e281cf44ca4e522eb5f0a755eaea2ae53dceabecdc4e1",
+        "0b7119dd3355164c2274eeb5a2b6b5d4d0a53f3994d203af041f73249428a28d",
+        "7f01cb3a17ee50e8398bc6264d0ba7433c2c01ab052f736ccb2c16953be9ec70"
+      ]
+    },
+    {
+      "browser": "Chrome",
+      "mode": "Server",
+      "checks": 83,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "709fdb7e2e2b1cd36a7486eb7d0ec29d7508b61014ff04f24c0df4497a767743",
+        "c9a2d2f418acf6229860ce0bafbf7e448acbd4276739f7912776a008e3f34034",
+        "bc31dff7b7a8932c0925bf8baeeb1a349519f9123b373c5de7a5d437b1bd3097",
+        "7d26c2f74c26a7199b86087d2f89c1c818a1c3d7361032784b3f689905cf1e2d"
+      ]
+    },
+    {
+      "browser": "Edge",
+      "mode": "Server",
+      "checks": 83,
+      "failed": 0,
+      "cleanup": "remaining=0",
+      "screenshots": 4,
+      "sha256": [
+        "c84c827039ee9c9f861a797eed78547c5f1cac27dd8d68ab046e9b340974e26e",
+        "cbc38a108897ec13065c9920fb335176e9ad888f7ae2b9fd94a1c0244a128508",
+        "8be02b69e9ce0fb48f57ea2f26eb37ced1593c648a07666a89b686d0cf7cd67b",
+        "f0e77caa15c78d030e56bad91b8aa5eddcd60e86a0b53bbce52ac67dafc42815"
+      ]
+    }
+  ]
+}

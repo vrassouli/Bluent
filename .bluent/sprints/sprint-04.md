@@ -278,3 +278,10 @@ Run on 2026-07-26 on macOS 26.5.2, Apple Silicon, with .NET SDK
 Runtime, visual, deployment, package, tag, release, and external CI validation
 were not run or claimed. Packing was not applicable because package content
 did not change.
+
+## Popover #457 — v3 task addendum (2026-12-05)
+
+- Task branch `v3/issue-457-popover` targets `bluent-v3`; Project #5 Status is In progress.
+- Preserves the existing API, adds an `IPopoverService` diagnostic regression test, all-12-placement and nested-content showcase cases, canonical v3 docs, four-board Penpot Page 76 proposal, API/event/type/asset inventory, retained reports and task Skill.
+- Local checkpoint: focused tests 9/9; Bluent.UI and Demo.Pages Release builds clean with 0 warnings/errors; JS bundle build passed.
+- Acceptance follow-up (2026-12-06): all four Penpot boards completed delegated AI/agent self-review and are marked AI REVIEWED · DESIGN ACCEPTED (not an independent human designer signature or pixel-diff certification). Native Windows High Contrast Black/White passed with the detached Popover open and settings restored; NVDA 2026.3.0.58174 Speech Viewer confirmed trigger expanded/collapsed, detached grouping, Switch on/off and Escape focus restoration. Browser evidence: 394/394, 18 validated captures; exact-head hosted CI: 56/56 success. Detailed report: docs/v3/quality/evidence/issue-457/acceptance-2026-12-06/README.md. PR is ready for Review; Issue remains open until merge. No stable/v2.x package or deployment changes.

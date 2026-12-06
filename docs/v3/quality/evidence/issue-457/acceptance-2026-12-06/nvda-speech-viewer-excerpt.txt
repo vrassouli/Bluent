@@ -1,0 +1,28 @@
+NVDA Speech Viewer — verified utterance excerpt
+Date: 2026-12-06
+App: Bluent.UI.Demo / Microsoft Edge
+Component: Bluent v3 Popover, live detached theme-inheritance specimen
+Assistive technology: NVDA 2026.3.0.58174
+
+Observed Speech Viewer sequence (selected lines, in order):
+  Bluent.UI.Demo - Microsoft Edge window
+  button expanded Open theme inheritance probe
+  Popover theme inheritance probe grouping
+  Dark theme while Popover is open switch on
+  off
+  Open theme inheritance probe button collapsed
+
+Interaction/evidence notes:
+- The real Popover trigger was activated in Edge and its detached surface remained open.
+- NVDA announced the trigger expanded state and the detached surface grouping name.
+- NVDA announced the in-surface Switch accessible name and its checked state (on).
+- Space was sent to the focused native switch. Windows UI Automation changed its checked state from true to false, and NVDA announced off.
+- Escape dismissed the Popover. The surface disappeared from the accessibility tree, focus returned to the trigger, and NVDA announced the trigger as collapsed.
+- This is a selected excerpt from the live NVDA Speech Viewer UIA document, not a synthetic rendering or a full audio recording.
+
+NVDA preference hygiene:
+- Speech Viewer on startup was temporarily enabled using the supported NVDA configuration option.
+- The original nvda.ini was backed up before the test.
+- After the test NVDA was stopped, the original configuration file was restored byte-for-byte, NVDA was restarted normally, and SHA-256 was verified unchanged:
+  C189685BB3977482DC0A89905777DF160371EE2D392DA10DF493B326F081CD88
+- The Speech Viewer startup preference was not left enabled.
