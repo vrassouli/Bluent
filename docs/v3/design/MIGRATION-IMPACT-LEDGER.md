@@ -1,4 +1,4 @@
-﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 

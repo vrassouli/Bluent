@@ -1,4 +1,4 @@
-﻿# Dialog — Bluent v3 task Skill (#459)
+# Dialog — Bluent v3 task Skill (#459)
 
 > **Unreleased development contract.** Use this Skill only while working on `v3/issue-459-dialog` targeting `bluent-v3`. The released 2.x reference and legacy consumer Skill remain authoritative for installed 2.x packages. This is not a released v3 API.
 

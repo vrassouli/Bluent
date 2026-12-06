@@ -1,4 +1,4 @@
-﻿# Dialog #459 — Fluent design and API contract
+# Dialog #459 — Fluent design and API contract
 
 > **Editable design proposal for the isolated, unreleased `bluent-v3` program.** This document is not a consumer release contract. The 2.x Dialog reference remains authoritative until a future v3 release is explicitly approved.
 

@@ -1,4 +1,4 @@
-﻿# Bluent
+# Bluent
 
 > Bluent is a Blazor-native UI toolkit for building modern, component-rich business applications with forms, navigation, feedback, overlays, data presentation, charts, diagrams, and desktop-style interaction patterns.
 

@@ -1,4 +1,4 @@
-﻿# Bluent v3 Skills authoring and routing
+# Bluent v3 Skills authoring and routing
 
 The canonical v3 development router is [`.agents/skills/bluent-v3/SKILL.md`](../../../.agents/skills/bluent-v3/SKILL.md). It selects the correct package/version and distinguishes the already-supported 2.x consumer experience from v3 prototype work. There is **no released v3 public API** merely because this Skill exists.
 
@@ -41,4 +41,4 @@ The [ButtonGroup #451 task Skill](../../../.agents/skills/bluent-v3-buttongroup/
 The [ActionCard #453 task Skill](../../../.agents/skills/bluent-v3-actioncard/SKILL.md) is the isolated v3 handoff for ActionCard/ActionCardGroup. Use it with the [canonical ActionCard implementation record](../components/action-card.md) and [design/API contract](../design/ACTIONCARD-DESIGN-AND-API-CONTRACT.md). It documents native button/link composition, independent disclosure, Boolean expansion callbacks and one-time deferred mounting. The work is unreleased; the existing 2.x reference remains authoritative for released packages.
 
 
-The [Dialog #459 task Skill](../../../.agents/skills/bluent-v3-dialog/SKILL.md) routes the isolated Dialog implementation to its source-backed v3 API/design record. Use only on 3/issue-459-dialog; #418 keyboard/ARIA features are opt-in and experimental, and released 2.x consumers remain on the existing Dialog reference.
+The [Dialog #459 task Skill](../../../.agents/skills/bluent-v3-dialog/SKILL.md) routes the isolated Dialog implementation to its source-backed v3 API/design record. Use only on v3/issue-459-dialog; #418 keyboard/ARIA features are opt-in and experimental, and released 2.x consumers remain on the existing Dialog reference.

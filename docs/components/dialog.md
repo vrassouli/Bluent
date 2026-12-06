@@ -1,4 +1,4 @@
-﻿# Dialog
+# Dialog
 
 Dialogs present focused content or request a decision without navigating away from the current page. Dialogs opened while another dialog is active are stacked, so closing the newer dialog returns the user to the earlier context.
 

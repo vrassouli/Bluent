@@ -1,4 +1,4 @@
-﻿# Dialog — Bluent v3 implementation record (#459)
+# Dialog — Bluent v3 implementation record (#459)
 
 > **Development-only, unreleased v3 task branch.** This record describes `v3/issue-459-dialog` targeting `bluent-v3`. It does not change a released package or the 2.x consumer API. The existing [Dialog 2.x reference](../../components/dialog.md) remains authoritative for released packages.
 

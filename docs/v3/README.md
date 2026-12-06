@@ -1,4 +1,4 @@
-﻿# Bluent v3 — canonical documentation entry
+# Bluent v3 — canonical documentation entry
 
 > **Work in progress.** This documentation describes the isolated `bluent-v3` program, not a released product. The supported 2.x packages and usage instructions remain under [current documentation](../README.md). Do **not** treat a draft design token, Penpot variant, or research demo as a supported v3 consumer API.
 

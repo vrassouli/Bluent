@@ -1,4 +1,4 @@
-﻿# Dialog #459 — API and asset inventory
+# Dialog #459 — API and asset inventory
 
 > Isolated v3 development inventory. This is not a released package manifest or approval to add new public API.
 

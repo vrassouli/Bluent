@@ -1,4 +1,4 @@
-﻿# Bluent Documentation
+# Bluent Documentation
 
 This directory is the canonical home for Bluent product documentation.
 
