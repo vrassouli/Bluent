@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "browser": "chrome",
+  "browser": "Chrome",
   "commit": "local",
   "checks": [
     {
@@ -128,7 +128,7 @@
       "name": "#457 detached theme probe opens and exposes its real Bluent Switch",
       "pass": true,
       "details": {
-        "id": "f8bfff3e_surface",
+        "id": "f2ad70aa8_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -144,7 +144,7 @@
       "name": "#457 native Switch is a descendant of the open detached Popover surface",
       "pass": true,
       "details": {
-        "id": "f8bfff3e_surface",
+        "id": "f2ad70aa8_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -160,7 +160,7 @@
       "name": "#457 detached surface provides a stable Light-theme baseline",
       "pass": true,
       "details": {
-        "id": "f8bfff3e_surface",
+        "id": "f2ad70aa8_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -177,7 +177,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f8bfff3e_surface",
+          "id": "f2ad70aa8_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -189,7 +189,7 @@
           "inside": true
         },
         "after": {
-          "id": "f8bfff3e_surface",
+          "id": "f2ad70aa8_surface",
           "checked": true,
           "mode": "dark",
           "background": "rgb(41, 41, 41)",
@@ -207,7 +207,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f8bfff3e_surface",
+          "id": "f2ad70aa8_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -219,7 +219,7 @@
           "inside": true
         },
         "after": {
-          "id": "f8bfff3e_surface",
+          "id": "f2ad70aa8_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -313,15 +313,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f9c7b2f3_surface",
-        "surface": "f9c7b2f3_surface"
+        "controls": "f11717943_surface",
+        "surface": "f11717943_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f9c7b2f3_surface",
+        "id": "f11717943_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -336,9 +336,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f9c7b2f3_surface",
+        "controls": "f11717943_surface",
         "controlsTargetIds": [
-          "f9c7b2f3_surface"
+          "f11717943_surface"
         ]
       }
     },
@@ -375,8 +375,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f38fa1818_surface",
-        "surfaceId": "f38fa1818_surface",
+        "controls": "f1994384_surface",
+        "surfaceId": "f1994384_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -453,7 +453,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f2e696a03_surface",
+          "surfaceId": "f2a807338_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -473,7 +473,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f2e696a03_surface",
+        "surfaceId": "f2a807338_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -596,6 +596,10 @@
     },
     {
       "name": "closing disclosure updates the re-rendered trigger element by its stable ID",
+      "pass": true
+    },
+    {
+      "name": "post-ack Server render rebind keeps the replacement trigger collapsed and focused",
       "pass": true
     },
     {

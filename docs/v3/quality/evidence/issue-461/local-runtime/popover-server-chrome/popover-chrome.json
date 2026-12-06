@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "browser": "chrome",
+  "browser": "Chrome",
   "commit": "local",
   "checks": [
     {
@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "ff03c3ab_surface",
-        "surface": "ff03c3ab_surface"
+        "controls": "f4b081f0a_surface",
+        "surface": "f4b081f0a_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "ff03c3ab_surface",
+        "id": "f4b081f0a_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "ff03c3ab_surface",
+        "controls": "f4b081f0a_surface",
         "controlsTargetIds": [
-          "ff03c3ab_surface"
+          "f4b081f0a_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f458107cb_surface",
-        "surfaceId": "f458107cb_surface",
+        "controls": "f75e6bedd_surface",
+        "surfaceId": "f75e6bedd_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -224,7 +224,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f1faa0016_surface",
+          "surfaceId": "f60edcade_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -244,7 +244,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f1faa0016_surface",
+        "surfaceId": "f60edcade_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -367,6 +367,10 @@
     },
     {
       "name": "closing disclosure updates the re-rendered trigger element by its stable ID",
+      "pass": true
+    },
+    {
+      "name": "post-ack Server render rebind keeps the replacement trigger collapsed and focused",
       "pass": true
     },
     {
