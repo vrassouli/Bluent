@@ -169,6 +169,7 @@ class InteropSourceContractTests(unittest.TestCase):
             "explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",
             "explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",
             "optInRebindWhileClosing",
+            "postAckDisclosureAndFocus",
             "nested opt-in Popover leaves outside Escape to parent Modal",
             "nested opt-in Popover consumes own Escape and restores trigger focus",
             "ordinary click trigger starts collapsed with no dangling controls",

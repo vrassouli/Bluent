@@ -941,6 +941,13 @@ export class Popover {
                 window.setTimeout(() => {
                     if (this._disposed || this._openSurfaces.some(open => open.triggerId === settings.triggerId))
                         return;
+
+                    // InteractiveServer may finish its dismissal render after the
+                    // JS-invokable acknowledgement. Reconcile disclosure against
+                    // the latest trigger node after that render; otherwise a stale
+                    // aria-expanded=true can survive on a server-rendered trigger.
+                    this.setDisclosureExpanded(settings, false);
+
                     const active = document.activeElement as HTMLElement | null;
                     if (!active || !active.isConnected || active === document.body ||
                         active === document.documentElement || (!!surface && surface.contains(active)))
