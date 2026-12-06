@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Components;
 
@@ -26,7 +26,7 @@ public partial class MenuList
     }
 
     internal bool ShouldRenderIconBox => _items.Any(x => x.Icon != null);
-    internal bool ShouldRenderCheckmarkBox => _items.Any(x => x.Checked);
+    internal bool ShouldRenderCheckmarkBox => _items.Any(x => x.ShouldRenderSelectionIndicator);
 
     private IEnumerable<KeyValuePair<string, object>> GetMenuListAttributes()
     {

@@ -12,4 +12,14 @@ public partial class Menu
     {
         yield return "bui-menu";
     }
+
+    private IEnumerable<KeyValuePair<string, object>> GetMenuAdditionalAttributes()
+    {
+        return AdditionalAttributes?.Where(attribute =>
+            !string.Equals(attribute.Key, "id", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(attribute.Key, "class", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(attribute.Key, "style", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(attribute.Key, "role", StringComparison.OrdinalIgnoreCase))
+            ?? [];
+    }
 }

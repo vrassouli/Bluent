@@ -1,11 +1,21 @@
-﻿.bui-menu-list {
+﻿.bui-menu {
+    display: contents;
+}
+
+.bui-menu-list {
     display: flex;
     flex-direction: column;
     gap: 2px;
     background-color: var(--colorNeutralBackground1);
     width: max-content;
     min-width: 128px;
-    max-width: 300px;
+    max-width: min(300px, calc(100vw - 2rem));
+    max-block-size: min(30rem, calc(100vh - 2rem));
+    max-block-size: min(30rem, calc(100dvh - 2rem));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
 
     .menu-item {
         border-radius: var(--borderRadiusMedium);
@@ -24,12 +34,35 @@
         gap: 4px;
         user-select: none;
         text-decoration: none;
+        scroll-margin-block: 4px;
+
+        &:focus-visible {
+            outline: 2px solid var(--bui-button-focus-ring-color, var(--colorStrokeFocus2));
+            outline-offset: -2px;
+            z-index: 1;
+        }
 
         > .checked {
             margin-top: 2px;
             width: 16px;
             height: 16px;
             flex-shrink: 0;
+        }
+
+        > .radio-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            box-sizing: border-box;
+
+            > .indicator {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background-color: currentColor;
+            }
         }
 
         > .icon {
@@ -121,10 +154,12 @@
 
     .menu-divider {
         width: auto;
+        height: 1px;
         margin: 4px 0;
         border-bottom-color: var(--colorNeutralStroke2);
         border-bottom-width: var(--strokeWidthThin);
         border-bottom-style: solid;
+        flex: 0 0 1px;
     }
 
     .item-group {
@@ -147,6 +182,33 @@
             > .sub-menu-icon {
                 transform: rotate(180deg); 
             }
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-menu-list {
+        border: 1px solid CanvasText;
+
+        .menu-item {
+            color: CanvasText;
+            background-color: Canvas;
+
+            &:focus-visible {
+                outline-color: Highlight;
+            }
+
+            &.disabled {
+                color: GrayText;
+            }
+
+            > .radio-indicator {
+                border-color: currentColor;
+            }
+        }
+
+        .menu-divider {
+            border-bottom-color: CanvasText;
         }
     }
 }
