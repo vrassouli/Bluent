@@ -5,8 +5,8 @@
   "browserProtocolVersion": "1.3",
   "renderMode": "InteractiveServer (production published)",
   "runtime": "v26.14.0",
-  "sourceCommit": "afc2a4cbe14e587f4a5569fb2c2406dd7b12d630",
-  "testedAt": "2026-12-06T19:16:18.877Z",
+  "sourceCommit": "376b531099e4f741528447387d31e849178776ca",
+  "testedAt": "2026-12-06T19:48:31.467Z",
   "url": "http://127.0.0.1:5189/compatibility/dialogs-server",
   "passed": 25,
   "total": 25,
@@ -99,7 +99,8 @@
       "pass": true,
       "detail": {
         "expected": 300,
-        "actual": 300
+        "actual": 300,
+        "layoutViewport": 1280
       }
     },
     {
@@ -112,7 +113,8 @@
       "pass": true,
       "detail": {
         "expected": 600,
-        "actual": 600
+        "actual": 600,
+        "layoutViewport": 1280
       }
     },
     {
@@ -125,7 +127,8 @@
       "pass": true,
       "detail": {
         "expected": 900,
-        "actual": 900
+        "actual": 900,
+        "layoutViewport": 1280
       }
     },
     {
@@ -138,7 +141,8 @@
       "pass": true,
       "detail": {
         "expected": 1248,
-        "actual": 1248
+        "actual": 1248,
+        "layoutViewport": 1280
       }
     },
     {
@@ -181,7 +185,7 @@
     {
       "name": "Tab remains inside the active modal",
       "pass": true,
-      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f108b1853\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f4440c1e3\" class=\"bui-icon icon-ic_fluent_dismis"
+      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f9eb24d0\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f6a36226a\" class=\"bui-icon icon-ic_fluent_dismiss"
     },
     {
       "name": "Shift+Tab remains inside the active modal",

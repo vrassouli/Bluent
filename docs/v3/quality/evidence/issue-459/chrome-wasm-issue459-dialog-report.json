@@ -5,8 +5,8 @@
   "browserProtocolVersion": "1.3",
   "renderMode": "Blazor WebAssembly Debug",
   "runtime": "v26.14.0",
-  "sourceCommit": "afc2a4cbe14e587f4a5569fb2c2406dd7b12d630",
-  "testedAt": "2026-12-06T19:16:10.278Z",
+  "sourceCommit": "376b531099e4f741528447387d31e849178776ca",
+  "testedAt": "2026-12-06T19:48:23.655Z",
   "url": "http://127.0.0.1:5188/components/dialogs",
   "passed": 25,
   "total": 25,
@@ -99,7 +99,8 @@
       "pass": true,
       "detail": {
         "expected": 300,
-        "actual": 300
+        "actual": 300,
+        "layoutViewport": 1280
       }
     },
     {
@@ -112,7 +113,8 @@
       "pass": true,
       "detail": {
         "expected": 600,
-        "actual": 600
+        "actual": 600,
+        "layoutViewport": 1280
       }
     },
     {
@@ -125,7 +127,8 @@
       "pass": true,
       "detail": {
         "expected": 900,
-        "actual": 900
+        "actual": 900,
+        "layoutViewport": 1280
       }
     },
     {
@@ -138,7 +141,8 @@
       "pass": true,
       "detail": {
         "expected": 1248,
-        "actual": 1248
+        "actual": 1248,
+        "layoutViewport": 1280
       }
     },
     {
@@ -181,7 +185,7 @@
     {
       "name": "Tab remains inside the active modal",
       "pass": true,
-      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f632e44e7\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f55e82a76\" class=\"bui-icon icon-ic_fluent_dismis"
+      "detail": "<button type=\"button\" aria-label=\"Close review details\" id=\"f6e19485e\" class=\"bui-button icon transparent large fs-4\"><!--!--><i aria-hidden=\"true\" id=\"f4f5675a9\" class=\"bui-icon icon-ic_fluent_dismis"
     },
     {
       "name": "Shift+Tab remains inside the active modal",
