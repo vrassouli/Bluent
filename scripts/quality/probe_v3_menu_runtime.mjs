@@ -211,7 +211,17 @@ const state = String.raw`(() => {
   };
 })()`;
 const currentState = () => cdp.evaluate(state);
-const waitState = async (predicate, description) => poll(async () => { const value = await currentState(); return predicate(value) ? value : null; }, description);
+const waitState = async (predicate, description) => {
+  let lastState;
+  try {
+    return await poll(async () => {
+      lastState = await currentState();
+      return predicate(lastState) ? lastState : null;
+    }, description);
+  } catch (error) {
+    throw new Error(`${error.message}; last state=${JSON.stringify(lastState)}`);
+  }
+};
 const visible = value => value.visible === true;
 const hidden = value => value.visible === false;
 let triggerSel = `button[aria-haspopup="menu"]`;
