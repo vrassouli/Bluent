@@ -33,7 +33,7 @@ No `IDialogService` signature, `DialogSize` enum value, `MessageBoxButton`/`Mess
 | Area | Design intent | Implementation evidence required |
 |---|---|---|
 | Anatomy | Header / content / actions, with separate Overlay sibling | Source review plus rendered DOM |
-| Sizes | Preserve 4 values and constrain to viewport | Browser probe measures 300/600/900/1248px (FullWidth at 1280px viewport); responsive 390×480 viewport also verified |
+| Sizes | Preserve 4 values and constrain to viewport | Browser probe measures 300/600/900px and FullWidth = `documentElement.clientWidth - 32px` (1248px at 1280px layout width; 1233px with a 15px classic scrollbar); responsive 390×480 viewport also verified |
 | Long content | Body-only vertical scrolling, header/actions remain reachable | Browser computed layout/scroll tests |
 | Nesting | Top-owner behavior and close restoration | Parent/child live keyboard and focus sequence |
 | Modality | Modal includes Overlay; modeless leaves page interactive | Modal and non-modal runtime comparison |

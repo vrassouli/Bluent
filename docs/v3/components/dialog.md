@@ -94,7 +94,7 @@ A result action without a callback closes the Dialog and resolves its service ta
 | `Large` | 900px |
 | `FullWidth` | Available viewport width minus the 16px safe inset on each inline edge |
 
-Every size is viewport-clamped; at a 1280px viewport, `FullWidth` measures 1248px. Short viewports constrain the surface height, while only the content body scrolls. A real Chrome browser probe measures all four sizes after the entrance animation has settled in both WebAssembly and production-published InteractiveServer.
+Every size is viewport-clamped; at an available layout viewport width of 1280px, `FullWidth` measures 1248px. Browsers with a classic 15px vertical scrollbar expose a 1265px layout client width inside a 1280px physical viewport, so the resulting surface is 1233px while preserving the same 16px inset on both sides. Short viewports constrain the surface height, while only the content body scrolls. A real Chrome browser probe measures all four sizes after the entrance animation has settled in both WebAssembly and production-published InteractiveServer.
 
 ## Usage
 

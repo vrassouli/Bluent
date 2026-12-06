@@ -66,13 +66,15 @@ try{
  await js("document.querySelector('.bui-dialog button')?.click()");
  await poll(()=>js("!document.querySelector('.bui-dialog')"),"close default dialog");
 
- const sizeCases=[["Small",300],["Medium",600],["Large",900],["Full width",1248]];
- for(const [label,expectedWidth] of sizeCases){
+ const sizeCases=[["Small",300],["Medium",600],["Large",900],["Full width",null]];
+ for(const [label,fixedExpectedWidth] of sizeCases){
   check(`${label} size launcher exists`,await click(label));
   await poll(()=>js("!!document.querySelector('.bui-dialog')"),`${label} dialog open`);
   await poll(()=>js("(()=>{const d=document.querySelector('.bui-dialog');return !!d&&Math.abs(d.getBoundingClientRect().width-parseFloat(getComputedStyle(d).width))<2})()"),`${label} dialog entrance animation complete`);
-  const actualWidth=await js("Math.round(document.querySelector('.bui-dialog').getBoundingClientRect().width)");
-  check(`${label} Dialog width matches the documented size`,Math.abs(actualWidth-expectedWidth)<=2,{expected:expectedWidth,actual:actualWidth});
+  const geometry=await js("(()=>({actual:Math.round(document.querySelector('.bui-dialog').getBoundingClientRect().width),layoutViewport:document.documentElement.clientWidth}))()");
+  const expectedWidth=fixedExpectedWidth??geometry.layoutViewport-32;
+  const actualWidth=geometry.actual;
+  check(`${label} Dialog width matches the documented size`,Math.abs(actualWidth-expectedWidth)<=2,{expected:expectedWidth,actual:actualWidth,layoutViewport:geometry.layoutViewport});
   await js("document.querySelector('.bui-dialog button')?.click()");
   await poll(()=>js("!document.querySelector('.bui-dialog')"),`close ${label} dialog`);
  }

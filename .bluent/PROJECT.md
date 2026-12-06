@@ -1331,7 +1331,7 @@ The earlier checkpoint above records the then-current 17/17 WebAssembly run and 
 
 - Added `src/Bluent.UI.Demo.SSR/Components/Pages/DialogsInteractiveServerProbe.razor`, which hosts the exact shared `Dialogs` showcase and `Containers` portal at `/compatibility/dialogs-server` under `InteractiveServer`.
 - Re-ran the same 25-assertion probe in Chrome 158: **25/25 WebAssembly** and **25/25 production-published InteractiveServer**. Both prove the current shared Dialog implementation, not a mock.
-- Extended the browser probe to wait for entrance animation completion and measure all four size values: Small 300px, Medium 600px, Large 900px, FullWidth 1248px at a 1280px viewport (16px safe gutters). Short viewport/body-only scroll, nested animation isolation, modal/modeless semantics, AX tree, focus/key flow and reduced motion remain green.
+- Extended the browser probe to wait for entrance animation completion and measure all four size values: Small 300px, Medium 600px, Large 900px, FullWidth = layout client width − 32px (1248px at 1280px available width; 1233px with a 15px classic scrollbar), preserving 16px safe gutters. Short viewport/body-only scroll, nested animation isolation, modal/modeless semantics, AX tree, focus/key flow and reduced motion remain green.
 - Added the dedicated `dialog-runtime` four-cell Chrome/Edge × InteractiveServer/WebAssembly job to `.github/workflows/v3-compatibility-browsers.yml`; it retains JSON and PNG evidence per cell. First exact-head hosted results are pending.
 - Updated the canonical reference, design/API contract, task Skill, evidence README and component router. The Penpot source remains AI-reviewed proposal/technical parity, not a claim of independent visual sign-off or pixel-diff acceptance.
 

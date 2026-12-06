@@ -13,14 +13,14 @@ Both runs verify legacy unnamed behavior, separate Overlay sibling, 390×480 saf
 
 ## Size assertions
 
-The probe waits for the entrance transform to settle before measuring geometry, then verifies each official size against the rendered surface:
+The probe waits for the entrance transform to settle before measuring geometry, then verifies each official size against the rendered surface. FullWidth is measured against the actual layout viewport client width, not the physical CDP viewport width; this accounts for classic Windows scrollbars while preserving both 16px safe insets:
 
 | Size | Expected / observed width at 1280px viewport |
 |---|---:|
 | Small | 300px |
 | Medium | 600px |
 | Large | 900px |
-| FullWidth | 1248px (1280px less 16px on each side) |
+| FullWidth | `documentElement.clientWidth - 32px`; 1248px when the available layout viewport is 1280px, or 1233px when Windows reserves a 15px classic scrollbar |
 
 ## Captures
 
@@ -44,7 +44,9 @@ The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` ru
 
 The reports and captures are local automated browser evidence. They are not native Windows Contrast Themes, physical keyboard hardware, or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
 
-The existing compatibility workflow also has an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on the previous exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. Keep #459 In progress and PR #604 Draft until the required gates are accepted and the PR is merged into `bluent-v3`.
+An initial Windows InteractiveServer run on the intermediate head exposed the expected FullWidth geometry difference caused by the 15px classic scrollbar. The probe now calculates FullWidth from `document.documentElement.clientWidth`; this is the intended viewport-safe contract, not a platform-specific width exception.
+
+The existing compatibility workflow also had an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on an earlier exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. Keep #459 In progress and PR #604 Draft until the required gates are accepted and the PR is merged into `bluent-v3`.
 
 ## Reproduction
 
