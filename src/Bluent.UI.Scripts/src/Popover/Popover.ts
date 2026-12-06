@@ -8,6 +8,7 @@ export class Popover {
     private readonly _surfaceResizeObservers = new Map<string, ResizeObserver>();
     private readonly _surfaceMutationObservers = new Map<string, MutationObserver>();
     private readonly _autoUpdates = new Map<string, () => void>();
+    private _menuDirectionObserver: MutationObserver | null = null;
     // Non-modal popovers use Escape to dismiss only the most recently opened
     // surface. Only Escape returns focus to its trigger; an outside click does not.
     private readonly _openSurfaces: PopoverSettings[] = [];
@@ -80,8 +81,13 @@ export class Popover {
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
         if (event.defaultPrevented || event.isComposing || event.repeat)
             return;
-        if (this.handleMenuKeyDown(event))
+        if (this.handleMenuKeyDown(event)) {
+            // Menu interactions are handled before Blazor's component key
+            // callbacks; stop propagation so the same key cannot trigger a
+            // second open/close or schedule a competing render/focus update.
+            event.stopPropagation();
             return;
+        }
         if (event.key !== 'Escape')
             return;
 
@@ -324,7 +330,7 @@ export class Popover {
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
         if (this._openSurfaces.length === 0)
-            document.removeEventListener('keydown', this._onDocumentKeyDown);
+            document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.cancelPendingHide(triggerId);
         this.unbindTooltipSurface(triggerId);
         this.updateTooltipDescription(triggerId, false);
@@ -345,13 +351,15 @@ export class Popover {
             this.unbindTrigger(id);
         for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
             this.unbindTooltipSurface(id);
+        this._menuDirectionObserver?.disconnect();
+        this._menuDirectionObserver = null;
         this._pendingTooltipHides.forEach(timer => window.clearTimeout(timer));
         this._pendingTooltipHides.clear();
         for (const id of Array.from(this._documentClickHandlers.keys()))
             this.unbindOutsideClick(id);
         for (const id of Array.from(this._focusLeaveHandlers.keys()))
             this.unbindFocusLeave(id);
-        document.removeEventListener('keydown', this._onDocumentKeyDown);
+        document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
         this._openSurfaces.length = 0;
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
@@ -384,7 +392,8 @@ export class Popover {
             // Menu surfaces are detached from their trigger's DOM ancestry.
             // Preserve the trigger's computed writing direction on the floating
             // surface so logical start/end placement remains correct in RTL.
-            surface.dir = window.getComputedStyle(directionTrigger).direction;
+            this.syncMenuSurfaceDirection(settings, surface);
+            this.observeMenuDirectionChanges();
         }
 
         if (settings.sameWidth) {
@@ -414,7 +423,7 @@ export class Popover {
         if (alreadyOpen >= 0)
             this._openSurfaces.splice(alreadyOpen, 1);
         if (this._openSurfaces.length === 0)
-            document.addEventListener('keydown', this._onDocumentKeyDown);
+            document.addEventListener('keydown', this._onDocumentKeyDown, true);
         this._openSurfaces.push(settings);
         this.installFocusLeave(settings);
         this.focusLabelInfoSurface(settings);
@@ -424,12 +433,14 @@ export class Popover {
         // explicitly in openMenu().
         const menuTrigger = this.getTrigger(settings) as HTMLElement | null;
         if (menuTrigger?.getAttribute('aria-haspopup') === 'menu' && document.activeElement === menuTrigger) {
-            window.requestAnimationFrame(() => {
+            window.setTimeout(() => {
+                if (document.activeElement !== menuTrigger)
+                    return;
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
                 const menu = currentSurface?.querySelector('[role="menu"]') as HTMLElement | null;
                 if (menu)
                     this.focusMenuItem(menu, false);
-            });
+            }, 0);
         }
 
         // Reopening replaces ONLY this trigger's updater, never the updater
@@ -478,6 +489,21 @@ export class Popover {
         }
 
         if (menu && activeItem && menu.contains(activeItem)) {
+            if (activeItem.getAttribute('aria-haspopup') === 'menu') {
+                const rtl = window.getComputedStyle(activeItem).direction === 'rtl';
+                const openKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+                if (event.key === openKey || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    const disabled = activeItem.getAttribute('aria-disabled') === 'true' ||
+                        (activeItem as HTMLButtonElement).disabled === true;
+                    if (!disabled) {
+                        activeItem.click();
+                        void this.focusOpenedSubmenu(activeItem);
+                    }
+                    return true;
+                }
+            }
+
             const items = this.getEnabledMenuItems(menu);
             const index = items.indexOf(activeItem);
 
@@ -569,7 +595,7 @@ export class Popover {
             return;
         if (!surface.classList.contains('show'))
             await this.showSurface(settings);
-        await new Promise<void>(resolve => window.requestAnimationFrame(() => resolve()));
+        await new Promise<void>(resolve => window.setTimeout(resolve, 0));
         surface = this.getSurface(settings) as HTMLElement | null;
         const menu = surface?.querySelector('[role="menu"]') as HTMLElement | null;
         if (menu)
@@ -581,7 +607,7 @@ export class Popover {
             const surface = this.getSurface(settings) as HTMLElement | null;
             if (surface)
                 return surface;
-            await new Promise<void>(resolve => window.requestAnimationFrame(() => resolve()));
+            await new Promise<void>(resolve => window.setTimeout(resolve, 16));
         }
         return this.getSurface(settings) as HTMLElement | null;
     }
@@ -591,6 +617,70 @@ export class Popover {
             item.closest('[role="menu"]') === menu &&
             item.getAttribute('aria-disabled') !== 'true' &&
             !item.hidden && window.getComputedStyle(item).display !== 'none');
+    }
+
+    private async focusOpenedSubmenu(trigger: HTMLElement): Promise<void> {
+        const surfaceId = trigger.getAttribute('aria-controls');
+        if (!surfaceId)
+            return;
+
+        // The submenu is a separate Blazor Popover. Its Show callback can
+        // complete after this keydown (especially on InteractiveServer), and
+        // a render may move focus before its own focus handoff runs. Wait for
+        // that exact portal to become visible, then focus its first enabled item.
+        // Use a timer rather than requestAnimationFrame: this handoff must also
+        // complete when the browser throttles animation frames for an idle portal.
+        for (let attempt = 0; attempt < 120; attempt++) {
+            const surface = document.getElementById(surfaceId);
+            if (surface?.classList.contains('show')) {
+                const menu = surface.querySelector('[role="menu"]') as HTMLElement | null;
+                if (menu) {
+                    this.focusMenuItem(menu, false);
+                    return;
+                }
+            }
+            await new Promise<void>(resolve => window.setTimeout(resolve, 16));
+        }
+    }
+
+    private syncMenuSurfaceDirection(settings: PopoverSettings, surface?: HTMLElement | null): void {
+        const target = surface ?? (this.getSurface(settings) as HTMLElement | null);
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        if (!target || !trigger || !target.querySelector('[role="menu"]'))
+            return;
+
+        const direction = window.getComputedStyle(trigger).direction;
+        const directionOwner = trigger.closest('[dir]');
+
+        // The global Popover host is rendered under body, not beside the
+        // trigger. When direction comes from html/body, keep the portal
+        // inheriting it instead of snapshotting it: document-level LTR/RTL
+        // changes then reach every open menu synchronously. A nearer scoped
+        // dir owner is copied because that local ancestor is not in the portal
+        // surface's DOM ancestry.
+        if (!directionOwner || directionOwner === document.documentElement || directionOwner === document.body) {
+            target.removeAttribute('dir');
+            return;
+        }
+
+        if (target.dir !== direction)
+            target.dir = direction;
+    }
+
+    private observeMenuDirectionChanges(): void {
+        if (this._menuDirectionObserver || !document.documentElement)
+            return;
+
+        this._menuDirectionObserver = new MutationObserver(() => {
+            this._openSurfaces.forEach(settings => this.syncMenuSurfaceDirection(settings));
+        });
+        // Direction can be changed on the document or on any ancestor of a
+        // trigger. Portalled menu surfaces must follow those changes while open.
+        this._menuDirectionObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['dir'],
+            subtree: true,
+        });
     }
 
     private focusMenuItem(menu: HTMLElement, last: boolean): void {
@@ -746,7 +836,7 @@ export class Popover {
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
         if (this._openSurfaces.length === 0)
-            document.removeEventListener('keydown', this._onDocumentKeyDown);
+            document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.unbindOutsideClick(settings.triggerId);
         this.unbindFocusLeave(settings.triggerId);
         this.setDisclosureExpanded(settings, false);
