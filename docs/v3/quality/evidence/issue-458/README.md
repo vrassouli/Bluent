@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06
 **Branch:** `v3/issue-458-overlay` → `bluent-v3`
-**Status:** native High Contrast/NVDA Dialog checks and current Chrome/WASM 21/21 are captured. Independent design parity and the updated exact-head CI/PR acceptance remain open.
+**Status:** implementation evidence is complete; its exact-head hosted CI passed 49/49 on `029d4fdc`. This subsequent task-branch commit synchronizes documentation/handoff and Figma review evidence; check PR #602 for the exact-head CI result on the current commit. Independent human typography/visual-parity review and maintainer acceptance/merge remain open.
 
 ## Actual browser evidence
 
@@ -33,16 +33,15 @@ The current 21/21 Chrome/WASM run includes the named Dialog semantics, Escape di
 ## Native Windows High Contrast and screen-reader evidence
 
 - Host: Windows 11 Pro, build 28000; Microsoft Edge; NVDA with Speech Viewer. Windows High Contrast Black was enabled natively for this run (SPI flags 127) and the original user setting (flags 126, scheme High Contrast Black) was restored after capture.
-- The earlier standalone Overlay announcement was captured by NVDA. The retained Speech Viewer transcript predates the final Dialog launcher label.
-- The native NVDA transcript announces “Overlay demonstration dialog”, its description and “Press Escape to close it.” It was captured from the earlier MessageBox demo trigger; final named-dialog configuration/keyboard/focus behavior is validated separately by the current 21/21 Chrome/WASM probe.
-- The retained Speech Viewer transcript confirms NVDA announced the Dialog name/description, but its trigger was the earlier “Open modal message box” demo. Do not treat it as native focus-return evidence for the final launcher. The current browser probe independently verifies Escape dismissal and focus return to `overlay-dialog-launcher` (21/21). The native High Contrast Edge capture is `windows-high-contrast-black-dialog.png`.
+- The retained NVDA Speech Viewer transcript was captured with the earlier “Open modal message box” trigger. It confirms announcement of “Overlay demonstration dialog” and its description, but it does not evidence native Escape handling or focus restoration for the final launcher. The current Chrome/WASM probe independently verifies Escape dismissal and focus return to `overlay-dialog-launcher` (21/21). The native High Contrast Edge capture is `windows-high-contrast-black-dialog.png`.
 - This is targeted Windows/Edge/NVDA evidence, not cross-screen-reader or blanket WCAG certification. The Drawer preview is backdrop/composition only; its missing modal semantics/focus/Escape behavior is tracked separately in #460.
 
-## Not yet accepted
+## Figma design evidence and remaining human review
 
-- Figma board `210:155` / component set `209:170` is an editable source-aligned **design study**, not independent human designer sign-off or pixel-diff acceptance. [Open Figma board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=210-155).
+- Figma board `210:155` / component set `209:170` is editable and visually reviewed. It includes Light/Dark × Standard/Reduced variants, owner-Dialog composition, exact source API/ownership inventory and five supplementary specimens: 320px, 768px, 1440px, RTL and forced-colors owner boundary. The five specimens are labelled schematic and are not pixel-scaled runtime captures. [Open Figma board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=210-155).
+- **Human typography/visual-parity review remains open:** the product theme stack begins with Segoe UI, but Segoe UI was not exposed in the connected Figma font list; the board currently renders with Inter. The board/footer explicitly records this mismatch. Independent designer/maintainer acceptance and pixel-diff sign-off must not be inferred from agent review or board screenshot.
 - Drawer accessibility/focus/Escape remains separate work in [#460](https://github.com/vrassouli/Bluent/issues/460); this is not an Overlay defect.
-- PR #602 exact-head CI previously passed 49/49 on commit `884ff106`; the current native/Dialog-demo changes are being submitted as a new commit and require a fresh exact-head CI run.
+- Implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d`: **49/49 hosted checks succeeded, 0 failures, 0 pending**. This supersedes the earlier run on `884ff106`. The subsequent documentation/handoff synchronization must also pass its exact-head checks before merge; use the latest check state on PR #602.
 - No merge, package publication, deployment, or change to v2.x/`Dev`/`main` was performed.
 
-Issue #458 remains **Review** while the updated PR completes CI and the independent design/parity review is pending.
+Issue #458 remains **Open / Review**: implementation/evidence CI is green; current documentation/handoff head CI, independent human typography/visual-parity approval and maintainer acceptance/merge must be confirmed before completion.

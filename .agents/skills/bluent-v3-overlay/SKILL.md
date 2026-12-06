@@ -36,6 +36,15 @@ Keep `position: fixed`, `inset: 0px`, `z-index: var(--zIndexOverlay)`, `fade-in`
 
 Keep source, authored Sass, compiled `components.css`, and shipped `bluent.ui.components.min.css` synchronized. A source-only check is not a live-browser click test. Distinguish renderer/build, browser, visual parity, native OS contrast and spoken AT evidence.
 
+## Final verification and acceptance checkpoint — 2026-12-06
+
+- Implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d` passed **49/49 hosted checks**, with zero failures and zero pending checks. Coverage includes Release/five-package validation, Chrome/Edge Server and WebAssembly, Firefox, WebKit, docs, Skills, source/consumer compile, evidence policy, token contract, Component Lab and package boundary. A subsequent documentation/handoff synchronization is on the same task branch; verify the latest exact-head CI on PR #602 before merging.
+- Local Chrome/WASM demo probe: **21/21**; focused Overlay renderer tests **3/3**; source contract **6/6**; Docs contract **0 findings**; Skills contract **7 files / 0 errors**; Markdown links **317 files checked**.
+- Figma board `210:155` / component set `209:170` includes Light/Dark × Standard/Reduced variants, Dialog owner compositions, exact API/ownership list, and editable 320/768/1440, RTL and forced-colors specimens. The five additional specimens are schematic, not pixel-scaled runtime captures.
+- Product Light/Dark themes use a Segoe UI fallback stack; Segoe UI was unavailable in the connected Figma font list, so the editable board currently renders with Inter. The discrepancy is disclosed in the board footer and design/evidence docs. Independent human typography/visual-parity approval and pixel-diff sign-off remain open.
+- Native Windows High Contrast Black / Edge / NVDA evidence is retained; the transcript is from an earlier MessageBox trigger and only supports the Dialog name/description announcement. The current final-launcher Escape/focus-return behavior is established by the current browser probe, not that transcript. Drawer semantics/focus/Escape remain tracked in #460.
+- PR #602 is open and unmerged, targeting `bluent-v3`; Issue #458 is Open and Project #5 remains Review. Do not mark Done or merge until independent human design acceptance and maintainer acceptance are complete.
+
 ## Branch/release isolation
 
 Only the task branch `v3/issue-458-overlay` may be changed. PR targets `bluent-v3`, never `Dev`, `main`, stable/release branches or 2.x. Do not publish NuGet packages or deploy. Do not move Project #5 to Done until all issue acceptance criteria are satisfied and the PR is accepted/merged into `bluent-v3`.

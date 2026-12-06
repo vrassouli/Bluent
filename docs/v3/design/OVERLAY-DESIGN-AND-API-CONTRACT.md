@@ -1,6 +1,6 @@
 # Overlay — design and API contract (#458)
 
-**Status:** source-aligned design study; implementation in progress; unreleased.
+**Status:** implementation and automated verification complete; exact-head hosted CI 49/49; Figma board AI-reviewed with responsive/RTL/forced-colors specimens; independent human typography/visual-parity sign-off remains open; unreleased.
 
 ## Design source
 
@@ -13,8 +13,10 @@ Penpot was unavailable, so the repository-approved Figma fallback was used in th
 - Variants: `209:171` Light/Standard; `209:173` Dark/Standard; `209:175` Light/Reduced; `209:177` Dark/Reduced
 - Token collections: Light `VariableCollectionId:209:166` / variable `VariableID:209:167`; Dark `VariableCollectionId:209:168` / variable `VariableID:209:169`. Both map to `var(--colorBackgroundOverlay)` and follow the existing one-mode-per-collection convention of this Starter file.
 - Dialog composition previews: Light `210:189`; Dark `210:213`; API/ownership panel `210:162`.
+- Additional review specimens: `260:19` contains editable 320/768/1440 viewport instances, an RTL host specimen, and a forced-colors owner-boundary schematic. These specimens are explanatory diagrams and do not replace the retained live-browser / native Windows evidence.
+- Figma typography caveat: product Light/Dark themes use the Segoe UI fallback stack (`Segoe UI`, `Segoe UI Web (West European)`, system fallbacks); `figma.listAvailableFontsAsync()` did not expose Segoe UI in this environment, so current board text renders with Inter. The board explicitly records this unresolved typography/visual-parity review item.
 
-The file already had its three-page Starter limit; the new Overlay board is a dedicated frame on the existing page. No page or prior design content was removed. The board remains a design study; its editable components and visually inspected screenshot do not constitute independent human designer approval or pixel-diff certification.
+The file already had its three-page Starter limit; the Overlay board is a dedicated frame on the existing page. No page or prior design content was removed. The board contains the four source-backed Light/Dark × Standard/Reduced component variants, Light/Dark owner-Dialog compositions, API/ownership contract, and editable narrow/tablet/wide, RTL and forced-colors specimens. Its five supplementary host specimens are schematic (not pixel-scaled captures); actual viewport/RTL runtime behavior is independently verified by the 21/21 Chrome/WASM probe. The board remains AI-reviewed technical design evidence, not independent human designer approval or pixel-diff certification.
 
 ## Product intent and boundary
 
@@ -74,4 +76,11 @@ The primitive renders a generic `div`, not a dialog. It does not create an acces
 - No `IsOpen`, `Modal`, `DismissOnEscape`, `BackdropOnly`, `DismissOnClick`, `Role`, `AriaLabel`, `FocusTrap`, or new positioning parameters.
 - No new global token or theme palette value.
 - No change to Dialog/Drawer modal lifecycle, Portal behavior or global z-index architecture.
-- No claim of native Windows/macOS contrast or spoken assistive technology based on source/build/browser emulation alone.
+- Targeted native Windows 11 High Contrast Black / Edge / NVDA evidence is retained separately in the issue evidence record. The saved NVDA transcript only supports Dialog name/description announcement from the earlier MessageBox trigger. No native focus-return claim, cross-screen-reader certification, macOS acceptance or blanket WCAG certification is made.
+
+## Implementation/evidence verification baseline (2026-12-06)
+
+- Exact-head GitHub Actions for the implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d`: **49/49 checks passed, 0 failures, 0 pending**. Includes Release build/tests/five-package validation, Chrome/Edge Server and WebAssembly, Firefox, WebKit, source/consumer compile, Component Lab, docs/Skills/token/evidence and package-boundary contracts. The latest documentation/handoff synchronization is a subsequent commit; its exact-head CI result is authoritative on PR #602.
+- Local Chrome + Blazor WebAssembly Debug: **21/21**; focused Overlay renderer **3/3**; source contract **6/6**; Docs contract **0 findings**; Skills contract **7 reviewed / 0 errors**; Markdown links validated across **317 files**.
+- Targeted native Windows 11 High Contrast Black / Edge / NVDA evidence is retained. The transcript predates the final Dialog launcher label and is limited to Dialog name/description announcement; current Escape/focus-return behavior is verified by the current browser probe. No cross-screen-reader or blanket WCAG certification is claimed.
+- Remaining acceptance: independent human review of Figma typography/visual parity (the source stack uses Segoe UI; Figma currently renders Inter) and maintainer acceptance/merge of PR #602. Keep Issue #458 open and Project #5 in Review until those gates are satisfied. Drawer semantics/focus/Escape remain separately tracked in #460.
