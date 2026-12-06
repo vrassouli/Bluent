@@ -1,6 +1,6 @@
 # Overlay — design and API contract (#458)
 
-**Status:** implementation and automated verification complete; implementation/evidence head hosted CI 49/49; Figma board updated to Roboto editor-preview fallback with delegated Fluent-aligned typography decision recorded; no separate human design sign-off gate; unreleased.
+**Status:** implementation and delegated Fluent-aligned design decision complete; final task head `2c5a873c62d647320eeb75044ef820d5c3d33657` passed 10/10 hosted workflows; PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac`; Issue #458 closed and Project #5 Done; unreleased.
 
 ## Design source
 
@@ -80,7 +80,7 @@ The primitive renders a generic `div`, not a dialog. It does not create an acces
 
 ## Implementation/evidence verification baseline (2026-12-06)
 
-- Exact-head GitHub Actions for the implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d`: **49/49 checks passed, 0 failures, 0 pending**. Includes Release build/tests/five-package validation, Chrome/Edge Server and WebAssembly, Firefox, WebKit, source/consumer compile, Component Lab, docs/Skills/token/evidence and package-boundary contracts. The latest documentation/handoff synchronization is a subsequent commit; its exact-head CI result is authoritative on PR #602.
+- Final exact-head GitHub Actions on `2c5a873c62d647320eeb75044ef820d5c3d33657`: **10/10 workflows passed, 0 failures, 0 pending**. Includes Release/five-package baseline, Compatibility Browsers, Component Lab, Interaction Source, Firefox, WebKit, token, Documentation, Skills and package-boundary checks.
 - Local Chrome + Blazor WebAssembly Debug: **21/21**; focused Overlay renderer **3/3**; source contract **6/6**; Docs contract **0 findings**; Skills contract **7 reviewed / 0 errors**; Markdown links validated across **317 files**.
 - Targeted native Windows 11 High Contrast Black / Edge / NVDA evidence is retained. The transcript predates the final Dialog launcher label and is limited to Dialog name/description announcement; current Escape/focus-return behavior is verified by the current browser probe. No cross-screen-reader or blanket WCAG certification is claimed.
-- Remaining workflow: maintainer acceptance and merge of PR `#602 into `bluent-v3`; keep Issue #458 open and Project #5 in Review until the PR is accepted/merged. The delegated design decision is recorded. Drawer semantics/focus/Escape remain separately tracked in #460.
+- Completed: PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac` from reviewed head `2c5a873c62d647320eeb75044ef820d5c3d33657`; Issue #458 is closed and Project #5 Status is Done. Delegated Fluent typography decision is recorded. Drawer semantics/focus/Escape remain separately tracked in #460.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06
 **Branch:** `v3/issue-458-overlay` → `bluent-v3`
-**Status:** implementation evidence is complete; its latest pre-typography implementation/evidence head hosted CI passed 49/49. This follow-up records the delegated Fluent typography decision, Figma-only preview fallback, and refreshed task documentation; confirm exact-head CI on PR #602 before merge. No separate human typography sign-off gate remains.
+**Status:** complete and integrated. PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac` from final task head `2c5a873c62d647320eeb75044ef820d5c3d33657`; Issue #458 closed and Project #5 Status Done. Final exact-head hosted CI: **10/10 workflows succeeded, 0 failures, 0 pending**.
 
 ## Actual browser evidence
 
@@ -41,7 +41,7 @@ The current 21/21 Chrome/WASM run includes the named Dialog semantics, Escape di
 - Figma board `210:155` / component set `209:170` is editable and visually reviewed. It includes Light/Dark × Standard/Reduced variants, owner-Dialog composition, exact source API/ownership inventory and five supplementary specimens: 320px, 768px, 1440px, RTL and forced-colors owner boundary. The five specimens are labelled schematic and are not pixel-scaled runtime captures. [Open Figma board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=210-155).
 - **Typography decision recorded:** Product runtime retains the Fluent `--fontFamilyBase` Segoe UI-first stack. Figma uses Roboto Regular/SemiBold on all Overlay text layers only as an editor-preview fallback because Segoe UI is unavailable in this file's font catalog. This does not change runtime typography; the delegated design decision treats product source as authoritative, with no separate human sign-off gate. Pixel-diff certification is not claimed. The Figma board has all 89 text layers set to Roboto Regular/SemiBold, and no Inter text remains. This is an editor-only preview substitution; source/runtime typography is unchanged.
 - Drawer accessibility/focus/Escape remains separate work in [#460](https://github.com/vrassouli/Bluent/issues/460); this is not an Overlay defect.
-- Implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d`: **49/49 hosted checks succeeded, 0 failures, 0 pending**. This supersedes the earlier run on `884ff106`. The subsequent documentation/handoff synchronization must also pass its exact-head checks before merge; use the latest check state on PR #602.
+- Final PR head `2c5a873c62d647320eeb75044ef820d5c3d33657`: **10/10 hosted workflows succeeded, 0 failures, 0 pending**. Squash merge commit: `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac`.
 - No merge, package publication, deployment, or change to v2.x/`Dev`/`main` was performed.
 
-Issue #458 remains **Open / Review**: implementation/evidence CI is green; current documentation/Figma typography follow-up exact-head CI and maintainer acceptance/merge must be confirmed before completion.
+Issue #458 is **Closed / Done**. PR #602 is squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac`. GitHub Project #5 Status is **Done**; no outstanding #458 acceptance gate remains.

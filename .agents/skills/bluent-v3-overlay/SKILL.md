@@ -38,12 +38,12 @@ Keep source, authored Sass, compiled `components.css`, and shipped `bluent.ui.co
 
 ## Final verification and acceptance checkpoint — 2026-12-06
 
-- Implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d` passed **49/49 hosted checks**, with zero failures and zero pending checks. Coverage includes Release/five-package validation, Chrome/Edge Server and WebAssembly, Firefox, WebKit, docs, Skills, source/consumer compile, evidence policy, token contract, Component Lab and package boundary. A subsequent documentation/handoff synchronization is on the same task branch; verify the latest exact-head CI on PR #602 before merging.
+- Final PR head `2c5a873c62d647320eeb75044ef820d5c3d33657` passed **10/10 hosted workflows**, zero failures and zero pending. Coverage includes Release/five-package validation, Compatibility Browsers, Component Lab, Interaction Source, Firefox, WebKit, docs, Skills, token contract and package boundary.
 - Local Chrome/WASM demo probe: **21/21**; focused Overlay renderer tests **3/3**; source contract **6/6**; Docs contract **0 findings**; Skills contract **7 files / 0 errors**; Markdown links **317 files checked**.
 - Figma board `210:155` / component set `209:170` includes Light/Dark × Standard/Reduced variants, Dialog owner compositions, exact API/ownership list, and editable 320/768/1440, RTL and forced-colors specimens. The five additional specimens are schematic, not pixel-scaled runtime captures.
 - Typography decision: Product runtime retains the Fluent `--fontFamilyBase` Segoe UI-first stack. Figma uses Roboto Regular/SemiBold on all Overlay text layers only as an editor-preview fallback because Segoe UI is unavailable in this file's font catalog. This does not change runtime typography; the delegated design decision treats product source as authoritative, with no separate human sign-off gate. Pixel-diff certification is not claimed.
 - Native Windows High Contrast Black / Edge / NVDA evidence is retained; the transcript is from an earlier MessageBox trigger and only supports the Dialog name/description announcement. The current final-launcher Escape/focus-return behavior is established by the current browser probe, not that transcript. Drawer semantics/focus/Escape remain tracked in #460.
-- PR #602 is open and unmerged, targeting `bluent-v3`; Issue #458 is Open and Project #5 remains Review. The design decision is delegated and recorded; only maintainer acceptance/merge remains before Done. Do not mark Done or merge before the PR is accepted.
+- PR #602 was squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac` from exact head `2c5a873c62d647320eeb75044ef820d5c3d33657`. Issue #458 is closed as completed and Project #5 Status is Done. Delegated technical review is recorded as COMMENT, not independent human APPROVE.
 
 ## Branch/release isolation
 
