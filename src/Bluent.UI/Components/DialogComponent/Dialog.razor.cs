@@ -114,14 +114,13 @@ public partial class Dialog
         await OnClose.InvokeAsync(_result);
     }
 
-    private void AnimationEndedHandler()
+    private Task AnimationEndedHandler()
     {
-        if (!_hiding) return;
-        // Preserve the legacy fire-and-forget dispatch in all non-opted-in
-        // v2 paths; the once-only notification is v3 opt-in.
-        if (string.IsNullOrWhiteSpace(AccessibleName))
-            InvokeAsync(() => OnClose.InvokeAsync(_result));
-        else
-            _ = InvokeAsync(NotifyClosedOnceAsync);
+        if (!_hiding) return Task.CompletedTask;
+
+        // The Razor stopPropagation modifier keeps nested content animations
+        // from reaching this handler. Complete the dialog only once even when
+        // its own fade and scale animations both finish.
+        return NotifyClosedOnceAsync();
     }
 }

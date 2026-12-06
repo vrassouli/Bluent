@@ -76,3 +76,6 @@ Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 on
 - Issue: [#456](https://github.com/vrassouli/Bluent/issues/456)
 - Tooltip is an inherited, non-interactive capability on BluentUiComponentBase, not a standalone Tooltip component. It retains Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance and DisplayTooltipArrow. For links/actions/interactive descendants, route to Popover.
 - Released 2.x consumers continue to use [the existing Tooltip reference](../../../docs/components/tooltip.md). The v3 task branch is unreleased and targets bluent-v3 only.
+
+
+**Dialog example:** #459 is **In progress** on 3/issue-459-dialog, targeting luent-v3. Use the [Dialog task Skill](../bluent-v3-dialog/SKILL.md), [canonical v3 reference](../../../docs/v3/components/dialog.md), [design/API contract](../../../docs/v3/design/DIALOG-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/DIALOG-API-ASSET-INVENTORY.md). Existing service signatures and size/action enums remain unchanged; #418 keyboard/ARIA behavior is explicit named-modal opt-in. The page-79 Penpot boards are DRAFT, browser and hosted CI evidence are pending, and released 2.x Dialog remains authoritative for current consumers.

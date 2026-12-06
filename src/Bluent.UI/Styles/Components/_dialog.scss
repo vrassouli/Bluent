@@ -1,4 +1,4 @@
-﻿.dialog-wrapper {
+.dialog-wrapper {
     position: fixed;
     inset: 0;
     z-index: calc(var(--zIndexDialog) + var(--dialog-stack-index));
@@ -12,9 +12,9 @@
 
 .bui-dialog {
     z-index: var(--zIndexDialog);
-    overflow: auto;
+    overflow: hidden;
     box-shadow: var(--shadow64);
-    inset: 0px;
+    inset: 16px;
     margin: auto;
     border: 1px solid var(--colorTransparentStroke);
     border-radius: var(--borderRadiusXLarge);
@@ -22,8 +22,9 @@
     position: fixed;
     height: fit-content;
     width: 600px;
-    max-width: calc(100vw - 20px);
-    max-height: 100vh;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
     box-sizing: border-box;
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
@@ -36,16 +37,27 @@
         animation-name: fade-out, scale-out-center;
     }
 
-    > .dialog-content {
+    // Keeps child animationend events from escaping into the dialog lifecycle handler.
+    > .bui-dialog-animation-boundary {
+        display: contents;
+        // Preserve the viewport constraint through this DOM event boundary.
+        // Dialog content inherits max-height from its direct parent.
+        max-height: inherit;
+    }
+
+    .dialog-content {
         display: flex;
         flex-direction: column;
-        overflow: auto;
+        overflow: hidden;
+        max-height: inherit;
+        min-height: 0;
         padding: 24px;
         gap: 8px;
         box-sizing: border-box;
 
         > .header {
             display: flex;
+            flex: 0 0 auto;
             align-items: center;
 
             > .title {
@@ -59,12 +71,13 @@
         }
 
         > .content {
-            flex: 1;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
             overflow-y: auto;
             min-height: 32px;
-            max-height: calc(100vh - 160px);
+            max-height: none;
+            overscroll-behavior: contain;
             padding: var(--strokeWidthThick);
             margin: calc(var(--strokeWidthThick)* -1);
             font-family: var(--fontFamilyBase);
@@ -76,21 +89,40 @@
 
         > .actions {
             display: flex;
+            flex: 0 0 auto;
+            flex-wrap: wrap;
             justify-content: end;
             margin-top: 8px;
             gap: 8px;
         }
     }
 
-    &.small{
+    &.small {
         width: 300px;
     }
 
-    &.large{
+    &.large {
         width: 900px;
     }
 
-    &.full-width{
-        width: unset;
+    &.full-width {
+        width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .bui-dialog {
+        max-width: calc(100vw - 32px);
+
+        .dialog-content {
+            padding: 20px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bui-dialog {
+        animation-duration: 1ms;
+        animation-delay: 0s;
     }
 }

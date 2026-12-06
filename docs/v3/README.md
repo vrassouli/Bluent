@@ -1,10 +1,12 @@
-# Bluent v3 — canonical documentation entry
+﻿# Bluent v3 — canonical documentation entry
 
 > **Work in progress.** This documentation describes the isolated `bluent-v3` program, not a released product. The supported 2.x packages and usage instructions remain under [current documentation](../README.md). Do **not** treat a draft design token, Penpot variant, or research demo as a supported v3 consumer API.
 
 - **Skeleton (#450, delegated technical review accepted; PR #588 merge-ready, unreleased):** [canonical v3 Skeleton record](components/skeleton.md), [approved design/API contract](design/SKELETON-DESIGN-AND-API-CONTRACT.md), and task [Skill](../../.agents/skills/bluent-v3-skeleton/SKILL.md). Local browser matrix 64/64; exact-head hosted GitHub Actions 13/13 successful on `b38bb6ee1408f895522e8892427c638402f1aa8b`, including Compatibility 32/32. Shared NumericField forced-colors QA probe is stabilized; product component source/API/CSS unchanged.
 
 - **ButtonGroup (#451, in progress; unreleased):** [canonical v3 ButtonGroup record](components/button-group.md), [design/API contract](design/BUTTONGROUP-DESIGN-AND-API-CONTRACT.md), and [task Skill](../../.agents/skills/bluent-v3-buttongroup/SKILL.md). The standalone Bluent ButtonGroup remains a visual/semantic composition wrapper; group-level selection/toolbar keyboard behavior is intentionally not added.
+
+- **Dialog (#459, in progress; unreleased):** [canonical v3 Dialog reference](components/dialog.md), [Fluent design/API contract](design/DIALOG-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/DIALOG-API-ASSET-INVENTORY.md), and [task Skill](../../.agents/skills/bluent-v3-dialog/SKILL.md). The service/enum API remains unchanged; #418 named-modal keyboard/focus/ARIA features remain explicitly opt-in. Actual Dialog/Overlay ownership remains in DialogContainer.
 
 ## What is established, and what is not
 

@@ -1,3 +1,4 @@
+using System.Reflection;
 using Bluent.UI.Components;
 using Bluent.UI.Components.DialogComponent;
 using Bluent.UI.Extensions;
@@ -398,5 +399,30 @@ public class DialogContainerTests
     private static int CountOccurrences(string value, string search)
     {
         return (value.Length - value.Replace(search, string.Empty).Length) / search.Length;
+    }
+    [Test]
+    public async Task ClosingDialogNotifiesOnlyOnceWhenBothAnimationsEnd()
+    {
+        var dialog = new Dialog();
+        typeof(Dialog).GetField("_hiding", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(dialog, true);
+
+        var closeCount = 0;
+        typeof(Dialog).GetField("<OnClose>k__BackingField", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(dialog, EventCallback.Factory.Create<dynamic?>(
+            this,
+            _ =>
+            {
+                closeCount++;
+                return Task.CompletedTask;
+            }));
+
+        var handler = typeof(Dialog).GetMethod(
+            "AnimationEndedHandler",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+
+        await (Task)handler.Invoke(dialog, null)!;
+        await (Task)handler.Invoke(dialog, null)!;
+
+        Assert.That(closeCount, Is.EqualTo(1), "The fade and scale animation events must complete the Dialog only once.");
     }
 }

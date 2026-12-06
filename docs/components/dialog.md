@@ -1,4 +1,4 @@
-# Dialog
+﻿# Dialog
 
 Dialogs present focused content or request a decision without navigating away from the current page. Dialogs opened while another dialog is active are stacked, so closing the newer dialog returns the user to the earlier context.
 
@@ -70,7 +70,7 @@ Dialogs use the packaged component and theme stylesheets. Size can be `Small`, `
 
 ## Accessibility and keyboard interaction
 
-The titled dialog content renders its title as an `h2` and uses buttons for close and action controls. Focus trapping, focus restoration, Escape-key closing, explicit dialog ARIA semantics, and hiding lower dialog layers from assistive technology are not currently verified; consuming applications should not assume those behaviors without runtime testing.
+The titled dialog content renders its title as an `h2` and uses buttons for close and action controls. The 2.x runtime record below (2026-07-25) does not establish focus trapping, focus restoration, Escape-key closing, explicit modal ARIA semantics, or hiding lower dialog layers from assistive technology; 2.x consumers should not assume those behaviors. Separate experimental opt-in keyboard/focus/ARIA work was added to the isolated, unreleased v3 branch through foundation #418 and is documented in the [v3 Dialog implementation record](../v3/components/dialog.md). Those v3-only options are not part of released 2.x packages.
 
 ## Hosting and render modes
 

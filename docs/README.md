@@ -1,4 +1,4 @@
-# Bluent Documentation
+﻿# Bluent Documentation
 
 This directory is the canonical home for Bluent product documentation.
 
@@ -13,6 +13,7 @@ The repository root README remains the short evaluation and installation entry p
 | Roadmap | [../ROADMAP.md](../ROADMAP.md) | Track outcome-based project phases |
 | Getting started | [`getting-started/`](getting-started/index.md) | Install, register, configure, and run Bluent in supported Blazor hosting models |
 | Packages | [`packages/`](packages/index.md) | Choose packages and understand dependencies and boundaries |
+| Bluent v3 development | [v3 canonical docs](v3/README.md) | Isolated, unreleased v3 design and implementation work; released 2.x consumer docs remain authoritative |
 | Components | [`components/`](components/README.md) | Use public components through a consistent reference format; see the maintained [coverage inventory](components/inventory.md) |
 | Consumer AI skill | [`../.agents/skills/bluent/`](../.agents/skills/bluent/SKILL.md) | Route coding agents from UI intent to canonical Bluent documentation without duplicating the API catalog |
 | Guides | [`guides/`](guides/theming-localization-rtl-and-assets.md) | Complete cross-component tasks such as forms, dialogs, theming, RTL, and localization |

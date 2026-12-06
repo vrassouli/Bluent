@@ -63,6 +63,7 @@
       <_ContentIncludedByDefault Remove="Pages\Components\DataPagers.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Diagrams.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\DialogComponents\SampleDialogContent.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\DialogComponents\DialogInitialFocusContent.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Dialogs.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\DrawerComponents\SampleContent.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Drawers.razor" />

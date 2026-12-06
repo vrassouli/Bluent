@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -444,3 +444,18 @@ Implementation evidence (2026-12-05): task branch `v3/issue-456-tooltip`; focuse
 | Demo/docs/design | Existing v2 reference and older Overlay showcase. | Adds `/components/overlays`, canonical v3 record, Figma design study, API inventory and task Skill. | v3 materials do not replace the existing 2.x consumer reference or imply package release. |
 
 **Design provenance:** [Figma Overlay #458 board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=210-155), existing working page `14:2`, board `210:155`, component set `209:170`. Light/Dark variables are separate collections due to the Starter file's one-mode-per-collection constraint. The board is an editable, visually inspected design study, not independent human sign-off or pixel-diff certification.
+
+## M46 — Dialog #459 (in progress; unreleased)
+
+| Surface | Existing behavior / compatibility | v3 task change / migration impact |
+|---|---|---|
+| Public API | `IDialogService` overloads, `DialogConfiguration`, `DialogConfigurator`, `DialogSize`, `DialogAction`, MessageBox enums and existing direct/inherited component parameters. | No signature, enum, or parameter changes. Preserve the existing `formToSumbit` configurator spelling. |
+| Composition | `DialogContainer` owns the stack and keeps modal Overlay as a sibling layer. | Preserve independent Dialog/Overlay ownership for both modal and non-modal contexts. |
+| Layout | Fixed dialog surface and existing component styles. | Safe viewport gutters and dynamic viewport max-height; body owns vertical scrolling while header/actions remain fixed; action row wraps; narrow viewports tighten inner padding. These are visual/layout behavior changes and require runtime regression against existing consumer content before acceptance. |
+| Motion/lifecycle | Root fade/scale animations may raise multiple `animationend` notifications; consumer child content can also animate. | Close notification is idempotent and a child animation boundary stops nested content events from completing the owning Dialog. `prefers-reduced-motion` shortens the transition while retaining lifecycle completion. |
+| Accessibility | Ordinary visual `Modal=true` does not silently mean named ARIA-modal keyboard trap. #418 introduces explicit experimental named-modal/focus APIs. | No change to legacy defaults. Showcase documents #418 accessible name/description, Escape/Tab behavior, initial focus and return focus only as opt-in. Native/spoken AT acceptance remains separate. |
+| Theme/RTL | Existing host theme and direction own token values and text flow. | Continue consuming host theme values; inherit RTL direction and use logical-end action intent. No global tokens or theme engine added. |
+| MessageBox | `MessageBoxDefaultContent` renders the message as `MarkupString`. | No content-model change. Document that untrusted HTML/message content must be sanitized or encoded by the consumer. |
+| Demo/docs/design/Skills | Existing 2.x component reference and shared showcase. | Add v3 component record, design/API contract, API/asset inventory, page-79 three-board Penpot proposal, expanded Showcase and task Skill. Existing 2.x docs remain release authority. |
+
+**Design provenance:** Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 79 `0a018e3b-8cb1-80f0-8009-0e3de20573c1`, anatomy board `0a018e3b-8cb1-80f0-8009-0e3e4524c39c`, size/stack board `0a018e3b-8cb1-80f0-8009-0e3e47a4d023`, responsive/accessibility board `0a018e3b-8cb1-80f0-8009-0e3e4cbe7745`. Boards remain DRAFT. No independent designer sign-off, pixel-diff certification, native Windows contrast-theme acceptance or spoken Narrator/NVDA/VoiceOver acceptance is claimed. Local Release build/test results are recorded in the task handoff; real browser and hosted exact-head CI remain pending.
