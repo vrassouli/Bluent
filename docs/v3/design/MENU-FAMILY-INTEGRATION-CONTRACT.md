@@ -38,7 +38,7 @@ Do not infer missing public members from the design proposal. Any API change mus
 
 ## 3. Shared interaction contract — target behavior
 
-The component-specific #462 source/API baseline and list interaction proposal are tracked in [MENULIST-DESIGN-AND-API-CONTRACT.md](MENULIST-DESIGN-AND-API-CONTRACT.md); the component-specific #517 item contract remains to be prepared. The following family-level target must be reconciled in those design/API reviews before either issue becomes implementation-ready.
+The component-specific #462 source/API baseline and list interaction proposal are tracked in [MENULIST-DESIGN-AND-API-CONTRACT.md](MENULIST-DESIGN-AND-API-CONTRACT.md), and the component-specific #517 item/link/submenu contract is tracked in [MENUITEM-DESIGN-AND-API-CONTRACT.md](MENUITEM-DESIGN-AND-API-CONTRACT.md). Both are DRAFT. The following family-level target must be reconciled in those design/API reviews before either issue becomes implementation-ready.
 
 ### Root Menu (#461)
 
