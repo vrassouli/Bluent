@@ -128,7 +128,7 @@
       "name": "#457 detached theme probe opens and exposes its real Bluent Switch",
       "pass": true,
       "details": {
-        "id": "f7f799a2d_surface",
+        "id": "f40ea6b59_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -144,7 +144,7 @@
       "name": "#457 native Switch is a descendant of the open detached Popover surface",
       "pass": true,
       "details": {
-        "id": "f7f799a2d_surface",
+        "id": "f40ea6b59_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -160,7 +160,7 @@
       "name": "#457 detached surface provides a stable Light-theme baseline",
       "pass": true,
       "details": {
-        "id": "f7f799a2d_surface",
+        "id": "f40ea6b59_surface",
         "checked": false,
         "mode": "light",
         "background": "rgb(255, 255, 255)",
@@ -177,7 +177,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f7f799a2d_surface",
+          "id": "f40ea6b59_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -189,7 +189,7 @@
           "inside": true
         },
         "after": {
-          "id": "f7f799a2d_surface",
+          "id": "f40ea6b59_surface",
           "checked": true,
           "mode": "dark",
           "background": "rgb(41, 41, 41)",
@@ -207,7 +207,7 @@
       "pass": true,
       "details": {
         "before": {
-          "id": "f7f799a2d_surface",
+          "id": "f40ea6b59_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -219,7 +219,7 @@
           "inside": true
         },
         "after": {
-          "id": "f7f799a2d_surface",
+          "id": "f40ea6b59_surface",
           "checked": false,
           "mode": "light",
           "background": "rgb(255, 255, 255)",
@@ -313,15 +313,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f2a3a520f_surface",
-        "surface": "f2a3a520f_surface"
+        "controls": "f6666c85f_surface",
+        "surface": "f6666c85f_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f2a3a520f_surface",
+        "id": "f6666c85f_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -336,9 +336,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f2a3a520f_surface",
+        "controls": "f6666c85f_surface",
         "controlsTargetIds": [
-          "f2a3a520f_surface"
+          "f6666c85f_surface"
         ]
       }
     },
@@ -375,8 +375,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f418510b6_surface",
-        "surfaceId": "f418510b6_surface",
+        "controls": "f62ce949_surface",
+        "surfaceId": "f62ce949_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -433,7 +433,15 @@
       }
     },
     {
+      "name": "named opt-in Popover trigger owns focus before Escape",
+      "pass": true
+    },
+    {
       "name": "named Popover Escape dismissal restores trigger focus",
+      "pass": true
+    },
+    {
+      "name": "live opt-in Popover trigger owns focus before Escape",
       "pass": true
     },
     {
@@ -441,7 +449,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f7b94e102_surface",
+          "surfaceId": "f59797164_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -449,7 +457,7 @@
         "ax": {
           "role": "group",
           "name": "Initial live Popover group",
-          "backendDOMNodeId": 458
+          "backendDOMNodeId": 459
         }
       }
     },
@@ -461,11 +469,15 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f7b94e102_surface",
+        "surfaceId": "f59797164_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
       }
+    },
+    {
+      "name": "live refreshed opt-in Popover trigger owns focus before Escape",
+      "pass": true
     },
     {
       "name": "Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",
@@ -473,7 +485,7 @@
       "details": {
         "role": "dialog",
         "name": "Updated Popover dialog",
-        "backendDOMNodeId": 458
+        "backendDOMNodeId": 459
       }
     },
     {
@@ -572,6 +584,10 @@
     },
     {
       "name": "explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",
+      "pass": true
+    },
+    {
+      "name": "closing disclosure updates the re-rendered trigger element by its stable ID",
       "pass": true
     },
     {

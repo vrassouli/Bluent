@@ -60,15 +60,25 @@ export class Popover {
     }
     private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
         const entry = this._managedTriggerAria.get(settings.triggerId);
-        if (!entry || this.getTrigger(settings) !== entry.trigger)
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        if (!entry || !trigger)
             return;
+
+        // Blazor Server may replace the trigger element while keeping the same
+        // component ID (for example during a render caused by focus or surface
+        // dismissal). The managed ARIA record must follow the current DOM node;
+        // otherwise Escape can hide the surface but leave aria-expanded=true on
+        // the replacement trigger because the previous reference is detached.
+        if (entry.trigger !== trigger)
+            entry.trigger = trigger;
+
         if (entry.expanded)
-            entry.trigger.setAttribute('aria-expanded', visible ? 'true' : 'false');
+            trigger.setAttribute('aria-expanded', visible ? 'true' : 'false');
         if (entry.controls) {
             if (visible || entry.persistentControls)
-                entry.trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
-            else if (entry.trigger.getAttribute('aria-controls') === settings.triggerId + '_surface')
-                entry.trigger.removeAttribute('aria-controls');
+                trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
+            else if (trigger.getAttribute('aria-controls') === settings.triggerId + '_surface')
+                trigger.removeAttribute('aria-controls');
         }
     }
 

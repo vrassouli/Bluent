@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f28d55874_surface",
-        "surface": "f28d55874_surface"
+        "controls": "f7f893db0_surface",
+        "surface": "f7f893db0_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f28d55874_surface",
+        "id": "f7f893db0_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f28d55874_surface",
+        "controls": "f7f893db0_surface",
         "controlsTargetIds": [
-          "f28d55874_surface"
+          "f7f893db0_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f3ad0b4dc_surface",
-        "surfaceId": "f3ad0b4dc_surface",
+        "controls": "f639d2b1_surface",
+        "surfaceId": "f639d2b1_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -204,7 +204,15 @@
       }
     },
     {
+      "name": "named opt-in Popover trigger owns focus before Escape",
+      "pass": true
+    },
+    {
       "name": "named Popover Escape dismissal restores trigger focus",
+      "pass": true
+    },
+    {
+      "name": "live opt-in Popover trigger owns focus before Escape",
       "pass": true
     },
     {
@@ -212,7 +220,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f62a41d02_surface",
+          "surfaceId": "f25cdb98f_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -220,7 +228,7 @@
         "ax": {
           "role": "group",
           "name": "Initial live Popover group",
-          "backendDOMNodeId": 117
+          "backendDOMNodeId": 118
         }
       }
     },
@@ -232,11 +240,15 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f62a41d02_surface",
+        "surfaceId": "f25cdb98f_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
       }
+    },
+    {
+      "name": "live refreshed opt-in Popover trigger owns focus before Escape",
+      "pass": true
     },
     {
       "name": "Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",
@@ -244,7 +256,7 @@
       "details": {
         "role": "dialog",
         "name": "Updated Popover dialog",
-        "backendDOMNodeId": 117
+        "backendDOMNodeId": 118
       }
     },
     {
@@ -343,6 +355,10 @@
     },
     {
       "name": "explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",
+      "pass": true
+    },
+    {
+      "name": "closing disclosure updates the re-rendered trigger element by its stable ID",
       "pass": true
     },
     {

@@ -502,6 +502,18 @@ try{
    result.optInRebindWhileClosing=closingPair.b.getAttribute('aria-expanded')==='false'&&
     closingPair.b.getAttribute('aria-controls')===closingId+'_surface'&&closingPair.s.classList.contains('show');
    instance.destroyPopover(closingId);
+   // Blazor can replace the trigger node during a Server render. Closing must
+   // update the current element resolved by ID, not a disconnected reference.
+   const rerenderId='v3_qa_trigger_replaced_while_open',rerenderPair=newPair(rerenderId,false),rerenderConfig=settings(rerenderId,true,false);
+   instance.setPopover(rerenderConfig);
+   instance.setDisclosureExpanded(rerenderConfig,true);
+   rerenderPair.s.classList.remove('hidden');rerenderPair.s.classList.add('show');
+   const rerenderReplacement=rerenderPair.b.cloneNode(true);
+   rerenderPair.b.replaceWith(rerenderReplacement);rerenderPair.b=rerenderReplacement;
+   instance.hideSurface(rerenderConfig,false);
+   result.disclosureAfterTriggerReplacement=rerenderPair.b.getAttribute('aria-expanded')==='false'&&
+    rerenderPair.b.getAttribute('aria-controls')===rerenderId+'_surface'&&!rerenderPair.s.classList.contains('show');
+   instance.destroyPopover(rerenderId);
    const modalSibling=document.createElement('button');modalSibling.textContent='outside opt-in popover';host.append(modalSibling);
    pair.s.classList.add('show');pair.s.classList.remove('hidden');
    instance._openSurfaces.push(config);
@@ -537,6 +549,7 @@ try{
   ["explicit opt-in collapsed ARIA preserves mounted controls",optinRuntime.optInClosed],
   ["explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",optinRuntime.optInRebindWhileOpen],
   ["explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",optinRuntime.optInRebindWhileClosed],
+  ["closing disclosure updates the re-rendered trigger element by its stable ID",optinRuntime.disclosureAfterTriggerReplacement],
   ["nested opt-in Popover leaves outside Escape to parent Modal",optinRuntime.optInEscapeOutside],
   ["nested opt-in Popover consumes own Escape and restores trigger focus",optinRuntime.optInEscapeInside],
   ["ordinary click trigger starts collapsed with no dangling controls",optinRuntime.regularInitial],

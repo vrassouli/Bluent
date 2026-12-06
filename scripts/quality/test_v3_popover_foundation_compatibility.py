@@ -76,7 +76,7 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("this._closingSurfaces.delete(settings.triggerId)", self.ts)
         self.assertIn("trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false')", self.ts)
         self.assertIn("if (entry.controls)", self.ts)
-        self.assertIn("entry.trigger.removeAttribute('aria-controls')", self.ts)
+        self.assertIn("trigger.removeAttribute('aria-controls')", self.ts)
         self.assertIn("trigger: Element; expanded: boolean; controls: boolean; persistentControls: boolean", self.ts)
 
     def test_non_opted_click_and_author_owned_aria_remain_separate(self):
