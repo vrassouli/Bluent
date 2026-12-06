@@ -379,6 +379,14 @@ export class Popover {
             surface = <HTMLElement>this.getSurface(settings);
         }
 
+        const directionTrigger = this.getTrigger(settings) as HTMLElement | null;
+        if (directionTrigger && surface.querySelector('[role="menu"]')) {
+            // Menu surfaces are detached from their trigger's DOM ancestry.
+            // Preserve the trigger's computed writing direction on the floating
+            // surface so logical start/end placement remains correct in RTL.
+            surface.dir = window.getComputedStyle(directionTrigger).direction;
+        }
+
         if (settings.sameWidth) {
             const trigger = this.getTrigger(settings);
 

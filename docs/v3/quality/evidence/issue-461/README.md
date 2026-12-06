@@ -1,6 +1,6 @@
 # Issue #461 — Menu root evidence ledger
 
-> Active implementation on `v3/issue-461-menu`; unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** pending a separate design-to-code parity review and green exact-head hosted PR checks.
+> Active implementation on `v3/issue-461-menu`; unreleased and not yet merged into `bluent-v3`. Project #5 Status remains **In progress** pending maintainer sign-off and green exact-head hosted PR checks.
 
 ## Ownership and scope
 
@@ -14,7 +14,7 @@
 - Issue: [#461](https://github.com/vrassouli/Bluent/issues/461).
 - Task branch: `v3/issue-461-menu`; based on `origin/bluent-v3` at `78473816`.
 - Draft PR: [#601](https://github.com/vrassouli/Bluent/pull/601), target `bluent-v3`.
-- Existing working file: [Bluent v3 working Figma file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `14:2`; boards [root anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-169), [root trigger/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305), [root states/placement/theme/RTL](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375). Figma fallback was used because the Penpot connection was unavailable. All three editable boards were updated and visually inspected for root-only scope; they remain **DRAFT · SOURCE REVIEW**. Roboto is a temporary canvas font only; runtime typography remains unchanged.
+- Existing working file: [Bluent v3 working Figma file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `14:2`; boards [root anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-169), [root trigger/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305), [root states/placement/theme/RTL](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375). Figma fallback was used because the Penpot connection was unavailable. All three editable boards were updated, visually inspected, and checked against the implemented root contract; their status is **DRAFT · ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING**. The RTL board now records that the detached Popover surface copies the trigger direction before logical placement. Roboto is a temporary canvas font only; runtime typography remains unchanged. This is engineering evidence, not independent designer approval or pixel-diff certification.
 - API/reference: [Menu v3 root reference](../../../components/menu.md) and [design/API contract](../../../design/MENU-DESIGN-AND-API-CONTRACT.md).
 
 ## Local automated validation
@@ -29,35 +29,44 @@
 | Public CLR inventory | PASS, **unchanged** | 140 fully-qualified public CLR types, 8 shared owned bases, 817 declared component properties; no public contract baseline change. |
 | Public source/family census | PASS | `scripts/quality/audit_v3_public_inventory.py --check`; 140 source candidates / 66 retrieval families. The Menu showcase retains usage evidence for the separately owned #526 MenuDivider and #527 MenuItemGroup without changing either component. |
 | Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
-| Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`. |
+| Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`; the compiled Popover assets include trigger-direction propagation for detached Menu surfaces. |
+| Dedicated Menu root browser probe | PASS, **38/38 per run** | `scripts/quality/probe_v3_menu_runtime.mjs`; Chrome WASM and Chrome published InteractiveServer, each with a fresh headless browser profile. |
 | v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |
 | Markdown links | PASS | 316 Markdown files checked. |
 | v3 Skills contract | PASS, 0 errors | 7 reviewed files. |
 | Git whitespace validation | PASS | `git diff --check`. |
 
-## Real-browser validation — Chrome / InteractiveServer
+## Real-browser validation — Chrome / WebAssembly and InteractiveServer
 
-Validated against the dedicated `/compatibility/menus-server` route, which renders the shared showcase under a live Blazor InteractiveServer circuit. The ordinary `/components/menus` SSR route is not counted as an interactive browser test.
+The dedicated probe starts a fresh local host and an isolated real Chrome process through CDP. WebAssembly runs in Debug with its correct `/` base path; Release is intentionally based at `/Bluent/` for the published site and is not launched from the domain root. InteractiveServer waits for the live circuit-ready marker before interaction. This avoids counting static SSR as an interactive pass.
 
 | Scenario | Result | Evidence |
 | --- | --- | --- |
-| Root disclosure via pointer | PASS | Click on `File actions` opens exactly one `role=menu` node named `File commands`. |
-| Managed trigger entry via keyboard | PASS | Enter, Space, ArrowDown and ArrowUp each open the focused root trigger's menu. |
+| Managed trigger and pointer opening | PASS | Real pointer input opens the detached surface and updates `aria-expanded`; exactly one semantic `role=menu` is exposed. |
+| Root keyboard entry | PASS | Real CDP keydown/up for Enter, Space, ArrowDown and ArrowUp; ArrowUp focuses the last enabled item and the other entry keys focus the first. |
+| Focus lifecycle | PASS | Escape closes and restores trigger focus; Tab exits without trapping focus; outside pointer closes the root surface. |
 | Accessible name — explicit label | PASS | `aria-label="File commands"` is exposed as the accessible name of the one semantic menu node. |
-| Accessible name — labelled by | PASS | `aria-labelledby="custom-menu-label"` produces the menu name `Account commands`; the icon-only trigger separately has `aria-label="Account options"`. |
-| Root Escape dismissal | PASS | Escape closes the root surface; subsequent keyboard entry reopens it. |
-| Root Tab exit | PASS | Tab closes the open root menu without a focus trap. |
-| RTL root disclosure | PASS | Persian RTL trigger opens a single named menu surface, with its caller-provided Persian accessible name. |
-| Root placement | PASS | BottomStart, TopEnd (above its trigger) and RightStart (to the right of its trigger) were checked from live browser bounds. |
+| Accessible name — labelled by | PASS | `aria-labelledby="custom-menu-label"` produces the menu name `Account commands`; the account icon trigger has its separate accessible name. |
+| Accessible name — fallback | PASS | With neither caller naming attribute, the MenuList has `aria-label="Menu"`. |
+| Root placement | PASS | BottomStart, TopEnd and RightStart are verified against trigger/surface bounds and the resolved placement class. |
+| RTL root placement | PASS | Persian RTL Menu surface inherits the trigger's computed `dir=rtl`; BottomStart aligns the floating surface to the trigger's logical start edge. |
+| Light / Dark | PASS | Computed Menu surface backgrounds/foregrounds differ as expected while the single named menu remains visible. |
+| Forced-colors browser emulation | PASS | `forced-colors: active` is emulated in Chrome; the open root surface remains visible with one semantic menu role and system color values. This is not a native Windows Contrast Themes test. |
+| JavaScript / application resource diagnostics | PASS | No JS exceptions or failed app resource requests; the optional Debug hot-reload settings 404 is recorded separately as development tooling only. |
+
+Both local runs passed **38/38 assertions**:
+
+- WebAssembly / Chrome: `local-runtime/wasm-chrome/menu-wasm-chrome.json` and screenshots in `local-runtime/wasm-chrome/`.
+- InteractiveServer / Chrome: `local-runtime/server-chrome/menu-server-chrome.json` and screenshots in `local-runtime/server-chrome/`.
+
+The local MacBook3 host did not have Edge installed. The new GitHub Actions workflow `.github/workflows/v3-menu-runtime-contract.yml` runs the same dedicated probe across Chrome/Edge × WebAssembly/Server; hosted results are still pending for the current unpushed changes.
 
 ## Remaining evidence before Review/Done
 
-- Edge was not installed on MacBook3; repeat the browser matrix in Edge on a capable host.
-- The local WebAssembly host displayed a Blazor error overlay with service-worker/asset 404s; no WebAssembly pass is claimed. Repeat on a correctly based/deployed host.
-- Capture root-menu placement bounds across BottomStart/TopEnd/RightStart, Light/Dark comparison and browser-emulated forced-colors checks. These are not claimed as browser-validated by this run.
-- The Figma boards remain DRAFT. Obtain a separate design-to-code parity review and record it before moving the issue to Review. The canvas font substitute is not typography-parity evidence.
-- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and native UI Automation remain unverified; browser DOM/CSS tests are not substitutes.
-- Exact-head hosted GitHub Actions must complete successfully on the corrected scope commit before this PR can leave Draft.
+- Exact-head GitHub Actions, including the dedicated Chrome/Edge × WebAssembly/Server matrix, must complete successfully before the PR leaves Draft.
+- The Figma boards are still deliberately DRAFT. They are updated to **ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING**; a human maintainer/designer must record the separate acceptance decision. The Figma canvas font remains a temporary Roboto substitute because Segoe UI is absent from the connected font catalog; the runtime font is unchanged and no typography pixel-diff is claimed.
+- Browser-emulated forced-colors is covered. Native Windows Contrast Themes, native OS UI Automation, and spoken Narrator/NVDA/VoiceOver verification remain unavailable in this run and are not claimed.
+- No Edge executable was installed on the local MacBook3; the new hosted workflow is responsible for that half of the browser matrix.
 
 ## Acceptance boundary
 

@@ -80,7 +80,7 @@ Once focus enters the menu, item-level navigation, nested submenu behavior, chec
 
 - `Placement` uses the existing Popover placement enum; this issue does not add placement aliases or a new direction/size API.
 - The floating surface continues to use the current Popover theme/portal scope propagation; Menu introduces no new global design tokens or parallel theme service.
-- RTL is supported through the existing logical Popover `Placement` values (for example `BottomStart`), and the root demo includes Persian RTL usage.
+- RTL is supported through the existing logical Popover `Placement` values (for example `BottomStart`), and the root demo includes Persian RTL usage. Because the Popover surface is detached from its trigger, the shared Popover runtime copies the trigger's computed `direction` to the Menu surface before positioning so logical start/end alignment is preserved.
 - Viewport collision handling, clipping/overflow and responsive surface dimensions are owned by the shared Popover/portal and MenuList layers. Menu adds no second positioning implementation.
 - There is no Menu-specific `Size`, `Appearance`, `Density` or animation parameter in this issue.
 

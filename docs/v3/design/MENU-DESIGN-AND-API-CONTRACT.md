@@ -12,7 +12,7 @@
 - Board 2: [Keyboard, focus and root disclosure](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-305) (`213:305`).
 - Board 3: [Root states, placement, themes, responsive and RTL](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=213-375) (`213:375`).
 
-Roboto is a temporary Figma canvas font because Segoe UI is absent from the connected font catalog. This does not change the Bluent runtime Segoe UI font stack or decide typography parity. All boards are editable and linked from [Issue #461](https://github.com/vrassouli/Bluent/issues/461).
+Roboto is a temporary Figma canvas font because Segoe UI is absent from the connected font catalog. This does not change the Bluent runtime Segoe UI font stack or decide typography parity. All boards are editable and linked from [Issue #461](https://github.com/vrassouli/Bluent/issues/461). They remain DRAFT with the status ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING; this records engineering checks, not independent human approval or pixel-diff certification.
 
 ## Scope boundary from the v3 public component inventory
 
@@ -54,7 +54,7 @@ Root trigger Enter/Space, ArrowDown and ArrowUp open the surface through the sha
 
 ### Placement, themes and RTL
 
-Use existing `Placement` values and portal theme-scope propagation. RTL callers use logical placements such as `BottomStart`. No new Menu size/density/appearance/animation or theme token is invented. Responsive collision/positioning remains in the Popover layer; child list overflow belongs to #462.
+Use existing `Placement` values and portal theme-scope propagation. RTL callers use logical placements such as `BottomStart`. Since the Popover surface is detached from the trigger subtree, shared Popover `showSurface` copies the trigger's computed direction to Menu surfaces before placement; this preserves logical start/end alignment for RTL. No new Menu size/density/appearance/animation or theme token is invented. Responsive collision/positioning remains in the Popover layer; child list overflow belongs to #462.
 
 ## External reference crosswalk
 
@@ -71,7 +71,7 @@ Use existing `Placement` values and portal theme-scope propagation. RTL callers 
 | Accessible trigger | Managed Bluent Button disclosure state | Browser snapshot for `aria-haspopup`, live `aria-expanded`, `aria-controls`; custom-trigger note. |
 | Surface naming | The existing `MenuList` is the single `role=menu` node; Menu routes label/labelledby or fallback `Menu` to it. | Browser AX snapshot verifies one menu role with the expected name. |
 | Keyboard lifecycle | Shared Popover trigger key handler | Root Enter/Space/ArrowDown/ArrowUp, Escape restore, Tab exit. |
-| Placement/RTL | Existing logical `Placement` values and portal scope | Browser LTR/RTL placement bounds across available placements. |
+| Placement/RTL | Existing logical `Placement` values and portal scope | Browser LTR/RTL placement bounds; RTL asserts that the detached surface inherits the trigger direction and BottomStart aligns to the logical start edge. Local Chrome WASM and InteractiveServer probes: 35/35 each. |
 | Visual states | Closed/open/hover/focus/placement variants | Figma review and browser Light/Dark/forced-colors snapshots. Child item states remain #462/#517. |
 
 Do not promote the boards to approved states solely because source or screenshots exist. A visual parity/approval decision requires its own recorded review and evidence.

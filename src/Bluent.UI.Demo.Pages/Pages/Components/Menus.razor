@@ -54,6 +54,19 @@
             </Menu>
         </section>
 
+        <h3 class="mt-8">Accessible name fallback</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <Menu>
+                <Trigger>
+                    <Button Text="More actions" Icon="@FluentIcons.MoreHorizontal" />
+                </Trigger>
+                <Items>
+                    <MenuItem Title="Refresh" OnClick="@(() => RecordAction("Refresh"))" />
+                </Items>
+            </Menu>
+            <p class="mb-0">When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.</p>
+        </section>
+
         <h3 class="mt-8">Custom trigger and accessible naming</h3>
         <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
             <span id="custom-menu-label">Account commands</span>
