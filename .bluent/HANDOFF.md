@@ -1,3 +1,12 @@
+## 2026-12-06 Overlay #458 — task-branch implementation checkpoint
+
+- Branch `v3/issue-458-overlay` → `bluent-v3`; Project #5 is **Review**; PR #602 is open and unmerged. The user authorized #458 specifically; the wider post-first-18 queue remains paused.
+- Overlay API remains `ChildContent` + `OnClick` plus inherited base/Tooltip members. Theme scrim now consumes `--colorBackgroundOverlay` (Light .4 / Dark .5); viewport/z-index/fade/reduced-motion invariants remain.
+- `/components/overlays` demonstrates root click bubbling, child-owned stop-propagation and Dialog sibling composition. Dialog supports opt-in accessible naming, Escape and focus return; current Drawer parity gaps are tracked separately in #460.
+- Figma board `210:155` / set `209:170` now contains editable 320/768/1440 viewport, RTL and forced-colors specimens plus exact inherited API inventory. Extra specimens are schematic. Typography decision: Roboto is a Figma-only preview fallback; product retains the Segoe UI-first `--fontFamilyBase` stack. Delegated Fluent-aligned decision recorded; no separate human sign-off gate.
+- Local gates: Bluent.UI and Demo.Pages Release builds 0/0; focused renderer 3/3; source contract 6/6; docs/Skills checks clean. Real Chrome WASM 21/21, no runtime exceptions. Native HC/NVDA evidence is scoped in the evidence README; the saved transcript is from the earlier MessageBox trigger. Evidence README/report/PNG in `docs/v3/quality/evidence/issue-458/`.
+- Current browser probe verifies named Dialog ARIA semantics, Escape and focus restoration (21/21). Targeted native HC screenshot and prior NVDA name/description announcement are recorded; do not claim native focus restoration for the current trigger. Implementation/evidence head `029d4fdc6524972a1c929f9c4e2c22036620078d` passed hosted CI **49/49**, zero failures/pending. This docs/handoff and Figma typography synchronization needs exact-head CI confirmed on PR #602. Drawer semantics/focus/Escape remain in #460; maintainer acceptance/merge remains open. No merge or stable/v2.x/package/deployment changes.
+
 ## 2026-12-03 ProgressBar #449 — AI design acceptance and review handoff
 
 - Issue #449 is complete on `v3/issue-449-progressbar`; PR [#587](https://github.com/vrassouli/Bluent/pull/587) targets `bluent-v3` and remains open/unmerged. Project #5 Status is Review, not Done.

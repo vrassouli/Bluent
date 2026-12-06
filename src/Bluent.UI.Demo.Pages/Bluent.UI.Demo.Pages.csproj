@@ -66,6 +66,7 @@
       <AdditionalFiles Include="Pages\Components\Menus.razor" />
       <AdditionalFiles Include="Pages\Components\MessageBars.razor" />
       <AdditionalFiles Include="Pages\Components\PopoverComponents\ContentSwitch.razor" />
+      <AdditionalFiles Include="Pages\Components\Overlays.razor" />
       <AdditionalFiles Include="Pages\Components\Popovers.razor" />
       <AdditionalFiles Include="Pages\Components\ProgressBars.razor" />
       <AdditionalFiles Include="Pages\Components\Radios.razor" />
