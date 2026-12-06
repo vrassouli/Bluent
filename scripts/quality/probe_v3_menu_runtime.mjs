@@ -52,14 +52,17 @@ const check = (name, pass, observed = undefined) => {
 const poll = async (fn, description, timeout = 30000) => {
   const until = Date.now() + timeout;
   let last;
+  let lastValue;
   while (Date.now() < until) {
     try {
       const value = await fn();
+      lastValue = value;
       if (value) return value;
     } catch (error) { last = error; }
     await sleep(200);
   }
-  throw new Error(`Timeout: ${description}${last ? ` (${last.message})` : ''}`);
+  const observed = lastValue === undefined ? '' : `; last observed=${JSON.stringify(lastValue)}`;
+  throw new Error(`Timeout: ${description}${last ? ` (${last.message})` : ''}${observed}`);
 };
 const freePort = async () => new Promise((resolvePort, reject) => {
   const server = createServer();
@@ -200,6 +203,8 @@ const state = String.raw`(() => {
     menuRole:menu?.getAttribute('role') ?? null, menuLabel:menu?.getAttribute('aria-label') ?? null,
     menuLabelledBy:menu?.getAttribute('aria-labelledby') ?? null, menuNameText:menu?.textContent?.trim() ?? '',
     triggerFocused:!!trigger && active === trigger, activeInside:!!menu && menu.contains(active),
+    activeId:active?.id ?? null, activeTag:active?.tagName ?? null, activeConnected:active?.isConnected ?? false,
+    activeTabIndex:active instanceof HTMLElement ? active.tabIndex : null,
     activeText:active?.textContent?.trim() ?? '', items:items.map(x=>({text:x.textContent?.trim() ?? '',tabIndex:x.getAttribute('tabindex')})),
     triggerBounds:rect(trigger), surfaceBounds:rect(surface), menuBounds:rect(menu),
     rtlDirection:menu ? getComputedStyle(menu).direction : null
