@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f7f893db0_surface",
-        "surface": "f7f893db0_surface"
+        "controls": "f20980ea8_surface",
+        "surface": "f20980ea8_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f7f893db0_surface",
+        "id": "f20980ea8_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f7f893db0_surface",
+        "controls": "f20980ea8_surface",
         "controlsTargetIds": [
-          "f7f893db0_surface"
+          "f20980ea8_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f639d2b1_surface",
-        "surfaceId": "f639d2b1_surface",
+        "controls": "f366f2799_surface",
+        "surfaceId": "f366f2799_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -212,6 +212,10 @@
       "pass": true
     },
     {
+      "name": "live-named Popover trigger is connected, enabled, and focused before Enter",
+      "pass": true
+    },
+    {
       "name": "live opt-in Popover trigger owns focus before Escape",
       "pass": true
     },
@@ -220,7 +224,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f25cdb98f_surface",
+          "surfaceId": "f185e979_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -240,11 +244,15 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f25cdb98f_surface",
+        "surfaceId": "f185e979_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
       }
+    },
+    {
+      "name": "live-named Popover trigger is connected, enabled, and focused before reopened Enter",
+      "pass": true
     },
     {
       "name": "live refreshed opt-in Popover trigger owns focus before Escape",

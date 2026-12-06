@@ -338,7 +338,13 @@ try{
  // Open live-named Popover via real keyboard Enter, verify Accessibility.getFullAXTree
  // resolves aria-labelledby on {TriggerId}_surface, switch SurfaceRole/SurfaceAriaLabelledBy
  // live, reopen via keyboard Enter, verify updated full AX tree role/name, then Escape.
- await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
+ const liveEnterFocusReady=await until(async()=>{
+  const focused=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b||!b.isConnected||b.disabled)return false;const r=b.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(b).visibility==='hidden')return false;b.focus({preventScroll:true});return document.activeElement===b;})()");
+  if(!focused)return false;
+  await wait(100);
+  return await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');return !!(b&&b.isConnected&&!b.disabled&&document.activeElement===b);})()");
+ },"live-named Popover trigger retains focus before Enter",10000);
+ result("live-named Popover trigger is connected, enabled, and focused before Enter",liveEnterFocusReady);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveSurfaceInitialOpen=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!b||!s||!s.classList.contains('show')||b.getAttribute('aria-expanded')!=='true')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live-named Popover opens via keyboard Enter",14000);
@@ -359,7 +365,13 @@ try{
    liveSurfaceRefreshed.surfaceId===liveSurfaceInitialOpen.surfaceId&&
    liveSurfaceRefreshed.role==='dialog'&&liveSurfaceRefreshed.labelledBy==='popover-live-updated-name'&&
    liveSurfaceRefreshed.modal===null,liveSurfaceRefreshed);
- await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
+ const liveReopenFocusReady=await until(async()=>{
+  const focused=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b||!b.isConnected||b.disabled)return false;const r=b.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(b).visibility==='hidden')return false;b.focus({preventScroll:true});return document.activeElement===b;})()");
+  if(!focused)return false;
+  await wait(100);
+  return await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');return !!(b&&b.isConnected&&!b.disabled&&document.activeElement===b);})()");
+ },"live-named Popover trigger retains focus before reopened Enter",10000);
+ result("live-named Popover trigger is connected, enabled, and focused before reopened Enter",liveReopenFocusReady);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveReopened=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&s.classList.contains('show')&&b.getAttribute('aria-expanded')==='true');})()"),"live-refreshed Popover reopens via keyboard Enter",14000);

@@ -31,9 +31,9 @@
 | Popover JS bundle/source contract | PASS | Source, generated ESM/global bundles, maps and shipped assets match. |
 | Popover JS regression suite | PASS, **26/26** | `scripts/quality/test_v3_popover_js_bundle.py`; the compiled Popover assets include trigger-direction propagation for detached Menu surfaces. |
 | Dedicated Menu root browser probe | PASS, **40/40 per run** | `scripts/quality/probe_v3_menu_runtime.mjs`; Chrome WASM and Chrome published InteractiveServer, each with a fresh headless browser profile. |
-| Generic Popover runtime regression probe | PASS, **87/87 Server; 118/118 WASM** | Real Chrome on MacBook3, covering Popover keyboard/ARIA, detached surface lifecycle, live accessible-name refresh, nested surface stack, positioning, reduced motion, theme propagation and async Calendar callbacks. This is shared-infrastructure evidence, not MenuList/MenuItem acceptance. |
+| Generic Popover runtime regression probe | PASS, **89/89 Server; 120/120 WASM** | Real Chrome on MacBook3, covering Popover keyboard/ARIA, detached surface lifecycle, live accessible-name refresh, nested surface stack, positioning, reduced motion, theme propagation and async Calendar callbacks. This is shared-infrastructure evidence, not MenuList/MenuItem acceptance. |
 | v3 docs contract | PASS, 0 findings | `scripts/quality/check_v3_docs_contract.py`. |
-| Markdown links | PASS | 318 Markdown files checked. |
+| Markdown links | PASS | 319 Markdown files checked. |
 | v3 Skills contract | PASS, 0 errors | 7 reviewed files. |
 | Git whitespace validation | PASS | `git diff --check`. |
 
@@ -80,11 +80,11 @@ Do not claim MenuList/MenuItem keyboard, item selection, deep submenu, checkbox/
 
 The separate generic Popover runtime fixture now passes in full on MacBook3 / real Chrome:
 
-- InteractiveServer: **87/87 PASS** — `local-runtime/popover-server-chrome/popover-chrome.json` plus screenshots in the same folder.
-- WebAssembly: **118/118 PASS** — `local-runtime/popover-wasm-chrome/popover-chrome.json` plus screenshots in the same folder.
+- InteractiveServer: **89/89 PASS** — `local-runtime/popover-server-chrome/popover-chrome.json` plus screenshots in the same folder.
+- WebAssembly: **120/120 PASS** — `local-runtime/popover-wasm-chrome/popover-chrome.json` plus screenshots in the same folder.
 
 All nine new Popover PNG captures passed the repository's fail-closed PNG integrity inspector: valid CRC/chunks, nonblank decoded pixel data and **756×413** dimensions. This is file-integrity evidence only, not a visual-parity or design-approval claim.
 
-The harness fixes include browser-valid `keyDown` + `keyUp` for Enter, rechecking the #457 theme-probe hit target after hover layout settles, waiting for the asynchronous Blazor theme update before issuing the next key, and explicitly focusing the owning opt-in trigger before each Escape assertion (the shared Popover intentionally lets unrelated Escape events reach a parent Modal). A product fix was also required and is now covered by a live Chromium regression: `setDisclosureExpanded` resolves the current trigger by its stable component ID and updates its managed ARIA record when Blazor replaces the DOM trigger during a Server render. Without that fix, the surface could close and restore focus while the replacement trigger retained stale `aria-expanded=true`. The new synthetic trigger-replacement test passes in both renderers.
+The harness fixes include browser-valid `keyDown` + `keyUp` for Enter, rechecking the #457 theme-probe hit target after hover layout settles, waiting for the asynchronous Blazor theme update before issuing the next key, and explicitly focusing the owning opt-in trigger before each Escape assertion (the shared Popover intentionally lets unrelated Escape events reach a parent Modal). The Windows CI harness also waits for the live-named trigger to remain connected, enabled, and focused across the Server render before dispatching Enter; the previous one-shot focus call could race a replacement render. A product fix was also required and is now covered by a live Chromium regression: `setDisclosureExpanded` resolves the current trigger by its stable component ID and updates its managed ARIA record when Blazor replaces the DOM trigger during a Server render. Without that fix, the surface could close and restore focus while the replacement trigger retained stale `aria-expanded=true`. The new synthetic trigger-replacement test passes in both renderers.
 
-These runs cover shared Popover mechanics and the existing #457 WASM scenarios; they do not represent Edge, native Windows contrast, or spoken screen-reader approval, and they are not MenuList/MenuItem acceptance under #462/#517. The Menu root probe remains 40/40 for both renderers, the Button managed-menu probe remains 52/52 for both renderers. The exact-head hosted CI for the trigger-replacement fix is being rerun.
+These runs cover shared Popover mechanics and the existing #457 WASM scenarios; they do not represent Edge, native Windows contrast, or spoken screen-reader approval, and they are not MenuList/MenuItem acceptance under #462/#517. The Menu root probe remains 40/40 for both renderers, the Button managed-menu probe remains 52/52 for both renderers. The exact-head hosted CI for the trigger-replacement and stable-focus regression guards is being rerun.
