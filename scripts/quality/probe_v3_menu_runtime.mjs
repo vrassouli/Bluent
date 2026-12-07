@@ -315,7 +315,9 @@ try {
   const triggerId = await cdp.evaluate(`(() => [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'File actions')?.id ?? null)()`);
   if (!triggerId) throw new Error('File actions managed Button trigger has no stable DOM id.');
   triggerSel = `#${triggerId.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`)}`;
-  let s = await currentState();
+  let s = await waitState(value => value.triggerFound && value.hasPopup === 'menu' &&
+    value.expanded === 'false' && !!value.controls,
+    'Popover registers the managed trigger collapsed disclosure state');
   check('default managed trigger exposes its menu disclosure relationship', s.triggerFound && s.hasPopup === 'menu' && s.expanded === 'false' && !!s.controls, s);
   await cdp.click('button[aria-haspopup="menu"]');
   s = await waitState(visible, 'pointer opens File menu');
