@@ -36,6 +36,7 @@
 ```bash
 npm run build --prefix src/Bluent.UI.Scripts
 npm run build:scss --prefix src/Bluent.UI
+dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Debug --no-restore -warnaserror  # regenerate published minified CSS through BundlerMinifier
 python3 scripts/quality/check_v3_popover_js_bundle.py
 python3 scripts/quality/test_v3_popover_js_bundle.py
 python3 scripts/quality/test_v3_popover_foundation_compatibility.py
@@ -59,7 +60,7 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node 
 BLUENT_MENULIST_SCREENSHOT_DIR=docs/v3/quality/evidence/issue-462/screenshots CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
 ```
 
-The focused Button probe validates the managed dropdown in Chrome Production InteractiveServer/WebAssembly (76 checks per renderer), including disabled focus/non-activation, Persian/NFC typeahead, repeat cycling, the 700ms buffer reset, live child insert/reorder/remove, nested submenu handoff, RTL keys and focus-visible states. The independent consumer probe `scripts/quality/probe_v3_menulist_consumers.mjs` runs the real Menu, Toolbar, TabList Overflow, DockContainer and DrawingCanvas compositions in both render modes; local Chrome passed 22/22 per renderer. It is included in `.github/workflows/v3-menu-runtime-contract.yml` for the Chrome/Edge × WASM/Server matrix. Edge is not installed on the MacBook3 host and awaits exact-head hosted CI. Native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
+The focused Button probe validates the managed dropdown in Chrome Production InteractiveServer/WebAssembly (76 checks per renderer), including disabled focus/non-activation, Persian/NFC typeahead, repeat cycling, the 700ms buffer reset, live child insert/reorder/remove, nested submenu handoff, RTL keys and focus-visible states. The independent consumer probe `scripts/quality/probe_v3_menulist_consumers.mjs` runs the real Menu, Toolbar, TabList Overflow, DockContainer and DrawingCanvas compositions in both render modes; local Chrome passed 24/24 per renderer after waiting for all six Overflow children and exercising the ResizeObserver recalculation. The published-host Button/MenuList probe passed 152/152 (76 per renderer), including the 2px focus-visible ring in default/dark/forced-colors modes; regenerate `bluent.ui.components.min.css` by building Bluent.UI after Sass because `build:scss` alone does not minify the published asset. It is included in `.github/workflows/v3-menu-runtime-contract.yml` for the Chrome/Edge × WASM/Server matrix. Edge is not installed on the MacBook3 host and awaits exact-head hosted CI. Native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
 
 ## Workflow and release isolation
 

@@ -139,8 +139,9 @@ The task branch was rebased onto the latest `bluent-v3` integration head. The fo
 | Independent MenuList consumers (including post-registration ResizeObserver recalculation) | Chrome InteractiveServer | **24/24** |
 | Shared Popover runtime contract | Chrome WebAssembly | **122/122** |
 | Shared Popover runtime contract | Chrome InteractiveServer | **91/91** |
+| Published Button/MenuList focus and managed-dropdown compatibility | Chrome WASM + InteractiveServer | **152/152** (76/76 per renderer) |
 
-The full warning-as-error Release solution build completed with **0 warnings / 0 errors**. TypeScript/webpack ESM and global bundles and Sass/CSS were rebuilt from source; shipped JS/CSS parity checks passed. Documentation contract reported 0 findings; Skills contract reviewed 7 files with 0 errors; Markdown links were checked across 332 files; public API inventory and `git diff --check` passed.
+The full warning-as-error Release solution build completed with **0 warnings / 0 errors**. TypeScript/webpack ESM and global bundles and Sass/CSS were rebuilt from source; shipped JS/CSS parity checks passed. The published-host Button/MenuList browser probe passed **152/152** (76 per renderer), covering managed dropdown keyboard behavior and the 2px focus-visible ring in the default theme, dark theme and browser-emulated Forced Colors. This caught a stale generated asset: `_menu-list.scss` and `Styles/Components/components.css` had the correct rule, but `wwwroot/bluent.ui.components.min.css` did not. The published minified file was regenerated through the official build pipeline; it now contains the 2px outline, 2px offset and forced-colors `Highlight` override. Documentation contract reported 0 findings; Skills contract reviewed 7 files with 0 errors; Markdown links were checked across 332 files; public API inventory and `git diff --check` passed.
 
 ### New browser evidence
 
@@ -148,7 +149,7 @@ The full warning-as-error Release solution build completed with **0 warnings / 0
 - `wasm-chrome/` and `server-chrome/`: fresh root Menu runtime JSON and Light/Dark/RTL/browser-emulated Forced Colors screenshots (40 assertions per renderer).
 - `popover-runtime/`: full shared Popover runtime JSON and screenshots, including the zero-transition reduced-motion Escape case. The test now pairs the surface to its registered trigger using the runtime identity (`surfaceId = triggerId + "_surface"`), verifies any authored `aria-controls` agrees when present, and verifies focus returns to that exact trigger rather than independently selecting elements by text. Generic Popover keeps trigger disclosure state opt-in, so the probe accepts absent `aria-controls` / `aria-expanded` when the component does not own those attributes.
 
-Local browser results are Chrome-only on macOS. Exact-head hosted Windows CI remains required for Chrome and Edge in both WASM and InteractiveServer. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and reviewed pixel-diff parity remain explicitly unclaimed. The task remains In progress and PR #607 remains Draft until those gates and acceptance are complete.
+The published CSS was regenerated with `npm --prefix src/Bluent.UI ci --no-audit --no-fund`, `npm --prefix src/Bluent.UI run build:scss`, then `dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Debug --no-restore -warnaserror` (BundlerMinifier regenerates `wwwroot/bluent.ui.components.min.css`). Do not stop after Sass compilation alone. Local browser results are Chrome-only on macOS. Exact-head hosted Windows CI remains required for Chrome and Edge in both WASM and InteractiveServer. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and reviewed pixel-diff parity remain explicitly unclaimed. The task remains In progress and PR #607 remains Draft until those gates and acceptance are complete.
 
 Reproduce the new checks with:
 
