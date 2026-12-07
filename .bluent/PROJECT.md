@@ -1367,3 +1367,14 @@ Windows accessibility preferences were restored and verified to the original sna
 ## 2026-12-07 — Issue #459 Windows Narrator speech checkpoint
 
 Windows Narrator Speech Recap was opened while the named accessible modal was active in Edge on Windows 11 Pro build 28000. It recorded `Reference name, edit, Quarterly review,` and `Review details dialog, Close review details, button,`. This confirms actual Narrator speech output for the initial-focus field label/value and the accessible Dialog title/role plus close-button name/role. The long dialog description and a continuous full-dialog reading sequence were not observed, so this is partial Narrator evidence rather than a full screen-reader certification. NVDA/VoiceOver and physical keyboard hardware remain unverified.
+
+
+## 2026-12-07 — Issue #459 moved to Review
+
+The active Dialog task is now at the formal **Review** gate. Project #5 item \u0060PVTI_lAHOAEdZtc4Blq2dzg_vReE\u0060 was changed from \u0060In progress\u0060 to \u0060Review\u0060 with the GitHub Projects API/CLI and then re-read to verify the value. PR [#604](https://github.com/vrassouli/Bluent/pull/604) is **Ready for review**, open, unmerged, and targets \u0060bluent-v3\u0060. Latest pushed head is \u00607e8203530ea44d2832b831220ad6a0de2e42cbb9\u0060.
+
+The application-source head \u006092095588\u0060 passed exact-head GitHub Actions **13/13 workflows**, **30/30 compatibility jobs**, and all four Dialog runtime cells at **31/31** (Chrome/Edge × WebAssembly/InteractiveServer). Latest evidence-only/documentation head \u00607e820353\u0060 contains no application-source changes; local Docs contract (0 findings), Skills contract (7 files / 0 errors), Markdown link check (321 files), PNG evidence integrity and \u0060git diff --check\u0060 passed after the final Narrator additions. No new Actions run was reported for that evidence-only commit.
+
+Penpot Page 79 and the three editable Dialog boards are **AI REVIEWED · DESIGN ACCEPTED** under the user's delegated design authority; the board subtitle makes clear this is not an independent human signature or pixel-diff baseline. Native Windows High Contrast Black and six named-modal keyboard-event checks are documented. Narrator Speech Recap partially confirmed the spoken Dialog title/role, close-button name/role and initial field label/value; the description and continuous reading were not confirmed. Physical keyboard hardware, NVDA and VoiceOver remain untested.
+
+PR #604 is ready for review, not yet approved/merged. Keep #459 in **Review**; do not mark it **Done** until review acceptance is recorded and the PR is merged into \u0060bluent-v3\u0060. No merge to \u0060Dev\u0060, \u0060main\u0060 or stable 2.x, package publication, release or deployment has occurred. The primary Windows \u0060Dev\u0060 checkout remains clean and unchanged.
