@@ -29,6 +29,46 @@
             <div aria-live="polite">Last action: @_lastMenuAction</div>
         </section>
 
+        <h3 class="mt-8">MenuList keyboard navigation and nested lists</h3>
+        <section id="menulist-keyboard-showcase" class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p class="mb-0">
+                Open the menu and use ArrowUp / ArrowDown to move through this list, including the disabled command.
+                Home and End move to the first and last item; printable characters use typeahead. The nested list has
+                its own navigation sequence, and Escape returns to its parent item.
+            </p>
+            <Menu aria-label="Project commands">
+                <Trigger>
+                    <Button Text="Project commands" Icon="@FluentIcons.MoreHorizontal"
+                            data-testid="menulist-showcase-trigger" />
+                </Trigger>
+                <Items>
+                    <MenuItem Title="Open overview"
+                              OnClick="@(() => RecordMenuListAction("Open overview"))"
+                              data-testid="menulist-showcase-open" />
+                    <MenuItem Title="Disabled command"
+                              disabled
+                              OnClick="@(() => RecordMenuListAction("Disabled command"))"
+                              data-testid="menulist-showcase-disabled" />
+                    <MenuItem Title="More options" data-testid="menulist-showcase-submenu">
+                        <MenuList aria-label="More options">
+                            <MenuItem Title="Archive project"
+                                      OnClick="@(() => RecordMenuListAction("Archive project"))"
+                                      data-testid="menulist-showcase-archive" />
+                            <MenuItem Title="Copy project link"
+                                      OnClick="@(() => RecordMenuListAction("Copy project link"))"
+                                      data-testid="menulist-showcase-copy-link" />
+                        </MenuList>
+                    </MenuItem>
+                    <MenuItem Title="Review history"
+                              OnClick="@(() => RecordMenuListAction("Review history"))"
+                              data-testid="menulist-showcase-review" />
+                </Items>
+            </Menu>
+            <p class="mb-0" role="status" aria-live="polite" data-testid="menulist-showcase-result">
+                Last command: @_lastMenuListAction
+            </p>
+        </section>
+
         <h3 class="mt-8">Placement variants</h3>
         <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap gap-6 align-items-center">
             <Menu Placement="Placement.BottomStart" aria-label="Bottom start commands">
@@ -97,6 +137,8 @@
 
 @code {
     private string? _lastMenuAction = "None";
+    private string? _lastMenuListAction = "None";
 
     private void RecordAction(string action) => _lastMenuAction = action;
+    private void RecordMenuListAction(string action) => _lastMenuListAction = action;
 }

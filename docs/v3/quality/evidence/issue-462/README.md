@@ -15,6 +15,8 @@ Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9
 
 This records task-level delegated design acceptance, not independent third-party human designer sign-off, pixel-diff certification, native Windows contrast validation, or spoken assistive-technology acceptance.
 
+Post-implementation Penpot visual audit (2026-12-07) re-exported all three boards. The visual-states board was reflowed so the group note and theme review text remain inside their intended cards; the anatomy board review note was consolidated to remove overlapping duplicate footers; the keyboard board status footer was moved clear of the RTL panel. A geometry audit found no text extending outside its board. This corrects design-board layout only; it is not a runtime pixel-diff baseline or additional independent sign-off.
+
 ## Browser runtime
 
 The fresh local Chrome run used a published Production ASP.NET Core host and real Chrome DevTools Protocol pointer/keyboard input. It exercised the Button-managed dropdown fixture in both interactive render modes. InteractiveServer completed a SignalR WebSocket HTTP 101 handshake.
@@ -169,6 +171,27 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
   BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/popover-runtime' \
   node scripts/quality/probe_v3_popover_runtime.mjs
 ```
+
+## Public MenuList showcase smoke — 2026-12-07
+
+The component demo at `/components/menus#menulist-keyboard-showcase` now includes a real, consumer-facing specimen for direct-child keyboard navigation, disabled-item focus/non-activation, a nested independently named list, and a live action result. The public route is implemented in `src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor`; it adds no Bluent library API.
+
+Environment: MacBook3 / macOS, Google Chrome 158, Blazor WebAssembly Debug host (`http://127.0.0.1:5016/components/menus`). Builds: Demo.Pages Release **0 warnings / 0 errors**; Demo SSR Release **0 warnings / 0 errors**; WASM Demo Debug **0 warnings / 0 errors**. The browser smoke itself used the interactive Debug WASM host.
+
+| Scenario | Observed result |
+| --- | --- |
+| Open the `Project commands` trigger | One visible `role=menu` named `Project commands`; four direct `role=menuitem` entries |
+| Click `Disabled command` | Menu remains open; live result remains unchanged; no consumer callback |
+| Open `More options` | Child `role=menu` appears with its own accessible name and its two child items |
+| Select `Archive project` | Live result becomes `Last command: Archive project`; both menu levels close |
+| Typeahead `R`, then Enter | Focus moves to `Review history`; Enter activates it once and updates the result |
+| Home, ArrowDown, Enter on disabled entry | Visible focus moves onto the disabled entry; Enter does not activate it and the menu stays open |
+| Escape from the open root menu | Menu closes and focus returns to the exact `Project commands` trigger |
+| Desktop 1200 × 757 and narrow 390 × 844 | Root menu remains inside the viewport; showcase section and trigger fit the 390px content width |
+
+**Open cross-component visual gap:** at 390 × 844 in LTR, opening the nested submenu positions its 128px surface at approximately x=276.6, so its right edge reaches x=404.6 (about 14.6 CSS px beyond the 390px viewport). The submenu trigger hardcodes `Placement.RightStart` in `MenuItem.razor`; generic Popover uses Floating UI `flip()` and `shift()`, but this narrow viewport case still overflows. MenuItem/submenu trigger placement is owned by #517 and collision placement by shared Popover; no out-of-scope change was made from #462. Do not count nested-submenu narrow-viewport visual parity as passed until the owner addresses this.
+
+This was a live manual browser smoke. No additional PNG/JSON artifact was persisted for this run. It is not native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or pixel-diff evidence.
 
 ## Release and compatibility boundary
 
