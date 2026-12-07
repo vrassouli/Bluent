@@ -68,11 +68,13 @@ The root trigger delegates to the existing shared Popover keyboard controller. W
 | Key | Root-menu behavior |
 | --- | --- |
 | `Enter` / `Space` | Open the root menu. |
-| `ArrowDown` | Open the root menu and request the first enabled menu item. |
-| `ArrowUp` | Open the root menu and request the last enabled menu item. |
+| `ArrowDown` | Open the root menu and focus the first navigable menu item (including aria-disabled items). |
+| `ArrowUp` | Open the root menu and focus the last navigable menu item (including aria-disabled items). |
 | `Escape` | Close the root menu and restore focus to its trigger. |
 | `Tab` / `Shift+Tab` | Dismiss the root surface and retain native tab navigation; no focus trap is introduced. |
 | Outside pointer interaction | Close the surface through the existing Popover owner. |
+
+The current v3 MenuList policy keeps `aria-disabled="true"` entries in the composite navigation sequence so they may receive focus, while the MenuItem owner blocks activation. This intentionally supersedes the earlier skip-disabled v3 baseline (Migration M47); released 2.x behavior is unchanged.
 
 Once focus enters the menu, item-level navigation, nested submenu behavior, checked/selection roles and item-specific dismissal are provided by `MenuList` and `MenuItem`. They are explicitly out of scope for #461 and are tracked in #462 and #517; this page does not claim their complete accessibility acceptance as part of the Menu root task.
 

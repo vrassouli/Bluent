@@ -209,3 +209,12 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - Local browser evidence: Chrome/Edge WASM showroom 108/108 each (all 12 placements); Chrome/Edge production InteractiveServer compatibility fixture 83/83 each; 382/382 total. Native Windows Contrast Themes, spoken AT, human-approved pixel parity and exact-head hosted CI are separate pending gates.
 - Task Skill: .agents/skills/bluent-v3-popover/SKILL.md
 - Existing released 2.x documentation remains authoritative until a v3 release.
+
+
+## MenuList v3 implementation (#462; in progress, unreleased)
+- Canonical component reference: docs/v3/components/menu-list.md
+- Design/API and ownership: docs/v3/design/MENULIST-DESIGN-AND-API-CONTRACT.md and docs/v3/design/MENU-FAMILY-INTEGRATION-CONTRACT.md
+- Migration impact: docs/v3/design/MIGRATION-IMPACT-LEDGER.md (M48)
+- Local runtime evidence/limits: docs/v3/quality/evidence/issue-462/README.md
+- Task Skill: .agents/skills/bluent-v3-menulist/SKILL.md
+- Task branch: v3/issue-462-menulist → bluent-v3. The existing 2.x Menu/MenuList reference remains authoritative for released consumers.
