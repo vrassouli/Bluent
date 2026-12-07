@@ -1,22 +1,49 @@
-/* #418 experimental explicit Dialog return-focus helper.
+/* #418 experimental explicit Dialog / Drawer return-focus helper.
    This is an opt-in v3 research asset only, not a legacy global behavior. */
+function ownerWrapper(root) {
+    return root?.closest(".dialog-wrapper, .drawer-wrapper") ?? root;
+}
+
+function stackIndex(root) {
+    const wrapper = ownerWrapper(root);
+    const value = Number.parseFloat(getComputedStyle(wrapper).zIndex);
+    return Number.isFinite(value) ? value : 0;
+}
+
+function topStackedSurface(roots) {
+    const wrappers = [...document.querySelectorAll(".dialog-wrapper, .drawer-wrapper")];
+    const domOrder = new Map(wrappers.map((wrapper, index) => [wrapper, index]));
+
+    return roots
+        .filter(root => root.isConnected && root.getClientRects().length > 0 && !root.classList.contains("hide"))
+        .sort((left, right) => {
+            const byLayer = stackIndex(left) - stackIndex(right);
+            if (byLayer !== 0) return byLayer;
+            return (domOrder.get(ownerWrapper(left)) ?? -1) -
+                (domOrder.get(ownerWrapper(right)) ?? -1);
+        })
+        .at(-1);
+}
+
 export function restoreFocus(elementId) {
     if (typeof elementId !== "string" || !elementId) return false;
     const target = document.getElementById(elementId);
     if (!target || !target.isConnected || target.matches(":disabled,[aria-disabled='true']"))
         return false;
-    // Do not move focus behind any other remaining visible Dialog.
-    const visibleDialogs = [...document.querySelectorAll(".dialog-wrapper .bui-dialog")]
-        .filter(el => el.isConnected && el.getClientRects().length > 0 && !el.classList.contains("hide"));
-    // Never restore focus behind the topmost visible Dialog. A nested
-    // dialog may restore focus to the Button inside its owning parent.
-    if (visibleDialogs.length && !visibleDialogs.at(-1).contains(target)) return false;
+
+    // Never restore focus behind a remaining visible, higher stacked surface.
+    const visibleSurfaces = [...document.querySelectorAll(
+        ".dialog-wrapper .bui-dialog, .drawer-wrapper .bui-drawer"
+    )];
+    const topSurface = topStackedSurface(visibleSurfaces);
+    if (topSurface && !topSurface.contains(target)) return false;
+
     target.focus({preventScroll: true});
     return document.activeElement === target;
 }
 
 /* Draft #418 modal keyboard semantics: a single per-module document listener
-   serves only explicitly registered Dialog roots, ordered by rendered stack. */
+   serves explicitly registered Dialog and Drawer roots, ordered by rendered stack. */
 const modalOwners = new Map();
 let keyboardListenerInstalled = false;
 const candidateSelector = [
@@ -27,17 +54,17 @@ const candidateSelector = [
 
 function topModal() {
     const roots = [...document.querySelectorAll(
-        ".dialog-wrapper .bui-dialog[aria-modal='true'][data-bui-v3-keyboard-modal]"
+        ".dialog-wrapper .bui-dialog[aria-modal='true'][data-bui-v3-keyboard-modal], .drawer-wrapper .bui-drawer[aria-modal='true'][data-bui-v3-keyboard-modal]"
     )];
-    // A newer modal enters the DOM before its asynchronous JS interop registration
-    // completes. It must still block keyboard ownership from falling back to
-    // a registered parent during that short hand-off window.
-    return roots.reverse().find(root => root.isConnected && root.getClientRects().length > 0);
+
+    // A newer modal enters the DOM before asynchronous interop registration.
+    // It still owns the stack by actual wrapper z-index and DOM order.
+    return topStackedSurface(roots);
 }
 
 // A modal is not complete until everything outside its active owner is inert.
-// Portalled Popovers explicitly cascading from the top Dialog are the only
-// detached surfaces kept interactive alongside that Dialog's own wrapper.
+// Portalled Popovers explicitly cascading from the top modal surface are the only
+// detached surfaces kept interactive alongside that surface's own wrapper.
 const inertBackground = new Map();
 let backgroundObserver = null;
 let syncingBackground = false;
@@ -66,13 +93,13 @@ function syncModalBackground() {
             return;
         }
 
-        const wrapper = active.closest(".dialog-wrapper");
+        const wrapper = active.closest(".dialog-wrapper, .drawer-wrapper");
         if (!(wrapper instanceof HTMLElement)) return;
         const allowedRoots = new Set([wrapper, ...[...document.querySelectorAll("[data-bui-v3-modal-trigger]")]
             .filter(element => {
                 if (!(element instanceof HTMLElement)) return false;
                 const trigger = document.getElementById(element.dataset.buiV3ModalTrigger || "");
-                return trigger?.closest(".bui-dialog")?.id === active.id;
+                return trigger?.closest(".bui-dialog, .bui-drawer")?.id === active.id;
             })]);
         const allowedChildren = new Map();
         for (const root of allowedRoots) {
@@ -165,7 +192,10 @@ function onModalKeyDown(event) {
 
 export function hasZeroDialogAnimation(root) {
     if (!(root instanceof HTMLElement) || !root.isConnected) return false;
-    const durations = getComputedStyle(root).animationDuration.split(',');
+    const computed = getComputedStyle(root);
+    const names = computed.animationName.split(",").map(value => value.trim());
+    if (names.length > 0 && names.every(value => value === "none")) return true;
+    const durations = computed.animationDuration.split(",");
     return durations.length > 0 && durations.every(value => {
         const duration = parseFloat(value.trim());
         return Number.isFinite(duration) && duration === 0;

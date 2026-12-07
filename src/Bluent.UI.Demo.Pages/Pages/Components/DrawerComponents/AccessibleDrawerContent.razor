@@ -1,0 +1,83 @@
+@using Bluent.UI.Components
+@using Bluent.UI.Services.Abstractions
+
+<DrawerContent Title="Review submission" ShowDismissButton="true">
+    <ChildContent>
+        <div class="d-flex flex-column gap-3">
+            <p class="mb-1">Review the submitted values before continuing.</p>
+            <div>
+                <label for="drawer-review-target" class="form-label">Reference</label>
+                <input id="drawer-review-target" class="form-control" value="REQ-2026-0042" />
+            </div>
+            <div>
+                <label for="drawer-review-notes" class="form-label">Notes</label>
+                <textarea id="drawer-review-notes" class="form-control" rows="3">Updated supporting documents are attached.</textarea>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <Button id="drawer-nested-launcher"
+                        Text="Open nested drawer"
+                        Appearance="ButtonAppearance.Outline"
+                        OnClick="OpenNestedDrawer" />
+            </div>
+
+            <section class="p-3 rounded-3 border">
+                <h3 class="mt-0">Portalled Popover</h3>
+                <p>Open the menu, then press Escape. It should close before its owning Drawer.</p>
+                <Popover @ref="_popover"
+                         KeepSurface="true"
+                         Placement="Placement.Bottom"
+                         AccessibleTriggerState="true"
+                         SurfaceRole="group"
+                         SurfaceAriaLabel="Drawer actions">
+                    <Trigger>
+                        <Button id="drawer-portal-trigger"
+                                Text="Open detached actions"
+                                Appearance="ButtonAppearance.Outline" />
+                    </Trigger>
+                    <Surface>
+                        <div class="p-3" data-drawer-portal-surface>
+                            <p>Popover surface hosted outside the Drawer DOM subtree.</p>
+                            <Button Text="Close menu" OnClick="ClosePopover" />
+                        </div>
+                    </Surface>
+                </Popover>
+            </section>
+
+            <section class="p-3 rounded-3 border">
+                <h3 class="mt-0">Scrollable body</h3>
+                @for (var index = 1; index <= 16; index++)
+                {
+                    <p class="mb-2">Review detail @index: supporting information remains reachable while the Drawer header and footer stay fixed.</p>
+                }
+            </section>
+        </div>
+    </ChildContent>
+    <FooterContent>
+        <Button Text="Cancel" Appearance="ButtonAppearance.Outline" OnClick="Cancel" />
+        <Button Text="Approve" Appearance="ButtonAppearance.Primary" OnClick="Approve" />
+    </FooterContent>
+</DrawerContent>
+
+@code {
+    [CascadingParameter] public Drawer? Drawer { get; set; }
+    [Inject] private IDrawerService DrawerService { get; set; } = default!;
+
+    private Popover? _popover;
+
+    private void Cancel() => Drawer?.Close(false);
+    private void Approve() => Drawer?.Close(true);
+    private void ClosePopover() => _popover?.Close();
+
+    private async Task OpenNestedDrawer()
+    {
+        _ = await DrawerService.ShowAsync<SampleContent>(
+            "Nested actions",
+            null,
+            options => options
+                .SetAccessibleDrawer("Nested actions", "Close nested actions")
+                .SetAccessibleDescription("A second layer above the submission review.")
+                .SetModalKeyboardNavigation()
+                .SetReturnFocusTargetId("drawer-nested-launcher"));
+    }
+}

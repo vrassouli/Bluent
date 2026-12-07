@@ -1,5 +1,6 @@
-﻿@page "/components/drawers"
+@page "/components/drawers"
 @namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
 @using Bluent.UI.Components.DrawerComponent
 @using Bluent.UI.Interops.Abstractions
 @using System.ComponentModel.DataAnnotations
@@ -35,6 +36,22 @@
             <Button Text="@($"Open {(_modal ? "modal " : "")}drawer")" Appearance="ButtonAppearance.Primary" OnClick="OpenDrawerModalSwitch" />
         </section>
 
+        <h3>Accessible modal</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p class="mb-3">Try Tab and Shift+Tab containment, Escape dismissal, the named surface, and focus restoration to this launcher.</p>
+            <Button id="drawer-accessible-launcher"
+                    Text="Open accessible drawer"
+                    Appearance="ButtonAppearance.Primary"
+                    OnClick="OpenAccessibleDrawer" />
+        </section>
+        <h3>Scoped theme and RTL</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p class="mb-3">Opens a Drawer with a local dark theme and RTL direction. The host page theme is not changed.</p>
+            <Button id="drawer-scoped-rtl-launcher"
+                    Text="Open dark RTL drawer"
+                    Appearance="ButtonAppearance.Primary"
+                    OnClick="OpenScopedRtlDrawer" />
+        </section>
         <h3>Responsive</h3>
         <section class="p-7 rounded-5 shadow-3">
             <div class="container-fluid">
@@ -66,6 +83,39 @@
     [Inject] private IDrawerService DrawerService { get; set; } = default!;
     [Inject] private IToastService ToastService { get; set; } = default!;
 
+
+    private async Task OpenAccessibleDrawer()
+    {
+        var result = await DrawerService.ShowAsync<AccessibleDrawerContent>(
+            null,
+            new DrawerConfiguration
+            {
+                AccessibleName = "Submission review",
+                AccessibleDescription = "Review the submitted request and choose an outcome.",
+                CloseButtonLabel = "Close submission review",
+                ReturnFocusTargetId = "drawer-accessible-launcher",
+                EnableModalKeyboard = true,
+                InitialFocusTargetId = "drawer-review-target"
+            });
+
+        if (result is true)
+            _ = ToastService.ShowAsync("Submission approved", c => c.SetIntend(ToastIntend.Success));
+        else if (result is false)
+            _ = ToastService.ShowAsync("Submission cancelled", c => c.SetIntend(ToastIntend.Info));
+    }
+
+    private async Task OpenScopedRtlDrawer()
+    {
+        _ = await DrawerService.ShowAsync<SampleContent>(
+            "RTL drawer",
+            null,
+            options => options
+                .SetAccessibleDrawer("RTL drawer", "Close RTL drawer")
+                .SetAccessibleDescription("A locally scoped dark, right-to-left Drawer.")
+                .SetThemeScope(new PortalThemeScope("dark", "rtl", "comfortable", true))
+                .SetModalKeyboardNavigation()
+                .SetReturnFocusTargetId("drawer-scoped-rtl-launcher"));
+    }
     private async Task OpenDrawerModalSwitch()
     {
         var result = await DrawerService.ShowAsync<SampleContent>("Modal switch", null, c => c.SetModal(_modal));
@@ -112,7 +162,7 @@
 
     private async Task OpenDrawerFromBottom()
     {
-        var result = await DrawerService.ShowAsync<SampleContent>("Botom", null, c => c.SetPosition(DrawerPosition.Bottom).SetSize(_size));
+        var result = await DrawerService.ShowAsync<SampleContent>("Bottom", null, c => c.SetPosition(DrawerPosition.Bottom).SetSize(_size));
         if (result is null)
             _ = ToastService.ShowAsync("Dismissed", c => c.SetIntend(ToastIntend.Info));
         else if (result == true)

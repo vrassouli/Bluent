@@ -1,20 +1,35 @@
-﻿@foreach (var drawer in _contexts.Where(x => !x.Config.Modal))
-{
-    <Drawer @ref=drawer.DrawerReference
-            OnClose="(result)=>{ OnDrawerHide(result, drawer); }"
-            Position="drawer.Config.Position"
-            Size="drawer.Config.Size">
-        @drawer.Content
-    </Drawer>
-}
+@using Bluent.UI.Services
+@using Bluent.UI.Services.Abstractions
+@using Bluent.UI.Services.EventArguments
 
-@if (LastModal != null)
+@for (var index = 0; index < _contexts.Count; index++)
 {
-    <Overlay OnClick="OverlayClickHandler" />
-    <Drawer @ref=LastModal.DrawerReference
-            OnClose="(result)=>{ OnDrawerHide(result, LastModal);}"
-            Position="LastModal.Config.Position"
-            Size="LastModal.Config.Size">
-        @LastModal.Content
-    </Drawer>
+    var drawer = _contexts[index];
+
+    <div class="drawer-wrapper"
+         style="--drawer-stack-index: @index"
+         data-bui-brand="@drawer.Config.ThemeScope?.Brand"
+         data-bui-theme="@drawer.Config.ThemeScope?.Mode"
+         data-bui-v3-tokens="@(drawer.Config.ThemeScope?.UseV3Tokens == true ? string.Empty : null)"
+         data-density="@drawer.Config.ThemeScope?.Density"
+         dir="@drawer.Config.ThemeScope?.Direction">
+        @if (drawer.Config.Modal)
+        {
+            <Overlay OnClick="() => OverlayClickHandler(drawer)" />
+        }
+        <Drawer @ref="drawer.DrawerReference"
+                @key="drawer"
+                OnClose="@((object? result) => OnDrawerHide(result, drawer))"
+                Position="drawer.Config.Position"
+                Size="drawer.Config.Size"
+                IsModal="drawer.Config.Modal"
+                AccessibleName="@drawer.Config.AccessibleName"
+                CloseButtonLabel="@drawer.Config.CloseButtonLabel"
+                AccessibleDescription="@drawer.Config.AccessibleDescription"
+                EnableModalKeyboard="drawer.Config.EnableModalKeyboard"
+                InitialFocusTargetId="@drawer.Config.InitialFocusTargetId"
+>
+            @drawer.Content
+        </Drawer>
+    </div>
 }

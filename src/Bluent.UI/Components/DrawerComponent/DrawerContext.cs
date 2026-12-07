@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Components.DrawerComponent;
 
@@ -8,7 +8,7 @@ internal class DrawerContext
     {
         Content = content;
         Config = config;
-        ResultTCS = new TaskCompletionSource<dynamic?>();
+        ResultTCS = new TaskCompletionSource<dynamic?>(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
     public RenderFragment Content { get; }
