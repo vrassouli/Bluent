@@ -297,12 +297,15 @@ console.log("[probe:" + engine + "] initial state=" + JSON.stringify(initial));
     const initialDropdown = await poll(async () => {
       const state = await evaluate(managedDropdownExpression);
       // The parent menu surface can render one interactive turn before a nested
-      // MenuItem registers its KeepSurface popover from OnAfterRender. Wait for
-      // both persistent surfaces so the initial ARIA relationship is measured
-      // after the submenu's aria-controls target actually exists.
+      // MenuItem registers its KeepSurface popover from OnAfterRender. InteractiveServer
+      // also removes the static SSR aria-expanded attribute when it switches to the
+      // interactive render tree; Popover's managed-trigger observer must reconcile
+      // the live collapsed state before this first snapshot. Wait for both surfaces
+      // and the reconciled aria-expanded=false rather than sampling that transient gap.
       return state?.surfaceFound &&
         state.menuFound &&
         state.items.length === 9 &&
+        state.expanded === "false" &&
         state.submenuTriggerFound &&
         state.submenuControlsTargetExists ? state : null;
     }, 15000, "parent and nested submenu surfaces are registered before initial ARIA checks");
