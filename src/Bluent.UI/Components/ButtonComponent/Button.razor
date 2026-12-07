@@ -18,10 +18,13 @@
     if (IsButtonManagedMenuTrigger)
     {
         __builder.AddAttribute(9, "aria-haspopup", "menu");
-        // Keep the initial collapsed state in the render tree for every host.
-        // The shared Popover runtime owns live updates and reconciles this value
-        // after close; the Button must never omit the initial disclosure state.
-        __builder.AddAttribute(10, "aria-expanded", "false");
+        // Emit the initial collapsed state into static SSR markup. Once the
+        // component is interactive, the shared Popover runtime exclusively
+        // owns live updates. Keeping a constant false value in the interactive
+        // render tree lets Blazor Server overwrite the JS-owned open state when
+        // the Button rerenders after its click callback.
+        if (!RendererInfo.IsInteractive)
+            __builder.AddAttribute(10, "aria-expanded", "false");
         __builder.AddAttribute(11, "aria-controls", $"{Id}_surface");
         __builder.AddAttribute(12, "data-bui-managed-menu-trigger", "true");
     }
