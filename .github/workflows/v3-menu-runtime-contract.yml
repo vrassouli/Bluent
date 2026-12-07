@@ -16,6 +16,7 @@ on:
       - "src/Bluent.UI/Components/TabListComponent/**"
       - "src/Bluent.UI/Components/DockPanelComponent/**"
       - "src/Bluent.UI/Components/PopoverComponent/**"
+      - "src/Bluent.UI/Components/ButtonComponent/**"
       - "src/Bluent.UI.Scripts/src/Popover/Popover.ts"
       - "src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor"
       - "src/Bluent.UI.Demo.Pages/Pages/Components/MenuListConsumerProbe.razor"
