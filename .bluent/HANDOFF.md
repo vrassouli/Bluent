@@ -213,3 +213,11 @@ Documentation typos, broken links, and skill-routing drift should be fixed direc
 1. Get the final current-head Quality and Release-package workflows green after the latest dogfood/link/state changes.
 2. Reconcile canonical component pages with existing runtime evidence where it directly applies; leave stronger untested behavior explicitly unverified.
 3. Spot-check the remaining public service/helper/configuration classification
+
+## Dialog #459 — current synchronized checkpoint (2026-12-07)
+
+- Canonical Dev01 workspace: `C:\Projects\Bluent`; branch `v3/issue-459-dialog`. It includes `49d897dd` (merge current `bluent-v3` base/Menu #461) and `eaca34b0` (merge latest PR docs/router commit `d3d22bc`). Do not switch to VHD-PC for this repo; do not touch `Dev`, `main`, stable/2.x, packages, releases or deployments.
+- Menu migration entry is M46; Dialog is M47. Release solution tests 476/476; Bluent.UI, Demo.Pages and Demo Release builds 0 warnings/errors; docs 0 findings; Skills 7 files/0 errors; 327 Markdown links checked; TypeScript bundles build; 26 + 36 + 5 Popover/interaction contract tests pass.
+- Dev01 lacks local Chrome/Edge executables. Exact-head browser matrix must be proven by GitHub Actions on the pushed synchronized SHA. Earlier Dialog Chrome 31/31 in both render modes and the earlier exact hosted run 13/13 (4/4 Dialog cells at 31/31) are historical source evidence, not green checks for the new head.
+- Native High Contrast Black is verified. Keyboard transitions were DevTools events, not physical hardware; Narrator Speech Recap is partial; NVDA/VoiceOver and continuous spoken reading remain unverified.
+- After current-head hosted CI passes: merge PR #604 into `bluent-v3`, update Epic #416 checklist, close #459 and set Project #5 Status Done. No v2.x/stable integration or package/release action.
