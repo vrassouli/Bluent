@@ -1,0 +1,23 @@
+@page "/quality/menulist-consumers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+@* Internal, unlinked compatibility fixture for MenuList consumer coverage. *@
+<div class="p-5 d-flex flex-column gap-6" data-testid="menulist-consumer-probe">
+    <h1>MenuList consumer compatibility probe</h1>
+    <section data-testid="consumer-menu"><h2>Menu</h2><Menus /></section>
+    <section data-testid="consumer-toolbar"><h2>Toolbar</h2><Toolbars /></section>
+    <section data-testid="consumer-overflow">
+        <h2>Overflow</h2>
+        <TabList Id="menulist-consumer-overflow" Style="width: 176px; max-width: 176px;" SelectedIndex="0">
+            <Tab Text="Overview" MenuLabel="Overview" />
+            <Tab Text="Documents" MenuLabel="Documents" />
+            <Tab Text="Activity feed" MenuLabel="Activity feed" />
+            <Tab Text="Notifications" MenuLabel="Notifications" />
+            <Tab Text="Settings" MenuLabel="Settings" />
+            <Tab Text="Help center" MenuLabel="Help center" />
+        </TabList>
+    </section>
+    <section data-testid="consumer-dock"><h2>Dock</h2><DockPanels /></section>
+    <section data-testid="consumer-drawing"><h2>Drawing</h2><DrawingCanvases /></section>
+</div>

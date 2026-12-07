@@ -8,12 +8,22 @@ on:
     paths:
       - ".github/workflows/v3-menu-runtime-contract.yml"
       - "scripts/quality/probe_v3_menu_runtime.mjs"
+      - "scripts/quality/probe_v3_menulist_consumers.mjs"
       - "src/Bluent.UI/Components/MenuComponent/**"
       - "src/Bluent.UI/Components/MenuListComponent/**"
+      - "src/Bluent.UI/Components/ToolbarComponent/**"
+      - "src/Bluent.UI/Components/OverflowComponent/**"
+      - "src/Bluent.UI/Components/TabListComponent/**"
+      - "src/Bluent.UI/Components/DockPanelComponent/**"
       - "src/Bluent.UI/Components/PopoverComponent/**"
       - "src/Bluent.UI.Scripts/src/Popover/Popover.ts"
       - "src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor"
+      - "src/Bluent.UI.Demo.Pages/Pages/Components/MenuListConsumerProbe.razor"
+      - "src/Bluent.UI.Demo.Pages/Pages/Components/Toolbars.razor"
+      - "src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor"
+      - "src/Bluent.UI.Demo.Pages/Pages/Components/DrawingCanvases.razor"
       - "src/Bluent.UI.Demo.SSR/Components/Pages/MenuServerProbe.razor"
+      - "src/Bluent.UI.Demo.SSR/Components/Pages/MenuListConsumersServerProbe.razor"
       - "src/Bluent.UI/wwwroot/bluent.ui.js"
       - "src/Bluent.UI/wwwroot/bluent.ui.global.js"
 
@@ -45,8 +55,10 @@ jobs:
           node-version: "24"
       - name: Restore solution
         run: dotnet restore Bluent.sln --nologo
-      - name: Validate Menu probe syntax
-        run: node --check scripts/quality/probe_v3_menu_runtime.mjs
+      - name: Validate Menu and consumer probe syntax
+        run: |
+          node --check scripts/quality/probe_v3_menu_runtime.mjs
+          node --check scripts/quality/probe_v3_menulist_consumers.mjs
       - name: Select installed browser
         shell: pwsh
         run: |
@@ -73,6 +85,13 @@ jobs:
         run: |
           node scripts/quality/probe_v3_menu_runtime.mjs "${{ matrix.mode }}" "${{ matrix.browser }}"
           if ($LASTEXITCODE -ne 0) { throw "Menu runtime contract failed for ${{ matrix.mode }}/${{ matrix.browser }}" }
+      - name: Run independent MenuList consumer browser contract
+        shell: pwsh
+        env:
+          BLUENT_V3_EVIDENCE_DIR: ${{ runner.temp }}/bluent-menu-evidence/consumers
+        run: |
+          node scripts/quality/probe_v3_menulist_consumers.mjs "${{ matrix.mode }}" "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { throw "MenuList consumer contract failed for ${{ matrix.mode }}/${{ matrix.browser }}" }
       - name: Preserve Menu browser reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4

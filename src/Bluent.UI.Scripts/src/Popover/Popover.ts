@@ -587,15 +587,39 @@ export class Popover {
         this.installFocusLeave(settings);
         this.focusLabelInfoSurface(settings);
 
-        // Pointer-opened Button menus move focus to their first enabled item
-        // after the surface is visible; keyboard-opened menus choose first/last
-        // explicitly in openMenu().
+        // A semantic MenuList owns menu keyboard interaction even when its
+        // consumer uses a generic Popover trigger (ToolbarButton, Overflow,
+        // Dock or Drawing) rather than Menu's managed aria-haspopup trigger.
+        // On first open, move focus into that menu only when focus still belongs
+        // to the opener/surface (or Blazor replaced the opener and left body
+        // focused). Never steal focus from an unrelated control, and do not
+        // reset focus when an already-open surface is refreshed.
         const menuTrigger = this.getTrigger(settings) as HTMLElement | null;
-        if (menuTrigger?.getAttribute('aria-haspopup') === 'menu' && document.activeElement === menuTrigger) {
+        const activeAtOpen = document.activeElement as HTMLElement | null;
+        const isFirstOpen = alreadyOpen < 0;
+        const hasMenuList = !!surface.querySelector('[role="menu"]');
+        const isManagedMenuTrigger = menuTrigger?.getAttribute('aria-haspopup') === 'menu';
+        const menuSurfaceOwnsFocus = !!activeAtOpen && !!menuTrigger &&
+            (activeAtOpen === menuTrigger || menuTrigger.contains(activeAtOpen) || surface.contains(activeAtOpen));
+        const focusWasLostToDocument = !activeAtOpen || activeAtOpen === document.body ||
+            activeAtOpen === document.documentElement;
+        // A generic Popover trigger may be opened while focus remains on a
+        // previously focused control (for example a sibling Toolbar menu
+        // button). Once a real MenuList surface opens, focus must enter it so
+        // the one shared menu dispatcher receives Arrow/Escape on that menu.
+        // Ordinary Popovers have no role=menu and retain generic focus behavior.
+        if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument)) {
             window.setTimeout(() => {
-                if (document.activeElement !== menuTrigger)
+                if (this._disposed || !this._openSurfaces.some(open => open.triggerId === settings.triggerId))
                     return;
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
+                const currentTrigger = this.getTrigger(settings) as HTMLElement | null;
+                const active = document.activeElement as HTMLElement | null;
+                const focusStillOwned = !active || active === document.body || active === document.documentElement ||
+                    (!!currentTrigger && (active === currentTrigger || currentTrigger.contains(active))) ||
+                    (!!currentSurface && currentSurface.contains(active));
+                if (!focusStillOwned)
+                    return;
                 const menu = currentSurface?.querySelector('[role="menu"]') as HTMLElement | null;
                 if (menu)
                     this.focusMenuItem(menu, false);
@@ -1224,7 +1248,11 @@ export class Popover {
         surface?.classList.add('hidden');
 
         const restoreFocus = this._restoreFocusAfterHide.delete(settings.triggerId);
-        if (restoreFocus)
+        // Escape restores focus immediately when hide is requested. Its later
+        // transition completion may run after the user has opened another
+        // surface; in that case the newer surface now owns focus and the stale
+        // close completion must not steal it back.
+        if (restoreFocus && this._openSurfaces.length === 0)
             this.restoreFocus(settings);
 
         const hideTask = this._dotNetRef.invokeMethodAsync('HideSurface', settings);
@@ -1234,7 +1262,11 @@ export class Popover {
             // the browser dropped it to the document/closing surface.
             void hideTask.then(() => {
                 window.setTimeout(() => {
-                    if (this._disposed || this._openSurfaces.some(open => open.triggerId === settings.triggerId))
+                    // The user may have opened another Popover while this surface's
+                    // InteractiveServer hide acknowledgement was in flight. Its
+                    // focus now belongs to that newer surface; never let a stale
+                    // close completion pull focus back to the older trigger.
+                    if (this._disposed || this._openSurfaces.length > 0)
                         return;
 
                     // InteractiveServer may finish its dismissal render after the

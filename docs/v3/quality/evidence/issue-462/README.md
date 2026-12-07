@@ -34,7 +34,7 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
 
 The checks include the managed Button disclosure relationship, the single named `role="menu"` surface, nine stable direct menuitems plus a Blazor-controlled dynamic item, detached-surface Persian `lang` propagation, disabled-item focus and Enter/Space non-activation, ArrowUp/ArrowDown wrapping, Home/End, Latin typeahead, Persian Arabic Yeh/Kaf equivalence under `fa`, NFC-equivalent labels, exactly-once leaf activation, nested submenu entry/return, LTR/RTL submenu key mirroring, focus-visible ring computed styles for default theme, dark theme and browser-emulated forced-colors (including emulation restoration), repeat-character typeahead cycling, 700ms timeout reset, multi-character prefix matching, and dynamic Blazor child insert/reorder/remove with keyboard order revalidation. The full per-assertion report is [chrome-runtime.json](chrome-runtime.json).
 
-**Evidence scope:** this is one Button-managed dropdown fixture. It verifies live child add/reorder/remove and typeahead repeat/timeout behavior in both renderers, but it does not prove every independent Menu, Toolbar, Overflow, Dock or Drawing consumer. Edge was not run locally. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, visual pixel-diff parity and exact-head hosted CI are not included or claimed.
+**Evidence scope:** this original 76-check fixture is the Button-managed dropdown regression suite. It verifies live child add/reorder/remove and typeahead repeat/timeout behavior in both renderers. Independent consumer coverage is recorded below. Edge is not installed on the MacBook3 host; the hosted Chrome/Edge matrix is the Edge gate. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and visual pixel-diff parity are not claimed.
 
 ## Managed trigger disclosure ownership
 
@@ -95,6 +95,31 @@ python3 scripts/quality/check_v3_docs_contract.py
 python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py
 python3 scripts/quality/audit_v3_public_inventory.py --check
+```
+
+## Independent MenuList consumers and shared Popover focus handoff
+
+A second CDP browser probe now exercises the real consumers rather than relying on the Button-managed dropdown alone. The fixture mounts the existing Menu, Toolbar, a concrete TabList-backed Overflow, DockPanels and DrawingCanvas pages inside the same interactive host. Each open menu is checked for its single semantic `role="menu"`, expected direct commands, first-item focus, shared ArrowDown navigation and Escape dismissal. The sequence deliberately opens a second consumer immediately after closing the first so that stale focus-restoration callbacks cannot reclaim focus.
+
+| Browser / render mode | Assertions | Passed | Failed |
+| --- | ---: | ---: | ---: |
+| Google Chrome · Production InteractiveServer | 22 | 22 | 0 |
+| Google Chrome · Debug InteractiveWebAssembly | 22 | 22 | 0 |
+| **Local total** | **44** | **44** | **0** |
+
+Covered owners are Menu, ToolbarButton Dropdown, TabList Overflow, DockContainer and DrawingCanvas LineThickness Dropdown. The probe captures one focused-menu screenshot per consumer and a pre-interaction fixture snapshot. The development WebAssembly host emits one optional `/_framework/dotnet-browser-tools/hot-reload-settings.json` 404 because this Hot Reload settings endpoint is not served by the standalone demo host; that exact single request is recorded in `ignoredKnownDiagnostics`. All other console warnings/errors, network failures and JavaScript exceptions remain test failures.
+
+The cross-consumer sequence exposed a real shared Popover race: after Escape moved focus back to the just-closed Toolbar trigger, its CSS-transition completion invoked `doHideSurface` later and restored focus a second time, even though a newer Overflow surface had opened and taken focus. The shared Popover now only restores focus on transition completion when no other surface is open; its later InteractiveServer acknowledgement already follows the same newer-surface ownership rule. The correction stays in the existing Popover lifecycle and does not add a competing keyboard/focus engine.
+
+The probe is part of `.github/workflows/v3-menu-runtime-contract.yml`, under the existing Chrome/Edge × WASM/Server matrix, and its reports/screenshots are uploaded with the root Menu evidence. Edge was unavailable locally and must be confirmed by the exact-head hosted matrix after push.
+
+Reproduce the local Chrome runs with:
+
+```bash
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  node scripts/quality/probe_v3_menulist_consumers.mjs Server chrome
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
 ```
 
 ## Release and compatibility boundary

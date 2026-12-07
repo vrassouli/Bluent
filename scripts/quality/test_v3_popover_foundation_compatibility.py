@@ -109,6 +109,19 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("if (managed.expanded", self.ts)
         self.assertIn("if (managed.controls", self.ts)
 
+    def test_menu_surface_focus_handoff_preserves_external_focus_and_newer_surface(self):
+        # Semantic MenuList surfaces participate in the shared menu dispatcher,
+        # independent of whether their consumer uses Menu or a generic Popover.
+        # Focus may move only from that opener/surface (or a lost document focus),
+        # and a stale close transition must never steal focus from a newer surface.
+        self.assertIn(
+            "if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument))",
+            self.ts,
+        )
+        self.assertIn("if (!focusStillOwned)", self.ts)
+        self.assertIn("if (restoreFocus && this._openSurfaces.length === 0)", self.ts)
+        self.assertIn("if (this._disposed || this._openSurfaces.length > 0)", self.ts)
+
     def test_nested_dialog_escape_respects_scope_and_cleanup(self):
         self.assertIn("if (event.isComposing)", self.ts)
         self.assertIn("if (event.defaultPrevented || event.repeat)", self.ts)
