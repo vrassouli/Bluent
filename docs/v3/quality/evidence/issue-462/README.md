@@ -122,6 +122,53 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
   node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
 ```
 
+## Latest post-rebase verification — 2026-12-07
+
+The task branch was rebased onto the latest `bluent-v3` integration head. The following checks were rerun against the post-rebase source on MacBook3 (Apple Silicon, Chrome). They supersede the earlier local build/test counts above; the older detailed 152/152 focused MenuList run remains retained as its own evidence record.
+
+| Check | Render mode | Result |
+| --- | --- | ---: |
+| Full Release solution test suite | .NET 10 | **491/491** |
+| `MenuRenderSemanticsTests` | HtmlRenderer | **5/5** |
+| `MenuListRenderSemanticsTests` | HtmlRenderer | **4/4** |
+| Popover JS bundle unit tests | Node | **26/26** |
+| Popover foundation compatibility tests | Python | **7/7** |
+| Root Menu browser probe | Chrome WebAssembly | **40/40** |
+| Root Menu browser probe | Chrome InteractiveServer | **40/40** |
+| Independent MenuList consumers | Chrome WebAssembly | **22/22** |
+| Independent MenuList consumers | Chrome InteractiveServer | **22/22** |
+| Shared Popover runtime contract | Chrome WebAssembly | **122/122** |
+| Shared Popover runtime contract | Chrome InteractiveServer | **91/91** |
+
+The full warning-as-error Release solution build completed with **0 warnings / 0 errors**. TypeScript/webpack ESM and global bundles and Sass/CSS were rebuilt from source; shipped JS/CSS parity checks passed. Documentation contract reported 0 findings; Skills contract reviewed 7 files with 0 errors; Markdown links were checked across 332 files; public API inventory and `git diff --check` passed.
+
+### New browser evidence
+
+- `consumer-screenshots/wasm-chrome/` and `consumer-screenshots/server-chrome/`: fresh per-assertion JSON and five consumer screenshots per renderer. The constrained Overflow fixture limits the actual `.bui-overflow` element whose `clientWidth` is measured, making the test independent of the Windows runner's 1440px viewport.
+- `wasm-chrome/` and `server-chrome/`: fresh root Menu runtime JSON and Light/Dark/RTL/browser-emulated Forced Colors screenshots (40 assertions per renderer).
+- `popover-runtime/`: full shared Popover runtime JSON and screenshots, including the zero-transition reduced-motion Escape case. The test now pairs the surface to its registered trigger using the runtime identity (`surfaceId = triggerId + "_surface"`), verifies any authored `aria-controls` agrees when present, and verifies focus returns to that exact trigger rather than independently selecting elements by text. Generic Popover keeps trigger disclosure state opt-in, so the probe accepts absent `aria-controls` / `aria-expanded` when the component does not own those attributes.
+
+Local browser results are Chrome-only on macOS. Exact-head hosted Windows CI remains required for Chrome and Edge in both WASM and InteractiveServer. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and reviewed pixel-diff parity remain explicitly unclaimed. The task remains In progress and PR #607 remains Draft until those gates and acceptance are complete.
+
+Reproduce the new checks with:
+
+```bash
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/consumer-screenshots' \
+  node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/consumer-screenshots' \
+  node scripts/quality/probe_v3_menulist_consumers.mjs Server chrome
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  BLUENT_V3_RENDER_MODE=WASM BLUENT_V3_BROWSER_NAME=Chrome \
+  BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/popover-runtime' \
+  node scripts/quality/probe_v3_popover_runtime.mjs
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  BLUENT_V3_RENDER_MODE=Server BLUENT_V3_BROWSER_NAME=Chrome \
+  BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/popover-runtime' \
+  node scripts/quality/probe_v3_popover_runtime.mjs
+```
+
 ## Release and compatibility boundary
 
 No `Dev`, `main`, stable/v2.x branch, released package, NuGet publication, deployment or stable consumer documentation is part of this task. The single direct `MenuList` API remains `ChildContent`; the v3-only keyboard compatibility change is that disabled menuitems stay in the navigation sequence but cannot activate. The existing 2.x skip-disabled behavior is unchanged.
