@@ -8,6 +8,8 @@
 
 - **Dialog (#459, in progress; unreleased):** [canonical v3 Dialog reference](components/dialog.md), [Fluent design/API contract](design/DIALOG-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/DIALOG-API-ASSET-INVENTORY.md), and [task Skill](../../.agents/skills/bluent-v3-dialog/SKILL.md). The service/enum API remains unchanged; #418 named-modal keyboard/focus/ARIA features remain explicitly opt-in. Actual Dialog/Overlay ownership remains in DialogContainer.
 
+- **Drawer (#460, in progress; unreleased):** [canonical v3 Drawer reference](components/drawer.md), [Fluent design/API contract](design/DRAWER-DESIGN-AND-API-CONTRACT.md), [public API/asset inventory](design/DRAWER-API-ASSET-INVENTORY.md), and [task Skill](../../.agents/skills/bluent-v3-drawer/SKILL.md). Existing service overloads/enums are retained; AccessibleName explicitly emits aria-label, and modal keyboard/focus behavior is opt-in through the shared #418 owner. The demo covers nested Drawer, portalled Popover, body overflow and scoped Dark/RTL theme. Responsive in-flow Drawers do not create an Overlay or focus trap.
+
 ## What is established, and what is not
 
 | Area | Evidence | Boundary |

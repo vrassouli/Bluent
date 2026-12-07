@@ -1552,14 +1552,22 @@
       "BaseType": "Bluent.UI.Components.BluentUiComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "AccessibleDescription": "String | get=True set=True | ParameterAttribute",
+        "AccessibleName": "String | get=True set=True | ParameterAttribute",
         "Breakpoint": "System.Nullable\u00601\u003CBluent.UI.Components.Breakpoints\u003E | get=True set=True | ParameterAttribute",
         "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+        "CloseButtonLabel": "String | get=True set=True | ParameterAttribute",
+        "EnableModalKeyboard": "Boolean | get=True set=True | ParameterAttribute",
+        "InitialFocusTargetId": "String | get=True set=True | ParameterAttribute",
+        "IsModal": "Boolean | get=True set=True | ParameterAttribute",
         "OnClose": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CObject\u003E | get=True set=True | ParameterAttribute",
         "Position": "Bluent.UI.Components.DrawerPosition | get=True set=True | ParameterAttribute",
         "Size": "Bluent.UI.Components.DrawerSize | get=True set=True | ParameterAttribute"
       },
       "Methods": [
         "Close(Object):Void | generic=0",
+        "DismissOnEscape():Void | generic=0",
+        "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
         "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
         "Open():Void | generic=0"
       ],
@@ -1595,7 +1603,9 @@
         "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "ContentComponentType": "System.Type | get=True set=True | ParameterAttribute",
         "ContentParameters": "System.Collections.Generic.IDictionary\u00602\u003CString,Object\u003E | get=True set=True | ParameterAttribute",
+        "DismissButtonLabel": "String | get=True set=True | ParameterAttribute",
         "Drawer": "Bluent.UI.Components.Drawer | get=True set=True | CascadingParameterAttribute",
+        "FooterContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "ShowDismissButton": "Boolean | get=True set=True | ParameterAttribute",
         "Title": "String | get=True set=True | ParameterAttribute"
       },

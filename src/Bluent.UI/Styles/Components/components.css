@@ -2413,128 +2413,214 @@
   flex-direction: column;
 }
 
+.drawer-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--zIndexDrawer) + var(--drawer-stack-index));
+  pointer-events: none;
+}
+.drawer-wrapper > .bui-overlay,
+.drawer-wrapper > .bui-drawer {
+  pointer-events: auto;
+}
+
 .bui-drawer {
   position: fixed;
   z-index: var(--zIndexDrawer);
-  width: 320px;
-  max-width: 100vw;
-  background-color: var(--colorNeutralBackground1);
-  color: var(--colorNeutralForeground1);
-  border-inline-start: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-  box-shadow: var(--shadow64);
-  overflow: auto;
   display: flex;
   flex-direction: column;
+  inline-size: 320px;
+  max-inline-size: 100vw;
+  max-inline-size: 100dvw;
+  max-block-size: 100vh;
+  max-block-size: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  box-shadow: var(--shadow64);
   animation-duration: var(--durationGentle);
   animation-timing-function: var(--curveEasyEase);
   animation-fill-mode: both;
 }
-.bui-drawer > .header {
-  padding: var(--spacingVerticalXXL) var(--spacingHorizontalXXL) var(--spacingVerticalS) var(--spacingHorizontalXXL);
+.bui-drawer > .bui-drawer-animation-boundary {
   display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  max-block-size: inherit;
+  overflow: hidden;
+}
+.bui-drawer .bui-v3-drawer-description {
+  order: 1;
+  flex: 0 0 auto;
+  margin: 0 var(--spacingHorizontalXXL) var(--spacingVerticalM);
+  color: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+.bui-drawer .header {
+  order: 0;
+  display: flex;
+  flex: 0 0 auto;
   flex-direction: row;
   gap: var(--spacingHorizontalS);
-  align-items: center;
+  align-items: flex-start;
   box-sizing: border-box;
+  padding: var(--spacingVerticalXXL) var(--spacingHorizontalXXL) var(--spacingVerticalM);
 }
-.bui-drawer > .header > .title {
-  flex: 1;
+.bui-drawer .header > .heading {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--spacingVerticalXS);
+}
+.bui-drawer .header > .heading > .title {
+  flex: 0 0 auto;
+  margin: 0;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase500);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase500);
 }
-.bui-drawer > .content {
-  flex: 1;
-  overflow: auto;
+.bui-drawer .header > .heading > .bui-v3-drawer-description {
+  margin: 0;
+  color: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+.bui-drawer .content {
+  order: 2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 32px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--spacingHorizontalXXL) var(--spacingVerticalM);
+  box-sizing: border-box;
+}
+.bui-drawer .footer {
+  order: 3;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--spacingHorizontalS);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalXXL);
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  background-color: var(--colorNeutralBackground1);
 }
 .bui-drawer.hide {
   display: none;
 }
 .bui-drawer.end {
-  right: 0;
-  top: 0;
-  height: 100vh;
+  inset-inline-end: 0;
+  inset-block: 0;
+  block-size: 100vh;
+  block-size: 100dvh;
   animation-name: fade-in, slide-in-right;
 }
 .bui-drawer.end.hiding {
   animation-name: fade-out, slide-out-right;
 }
 .bui-drawer.start {
-  left: 0;
-  top: 0;
-  height: 100vh;
+  inset-inline-start: 0;
+  inset-block: 0;
+  block-size: 100vh;
+  block-size: 100dvh;
   animation-name: fade-in, slide-in-left;
 }
 .bui-drawer.start.hiding {
   animation-name: fade-out, slide-out-left;
 }
 .bui-drawer.top {
-  left: 0;
-  top: 0;
-  width: 100vw;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 320px;
   animation-name: fade-in, slide-in-top;
 }
 .bui-drawer.top.hiding {
   animation-name: fade-out, slide-out-top;
 }
 .bui-drawer.bottom {
-  left: 0;
-  bottom: 0;
-  width: 100vw;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 320px;
   animation-name: fade-in, slide-in-bottom;
 }
 .bui-drawer.bottom.hiding {
   animation-name: fade-out, slide-out-bottom;
 }
 .bui-drawer.start.medium, .bui-drawer.end.medium {
-  width: 600px;
+  inline-size: 592px;
 }
 .bui-drawer.start.large, .bui-drawer.end.large {
-  width: 950px;
+  inline-size: 940px;
 }
 .bui-drawer.start.full, .bui-drawer.end.full {
-  width: 100vw;
+  inline-size: 100vw;
+  inline-size: 100dvw;
 }
 .bui-drawer.top.medium, .bui-drawer.bottom.medium {
-  height: 35vh;
+  block-size: 592px;
 }
 .bui-drawer.top.large, .bui-drawer.bottom.large {
-  height: 70vh;
+  block-size: 940px;
 }
 .bui-drawer.top.full, .bui-drawer.bottom.full {
-  height: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+.bui-drawer.hide.hiding {
+  pointer-events: none;
 }
 
-.rtl .bui-drawer.end, [dir=rtl] .bui-drawer.end {
-  left: 0;
-  right: unset;
+[dir=rtl] .bui-drawer.end,
+.rtl .bui-drawer.end {
   animation-name: fade-in, slide-in-left;
 }
-.rtl .bui-drawer.end.hiding, [dir=rtl] .bui-drawer.end.hiding {
+[dir=rtl] .bui-drawer.end.hiding,
+.rtl .bui-drawer.end.hiding {
   animation-name: fade-out, slide-out-left;
 }
-.rtl .bui-drawer.start, [dir=rtl] .bui-drawer.start {
-  left: unset;
-  right: 0;
+[dir=rtl] .bui-drawer.start,
+.rtl .bui-drawer.start {
   animation-name: fade-in, slide-in-right;
 }
-.rtl .bui-drawer.start.hiding, [dir=rtl] .bui-drawer.start.hiding {
+[dir=rtl] .bui-drawer.start.hiding,
+.rtl .bui-drawer.start.hiding {
   animation-name: fade-out, slide-out-right;
 }
 
 @media (min-width: 0) {
   .drawer-xs {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-xs > .header {
+  .drawer-xs > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-xs > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-xs > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-xs.hide {
     display: flex;
@@ -2543,15 +2629,25 @@
 @media (min-width: 576px) {
   .drawer-sm {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-sm > .header {
+  .drawer-sm > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-sm > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-sm > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-sm.hide {
     display: flex;
@@ -2560,15 +2656,25 @@
 @media (min-width: 768px) {
   .drawer-md {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-md > .header {
+  .drawer-md > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-md > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-md > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-md.hide {
     display: flex;
@@ -2577,15 +2683,25 @@
 @media (min-width: 992px) {
   .drawer-lg {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-lg > .header {
+  .drawer-lg > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-lg > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-lg > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-lg.hide {
     display: flex;
@@ -2594,15 +2710,25 @@
 @media (min-width: 1200px) {
   .drawer-xl {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-xl > .header {
+  .drawer-xl > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-xl > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-xl > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-xl.hide {
     display: flex;
@@ -2611,20 +2737,66 @@
 @media (min-width: 1400px) {
   .drawer-xxl {
     position: initial;
-    width: 100% !important;
-    height: 100% !important;
-    background-color: inherit;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    max-block-size: none;
+    overflow: visible;
     color: inherit;
+    background-color: inherit;
+    border: 0;
     box-shadow: inherit;
     animation-name: none !important;
   }
-  .drawer-xxl > .header {
+  .drawer-xxl > .bui-drawer-animation-boundary {
+    max-block-size: none;
+    overflow: visible;
+  }
+  .drawer-xxl > .bui-drawer-animation-boundary > .header {
     display: none;
+  }
+  .drawer-xxl > .bui-drawer-animation-boundary > .content {
+    overflow: visible;
   }
   .drawer-xxl.hide {
     display: flex;
   }
 }
+@media (max-width: 480px) {
+  .bui-drawer .header {
+    padding-inline: var(--spacingHorizontalL);
+  }
+  .bui-drawer .content {
+    padding-inline: var(--spacingHorizontalL);
+  }
+  .bui-drawer .footer {
+    padding-inline: var(--spacingHorizontalL);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-drawer {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
+@media (forced-colors: active) {
+  .bui-drawer {
+    forced-color-adjust: auto;
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .bui-drawer .footer {
+    border-block-start-color: CanvasText;
+    background-color: Canvas;
+  }
+}
+.bui-drawer.top,
+.bui-drawer.bottom {
+  inline-size: 100vw;
+  inline-size: 100dvw;
+}
+
 .bui-dropdown-select {
   --fui-text-field-line-height: var(--lineHeightBase300);
   --fui-text-field-font-size: var(--fontSizeBase300);

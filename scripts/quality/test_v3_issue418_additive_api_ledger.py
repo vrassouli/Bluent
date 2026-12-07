@@ -93,9 +93,9 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             avatar_properties["InitialsSeparator"],
             "String | get=True set=True | ParameterAttribute",
         )
-        # Issue #447 adds one additive Tag parameter; the #418-specific contracts above remain unchanged.
-        self.assertEqual(property_count, 817)
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 198)
+        # Issue #447 added one Tag parameter; #460 adds eight Drawer/DrawerContent properties and two methods. The #418-specific contracts above remain unchanged.
+        self.assertEqual(property_count, 825)
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 200)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
