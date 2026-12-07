@@ -7,10 +7,16 @@
 @* Constrain the actual measured Overflow root, not merely its TabList ancestor. *@
 <style>
     #menulist-consumer-overflow_overflow {
-        inline-size: 176px;
-        min-inline-size: 176px;
-        max-inline-size: 176px;
-        flex: 0 0 176px;
+        width: 176px !important;
+        min-width: 176px !important;
+        max-width: 176px !important;
+        flex: 0 0 176px !important;
+    }
+
+    #menulist-consumer-overflow_overflow > .tab-item {
+        width: 120px !important;
+        min-width: 120px !important;
+        flex: 0 0 120px !important;
     }
 </style>
 <div class="p-5 d-flex flex-column gap-6" data-testid="menulist-consumer-probe">

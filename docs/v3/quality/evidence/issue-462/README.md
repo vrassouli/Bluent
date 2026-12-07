@@ -135,8 +135,8 @@ The task branch was rebased onto the latest `bluent-v3` integration head. The fo
 | Popover foundation compatibility tests | Python | **7/7** |
 | Root Menu browser probe | Chrome WebAssembly | **40/40** |
 | Root Menu browser probe | Chrome InteractiveServer | **40/40** |
-| Independent MenuList consumers | Chrome WebAssembly | **22/22** |
-| Independent MenuList consumers | Chrome InteractiveServer | **22/22** |
+| Independent MenuList consumers (including explicit 176px/120px Overflow geometry) | Chrome WebAssembly | **23/23** |
+| Independent MenuList consumers (including explicit 176px/120px Overflow geometry) | Chrome InteractiveServer | **23/23** |
 | Shared Popover runtime contract | Chrome WebAssembly | **122/122** |
 | Shared Popover runtime contract | Chrome InteractiveServer | **91/91** |
 
@@ -144,7 +144,7 @@ The full warning-as-error Release solution build completed with **0 warnings / 0
 
 ### New browser evidence
 
-- `consumer-screenshots/wasm-chrome/` and `consumer-screenshots/server-chrome/`: fresh per-assertion JSON and five consumer screenshots per renderer. The constrained Overflow fixture limits the actual `.bui-overflow` element whose `clientWidth` is measured, making the test independent of the Windows runner's 1440px viewport.
+- `consumer-screenshots/wasm-chrome/` and `consumer-screenshots/server-chrome/`: fresh per-assertion JSON and five consumer screenshots per renderer. The Overflow fixture pins the measured `.bui-overflow` root to 176px and direct tab items to 120px; a separate assertion verifies the computed geometry before testing hidden trailing tabs, avoiding cross-engine flex shrink differences.
 - `wasm-chrome/` and `server-chrome/`: fresh root Menu runtime JSON and Light/Dark/RTL/browser-emulated Forced Colors screenshots (40 assertions per renderer).
 - `popover-runtime/`: full shared Popover runtime JSON and screenshots, including the zero-transition reduced-motion Escape case. The test now pairs the surface to its registered trigger using the runtime identity (`surfaceId = triggerId + "_surface"`), verifies any authored `aria-controls` agrees when present, and verifies focus returns to that exact trigger rather than independently selecting elements by text. Generic Popover keeps trigger disclosure state opt-in, so the probe accepts absent `aria-controls` / `aria-expanded` when the component does not own those attributes.
 
