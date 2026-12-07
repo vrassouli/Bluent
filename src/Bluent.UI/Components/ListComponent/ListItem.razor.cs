@@ -1,4 +1,4 @@
-﻿using Bluent.Core;
+using Bluent.Core;
 using Bluent.UI.Common.Utilities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Routing;
@@ -25,6 +25,12 @@ public partial class ListItem
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
     private bool IsLink => !string.IsNullOrEmpty(Href);
+    private object GetItemId() =>
+        AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("id", out var customId)
+            ? customId
+            : Id;
+    private bool IsDropdownOption => AdditionalAttributes?.TryGetValue("data-bui-dropdown-option", out var marker) == true &&
+        string.Equals(Convert.ToString(marker), "true", StringComparison.OrdinalIgnoreCase);
     // private bool IsDraggable => Draggable ?? List.Draggable;
 
     public ListItem()

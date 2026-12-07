@@ -1,6 +1,7 @@
-﻿using Bluent.UI.Enums;
+using Bluent.UI.Enums;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bluent.UI.Components;
 
@@ -31,6 +32,8 @@ public partial class Button
     [CascadingParameter] public Overflow? Overflow { get; set; } = default!;
 
     private Popover? _popover;
+    private ElementReference _elementReference;
+    internal ValueTask FocusAsync() => _elementReference.FocusAsync();
     private bool IsLink => !string.IsNullOrEmpty(Href);
     private bool IsDropdownButton => Dropdown != null && !OnClick.HasDelegate;
     private bool IsSplitButton => Dropdown != null && OnClick.HasDelegate;

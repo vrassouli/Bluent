@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -123,4 +123,7 @@
   <data name="Select..." xml:space="preserve">
     <value>انتخاب کنید...</value>
   </data>
+  <data name="Options" xml:space="preserve"><value>گزینه‌ها</value></data>
+  <data name="FilterOptions" xml:space="preserve"><value>فیلتر گزینه‌ها</value></data>
+  <data name="ClearFilter" xml:space="preserve"><value>پاک کردن فیلتر</value></data>
 </root>

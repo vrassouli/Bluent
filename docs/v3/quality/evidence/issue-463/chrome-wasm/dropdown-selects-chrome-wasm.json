@@ -1,0 +1,519 @@
+{
+  "issue": 463,
+  "branch": "v3/issue-463-dropdownselect",
+  "browser": "Chrome headless (installed Dev01 browser)",
+  "renderMode": "Blazor WebAssembly Debug demo host",
+  "url": "http://127.0.0.1:53452/components/dropdown-selects",
+  "assertions": [
+    {
+      "name": "interactive Blazor showcase mounted with native disclosure triggers",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "all disclosure triggers are native buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "no nested interactive buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "multi-select initial values hydrate into two Tags",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "multi-select Tags expose separate native dismiss buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "HideClear suppresses every selected Tag dismiss action",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "disabled state reaches the native trigger",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "invalid state reaches the trigger accessibility tree",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "RTL showcase host resolves to RTL",
+      "pass": true,
+      "details": {
+        "triggerCount": 8,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "Real demo Header Switch changes DropdownSelect Light/Dark colors and restores Light",
+      "pass": true,
+      "details": {
+        "initialTheme": {
+          "checked": false,
+          "theme": "light",
+          "background": "rgb(255, 255, 255)",
+          "foreground": "rgb(36, 36, 36)"
+        },
+        "lightState": {
+          "checked": false,
+          "theme": "light",
+          "background": "rgb(255, 255, 255)",
+          "foreground": "rgb(36, 36, 36)"
+        },
+        "darkState": {
+          "checked": true,
+          "theme": "dark",
+          "background": "rgb(41, 41, 41)",
+          "foreground": "rgb(255, 255, 255)"
+        },
+        "restoredLightState": {
+          "checked": false,
+          "theme": "light",
+          "background": "rgb(255, 255, 255)",
+          "foreground": "rgb(36, 36, 36)"
+        },
+        "colorsChanged": true,
+        "lightRestored": true
+      }
+    },
+    {
+      "name": "Popover opens and connects aria-expanded/aria-controls to a real surface",
+      "pass": true,
+      "details": {
+        "id": "f3ba5f53f",
+        "expanded": "true",
+        "controls": "f73dd2bdc_listbox",
+        "targetExists": true,
+        "targetVisible": true,
+        "activationMode": "CDP pointer",
+        "pointerDiagnostic": false
+      }
+    },
+    {
+      "name": "BottomStart placement is applied to the visible popup surface",
+      "pass": true,
+      "details": {
+        "triggerBottom": 247.25,
+        "triggerLeft": 314,
+        "surfaceTop": 15.25,
+        "surfaceBottom": 213.25,
+        "surfaceLeft": 314,
+        "requestedPlacement": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "DropdownList popup exposes a named listbox and options with valid ids and selected states",
+      "pass": true,
+      "details": {
+        "role": "listbox",
+        "label": "Options",
+        "count": 13,
+        "allHaveStableIds": true,
+        "allExposeSelectedState": true,
+        "nestedInteractiveCount": 0
+      }
+    },
+    {
+      "name": "ArrowDown transfers focus into the listbox and resolves aria-activedescendant",
+      "pass": true,
+      "details": {
+        "id": "f73dd2bdc_listbox_option_1",
+        "position": "2",
+        "setSize": "100",
+        "focusOnListbox": true
+      }
+    },
+    {
+      "name": "ArrowDown advances to the next option",
+      "pass": true,
+      "details": {
+        "firstActive": {
+          "id": "f73dd2bdc_listbox_option_1",
+          "position": "2",
+          "setSize": "100",
+          "focusOnListbox": true
+        },
+        "nextActive": {
+          "id": "f73dd2bdc_listbox_option_2",
+          "position": "3"
+        }
+      }
+    },
+    {
+      "name": "End moves to the final option and keeps it in the virtualized DOM",
+      "pass": true,
+      "details": {
+        "id": "f73dd2bdc_listbox_option_99",
+        "position": "100",
+        "setSize": "100"
+      }
+    },
+    {
+      "name": "Home returns to the first option",
+      "pass": true,
+      "details": {
+        "id": "f73dd2bdc_listbox_option_0",
+        "position": "1"
+      }
+    },
+    {
+      "name": "Multi-select listbox reports multiselect state and selected options without nested controls",
+      "pass": true,
+      "details": {
+        "multi": "true",
+        "optionCount": 13,
+        "selectedCount": 2,
+        "nestedInteractiveCount": 0,
+        "allExposeSelectedState": true
+      }
+    },
+    {
+      "name": "Enter toggles the active multi-select option off",
+      "pass": true,
+      "details": {
+        "keyboardActive": {
+          "listboxId": "f2c077c3a_listbox",
+          "optionId": "f2c077c3a_listbox_option_0"
+        },
+        "keyboardBefore": {
+          "selected": "true",
+          "count": 2
+        },
+        "keyboardDeselected": {
+          "selected": "false",
+          "count": 1
+        }
+      }
+    },
+    {
+      "name": "Space toggles the active multi-select option back on",
+      "pass": true,
+      "details": {
+        "keyboardActive": {
+          "listboxId": "f2c077c3a_listbox",
+          "optionId": "f2c077c3a_listbox_option_0"
+        },
+        "keyboardBefore": {
+          "selected": "true",
+          "count": 2
+        },
+        "keyboardReselected": {
+          "selected": "true",
+          "count": 2
+        }
+      }
+    },
+    {
+      "name": "Escape closes the popup and restores trigger focus",
+      "pass": true,
+      "details": {
+        "expanded": "false",
+        "focused": true
+      }
+    },
+    {
+      "name": "Outside click dismisses the open DropdownSelect popup",
+      "pass": true,
+      "details": {
+        "outsideSetup": {
+          "triggerId": "f3ba5f53f",
+          "expanded": "false",
+          "triggerPoint": {
+            "x": 498,
+            "y": 233.25
+          },
+          "outsidePoint": {
+            "x": 514,
+            "y": 78.75
+          }
+        },
+        "outsideClosed": {
+          "expanded": "false",
+          "surfaceVisible": false
+        }
+      }
+    },
+    {
+      "name": "TopStart placement renders the popup above its trigger",
+      "pass": true,
+      "details": {
+        "topPlacementPoint": {
+          "id": "f2e4992fe",
+          "x": 498,
+          "y": 414.5
+        },
+        "topGeometry": {
+          "triggerTop": 400.5,
+          "surfaceTop": 376.5,
+          "surfaceBottom": 394.5,
+          "surfaceHeight": 18
+        }
+      }
+    },
+    {
+      "name": "Forced-colors emulation preserves a visible keyboard focus outline",
+      "pass": true,
+      "details": {
+        "forcedColors": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(26, 235, 255)"
+      }
+    },
+    {
+      "name": "Reduced-motion preference suppresses the nonessential underline transition",
+      "pass": true,
+      "details": {
+        "mediaMatches": true,
+        "transitionDuration": "0s"
+      }
+    },
+    {
+      "name": "Tag dismissal removes the chosen value and switches to the remaining single-value clear presentation",
+      "pass": true,
+      "details": {
+        "dismissedName": "Dismiss Name 1",
+        "multiClicked": {
+          "clicked": true,
+          "before": {
+            "tagCount": 2,
+            "buttonCount": 2,
+            "label": "Dismiss Name 1",
+            "title": "Dismiss Name 1",
+            "html": "<button aria-label=\"Dismiss Name 1\" title=\"Dismiss Name 1\" id=\"f79405cbb\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f9ae547b\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
+          }
+        },
+        "afterDismiss": {
+          "tagCount": 0,
+          "clearButtonCount": 1,
+          "clearLabel": "Clear selected value: Name 0",
+          "triggerText": "Name 0",
+          "selectedText": "Selected values: 25f7dfdf-ea22-4e5b-822c-1650281bf7f0",
+          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f767aed3e\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f2c077c3a_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f11576298\" class=\"bui-button transparent select dropdown-trigger\" _bl_21=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"fef6a4e6\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f44d0c20c\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 0</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 0\" title=\"Clear selected value: Name 0\" id=\"f1dac9913\" class=\"bui-button icon transparent small dropdown-clear\" _bl_51=\"\"><!--!--><i aria-hidden=\"true\" id=\"f269faa20\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f15ab26de\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: 25f7dfdf-ea22-4e5b-822c-1650281bf7f0</pre>"
+        },
+        "exceptions": []
+      }
+    },
+    {
+      "name": "320px viewport does not create page-level horizontal overflow",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "visualViewport": 320,
+        "rootClientWidth": 320,
+        "rootScrollWidth": 320,
+        "bodyClientWidth": 320,
+        "bodyScrollWidth": 320,
+        "main": null,
+        "sectionWidth": 285,
+        "right": 295,
+        "overflow": false,
+        "offenders": [
+          {
+            "tag": "div",
+            "id": null,
+            "className": "page",
+            "left": 0,
+            "right": 320,
+            "width": 320,
+            "clientWidth": 320,
+            "scrollWidth": 380,
+            "overflowBy": 60,
+            "position": "static",
+            "overflowX": "auto",
+            "before": "none",
+            "after": "none",
+            "text": "Bluent\n\n\n\n    Dark theme\n\n    Right-to-left layout\n    Home\n"
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "className": "header",
+            "left": 0,
+            "right": 320,
+            "width": 320,
+            "clientWidth": 320,
+            "scrollWidth": 380,
+            "overflowBy": 60,
+            "position": "static",
+            "overflowX": "visible",
+            "before": "none",
+            "after": "none",
+            "text": "Bluent\n\n\n\n    Dark theme\n\n    Right-to-left layout"
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "className": "sidebar d-flex flex-column expanded",
+            "left": 0,
+            "right": 262.4,
+            "width": 262.4,
+            "clientWidth": 247,
+            "scrollWidth": 262,
+            "overflowBy": 15,
+            "position": "absolute",
+            "overflowX": "auto",
+            "before": "none",
+            "after": "none",
+            "text": "Home\n            Getting started\n            Component Lab ("
+          },
+          {
+            "tag": "div",
+            "id": null,
+            "className": "bui-switch label-after unchecked  ",
+            "left": 279,
+            "right": 380.4,
+            "width": 101.4,
+            "clientWidth": 101,
+            "scrollWidth": 101,
+            "overflowBy": 0,
+            "position": "relative",
+            "overflowX": "visible",
+            "before": "none",
+            "after": "none",
+            "text": "Right-to-left layout"
+          },
+          {
+            "tag": "label",
+            "id": null,
+            "className": "",
+            "left": 335,
+            "right": 380.4,
+            "width": 45.4,
+            "clientWidth": 45,
+            "scrollWidth": 45,
+            "overflowBy": 0,
+            "position": "static",
+            "overflowX": "visible",
+            "before": "none",
+            "after": "none",
+            "text": "Right-to-left layout"
+          },
+          {
+            "tag": "input",
+            "id": "f43c2fa17",
+            "className": "",
+            "left": 279,
+            "right": 335,
+            "width": 56,
+            "clientWidth": 56,
+            "scrollWidth": 56,
+            "overflowBy": 0,
+            "position": "absolute",
+            "overflowX": "visible",
+            "before": "none",
+            "after": "none",
+            "text": ""
+          },
+          {
+            "tag": "span",
+            "id": null,
+            "className": "indicator",
+            "left": 287,
+            "right": 327,
+            "width": 40,
+            "clientWidth": 38,
+            "scrollWidth": 38,
+            "overflowBy": 0,
+            "position": "static",
+            "overflowX": "visible",
+            "before": "none",
+            "after": "none",
+            "text": ""
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "hostLogTail": null
+}

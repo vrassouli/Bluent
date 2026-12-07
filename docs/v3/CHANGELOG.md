@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### DropdownSelect (#463) — selected-value disclosure and multi-value synchronization
+
+- Retain the existing DropdownSelect/DropdownList public parameter surface; render a native Button trigger that remains a stable component instance across empty/single/multiple selection, and let the shared Popover own disclosure and dismissal lifecycle.
+- Keep trigger, selected Tags and clear actions as sibling controls; localize the clear/trigger accessible names in English and fa-IR. Honor CanClear/HideClear for both single and multi selections.
+- Hydrate initial and externally changed DropdownList.Values through ItemProvider and emit detached callback snapshots. DropdownList now owns named listbox/option semantics and Blazor-managed Arrow/Home/End/Page/Enter/Space navigation through its virtualized items; generic DropdownSelect fragments remain consumer-owned.
+- Add logical RTL, focus-visible, disabled/invalid, forced-colors and reduced-motion styling using existing tokens. Trigger/clear keep the Button brand focus ring; the listbox uses a matching token with dark-theme fallback. Base field height remains 32px with no public Size/Density API.
+- Add owned Penpot Page 80 proposal, v3 component reference, design/API contract, complete source-audited API/callback/type/asset inventory, M49 migration record, task Skill, focused 7/7 renderer tests and `/components/dropdown-selects` showcase. Full Release solution build passes with 0 warnings/errors; full tests pass 494/494; docs/Skill/link guards pass. Chrome/Edge × WebAssembly/production-published InteractiveServer local browser matrix passes 108/108. Native Windows Contrast Themes, spoken screen-reader output, hosted exact-head CI, human design sign-off and full 12-placement visual reflow remain pending. Work is isolated to `v3/issue-463-dropdownselect`; stable 2.x remains unchanged.
 ### Drawer (#460) — Fluent-aligned surface composition and opt-in modal accessibility
 
 - Preserve the existing DrawerPosition/DrawerSize values and IDrawerService overloads. Add explicit AccessibleName/AccessibleDescription, localized CloseButtonLabel, opt-in EnableModalKeyboard, InitialFocusTargetId and ReturnFocusTargetId configuration.
