@@ -3,6 +3,7 @@
   "issue": 462,
   "date": "2026-12-07",
   "branch": "v3/issue-462-menulist",
+  "head": "acd7808e923a78c3719079110e25c52acc828a4b",
   "baseBranch": "bluent-v3",
   "browser": "Google Chrome 158.0.8127.108",
   "host": "Published Production ASP.NET Core host",
@@ -26,7 +27,7 @@
           "observed": [
             {
               "method": "Network.webSocketCreated",
-              "url": "ws://127.0.0.1:56951/_blazor?id=98y63f3bUGwPgg78jWU-Bg"
+              "url": "ws://127.0.0.1:57828/_blazor?id=bIRuDhsW0NmMfEZa0hNoAw"
             },
             {
               "method": "Network.webSocketHandshakeResponseReceived",
@@ -166,7 +167,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -176,7 +177,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -265,7 +266,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -275,7 +276,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -419,7 +420,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -429,7 +430,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -523,7 +524,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -533,7 +534,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -637,7 +638,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -647,7 +648,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -741,7 +742,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -751,7 +752,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -835,12 +836,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -850,7 +851,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -934,12 +935,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -949,7 +950,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1073,12 +1074,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1088,7 +1089,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1172,12 +1173,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1187,7 +1188,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1271,12 +1272,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1286,7 +1287,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1370,12 +1371,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1385,7 +1386,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1469,12 +1470,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1484,7 +1485,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1568,12 +1569,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1583,7 +1584,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1667,12 +1668,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1682,7 +1683,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1766,12 +1767,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1781,7 +1782,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1865,12 +1866,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1880,7 +1881,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -1964,12 +1965,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -1979,7 +1980,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2063,12 +2064,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2078,7 +2079,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2162,12 +2163,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2177,7 +2178,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2261,12 +2262,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2276,7 +2277,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2360,12 +2361,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2375,7 +2376,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2459,12 +2460,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2474,7 +2475,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2558,12 +2559,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2573,7 +2574,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2657,12 +2658,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2672,7 +2673,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -2756,12 +2757,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2771,7 +2772,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -2855,12 +2856,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2870,7 +2871,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -2954,12 +2955,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -2969,7 +2970,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3053,12 +3054,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3068,7 +3069,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3161,12 +3162,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3176,7 +3177,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3260,12 +3261,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3275,7 +3276,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3359,12 +3360,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3374,7 +3375,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3458,12 +3459,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3473,7 +3474,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -3557,12 +3558,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 445.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3572,7 +3573,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -3661,7 +3662,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3671,7 +3672,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -3768,7 +3769,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2bf4ac44",
+            "triggerId": "f4fee24b2",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -3778,7 +3779,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2bf4ac44_surface",
+            "controls": "f4fee24b2_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4161,7 +4162,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4171,7 +4172,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4260,7 +4261,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4270,7 +4271,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4414,7 +4415,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4424,7 +4425,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4518,7 +4519,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4528,7 +4529,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -4632,7 +4633,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4642,7 +4643,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4736,7 +4737,7 @@
               "id": "",
               "className": ""
             },
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4746,7 +4747,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -4830,12 +4831,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4845,7 +4846,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -4929,12 +4930,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -4944,7 +4945,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5068,12 +5069,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5083,7 +5084,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5167,12 +5168,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5182,7 +5183,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5266,12 +5267,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5281,7 +5282,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5365,12 +5366,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5380,7 +5381,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5464,12 +5465,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5479,7 +5480,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5563,12 +5564,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5578,7 +5579,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5662,12 +5663,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5677,7 +5678,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5761,12 +5762,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5776,7 +5777,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5860,12 +5861,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5875,7 +5876,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -5959,12 +5960,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -5974,7 +5975,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6058,12 +6059,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6073,7 +6074,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6157,12 +6158,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6172,7 +6173,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6256,12 +6257,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6271,7 +6272,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6355,12 +6356,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6370,7 +6371,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6454,12 +6455,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6469,7 +6470,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6553,12 +6554,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6568,7 +6569,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6652,12 +6653,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6667,7 +6668,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -6751,12 +6752,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6766,7 +6767,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -6850,12 +6851,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6865,7 +6866,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -6949,12 +6950,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -6964,7 +6965,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7048,12 +7049,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7063,7 +7064,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7156,12 +7157,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7171,7 +7172,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7255,12 +7256,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7270,7 +7271,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7354,12 +7355,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7369,7 +7370,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7453,12 +7454,12 @@
             "triggerFound": true,
             "rect": {
               "x": 531.765625,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7468,7 +7469,7 @@
             },
             "hasPopup": "menu",
             "expanded": "true",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": false,
@@ -7552,12 +7553,12 @@
             "triggerFound": true,
             "rect": {
               "x": 38.234375,
-              "y": 444.8125,
+              "y": 451.8125,
               "width": 186,
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7567,7 +7568,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -7656,7 +7657,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7666,7 +7667,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -7763,7 +7764,7 @@
               "height": 32
             },
             "hitTarget": null,
-            "triggerId": "f2428028b",
+            "triggerId": "fced6f24",
             "triggerTag": "BUTTON",
             "hasCaret": true,
             "popupAttributeCounts": {
@@ -7773,7 +7774,7 @@
             },
             "hasPopup": "menu",
             "expanded": "false",
-            "controls": "f2428028b_surface",
+            "controls": "fced6f24_surface",
             "controlsTargetExists": true,
             "surfaceFound": true,
             "hidden": true,
@@ -8011,20 +8012,25 @@
       ]
     }
   ],
-  "scopeLimits": [
-    "Chrome only locally; Edge is delegated to exact-head Windows GitHub Actions.",
-    "One Button-managed dropdown fixture; not the complete Menu/Toolbar/Overflow/Dock/Drawing consumer matrix.",
-    "Repeated-character and timeout-boundary tests and dynamic Blazor add/remove/reorder cases are not included.",
-    "Forced-colors is browser emulation only; native Windows Contrast Themes, spoken assistive technology and pixel-diff certification are not claimed.",
-    "No exact-head hosted CI result is included in this local report."
-  ],
+  "rootMenuRegression": {
+    "chromeInteractiveServer": {
+      "assertions": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "chromeInteractiveWebAssembly": {
+      "assertions": 40,
+      "passed": 40,
+      "failed": 0
+    }
+  },
   "screenshots": [
     {
       "file": "screenshots/menu-list-server-dark-focus.png",
       "width": 756,
       "height": 413,
-      "bytes": 41471,
-      "sha256": "13f4478b21028a66803f71ea9a7267b848ad41b368844070bafcb41224757319"
+      "bytes": 43120,
+      "sha256": "add08c697f3d47da8b2f212738a4bca346bd4bf34734bb5458068c33acec6007"
     },
     {
       "file": "screenshots/menu-list-server-forced-colors-focus.png",
@@ -8037,8 +8043,8 @@
       "file": "screenshots/menu-list-server-light-focus.png",
       "width": 756,
       "height": 413,
-      "bytes": 43212,
-      "sha256": "a32043f2ded05495723ed8ea24042608e34658047676b210ad74e749480745f3"
+      "bytes": 45716,
+      "sha256": "626bcdf85a2a45e778320b3aac5700110c298cb95a78cbf91e2b45d9c0dc4468"
     },
     {
       "file": "screenshots/menu-list-webassembly-dark-focus.png",
@@ -8058,8 +8064,15 @@
       "file": "screenshots/menu-list-webassembly-light-focus.png",
       "width": 756,
       "height": 413,
-      "bytes": 41609,
-      "sha256": "0e453f4218458f8a023631af9c38ff6924bd5c6f8ad87cf78ab06aa1f7be151b"
+      "bytes": 41615,
+      "sha256": "baf06579cf7ff40b3f073512c55bbacc9a46d4ef522eade464e7ae54b5133b6b"
     }
+  ],
+  "scopeLimits": [
+    "Chrome only locally; Edge is delegated to exact-head Windows GitHub Actions.",
+    "MenuList runtime uses one Button-managed dropdown fixture; it is not the complete Menu/Toolbar/Overflow/Dock/Drawing consumer matrix.",
+    "Repeated-character and timeout-boundary tests and dynamic Blazor add/remove/reorder cases are not included.",
+    "Forced-colors is emulated in Chromium; native Windows Contrast Themes, spoken assistive technology and pixel-diff certification are not claimed.",
+    "No exact-head hosted CI result is included in this local report."
   ]
 }

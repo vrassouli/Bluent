@@ -21,8 +21,8 @@ The fresh local Chrome run used a published Production ASP.NET Core host and rea
 
 | Browser / render mode | Assertions | Passed | Failed |
 | --- | ---: | ---: | ---: |
-| Chrome 158.0.8127.108 · Production InteractiveServer | 64 | 64 | 0 |
-| Chrome 158.0.8127.108 · Production InteractiveWebAssembly | 64 | 64 | 0 |
+| Chrome Google Chrome 158.0.8127.108 · Production InteractiveServer | 64 | 64 | 0 |
+| Chrome Google Chrome 158.0.8127.108 · Production InteractiveWebAssembly | 64 | 64 | 0 |
 | **Total** | **128** | **128** | **0** |
 
 Reproduce on the same macOS host with:
@@ -57,7 +57,7 @@ These are inspectable runtime snapshots, not reviewed pixel-diff baselines. Forc
 
 ## Renderer and build checks
 
-The focused `MenuListRenderSemanticsTests` suite passed 4/4 and the existing `MenuRenderSemanticsTests` suite 5/5. Popover bundle tests passed 26/26 and foundation compatibility tests 5/5. The warning-as-error Release solution build succeeded with 0 warnings and 0 errors; the full solution test suite passed 479/479. The TypeScript and Sass assets were rebuilt from source and the four published JS assets were synchronized with webpack dist.
+The focused `MenuListRenderSemanticsTests` suite passed 4/4 and the existing `MenuRenderSemanticsTests` suite 5/5. Popover bundle tests passed 26/26 and foundation compatibility tests 5/5. The warning-as-error Release solution build succeeded with 0 warnings and 0 errors; the full solution test suite passed 480/480. The TypeScript and Sass assets were rebuilt from source and the four published JS assets were synchronized with webpack dist.
 
 Commands to rerun:
 
