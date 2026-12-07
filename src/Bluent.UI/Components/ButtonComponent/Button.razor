@@ -18,7 +18,12 @@
     if (IsButtonManagedMenuTrigger)
     {
         __builder.AddAttribute(9, "aria-haspopup", "menu");
-        __builder.AddAttribute(10, "aria-expanded", "false");
+        // Static SSR exposes the initial collapsed state. Once interactive,
+        // Popover JS is the sole owner of aria-expanded; rendering a constant
+        // false here would let Blazor's diff renderer compete with live JS
+        // disclosure updates and can leave the trigger stale after Escape.
+        if (!RendererInfo.IsInteractive)
+            __builder.AddAttribute(10, "aria-expanded", "false");
         __builder.AddAttribute(11, "aria-controls", $"{Id}_surface");
         __builder.AddAttribute(12, "data-bui-managed-menu-trigger", "true");
     }

@@ -46,7 +46,7 @@ Canonical implementation sources:
 
 ### Trigger and host composition
 
-`Menu` is a Popover-backed command surface. A Bluent `Button` is the recommended trigger. The existing `BluentButtonManagedMenuTrigger` cascade makes that Button publish a menu disclosure relationship; the Popover is configured with `AccessibleTriggerState=true`. The host uses `display: contents` to preserve `Menu` inherited identity/class/style/Tooltip without creating another layout box. A non-Bluent custom trigger remains caller-owned and must implement equivalent accessible disclosure semantics.
+`Menu` is a Popover-backed command surface. A Bluent `Button` is the recommended trigger. The existing `BluentButtonManagedMenuTrigger` cascade makes that Button publish a menu disclosure relationship; the Popover is configured with `AccessibleTriggerState=true`. Static SSR emits initial `aria-expanded=false`; once the renderer is interactive, the Popover runtime is the sole owner of the live `aria-expanded` value. Interactive Button markup intentionally omits a constant value so Blazor’s render diff cannot overwrite a direct Popover DOM update. A non-Bluent custom trigger remains caller-owned and must implement equivalent accessible disclosure semantics. The host uses `display: contents` to preserve `Menu` inherited identity/class/style/Tooltip without creating another layout box.
 
 ### Surface role and accessible naming
 
