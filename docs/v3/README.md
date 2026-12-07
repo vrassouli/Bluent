@@ -6,6 +6,8 @@
 
 - **ButtonGroup (#451, in progress; unreleased):** [canonical v3 ButtonGroup record](components/button-group.md), [design/API contract](design/BUTTONGROUP-DESIGN-AND-API-CONTRACT.md), and [task Skill](../../.agents/skills/bluent-v3-buttongroup/SKILL.md). The standalone Bluent ButtonGroup remains a visual/semantic composition wrapper; group-level selection/toolbar keyboard behavior is intentionally not added.
 
+- **Dialog (#459, in progress; unreleased):** [canonical v3 Dialog reference](components/dialog.md), [Fluent design/API contract](design/DIALOG-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/DIALOG-API-ASSET-INVENTORY.md), and [task Skill](../../.agents/skills/bluent-v3-dialog/SKILL.md). The service/enum API remains unchanged; #418 named-modal keyboard/focus/ARIA features remain explicitly opt-in. Actual Dialog/Overlay ownership remains in DialogContainer.
+
 ## What is established, and what is not
 
 | Area | Evidence | Boundary |

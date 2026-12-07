@@ -1,0 +1,134 @@
+{
+  "testedAt": "2026-12-06T20:58:25.593Z",
+  "sourceCommit": "920955888852187f50d7bbf79ccd0098f02a190e",
+  "os": "Windows 11 Pro build 28000",
+  "browser": "Edge 158.0.4370.61",
+  "nativeHighContrast": true,
+  "initial": {
+    "url": "http://127.0.0.1:5016/components/dialogs",
+    "ready": "complete",
+    "forced": true,
+    "dir": "ltr",
+    "viewport": {
+      "w": 921,
+      "h": 920
+    },
+    "button": true
+  },
+  "defaultInfo": {
+    "forced": true,
+    "dialog": {
+      "tag": "DIV",
+      "role": null,
+      "ariaModal": null,
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "borderTopColor": "rgb(255, 255, 255)",
+      "borderTopWidth": "1px",
+      "borderStyle": "solid",
+      "shadow": "none",
+      "forcedColorAdjust": "auto",
+      "rect": {
+        "x": 310.5,
+        "y": 412.5,
+        "width": 300,
+        "height": 95
+      }
+    },
+    "overlay": {
+      "tag": "DIV",
+      "background": "rgba(32, 32, 32, 0.4)",
+      "opacity": "0",
+      "display": "block"
+    },
+    "scroll": {
+      "doc": 921,
+      "client": 921
+    },
+    "text": "Dialog title\nLorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam exercitationem cumque repellendus eaque est dolor eius expedita nulla ullam? Tenetur reprehenderit aut voluptatum impedit voluptates in natus iure cumque eaque?\n"
+  },
+  "namedInfo": {
+    "forced": true,
+    "role": null,
+    "ariaModal": null,
+    "labelledby": null,
+    "describedby": null,
+    "background": "rgb(32, 32, 32)",
+    "foreground": "rgb(255, 255, 255)",
+    "borderTopColor": "rgb(255, 255, 255)",
+    "borderTopWidth": "1px",
+    "shadow": "none",
+    "active": {
+      "tag": "DIV",
+      "name": null,
+      "text": "Review details\n    Review the information, then continue or close this dialog.Re"
+    },
+    "buttons": [
+      {
+        "text": "",
+        "disabled": false
+      },
+      {
+        "text": "Open nested dialog",
+        "disabled": false
+      }
+    ]
+  },
+  "axDialogs": [
+    {
+      "role": "dialog",
+      "name": "Review details",
+      "description": "Review the information, then continue or close this dialog.",
+      "modal": true
+    }
+  ],
+  "physicalKeyboard": false,
+  "spokenAssistiveTechnology": false,
+  "nativeHighContrastTheme": "High Contrast Black",
+  "nativeHighContrastApi": "Windows SystemParametersInfo(SPI_SETHIGHCONTRAST) and SPI_GETHIGHCONTRAST",
+  "settledDefaultDialog": {
+    "forcedColors": true,
+    "background": "rgb(32, 32, 32)",
+    "foreground": "rgb(255, 255, 255)",
+    "border": "rgb(255, 255, 255)",
+    "borderWidth": "1px",
+    "boxShadow": "none",
+    "contrastRatio": 16.29325535858735,
+    "rect": {
+      "x": 310.5,
+      "y": 412.5,
+      "width": 300,
+      "height": 95
+    },
+    "overlay": {
+      "background": "rgba(32, 32, 32, 0.4)",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "block"
+    }
+  },
+  "namedDialogAccessibilityTree": {
+    "role": "dialog",
+    "name": "Review details",
+    "description": "Review the information, then continue or close this dialog.",
+    "modal": true
+  },
+  "keyboardAndSpokenAt": {
+    "legacyUnnamedDialogEscape": "did not close; consistent with the legacy unnamed dialog contract",
+    "namedModalKeyboardFlow": "not verified by the native manual probe",
+    "physicalKeyboard": "not performed",
+    "spokenNarratorNvdaVoiceOver": "not performed; NVDA was not installed"
+  },
+  "systemStateRestored": {
+    "highContrastEnabled": false,
+    "flags": 126,
+    "highContrastScheme": "",
+    "previousHighContrastScheme": "",
+    "currentTheme": "C:\\Users\\Vahid\\AppData\\Local\\Microsoft\\Windows\\Themes\\Custom.theme"
+  },
+  "notes": [
+    "The first defaultInfo overlay snapshot in this report was captured during the fade-in transition; settledDefaultDialog records the settled state.",
+    "The .bui-dialog host element has no role attribute; Edge Accessibility.getFullAXTree exposes the named modal as role=dialog with its accessible name, description, and modal=true.",
+    "This is native Windows High Contrast Black, not browser CDP forced-colors emulation."
+  ]
+}

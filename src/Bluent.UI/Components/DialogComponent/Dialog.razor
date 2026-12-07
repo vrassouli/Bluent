@@ -9,12 +9,15 @@
      aria-describedby="@(!string.IsNullOrWhiteSpace(AccessibleName) && !string.IsNullOrWhiteSpace(AccessibleDescription) ? AccessibleDescriptionId : null)"
      aria-modal="@(string.IsNullOrWhiteSpace(AccessibleName) || !IsModal || !EnableModalKeyboard ? null : "true")"
      data-bui-v3-keyboard-modal="@(EnableModalKeyboard && IsModal && !string.IsNullOrWhiteSpace(AccessibleName) ? "" : null)"
-     @onanimationend="AnimationEndedHandler">
-    @if (!UseStandardTitleHeading && !string.IsNullOrWhiteSpace(AccessibleName) && !string.IsNullOrWhiteSpace(AccessibleDescription))
-    {
-        <p class="bui-v3-dialog-description" id="@AccessibleDescriptionId">@AccessibleDescription</p>
-    }
-    <CascadingValue Value="this" IsFixed>
-        @ChildContent
-    </CascadingValue>
+     @onanimationend="AnimationEndedHandler"
+>
+    <div class="bui-dialog-animation-boundary" @onanimationend:stopPropagation="true">
+        @if (!UseStandardTitleHeading && !string.IsNullOrWhiteSpace(AccessibleName) && !string.IsNullOrWhiteSpace(AccessibleDescription))
+        {
+            <p class="bui-v3-dialog-description" id="@AccessibleDescriptionId">@AccessibleDescription</p>
+        }
+        <CascadingValue Value="this" IsFixed>
+            @ChildContent
+        </CascadingValue>
+    </div>
 </div>

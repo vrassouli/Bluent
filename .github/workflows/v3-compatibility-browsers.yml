@@ -554,3 +554,131 @@ jobs:
           path: ${{ runner.temp }}/selectfield-culture-evidence/*
           if-no-files-found: error
           retention-days: 7
+
+  dialog-runtime:
+    name: Dialog / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [InteractiveServer, WebAssembly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Build current Bluent UI JavaScript and CSS assets
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI.Scripts ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI.Scripts run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm --prefix src/Bluent.UI run build:scss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Publish InteractiveServer host and build WebAssembly host
+        shell: pwsh
+        run: |
+          dotnet publish src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Select installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Google/Chrome/Application/chrome.exe')
+          } else {
+            $candidates = @('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Start exact Dialog host, run the real-browser Dialog probe and clean up
+        shell: pwsh
+        env:
+          BLUENT_MODE: ${{ matrix.render_mode }}
+          BLUENT_BROWSER: ${{ matrix.browser }}
+          BLUENT_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          if ($env:BLUENT_MODE -eq 'InteractiveServer') {
+            $port = 5189
+            $route = '/compatibility/dialogs-server'
+            $publishDirectory = Join-Path $env:GITHUB_WORKSPACE 'src/Bluent.UI.Demo.SSR/bin/Release/net10.0/publish'
+            $hostFile = Join-Path $publishDirectory 'Bluent.UI.Demo.SSR.dll'
+            $arguments = 'Bluent.UI.Demo.SSR.dll'
+            $workingDirectory = $publishDirectory
+          } else {
+            $port = 5188
+            $route = ''
+            $hostFile = Join-Path $env:GITHUB_WORKSPACE 'src/Bluent.UI.Demo/bin/Debug/net10.0/Bluent.UI.Demo.dll'
+            $arguments = "run --project src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --no-build --configuration Debug --urls http://127.0.0.1:$port"
+            $workingDirectory = $env:GITHUB_WORKSPACE
+          }
+          if (-not (Test-Path $hostFile)) { throw "Dialog host output is missing: $hostFile" }
+          $hostStdOut = Join-Path $env:RUNNER_TEMP "bluent-dialog-$env:BLUENT_MODE-host.log"
+          $hostStdErr = Join-Path $env:RUNNER_TEMP "bluent-dialog-$env:BLUENT_MODE-host.err.log"
+          $hostProcess = $null
+          $previousAspNetCoreUrls = $env:ASPNETCORE_URLS
+          $env:ASPNETCORE_URLS = "http://127.0.0.1:$port"
+          try {
+            $hostProcess = Start-Process -FilePath dotnet -ArgumentList $arguments -WorkingDirectory $workingDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput $hostStdOut -RedirectStandardError $hostStdErr
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 90; $attempt++) {
+              if ($hostProcess.HasExited) { throw "Dialog host exited before readiness (exit=$($hostProcess.ExitCode)): $env:BLUENT_MODE" }
+              try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$port$route" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $ready = $true; break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "Dialog host did not become ready: $env:BLUENT_MODE on port $port" }
+            $modeKey = if ($env:BLUENT_MODE -eq 'InteractiveServer') { 'server' } else { 'wasm' }
+            $key = "$($env:BLUENT_BROWSER.ToLowerInvariant())-$modeKey"
+            $env:BLUENT_DIALOG_ROUTE = $route
+            $env:BLUENT_DIALOG_RENDER_MODE = if ($env:BLUENT_MODE -eq 'InteractiveServer') { 'InteractiveServer (production published)' } else { 'Blazor WebAssembly Debug' }
+            $env:BLUENT_DIALOG_BROWSER = $env:BLUENT_BROWSER
+            $env:BLUENT_DIALOG_EVIDENCE_KEY = $key
+            $env:BLUENT_DIALOG_SOURCE_SHA = $env:BLUENT_SOURCE_SHA
+            node scripts/quality/probe_v3_dialog_issue459.mjs "http://127.0.0.1:$port"
+            if ($LASTEXITCODE -ne 0) { throw "Dialog browser probe failed with exit code $LASTEXITCODE" }
+          }
+          finally {
+            if ($hostProcess) { & taskkill.exe /PID $hostProcess.Id /T /F 2>$null | Out-Null }
+            Start-Sleep -Milliseconds 250
+            foreach ($logPath in @($hostStdOut,$hostStdErr)) {
+              if ($logPath -and (Test-Path $logPath)) {
+                Write-Output "--- Dialog host log: $logPath ---"
+                Get-Content $logPath -Tail 160
+              }
+            }
+            $owned = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and $_.CommandLine -like '*bluent-v3-459-*'
+            })
+            foreach ($item in $owned) { Stop-Process -Id ([int]$item.ProcessId) -Force -ErrorAction SilentlyContinue }
+            Start-Sleep -Milliseconds 250
+            $remaining = @(Get-CimInstance Win32_Process | Where-Object {
+              $_.Name -in @('chrome.exe','msedge.exe') -and $_.CommandLine -like '*bluent-v3-459-*'
+            })
+            if ($remaining.Count -gt 0) { throw "Dialog-owned browser processes remain: $($remaining.Count)" }
+            if ($null -eq $previousAspNetCoreUrls) { Remove-Item Env:ASPNETCORE_URLS -ErrorAction SilentlyContinue }
+            else { $env:ASPNETCORE_URLS = $previousAspNetCoreUrls }
+          }
+      - name: Preserve Dialog JSON and viewport screenshots regardless of success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-dialog-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: docs/v3/quality/evidence/issue-459
+          if-no-files-found: error
+          retention-days: 7

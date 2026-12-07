@@ -1,0 +1,10 @@
+@namespace Bluent.UI.Demo.Pages.Pages.Components.DialogComponents
+
+<div class="d-flex flex-column gap-3">
+    <p>Review the contact details before continuing. This content is deliberately custom so the dialog can focus a control inside the caller-owned fragment.</p>
+    <div class="d-flex flex-column gap-1">
+        <label for="dialog-initial-focus-field">Reference name</label>
+        <input id="dialog-initial-focus-field" class="form-control" value="Quarterly review" />
+    </div>
+    <p class="text-secondary">Initial focus is requested by element id. The caller owns the target element and must ensure it exists, is visible, and is enabled when the dialog opens.</p>
+</div>

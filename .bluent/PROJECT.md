@@ -1318,3 +1318,72 @@ Issue #453 is **Closed** and GitHub Project #5 Status is **Done**. PR [#594](htt
 - Actual NVDA 2026.3.0.58174 Speech Viewer confirmed trigger expanded/collapsed, detached grouping name, in-surface Switch accessible name and on/off state. Space toggled the focused Switch, Escape dismissed the Popover and restored focus to the trigger. The selected speech excerpt is retained. The temporary Speech Viewer startup preference was removed; original NVDA config was restored byte-for-byte and verified by SHA-256 `C189685BB3977482DC0A89905777DF160371EE2D392DA10DF493B326F081CD88`.
 - Limits: task-scoped native High Contrast and NVDA acceptance are complete; this is not blanket WCAG certification, an independent human design signature/pixel-diff approval, or a Narrator/VoiceOver cross-reader claim. Debug-only Hot Reload settings produced a 404 during the local session; the actual demo route responded HTTP 200 and shipped Fluent font loaded HTTP 200. The detached Popover itself had no horizontal overflow at the tested viewport.
 - No merge to Dev/main/stable, no NuGet publication, release or deployment. Issue remains Open until PR #599 is accepted and merged into `bluent-v3`.
+
+
+## 2026-12-06 — Issue #459 Dialog implementation checkpoint
+
+Issue [#459](https://github.com/vrassouli/Bluent/issues/459) is being implemented on isolated branch `v3/issue-459-dialog`, targeting `bluent-v3`. Project #5 remains **In progress**. The component lifecycle, animation-event boundary, responsive sizing/scroll behavior, demo, source-derived v3 reference, API/design contract, asset inventory and task Skill have been updated without changing released 2.x APIs. The tracked Sass output and packaged minified CSS were regenerated from `_dialog.scss`.
+
+Local verification: focused `DialogContainerTests` 15/15; Bluent.UI, Demo.Pages and Demo Release builds passed with warnings as errors; current-source Chrome/WebAssembly runtime probe passed **17/17** and retained its JSON plus three PNG captures under `docs/v3/quality/evidence/issue-459/`. The real-browser run uncovered and fixed the wrapper `max-height: inherit` regression that otherwise allowed body content to overflow the viewport.
+
+The Penpot page 79 and all three Dialog boards are now titled **AI REVIEWED · V3 PROPOSAL**. Technical parity review corrected the size board to match CSS: Small 300px, Medium 600px, Large 900px, FullWidth viewport-fit with 16px safe insets. This is not independent designer approval or pixel-diff signoff.
+
+Exact-head hosted CI at `cccb7c613aca3b9721d731420925533da43c95b7` completed **11/12 workflows**; 29/30 compatibility-browser jobs passed. The one remaining failure is unrelated LabelInfo / Chrome / `fa-IR` disclosure state (`expanded` and `controls` missing), not a Dialog regression. The workflow remains red. The dedicated InteractiveServer Dialog attempt did not open the dialog and is not recorded as a pass; no separate Edge Dialog-specific pass is claimed. Native OS contrast, physical keyboard and spoken AT still need acceptance. Keep #459 In progress and PR #604 Draft; no merge/release/publish until gates pass and approval is recorded.
+
+See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md) and the task Skill for reproduction and limitations.
+
+
+## 2026-12-06 — Issue #459 Dialog runtime coverage follow-up
+
+The earlier checkpoint above records the then-current 17/17 WebAssembly run and the first unsuccessful Server attempt. That state is superseded by a corrected, source-matched runtime probe and a real fixture:
+
+- Added `src/Bluent.UI.Demo.SSR/Components/Pages/DialogsInteractiveServerProbe.razor`, which hosts the exact shared `Dialogs` showcase and `Containers` portal at `/compatibility/dialogs-server` under `InteractiveServer`.
+- Re-ran the same 25-assertion probe in Chrome 158: **25/25 WebAssembly** and **25/25 production-published InteractiveServer**. Both prove the current shared Dialog implementation, not a mock.
+- Extended the browser probe to wait for entrance animation completion and measure all four size values: Small 300px, Medium 600px, Large 900px, FullWidth = layout client width − 32px (1248px at 1280px available width; 1233px with a 15px classic scrollbar), preserving 16px safe gutters. Short viewport/body-only scroll, nested animation isolation, modal/modeless semantics, AX tree, focus/key flow and reduced motion remain green.
+- Added the dedicated `dialog-runtime` four-cell Chrome/Edge × InteractiveServer/WebAssembly job to `.github/workflows/v3-compatibility-browsers.yml`; it retains JSON and PNG evidence per cell. First exact-head hosted results are pending.
+- Updated the canonical reference, design/API contract, task Skill, evidence README and component router. The Penpot source remains AI-reviewed proposal/technical parity, not a claim of independent visual sign-off or pixel-diff acceptance.
+
+The previous compatibility workflow's sole red result was Label Info / Chrome / `fa-IR` disclosure state, unrelated to Dialog. It remains out of scope for this task branch and must still be reported, not masked. Native OS Contrast Themes, physical keyboard and spoken screen-reader checks remain distinct and are not inferred from Chromium automation. #459 stays **In progress**, PR #604 stays Draft until latest exact-head hosted CI and applicable acceptance/merge gates are complete. No stable 2.x branch, NuGet package, release or deployment is changed.
+
+See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md), the [canonical component record](../docs/v3/components/dialog.md) and the task Skill for reproduction and limitations.
+
+
+## 2026-12-06 — Issue #459 Dialog RTL/theme/Forced Colors follow-up
+
+The local probe was expanded from 25 to **31 assertions** for both Chrome render modes. The six added checks exercise RTL direction and portal bounds, actual Light/Dark host-token changes, and Forced Colors system surface/text/border plus a calculated text contrast ratio of 21:1 in Chromium emulation. The matching Dialog surface CSS now uses `Canvas`/`CanvasText`, a visible system-color border and no shadow under `forced-colors: active`; Sass output and packaged CSS were regenerated.
+
+Current local results: **31/31 WebAssembly** and **31/31 production-published InteractiveServer**. Both reports and seven captures per mode are retained under `docs/v3/quality/evidence/issue-459/`. These are browser emulation results, not native Windows Contrast Themes, physical keyboard, or spoken screen-reader acceptance. The previous hosted four-cell 25-assertion matrix passed 4/4; the expanded 31-assertion probe must be verified on a fresh exact source head before review. No status promotion, merge, package publication or deployment is implied by these local passes.
+
+
+## 2026-12-07 — Issue #459 native Windows named-modal keyboard follow-up
+
+A Windows 11 Pro build 28000 / Edge 158.0.4370.61 task-head test ran with the real Windows High Contrast Black scheme enabled. The native system state reported `matchMedia('(forced-colors: active)') === true`. The Dialog rendered the native dark system surface, white text/border, a 1px visible edge, no shadow and 16.29:1 computed contrast. Edge's Accessibility Tree exposed the named modal with its name, description and `modal=true`.
+
+The named-modal keyboard run passed **6/6** checks using Edge DevTools Protocol keyboard events on that actual Windows host: initial focus on the caller-supplied input, Tab movement to the close button, forward Tab wrap, reverse Shift+Tab wrap, Escape dismissal and focus return to the launcher. Five PNG captures and a machine-readable JSON report are retained under `docs/v3/quality/evidence/issue-459/`. This is automated keyboard-event injection, not physical keyboard hardware acceptance. Spoken Narrator/NVDA/VoiceOver remains unverified.
+
+Windows accessibility preferences were restored and verified to the original snapshot (Flags 126, High Contrast disabled, empty scheme fields and original `Custom.theme` active). Temporary Edge profile, demo host and worktree were cleaned; the primary `Dev` working tree was not touched. Penpot anatomy-board subtitle was corrected to show completed source-parity review and pending independent design approval; the three boards remain AI-reviewed proposals, not independent designer sign-off or pixel-diff certification.
+
+
+## 2026-12-07 — Issue #459 Windows Narrator speech checkpoint
+
+Windows Narrator Speech Recap was opened while the named accessible modal was active in Edge on Windows 11 Pro build 28000. It recorded `Reference name, edit, Quarterly review,` and `Review details dialog, Close review details, button,`. This confirms actual Narrator speech output for the initial-focus field label/value and the accessible Dialog title/role plus close-button name/role. The long dialog description and a continuous full-dialog reading sequence were not observed, so this is partial Narrator evidence rather than a full screen-reader certification. NVDA/VoiceOver and physical keyboard hardware remain unverified.
+
+
+## 2026-12-07 — Issue #459 moved to Review
+
+The active Dialog task is now at the formal **Review** gate. Project #5 item \u0060PVTI_lAHOAEdZtc4Blq2dzg_vReE\u0060 was changed from \u0060In progress\u0060 to \u0060Review\u0060 with the GitHub Projects API/CLI and then re-read to verify the value. PR [#604](https://github.com/vrassouli/Bluent/pull/604) is **Ready for review**, open, unmerged, and targets \u0060bluent-v3\u0060. Latest pushed head is \u00607e8203530ea44d2832b831220ad6a0de2e42cbb9\u0060.
+
+The application-source head \u006092095588\u0060 passed exact-head GitHub Actions **13/13 workflows**, **30/30 compatibility jobs**, and all four Dialog runtime cells at **31/31** (Chrome/Edge × WebAssembly/InteractiveServer). Latest evidence-only/documentation head \u00607e820353\u0060 contains no application-source changes; local Docs contract (0 findings), Skills contract (7 files / 0 errors), Markdown link check (321 files), PNG evidence integrity and \u0060git diff --check\u0060 passed after the final Narrator additions. No new Actions run was reported for that evidence-only commit.
+
+Penpot Page 79 and the three editable Dialog boards are **AI REVIEWED · DESIGN ACCEPTED** under the user's delegated design authority; the board subtitle makes clear this is not an independent human signature or pixel-diff baseline. Native Windows High Contrast Black and six named-modal keyboard-event checks are documented. Narrator Speech Recap partially confirmed the spoken Dialog title/role, close-button name/role and initial field label/value; the description and continuous reading were not confirmed. Physical keyboard hardware, NVDA and VoiceOver remain untested.
+
+PR #604 is ready for review, not yet approved/merged. Keep #459 in **Review**; do not mark it **Done** until review acceptance is recorded and the PR is merged into \u0060bluent-v3\u0060. No merge to \u0060Dev\u0060, \u0060main\u0060 or stable 2.x, package publication, release or deployment has occurred. The primary Windows \u0060Dev\u0060 checkout remains clean and unchanged.
+
+## Dialog #459 — current synchronized checkpoint (2026-12-07)
+
+- Dev01 canonical workspace `C:\Projects\Bluent`; isolated branch `v3/issue-459-dialog`. The local branch now contains both merge commits `49d897dd` (latest `bluent-v3` base, including Menu #461) and `eaca34b0` (latest PR docs/router commit `d3d22bc`). No `Dev`, `main`, stable/2.x, package, release or deployment branch was changed.
+- Migration ledger: Menu #461 owns M46; Dialog #459 is M47. Changelog, component router, Dialog reference, design/API contract, task Skill and evidence README are aligned. Older 2026-12-06 paragraphs below are historical checkpoints superseded by this one.
+- Dev01 local verification after the Menu base merge: Release solution tests **476/476**; Bluent.UI, Demo.Pages and Demo host Release builds **0 warnings / 0 errors**; v3 docs contract **0 findings**; Skills contract **7 files / 0 errors**; Markdown links **327 files**; TypeScript ESM/global webpack builds successful; Popover bundle/source contract passed; focused Popover/interaction contracts **26 + 36 + 5** passed.
+- Sass compilation succeeded; only upstream deprecation warnings. The generated `components.css` had no semantic diff and was restored. Dev01 has no local Chrome/Edge executable; do not claim a new local browser probe. Hosted exact-head CI must run on the pushed final branch head.
+- Dialog browser/native evidence remains as recorded: Chrome 158 31/31 on WebAssembly and 31/31 on production-published InteractiveServer; exact prior hosted run on `92095588` was 13/13 workflows and 4/4 Dialog cells at 31/31. Native Windows High Contrast Black is verified; keyboard flow passed 6/6 via DevTools-injected events, not physical hardware. Narrator Speech Recap is partial; NVDA/VoiceOver and full spoken-reading/physical-keyboard acceptance remain unverified.
+- Current GitHub Project #5 Status remains **Review**; PR #604 is Ready for review. Push the synchronized head, require fresh exact-head CI green, then merge into `bluent-v3`, update Epic #416's Dialog checklist, close #459 and set Project #5 Status to Done. Do not mark Done before merge and tracking updates.
