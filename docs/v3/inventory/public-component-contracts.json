@@ -1644,7 +1644,9 @@
         "Values": "System.Collections.Generic.IEnumerable\u00601\u003C!1\u003E | get=True set=True | ParameterAttribute",
         "ValuesChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CSystem.Collections.Generic.IEnumerable\u00601\u003C!1\u003E\u003E | get=True set=True | ParameterAttribute"
       },
-      "Methods": [],
+      "Methods": [
+        "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0"
+      ],
       "Fields": {},
       "Constructors": [
         "()"

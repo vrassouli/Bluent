@@ -24,6 +24,7 @@ The maintainer issued a narrow one-issue exception for **DropdownSelect #463 onl
 - `DropdownSelect<TValue>` direct parameters: `DropdownPlacement`, `CanClear`, `EmptyMessage`, `Dropdown`, `Options`, `ClearOption`; public methods `Close()` and `Refresh()`.
 - `DropdownOption<TValue>` is the public `(Text, Value)` record.
 - `DropdownList<TItem,TValue>` owns data providers, filtering, virtualized list rendering, Value/Values binding and selection callbacks.
+- `DropdownList` overrides the already inherited public `DisposeAsync(): ValueTask` only to detach its wrapper-owned keyboard listeners and JS module before calling base cleanup; this does not add a new consumer invocation contract.
 - Keep the 2.x-compatible public parameter surface unless an accepted issue explicitly changes it. Do not add a direct Size, Density, Search, Filter, Multiple or ItemsProvider parameter to DropdownSelect.
 
 ## Non-negotiable behavior

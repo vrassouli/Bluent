@@ -73,7 +73,7 @@ Both components inherit through `BluentUiComponentBase` / `BluentComponentBase`:
 
 - Parameters: `AdditionalAttributes` (captures unmatched attributes), `Class`, `Style`, `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`.
 - Computed identity: `Id` (a caller-provided `id` from unmatched attributes is honored; otherwise Bluent generates one).
-- Public base methods: `GetClasses()`, `SetStateHasChanged()`, and async disposal through `DisposeAsync()`.
+- Public base methods: `GetClasses()`, `SetStateHasChanged()`, and async disposal through `DisposeAsync()`. `DropdownList` explicitly overrides the already inherited `DisposeAsync()` to detach its list/trigger keyboard listeners and release its JS module before invoking base cleanup; this is a lifecycle implementation override, not a new consumer-callable method or migration requirement.
 
 `disabled`, `aria-label`, `aria-labelledby`, `aria-invalid`, `dir`, and `data-*` attributes are conveyed through the unmatched-attribute surface as applicable. `DropdownSelect` does not expose a `Value`, `ValueChanged`, `Values`, or `ValuesChanged` parameter; those belong to the `DropdownList` composition.
 
