@@ -3,6 +3,16 @@
 @using Bluent.UI.Components
 
 @* Internal, unlinked compatibility fixture for MenuList consumer coverage. *@
+
+@* Constrain the actual measured Overflow root, not merely its TabList ancestor. *@
+<style>
+    #menulist-consumer-overflow_overflow {
+        inline-size: 176px;
+        min-inline-size: 176px;
+        max-inline-size: 176px;
+        flex: 0 0 176px;
+    }
+</style>
 <div class="p-5 d-flex flex-column gap-6" data-testid="menulist-consumer-probe">
     <h1>MenuList consumer compatibility probe</h1>
     <section data-testid="consumer-menu"><h2>Menu</h2><Menus /></section>
