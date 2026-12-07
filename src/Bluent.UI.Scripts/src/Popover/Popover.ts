@@ -24,8 +24,97 @@ export class Popover {
     // Only generic click-trigger disclosures own ARIA state. Hover/focus
     // Tooltip triggers and author-supplied ARIA attributes remain untouched.
     private readonly _managedTriggerAria = new Map<string, {
-        trigger: Element; expanded: boolean; controls: boolean; persistentControls: boolean;
+        settings: PopoverSettings;
+        trigger: Element;
+        expanded: boolean;
+        controls: boolean;
+        persistentControls: boolean;
     }>();
+    // InteractiveServer may reconcile a managed trigger after Popover has
+    // updated its live disclosure state. Observe only owned aria-expanded
+    // changes and Blazor child replacement while managed disclosures exist.
+    private _managedTriggerAriaObserver: MutationObserver | null = null;
+
+    private syncManagedTriggerAriaObserver(): void {
+        let hasManagedDisclosure = false;
+        this._managedTriggerAria.forEach(entry => {
+            if (entry.expanded)
+                hasManagedDisclosure = true;
+        });
+
+        if (!hasManagedDisclosure || this._disposed) {
+            this._managedTriggerAriaObserver?.disconnect();
+            this._managedTriggerAriaObserver = null;
+            return;
+        }
+
+        if (!this._managedTriggerAriaObserver && document.documentElement) {
+            this._managedTriggerAriaObserver = new MutationObserver(mutations => {
+                if (mutations.some(mutation => this.isManagedTriggerMutation(mutation)))
+                    this.reconcileManagedTriggerAria();
+            });
+            this._managedTriggerAriaObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['aria-expanded'],
+                childList: true,
+                subtree: true
+            });
+        }
+    }
+
+    private mutationNodesContain(nodes: NodeList, target: Element | null): boolean {
+        if (!target)
+            return false;
+
+        for (let index = 0; index < nodes.length; index++) {
+            const node = nodes[index];
+            if (node === target || (node instanceof Element && node.contains(target)))
+                return true;
+        }
+        return false;
+    }
+
+    private isManagedTriggerMutation(mutation: MutationRecord): boolean {
+        let matchesManagedTrigger = false;
+        this._managedTriggerAria.forEach(entry => {
+            if (matchesManagedTrigger || !entry.expanded)
+                return;
+
+            if (mutation.type === 'attributes') {
+                const target = mutation.target as Element;
+                matchesManagedTrigger = target === entry.trigger || target.id === entry.settings.triggerId;
+                return;
+            }
+
+            const current = this.getTrigger(entry.settings) as HTMLElement | null;
+            matchesManagedTrigger = this.mutationNodesContain(mutation.removedNodes, entry.trigger as Element) ||
+                this.mutationNodesContain(mutation.addedNodes, current);
+        });
+        return matchesManagedTrigger;
+    }
+
+    private reconcileManagedTriggerAria(): void {
+        if (this._disposed)
+            return;
+
+        this._managedTriggerAria.forEach((entry, triggerId) => {
+            if (!entry.expanded)
+                return;
+
+            const trigger = this.getTrigger(entry.settings) as HTMLElement | null;
+            if (!trigger)
+                return;
+
+            if (entry.trigger !== trigger)
+                entry.trigger = trigger;
+
+            const isOpen = this._openSurfaces.some(open => open.triggerId === triggerId) &&
+                !this._closingSurfaces.has(triggerId);
+            const expected = isOpen ? 'true' : 'false';
+            if (trigger.getAttribute('aria-expanded') !== expected)
+                trigger.setAttribute('aria-expanded', expected);
+        });
+    }
 
     // #418's opt-in flag is not yet declared in the #420 branch's public
     // PopoverSettings type. This private, read-only compatibility guard
@@ -61,7 +150,8 @@ export class Popover {
         const persistentControls = this.isOptInDisclosure(settings) || componentOwnsDisclosureState || labelInfoTrigger;
         if (controls && persistentControls)
             trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
-        this._managedTriggerAria.set(settings.triggerId, { trigger, expanded, controls, persistentControls });
+        this._managedTriggerAria.set(settings.triggerId, { settings, trigger, expanded, controls, persistentControls });
+        this.syncManagedTriggerAriaObserver();
     }
     private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
         const entry = this._managedTriggerAria.get(settings.triggerId);
@@ -233,6 +323,7 @@ export class Popover {
                 managed.trigger.getAttribute('aria-controls') === triggerId + '_surface')
                 managed.trigger.removeAttribute('aria-controls');
             this._managedTriggerAria.delete(triggerId);
+            this.syncManagedTriggerAriaObserver();
         }
     }
 
@@ -401,6 +492,8 @@ export class Popover {
             this.unbindTooltipSurface(id);
         this._menuContextObserver?.disconnect();
         this._menuContextObserver = null;
+        this._managedTriggerAriaObserver?.disconnect();
+        this._managedTriggerAriaObserver = null;
         Array.from(this._menuSurfaceLanguages.keys()).forEach(id => this.restoreMenuSurfaceLanguage(id));
         this._pendingTooltipHides.forEach(timer => window.clearTimeout(timer));
         this._pendingTooltipHides.clear();

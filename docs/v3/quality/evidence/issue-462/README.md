@@ -38,7 +38,7 @@ The checks include the managed Button disclosure relationship, the single named 
 
 ## Managed trigger disclosure ownership
 
-A regression found in the hosted Edge/InteractiveServer root Menu matrix was traced to two competing writers for `aria-expanded`: Button emitted a constant `false` in every interactive Blazor render while Popover updated the live DOM. The managed Button now emits the initial collapsed value during static SSR only; once interactive, Popover is the sole owner of the changing disclosure state. Button HtmlRenderer tests pass 11/11 and confirm the SSR false value; local Chrome root Menu probes pass **40/40** in InteractiveServer and **40/40** in WebAssembly. Exact-head Edge/Server CI is still required to close the original failure.
+A regression found in the hosted Edge/InteractiveServer root Menu matrix exposed two edge cases: the managed Button must publish its initial collapsed state in the first InteractiveServer render, and Popover must reconcile disclosure state if Blazor rewrites the attribute or replaces the trigger node. The managed Button always renders the initial `aria-expanded=false`; the shared Popover runtime updates the live value on open/close and activates a scoped `MutationObserver` only while managed disclosures exist. The observer watches `aria-expanded` and relevant trigger-node replacement, derives the expected value from the open/closing surface sets, and disconnects when the final managed trigger is unbound or Popover is disposed. Button HtmlRenderer tests pass 11/11 and confirm the initial collapsed state; local Chrome root Menu probes pass **40/40** in InteractiveServer and **40/40** in WebAssembly. Exact-head Edge/Server CI is still required to close the original hosted failure.
 
 ## Captured visual snapshots
 
@@ -74,7 +74,7 @@ Each renderer passed 76/76; the combined result is 152/152. Full per-assertion o
 
 ## Renderer and build checks
 
-The focused `MenuListRenderSemanticsTests` suite passed 4/4 and the existing `MenuRenderSemanticsTests` suite 5/5. Popover bundle tests passed 26/26 and foundation compatibility tests 5/5. The warning-as-error Release solution build succeeded with 0 warnings and 0 errors; the full solution test suite passed 480/480. The TypeScript and Sass assets were rebuilt from source and the four published JS assets were synchronized with webpack dist.
+The focused `MenuListRenderSemanticsTests` suite passed 4/4 and the existing `MenuRenderSemanticsTests` suite 5/5. Popover bundle tests passed 26/26 and foundation compatibility tests 6/6. The warning-as-error Release solution build succeeded with 0 warnings and 0 errors; the full solution test suite passed 480/480. The TypeScript and Sass assets were rebuilt from source and the four published JS assets were synchronized with webpack dist.
 
 Commands to rerun:
 
