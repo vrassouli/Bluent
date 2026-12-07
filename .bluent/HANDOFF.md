@@ -1,6 +1,6 @@
 ## 2026-12-07 Drawer #460 — handoff checkpoint
 
-- Keep Issue #460 / Project #5 **In progress** on v3/issue-460-drawer targeting bluent-v3; no commit/PR yet, and no stable 2.x merge/release.
+- Keep Issue #460 / Project #5 **In progress** on v3/issue-460-drawer targeting bluent-v3. Commit 7261c591 is pushed; Draft PR #608 targets bluent-v3 and exact-head hosted CI is running. No stable 2.x merge/release.
 - Local gates: Release solution build 0 warnings / 0 errors; 487/487 Release tests; Drawer renderer 11/11; Demo Debug build 0/0; docs 0 findings; Skills 7 files / 0 errors; Overlay 6/6; Sass, JS syntax and diff check pass.
 - Chrome Debug WASM smoke verifies named dialog, fixed header/footer + scroll body, explicit close, Popover Escape before parent, nested Drawer close preserving parent, and scoped Dark/RTL Escape close. The explicitly typed object? OnClose callback removes the previous runtime binding exception. One unidentified network 404 remains; no Blazor/JS runtime exception. Final Tab/Shift+Tab containment and active-element focus return, Edge, native HC, spoken AT and pixel-diff still need evidence.
 - Penpot page title AI REVIEWED; three Drawer boards remain DESIGN DRAFT. Penpot plugin suspended during final status verification, so do not claim board acceptance.
