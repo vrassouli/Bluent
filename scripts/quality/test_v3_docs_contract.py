@@ -286,10 +286,10 @@ class V3DocsContractTests(unittest.TestCase):
 
         for assertion in (
             "parent and nested submenu surfaces are registered before initial ARIA checks",
-            "ArrowDown on trigger opens menu and focuses its first enabled item",
-            "ArrowDown skips aria-disabled menuitems",
-            "Home focuses the first enabled menuitem",
-            "End focuses the last enabled menuitem",
+            "ArrowDown on trigger opens menu and focuses its first navigable item",
+            "ArrowDown keeps an aria-disabled menuitem in the focus sequence",
+            "Home focuses the first navigable menuitem",
+            "End focuses the last navigable menuitem",
             "type-ahead finds the first item with a matching text prefix",
             "Enter activates a focused menuitem exactly once and closes the menu",
             "Space activates a focused menuitem exactly once and closes the menu",
