@@ -409,13 +409,29 @@ try{
  // duration. A Reduce Motion host must not require inline overrides.
  const naturalReducedMotion=await cdp.js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));if(!s)return {ok:false,reason:'missing surface'};const style=getComputedStyle(s);const durations=style.transitionDuration.split(',').map(x=>x.trim());return {ok:durations.every(x=>parseFloat(x)===0),duration:style.transitionDuration,delay:style.transitionDelay};})()");
  result("shipped Popover CSS naturally honors OS prefers-reduced-motion",naturalReducedMotion.ok,naturalReducedMotion);
- const zeroMotionTarget=await until(()=>cdp.js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));const triggerId=s?.id.replace(/_surface$/,'');const b=triggerId&&document.getElementById(triggerId);if(!b||!s||s.id!==triggerId+'_surface')return null;const controls=b.getAttribute('aria-controls');if(controls&&controls!==s.id)return null;b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);if(x<2||x>innerWidth-2||y<2||y>innerHeight-2)return null;const hit=document.elementFromPoint(x,y);return hit===b||b.contains(hit)?{x,y,triggerId,surfaceId:s.id}:null;})()"),"unobstructed zero-duration Popover trigger paired with its surface",12000);
- await cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});if(s){s.style.transitionDuration='0s';s.style.transitionDelay='0s';}return true;})()`);
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"none",buttons:0});
- await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"left",buttons:1,clickCount:1});
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"left",buttons:0,clickCount:1});
+ // Earlier scenarios deliberately leave focus on other triggers. Close every
+ // still-visible Popover first: the shared stack correctly avoids restoring
+ // focus over a newer open surface, so this test must isolate its own owner.
+ let dismissedBeforeZeroMotion = 0;
+ for (let attempt = 0; attempt < 8; attempt++) {
+  const activeSurface = await cdp.js("(()=>{const all=[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')];const s=all[all.length-1];if(!s)return null;const triggerId=s.id.replace(/_surface$/,'');const trigger=document.getElementById(triggerId);trigger?.focus({preventScroll:true});return {surfaceId:s.id,triggerId,triggerFound:!!trigger,triggerFocused:document.activeElement===trigger,openSurfaceIds:all.map(x=>x.id)};})()");
+  if (!activeSurface) break;
+  if (!activeSurface.triggerFound || !activeSurface.triggerFocused)
+   throw Error("Unable to focus the topmost Popover trigger before reduced-motion cleanup: " + JSON.stringify(activeSurface));
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await until(()=>cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(activeSurface.surfaceId)});return !!(s&&!s.classList.contains('show')&&s.classList.contains('hidden'));})()`),"previous Popover surface closes before zero-motion focus test",7000);
+  dismissedBeforeZeroMotion++;
+ }
+ const remainingSurfaces = await cdp.js("[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].map(x=>x.id)");
+ const noPriorSurfaces = remainingSurfaces.length === 0;
+ result("all earlier Popover surfaces are closed before reduced-motion focus restoration",noPriorSurfaces,{dismissedBeforeZeroMotion,remainingSurfaces});
+ const zeroMotionTarget=await until(()=>cdp.js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));const triggerId=s?.id.replace(/_surface$/,'');const b=triggerId&&document.getElementById(triggerId);if(!b||!s||s.id!==triggerId+'_surface'||s.classList.contains('show'))return null;const controls=b.getAttribute('aria-controls');if(controls&&controls!==s.id)return null;b.scrollIntoView({block:'center',behavior:'instant'});b.focus({preventScroll:true});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);if(x<2||x>innerWidth-2||y<2||y>innerHeight-2||document.activeElement!==b)return null;const hit=document.elementFromPoint(x,y);return hit===b||b.contains(hit)?{x,y,triggerId,surfaceId:s.id}:null;})()"),"unobstructed and focused zero-duration Popover trigger paired with its surface",12000);
+ await cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});if(s){s.style.transitionDuration='0s';s.style.transitionDelay='0s';}const b=document.getElementById(${JSON.stringify(zeroMotionTarget.triggerId)});b?.click();return document.activeElement===b;})()`);
  const zeroMotion=await until(()=>cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});return !!(s&&s.classList.contains('show')&&!s.classList.contains('hidden'));})()`),"the paired zero-duration Popover opens",14000);
  result("zero-duration RTL Popover opens",zeroMotion,{triggerId:zeroMotionTarget.triggerId,surfaceId:zeroMotionTarget.surfaceId});
+ const zeroSurfaceFocus=await cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});if(!s)return {surfaceFocused:false,originalTabIndex:null};const originalTabIndex=s.getAttribute('tabindex');s.setAttribute('tabindex','-1');s.focus({preventScroll:true});return {surfaceFocused:document.activeElement===s,originalTabIndex,activeId:document.activeElement?.id??null};})()`);
+ result("zero-duration Popover surface owns focus before Escape",zeroSurfaceFocus.surfaceFocused,zeroSurfaceFocus);
  const contrastShot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
  writeFileSync(join(evidence,"popover-rtl-emulated-contrast-"+brand+".png"),Buffer.from(contrastShot.data,"base64"));
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
@@ -424,10 +440,11 @@ try{
  try {
   zeroHidden=await until(()=>cdp.js(`(()=>{const b=document.getElementById(${JSON.stringify(zeroMotionTarget.triggerId)});const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});return !!(b&&s&&s.classList.contains('hidden')&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()`),"Escape hides the paired zero-transition surface and restores its exact trigger",7000);
  } catch(error) {
-  const diagnostic=await cdp.js(`(()=>{const b=document.getElementById(${JSON.stringify(zeroMotionTarget.triggerId)});const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});return {expectedTriggerId:${JSON.stringify(zeroMotionTarget.triggerId)},expectedSurfaceId:${JSON.stringify(zeroMotionTarget.surfaceId)},surfaceFound:!!s,hidden:s?.classList.contains('hidden')??null,show:s?.classList.contains('show')??null,triggerExpanded:b?.getAttribute('aria-expanded')??null,triggerConnected:b?.isConnected??null,triggerFocused:document.activeElement===b,activeId:document.activeElement?.id??null,activeTag:document.activeElement?.tagName??null,activeText:document.activeElement?.textContent?.trim?.()??null,duration:s?getComputedStyle(s).transitionDuration:null,delay:s?getComputedStyle(s).transitionDelay:null};})()`);
+  const diagnostic=await cdp.js(`(()=>{const b=document.getElementById(${JSON.stringify(zeroMotionTarget.triggerId)});const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});return {expectedTriggerId:${JSON.stringify(zeroMotionTarget.triggerId)},expectedSurfaceId:${JSON.stringify(zeroMotionTarget.surfaceId)},surfaceFound:!!s,hidden:s?.classList.contains('hidden')??null,show:s?.classList.contains('show')??null,triggerExpanded:b?.getAttribute('aria-expanded')??null,triggerConnected:b?.isConnected??null,triggerFocused:document.activeElement===b,surfaceFocused:document.activeElement===s,activeId:document.activeElement?.id??null,activeTag:document.activeElement?.tagName??null,activeText:document.activeElement?.textContent?.trim?.()??null,visibleSurfaces:[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].map(x=>x.id),duration:s?getComputedStyle(s).transitionDuration:null,delay:s?getComputedStyle(s).transitionDelay:null};})()`);
   throw Error(String(error)+"; exact zero-transition trigger/surface state="+JSON.stringify(diagnostic));
  }
  result("zero-duration Escape hides surface without transitionend and restores exact trigger focus",zeroHidden,{triggerId:zeroMotionTarget.triggerId,surfaceId:zeroMotionTarget.surfaceId});
+ await cdp.js(`(()=>{const s=document.getElementById(${JSON.stringify(zeroMotionTarget.surfaceId)});if(!s)return false;const original=${JSON.stringify(zeroSurfaceFocus.originalTabIndex)};if(original===null)s.removeAttribute('tabindex');else s.setAttribute('tabindex',original);return true;})()`);
  // Closing during a longer transition and immediately reopening should cancel
  // the old transitionend listener/timer. No stale completion may hide it later.
  const rapidOpened=await until(async()=>{

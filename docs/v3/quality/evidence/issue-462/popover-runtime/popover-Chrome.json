@@ -84,15 +84,15 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f42f64f9d_surface",
-        "surface": "f42f64f9d_surface"
+        "controls": "f732e78dc_surface",
+        "surface": "f732e78dc_surface"
       }
     },
     {
       "name": "unconfigured legacy Popover surface gains no inferred role or accessible name",
       "pass": true,
       "details": {
-        "id": "f42f64f9d_surface",
+        "id": "f732e78dc_surface",
         "role": null,
         "ariaLabel": null,
         "ariaLabelledBy": null
@@ -107,9 +107,9 @@
         "focusable": true,
         "focused": false,
         "expanded": true,
-        "controls": "f42f64f9d_surface",
+        "controls": "f732e78dc_surface",
         "controlsTargetIds": [
-          "f42f64f9d_surface"
+          "f732e78dc_surface"
         ]
       }
     },
@@ -146,8 +146,8 @@
       "pass": true,
       "details": {
         "expanded": "true",
-        "controls": "f3f354fd6_surface",
-        "surfaceId": "f3f354fd6_surface",
+        "controls": "f457b299a_surface",
+        "surfaceId": "f457b299a_surface",
         "role": "group",
         "labelledBy": "popover-accessible-name",
         "headingId": "popover-accessible-name",
@@ -224,7 +224,7 @@
       "pass": true,
       "details": {
         "dom": {
-          "surfaceId": "f5a757f10_surface",
+          "surfaceId": "f2e50d6d9_surface",
           "role": "group",
           "labelledBy": "popover-live-initial-name",
           "modal": null
@@ -244,7 +244,7 @@
       "name": "live parameter refresh updates SurfaceRole and SurfaceAriaLabelledBy on exact detached surface",
       "pass": true,
       "details": {
-        "surfaceId": "f5a757f10_surface",
+        "surfaceId": "f2e50d6d9_surface",
         "role": "dialog",
         "labelledBy": "popover-live-updated-name",
         "modal": null
@@ -298,19 +298,36 @@
       }
     },
     {
+      "name": "all earlier Popover surfaces are closed before reduced-motion focus restoration",
+      "pass": true,
+      "details": {
+        "dismissedBeforeZeroMotion": 0,
+        "remainingSurfaces": []
+      }
+    },
+    {
       "name": "zero-duration RTL Popover opens",
       "pass": true,
       "details": {
-        "triggerId": "f42f64f9d",
-        "surfaceId": "f42f64f9d_surface"
+        "triggerId": "f732e78dc",
+        "surfaceId": "f732e78dc_surface"
+      }
+    },
+    {
+      "name": "zero-duration Popover surface owns focus before Escape",
+      "pass": true,
+      "details": {
+        "surfaceFocused": true,
+        "originalTabIndex": null,
+        "activeId": "f732e78dc_surface"
       }
     },
     {
       "name": "zero-duration Escape hides surface without transitionend and restores exact trigger focus",
       "pass": true,
       "details": {
-        "triggerId": "f42f64f9d",
-        "surfaceId": "f42f64f9d_surface"
+        "triggerId": "f732e78dc",
+        "surfaceId": "f732e78dc_surface"
       }
     },
     {
