@@ -21,9 +21,9 @@ The fresh local Chrome run used a published Production ASP.NET Core host and rea
 
 | Browser / render mode | Assertions | Passed | Failed |
 | --- | ---: | ---: | ---: |
-| Chrome Google Chrome 158.0.8127.108 · Production InteractiveServer | 64 | 64 | 0 |
-| Chrome Google Chrome 158.0.8127.108 · Production InteractiveWebAssembly | 64 | 64 | 0 |
-| **Total** | **128** | **128** | **0** |
+| Google Chrome 158.0.8127.108 · Production InteractiveServer | 76 | 76 | 0 |
+| Google Chrome 158.0.8127.108 · Production InteractiveWebAssembly | 76 | 76 | 0 |
+| **Total** | **152** | **152** | **0** |
 
 Reproduce on the same macOS host with:
 
@@ -32,9 +32,9 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
   node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
 ```
 
-The checks include the managed Button disclosure relationship, the single named `role="menu"` surface, seven direct menuitems, detached-surface Persian `lang` propagation, disabled-item focus and Enter/Space non-activation, ArrowUp/ArrowDown wrapping, Home/End, Latin typeahead, Persian Arabic Yeh/Kaf equivalence under `fa`, NFC-equivalent labels, exactly-once leaf activation, nested submenu entry/return, LTR/RTL submenu key mirroring, and focus-visible ring computed styles for default theme, dark theme and browser-emulated forced-colors (including emulation restoration). The full per-assertion report is [chrome-runtime.json](chrome-runtime.json).
+The checks include the managed Button disclosure relationship, the single named `role="menu"` surface, nine stable direct menuitems plus a Blazor-controlled dynamic item, detached-surface Persian `lang` propagation, disabled-item focus and Enter/Space non-activation, ArrowUp/ArrowDown wrapping, Home/End, Latin typeahead, Persian Arabic Yeh/Kaf equivalence under `fa`, NFC-equivalent labels, exactly-once leaf activation, nested submenu entry/return, LTR/RTL submenu key mirroring, focus-visible ring computed styles for default theme, dark theme and browser-emulated forced-colors (including emulation restoration), repeat-character typeahead cycling, 700ms timeout reset, multi-character prefix matching, and dynamic Blazor child insert/reorder/remove with keyboard order revalidation. The full per-assertion report is [chrome-runtime.json](chrome-runtime.json).
 
-**Evidence scope:** this is one Button-managed dropdown fixture. It does not prove every Menu, Toolbar, Overflow, Dock or Drawing consumer. Edge was not run locally. Repeated-character cycling and timeout boundary behavior, dynamic Blazor add/remove/reorder, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, visual pixel-diff parity and exact-head hosted CI are not included or claimed.
+**Evidence scope:** this is one Button-managed dropdown fixture. It verifies live child add/reorder/remove and typeahead repeat/timeout behavior in both renderers, but it does not prove every independent Menu, Toolbar, Overflow, Dock or Drawing consumer. Edge was not run locally. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, visual pixel-diff parity and exact-head hosted CI are not included or claimed.
 
 ## Managed trigger disclosure ownership
 
@@ -58,6 +58,19 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
 ```
 
 These are inspectable runtime snapshots, not reviewed pixel-diff baselines. Forced Colors is emulated in Chromium; it is not native Windows Contrast Themes. File sizes and SHA-256 digests are retained in `chrome-runtime.json`.
+
+## Extended live-DOM and typeahead coverage
+
+The updated fixture has nine stable direct children plus one Blazor-controlled dynamic item. In both renderers, the Production-host probe verified:
+
+- repeated-character cycling from **Rename** to **Revert** and wrapping back to **Rename**;
+- multi-character `re` prefix matching **Revert**;
+- the buffer resets after an 800ms pause (the configured buffer is 700ms);
+- a real Blazor rerender inserts the dynamic item before **Copy**, and **Home** focuses it;
+- another rerender moves it after **Copy**, and ArrowDown follows the new DOM order;
+- a third rerender removes it, and ArrowDown follows the surviving sequence.
+
+Each renderer passed 76/76; the combined result is 152/152. Full per-assertion observations are stored in `chrome-runtime.json`.
 
 ## Renderer and build checks
 

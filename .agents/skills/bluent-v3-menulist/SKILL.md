@@ -57,7 +57,7 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node 
 BLUENT_MENULIST_SCREENSHOT_DIR=docs/v3/quality/evidence/issue-462/screenshots CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
 ```
 
-The current focused probe validates only the managed Button dropdown in Chrome Production InteractiveServer/WebAssembly. Edge and wider per-consumer coverage are separate gates; native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
+The focused probe validates the managed Button dropdown in Chrome Production InteractiveServer/WebAssembly (76 checks per renderer), including disabled focus/non-activation, Persian/NFC typeahead, repeat cycling, the 700ms buffer reset, live child insert/reorder/remove, nested submenu handoff, RTL keys and focus-visible states. Use `BLUENT_TEST_ROUTE=server` or `BLUENT_TEST_ROUTE=webassembly` to run a single renderer; `BLUENT_CDP_TIMEOUT_MS` can override the 15-second per-command CDP timeout for slower diagnostic hosts. Edge and wider independent consumer coverage are separate gates; native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
 
 ## Workflow and release isolation
 

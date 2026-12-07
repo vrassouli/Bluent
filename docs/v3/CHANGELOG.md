@@ -18,7 +18,8 @@
 - Normalize typeahead to NFC and locale-aware lowercase, resolve accessible labels instead of decorative glyphs, map Arabic Yeh/Kaf to Persian Yeh/Kaf only in `fa`, and preserve the 700ms buffer/repeated-character behavior.
 - Synchronize scoped `lang` as well as `dir` through detached Popover surfaces; add MenuList `:focus-visible` and browser forced-colors `Highlight` styling without adding a public token or density API.
 - Local focused Chrome Production-host evidence: 128/128 assertions across InteractiveServer and InteractiveWebAssembly for the managed Button dropdown. Edge, all host compositions, native Windows Contrast Themes, spoken AT and pixel-diff parity are not claimed; see the #462 evidence ledger. This work remains unreleased on `v3/issue-462-menulist`.
-### Overlay (#458) — full-viewport scrim
+
+- Local focused Chrome Production-host evidence: 152/152 assertions (76 per renderer) across InteractiveServer and InteractiveWebAssembly for the managed Button dropdown, including live child mutation and typeahead repeat/timeout cases. Edge, all host compositions, native Windows Contrast Themes, spoken AT and pixel-diff parity are not claimed; see the #462 evidence ledger. This work remains unreleased on `v3/issue-462-menulist`.### Overlay (#458) — full-viewport scrim
 
 - Preserve the direct `ChildContent` and `OnClick` API and inherited Bluent base surface; do not turn the scrim into a modal/focus/keyboard owner.
 - Replace the hard-coded background with the existing `--colorBackgroundOverlay` token (Light 40% black / Dark 50% black), retaining viewport coverage, stacking, fade timing and reduced-motion behavior.
