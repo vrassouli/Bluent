@@ -95,7 +95,8 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         )
         # Issue #447 added one Tag parameter; #460 adds eight Drawer/DrawerContent properties and two methods. The #418-specific contracts above remain unchanged.
         self.assertEqual(property_count, 825)
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 200)
+        # #463 adds DropdownList's explicit override of an inherited DisposeAsync lifecycle member.
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 201)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
