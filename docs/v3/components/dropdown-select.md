@@ -24,6 +24,8 @@ The complete source-audited contract, including all wrapper parameters, callback
 | Parameter | Type | Default / behavior |
 |---|---|---|
 | `DropdownPlacement` | `Placement` | `Placement.BottomStart` |
+
+`DropdownPlacement` uses the shared `Placement` enum and supports all 12 positions: `Top`, `Bottom`, `Left`, `Right`, plus the `Start`/`End` aligned variants for each side. The interactive demo includes a full placement matrix; the issue evidence records browser-measured popup geometry for each value.
 | `CanClear` | `bool` | `true`; controls the single-value clear action and multi-value Tag dismissal |
 | `EmptyMessage` | `string` | Localized “Select...” fallback when empty |
 | `Dropdown` | `RenderFragment` | Required consumer-owned popup content |
@@ -117,7 +119,7 @@ Owned Penpot file: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4
 
 - Focused HtmlRenderer tests: 7/7 (empty/single/multiple composition, CanClear, caller naming, fa-IR clear name and external multi-value hydration).
 - Full Release solution build: 0 warnings / 0 errors; full solution tests: 494/494. Documentation and Skill guards pass with 0 findings/errors.
-- Real-browser evidence: Chrome/Edge × WebAssembly/production-published InteractiveServer **108/108**. The matrix covers pointer-open, disclosure ARIA, named listbox/options, selected state, ArrowUp/ArrowDown, Home/End, PageUp/PageDown, Enter/Space and navigation over a 100-item virtualized list; multi-select, Escape/focus restore, outside-click, TopStart/BottomStart, Tag dismiss, RTL, forced-colors emulation, reduced-motion, WASM Light/Dark, and a 320px no-page-overflow assertion. See [Issue #463 browser evidence](../quality/evidence/issue-463/README.md).
-- Local browser evidence additionally covers real Light/Dark switching in the WASM showcase, browser-emulated forced-colors, reduced-motion, outside-click dismissal, and TopStart/BottomStart placement. Native Windows Contrast Themes, spoken screen-reader output, exact-head hosted CI, human design sign-off and a broader visual placement/reflow matrix remain pending.
+- Real-browser evidence: Chrome/Edge × WebAssembly/production-published InteractiveServer **156/156** (39/39 per cell), including measured geometry for all 12 `Placement` values. The matrix covers pointer-open, disclosure ARIA, named listbox/options, selected state, ArrowUp/ArrowDown, Home/End, PageUp/PageDown, Enter/Space and navigation over a 100-item virtualized list; multi-select, Escape/focus restore, outside-click, all 12 `Placement` values, Tag dismiss, RTL, forced-colors emulation, reduced-motion, WASM Light/Dark, and a 320px no-page-overflow assertion. See [Issue #463 browser evidence](../quality/evidence/issue-463/README.md).
+- Local browser evidence additionally covers real Light/Dark switching in the WASM showcase, browser-emulated forced-colors, reduced-motion, outside-click dismissal, and all 12 centered LTR placement geometries. Viewport-edge collision/reflow combinations and all-placements RTL geometry are not claimed. Native Windows Contrast Themes, spoken screen-reader output, exact-head hosted CI and human design sign-off/pixel parity remain pending.
 
 The component remains unreleased. Do not copy this record into 2.x consumer documentation or publish a NuGet package from this task branch.

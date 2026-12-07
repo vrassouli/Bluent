@@ -417,6 +417,71 @@ try {
     record('Outside click dismisses the open DropdownSelect popup', false, { skippedBecause: 'Popover disclosure did not open' });
     record('TopStart placement renders the popup above its trigger', false, { skippedBecause: 'Popover disclosure did not open' });
   }
+  // Exercise every public Placement value against a real, visible Blazor
+  // trigger and the measured popup rectangle. Keep the anchors centered in the
+  // viewport so Floating UI has room to honor the requested side and alignment.
+  const placementCases = [
+    'Top', 'Bottom', 'Left', 'Right',
+    'TopStart', 'TopEnd', 'RightStart', 'RightEnd',
+    'BottomStart', 'BottomEnd', 'LeftStart', 'LeftEnd'
+  ];
+  for (const placement of placementCases) {
+    const target = await cdp.js(`(() => {
+      const host = document.querySelector('[data-placement-probe="${placement}"]');
+      const trigger = host?.querySelector('button[data-bui-dropdown-select-trigger]');
+      if (!trigger || trigger.disabled) return false;
+      trigger.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+      const rect = trigger.getBoundingClientRect();
+      return { id: trigger.id, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2,
+        hit: document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)?.tagName ?? null };
+    })()`);
+    if (target) {
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 });
+    }
+    let opened = target ? await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `open ${placement} placement`, 5000).catch(() => false) : false;
+    let activationMode = 'CDP pointer';
+    if (!opened && target) {
+      const verified = await cdp.js(`(() => {
+        const trigger = document.getElementById(${JSON.stringify(target.id)});
+        const hit = document.elementFromPoint(${target.x}, ${target.y});
+        return !!trigger && trigger.isConnected && (trigger.contains(hit) || hit === trigger);
+      })()`);
+      if (verified) {
+        await cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.click()`);
+        activationMode = 'native button click after verified hit test';
+        opened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `native click opens ${placement}`, 5000).catch(() => false);
+      }
+    }
+    const geometry = opened ? await until(() => cdp.js(`(() => {
+      const trigger = document.getElementById(${JSON.stringify(target.id)});
+      const surface = trigger && document.getElementById(trigger.id + '_surface');
+      if (!trigger || !surface?.classList.contains('show')) return false;
+      const a = trigger.getBoundingClientRect(); const b = surface.getBoundingClientRect();
+      const p = '${placement}'; const side = p.startsWith('Top') ? 'top' : p.startsWith('Bottom') ? 'bottom' : p.startsWith('Left') ? 'left' : 'right';
+      const suffix = p.endsWith('Start') ? 'start' : p.endsWith('End') ? 'end' : 'center';
+      const sideMatches = side === 'top' ? b.bottom <= a.top - 2 : side === 'bottom' ? b.top >= a.bottom + 2 : side === 'left' ? b.right <= a.left - 2 : b.left >= a.right + 2;
+      const aligned = side === 'top' || side === 'bottom'
+        ? suffix === 'start' ? Math.abs(b.left - a.left) <= 8 : suffix === 'end' ? Math.abs(b.right - a.right) <= 8 : Math.abs((b.left + b.right) / 2 - (a.left + a.right) / 2) <= 8
+        : suffix === 'start' ? Math.abs(b.top - a.top) <= 8 : suffix === 'end' ? Math.abs(b.bottom - a.bottom) <= 8 : Math.abs((b.top + b.bottom) / 2 - (a.top + a.bottom) / 2) <= 8;
+      const token = p.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+      const result = { requested: p, token, surfaceClass: surface.className, side, suffix, sideMatches, aligned,
+        trigger: { top: a.top, right: a.right, bottom: a.bottom, left: a.left },
+        popup: { top: b.top, right: b.right, bottom: b.bottom, left: b.left, width: b.width, height: b.height } };
+      // Popover visibility is toggled before Floating UI's async computePosition
+      // promise applies final coordinates. Keep polling until the real geometry
+      // settles instead of treating that first pre-layout rectangle as failure.
+      return sideMatches && aligned ? result : false;
+    })()`), `measure ${placement} popup geometry`, 5000).catch(() => false) : false;
+    const pass = !!geometry && geometry.surfaceClass.split(/\s+/).includes(geometry.token) && geometry.sideMatches && geometry.aligned;
+    record(`${placement} resolves to its requested side and alignment`, pass, { target, opened, activationMode, geometry });
+    if (opened) {
+      await press('Escape', 'Escape', 27);
+      await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'false'`), `close ${placement} placement`, 5000).catch(() => false);
+    }
+  }
+
   const forcedTriggerId = await cdp.js(`(() => {
     const heading = [...document.querySelectorAll('h3')].find(item => item.textContent.trim() === 'Single selection');
     return heading?.nextElementSibling?.querySelector('button[data-bui-dropdown-select-trigger]')?.id ?? null;
@@ -475,6 +540,7 @@ try {
   })()`);
   record('320px viewport does not create page-level horizontal overflow', !narrow.overflow, narrow);
   await cdp.send('Emulation.clearDeviceMetricsOverride');
+  await cdp.js("window.scrollTo({ top: 0, behavior: 'instant' })");
 
   const screenshot = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, fromSurface: true });
   const evidenceStem = `dropdown-selects-${browserName.toLowerCase()}-${modeKey}`;

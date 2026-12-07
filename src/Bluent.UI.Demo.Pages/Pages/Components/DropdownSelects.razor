@@ -95,6 +95,32 @@
                           aria-label="Invalid department selector" />
         </section>
 
+        <h3>Full placement matrix (12)</h3>
+        <section class="p-7 rounded-5 shadow-3 mb-5">
+            <p class="text-secondary">Each selector uses the same provider-backed list. Open them to compare all supported Floating UI placements in real browser geometry.</p>
+            <div id="dropdown-select-placement-matrix" dir="ltr" style="width:min(100%, 22rem); margin-inline:auto; display:grid; gap:1.25rem;">
+                @foreach (var placement in _placementCases)
+                {
+                    <div data-placement-probe="@placement" style="min-width:0;">
+                        <div class="d-block mb-2 fw-semibold">@placement</div>
+                        <DropdownList TItem="DataGridSampleModel"
+                                      TValue="int?"
+                                      ItemValue="item => item.Id"
+                                      ItemText="item => item?.FirstName ?? string.Empty"
+                                      ItemsProvider="LoadData"
+                                      ItemProvider="FindItem"
+                                      DropdownPlacement="@placement"
+                                      HideFilter="true"
+                                      MaxHeight="160"
+                                      ItemSize="50"
+                                      Class="w-100"
+                                      Value="@_placementProbeValue"
+                                      aria-label="@($"Placement {placement}")" />
+                    </div>
+                }
+            </div>
+        </section>
+
         <h3>Custom popup composition</h3>
         <section class="p-7 rounded-5 shadow-3 mb-5">
             <DropdownSelect @ref="_customDropdown"
@@ -133,6 +159,8 @@
     private readonly List<DataGridSampleModel> _dataSource = DataGridSampleModel.LoadSample(100).ToList();
     private int? _selectedItemId = 1;
     private int? _topPlacementId = 2;
+    private int? _placementProbeValue = 1;
+    private readonly Placement[] _placementCases = Enum.GetValues<Placement>();
     private IEnumerable<Guid> _selectedItemIds = [];
     private IEnumerable<DropdownOption<string>> _customOptions = [];
     private DropdownSelect<string>? _customDropdown;
