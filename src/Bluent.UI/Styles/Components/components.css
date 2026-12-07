@@ -3784,6 +3784,11 @@
   user-select: none;
   text-decoration: none;
 }
+.bui-menu-list .menu-item:focus-visible {
+  outline: 2px solid var(--bui-button-focus-ring-color, var(--colorBrandBackground));
+  outline-offset: 2px;
+  z-index: 1;
+}
 .bui-menu-list .menu-item > .checked {
   margin-top: 2px;
   width: 16px;
@@ -3883,6 +3888,16 @@
   transform: rotate(180deg);
 }
 
+[data-bui-theme=dark] .bui-menu-list .menu-item:focus-visible {
+  outline-color: var(--bui-button-focus-ring-color, var(--colorBrandForeground2));
+}
+
+@media (forced-colors: active) {
+  .bui-menu-list .menu-item:focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}
 .bui-message-bar {
   display: grid;
   flex-shrink: 0;

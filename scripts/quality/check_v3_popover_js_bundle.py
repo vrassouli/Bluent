@@ -1,4 +1,4 @@
-"""#420 production bundle/source sync gate.
+﻿"""#420 production bundle/source sync gate.
 
 Assures both ESM and window global generated assets shipped by the library
 correspond to checked-in generated scripts, and newly added popover Escape
@@ -95,6 +95,10 @@ def check_implementation_typescript(src:str)->None:
               "this.observeSurfaceDirectionChanges()",
               "this.syncSurfaceDirection(settings, surface)",
               "attributeFilter: ['dir']",
+              "this.observeMenuContextChanges()",
+              "this.syncMenuSurfaceDirection(settings, surface)",
+              "this.syncMenuSurfaceLanguage(settings, surface)",
+              "attributeFilter: ['dir', 'lang']",
               "const directionOwner = trigger.closest('[dir]')",
 
               "private _surfaceDirectionObserver: MutationObserver | null = null",

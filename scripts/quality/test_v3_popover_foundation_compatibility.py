@@ -87,7 +87,12 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("if (managed.controls", self.ts)
 
     def test_nested_dialog_escape_respects_scope_and_cleanup(self):
-        self.assertIn("event.defaultPrevented || event.isComposing || event.repeat", self.ts)
+        self.assertIn("if (event.isComposing)", self.ts)
+        self.assertIn("if (event.defaultPrevented || event.repeat)", self.ts)
+        self.assertIn("document.addEventListener('compositionstart', this._onDocumentCompositionStart, true)", self.ts)
+        self.assertIn("document.removeEventListener('compositionstart', this._onDocumentCompositionStart, true)", self.ts)
+        self.assertIn("document.addEventListener('focusin', this._onDocumentFocusIn, true)", self.ts)
+        self.assertIn("document.removeEventListener('focusin', this._onDocumentFocusIn, true)", self.ts)
         # Both the Foundation opt-in disclosure and the Label Info action own
         # a scoped, non-modal disclosure. They yield unrelated Escape events
         # to the parent dialog while retaining local Escape dismissal.

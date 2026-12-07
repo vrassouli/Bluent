@@ -1,0 +1,85 @@
+# MenuList #462 — local implementation evidence
+
+Date: 2026-12-07
+Task branch: `v3/issue-462-menulist`
+Base: `bluent-v3`
+Status: local evidence refresh; exact-head hosted CI and broader acceptance remain separate gates.
+
+## Design provenance
+
+Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page **15 · Bluent native control drafts** (`07c521b9-e441-80bd-8008-c4d95657c458`). The three MenuList boards are titled **DESIGN ACCEPTED** under the maintainer's standing delegation for Fluent-based design:
+
+- Anatomy/API: `6b3b1721-c479-8045-8009-0f0804fbaed7`
+- Visual states/composition: `6b3b1721-c479-8045-8009-0f083fe9f268`
+- Keyboard/accessibility/RTL: `6b3b1721-c479-8045-8009-0f085ae34f89`
+
+This records task-level delegated design acceptance, not independent third-party human designer sign-off, pixel-diff certification, native Windows contrast validation, or spoken assistive-technology acceptance.
+
+## Browser runtime
+
+The fresh local Chrome run used a published Production ASP.NET Core host and real Chrome DevTools Protocol pointer/keyboard input. It exercised the Button-managed dropdown fixture in both interactive render modes. InteractiveServer completed a SignalR WebSocket HTTP 101 handshake.
+
+| Browser / render mode | Assertions | Passed | Failed |
+| --- | ---: | ---: | ---: |
+| Chrome 158.0.8127.108 · Production InteractiveServer | 64 | 64 | 0 |
+| Chrome 158.0.8127.108 · Production InteractiveWebAssembly | 64 | 64 | 0 |
+| **Total** | **128** | **128** | **0** |
+
+Reproduce on the same macOS host with:
+
+```bash
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
+```
+
+The checks include the managed Button disclosure relationship, the single named `role="menu"` surface, seven direct menuitems, detached-surface Persian `lang` propagation, disabled-item focus and Enter/Space non-activation, ArrowUp/ArrowDown wrapping, Home/End, Latin typeahead, Persian Arabic Yeh/Kaf equivalence under `fa`, NFC-equivalent labels, exactly-once leaf activation, nested submenu entry/return, LTR/RTL submenu key mirroring, and focus-visible ring computed styles for default theme, dark theme and browser-emulated forced-colors (including emulation restoration). The full per-assertion report is [chrome-runtime.json](chrome-runtime.json).
+
+**Evidence scope:** this is one Button-managed dropdown fixture. It does not prove every Menu, Toolbar, Overflow, Dock or Drawing consumer. Edge was not run locally. Repeated-character cycling and timeout boundary behavior, dynamic Blazor add/remove/reorder, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, visual pixel-diff parity and exact-head hosted CI are not included or claimed.
+
+## Captured visual snapshots
+
+The probe optionally persists real CDP viewport captures with a focused MenuList item. Six PNG files (756 × 413) cover both render modes and three browser presentation modes:
+
+| Render mode | Light | Dark | Browser-emulated Forced Colors |
+| --- | --- | --- | --- |
+| InteractiveServer | [PNG](screenshots/menu-list-server-light-focus.png) | [PNG](screenshots/menu-list-server-dark-focus.png) | [PNG](screenshots/menu-list-server-forced-colors-focus.png) |
+| InteractiveWebAssembly | [PNG](screenshots/menu-list-webassembly-light-focus.png) | [PNG](screenshots/menu-list-webassembly-dark-focus.png) | [PNG](screenshots/menu-list-webassembly-forced-colors-focus.png) |
+
+Capture them again with:
+
+```bash
+BLUENT_MENULIST_SCREENSHOT_DIR=docs/v3/quality/evidence/issue-462/screenshots \
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+  node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
+```
+
+These are inspectable runtime snapshots, not reviewed pixel-diff baselines. Forced Colors is emulated in Chromium; it is not native Windows Contrast Themes. File sizes and SHA-256 digests are retained in `chrome-runtime.json`.
+
+## Renderer and build checks
+
+The focused `MenuListRenderSemanticsTests` suite passed 4/4 and the existing `MenuRenderSemanticsTests` suite 5/5. Popover bundle tests passed 26/26 and foundation compatibility tests 5/5. The warning-as-error Release solution build succeeded with 0 warnings and 0 errors; the full solution test suite passed 479/479. The TypeScript and Sass assets were rebuilt from source and the four published JS assets were synchronized with webpack dist.
+
+Commands to rerun:
+
+```bash
+node --check scripts/quality/probe_v3_button_toggle_interactive_server.mjs
+python3 scripts/quality/check_v3_popover_js_bundle.py
+python3 scripts/quality/test_v3_popover_js_bundle.py
+python3 scripts/quality/test_v3_popover_foundation_compatibility.py
+
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MenuRenderSemanticsTests
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MenuListRenderSemanticsTests
+npm run build --prefix src/Bluent.UI.Scripts
+npm run build:scss --prefix src/Bluent.UI
+
+dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
+dotnet test Bluent.sln --configuration Release --no-build
+python3 scripts/quality/check_v3_docs_contract.py
+python3 scripts/quality/check_v3_skill_contract.py
+python3 scripts/quality/check_markdown_links.py
+python3 scripts/quality/audit_v3_public_inventory.py --check
+```
+
+## Release and compatibility boundary
+
+No `Dev`, `main`, stable/v2.x branch, released package, NuGet publication, deployment or stable consumer documentation is part of this task. The single direct `MenuList` API remains `ChildContent`; the v3-only keyboard compatibility change is that disabled menuitems stay in the navigation sequence but cannot activate. The existing 2.x skip-disabled behavior is unchanged.

@@ -1,8 +1,8 @@
 # MenuList (#462) — design and API contract
 
-> **Status: DRAFT · source inventory complete · design/API decisions pending.**
+> **Status: IMPLEMENTATION IN PROGRESS · source/API inventory complete · delegated design decisions accepted.**
 >
-> This is a readiness and coordination artifact, not approval to implement #462 or change Project #5. The issue remains **Backlog** until its own design, API, dependency, and acceptance gates have been reviewed. The current source/API descriptions below are verified observations; all proposed behavior is explicitly marked as a proposal.
+> This contract records the accepted MenuList design decisions under the maintainer's standing delegation for Fluent-based design and the source-backed implementation now underway. The actual GitHub Project #5 Status field is In progress; the task is isolated to `v3/issue-462-menulist` from `bluent-v3`. Source/API observations, accepted v3 decisions and runtime-evidence requirements are explicitly distinguished below.
 
 ## 1. Purpose and ownership
 
@@ -68,6 +68,8 @@ The current list-level menu key handler is in src/Bluent.UI.Scripts/src/Popover/
 - filters menu items to those whose nearest role=menu is the current list, excluding nested submenu descendants;
 - handles ArrowUp/ArrowDown, Home/End, and printable-character typeahead;
 - wraps ArrowUp/ArrowDown at the ends;
+- excludes `aria-disabled="true"`, hidden, and `display:none` entries from the navigation sequence;
+- uses locale lowercasing and visible `textContent` prefix matching for typeahead, with a 700ms per-list buffer and repeated-character cycling; no explicit Unicode normalization is currently applied;
 - performs item activation through the current MenuItem DOM/callback contract;
 - coordinates nested submenu keys, outside/Tab dismissal and Escape through the shared Popover stack.
 
@@ -92,9 +94,9 @@ A #462 implementation must preserve those composition paths and must not assume 
 
 The compatibility gate must run the same list contract through at least these contexts: root Menu, Button-managed Dropdown, ToolbarButton Dropdown, Overflow, and nested submenu. A test that passes only in Menu does not establish MenuList compatibility.
 
-## 4. Proposed interaction contract — pending joint review
+## 4. Accepted interaction contract — implementation baseline
 
-The following is a proposed target to review with #517 and the Bluent design owner. It is not yet a maintainer-approved behavior decision.
+The following behavior decisions are accepted for Bluent v3 under the maintainer-delegated Fluent design review. #517 retains its own item-level implementation/API ownership; this contract does not move #517 out of Backlog or authorize its implementation.
 
 ### 4.1 Semantic container and accessible name
 
@@ -113,26 +115,22 @@ Recommended target for a vertical popup menu:
 | ArrowDown | Focus next item in this list; wrap from last to first |
 | ArrowUp | Focus previous item in this list; wrap from first to last |
 | Home / End | Focus first / last item in this list |
-| Printable character | Move to the next item whose accessible text begins with the accumulated typeahead string; define normalization and timeout in implementation tests |
+| Printable character | Move to the next matching item in this list using the 700ms buffer, repeated-character cycling, NFC normalization, locale-aware lowercase, and Persian Arabic Yeh/Kaf aliases in `fa` locale |
 | Tab / Shift+Tab | Do not move among items; dismiss the open menu tree and allow normal browser tab order to continue |
 | Escape | List does not independently close the root; Popover closes the active surface level and restores focus to its invoker |
 | Enter / Space | Delegate activation to the focused MenuItem contract (#517); MenuList must not activate a leaf itself and then allow a second activation path |
 
-The current item pattern uses DOM focus on tabindex="-1" entries. The preferred migration is to retain a single coherent focus model and keep visual focus aligned with the accessibility tree. Whether keyboard handling lives in a MenuList-owned controller or is dispatched through a generic Popover primitive is an implementation design choice; the policy itself must belong to #462.
+The current item pattern uses DOM focus on `tabindex="-1"` entries. Retain one coherent DOM-focus model and keep visible focus aligned with the accessibility tree. **Ownership decision:** #462 owns list navigation policy and exactly one runtime navigation engine scoped to the currently active MenuList. The existing Popover JS may remain the shared event/interop dispatcher, but it must route to the current list and must not run a competing second keyboard engine. Refactor the existing path; do not attach duplicate document-level handlers. MenuItem (#517) owns activation and submenu state; Popover owns portal, dismissal and focus lifecycle mechanics.
 
-The sequence must be formed from the current list's own menuitem descendants in rendered order. It must exclude any descendant whose nearest role="menu" is a nested submenu. Hidden, removed, inert, or otherwise unavailable entries must not receive focus.
+The sequence must be formed from the current list's own menuitem descendants in rendered DOM order. It must exclude any descendant whose nearest `role="menu"` is a nested submenu. Hidden, removed, inert, or otherwise unavailable entries must not receive focus. Recompute from the live DOM when navigating so Blazor add/remove/reorder operations cannot leave a stale private registration order.
 
-### 4.3 Disabled entries — joint decision required
+**Typeahead decision:** preserve the existing 700ms buffer and repeated-character cycling. Normalize both the input buffer and rendered item label to Unicode NFC, then apply locale-aware lowercase using the nearest MenuList `lang` (falling back to `document.documentElement.lang`). In `fa` locale only, canonicalize Arabic Yeh `ي` to Persian Yeh `ی` and Arabic Kaf `ك` to Persian Keheh `ک`. Preserve diacritics; do not strip marks, transliterate scripts or apply broad NFKC compatibility folding. Iterate Unicode code points rather than UTF-16 code units. Match the rendered accessible item label prefix while excluding decorative icon glyphs. Reset the buffer after its 700ms timeout, on focus leaving the list, menu close, IME composition, or a non-printable navigation key.
 
-There is a verified mismatch to resolve before implementation:
+### 4.3 Disabled entries — accepted APG-aligned decision
 
-- Current Popover.getEnabledMenuItems() excludes aria-disabled="true" from arrow-key navigation.
-- The current #517 proposal says disabled menu items remain keyboard-focusable but cannot activate.
-- The WAI-ARIA APG Menu and Menubar Pattern says disabled menu items are focusable but cannot be activated.
+The previous `Popover.getEnabledMenuItems()` implementation excluded `aria-disabled="true"` from arrow navigation. The current task-branch implementation uses `getNavigableMenuItems()` and retains disabled entries in the sequence. The #517 design handoff independently recommends the WAI-ARIA APG convention: disabled menu items stay focusable in the composite but cannot activate. APG is the selected Bluent v3 behavior under the maintainer-delegated design review.
 
-**Recommended proposal:** follow the APG convention: disabled menu items participate in arrow navigation and typeahead, expose aria-disabled="true", and must never activate by pointer or keyboard. The disabled/non-activation behavior belongs to #517; inclusion in the list's navigation sequence belongs to #462. Record an explicit, jointly reviewed divergence if Bluent elects to skip disabled entries instead.
-
-No implementation should silently choose one rule while #462 and #517 disagree.
+**Accepted rule:** disabled menuitems participate in Arrow navigation and typeahead, expose `aria-disabled="true"`, and never activate by pointer, Enter, Space or submenu-open input. #462 owns their inclusion in the navigation sequence; #517 owns the item-level ARIA and hard non-activation guard. The #428 keyboard slice currently skips disabled items (208/208 historical browser assertions across Chrome/Edge × InteractiveServer/InteractiveWebAssembly), so its expected sequence must be updated deliberately. This is a documented keyboard compatibility change, not a source-only refactor. Keep the 2.x behavior untouched.
 
 ### 4.4 Submenus and nested lists
 
@@ -155,7 +153,7 @@ Current stylesheet: src/Bluent.UI/Styles/Components/_menu-list.scss.
 
 Source-backed current layout includes a vertical flex column, 2px gap, minimum width 128px, maximum width 300px, neutral surface background, and MenuItem rows with a minimum height of 32px. Icon and checkmark columns are reserved across the list when any item requires them. The current stylesheet also provides disabled, hover/pressed, group, divider, and RTL submenu-chevron treatments.
 
-These are current values/behaviors, not approved new Fluent token decisions. The #462 Figma/design review should inspect:
+These are current values/behaviors, not approved new Fluent token decisions. The source also sets a 290px maximum width on each MenuItem and 4px content gap; checkmark placeholders are 16px and icon slots are 20px. Fluent 2 Menu guidance caps the menu at 300px and recommends wrapping long labels. The task branch adds a `:focus-visible` outline using the existing Button focus-ring host variable and Light/Dark fallbacks, plus a browser `forced-colors: active` system `Highlight` outline. These CSS additions have been compiled; native Windows Contrast Themes and spoken assistive technology remain separate, unverified gates. The #462 design review inspected:
 
 - list and item alignment when some entries have icons and others do not;
 - checkmark column and mixed checked/unchecked rows;
@@ -166,7 +164,7 @@ These are current values/behaviors, not approved new Fluent token decisions. The
 - nested submenu offsets, placement and RTL chevron direction;
 - Light, Dark, brand, forced-colors and high-contrast behavior.
 
-The Figma design artifact and parity review are **not complete**. No design-owner sign-off is claimed by this document.
+The three editable Penpot proposal boards are now present in the owned **Bluent v3 Design System** file (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page **15 · Bluent native control drafts** (`07c521b9-e441-80bd-8008-c4d95657c458`): anatomy/API (`6b3b1721-c479-8045-8009-0f0804fbaed7`), visual states/composition (`6b3b1721-c479-8045-8009-0f083fe9f268`), and keyboard/accessibility/RTL (`6b3b1721-c479-8045-8009-0f085ae34f89`). All three boards are titled **DESIGN ACCEPTED** under the maintainer's standing delegation for Fluent-based task design. The anatomy/API, visual states/composition, and keyboard/accessibility/RTL boards record the implemented decisions and source dimensions. This delegated task-level acceptance is not an independent third-party human designer signature, automated pixel-diff certification, native Windows Contrast Themes validation, or spoken assistive-technology acceptance.
 
 ## 6. Required acceptance matrix for #462
 
@@ -176,7 +174,7 @@ The Figma design artifact and parity review are **not complete**. No design-owne
 | Semantic role/name | Exactly one named role="menu" per list; nested list has its own role/name; no duplicate role from the detached surface |
 | Child registration/order | Dynamic add/remove/reorder; list sequence matches rendered order; nested submenu descendants excluded |
 | Keyboard | ArrowUp/Down wrap; Home/End; typeahead including repeated characters and non-ASCII labels; documented Tab/Shift+Tab exit |
-| Disabled | Focus traversal policy agreed with #517; disabled activation rejected by mouse, Enter and Space |
+| Disabled | Disabled entries remain in Arrow/typeahead order; activation is rejected by pointer, Enter and Space (item guard owned by #517) |
 | Focus | Entry to first/last item when opened; stable DOM focus; Escape handoff one submenu level at a time; no focus stealing after outside dismissal |
 | Nested menus | Deep nested lists, exact parent-item return, LTR/RTL open/close keys and independent sibling sequences |
 | Content composition | #526 divider and #527 group remain non-focusable; grouping order and menuitem sequence preserved |
@@ -185,21 +183,26 @@ The Figma design artifact and parity review are **not complete**. No design-owne
 | Render modes | Chrome/Edge × WebAssembly/InteractiveServer; real pointer/keyboard events, AX-tree snapshots, JSON reports and screenshots with exact commit SHA |
 | Migration | Any behavior/API change has a consumer migration note and preserved compatibility evidence; no stable package/release implied |
 
-## 7. Readiness gates and open decisions
+## 7. Existing evidence, consumer map and #462-specific test plan
 
-Before #462 can move from Backlog to Ready:
+| Existing asset | Verified coverage / limit | #462 use |
+| --- | --- | --- |
+| `tests/RegexSampleGeneratorTest/MenuRenderSemanticsTests.cs` | Five renderer tests cover Menu host disclosure attributes, caller attributes, accessible-name routing/fallback, original Menu public parameters and custom trigger content. They do not directly exercise MenuList keyboard behavior. | Add focused MenuList render/API tests for `role=menu`, accessible name precedence, inherited attributes, ChildContent and non-focusable group/divider content. |
+| `scripts/quality/probe_v3_button_toggle_interactive_server.mjs` and `docs/v3/quality/BUTTON-MENU-KEYBOARD-SLICE.md` | Historical 208/208 browser assertions across Chrome/Edge × InteractiveServer/InteractiveWebAssembly covered the previous disabled-skipping sequence. The #462 task updates that expectation; the historical count is not evidence for the new disabled-item policy. | Reuse as the regression harness; the expected order now includes disabled entries, and the task probe asserts disabled Enter/Space non-activation while preserving unrelated Button trigger/focus checks. |
+| `scripts/quality/probe_v3_component_lab.mjs` / `docs/v3/quality/COMPONENT-LAB-COVERAGE.json` | Existing representative 83/83 checks per mode (332 total across four browser/render-mode combinations) cover real Dropdown trigger Enter, hit-tested MenuItem pointer actions, Split Button primary/disclosure separation and disabled Split inertness. They do not cover list Arrow/typeahead or disabled MenuItem traversal. | Reuse to confirm real host activation and ensure one callback only; add list-navigation coverage in a dedicated #462 probe rather than inflating the Lab's existing scope. |
+| `scripts/quality/probe_v3_menu_runtime.mjs` | Dedicated 38/38 root Menu checks for #461. | Retain as root lifecycle regression only; do not count it as MenuList navigation acceptance. |
 
-1. Confirm this source/API inventory with the issue owner and record the accepted public API baseline.
-2. Review a Figma design for list anatomy, item columns, focus, disabled/hover/pressed states, grouping, overflow, nested submenu and RTL.
-3. Jointly settle disabled-item focusability with #517.
-4. Confirm whether typeahead normalization and wrapping behavior match the desired Bluent command-menu model.
-5. Choose the focus/navigation implementation boundary without duplicating keyboard policy in Popover, MenuList and MenuItem.
-6. Establish test ownership and fixtures for the existing consumer matrix.
-7. Record migration and compatibility impact before authorizing a source change.
+**Verified runtime composition paths:** `Menus.razor` (Menu, MenuItemGroup/MenuDivider, Persian RTL); `Buttons.razor` (Button Dropdown/placements); `ButtonGroups.razor` (Split Button); `Toolbars.razor` (ToolbarButton Dropdown); `Overflow.razor`; `DockContainer.razor`; `DrawingCanvases.razor` (checked command rows); `EnumerableEditor.razor`; `ComponentLab.razor` plus `ComponentLabServerProbe.razor` (WASM/InteractiveServer host); and `CompatibilityProbe.razor` (nested submenu and disabled item fixture). `RegisteredPropertyTypeEditor.razor` contains only commented-out MenuList markup and is not an active consumer.
 
-Current workflow state: #462 remains **Backlog**. This document does not create an implementation branch, change source files, add public parameters, change Project #5 Status, or authorize #517 implementation.
+**Local #462 evidence currently retained:** `scripts/quality/probe_v3_button_toggle_interactive_server.mjs` exercises the Button-managed MenuList in a published Production host with real CDP key input for Chrome InteractiveServer and InteractiveWebAssembly. It asserts the role/name/7 direct items, detached-surface Persian `lang`, disabled focus and Enter/Space rejection, arrow wrap, Home/End, Latin typeahead, Persian Arabic-Yeh/Kaf matching, NFC-equivalent labels, leaf activation once, nested submenu focus/return, LTR/RTL submenu keys, and focus-visible styling under default, dark and browser-emulated forced-colors themes (including restoration). The current local result is 128/128 (64 per render mode). This is a focused integration fixture, not the complete consumer matrix: Edge, independent Menu/Toolbar/Overflow/Dock/Drawing fixtures, dynamic Blazor add/remove/reorder, repeated-character and timeout boundary cases, native Windows Contrast Themes, and spoken AT remain unverified and must not be inferred from this run.
 
-## 8. References
+## 8. Implementation checkpoint and remaining acceptance
+
+The source/API inventory and public boundary are complete: keep `ChildContent` as the only direct MenuList parameter; add no selection/orientation/density/keyboard parameters or new public token. The three Penpot boards are titled DESIGN ACCEPTED; design decisions are accepted under the maintainer's standing delegation for Fluent-based choices. This is not an independent third-party human designer signature or pixel-diff certification. Disabled traversal and activation ownership now align with the existing #517 APG recommendation. Typeahead normalization, the 700ms timeout/repeated-key behavior, single-engine ownership, DOM ordering and the concrete host/test matrix are specified above. Migration row M48 records the #428 behavior change and the 2.x compatibility boundary.
+
+#462 is actively implemented on `v3/issue-462-menulist`, based on `bluent-v3`; GitHub Project #5 is In progress. Source changes, the focused HtmlRenderer tests, TypeScript/Sass builds and the local Chrome two-render-mode probe are recorded in [the issue evidence ledger](../quality/evidence/issue-462/README.md). Completed locally: warning-as-error Release solution build (0 warnings/errors), full solution tests (479/479), focused Menu/MenuList tests, TypeScript/Sass builds, generated JS parity, bundle guards, documentation and Skill contracts, 325-file Markdown link scan, public API inventory, and `git diff --check`. The local Chrome runtime probe is 128/128; root Menu regressions are 40/40 in both render modes. Remaining before Review: exact-head hosted CI on the Draft PR, Edge result, fuller independent Menu/Toolbar/Overflow/Dock/Drawing coverage, dynamic item add/remove/reorder, repeated-character/timeout-boundary checks, and any further acceptance required by the owner. Native Windows Contrast Themes, spoken AT and pixel-diff parity remain explicitly unclaimed. #517's independent Checked visual-vs-checkbox API decision remains in that issue's scope and does not expand or block the MenuList public API. Keep 2.x unchanged.
+
+## 9. References
 
 - [Issue #462 — MenuList](https://github.com/vrassouli/Bluent/issues/462)
 - [Issue #461 — Menu](https://github.com/vrassouli/Bluent/issues/461)
