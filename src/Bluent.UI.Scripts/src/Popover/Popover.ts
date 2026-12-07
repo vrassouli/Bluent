@@ -8,9 +8,13 @@ export class Popover {
     private readonly _surfaceResizeObservers = new Map<string, ResizeObserver>();
     private readonly _surfaceMutationObservers = new Map<string, MutationObserver>();
     private readonly _autoUpdates = new Map<string, () => void>();
+    private _menuDirectionObserver: MutationObserver | null = null;
     // Non-modal popovers use Escape to dismiss only the most recently opened
     // surface. Only Escape returns focus to its trigger; an outside click does not.
     private readonly _openSurfaces: PopoverSettings[] = [];
+    // A closing KeepSurface can retain its CSS show class through transitionend.
+    // Track logical close separately so rebinds do not resurrect aria-expanded.
+    private readonly _closingSurfaces = new Set<string>();
     private readonly _triggerHandlers = new Map<string, Array<{ target: Element; event: string; listener: EventListener }>>();
     // Only generic click-trigger disclosures own ARIA state. Hover/focus
     // Tooltip triggers and author-supplied ARIA attributes remain untouched.
@@ -36,10 +40,14 @@ export class Popover {
             return;
         const expanded = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-expanded');
         const controls = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-controls');
-        // Blazor may rebind a trigger while its KeepSurface is still open.
-        // Reconstruct the disclosure state from the live surface instead of
-        // resetting an already-open managed menu to aria-expanded=false.
-        const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true;
+        // The logical registry is authoritative once a surface is open. During
+        // the short opening sequence the CSS show class can precede registry
+        // insertion, so retain it only when the surface is not marked closing.
+        // A KeepSurface closing transition may keep show briefly after hideSurface
+        // has removed it from the registry; that must not resurrect disclosure.
+        const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||
+            (this.getSurface(settings)?.classList.contains('show') === true &&
+                !this._closingSurfaces.has(settings.triggerId));
         if (expanded)
             trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false');
         // Explicit #418 opt-in with mounted KeepSurface retains its IDREF
@@ -52,15 +60,25 @@ export class Popover {
     }
     private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
         const entry = this._managedTriggerAria.get(settings.triggerId);
-        if (!entry || this.getTrigger(settings) !== entry.trigger)
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        if (!entry || !trigger)
             return;
+
+        // Blazor Server may replace the trigger element while keeping the same
+        // component ID (for example during a render caused by focus or surface
+        // dismissal). The managed ARIA record must follow the current DOM node;
+        // otherwise Escape can hide the surface but leave aria-expanded=true on
+        // the replacement trigger because the previous reference is detached.
+        if (entry.trigger !== trigger)
+            entry.trigger = trigger;
+
         if (entry.expanded)
-            entry.trigger.setAttribute('aria-expanded', visible ? 'true' : 'false');
+            trigger.setAttribute('aria-expanded', visible ? 'true' : 'false');
         if (entry.controls) {
             if (visible || entry.persistentControls)
-                entry.trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
-            else if (entry.trigger.getAttribute('aria-controls') === settings.triggerId + '_surface')
-                entry.trigger.removeAttribute('aria-controls');
+                trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
+            else if (trigger.getAttribute('aria-controls') === settings.triggerId + '_surface')
+                trigger.removeAttribute('aria-controls');
         }
     }
 
@@ -76,12 +94,18 @@ export class Popover {
     private readonly _pendingHides = new Map<string, {
         surface: HTMLElement; listener: EventListener; timer: number;
     }>();
+    private readonly _restoreFocusAfterHide = new Set<string>();
     private _disposed = false;
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
         if (event.defaultPrevented || event.isComposing || event.repeat)
             return;
-        if (this.handleMenuKeyDown(event))
+        if (this.handleMenuKeyDown(event)) {
+            // Menu interactions are handled before Blazor's component key
+            // callbacks; stop propagation so the same key cannot trigger a
+            // second open/close or schedule a competing render/focus update.
+            event.stopPropagation();
             return;
+        }
         if (event.key !== 'Escape')
             return;
 
@@ -324,8 +348,10 @@ export class Popover {
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
         if (this._openSurfaces.length === 0)
-            document.removeEventListener('keydown', this._onDocumentKeyDown);
+            document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.cancelPendingHide(triggerId);
+        this._restoreFocusAfterHide.delete(triggerId);
+        this._closingSurfaces.delete(triggerId);
         this.unbindTooltipSurface(triggerId);
         this.updateTooltipDescription(triggerId, false);
         this.unbindOutsideClick(triggerId);
@@ -345,15 +371,19 @@ export class Popover {
             this.unbindTrigger(id);
         for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
             this.unbindTooltipSurface(id);
+        this._menuDirectionObserver?.disconnect();
+        this._menuDirectionObserver = null;
         this._pendingTooltipHides.forEach(timer => window.clearTimeout(timer));
         this._pendingTooltipHides.clear();
         for (const id of Array.from(this._documentClickHandlers.keys()))
             this.unbindOutsideClick(id);
         for (const id of Array.from(this._focusLeaveHandlers.keys()))
             this.unbindFocusLeave(id);
-        document.removeEventListener('keydown', this._onDocumentKeyDown);
+        document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
+        this._restoreFocusAfterHide.clear();
         this._openSurfaces.length = 0;
+        this._closingSurfaces.clear();
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
         this._menuTypeahead.clear();
         // The library intentionally compiles TypeScript to ES5, so avoid
@@ -369,14 +399,25 @@ export class Popover {
     public async showSurface(settings: PopoverSettings) {
         if (this._disposed)
             return;
+        this._closingSurfaces.delete(settings.triggerId);
         // A closing animation or pointer-leave timer must never hide a reopened surface.
         this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
+        this._restoreFocusAfterHide.delete(settings.triggerId);
         let surface = <HTMLElement>this.getSurface(settings);
 
         if (!surface) {
             await this.renderSurface(settings);
             surface = <HTMLElement>this.getSurface(settings);
+        }
+
+        const directionTrigger = this.getTrigger(settings) as HTMLElement | null;
+        if (directionTrigger && surface.querySelector('[role="menu"]')) {
+            // Menu surfaces are detached from their trigger's DOM ancestry.
+            // Preserve the trigger's computed writing direction on the floating
+            // surface so logical start/end placement remains correct in RTL.
+            this.syncMenuSurfaceDirection(settings, surface);
+            this.observeMenuDirectionChanges();
         }
 
         if (settings.sameWidth) {
@@ -394,10 +435,14 @@ export class Popover {
             this.updateTooltipDescription(settings.triggerId, true);
             this.bindTooltipSurface(settings, surface);
         }
-        this.setDisclosureExpanded(settings, true);
-
         this.updatePosition(settings);
 
+        // Publish the visible surface and its logical open state before
+        // synchronizing disclosure ARIA. Blazor Server may rebind/replace the
+        // trigger during updatePosition or the opening render. If that rebind
+        // happens before the surface is visible/registered, bindDisclosure
+        // correctly starts collapsed; the final write below must then update
+        // the current trigger after the open stack has been committed.
         if (!surface.classList.contains('show'))
             surface.classList.add('show');
         this.installOutsideClick(settings);
@@ -406,8 +451,9 @@ export class Popover {
         if (alreadyOpen >= 0)
             this._openSurfaces.splice(alreadyOpen, 1);
         if (this._openSurfaces.length === 0)
-            document.addEventListener('keydown', this._onDocumentKeyDown);
+            document.addEventListener('keydown', this._onDocumentKeyDown, true);
         this._openSurfaces.push(settings);
+        this.setDisclosureExpanded(settings, true);
         this.installFocusLeave(settings);
         this.focusLabelInfoSurface(settings);
 
@@ -416,12 +462,14 @@ export class Popover {
         // explicitly in openMenu().
         const menuTrigger = this.getTrigger(settings) as HTMLElement | null;
         if (menuTrigger?.getAttribute('aria-haspopup') === 'menu' && document.activeElement === menuTrigger) {
-            window.requestAnimationFrame(() => {
+            window.setTimeout(() => {
+                if (document.activeElement !== menuTrigger)
+                    return;
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
                 const menu = currentSurface?.querySelector('[role="menu"]') as HTMLElement | null;
                 if (menu)
                     this.focusMenuItem(menu, false);
-            });
+            }, 0);
         }
 
         // Reopening replaces ONLY this trigger's updater, never the updater
@@ -470,6 +518,21 @@ export class Popover {
         }
 
         if (menu && activeItem && menu.contains(activeItem)) {
+            if (activeItem.getAttribute('aria-haspopup') === 'menu') {
+                const rtl = window.getComputedStyle(activeItem).direction === 'rtl';
+                const openKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+                if (event.key === openKey || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    const disabled = activeItem.getAttribute('aria-disabled') === 'true' ||
+                        (activeItem as HTMLButtonElement).disabled === true;
+                    if (!disabled) {
+                        activeItem.click();
+                        void this.focusOpenedSubmenu(activeItem);
+                    }
+                    return true;
+                }
+            }
+
             const items = this.getEnabledMenuItems(menu);
             const index = items.indexOf(activeItem);
 
@@ -545,7 +608,7 @@ export class Popover {
         const surface = this.getSurface(settings) as HTMLElement | null;
         if (!surface?.querySelector('[role="menu"]'))
             return;
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
             void this.openMenu(settings, event.key === 'ArrowUp');
         }
@@ -561,7 +624,7 @@ export class Popover {
             return;
         if (!surface.classList.contains('show'))
             await this.showSurface(settings);
-        await new Promise<void>(resolve => window.requestAnimationFrame(() => resolve()));
+        await new Promise<void>(resolve => window.setTimeout(resolve, 0));
         surface = this.getSurface(settings) as HTMLElement | null;
         const menu = surface?.querySelector('[role="menu"]') as HTMLElement | null;
         if (menu)
@@ -573,7 +636,7 @@ export class Popover {
             const surface = this.getSurface(settings) as HTMLElement | null;
             if (surface)
                 return surface;
-            await new Promise<void>(resolve => window.requestAnimationFrame(() => resolve()));
+            await new Promise<void>(resolve => window.setTimeout(resolve, 16));
         }
         return this.getSurface(settings) as HTMLElement | null;
     }
@@ -583,6 +646,70 @@ export class Popover {
             item.closest('[role="menu"]') === menu &&
             item.getAttribute('aria-disabled') !== 'true' &&
             !item.hidden && window.getComputedStyle(item).display !== 'none');
+    }
+
+    private async focusOpenedSubmenu(trigger: HTMLElement): Promise<void> {
+        const surfaceId = trigger.getAttribute('aria-controls');
+        if (!surfaceId)
+            return;
+
+        // The submenu is a separate Blazor Popover. Its Show callback can
+        // complete after this keydown (especially on InteractiveServer), and
+        // a render may move focus before its own focus handoff runs. Wait for
+        // that exact portal to become visible, then focus its first enabled item.
+        // Use a timer rather than requestAnimationFrame: this handoff must also
+        // complete when the browser throttles animation frames for an idle portal.
+        for (let attempt = 0; attempt < 120; attempt++) {
+            const surface = document.getElementById(surfaceId);
+            if (surface?.classList.contains('show')) {
+                const menu = surface.querySelector('[role="menu"]') as HTMLElement | null;
+                if (menu) {
+                    this.focusMenuItem(menu, false);
+                    return;
+                }
+            }
+            await new Promise<void>(resolve => window.setTimeout(resolve, 16));
+        }
+    }
+
+    private syncMenuSurfaceDirection(settings: PopoverSettings, surface?: HTMLElement | null): void {
+        const target = surface ?? (this.getSurface(settings) as HTMLElement | null);
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        if (!target || !trigger || !target.querySelector('[role="menu"]'))
+            return;
+
+        const direction = window.getComputedStyle(trigger).direction;
+        const directionOwner = trigger.closest('[dir]');
+
+        // The global Popover host is rendered under body, not beside the
+        // trigger. When direction comes from html/body, keep the portal
+        // inheriting it instead of snapshotting it: document-level LTR/RTL
+        // changes then reach every open menu synchronously. A nearer scoped
+        // dir owner is copied because that local ancestor is not in the portal
+        // surface's DOM ancestry.
+        if (!directionOwner || directionOwner === document.documentElement || directionOwner === document.body) {
+            target.removeAttribute('dir');
+            return;
+        }
+
+        if (target.dir !== direction)
+            target.dir = direction;
+    }
+
+    private observeMenuDirectionChanges(): void {
+        if (this._menuDirectionObserver || !document.documentElement)
+            return;
+
+        this._menuDirectionObserver = new MutationObserver(() => {
+            this._openSurfaces.forEach(settings => this.syncMenuSurfaceDirection(settings));
+        });
+        // Direction can be changed on the document or on any ancestor of a
+        // trigger. Portalled menu surfaces must follow those changes while open.
+        this._menuDirectionObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['dir'],
+            subtree: true,
+        });
     }
 
     private focusMenuItem(menu: HTMLElement, last: boolean): void {
@@ -734,19 +861,27 @@ export class Popover {
 
     public hideSurface(settings: PopoverSettings, restoreFocus = false) {
         if (settings.isTooltip) this.cancelTooltipHide(settings.triggerId);
+        const surface = this.getSurface(settings) as HTMLElement | null;
+        if (surface)
+            this._closingSurfaces.add(settings.triggerId);
+        else
+            this._closingSurfaces.delete(settings.triggerId);
         const index = this._openSurfaces.findIndex(x => x.triggerId === settings.triggerId);
         if (index >= 0)
             this._openSurfaces.splice(index, 1);
         if (this._openSurfaces.length === 0)
-            document.removeEventListener('keydown', this._onDocumentKeyDown);
+            document.removeEventListener('keydown', this._onDocumentKeyDown, true);
         this.unbindOutsideClick(settings.triggerId);
         this.unbindFocusLeave(settings.triggerId);
         this.setDisclosureExpanded(settings, false);
-        if (restoreFocus)
+        if (restoreFocus) {
+            this._restoreFocusAfterHide.add(settings.triggerId);
             this.restoreFocus(settings);
+        }
 
-        const surface = <HTMLElement>this.getSurface(settings);
         if (!surface) {
+            this._closingSurfaces.delete(settings.triggerId);
+            this._restoreFocusAfterHide.delete(settings.triggerId);
             if (settings.isTooltip) {
                 this.updateTooltipDescription(settings.triggerId, false);
                 this.unbindTooltipSurface(settings.triggerId);
@@ -786,12 +921,43 @@ export class Popover {
     }
 
     private doHideSurface(settings: PopoverSettings, surface: HTMLElement) {
+        this._closingSurfaces.delete(settings.triggerId);
         if (settings.isTooltip) {
             this.updateTooltipDescription(settings.triggerId, false);
             this.unbindTooltipSurface(settings.triggerId);
         }
         surface?.classList.add('hidden');
-        this._dotNetRef.invokeMethodAsync('HideSurface', settings);
+
+        const restoreFocus = this._restoreFocusAfterHide.delete(settings.triggerId);
+        if (restoreFocus)
+            this.restoreFocus(settings);
+
+        const hideTask = this._dotNetRef.invokeMethodAsync('HideSurface', settings);
+        if (restoreFocus) {
+            // InteractiveServer can complete a render after the portal is
+            // hidden. Re-check after that callback, but only repair focus if
+            // the browser dropped it to the document/closing surface.
+            void hideTask.then(() => {
+                window.setTimeout(() => {
+                    if (this._disposed || this._openSurfaces.some(open => open.triggerId === settings.triggerId))
+                        return;
+
+                    // InteractiveServer may finish its dismissal render after the
+                    // JS-invokable acknowledgement. Reconcile disclosure against
+                    // the latest trigger node after that render; otherwise a stale
+                    // aria-expanded=true can survive on a server-rendered trigger.
+                    this.setDisclosureExpanded(settings, false);
+
+                    const active = document.activeElement as HTMLElement | null;
+                    if (!active || !active.isConnected || active === document.body ||
+                        active === document.documentElement || (!!surface && surface.contains(active)))
+                        this.restoreFocus(settings);
+                }, 0);
+            }).catch(() => {
+                // The immediate restoration above remains valid when a Server
+                // circuit disconnects before its hide acknowledgement arrives.
+            });
+        }
 
         // Leave surface observation until removal: hidden KeepSurface
         // instances retain their DOM, and unrelated surfaces stay active.

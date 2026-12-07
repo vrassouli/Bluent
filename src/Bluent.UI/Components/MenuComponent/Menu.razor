@@ -1,20 +1,22 @@
 ﻿@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<Popover @attributes=AdditionalAttributes
-         Placement="Placement"
-         TriggerEvents="click"
-         DisplayArrow="false">
-    <Trigger>
-        @Trigger
-    </Trigger>
-    <Surface>
-        <MenuList>
-            @Items
-        </MenuList>
-    </Surface>
-</Popover>
-
-@code {
-
-}
+<span @attributes="GetMenuAdditionalAttributes()" id="@Id" class="@GetComponentClass()" style="@GetMenuStyle()">
+    <Popover Placement="Placement"
+             TriggerEvents="click"
+             DisplayArrow="false"
+             KeepSurface="true"
+             AccessibleTriggerState="true">
+        <Trigger>
+            <CascadingValue Name="BluentButtonManagedMenuTrigger" Value="true" IsFixed="true">
+                @Trigger
+            </CascadingValue>
+        </Trigger>
+        <Surface>
+            <MenuList aria-label="@GetMenuListAriaLabel()"
+                      aria-labelledby="@GetMenuListAriaLabelledBy()">
+                @Items
+            </MenuList>
+        </Surface>
+    </Popover>
+</span>

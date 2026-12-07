@@ -200,6 +200,6 @@ Builds: `dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --n
 
 ## Migration and compatibility
 
-This work is isolated to `bluent-v3`. No new package, stable release, `Dev`/`main` merge, 2.x package change, deployment or installation syntax is implied. Existing 2.x consumers continue to use [the released Dialog reference](../../components/dialog.md). The task's proposed viewport/scroll/reduced-motion styling must be validated against existing dialog consumers and design evidence before any eventual v3 integration; the API signatures and enum values remain unchanged.
+This work is isolated to `bluent-v3`. No new package, stable release, `Dev`/`main` merge, 2.x package change, deployment or installation syntax is implied. Existing 2.x consumers continue to use [the released Dialog reference](../../components/dialog.md). The viewport/scroll/reduced-motion behavior is covered by retained long-content and constrained-viewport browser evidence; the public API signatures and enum values remain unchanged. The change remains unreleased until the wider v3 release process.
 
-Migration impact is tracked in [M46](../design/MIGRATION-IMPACT-LEDGER.md). Design and acceptance decisions are in the [Dialog design/API contract](../design/DIALOG-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../design/DIALOG-API-ASSET-INVENTORY.md).
+Migration impact is tracked in [M47](../design/MIGRATION-IMPACT-LEDGER.md). Design and acceptance decisions are in the [Dialog design/API contract](../design/DIALOG-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../design/DIALOG-API-ASSET-INVENTORY.md).

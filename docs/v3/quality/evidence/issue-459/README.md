@@ -92,11 +92,11 @@ The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` ru
 
 ## Evidence boundaries and remaining acceptance
 
-The Chrome probe includes CDP `forced-colors: active` emulation; in addition, the native Windows checkpoint above verifies the real High Contrast Black OS scheme. Neither browser automation nor the AX-tree snapshot substitutes for physical keyboard testing or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
+The Chrome probe includes CDP `forced-colors: active` emulation; in addition, the native Windows checkpoint above verifies the real High Contrast Black OS scheme. Neither browser automation nor the AX-tree snapshot substitutes for physical keyboard testing or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and three boards carry **AI REVIEWED · DESIGN ACCEPTED** under maintainer-delegated design review; this is not an independent human signature or pixel-diff certification.
 
 An initial Windows InteractiveServer run on the intermediate head exposed the expected FullWidth geometry difference caused by the 15px classic scrollbar. The probe now calculates FullWidth from `document.documentElement.clientWidth`; this is the intended viewport-safe contract, not a platform-specific width exception.
 
-The existing compatibility workflow also had an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on an earlier exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. Keep #459 In progress and PR #604 Draft until the required gates are accepted and the PR is merged into `bluent-v3`.
+The existing compatibility workflow also had an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on an earlier exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. After the Menu #461 base synchronization, obtain a fresh exact-head CI result before merge. Issue #459 is in Review and PR #604 is Ready for review; do not mark Done until the exact synchronized head passes the required checks and merges into `bluent-v3`.
 
 ## Reproduction
 
