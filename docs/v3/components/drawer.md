@@ -95,6 +95,7 @@ Current local checkpoint:
 |---|---|
 | Bluent solution Release build, including Bluent.UI, Demo.Pages and Demo host | Pass, 0 warnings / 0 errors. |
 | Full solution Release tests | Pass, 487/487. |
+| Compiled CLR public API baseline | Pass, 140 types / 825 component properties / 200 methods; exact Drawer/DrawerContent migration regression 18/18 and canonical metadata checker pass. |
 | Demo.Pages Release build | Pass, 0 warnings / 0 errors. |
 | v3 docs and Skills contracts | Pass, 0 findings / 0 errors. |
 | Overlay regression contract | Pass, 6/6. |

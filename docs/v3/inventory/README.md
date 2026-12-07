@@ -1,4 +1,4 @@
-﻿# Bluent v3 public-component source census — #494
+# Bluent v3 public-component source census — #494
 
 Status: preliminary source candidates, not a finalized public API or runtime inventory.
 
@@ -77,3 +77,15 @@ A temporary Release metadata candidate was generated to a separate file and stru
 This additive v3-only parameter improves contextual naming of the dismiss action. The component API and consumer examples are recorded in the Tag v3 reference, its design/API contract, and migration ledger M34. Regression test test_tag_447_additive_dismiss_accessible_name_parameter_is_recorded pins the exact signature and complete Tag property inventory. The reviewed snapshot is not a blanket regeneration and does not change released 2.x packages. Draft PR #584 targets bluent-v3.
 
 2026-12-03 #450 reviewed Skeleton additive API migration: a Release metadata candidate was generated to a temporary path and structurally compared before updating the canonical CLR contract. Exactly one component entry changed, Bluent.UI::Bluent.UI.Components.Skeleton: it adds Animation with signature Bluent.UI.Components.SkeletonAnimation | get=True set=True | ParameterAttribute. Existing Shape, the base type, methods, fields, constructor and events are unchanged. The other 139 component entries, all eight shared-base contracts and the Scope map match exactly. The cumulative snapshot now records 815 declared component properties (140 component types, 8 shared bases / 23 base properties, 198 component methods, 139 constructors and 13 events). test_v3_compiled_contract.py pins the exact Skeleton property set and these cumulative totals; the companion Issue #418 additive-ledger regression is also updated and passes 8/8. This is the maintainer-approved v3-only addition for Issue #450; it does not authorize v2.x/stable changes or publication.
+### Reviewed #460 additive Drawer API extension — 2026-12-07
+
+A temporary Release metadata candidate was generated to a separate path and structurally compared with the previous canonical contract before updating the snapshot. Exactly two component entries changed:
+
+- Bluent.UI::Bluent.UI.Components.Drawer: **+6 declared [Parameter] properties** — AccessibleDescription, AccessibleName, CloseButtonLabel, EnableModalKeyboard, InitialFocusTargetId, and IsModal; plus DismissOnEscape():Void and an explicit DisposeAsync():ValueTask lifecycle override.
+- Bluent.UI::Bluent.UI.Components.DrawerContent: **+2 declared [Parameter] properties** — DismissButtonLabel and FooterContent.
+
+There are no removed component types/properties/methods, no changed existing signatures or base types, and no constructor/event changes. DrawerConfiguration retains its existing Position, Size, and Modal contract; the service overloads and all eight shared Bluent-owned base contracts remain unchanged. Scope is unchanged.
+
+The compiled snapshot now records **825 declared component properties** and **200 declared component methods** across 140 component types, with 8 shared bases / 23 shared-base properties, 139 constructors and 13 CLR events. test_v3_compiled_contract.py pins the exact Drawer and DrawerContent property/method/constructor/event shapes and cumulative totals. The candidate was compared before adoption; the canonical snapshot was updated only for the two reviewed component entries, not regenerated as a blanket repair. The canonical compiled-contract checker passes against the Release assemblies, and the compiled CLR regression suite passes 18/18.
+
+This is a scoped, additive, v3-only implementation decision under Issue #460. It does not change stable 2.x API/assets, authorize publication, or resume unrelated component-family work. See the Drawer design/API contract, M48 migration, and Drawer component record.

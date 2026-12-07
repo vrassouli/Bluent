@@ -17,7 +17,7 @@
 
 - Keep DrawerPosition.Start/End/Top/Bottom and DrawerSize.Small/Medium/Large/Full.
 - IDrawerService retains its existing ShowAsync(RenderFragment, config), component/config and title/configurator overloads.
-- Drawer exposes ChildContent, Position, Size, OnClose, Breakpoint, IsModal, AccessibleName, AccessibleDescription, CloseButtonLabel, EnableModalKeyboard and InitialFocusTargetId, plus inherited Bluent base/Tooltip members. Methods are Open() and Close(result).
+- Drawer exposes ChildContent, Position, Size, OnClose, Breakpoint, IsModal, AccessibleName, AccessibleDescription, CloseButtonLabel, EnableModalKeyboard and InitialFocusTargetId, plus inherited Bluent base/Tooltip members. Methods are Open(), Close(result) and the JS-invokable DismissOnEscape() bridge. DisposeAsync() overrides component cleanup to release the shared keyboard module and DotNetObjectReference; consumers should use Close() or IDrawerService rather than calling DismissOnEscape() directly.
 - DrawerContent exposes Title, ChildContent, FooterContent, ContentComponentType, ContentParameters, ShowDismissButton and DismissButtonLabel.
 - DrawerConfiguration adds ThemeScope, AccessibleName, AccessibleDescription, CloseButtonLabel, ReturnFocusTargetId, EnableModalKeyboard and InitialFocusTargetId. AccessibleName always labels the Drawer root with aria-label; the visible DrawerContent h2 is not implicitly used as the surface name.
 - Use the exact fluent DrawerConfigurator names in the canonical reference. Do not invent parameters, enum members, return types or CSS tokens.

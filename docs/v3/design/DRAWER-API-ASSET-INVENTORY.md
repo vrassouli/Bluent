@@ -24,7 +24,7 @@ Design provenance: owned Penpot file Bluent v3 Design System, page 77. The page 
 
 Inherited from BluentUiComponentBase / BluentComponentBase: computed Id, Class, Style, AdditionalAttributes, Tooltip parameters (Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance, DisplayTooltipArrow), state helpers and async disposal.
 
-Public methods: Open() and Close(dynamic? result = null).
+Public methods: Open(), Close(dynamic? result = null), and DismissOnEscape(). DismissOnEscape is the internal keyboard-bridge callback surface; consumers should dismiss through Close(result) or IDrawerService lifecycle. The component overrides DisposeAsync() to release its shared keyboard module and DotNetObjectReference.
 
 ### DrawerContent
 

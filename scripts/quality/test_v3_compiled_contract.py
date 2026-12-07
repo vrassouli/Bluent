@@ -1,4 +1,4 @@
-﻿"""Regression controls for compiled Bluent CLR component parameter signatures.
+"""Regression controls for compiled Bluent CLR component parameter signatures.
 
 Run only after building 4 shipped libraries and V3CompiledInventory (CI compiled-clr job).
 Edits temporary snapshots only; canonical contract is never modified.
@@ -56,8 +56,8 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(tag["Properties"], expected)
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
 
     def test_formatting_and_property_order_are_not_api_changes(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -118,8 +118,8 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 200)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -152,8 +152,8 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -188,8 +188,8 @@ class CompiledContractTests(unittest.TestCase):
         # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
 
     def test_stack_455_additive_axis_gap_parameters_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -201,8 +201,8 @@ class CompiledContractTests(unittest.TestCase):
                          "String | get=True set=True | ParameterAttribute")
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
 
     def test_stack_455_inherited_tooltip_contract_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -233,8 +233,55 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(skeleton["Events"], {})
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 817)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 198)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+    def test_drawer_460_additive_accessibility_and_footer_api_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        drawer = payload["Components"]["Bluent.UI::Bluent.UI.Components.Drawer"]
+        self.assertEqual(drawer["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        self.assertEqual(drawer["Properties"], {
+            "AccessibleDescription": "String | get=True set=True | ParameterAttribute",
+            "AccessibleName": "String | get=True set=True | ParameterAttribute",
+            "Breakpoint": "System.Nullable" + chr(96) + "1<Bluent.UI.Components.Breakpoints> | get=True set=True | ParameterAttribute",
+            "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+            "CloseButtonLabel": "String | get=True set=True | ParameterAttribute",
+            "EnableModalKeyboard": "Boolean | get=True set=True | ParameterAttribute",
+            "InitialFocusTargetId": "String | get=True set=True | ParameterAttribute",
+            "IsModal": "Boolean | get=True set=True | ParameterAttribute",
+            "OnClose": "Microsoft.AspNetCore.Components.EventCallback" + chr(96) + "1<Object> | get=True set=True | ParameterAttribute",
+            "Position": "Bluent.UI.Components.DrawerPosition | get=True set=True | ParameterAttribute",
+            "Size": "Bluent.UI.Components.DrawerSize | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(drawer["Methods"], [
+            "Close(Object):Void | generic=0",
+            "DismissOnEscape():Void | generic=0",
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            "GetClasses():System.Collections.Generic.IEnumerable" + chr(96) + "1<String> | generic=0",
+            "Open():Void | generic=0",
+        ])
+        self.assertEqual(drawer["Constructors"], ["()"])
+        self.assertEqual(drawer["Events"], {})
+
+        content = payload["Components"]["Bluent.UI::Bluent.UI.Components.DrawerContent"]
+        self.assertEqual(content["BaseType"], "Microsoft.AspNetCore.Components.ComponentBase")
+        self.assertEqual(content["Properties"], {
+            "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+            "ContentComponentType": "System.Type | get=True set=True | ParameterAttribute",
+            "ContentParameters": "System.Collections.Generic.IDictionary" + chr(96) + "2<String,Object> | get=True set=True | ParameterAttribute",
+            "DismissButtonLabel": "String | get=True set=True | ParameterAttribute",
+            "Drawer": "Bluent.UI.Components.Drawer | get=True set=True | CascadingParameterAttribute",
+            "FooterContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+            "ShowDismissButton": "Boolean | get=True set=True | ParameterAttribute",
+            "Title": "String | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(content["Methods"], [])
+        self.assertEqual(content["Constructors"], ["()"])
+        self.assertEqual(content["Events"], {})
+
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
     def test_switch_checkbox_inheritance_reversion_fails(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         key = "Bluent.UI::Bluent.UI.Components.Switch"
