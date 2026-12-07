@@ -58,6 +58,12 @@ Typeahead preserves the existing 700ms input buffer and repeated-character cycli
 
 A detached menu surface copies the nearest scoped `lang` from its trigger context while open, unless the surface already declares its own language. The shared Popover owner observes relevant `dir`/`lang` context changes and restores the original surface language on close/disposal.
 
+## Interactive example
+
+The runnable WebAssembly showcase is available at [`/components/menus#menulist-keyboard-showcase`](../../../src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor). It demonstrates a named command list, a disabled item that remains focusable but cannot activate, a separately named nested MenuList, and a live result region for leaf-command activation. The page also retains the MenuDivider and MenuItemGroup composition examples.
+
+The showcase was manually exercised in Chrome 158 on the Debug WebAssembly demo host at desktop (1200 × 757) and narrow (390 × 844) viewports. Pointer and keyboard checks covered disabled-item non-activation, Home/ArrowDown focus, typeahead, Enter activation, nested-menu naming/opening, and Escape focus restoration. The root menu remains within the 390px viewport. A separate narrow-screen limitation remains: the nested submenu's existing `Placement.RightStart` can extend roughly 15 CSS pixels beyond the right viewport edge. That placement belongs to MenuItem #517 / shared Popover collision handling, not MenuList's sibling-navigation owner; it is recorded as an open cross-component acceptance gap rather than described as passing. This smoke is not native Windows Contrast Themes, spoken assistive technology or pixel-diff evidence.
+
 ## Visual behavior and RTL
 
 The existing source layout is retained: vertical list, 2px row gap, 128–300px list width; MenuItem max-width 290px, min-height 32px and 4px content gap; 16px check column and 20px icon slot. Icon/checkmark columns are reserved list-wide when any child needs them. These are current implementation measurements, not public density or size variants.
