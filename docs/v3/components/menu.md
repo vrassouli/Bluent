@@ -31,7 +31,7 @@ Issue #461 owns the `Menu` component: its public parameters, trigger contract, f
 </Menu>
 ```
 
-A Bluent `Button` is the recommended trigger. `Menu` cascades the existing managed-menu marker to that button; its button markup then exposes `aria-haspopup="menu"`, live `aria-expanded` and `aria-controls` for the detached surface. A custom trigger remains consumer-owned and must provide the equivalent focusable disclosure semantics; the `Trigger` fragment itself is not automatically given keyboard semantics when it is not a Bluent Button.
+A Bluent `Button` is the recommended trigger. `Menu` cascades the existing managed-menu marker to that button. Static SSR emits the initial collapsed `aria-expanded="false"`; after the renderer becomes interactive, the shared Popover runtime is the sole owner of the live `aria-expanded` value. The interactive Button render deliberately does not emit a constant value for that attribute, so Blazor’s render diff cannot compete with Popover’s disclosure updates. The trigger retains `aria-haspopup="menu"` and the stable `aria-controls` relationship for the detached surface. A custom trigger remains consumer-owned and must provide equivalent focusable disclosure semantics; the `Trigger` fragment itself is not automatically given keyboard semantics when it is not a Bluent Button.
 
 ## Public API inventory
 

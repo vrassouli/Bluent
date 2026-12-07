@@ -27,7 +27,7 @@ Do not add `Role`, `AccessibleTriggerState`, label-specific public parameters, e
 
 ## Trigger and surface contract
 
-- Prefer a Bluent `Button` trigger. Cascade `BluentButtonManagedMenuTrigger` so the existing Button renders the menu disclosure relationship; configure the existing Popover `AccessibleTriggerState=true`.
+- Prefer a Bluent `Button` trigger. Cascade `BluentButtonManagedMenuTrigger` so the existing Button renders the menu disclosure relationship; configure the existing Popover `AccessibleTriggerState=true`. Static SSR emits `aria-expanded=false`; once interactive, Popover JS solely owns the live `aria-expanded` value. Do not reintroduce a constant interactive Razor value: Blazor’s render diff can race direct DOM updates and leave stale disclosure state after Escape.
 - Custom triggers remain consumer-owned and must supply a focusable disclosure pattern and accessible name/state.
 - Use the existing Popover parameter `AccessibleTriggerState=true` for the managed Button disclosure contract; other consumed Popover parameters are `Placement`, `TriggerEvents`, `DisplayArrow` and `KeepSurface`.
 - `MenuList` remains the single semantic `role="menu"` node. Route Menu unmatched `aria-label` and `aria-labelledby` to that MenuList, not the host. They are mutually exclusive; fallback name is `Menu`.

@@ -505,6 +505,8 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn('data-bui-managed-menu-trigger',button)
         self.assertIn('data-bui-managed-menu-trigger',button_cs)
         self.assertIn('data-bui-managed-menu-trigger="true"',menu_item)
+        self.assertIn("if (!RendererInfo.IsInteractive)",button)
+        self.assertIn('AddAttribute(10, "aria-expanded", "false")',button)
         self.assertIn("trigger.getAttribute('data-bui-managed-menu-trigger') === 'true'",popover)
         self.assertIn('data-bui-label-info-trigger="true"',label)
         self.assertNotIn('data-bui-managed-menu-trigger',label)

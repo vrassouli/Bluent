@@ -36,6 +36,10 @@ The checks include the managed Button disclosure relationship, the single named 
 
 **Evidence scope:** this is one Button-managed dropdown fixture. It does not prove every Menu, Toolbar, Overflow, Dock or Drawing consumer. Edge was not run locally. Repeated-character cycling and timeout boundary behavior, dynamic Blazor add/remove/reorder, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, visual pixel-diff parity and exact-head hosted CI are not included or claimed.
 
+## Managed trigger disclosure ownership
+
+A regression found in the hosted Edge/InteractiveServer root Menu matrix was traced to two competing writers for `aria-expanded`: Button emitted a constant `false` in every interactive Blazor render while Popover updated the live DOM. The managed Button now emits the initial collapsed value during static SSR only; once interactive, Popover is the sole owner of the changing disclosure state. Button HtmlRenderer tests pass 11/11 and confirm the SSR false value; local Chrome root Menu probes pass **40/40** in InteractiveServer and **40/40** in WebAssembly. Exact-head Edge/Server CI is still required to close the original failure.
+
 ## Captured visual snapshots
 
 The probe optionally persists real CDP viewport captures with a focused MenuList item. Six PNG files (756 × 413) cover both render modes and three browser presentation modes:
