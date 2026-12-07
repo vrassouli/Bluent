@@ -168,6 +168,8 @@ class InteropSourceContractTests(unittest.TestCase):
             "explicit opt-in collapsed ARIA preserves mounted controls",
             "explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",
             "explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",
+            "optInRebindWhileClosing",
+            "postAckDisclosureAndFocus",
             "nested opt-in Popover leaves outside Escape to parent Modal",
             "nested opt-in Popover consumes own Escape and restores trigger focus",
             "ordinary click trigger starts collapsed with no dangling controls",
@@ -197,6 +199,25 @@ class InteropSourceContractTests(unittest.TestCase):
                      "popover-server","ASPNETCORE_ENVIRONMENT","Production",
                      "manual Popover Close","Page.captureScreenshot","Runtime.evaluate"):
             self.assertIn(item,probe)
+
+    def test_popover_browser_probe_uses_valid_keyboard_and_waits_for_async_theme_state(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[2]
+        probe=(root/"scripts/quality/probe_v3_popover_runtime.mjs").read_text(encoding="utf-8-sig")
+        self.assertIn('type:"keyDown",key:"Enter",code:"Enter"',probe)
+        self.assertIn('type:"keyUp",key:"Enter",code:"Enter"',probe)
+        self.assertNotIn('type:"rawKeyDown",key:"Enter"',probe)
+        self.assertNotIn('type:"char",text:"\\r"',probe)
+        self.assertIn("if(verified){point=verified;break;}",probe)
+        self.assertIn("hit===b||b.contains(hit)",probe)
+        self.assertIn('return state&&state.open?state:false;',probe)
+        self.assertIn('named opt-in Popover trigger owns focus before Escape',probe)
+        self.assertIn('live-named Popover trigger retains focus before Enter',probe)
+        self.assertIn('live-named Popover trigger retains focus before reopened Enter',probe)
+        self.assertIn('live opt-in Popover trigger owns focus before Escape',probe)
+        self.assertIn('live refreshed opt-in Popover trigger owns focus before Escape',probe)
+        self.assertIn("b.focus();return document.activeElement===b;",probe)
+        self.assertIn('v.checked&&v.mode==="dark"&&v.open?v:false;',probe)
 
     def test_popover_events_are_synchronously_queued_then_awaited_after_render(self):
         interop=self.source["PopoverInterop.cs"]
@@ -490,7 +511,15 @@ class InteropSourceContractTests(unittest.TestCase):
         self.assertIn("private isLabelInfoTrigger(trigger: Element | null)",popover)
         self.assertIn("const expanded = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-expanded')",popover)
         self.assertIn("const controls = componentOwnsDisclosureState || labelInfoTrigger || !trigger.hasAttribute('aria-controls')",popover)
-        self.assertIn("const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true",popover)
+        self.assertIn("private readonly _closingSurfaces = new Set<string>()",popover)
+        self.assertIn("const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||",popover)
+        self.assertIn("!this._closingSurfaces.has(settings.triggerId)",popover)
+        self.assertIn("this._closingSurfaces.delete(settings.triggerId)",popover)
+        self.assertIn("this._openSurfaces.push(settings);\n        this.setDisclosureExpanded(settings, true)",popover)
+        self.assertIn("this._closingSurfaces.add(settings.triggerId)",popover)
+        self.assertIn("const trigger = this.getTrigger(settings) as HTMLElement | null",popover)
+        self.assertIn("if (entry.trigger !== trigger)",popover)
+        self.assertIn("entry.trigger = trigger",popover)
         self.assertIn("trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false')",popover)
         self.assertIn("const persistentControls = this.isOptInDisclosure(settings) || componentOwnsDisclosureState || labelInfoTrigger",popover)
         self.assertIn("!settings.triggerEvents?.includes('click') && !componentOwnsDisclosureState && !labelInfoTrigger",popover)

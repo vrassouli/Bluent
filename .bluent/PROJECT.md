@@ -1,3 +1,11 @@
+## 2026-12-06 Menu #461 — active implementation checkpoint
+
+- GitHub Project #5 Status remains **In progress**. Task branch `v3/issue-461-menu` targets `bluent-v3`; Draft PR [#601](https://github.com/vrassouli/Bluent/pull/601) is open and unmerged. No `Dev`, `main`, stable/v2.x, package or deployment changes.
+- Source commit `956d161a` fixes the Edge/Server dismissal rebind race. Exact CI on that source commit passed: Interaction Source Contract 5/5, Menu Runtime 4/4 (Chrome/Edge × WASM/Server; 40/40 per cell), and Button Runtime 1/1. Local Release build 0 warnings/0 errors; .NET 472/472; Popover Chrome 91/91 Server and 122/122 WASM; Menu 40/40 in each Chrome renderer; Button 52/52 in each renderer. Commit `c5d023b0` refreshes Popover runtime reports/screenshots and evidence ledger.
+- Menu root preserves the existing three direct parameters and inherited API, uses the single existing `MenuList role=menu`, managed Button disclosure and shared Popover lifecycle. RTL detached-surface direction, logical placement, keyboard root entry, accessible naming and focus behavior are covered. #462 MenuList, #517 MenuItem, #526 MenuDivider and #527 MenuItemGroup remain separately owned; no source/public API changes are made to them.
+- Migration entry is **M46**; merged Overlay #458 is M45. Existing Figma boards remain **DRAFT · ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING**. No independent designer approval or pixel-diff certification is claimed.
+- Keep Project #5 **In progress** and PR #601 **Draft** until exact-head CI passes after synchronizing the latest `bluent-v3` base, the design-owner review is recorded, and the PR is accepted/merged. Native Windows Contrast Themes, native UI Automation and spoken Narrator/NVDA/VoiceOver evidence are not claimed.
+
 ## 2026-12-06 Overlay #458 — Done; squash-merged into bluent-v3
 
 - GitHub Project #5 Status: **Done**. PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac` from exact task head `2c5a873c62d647320eeb75044ef820d5c3d33657`; Issue #458 is closed as completed. The delegated typography/technical decision is recorded. The wider post-first-18 queue remains paused.

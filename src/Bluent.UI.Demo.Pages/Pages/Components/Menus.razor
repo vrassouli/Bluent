@@ -1,97 +1,102 @@
-@page "/components/menus"
+﻿@page "/components/menus"
 @namespace Bluent.UI.Demo.Pages.Components
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Menu List</h1>
+    <div class="w-100 w-md-75 m-auto">
+        <h1>Menu</h1>
         <p>
-            A menu list displays a list of actions. It is usually rendered inside of the Menu component.
+            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,
+            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered
+            by their own component issues.
         </p>
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <MenuList>
-                <MenuItem Title="Undo" Icon="@FluentIcons.ArrowUndo" />
-                <MenuItem Title="Redo" Icon="@FluentIcons.ArrowRedo" />
-                <MenuDivider />
-                <MenuItem Title="Cut" Icon="@FluentIcons.Cut" />
-                <MenuItem Title="Paste" Icon="@FluentIcons.Copy" />
-                <MenuItem Title="Edit" Icon="@FluentIcons.ClipboardPaste" />
-                <MenuDivider />
-                <MenuItem Title="Help" Icon="@FluentIcons.QuestionCircle" href="http://google.com" target="_blank" />
-            </MenuList>
-        </section>
 
-        <h3>Disabled Items</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <MenuList>
-                <MenuItem Title="Undo" Icon="@FluentIcons.ArrowUndo" Disabled />
-                <MenuItem Title="Redo" Icon="@FluentIcons.ArrowRedo" Disabled />
-                <MenuDivider />
-                <MenuItem Title="Cut" Icon="@FluentIcons.Cut" Disabled />
-                <MenuItem Title="Paste" Icon="@FluentIcons.Copy" />
-                <MenuItem Title="Edit" Icon="@FluentIcons.ClipboardPaste" />
-                <MenuDivider />
-                <MenuItem Title="Help" Icon="@FluentIcons.QuestionCircle" href="http://google.com" target="_blank" />
-            </MenuList>
-        </section>
-
-        <h3>Item Groups</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <MenuList>
-                <MenuItemGroup Title="History">
-                    <MenuItem Title="Undo" Icon="@FluentIcons.ArrowUndo" />
-                    <MenuItem Title="Redo" Icon="@FluentIcons.ArrowRedo" Disabled />
-                </MenuItemGroup>
-                <MenuItemGroup Title="Editing">
-                    <MenuItem Title="Cut" Icon="@FluentIcons.Cut" />
-                    <MenuItem Title="Paste" Icon="@FluentIcons.Copy" />
-                    <MenuItem Title="Edit" Icon="@FluentIcons.ClipboardPaste" />
-                </MenuItemGroup>
-                <MenuDivider />
-                <MenuItem Title="Help" Icon="@FluentIcons.QuestionCircle" href="http://google.com" target="_blank" />
-            </MenuList>
-        </section>
-
-        <h3>Menu button</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Menu>
+        <h3>Default placement</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <Menu aria-label="File commands">
                 <Trigger>
-                    <Button Text="Example menu" />
+                    <Button Text="File actions" Icon="@FluentIcons.Document" />
                 </Trigger>
                 <Items>
-                    <MenuItem Title="Undo" Checked Icon="@FluentIcons.ArrowUndo" OnClick="@(()=>{ _lastMenuItem = "Undo"; })" />
-                    <MenuItem Title="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="@(()=>{ _lastMenuItem = "Redo"; })" />
+                    <MenuItemGroup Title="Document">
+                        <MenuItem Title="New document" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => RecordAction("New document"))" />
+                        <MenuItem Title="Open…" Icon="@FluentIcons.FolderOpen" OnClick="@(() => RecordAction("Open"))" />
+                        <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => RecordAction("Save"))" />
+                    </MenuItemGroup>
                     <MenuDivider />
-                    <MenuItem Title="Cut" Icon="@FluentIcons.Cut" OnClick="@(()=>{ _lastMenuItem = "Cut"; })" />
-                    <MenuItem Title="Paste" Icon="@FluentIcons.Copy" OnClick="@(()=>{ _lastMenuItem = "Paste"; })" />
-                    <MenuItem Title="Edit" Icon="@FluentIcons.ClipboardPaste" OnClick="@(()=>{ _lastMenuItem = "Edit"; })" />
-                    <MenuItem Title="Find & Replace">
-                        <MenuList>
-                            <MenuItem Title="Quick find" OnClick="@(()=>{ _lastMenuItem = "Quick find"; })" />
-                            <MenuItem Title="Quick replace" OnClick="@(()=>{ _lastMenuItem = "Quick replace"; })" />
-                            <MenuItem Title="Files">
-                                <MenuList>
-                                    <MenuItem Title="Find in files" OnClick="@(()=>{ _lastMenuItem = "Find in files"; })" />
-                                    <MenuItem Title="Replace in files" OnClick="@(()=>{ _lastMenuItem = "Replace in files"; })" />
-                                </MenuList>
-                            </MenuItem>
-                            <MenuItem Title="More...">
-                                <MenuList>
-                                    <MenuItem Title="More 1" OnClick="@(()=>{ _lastMenuItem = "More 1"; })" />
-                                    <MenuItem Title="More 2" OnClick="@(()=>{ _lastMenuItem = "More 2"; })" />
-                                </MenuList>
-                            </MenuItem>
-                        </MenuList>
-                    </MenuItem>
+                    <MenuItem Title="Help center" OnClick="@(() => RecordAction("Help"))" />
                 </Items>
             </Menu>
-
-            <div>Last clicked item: @_lastMenuItem</div>
+            <div aria-live="polite">Last action: @_lastMenuAction</div>
         </section>
 
+        <h3 class="mt-8">Placement variants</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap gap-6 align-items-center">
+            <Menu Placement="Placement.BottomStart" aria-label="Bottom start commands">
+                <Trigger><Button Text="Bottom start" /></Trigger>
+                <Items>
+                    <MenuItem Title="First command" OnClick="@(() => RecordAction("Bottom start / first"))" />
+                    <MenuItem Title="Second command" OnClick="@(() => RecordAction("Bottom start / second"))" />
+                </Items>
+            </Menu>
+            <Menu Placement="Placement.TopEnd" aria-label="Top end commands">
+                <Trigger><Button Text="Top end" /></Trigger>
+                <Items>
+                    <MenuItem Title="First command" OnClick="@(() => RecordAction("Top end / first"))" />
+                    <MenuItem Title="Second command" OnClick="@(() => RecordAction("Top end / second"))" />
+                </Items>
+            </Menu>
+            <Menu Placement="Placement.RightStart" aria-label="Right start commands">
+                <Trigger><Button Text="Right start" /></Trigger>
+                <Items>
+                    <MenuItem Title="First command" OnClick="@(() => RecordAction("Right start / first"))" />
+                    <MenuItem Title="Second command" OnClick="@(() => RecordAction("Right start / second"))" />
+                </Items>
+            </Menu>
+        </section>
+
+        <h3 class="mt-8">Accessible name fallback</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <Menu>
+                <Trigger>
+                    <Button Text="More actions" Icon="@FluentIcons.MoreHorizontal" />
+                </Trigger>
+                <Items>
+                    <MenuItem Title="Refresh" OnClick="@(() => RecordAction("Refresh"))" />
+                </Items>
+            </Menu>
+            <p class="mb-0">When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.</p>
+        </section>
+
+        <h3 class="mt-8">Custom trigger and accessible naming</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <span id="custom-menu-label">Account commands</span>
+            <Menu aria-labelledby="custom-menu-label">
+                <Trigger>
+                    <Button aria-label="Account options" Icon="@FluentIcons.PersonCircle" />
+                </Trigger>
+                <Items>
+                    <MenuItem Title="Profile" OnClick="@(() => RecordAction("Profile"))" />
+                    <MenuItem Title="Settings" OnClick="@(() => RecordAction("Settings"))" />
+                </Items>
+            </Menu>
+            <p class="mb-0">The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.</p>
+        </section>
+
+        <h3 class="mt-8">Persian and RTL placement</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-wrap gap-6" dir="rtl" lang="fa">
+            <Menu Placement="Placement.BottomStart" aria-label="دستورهای سند">
+                <Trigger><Button Text="گزینه‌های سند" Icon="@FluentIcons.Document" /></Trigger>
+                <Items>
+                    <MenuItem Title="ایجاد سند جدید" OnClick="@(() => RecordAction("ایجاد سند جدید"))" />
+                    <MenuItem Title="باز کردن سند" OnClick="@(() => RecordAction("باز کردن سند"))" />
+                </Items>
+            </Menu>
+        </section>
     </div>
 </div>
 
 @code {
-    string? _lastMenuItem;
+    private string? _lastMenuAction = "None";
+
+    private void RecordAction(string action) => _lastMenuAction = action;
 }

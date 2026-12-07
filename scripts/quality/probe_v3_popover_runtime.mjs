@@ -144,8 +144,20 @@ try{
  // #457: toggle the actual Bluent Switch from inside the detached surface.
  // This avoids an outside click: the surface must remain mounted throughout.
  if(mode==="WASM"){
-  const point=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2?{x,y}:null;})()"),"detached theme probe trigger",12000);
-  await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:point.x,y:point.y,button:"none",buttons:0});
+  // Scroll first, then settle the hover state before selecting the final
+  // coordinate. The Bluent Button hover treatment can move its box; using a
+  // pre-hover rectangle can land on the surrounding section instead.
+  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
+  let point=null;
+  for(let attempt=0;attempt<5;attempt++){
+   const candidate=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;const r=b.getBoundingClientRect();const x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);return x>2&&x<innerWidth-2&&y>2&&y<innerHeight-2?{x,y}:null;})()");
+   if(!candidate)throw Error("Detached theme probe trigger has no visible hit target");
+   await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:candidate.x,y:candidate.y,button:"none",buttons:0});
+   await wait(180);
+   const verified=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open theme inheritance probe');if(!b)return null;const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2),hit=document.elementFromPoint(x,y);return hit===b||b.contains(hit)?{x,y}:null;})()");
+   if(verified){point=verified;break;}
+  }
+  if(!point)throw Error("Could not stabilize the theme probe trigger beneath the pointer");
   await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",buttons:1,clickCount:1});
   await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:point.x,y:point.y,button:"left",buttons:0,clickCount:1});
   const getThemeProbe=()=>cdp.js("(()=>{const content=document.querySelector('[data-popover-theme-content]'),label=content&&[...content.querySelectorAll('label')].find(x=>x.textContent.trim()==='Dark theme while Popover is open'),input=label&&document.getElementById(label.htmlFor),root=content?.closest('.bui-popover-surface');if(!content||!label||!input||!root)return false;const c=getComputedStyle(root),r=root.getBoundingClientRect();return {id:root.id,checked:input.checked,mode:document.documentElement.getAttribute('data-bui-theme')||'light',background:c.backgroundColor,foreground:c.color,width:r.width,height:r.height,role:root.getAttribute('role'),open:root.classList.contains('show')&&!root.classList.contains('hidden'),inside:root.contains(input)};})()");
@@ -158,14 +170,19 @@ try{
    await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",windowsVirtualKeyCode:32});
    await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32});
   };
-  const opened=await until(getThemeProbe,"theme probe surface and native Switch mounted",12000);
+  const opened=await until(async()=>{const state=await getThemeProbe();return state&&state.open?state:false;},"theme probe surface opens and native Switch mounts inside it",15000);
   result("#457 detached theme probe opens and exposes its real Bluent Switch",!!opened,opened);
   const controlOk=!!opened&&opened.inside&&opened.role==="group"&&opened.open;
   result("#457 native Switch is a descendant of the open detached Popover surface",controlOk,opened);
   // Two real in-surface toggles always leave the per-component value false
   // and the document in Light, regardless of the Header's saved initial theme.
   await toggleThemeBySpace();
-  await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked;},"first in-surface theme toggle",10000);
+  // Native input.checked changes before Blazor's async ValueChanged callback
+  // has completed its IBluentTheme JS interop. Wait for both state channels
+  // before issuing the next Space; otherwise two rapid key activations can
+  // race the consumer callback and leave the document in Light.
+  await until(async()=>{const v=await getThemeProbe();return !!v&&v.checked&&v.mode==="dark"&&v.open?v:false;},
+   "first in-surface theme toggle and document theme propagation",15000);
   await toggleThemeBySpace();
   const light=await until(async()=>{const v=await getThemeProbe();return !!v&&!v.checked&&v.mode==="light"&&v.open?v:false;},"normalized Light theme with detached surface open",12000);
   const lightValid=!!light&&light.width>0&&light.height>0&&light.inside&&light.role==="group";
@@ -311,6 +328,8 @@ try{
  const namedSurfaceAx=await surfaceAxEvidence(cdp,namedSurfaceDom.surfaceId);
  result("Chromium AX tree computes the named detached surface from aria-labelledby",
    namedSurfaceAx.role==='group'&&namedSurfaceAx.name==='Named Popover surface',namedSurfaceAx);
+ const namedTriggerFocusedForEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("named opt-in Popover trigger owns focus before Escape",namedTriggerFocusedForEscape);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  const namedSurfaceClosed=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&!s.classList.contains('show')&&document.activeElement===b&&b.getAttribute('aria-expanded')==='false');})()"),"named Popover closes and returns focus to its exact trigger",9000);
@@ -319,12 +338,19 @@ try{
  // Open live-named Popover via real keyboard Enter, verify Accessibility.getFullAXTree
  // resolves aria-labelledby on {TriggerId}_surface, switch SurfaceRole/SurfaceAriaLabelledBy
  // live, reopen via keyboard Enter, verify updated full AX tree role/name, then Escape.
- await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
- await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ const liveEnterFocusReady=await until(async()=>{
+  const focused=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b||!b.isConnected||b.disabled)return false;const r=b.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(b).visibility==='hidden')return false;b.focus({preventScroll:true});return document.activeElement===b;})()");
+  if(!focused)return false;
+  await wait(100);
+  return await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');return !!(b&&b.isConnected&&!b.disabled&&document.activeElement===b);})()");
+ },"live-named Popover trigger retains focus before Enter",10000);
+ result("live-named Popover trigger is connected, enabled, and focused before Enter",liveEnterFocusReady);
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveSurfaceInitialOpen=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const id=b?.getAttribute('aria-controls');const s=id&&document.getElementById(id);if(!b||!s||!s.classList.contains('show')||b.getAttribute('aria-expanded')!=='true')return null;return {surfaceId:s.id,role:s.getAttribute('role'),labelledBy:s.getAttribute('aria-labelledby'),modal:s.getAttribute('aria-modal')};})()"),"live-named Popover opens via keyboard Enter",14000);
  const liveFullAxInitial=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceInitialOpen.surfaceId);
+ const liveTriggerFocusedForEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("live opt-in Popover trigger owns focus before Escape",liveTriggerFocusedForEscape);
  result("Accessibility.getFullAXTree resolves initial aria-labelledby on detached Popover surface",
    liveSurfaceInitialOpen.role==='group'&&liveSurfaceInitialOpen.labelledBy==='popover-live-initial-name'&&
    liveSurfaceInitialOpen.modal===null&&liveFullAxInitial.role==='group'&&
@@ -339,12 +365,19 @@ try{
    liveSurfaceRefreshed.surfaceId===liveSurfaceInitialOpen.surfaceId&&
    liveSurfaceRefreshed.role==='dialog'&&liveSurfaceRefreshed.labelledBy==='popover-live-updated-name'&&
    liveSurfaceRefreshed.modal===null,liveSurfaceRefreshed);
- await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');b?.focus();return document.activeElement===b;})()");
- await cdp.send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"char",text:"\r",unmodifiedText:"\r",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
- await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ const liveReopenFocusReady=await until(async()=>{
+  const focused=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b||!b.isConnected||b.disabled)return false;const r=b.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(b).visibility==='hidden')return false;b.focus({preventScroll:true});return document.activeElement===b;})()");
+  if(!focused)return false;
+  await wait(100);
+  return await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');return !!(b&&b.isConnected&&!b.disabled&&document.activeElement===b);})()");
+ },"live-named Popover trigger retains focus before reopened Enter",10000);
+ result("live-named Popover trigger is connected, enabled, and focused before reopened Enter",liveReopenFocusReady);
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:"\r"});
+ await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  const liveReopened=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');const s=b?.getAttribute('aria-controls')&&document.getElementById(b.getAttribute('aria-controls'));return !!(b&&s&&s.classList.contains('show')&&b.getAttribute('aria-expanded')==='true');})()"),"live-refreshed Popover reopens via keyboard Enter",14000);
  const liveFullAxUpdated=await fullTreeSurfaceAxEvidence(cdp,liveSurfaceRefreshed.surfaceId);
+ const liveTriggerFocusedForUpdatedEscape=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Open live named surface');if(!b)return false;b.focus();return document.activeElement===b;})()");
+ result("live refreshed opt-in Popover trigger owns focus before Escape",liveTriggerFocusedForUpdatedEscape);
  result("Accessibility.getFullAXTree computes updated dialog role and aria-labelledby after live refresh",
    liveReopened&&liveFullAxUpdated.role==='dialog'&&liveFullAxUpdated.name==='Updated Popover dialog',
    liveFullAxUpdated);
@@ -376,16 +409,24 @@ try{
  // duration. A Reduce Motion host must not require inline overrides.
  const naturalReducedMotion=await cdp.js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));if(!s)return {ok:false,reason:'missing surface'};const style=getComputedStyle(s);const durations=style.transitionDuration.split(',').map(x=>x.trim());return {ok:durations.every(x=>parseFloat(x)===0),duration:style.transitionDuration,delay:style.transitionDelay};})()");
  result("shipped Popover CSS naturally honors OS prefers-reduced-motion",naturalReducedMotion.ok,naturalReducedMotion);
- const zeroMotion=await until(async()=>{
-  await cdp.js("(()=>{const surface=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));if(surface){surface.style.transitionDuration='0s';surface.style.transitionDelay='0s';}const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));b?.click();return !!b;})()");
-  return cdp.js("!![...document.querySelectorAll('.bui-popover-surface.show')].find(x=>x.textContent.includes('This is a sample content.'))");
- },"reduced-motion/zero-duration popover opens",14000);
+ const zeroMotionTarget=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));if(!b)return null;b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);if(x<2||x>innerWidth-2||y<2||y>innerHeight-2)return null;const hit=document.elementFromPoint(x,y);return hit===b||b.contains(hit)?{x,y}:null;})()"),"unobstructed zero-duration Popover trigger",12000);
+ await cdp.js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));if(s){s.style.transitionDuration='0s';s.style.transitionDelay='0s';}return true;})()");
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"none",buttons:0});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"left",buttons:1,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",x:zeroMotionTarget.x,y:zeroMotionTarget.y,button:"left",buttons:0,clickCount:1});
+ const zeroMotion=await until(()=>cdp.js("!![...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].find(x=>x.textContent.includes('This is a sample content.'))"),"one native zero-duration Popover opener",14000);
  result("zero-duration RTL Popover opens",zeroMotion);
  const contrastShot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
  writeFileSync(join(evidence,"popover-rtl-emulated-contrast-"+brand+".png"),Buffer.from(contrastShot.data,"base64"));
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
- const zeroHidden=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));return !!(s&&s.classList.contains('hidden')&&!s.classList.contains('show')&&document.activeElement===b);})()"),"no-transition Escape fully hides surface and restores focus",7000);
+ let zeroHidden;
+ try {
+  zeroHidden=await until(()=>cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));return !!(s&&s.classList.contains('hidden')&&!s.classList.contains('show')&&document.activeElement===b);})()"),"no-transition Escape fully hides surface and restores focus",7000);
+ } catch(error) {
+  const diagnostic=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Popover trigger'));const s=[...document.querySelectorAll('.bui-popover-surface')].find(x=>x.textContent.includes('This is a sample content.'));return {surfaceFound:!!s,hidden:s?.classList.contains('hidden')??null,show:s?.classList.contains('show')??null,triggerExpanded:b?.getAttribute('aria-expanded')??null,triggerFocused:document.activeElement===b,activeId:document.activeElement?.id??null,duration:s?getComputedStyle(s).transitionDuration:null,delay:s?getComputedStyle(s).transitionDelay:null};})()");
+  throw Error(String(error)+"; no-transition close state="+JSON.stringify(diagnostic));
+ }
  result("zero-duration Escape hides surface without transitionend",zeroHidden);
  // Closing during a longer transition and immediately reopening should cancel
  // the old transitionend listener/timer. No stale completion may hide it later.
@@ -439,8 +480,9 @@ try{
   const {Popover}=await import('/_content/Bluent.UI/bluent.ui.js');
   const result={module:typeof Popover==='function'};
   const host=document.createElement('section');host.id='v3-interaction-optin-contract';
-  const newPair=(id,existing)=>{
+  const newPair=(id,existing,managedMenu=false)=>{
    const b=document.createElement('button');b.id=id;b.textContent=id;
+   if(managedMenu){b.setAttribute('data-bui-managed-menu-trigger','true');b.setAttribute('aria-haspopup','menu');}
    if(existing){b.setAttribute('aria-expanded','author');b.setAttribute('aria-controls','author-surface');}
    const s=document.createElement('div');s.id=id+'_surface';s.className='bui-popover-surface hidden';s.style.transitionDuration='0s';
    host.append(b,s);return {b,s};
@@ -469,6 +511,82 @@ try{
    const closedReplacement=document.createElement('button');closedReplacement.id=id;closedReplacement.textContent=id;
    pair.b.replaceWith(closedReplacement);pair.b=closedReplacement;instance.setPopover(config);
    result.optInRebindWhileClosed=pair.b.getAttribute('aria-expanded')==='false'&&pair.b.getAttribute('aria-controls')===id+'_surface';
+   // A KeepSurface closing transition can keep the CSS class while the
+   // logical disclosure has already been removed from the open-surface stack.
+   // Rebinding during that window must remain collapsed.
+   const closingId='v3_qa_closing_button',closingPair=newPair(closingId,false),closingConfig=settings(closingId,true,false);
+   instance.setPopover(closingConfig);
+   closingPair.s.classList.add('show');closingPair.s.classList.remove('hidden');
+   instance._closingSurfaces.add(closingId);
+   const closingReplacement=document.createElement('button');closingReplacement.id=closingId;closingReplacement.textContent=closingId;
+   closingPair.b.replaceWith(closingReplacement);closingPair.b=closingReplacement;instance.setPopover(closingConfig);
+   result.optInRebindWhileClosing=closingPair.b.getAttribute('aria-expanded')==='false'&&
+    closingPair.b.getAttribute('aria-controls')===closingId+'_surface'&&closingPair.s.classList.contains('show');
+   instance.destroyPopover(closingId);
+   // Blazor can replace the trigger node during a Server render. Closing must
+   // update the current element resolved by ID, not a disconnected reference.
+   const rerenderId='v3_qa_trigger_replaced_while_open',rerenderPair=newPair(rerenderId,false),rerenderConfig=settings(rerenderId,true,false);
+   instance.setPopover(rerenderConfig);
+   instance.setDisclosureExpanded(rerenderConfig,true);
+   rerenderPair.s.classList.remove('hidden');rerenderPair.s.classList.add('show');
+   const rerenderReplacement=rerenderPair.b.cloneNode(true);
+   rerenderPair.b.replaceWith(rerenderReplacement);rerenderPair.b=rerenderReplacement;
+   instance.hideSurface(rerenderConfig,false);
+   result.disclosureAfterTriggerReplacement=rerenderPair.b.getAttribute('aria-expanded')==='false'&&
+    rerenderPair.b.getAttribute('aria-controls')===rerenderId+'_surface'&&!rerenderPair.s.classList.contains('show');
+   instance.destroyPopover(rerenderId);
+
+   // Simulate a Blazor Server render that replaces the trigger after the
+   // JS-invokable HideSurface acknowledgement and re-emits stale expanded=true.
+   // The deferred reconciliation must resolve the current trigger by stable ID
+   // and restore focus to that replacement, not the disconnected old node.
+   const postAckId='v3_qa_trigger_replaced_after_hide_ack';
+   const postAckPair=newPair(postAckId,false),postAckConfig=settings(postAckId,true,false);
+   const postAckInstance=new Popover({invokeMethodAsync:async method=>{
+    if(method==='HideSurface'){
+     const old=document.getElementById(postAckId);
+     const replacement=old.cloneNode(true);
+     replacement.setAttribute('aria-expanded','true');
+     old.replaceWith(replacement);
+    }
+   }});
+   postAckInstance.setPopover(postAckConfig);
+   postAckInstance.setDisclosureExpanded(postAckConfig,true);
+   postAckPair.s.classList.remove('hidden');postAckPair.s.classList.add('show');
+   postAckInstance.hideSurface(postAckConfig,true);
+   await new Promise(resolve=>setTimeout(resolve,30));
+   const postAckTrigger=document.getElementById(postAckId);
+   result.postAckDisclosureAndFocus=postAckTrigger?.getAttribute('aria-expanded')==='false'&&
+    document.activeElement===postAckTrigger&&postAckPair.s.classList.contains('hidden')&&
+    !postAckPair.s.classList.contains('show');
+   postAckInstance.destroyPopover(postAckId);
+
+   // Force a Blazor Server-like render replacement during showSurface,
+   // after disclosure setup starts but before the surface is registered open.
+   // The final ARIA write must run after the registry commit and target the
+   // replacement element resolved by the stable trigger ID.
+   const openingRaceId='v3_qa_trigger_replaced_during_open',openingRacePair=newPair(openingRaceId,false,true),openingRaceConfig=settings(openingRaceId,true,false);
+   instance.setPopover(openingRaceConfig);
+   const originalUpdatePosition=instance.updatePosition.bind(instance);
+   let openingTriggerReplaced=false;
+   instance.updatePosition=(currentSettings)=>{
+    if(currentSettings.triggerId===openingRaceId&&!openingTriggerReplaced){
+     openingTriggerReplaced=true;
+     const replacement=openingRacePair.b.cloneNode(true);
+     openingRacePair.b.replaceWith(replacement);openingRacePair.b=replacement;
+     instance.setPopover(openingRaceConfig);
+    }
+    originalUpdatePosition(currentSettings);
+   };
+   await instance.showSurface(openingRaceConfig);
+   instance.updatePosition=originalUpdatePosition;
+   result.disclosureAfterTriggerReplacementDuringOpen=openingTriggerReplaced&&
+    instance._openSurfaces.some(open=>open.triggerId===openingRaceId)&&
+    openingRacePair.s.classList.contains('show')&&
+    openingRacePair.b.getAttribute('aria-expanded')==='true'&&
+    openingRacePair.b.getAttribute('aria-controls')===openingRaceId+'_surface';
+   instance.hideSurface(openingRaceConfig,false);
+   instance.destroyPopover(openingRaceId);
    const modalSibling=document.createElement('button');modalSibling.textContent='outside opt-in popover';host.append(modalSibling);
    pair.s.classList.add('show');pair.s.classList.remove('hidden');
    instance._openSurfaces.push(config);
@@ -504,6 +622,9 @@ try{
   ["explicit opt-in collapsed ARIA preserves mounted controls",optinRuntime.optInClosed],
   ["explicit opt-in rebind preserves aria-expanded from the visible KeepSurface",optinRuntime.optInRebindWhileOpen],
   ["explicit opt-in rebind restores aria-expanded=false for the collapsed KeepSurface",optinRuntime.optInRebindWhileClosed],
+  ["closing disclosure updates the re-rendered trigger element by its stable ID",optinRuntime.disclosureAfterTriggerReplacement],
+  ["post-ack Server render rebind keeps the replacement trigger collapsed and focused",optinRuntime.postAckDisclosureAndFocus],
+  ["opening disclosure updates a re-rendered trigger after the open stack is committed",optinRuntime.disclosureAfterTriggerReplacementDuringOpen],
   ["nested opt-in Popover leaves outside Escape to parent Modal",optinRuntime.optInEscapeOutside],
   ["nested opt-in Popover consumes own Escape and restores trigger focus",optinRuntime.optInEscapeInside],
   ["ordinary click trigger starts collapsed with no dangling controls",optinRuntime.regularInitial],

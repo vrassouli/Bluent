@@ -68,10 +68,15 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("persistentControls = this.isOptInDisclosure(settings)", self.ts)
         self.assertIn("if (controls && persistentControls)", self.ts)
         self.assertIn("if (visible || entry.persistentControls)", self.ts)
-        self.assertIn("const initiallyVisible = this.getSurface(settings)?.classList.contains('show') === true", self.ts)
+        self.assertIn("private readonly _closingSurfaces = new Set<string>()", self.ts)
+        self.assertIn("const initiallyVisible = this._openSurfaces.some(open => open.triggerId === settings.triggerId) ||", self.ts)
+        self.assertIn("this.getSurface(settings)?.classList.contains('show') === true &&", self.ts)
+        self.assertIn("!this._closingSurfaces.has(settings.triggerId)", self.ts)
+        self.assertIn("this._closingSurfaces.add(settings.triggerId)", self.ts)
+        self.assertIn("this._closingSurfaces.delete(settings.triggerId)", self.ts)
         self.assertIn("trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false')", self.ts)
         self.assertIn("if (entry.controls)", self.ts)
-        self.assertIn("entry.trigger.removeAttribute('aria-controls')", self.ts)
+        self.assertIn("trigger.removeAttribute('aria-controls')", self.ts)
         self.assertIn("trigger: Element; expanded: boolean; controls: boolean; persistentControls: boolean", self.ts)
 
     def test_non_opted_click_and_author_owned_aria_remain_separate(self):
