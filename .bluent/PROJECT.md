@@ -1345,3 +1345,17 @@ See [Dialog evidence](../docs/v3/quality/evidence/issue-459/README.md), the [can
 The local probe was expanded from 25 to **31 assertions** for both Chrome render modes. The six added checks exercise RTL direction and portal bounds, actual Light/Dark host-token changes, and Forced Colors system surface/text/border plus a calculated text contrast ratio of 21:1 in Chromium emulation. The matching Dialog surface CSS now uses `Canvas`/`CanvasText`, a visible system-color border and no shadow under `forced-colors: active`; Sass output and packaged CSS were regenerated.
 
 Current local results: **31/31 WebAssembly** and **31/31 production-published InteractiveServer**. Both reports and seven captures per mode are retained under `docs/v3/quality/evidence/issue-459/`. These are browser emulation results, not native Windows Contrast Themes, physical keyboard, or spoken screen-reader acceptance. The previous hosted four-cell 25-assertion matrix passed 4/4; the expanded 31-assertion probe must be verified on a fresh exact source head before review. No status promotion, merge, package publication or deployment is implied by these local passes.
+
+
+## 2026-12-07 — Issue #459 native Windows named-modal keyboard follow-up
+
+A Windows 11 Pro build 28000 / Edge 158.0.4370.61 task-head test ran with the real Windows High Contrast Black scheme enabled. The native system state reported `matchMedia('(forced-colors: active)') === true`. The Dialog rendered the native dark system surface, white text/border, a 1px visible edge, no shadow and 16.29:1 computed contrast. Edge's Accessibility Tree exposed the named modal with its name, description and `modal=true`.
+
+The named-modal keyboard run passed **6/6** checks using Edge DevTools Protocol keyboard events on that actual Windows host: initial focus on the caller-supplied input, Tab movement to the close button, forward Tab wrap, reverse Shift+Tab wrap, Escape dismissal and focus return to the launcher. Five PNG captures and a machine-readable JSON report are retained under `docs/v3/quality/evidence/issue-459/`. This is automated keyboard-event injection, not physical keyboard hardware acceptance. Spoken Narrator/NVDA/VoiceOver remains unverified.
+
+Windows accessibility preferences were restored and verified to the original snapshot (Flags 126, High Contrast disabled, empty scheme fields and original `Custom.theme` active). Temporary Edge profile, demo host and worktree were cleaned; the primary `Dev` working tree was not touched. Penpot anatomy-board subtitle was corrected to show completed source-parity review and pending independent design approval; the three boards remain AI-reviewed proposals, not independent designer sign-off or pixel-diff certification.
+
+
+## 2026-12-07 — Issue #459 Windows Narrator speech checkpoint
+
+Windows Narrator Speech Recap was opened while the named accessible modal was active in Edge on Windows 11 Pro build 28000. It recorded `Reference name, edit, Quarterly review,` and `Review details dialog, Close review details, button,`. This confirms actual Narrator speech output for the initial-focus field label/value and the accessible Dialog title/role plus close-button name/role. The long dialog description and a continuous full-dialog reading sequence were not observed, so this is partial Narrator evidence rather than a full screen-reader certification. NVDA/VoiceOver and physical keyboard hardware remain unverified.

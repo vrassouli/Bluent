@@ -49,9 +49,43 @@ Chrome/InteractiveServer:
 - After the Dialog entrance animation settled, Edge reported surface `rgb(32, 32, 32)`, foreground `rgb(255, 255, 255)`, a visible 1px white border, no shadow, and a computed text contrast ratio of **16.29:1**. The modal overlay was visible at opacity 1.
 - Edge's Accessibility Tree exposed the named modal as `role=dialog`, name **Review details**, its description, and `modal=true`. The root `.bui-dialog` element itself has no role attribute; the accessible dialog node is represented in the browser accessibility tree.
 - Captures: [native High Contrast — default](native-windows-hc-dialog-default.png), [named modal](native-windows-hc-dialog-named.png), and [settled default modal](native-windows-hc-dialog-settled.png). Machine-readable measurements: [native Windows report](native-windows-hc-report.json).
-- The first overlay sample was taken during its fade-in; the settled report/capture records the completed state. Escape on the legacy unnamed Dialog did not close it, consistent with the documented legacy contract. The native manual run did **not** complete the named-modal keyboard flow, physical keyboard acceptance, or spoken Narrator/NVDA/VoiceOver acceptance; these remain open.
+- The first overlay sample was taken during its fade-in; the settled report/capture records the completed state. Escape on the legacy unnamed Dialog did not close it, consistent with the documented legacy contract. The subsequent native named-modal keyboard run verified all six expected checks using Edge keyboard events: initial focus, Tab movement, Tab wrap, Shift+Tab wrap, Escape dismissal, and launcher focus restoration. This is automated keyboard event injection on the real Windows/Edge host, not physical keyboard hardware. Narrator speech is partially verified as described in the checkpoint above; full speech/description auditing, NVDA/VoiceOver, and physical keyboard hardware acceptance remain open.
 - Windows settings were restored and verified against the pre-test snapshot: High Contrast disabled, Flags 126, scheme values empty, and `Custom.theme` active. The temporary Edge profile was closed.
 
+## Native Windows named-modal keyboard checkpoint — 2026-12-07
+
+The native High Contrast Black session was reused to verify the named accessible modal on Windows 11 Pro build 28000 / Edge 158.0.4370.61, using the exact task head `803ab42d0e6d271d9151089c060a10a9e801310f`.
+
+All six automated keyboard checks passed:
+
+- Initial focus landed on `#dialog-initial-focus-field` inside the Dialog.
+- Tab moved to the dialog close button without leaving the modal.
+- Tab from the last focusable wrapped to the input at the beginning.
+- Shift+Tab from the first focusable wrapped to the close button at the end.
+- Escape dismissed the named modal.
+- Focus returned to `#dialog-accessible-launcher` after dismissal.
+
+Edge's Accessibility Tree simultaneously exposed `role=dialog`, the accessible name and description, and `modal=true`. The event sequence was delivered through Edge DevTools Protocol keyboard events while Windows High Contrast Black was enabled. It is a real Windows/Edge runtime test, but **not** physical-keyboard hardware acceptance. No spoken Narrator/NVDA/VoiceOver output was audited.
+
+The machine-readable results are in [native keyboard report](native-windows-hc-keyboard-report.json). Five captures show initial focus, Tab movement, forward wrap, reverse wrap, and dismissal/focus return:
+
+- [Initial focus](native-windows-hc-named-keyboard-initial-focus.png)
+- [After Tab](native-windows-hc-named-keyboard-after-tab.png)
+- [Tab wraps to first](native-windows-hc-named-keyboard-after-tab-wrap.png)
+- [Shift+Tab wraps to last](native-windows-hc-named-keyboard-after-shift-tab-wrap.png)
+- [Escape closes and restores focus](native-windows-hc-named-keyboard-after-escape.png)
+
+Windows High Contrast was disabled again and the original settings were verified (Flags 126, scheme values empty, original `Custom.theme` active). The temporary Edge profile and demo host were stopped.
+## Windows Narrator speech checkpoint — 2026-12-07
+
+Windows Narrator was started temporarily while the named accessible modal was open in Edge 158 on Windows 11 Pro build 28000. The OS Speech Recap showed actual Narrator utterances:
+
+- `Reference name, edit, Quarterly review,` — the initial-focus field label, role and current value.
+- `Review details dialog, Close review details, button,` — the named dialog and its close button.
+
+This verifies that Narrator announced the dialog name/role, close button name/role, and the initial field label/value. The dialog description was not observed in Speech Recap, and no continuous full-dialog reading sequence was audited. The result is therefore **partial Narrator speech evidence**, not a full screen-reader certification. It complements the six native Windows keyboard-event checks above. The keyboard events were injected through Edge DevTools Protocol; they were not generated by physical keyboard hardware.
+
+The machine-readable transcript notes are included in [native keyboard and Narrator report](native-windows-hc-keyboard-report.json), and [Speech Recap capture](native-windows-narrator-speech-recap.png) preserves the actual utterances. Narrator was launched by this test and stopped after Speech Recap was captured; the process returned to its original off state.
 ## Persistent CI coverage
 
 The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 31-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and seven screenshots. The earlier exact-head run completed the former 25-check Dialog matrix 4/4; this expanded 31-check probe requires a fresh exact-head hosted run.
