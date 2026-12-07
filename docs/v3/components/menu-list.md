@@ -16,7 +16,7 @@
     <Items>
         <MenuItem Title="Open" OnClick="OpenFile" />
         <MenuItem Title="Save" OnClick="SaveFile" />
-        <MenuItem Title="Delete" IsDisabled="true" />
+        <MenuItem Title="Delete" disabled />
     </Items>
 </Menu>
 ```
