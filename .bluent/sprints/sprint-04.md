@@ -297,11 +297,11 @@ did not change.
 
 - Completion (2026-12-06): final PR head `2c5a873c62d647320eeb75044ef820d5c3d33657` passed exact-head hosted CI **10/10 workflows**, zero failures/pending. PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac`; Issue #458 closed and Project #5 Done. Figma uses Roboto Regular/SemiBold as an editor-only preview fallback; product runtime retains the Segoe UI-first `--fontFamilyBase`. Delegated Fluent-aligned typography decision recorded; no human design sign-off gate. #460 owns Drawer semantic/focus/Escape follow-up. No v2.x/stable changes.
 
-## Dialog #459 — synchronized review checkpoint (2026-12-07)
+## Dialog #459 — Done (2026-12-07)
 
-- Dialog branch is synchronized with current `bluent-v3`/Menu #461 and the latest PR review-tracking commit. Task branch remains `v3/issue-459-dialog`; PR #604 targets `bluent-v3`.
-- Migration M46 belongs to Menu #461; Dialog #459 is M47. The Dialog implementation, showcase, API/design inventory, task Skill and browser evidence are present.
-- Local Dev01 validation after base sync: Release tests 476/476; Bluent.UI, Demo.Pages and Demo Release builds 0 warnings/errors; docs contract 0 findings; Skills 7 files/0 errors; Markdown links 327 files; webpack ESM/global builds successful; Popover/interaction contracts 26 + 36 + 5 passing.
-- Dev01 lacks local Chrome/Edge; exact hosted CI must be run on the final synchronized commit. Previous 13/13 CI and Dialog 4/4 x31 results predate this sync and are historical only.
-- Native Windows High Contrast Black is verified; 6/6 keyboard events were injected through DevTools, not physical hardware. Narrator Speech Recap is partial; NVDA/VoiceOver and full continuous reading remain unverified.
-- Keep Project #5 Status at Review until fresh exact-head hosted CI passes and PR #604 is merged into `bluent-v3`. Then close #459 and mark its Project #5 item Done; do not alter Epic #416 Status or 2.x/Dev/main branches.
+- [x] Dialog implementation, showcase, API/design inventory, migration M47, docs and task Skill merged into bluent-v3 via PR #604; merge commit 832278366c06a4220aa40ce784ace1bd71d48d2a.
+- [x] Issue #459 closed as completed; Project #5 Status verified Done; Epic #416 Dialog checklist checked. Epic #416 and separate coverage issue #421 remain open.
+- [x] Release tests 476/476; builds 0 warnings/errors; docs 0 findings; Skills 7 files/0 errors; Markdown links 327; inventory 66/66; TypeScript and focused Popover/interaction contracts pass.
+- [x] Exact-head hosted CI on 90116ff5b10c5d143cb0efee47b24df1413332ba: 13/13 workflows, 36/36 compatibility jobs, zero failures; Dialog Chrome/Edge × WASM/InteractiveServer 4/4 cells at 31/31 each.
+- [x] Native Windows High Contrast Black verified. Six keyboard transitions were injected through DevTools, not physical keyboard hardware. Narrator Speech Recap partial; NVDA, VoiceOver and full continuous reading remain unverified.
+- Task branch deleted locally and remotely after merge. Dev01 clean on bluent-v3; no VHD-PC4, Dev, main, 2.x, package, release or deployment changes.

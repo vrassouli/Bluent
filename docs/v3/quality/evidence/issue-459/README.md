@@ -88,7 +88,7 @@ This verifies that Narrator announced the dialog name/role, close button name/ro
 The machine-readable transcript notes are included in [native keyboard and Narrator report](native-windows-hc-keyboard-report.json), and [Speech Recap capture](native-windows-narrator-speech-recap.png) preserves the actual utterances. Narrator was launched by this test and stopped after Speech Recap was captured; the process returned to its original off state.
 ## Persistent CI coverage
 
-The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 31-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and seven screenshots. The earlier exact-head run completed the former 25-check Dialog matrix 4/4; this expanded 31-check probe requires a fresh exact-head hosted run.
+The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 31-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and seven screenshots. The exact tested PR head 90116ff5b10c5d143cb0efee47b24df1413332ba passed all four cells at 31/31; each cell retained its JSON report and seven screenshots as GitHub Actions artifacts.
 
 ## Evidence boundaries and remaining acceptance
 
@@ -96,7 +96,7 @@ The Chrome probe includes CDP `forced-colors: active` emulation; in addition, th
 
 An initial Windows InteractiveServer run on the intermediate head exposed the expected FullWidth geometry difference caused by the 15px classic scrollbar. The probe now calculates FullWidth from `document.documentElement.clientWidth`; this is the intended viewport-safe contract, not a platform-specific width exception.
 
-The existing compatibility workflow also had an unrelated Label Info / Chrome / `fa-IR` disclosure assertion failure on an earlier exact head. It is not a Dialog regression and remains outside this component PR; the updated exact-head CI must be checked after push. After the Menu #461 base synchronization, obtain a fresh exact-head CI result before merge. Issue #459 is in Review and PR #604 is Ready for review; do not mark Done until the exact synchronized head passes the required checks and merges into `bluent-v3`.
+The synchronized PR head 90116ff5b10c5d143cb0efee47b24df1413332ba completed with **13/13 workflows and 36/36 actual compatibility jobs successful, zero failures**. All four Dialog browser cells passed 31/31. PR #604 was squash-merged into bluent-v3 as 832278366c06a4220aa40ce784ace1bd71d48d2a; Issue #459 is Closed/Completed and Project #5 Status is Done. The unrelated earlier Label Info / Chrome / fa-IR failure was cleared in the final compatibility run.
 
 ## Reproduction
 

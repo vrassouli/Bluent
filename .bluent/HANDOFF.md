@@ -214,10 +214,11 @@ Documentation typos, broken links, and skill-routing drift should be fixed direc
 2. Reconcile canonical component pages with existing runtime evidence where it directly applies; leave stronger untested behavior explicitly unverified.
 3. Spot-check the remaining public service/helper/configuration classification
 
-## Dialog #459 — current synchronized checkpoint (2026-12-07)
+## Dialog #459 — completed and merged (2026-12-07)
 
-- Canonical Dev01 workspace: `C:\Projects\Bluent`; branch `v3/issue-459-dialog`. It includes `49d897dd` (merge current `bluent-v3` base/Menu #461) and `eaca34b0` (merge latest PR docs/router commit `d3d22bc`). Do not switch to VHD-PC for this repo; do not touch `Dev`, `main`, stable/2.x, packages, releases or deployments.
-- Menu migration entry is M46; Dialog is M47. Release solution tests 476/476; Bluent.UI, Demo.Pages and Demo Release builds 0 warnings/errors; docs 0 findings; Skills 7 files/0 errors; 327 Markdown links checked; TypeScript bundles build; 26 + 36 + 5 Popover/interaction contract tests pass.
-- Dev01 lacks local Chrome/Edge executables. Exact-head browser matrix must be proven by GitHub Actions on the pushed synchronized SHA. Earlier Dialog Chrome 31/31 in both render modes and the earlier exact hosted run 13/13 (4/4 Dialog cells at 31/31) are historical source evidence, not green checks for the new head.
-- Native High Contrast Black is verified. Keyboard transitions were DevTools events, not physical hardware; Narrator Speech Recap is partial; NVDA/VoiceOver and continuous spoken reading remain unverified.
-- After current-head hosted CI passes: merge PR #604 into `bluent-v3`, update Epic #416 checklist, close #459 and set Project #5 Status Done. No v2.x/stable integration or package/release action.
+- Canonical execution host was Dev01 only. PR #604 was squash-merged into bluent-v3 as 832278366c06a4220aa40ce784ace1bd71d48d2a, from tested head 90116ff5b10c5d143cb0efee47b24df1413332ba.
+- GitHub Issue #459 is Closed/Completed and Project #5 Status is Done. Epic #416's Dialog line is checked; the Epic remains open. Issue #421 remains open for its separate exhaustive demo/coverage work.
+- Local task branch was deleted after merge; Dev01 is on clean bluent-v3. The remote task branch was deleted by GitHub after merge. No VHD-PC4 use, no Dev/main/2.x changes, no package/release/deployment.
+- Release tests 476/476; full Solution and Bluent.UI/Demo Release builds 0 warnings/errors; public inventory 66/66; docs 0 findings; Skills 7 files/0 errors; 327 Markdown links; TypeScript bundle builds; Popover/interaction tests 26 + 36 + 5 all passed.
+- Exact-head CI: 13/13 workflows, 36/36 compatibility jobs, zero failures; four Dialog cells (Chrome/Edge × WebAssembly/InteractiveServer) each 31/31.
+- Native High Contrast Black verified; six keyboard events used DevTools, not physical hardware. Narrator Speech Recap partial; NVDA/VoiceOver and full spoken reading remain unverified.

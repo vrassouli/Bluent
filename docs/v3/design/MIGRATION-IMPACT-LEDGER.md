@@ -459,7 +459,7 @@ Implementation evidence (2026-12-05): task branch `v3/issue-456-tooltip`; focuse
 
 **Design provenance:** existing Bluent working Figma file [Bluent v3 working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `14:2`; editable anatomy/API board `213:169`, keyboard/focus board `213:305`, and states/theme/RTL board `213:375`. Penpot was unavailable, so the repository-approved Figma fallback was used. All three boards now describe only the Menu root and existing Popover/placement contract; their status is `DRAFT · ENGINEERING PARITY CHECKED · MAINTAINER SIGN-OFF PENDING`. The RTL board records detached-surface direction propagation. Roboto is only a temporary canvas font because Segoe UI is absent from the file font catalog. No independent human sign-off or pixel-diff acceptance is claimed. Task branch `v3/issue-461-menu` targets `bluent-v3`; no `Dev`/`main`/stable branch, 2.x package, release or deployment is changed.
 
-## M47 — Dialog #459 (review-ready; unreleased)
+## M47 — Dialog #459 (merged; unreleased)
 
 | Surface | Existing behavior / compatibility | v3 task change / migration impact |
 |---|---|---|
