@@ -42,13 +42,23 @@ Chrome/InteractiveServer:
 - [Light theme](chrome-server-dialog-light.png) and [Dark theme](chrome-server-dialog-dark.png).
 - [Forced Colors](chrome-server-dialog-forced-colors.png).
 
+## Native Windows High Contrast checkpoint — 2026-12-06
+
+- Host: **Windows 11 Pro build 28000**, Edge **158.0.4370.61**, task-branch source `920955888852187f50d7bbf79ccd0098f02a190e`.
+- Enabled the actual Windows **High Contrast Black** scheme through `SystemParametersInfo(SPI_SETHIGHCONTRAST)` and confirmed `matchMedia('(forced-colors: active)') === true` in Edge. This is native OS contrast mode, not CDP emulation.
+- After the Dialog entrance animation settled, Edge reported surface `rgb(32, 32, 32)`, foreground `rgb(255, 255, 255)`, a visible 1px white border, no shadow, and a computed text contrast ratio of **16.29:1**. The modal overlay was visible at opacity 1.
+- Edge's Accessibility Tree exposed the named modal as `role=dialog`, name **Review details**, its description, and `modal=true`. The root `.bui-dialog` element itself has no role attribute; the accessible dialog node is represented in the browser accessibility tree.
+- Captures: [native High Contrast — default](native-windows-hc-dialog-default.png), [named modal](native-windows-hc-dialog-named.png), and [settled default modal](native-windows-hc-dialog-settled.png). Machine-readable measurements: [native Windows report](native-windows-hc-report.json).
+- The first overlay sample was taken during its fade-in; the settled report/capture records the completed state. Escape on the legacy unnamed Dialog did not close it, consistent with the documented legacy contract. The native manual run did **not** complete the named-modal keyboard flow, physical keyboard acceptance, or spoken Narrator/NVDA/VoiceOver acceptance; these remain open.
+- Windows settings were restored and verified against the pre-test snapshot: High Contrast disabled, Flags 126, scheme values empty, and `Custom.theme` active. The temporary Edge profile was closed.
+
 ## Persistent CI coverage
 
 The `dialog-runtime` job in `.github/workflows/v3-compatibility-browsers.yml` runs the same 31-check probe in a four-cell Windows matrix: Chrome/Edge × InteractiveServer/WebAssembly. Each cell retains its own JSON and seven screenshots. The earlier exact-head run completed the former 25-check Dialog matrix 4/4; this expanded 31-check probe requires a fresh exact-head hosted run.
 
 ## Evidence boundaries and remaining acceptance
 
-The reports and captures are local automated browser evidence. The 21:1 contrast and system colors are from Chromium CDP `forced-colors: active` emulation, not native Windows Contrast Themes. These results are not physical keyboard hardware or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
+The Chrome probe includes CDP `forced-colors: active` emulation; in addition, the native Windows checkpoint above verifies the real High Contrast Black OS scheme. Neither browser automation nor the AX-tree snapshot substitutes for physical keyboard testing or spoken Narrator/NVDA/VoiceOver acceptance. They do not constitute a WCAG certification or an independent pixel-diff review. The owned Penpot page and boards carry **AI REVIEWED · V3 PROPOSAL** after source parity and size corrections; no separate designer sign-off is claimed.
 
 An initial Windows InteractiveServer run on the intermediate head exposed the expected FullWidth geometry difference caused by the 15px classic scrollbar. The probe now calculates FullWidth from `document.documentElement.clientWidth`; this is the intended viewport-safe contract, not a platform-specific width exception.
 
