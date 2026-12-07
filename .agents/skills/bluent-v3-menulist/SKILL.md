@@ -22,6 +22,7 @@
 - Keep disabled entries in Arrow/typeahead order (`aria-disabled=true`), but never activate them. The hard activation guard stays with #517. This is a deliberate v3-only change; do not touch 2.x.
 - Preserve 700ms and repeated-character cycling. Normalize NFC, locale lowercase, Unicode code points and `fa` Arabic Yeh/Kaf aliases only; preserve diacritics and avoid NFKC stripping/transliteration. Resolve accessible labels before falling back to visible `.title`; exclude decorative marks.
 - Keep portal `dir` and `lang` context synchronized and restore authored surface language on close/destroy/dispose.
+- When a semantic MenuList is hosted by any Popover trigger (Menu, ToolbarButton Dropdown, Overflow, Dock or Drawing), first-open focus handoff belongs to the existing shared Popover dispatcher. Move focus only when the opener/surface owns focus or focus was lost to the document; never steal focus from an unrelated control. A delayed close/transition acknowledgement must not restore focus to an older trigger while a newer Popover surface is open.
 
 ## Styling and compatibility
 
@@ -58,7 +59,7 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node 
 BLUENT_MENULIST_SCREENSHOT_DIR=docs/v3/quality/evidence/issue-462/screenshots CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node scripts/quality/probe_v3_button_toggle_interactive_server.mjs chrome
 ```
 
-The focused probe validates the managed Button dropdown in Chrome Production InteractiveServer/WebAssembly (76 checks per renderer), including disabled focus/non-activation, Persian/NFC typeahead, repeat cycling, the 700ms buffer reset, live child insert/reorder/remove, nested submenu handoff, RTL keys and focus-visible states. Use `BLUENT_TEST_ROUTE=server` or `BLUENT_TEST_ROUTE=webassembly` to run a single renderer; `BLUENT_CDP_TIMEOUT_MS` can override the 15-second per-command CDP timeout for slower diagnostic hosts. Edge and wider independent consumer coverage are separate gates; native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
+The focused Button probe validates the managed dropdown in Chrome Production InteractiveServer/WebAssembly (76 checks per renderer), including disabled focus/non-activation, Persian/NFC typeahead, repeat cycling, the 700ms buffer reset, live child insert/reorder/remove, nested submenu handoff, RTL keys and focus-visible states. The independent consumer probe `scripts/quality/probe_v3_menulist_consumers.mjs` runs the real Menu, Toolbar, TabList Overflow, DockContainer and DrawingCanvas compositions in both render modes; local Chrome passed 22/22 per renderer. It is included in `.github/workflows/v3-menu-runtime-contract.yml` for the Chrome/Edge × WASM/Server matrix. Edge is not installed on the MacBook3 host and awaits exact-head hosted CI. Native OS contrast and spoken AT are not implied. Regenerate the shipped JS/CSS bundles from their source; do not edit generated assets by hand. Keep generated ESM/Global JS and source maps synchronized between `src/Bluent.UI.Scripts/dist` and `src/Bluent.UI/wwwroot`.
 
 ## Workflow and release isolation
 
