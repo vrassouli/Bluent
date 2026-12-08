@@ -223,7 +223,10 @@ try {
     const b = h?.nextElementSibling?.querySelector('button[data-bui-dropdown-select-trigger]');
     if (!b || b.getAttribute('aria-expanded') !== 'true') return false;
     const controls = b.getAttribute('aria-controls'); const target = controls && document.getElementById(controls);
-    return target ? { id: b.id, expanded: b.getAttribute('aria-expanded'), controls, targetExists: true, targetVisible: !!target.getClientRects().length } : false;
+    const surface = document.getElementById(b.id + '_surface');
+    const filter = surface?.querySelector('[aria-label="Filter options"]');
+    const filterFocused = !!filter && document.activeElement === filter;
+    return target && target.getClientRects().length && filterFocused ? { id: b.id, expanded: b.getAttribute('aria-expanded'), controls, targetExists: true, targetVisible: true, filterFocused, filterId: filter.id, activeElementId: document.activeElement?.id ?? null } : false;
   })()`), 'single-select Popover disclosure relationship', 30000).catch(async () => cdp.js(`(() => {
     const h = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Single selection');
     const b = h?.nextElementSibling?.querySelector('button[data-bui-dropdown-select-trigger]');
