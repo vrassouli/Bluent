@@ -18,7 +18,7 @@ Coverage also includes native disclosure triggers/no nested controls; initial mu
 
 The shared Popover change was also exercised through the root Menu regression probe: Chrome/Edge × WebAssembly/production-published InteractiveServer, 40/40 in each cell (160/160 total). This covers the managed disclosure rebind edge, keyboard/focus behavior, RTL, appearance and resource diagnostics; it is a separate Menu regression matrix, not DropdownSelect acceptance evidence.
 
-Local Release verification on this task tree: focused DropdownSelect renderer tests 7/7; solution build with warnings as errors 0 warnings / 0 errors; full solution suite 494/494; Popover JavaScript bundle contract 28/28; Popover foundation compatibility 5/5. Exact-head hosted CI is still a separate gate.
+Local Release verification on this task tree: focused DropdownSelect renderer tests 7/7; solution build with warnings as errors 0 warnings / 0 errors; full solution suite 494/494; Popover JavaScript bundle contract 28/28; Popover foundation compatibility 5/5. Exact-head GitHub Actions for `e9e3df811fb02b3e6df6081ff5cb4c901a4af3e4` passed **14/14 workflows** with **0 failures**; the Real Compatibility Browsers matrix passed **36/36 jobs**.
 
 ## Native Windows screen-reader evidence
 
@@ -48,7 +48,7 @@ The correct Bluent v3 Penpot file, Page 80 (6b3b1721-c479-8045-8009-0f67fd8994bf
 - All 12 placements have centered LTR and scoped RTL geometry checks in the four browser/render-mode cells. This does not certify every possible viewport-edge collision, nested clipping ancestor, scroll position or responsive reflow.
 - The 320px assertion verifies no page-level horizontal overflow. It does not certify every internal shell/sidebar scrolling descendant as overflow-free.
 - Keyboard interactions were dispatched through the real browser automation path, not a physical hardware keyboard.
-- Exact-head hosted CI must be green before the PR is marked Ready for Review. No v2.x branch merge, stable package publication or deployment is part of this issue.
+- Exact-head hosted CI is green on `e9e3df811fb02b3e6df6081ff5cb4c901a4af3e4`: **14/14 workflows and 36/36 compatibility jobs passed**. PR #610 is ready for Review against `bluent-v3`; it remains unreleased and unmerged. Narrator/VoiceOver and physical hardware-keyboard testing are not claimed. No v2.x branch merge, stable package publication or deployment is part of this issue.
 
 ## Historical checkpoint: 2026-12-08 focus-reference regression follow-up (superseded by current checkpoint above)
 
@@ -68,7 +68,7 @@ Post-Popover-fix NVDA 2026.3.2 rerun on Edge / production-published InteractiveS
 
 Files: `native-nvda/edge-server/edge-server-nvda-uia.json`, `edge-server-speech-viewer.txt`, the corresponding browser JSON and screenshot.
 
-## Native Windows High Contrast evidence
+## Historical Native Windows High Contrast evidence (superseded by current checkpoint above)
 
 The current-source native Windows runs used Win32 `SystemParametersInfo` and headed Edge against a production-published InteractiveServer host; no browser forced-colors emulation was used. High Contrast White passed **38/38** and Edge reported `forced-colors: active`, `prefers-contrast: more`, and a visible 2px system-colored focus outline. High Contrast Black recorded **37/38**: the OS API readback reported the requested scheme, but Edge reported `forced-colors: false` and `prefers-contrast: false`, so the native contrast assertion failed. Both runs restored the exact original Windows state (flags=127, High Contrast White).
 
@@ -79,11 +79,11 @@ The current-source native Windows runs used Win32 `SystemParametersInfo` and hea
 
 Each scheme folder also contains its JSON report and a full browser screenshot. The earlier browser-emulated forced-colors probe is not classified as native evidence.
 
-## Penpot design review and parity
+## Historical Penpot design review and parity (superseded by current checkpoint above)
 
 The correct Bluent v3 Penpot file, Page 80 (`6b3b1721-c479-8045-8009-0f67fd8994bf`), now contains four editable boards: anatomy/API, states/placement/tokens, accessibility/keyboard/RTL, and implementation parity/native accessibility evidence (`b6acb7b9-393b-80c1-8009-106cf2aaad91`). The two lower boards initially had child coordinates relative to the wrong origin; their coordinates were corrected and the boards were exported and visually inspected. All four boards now carry an **AI REVIEWED · VERIFIED** status rather than claiming a human signature.
 
-## Not covered / not claimed
+## Historical coverage limits (superseded by current checkpoint above)
 
 - Native Windows High Contrast White passes; Black is 37/38 because Edge did not expose native `forced-colors`. Narrator and VoiceOver were not tested. Current-head NVDA Speech Viewer captured no usable announcements (0/4 required speech tokens), so spoken AT acceptance is not claimed.
 - All 12 public `Placement` values pass centered LTR geometry checks in each browser/render-mode cell. This does not certify every viewport-edge collision/reflow or all 12 positions in RTL.
@@ -92,4 +92,4 @@ The correct Bluent v3 Penpot file, Page 80 (`6b3b1721-c479-8045-8009-0f67fd8994b
 
 ## Workflow authorization
 
-The narrow maintainer exception for #463 only is recorded in [#552](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367) and the #463 readiness record ([comment](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197)), dated 2026-12-07. Foundations #417/#418/#419/#420/#425 are closed; the #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 ([decision](https://github.com/vrassouli/Bluent/issues/421#issuecomment-6573052748)), while #421 remains In progress for the wider coverage ledger. Project #5 Status for #463 is In progress. This limited exception does not waive the component DoD or authorize #464, Review, Done, release or deployment.
+The narrow maintainer exception for #463 only is recorded in [#552](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367) and the #463 readiness record ([comment](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197)), dated 2026-12-07. Foundations #417/#418/#419/#420/#425 are closed; the #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 ([decision](https://github.com/vrassouli/Bluent/issues/421#issuecomment-6573052748)), while #421 remains In progress for the wider coverage ledger. Project #5 Status for #463 is **Review**. This limited exception does not authorize #464, Done, release or deployment; all #463-specific acceptance and merge requirements remain in force.

@@ -1,6 +1,6 @@
 # DropdownSelect — design and API contract (#463)
 
-> AI-reviewed · implementation and native accessibility verified locally · hosted CI pending for the next exact head · unreleased
+> Delegated AI design/API review · implementation and native accessibility verified · exact-head CI green · ready for Review · unreleased
 
 ## Design source
 
@@ -65,10 +65,10 @@ The implementation is locally verified on the current task tree:
 - Shared root Menu runtime regression after the shared Popover change: 160/160 (Chrome and Edge × WebAssembly and production-published InteractiveServer; 40/40 per cell). This validates shared disclosure/focus/RTL behavior; it is separate from the DropdownSelect matrix.
 - Popover JavaScript bundle contract: 28/28; foundation compatibility: 5/5.
 - Native Windows High Contrast Black and White / headed Edge / production InteractiveServer: 38/38 each, with native forced-colors: active, prefers-contrast: more, and a visible 2px system-colored listbox outline. Both runs restored the initial Windows state exactly (flags=126, High Contrast disabled).
-- NVDA 2026.3.2 / Edge / production InteractiveServer: UI Automation observed the named trigger, filter, listbox/options, active option and focus restoration. The latest Speech Viewer capture contained no usable announcement text (0/4 required tokens); spoken AT acceptance is not passed. An earlier readable local run was not repeatable in the latest rerun and is not used to close this gate.
+- NVDA 2026.3.2 / Edge / production InteractiveServer: **39/39 assertions in two consecutive runs**. The corrected probe captures 13 actual speech-engine utterances from the NVDA debug log and matches all five required announcements (`Select departments`, `Filter options`, `Options`, `Name 0`, `1 of 100`). UI Automation confirms filter/listbox/active-option transitions; Escape restores trigger focus and closes the popup (`aria-haspopup=listbox`, `aria-expanded=false`). Narrator and VoiceOver were not run.
 - All four Penpot Page 80 boards are editable and AI-reviewed. This records engineering/agent self-review, not a separate human signature or pixel-diff approval.
 
-Machine-readable reports and PNGs are retained under docs/v3/quality/evidence/issue-463/. Exact-head hosted CI remains a separate required gate before the PR is marked Ready for Review.
+Machine-readable reports and PNGs are retained under docs/v3/quality/evidence/issue-463/. Exact-head GitHub Actions on `e9e3df811fb02b3e6df6081ff5cb4c901a4af3e4` passed **14/14 workflows**, including **36/36** Real Compatibility Browser jobs. PR #610 is ready for Review against `bluent-v3`; no merge, stable package publication or deployment is included.
 
 ## Coverage boundaries
 
