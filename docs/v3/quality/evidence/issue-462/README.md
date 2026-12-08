@@ -113,7 +113,7 @@ Covered owners are Menu, ToolbarButton Dropdown, TabList Overflow, DockContainer
 
 The cross-consumer sequence exposed a real shared Popover race: after Escape moved focus back to the just-closed Toolbar trigger, its CSS-transition completion invoked `doHideSurface` later and restored focus a second time, even though a newer Overflow surface had opened and taken focus. The shared Popover now only restores focus on transition completion when no other surface is open; its later InteractiveServer acknowledgement already follows the same newer-surface ownership rule. The correction stays in the existing Popover lifecycle and does not add a competing keyboard/focus engine.
 
-The probe is part of `.github/workflows/v3-menu-runtime-contract.yml`, under the existing Chrome/Edge × WASM/Server matrix, and its reports/screenshots are uploaded with the root Menu evidence. Edge was unavailable locally and must be confirmed by the exact-head hosted matrix after push.
+The probe is part of `.github/workflows/v3-menu-runtime-contract.yml`, under the existing Chrome/Edge × WASM/Server matrix. Exact-head hosted workflow [#48084818385](https://github.com/vrassouli/Bluent/actions/runs/48084818385) passed **4/4 jobs** on `196f0d9a187ff7a15601d3481a2ba6e885cefc56`; in all four jobs the new nested MenuItem viewport step and evidence upload passed. The run retained a separate artifact for each Chrome/Edge × WASM/Server combination.
 
 Reproduce the local Chrome runs with:
 
@@ -189,7 +189,7 @@ Environment: MacBook3 / macOS, Google Chrome 158, Blazor WebAssembly Debug host 
 | Escape from the open root menu | Menu closes and focus returns to the exact `Project commands` trigger |
 | Desktop 1200 × 757 and narrow 390 × 844 | Root menu remains inside the viewport; showcase section and trigger fit the 390px content width |
 
-**Historical cross-component visual finding (2026-12-07; resolved locally 2026-12-08):** the 390 × 844 LTR nested submenu had extended approximately 14.6 CSS px beyond the viewport. The shared Popover collision-positioning fix and dedicated Chrome WASM/InteractiveServer regression are recorded in [Nested MenuItem submenu viewport containment](#nested-menuitem-submenu-viewport-containment--2026-12-08). The new Windows Chrome/Edge × WASM/InteractiveServer matrix is still pending exact-head hosted CI; native OS/AT and pixel-diff evidence remain separate.
+**Historical cross-component visual finding (2026-12-07; resolved 2026-12-08):** the 390 × 844 LTR nested submenu had extended approximately 14.6 CSS px beyond the viewport. The shared Popover collision-positioning fix, 30 local Chrome geometry checks and 4/4 exact-head Windows Chrome/Edge × WASM/InteractiveServer jobs are recorded in [Nested MenuItem submenu viewport containment](#nested-menuitem-submenu-viewport-containment--2026-12-08). Native OS/AT and pixel-diff evidence remain separate.
 
 This was a live manual browser smoke. No additional PNG/JSON artifact was persisted for this run. It is not native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or pixel-diff evidence.
 
@@ -229,4 +229,4 @@ BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/menuitem-submenu-view
   node scripts/quality/probe_v3_menuitem_submenu_viewport.mjs SERVER chrome
 ```
 
-The new probe is part of `.github/workflows/v3-menu-runtime-contract.yml` and runs in the existing Windows Chrome/Edge × WASM/InteractiveServer matrix; reports and screenshots are uploaded with the Menu evidence. Edge is not installed on this local MacBook3 host, so **Edge is not claimed locally**. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, and reviewer-approved pixel-diff parity remain separate evidence gates.
+The new probe is part of `.github/workflows/v3-menu-runtime-contract.yml` and runs in the existing Windows Chrome/Edge × WASM/InteractiveServer matrix. Exact-head hosted run [#48084818385](https://github.com/vrassouli/Bluent/actions/runs/48084818385) on commit `196f0d9a187ff7a15601d3481a2ba6e885cefc56` completed **4/4 jobs successfully**: Chrome/WASM, Chrome/InteractiveServer, Edge/WASM and Edge/InteractiveServer. Each job passed the nested MenuItem viewport step and uploaded a dedicated report/screenshot artifact. The four artifacts are `bluent-menu-WASM-Chrome-196f0d9a187ff7a15601d3481a2ba6e885cefc56`, `bluent-menu-Server-Chrome-196f0d9a187ff7a15601d3481a2ba6e885cefc56`, `bluent-menu-WASM-Edge-196f0d9a187ff7a15601d3481a2ba6e885cefc56` and `bluent-menu-Server-Edge-196f0d9a187ff7a15601d3481a2ba6e885cefc56`. Edge is not installed on this local MacBook3 host, so **Edge is not claimed locally**. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, and reviewer-approved pixel-diff parity remain separate evidence gates.
