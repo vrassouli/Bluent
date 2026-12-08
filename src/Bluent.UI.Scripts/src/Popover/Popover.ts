@@ -1001,10 +1001,14 @@ export class Popover {
             return;
 
         const isDateFieldCalendar = surface.querySelector('.datefield-calendar-popup') !== null;
+        // Apply the anchor gap before collision detection so flip/shift account
+        // for the real floating rectangle, including its offset from the trigger.
+        // Cross-axis shifting is required for side placements (e.g. nested menus)
+        // to keep a submenu inside a narrow viewport when neither side fully fits.
         const middleware: Middleware[] = [
-            flip(),
-            shift({ padding: settings.padding }),
             offset(settings.offset),
+            flip({ padding: settings.padding }),
+            shift({ padding: settings.padding, crossAxis: true }),
         ];
         if (isDateFieldCalendar) {
             // The base shift keeps overlays within the horizontal bounds. A tall

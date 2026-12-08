@@ -9,6 +9,7 @@ on:
       - ".github/workflows/v3-menu-runtime-contract.yml"
       - "scripts/quality/probe_v3_menu_runtime.mjs"
       - "scripts/quality/probe_v3_menulist_consumers.mjs"
+      - "scripts/quality/probe_v3_menuitem_submenu_viewport.mjs"
       - "src/Bluent.UI/Components/MenuComponent/**"
       - "src/Bluent.UI/Components/MenuListComponent/**"
       - "src/Bluent.UI/Components/ToolbarComponent/**"
@@ -60,6 +61,7 @@ jobs:
         run: |
           node --check scripts/quality/probe_v3_menu_runtime.mjs
           node --check scripts/quality/probe_v3_menulist_consumers.mjs
+          node --check scripts/quality/probe_v3_menuitem_submenu_viewport.mjs
       - name: Select installed browser
         shell: pwsh
         run: |
@@ -93,6 +95,13 @@ jobs:
         run: |
           node scripts/quality/probe_v3_menulist_consumers.mjs "${{ matrix.mode }}" "${{ matrix.browser }}"
           if ($LASTEXITCODE -ne 0) { throw "MenuList consumer contract failed for ${{ matrix.mode }}/${{ matrix.browser }}" }
+      - name: Run nested MenuItem submenu viewport browser contract
+        shell: pwsh
+        env:
+          BLUENT_V3_EVIDENCE_DIR: ${{ runner.temp }}/bluent-menu-evidence/menuitem-submenu-viewport
+        run: |
+          node scripts/quality/probe_v3_menuitem_submenu_viewport.mjs "${{ matrix.mode }}" "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { throw "MenuItem submenu viewport contract failed for ${{ matrix.mode }}/${{ matrix.browser }}" }
       - name: Preserve Menu browser reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
