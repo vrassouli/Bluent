@@ -29,6 +29,7 @@ public partial class Button
     [Parameter] public Placement DropdownPlacement { get; set; } = Placement.Bottom;
     [CascadingParameter] public Popover? ParentPopover { get; set; }
     [CascadingParameter(Name = "BluentButtonManagedMenuTrigger")] private bool IsButtonManagedMenuTrigger { get; set; }
+    [CascadingParameter(Name = "BluentButtonFocusReference")] private bool CaptureFocusReference { get; set; }
     [CascadingParameter] public Overflow? Overflow { get; set; } = default!;
 
     private Popover? _popover;

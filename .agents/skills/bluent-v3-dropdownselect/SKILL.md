@@ -62,3 +62,8 @@ The current browser matrix is Chrome/Edge × WebAssembly/production-published In
 ## Branch/release isolation
 
 All edits stay on `v3/issue-463-dropdownselect`; PR target is `bluent-v3`. Do not merge to `Dev`, `main`, stable branches or 2.x, do not publish NuGet, and do not deploy. The issue stays In progress until exact-head evidence and review are complete; Done requires an accepted/merged PR into `bluent-v3`.
+
+## Internal focus-reference plumbing
+
+- `Button.FocusAsync()` is an internal focus handoff used by `DropdownSelect` after clearing or dismissing a value. Keep its native `ElementReferenceCapture` opt-in through the named cascading value `BluentButtonFocusReference`; only the DropdownSelect trigger Button should request it.
+- Ordinary Buttons must retain their original render-tree shape (region sequence 13). The opted-in DropdownSelect trigger captures element reference at sequence 13 and opens its content region at sequence 14. Do not make the capture global, as shared Button rendering is also used by Menu and other components.
