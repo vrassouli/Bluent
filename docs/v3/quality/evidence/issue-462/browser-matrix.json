@@ -194,5 +194,41 @@
     "exact-head hosted CI after push",
     "independent PR review and accepted merge",
     "spoken Narrator/NVDA/VoiceOver acceptance"
-  ]
+  ],
+  "popoverFirstOpenRegression": {
+    "scope": "Shared Popover lifecycle used by MenuList and DropdownSelect; first click must wait for the real detached portal surface before applying visibility and disclosure state.",
+    "matrix": [
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveServer",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Chrome",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveServer",
+        "passed": 52,
+        "failed": 0
+      },
+      {
+        "browser": "Edge",
+        "renderer": "InteractiveWebAssembly",
+        "passed": 52,
+        "failed": 0
+      }
+    ],
+    "total": {
+      "passed": 208,
+      "failed": 0
+    },
+    "releaseSolutionTests": 498,
+    "popoverBundleTests": 32,
+    "popoverFoundationCompatibility": 8
+  }
 }

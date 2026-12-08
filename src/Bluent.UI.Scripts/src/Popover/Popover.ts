@@ -290,13 +290,12 @@ export class Popover {
                                 return;
                         }
                         this.cancelTooltipHide(settings.triggerId);
-                        const surface = <HTMLElement>this.getSurface(settings);
-                        if (surface) {
-                            void this.showSurface(settings);
-                        }
-                        else {
-                            void this.renderSurface(settings);
-                        }
+                        // The first click may arrive before a non-KeepSurface
+                        // Blazor render has committed its portal DOM. Always use
+                        // the complete show path: it requests the render when
+                        // needed, waits for the surface, then applies visibility,
+                        // positioning and disclosure state in one owner flow.
+                        void this.showSurface(settings);
                     };
                     trigger.addEventListener(triggerEvent, listener);
                     handlers.push({ target: trigger, event: triggerEvent, listener });
@@ -550,8 +549,10 @@ export class Popover {
 
         if (!surface) {
             await this.renderSurface(settings);
-            surface = <HTMLElement>this.getSurface(settings);
+            surface = await this.waitForSurface(settings);
         }
+        if (!surface)
+            return;
 
         const directionTrigger = this.getTrigger(settings) as HTMLElement | null;
         if (directionTrigger) {
@@ -807,7 +808,10 @@ export class Popover {
     }
 
     private async waitForSurface(settings: PopoverSettings): Promise<HTMLElement | null> {
-        for (let attempt = 0; attempt < 12; attempt++) {
+        // A Blazor Server JS-invokable render request can resolve before its
+        // SignalR render batch is committed to the browser. Keep the wait bounded
+        // but long enough to cover that transport/render hand-off on a cold circuit.
+        for (let attempt = 0; attempt < 60; attempt++) {
             const surface = this.getSurface(settings) as HTMLElement | null;
             if (surface)
                 return surface;

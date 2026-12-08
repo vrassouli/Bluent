@@ -90,6 +90,22 @@ class PopoverBundleGateTests(unittest.TestCase):
             with self.assertRaisesRegex(BundleContractError,"stale"):
                 same_generated_assets(dist,published)
 
+    def test_first_click_waits_for_a_blazor_server_surface_before_showing(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        self.assertIn("void this.showSurface(settings);", authored)
+        self.assertIn("surface = await this.waitForSurface(settings);", authored)
+        self.assertIn("if (!surface)\n            return;", authored)
+        self.assertIn("for (let attempt = 0; attempt < 60; attempt++)", authored)
+
+    def test_first_click_surface_wait_is_a_required_contract(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "surface = await this.waitForSurface(settings);", "surface = this.getSurface(settings);"))
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "void this.showSurface(settings);", "void this.renderSurface(settings);"))
+
     def test_hover_submenus_require_real_pointer_movement(self):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
         self.assertIn("private readonly _documentPointerMove = (event: PointerEvent): void => {", authored)

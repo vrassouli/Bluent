@@ -1,3 +1,12 @@
+## 2026-12-09 Shared Popover first-open race — MenuList #462
+
+- Root cause: the initial click on a trigger with no materialized portal surface only requested `renderSurface`; it did not continue into `showSurface`. A Blazor Server interop render request can resolve before its SignalR render batch commits. The trigger therefore exposed `aria-expanded=true` while the surface was still absent.
+- Fix: every trigger event now uses the complete `showSurface` lifecycle. `showSurface` awaits `renderSurface`, then a bounded `waitForSurface` (60 × 16ms maximum) before disclosure/positioning. The existing Menu keyboard path and other Popover surfaces retain their existing contract.
+- Regression guards require the unified show path and awaited surface discovery; Popover JS bundle contract/tests are **32/32**.
+- Local matrix: shared DropdownSelect first-open + placement probe **52/52** in Chrome Server, Chrome WASM, Edge Server and Edge WASM (208/208); MenuList/Button runtime remains 304/304; real consumers 96/96; nested submenu viewport 60/60.
+- Release solution build 0 warnings / 0 errors; full tests 498/498; focused Menu 5/5, MenuList 4/4; foundation compatibility 8/8; docs/Skill/inventory/link/diff checks pass.
+- Exact-head hosted CI for the new fix commit is pending. Keep PR #611 open and Project #5 In progress; no Done or merge before exact-head CI and maintainer acceptance. Narrator/NVDA/VoiceOver spoken acceptance, independent designer sign-off and pixel-diff certification remain unclaimed.
+
 ## 2026-12-08 MenuList #462 — rebased local verification checkpoint
 
 - Task branch `v3/issue-462-menulist-rebased` is based on `bluent-v3` at `4ab6b03347a36cff769e13fb2e6305a8dce02e4b`; the 19 MenuList commits replayed cleanly after reconciling shared Popover direction ownership. The old PR #607 cannot be fast-forwarded after the rebase because force-push is blocked; publish the rebased branch and open a replacement PR. Keep Project #5 In progress.
