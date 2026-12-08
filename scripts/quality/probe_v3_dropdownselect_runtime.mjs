@@ -428,6 +428,20 @@ try {
     'TopStart', 'TopEnd', 'RightStart', 'RightEnd',
     'BottomStart', 'BottomEnd', 'LeftStart', 'LeftEnd'
   ];
+  // The host viewport can vary across headless Windows runners. Keep the
+  // placement matrix deterministic and tall enough for the 178px demo popup
+  // to fit on either side of a centered anchor (including the configured
+  // offset and collision padding). This tests requested placement geometry,
+  // not viewport-driven fallback; narrow/short viewport fallback is covered
+  // separately by the responsive and portal probes.
+  const placementViewportWidth = await cdp.js('window.innerWidth');
+  await cdp.send('Emulation.setDeviceMetricsOverride', {
+    width: placementViewportWidth,
+    height: 760,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  await wait(100);
   for (const placement of placementCases) {
     const target = await cdp.js(`(() => {
       const host = document.querySelector('[data-placement-probe="${placement}"]');
@@ -578,6 +592,8 @@ try {
     }
   }
   await cdp.js(`(() => { if (window.__buiFloatingDirectionProbe) { window.getComputedStyle = window.__buiFloatingDirectionProbe.nativeGetComputedStyle; delete window.__buiFloatingDirectionProbe; } document.getElementById('dropdown-select-placement-matrix')?.setAttribute('dir', 'ltr'); })()`);
+  await cdp.send('Emulation.clearDeviceMetricsOverride');
+  await wait(100);
   const forcedTriggerId = await cdp.js(`(() => {
     const heading = [...document.querySelectorAll('h3')].find(item => item.textContent.trim() === 'Single selection');
     return heading?.nextElementSibling?.querySelector('button[data-bui-dropdown-select-trigger]')?.id ?? null;
