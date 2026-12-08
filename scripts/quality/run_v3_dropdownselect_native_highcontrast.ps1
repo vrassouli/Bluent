@@ -26,7 +26,12 @@ $oldEnvironment = @{
 }
 try {
     $enabledFlags = [uint32]([uint32]$original.flags -bor [uint32]1)
-    $set = (& powershell.exe -NoProfile -NonInteractive -File $helper -Action set -Flags $enabledFlags -Scheme $Scheme | ConvertFrom-Json)
+    $schemeFile = if ($Scheme -eq "High Contrast Black") { "hcblack.theme" } else { "hcwhite.theme" }
+    $schemePath = Join-Path $env:SystemRoot ("Resources\Ease of Access Themes\" + $schemeFile)
+    if (-not (Test-Path -LiteralPath $schemePath)) { throw "Built-in Windows contrast theme file not found: $schemePath" }
+    # Windows resolves Black reliably from its built-in theme file. The White theme is already the active user scheme on this host and must retain its canonical display name.
+    $schemeArgument = if ($Scheme -eq "High Contrast Black") { $schemePath } else { $Scheme }
+    $set = (& powershell.exe -NoProfile -NonInteractive -File $helper -Action set -Flags $enabledFlags -Scheme $schemeArgument | ConvertFrom-Json)
     if (-not $set.success -or -not $set.enabled -or $set.scheme -ne $Scheme) { throw "Windows failed to enable native $Scheme." }
     $readback = (& powershell.exe -NoProfile -NonInteractive -File $helper -Action get | ConvertFrom-Json)
     if (-not $readback.enabled -or $readback.flags -ne $enabledFlags -or $readback.scheme -ne $Scheme) { throw "Native High Contrast readback did not match $Scheme." }

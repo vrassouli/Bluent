@@ -22,6 +22,7 @@
 - `AccessibleTriggerState` stays opt-in and author-preserving. Never overwrite consumer-owned `aria-expanded` or `aria-controls`.
 - Generic Popover does not move focus on open, trap Tab or implement generic menu/listbox arrow-key navigation. Escape closes the latest active surface and restores focus to its connected enabled trigger. Outside click closes without stealing focus. Existing menu-specific path stays specific to menu-semantic triggers.
 - Each registration owns listeners, observers, timers and `autoUpdate` cleanup. Destroying one Popover must not dispose a sibling. Reopening cancels a pending animated hide.
+- Detached direction: every portalled Popover surface inherits its trigger computed direction before Floating UI positioning. A shared observer follows dir changes in the trigger ancestor chain while open surfaces exist. This applies to menus, listboxes and generic surfaces; do not restrict synchronization to menu-role content.
 - Use existing Bluent theme tokens; add no global tokens. Respect `prefers-reduced-motion`.
 - Content max-width/scroll regions are consumer layout. Shared detached surface has `max-height:100vh` and `overflow:auto`.
 - Keep v2.x sources/docs/assets/packages and deployments untouched. All PRs target `bluent-v3`.

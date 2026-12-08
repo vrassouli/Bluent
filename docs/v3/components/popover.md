@@ -63,6 +63,7 @@ Owner methods: `SetTrigger(IBluentComponent)`, `Show()`, `Close()`, `RefreshSurf
 Floating UI `computePosition` uses `flip`, `shift` (configured `Padding`), `offset`, and optional arrow middleware. `autoUpdate` tracks active trigger/surface geometry. `SameWidth` observes the trigger and synchronizes surface width. `DisplayArrow=false` omits the arrow node; positioning remains anchored.
 
 The stylesheet uses existing Bluent theme variables for neutral/brand/inverted appearance, typography, spacing, elevation and corner radius; no global token vocabulary is added. The active theme scope is carried to the detached surface through the shared container. The trigger stays in page layout; the surface renders through `Containers` outside page clipping.
+The surface is portalled outside the trigger local DOM subtree, so the shared Popover copies the trigger computed CSS direction to every detached surface before positioning. A shared observer tracks scoped dir changes while surfaces remain open. This preserves logical Start/End alignment for RTL triggers and applies uniformly to menus, listboxes and generic Popover content.
 
 ## Usage
 

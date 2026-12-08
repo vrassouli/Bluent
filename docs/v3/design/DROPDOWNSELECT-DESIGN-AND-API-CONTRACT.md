@@ -34,6 +34,7 @@ No new public Size, Density, Search, Filter, Multiple, or option-navigation para
 ## Semantics and lifecycle
 
 - `Popover.AccessibleTriggerState=true` supplies trigger disclosure state; the Popover remains the owner of `aria-expanded`, `aria-controls`, Escape/outside dismissal and registered-trigger focus restoration.
+- Popover surfaces are portalled away from the trigger local DOM direction context. Before positioning, the shared Popover copies the trigger computed direction to every detached surface (listboxes, menus and generic surfaces) and observes scoped dir changes while those surfaces remain open. Logical Start / End therefore follows the originating RTL/LTR context; this is shared infrastructure, not a DropdownSelect-specific positioning engine.
 - Popover rebinds its managed disclosure record to the current trigger node and reconciles JS-owned `aria-expanded` / `aria-controls` after Blazor DOM updates. This covers InteractiveServer render replacement without capturing every shared Button or inserting an extra cascading wrapper into the trigger tree.
 - Trigger activation uses a native Button. Do not put Tags or clear buttons inside that Button.
 - Single clear and multiple Tag-dismiss are sibling native controls; localized labels include the selected value.
@@ -57,22 +58,23 @@ No new public Size, Density, Search, Filter, Multiple, or option-navigation para
 
 The implementation is locally verified on the current task tree:
 
-- Focused HtmlRenderer semantics: **7/7**.
-- Full Release solution build: **0 warnings / 0 errors**.
-- Full solution tests: **494/494**.
-- DropdownSelect real-browser matrix: **156/156** (Chrome and Edge × WebAssembly and production-published InteractiveServer; 39 assertions per cell).
-- Shared root Menu Edge / production-published InteractiveServer regression after the Popover fix: **120/120** across three independent 40-assertion runs, including Escape close, `aria-expanded=false` and trigger focus return. This is a repeated single-cell regression check, not a four-cell Menu matrix.
-- Popover JavaScript bundle contract: **28 tests**; foundation compatibility: **5 tests**.
-- Post-Popover-fix NVDA 2026.3.2 rerun / Edge / production-published InteractiveServer: UI Automation observed trigger/filter/listbox/option and focus restoration; Speech Viewer captured no usable announcement text (0/4 required accessibility tokens), so spoken AT acceptance is **not passed**. The earlier 39/39 scripted run predates this Popover correction and is historical only.
-- Native Windows High Contrast White / headed Edge / production InteractiveServer: **38/38**, with `forced-colors: active`, `prefers-contrast: more` and visible 2px system-colored listbox outline. High Contrast Black: **37/38** because Edge reported `forced-colors: false` / `prefers-contrast: false` despite Windows API scheme readback. Both runs restored the original Windows state (flags=127, High Contrast White).
+- Focused HtmlRenderer semantics: 7/7.
+- Full Release solution build: 0 warnings / 0 errors.
+- Full solution tests: 494/494.
+- DropdownSelect real-browser matrix: 208/208 (Chrome and Edge × WebAssembly and production-published InteractiveServer; 52/52 per cell). Each cell measures all 12 public Placement values in centered LTR and scoped RTL, checks the detached surface and Floating UI computed direction, and validates safe viewport fallback geometry.
+- Shared root Menu runtime regression after the shared Popover change: 160/160 (Chrome and Edge × WebAssembly and production-published InteractiveServer; 40/40 per cell). This validates shared disclosure/focus/RTL behavior; it is separate from the DropdownSelect matrix.
+- Popover JavaScript bundle contract: 28/28; foundation compatibility: 5/5.
+- Native Windows High Contrast Black and White / headed Edge / production InteractiveServer: 38/38 each, with native forced-colors: active, prefers-contrast: more, and a visible 2px system-colored listbox outline. Both runs restored the initial Windows state exactly (flags=126, High Contrast disabled).
+- NVDA 2026.3.2 / Edge / production InteractiveServer: UI Automation observed the named trigger, filter, listbox/options, active option and focus restoration. The latest Speech Viewer capture contained no usable announcement text (0/4 required tokens); spoken AT acceptance is not passed. An earlier readable local run was not repeatable in the latest rerun and is not used to close this gate.
+- All four Penpot Page 80 boards are editable and AI-reviewed. This records engineering/agent self-review, not a separate human signature or pixel-diff approval.
 
-Machine-readable reports and PNGs are retained under `docs/v3/quality/evidence/issue-463/`. The editable design source and implementation parity record are on Penpot Page 80, including the dedicated fourth evidence board.
+Machine-readable reports and PNGs are retained under docs/v3/quality/evidence/issue-463/. Exact-head hosted CI remains a separate required gate before the PR is marked Ready for Review.
 
 ## Coverage boundaries
 
-- The 12 public `Placement` values are measured in centered LTR geometry. This does not certify every viewport-edge collision/reflow or all 12 positions in RTL.
+- All 12 public Placement values are measured in centered LTR and scoped RTL geometry in Chrome/Edge × WebAssembly/InteractiveServer. Valid Floating UI flip/alignment fallbacks are checked against the visual viewport. Other viewport dimensions, every clipping-ancestor/scroll-position combination and exhaustive responsive reflow are not claimed.
 - The 320px assertion verifies no page-level horizontal overflow; it does not certify every internal shell/sidebar scrolling descendant as overflow-free.
-- NVDA speech was tested. Narrator and VoiceOver were not run in this Windows session; do not infer their spoken output from NVDA or DOM/ARIA evidence.
+- NVDA UI Automation is verified, but the latest Speech Viewer run had no usable announcements. Narrator and VoiceOver were not run; spoken screen-reader conformance is not claimed.
 - Keyboard interactions were dispatched through the real browser automation path, not a physical hardware keyboard.
-- Browser-emulated forced-colors remains a separate cell in the four-way component matrix. Only the dedicated `native-windows-high-contrast/black` and `/white` evidence is classified as native OS contrast coverage.
+- Browser-emulated forced-colors remains a separate cell in the four-way component matrix. Only native-windows-high-contrast/black and /white evidence is classified as native OS contrast coverage.
 - Hosted CI must be green on the final pushed commit before the PR is marked Ready for Review. No v2.x branch merge, stable package publication or deployment is part of this issue.

@@ -8,7 +8,7 @@ export class Popover {
     private readonly _surfaceResizeObservers = new Map<string, ResizeObserver>();
     private readonly _surfaceMutationObservers = new Map<string, MutationObserver>();
     private readonly _autoUpdates = new Map<string, () => void>();
-    private _menuDirectionObserver: MutationObserver | null = null;
+    private _surfaceDirectionObserver: MutationObserver | null = null;
     // Non-modal popovers use Escape to dismiss only the most recently opened
     // surface. Only Escape returns focus to its trigger; an outside click does not.
     private readonly _openSurfaces: PopoverSettings[] = [];
@@ -461,8 +461,8 @@ export class Popover {
             this.unbindTrigger(id);
         for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
             this.unbindTooltipSurface(id);
-        this._menuDirectionObserver?.disconnect();
-        this._menuDirectionObserver = null;
+        this._surfaceDirectionObserver?.disconnect();
+        this._surfaceDirectionObserver = null;
         this._pendingTooltipHides.forEach(timer => window.clearTimeout(timer));
         this._pendingTooltipHides.clear();
         for (const id of Array.from(this._documentClickHandlers.keys()))
@@ -504,12 +504,13 @@ export class Popover {
         }
 
         const directionTrigger = this.getTrigger(settings) as HTMLElement | null;
-        if (directionTrigger && surface.querySelector('[role="menu"]')) {
-            // Menu surfaces are detached from their trigger's DOM ancestry.
-            // Preserve the trigger's computed writing direction on the floating
-            // surface so logical start/end placement remains correct in RTL.
-            this.syncMenuSurfaceDirection(settings, surface);
-            this.observeMenuDirectionChanges();
+        if (directionTrigger) {
+            // Every Popover surface is portalled away from its trigger's local
+            // direction context. Copy scoped direction before positioning so
+            // logical placement (start/end) works for menus, listboxes and
+            // other detached surfaces in both LTR and RTL.
+            this.syncSurfaceDirection(settings, surface);
+            this.observeSurfaceDirectionChanges();
         }
 
         if (settings.sameWidth) {
@@ -764,10 +765,10 @@ export class Popover {
         }
     }
 
-    private syncMenuSurfaceDirection(settings: PopoverSettings, surface?: HTMLElement | null): void {
+    private syncSurfaceDirection(settings: PopoverSettings, surface?: HTMLElement | null): void {
         const target = surface ?? (this.getSurface(settings) as HTMLElement | null);
         const trigger = this.getTrigger(settings) as HTMLElement | null;
-        if (!target || !trigger || !target.querySelector('[role="menu"]'))
+        if (!target || !trigger)
             return;
 
         const direction = window.getComputedStyle(trigger).direction;
@@ -788,16 +789,16 @@ export class Popover {
             target.dir = direction;
     }
 
-    private observeMenuDirectionChanges(): void {
-        if (this._menuDirectionObserver || !document.documentElement)
+    private observeSurfaceDirectionChanges(): void {
+        if (this._surfaceDirectionObserver || !document.documentElement)
             return;
 
-        this._menuDirectionObserver = new MutationObserver(() => {
-            this._openSurfaces.forEach(settings => this.syncMenuSurfaceDirection(settings));
+        this._surfaceDirectionObserver = new MutationObserver(() => {
+            this._openSurfaces.forEach(settings => this.syncSurfaceDirection(settings));
         });
         // Direction can be changed on the document or on any ancestor of a
         // trigger. Portalled menu surfaces must follow those changes while open.
-        this._menuDirectionObserver.observe(document.documentElement, {
+        this._surfaceDirectionObserver.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ['dir'],
             subtree: true,

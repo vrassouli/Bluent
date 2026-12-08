@@ -468,7 +468,8 @@ try {
       const token = p.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
       const result = { requested: p, token, surfaceClass: surface.className, side, suffix, sideMatches, aligned,
         trigger: { top: a.top, right: a.right, bottom: a.bottom, left: a.left },
-        popup: { top: b.top, right: b.right, bottom: b.bottom, left: b.left, width: b.width, height: b.height } };
+        popup: { top: b.top, right: b.right, bottom: b.bottom, left: b.left, width: b.width, height: b.height },
+        floatingDirectionReads: (() => { const reads = (window.__buiFloatingDirectionProbe?.reports ?? []).filter(x => x.id === surface.id); return { count: reads.length, directions: [...new Set(reads.map(x => x.direction))] }; })() };
       // Popover visibility is toggled before Floating UI's async computePosition
       // promise applies final coordinates. Keep polling until the real geometry
       // settles instead of treating that first pre-layout rectangle as failure.
@@ -482,6 +483,98 @@ try {
     }
   }
 
+  // Re-run the complete placement matrix inside a scoped RTL host. Floating UI
+  // resolves start/end against the floating element's computed direction, so
+  // inspect both the trigger and detached surface rather than only the page dir.
+  const rtlMatrixReady = await cdp.js(`(() => {
+    const matrix = document.getElementById('dropdown-select-placement-matrix');
+    if (!matrix) return false;
+    matrix.setAttribute('dir', 'rtl');
+    return getComputedStyle(matrix).direction === 'rtl';
+  })()`);
+  record('Placement matrix host can switch to scoped RTL', rtlMatrixReady === true, { rtlMatrixReady });
+  for (const placement of placementCases) {
+    await cdp.js('window.__buiLastRtlGeometry = null');
+    const target = await cdp.js(`(() => {
+      const host = document.querySelector('[data-placement-probe="${placement}"]');
+      const trigger = host?.querySelector('button[data-bui-dropdown-select-trigger]');
+      if (!trigger || trigger.disabled || getComputedStyle(trigger).direction !== 'rtl') return false;
+      trigger.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+      const rect = trigger.getBoundingClientRect();
+      return { id: trigger.id, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    })()`);
+    if (target) {
+      await cdp.js(`(() => {
+        if (window.__buiFloatingDirectionProbe) return;
+        const nativeGetComputedStyle = window.getComputedStyle.bind(window);
+        window.__buiFloatingDirectionProbe = { nativeGetComputedStyle, reports: [] };
+        window.getComputedStyle = (element, pseudo) => {
+          const style = nativeGetComputedStyle(element, pseudo);
+          if (element instanceof Element && element.id.endsWith('_surface')) window.__buiFloatingDirectionProbe.reports.push({ id: element.id, direction: style.direction });
+          return style;
+        };
+      })()`);
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 });
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 });
+    }
+    const opened = target ? await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `open RTL ${placement}`, 5000).catch(() => false) : false;
+    const geometry = opened ? await until(() => cdp.js(`(() => {
+      const trigger = document.getElementById(${JSON.stringify(target.id)});
+      const surface = trigger && document.getElementById(trigger.id + '_surface');
+      if (!trigger || !surface?.classList.contains('show')) return false;
+      const a = trigger.getBoundingClientRect(); const b = surface.getBoundingClientRect();
+      const triggerDirection = getComputedStyle(trigger).direction;
+      const surfaceDirection = getComputedStyle(surface).direction;
+      const p = '${placement}';
+      const side = p.startsWith('Top') ? 'top' : p.startsWith('Bottom') ? 'bottom' : p.startsWith('Left') ? 'left' : 'right';
+      const suffix = p.endsWith('Start') ? 'start' : p.endsWith('End') ? 'end' : 'center';
+      // Mirror Floating UI viewport semantics rather than innerWidth, which includes the layout scrollbar.
+      const visualViewport = window.visualViewport;
+      const viewportLeft = visualViewport ? visualViewport.offsetLeft : 0;
+      const viewportTop = visualViewport ? visualViewport.offsetTop : 0;
+      const viewportRight = viewportLeft + (visualViewport ? visualViewport.width : document.documentElement.clientWidth);
+      const viewportBottom = viewportTop + (visualViewport ? visualViewport.height : document.documentElement.clientHeight);
+      const actualSide = b.bottom <= a.top - 2 ? 'top' : b.top >= a.bottom + 2 ? 'bottom' : b.right <= a.left - 2 ? 'left' : b.left >= a.right + 2 ? 'right' : 'overlap';
+      const flippedSide = ({ top: 'bottom', bottom: 'top', left: 'right', right: 'left' })[side];
+      const insideViewport = b.left >= viewportLeft - 2 && b.top >= viewportTop - 2 && b.right <= viewportRight + 2 && b.bottom <= viewportBottom + 2;
+      const sideMatches = actualSide === side || (actualSide === flippedSide && insideViewport);
+      const desiredAligned = side === 'top' || side === 'bottom'
+        ? suffix === 'start' ? Math.abs((triggerDirection === 'rtl' ? b.right - a.right : b.left - a.left)) <= 8
+          : suffix === 'end' ? Math.abs((triggerDirection === 'rtl' ? b.left - a.left : b.right - a.right)) <= 8
+          : Math.abs((b.left + b.right) / 2 - (a.left + a.right) / 2) <= 8
+        : suffix === 'start' ? Math.abs(b.top - a.top) <= 8 : suffix === 'end' ? Math.abs(b.bottom - a.bottom) <= 8 : Math.abs((b.top + b.bottom) / 2 - (a.top + a.bottom) / 2) <= 8;
+      const oppositeAligned = side === 'top' || side === 'bottom'
+        ? suffix === 'start' ? Math.abs((triggerDirection === 'rtl' ? b.left - a.left : b.right - a.right)) <= 8
+          : suffix === 'end' ? Math.abs((triggerDirection === 'rtl' ? b.right - a.right : b.left - a.left)) <= 8
+          : false
+        : suffix === 'start' ? Math.abs(b.bottom - a.bottom) <= 8 : suffix === 'end' ? Math.abs(b.top - a.top) <= 8 : false;
+      let desiredFits = true;
+      let fallbackFits = false;
+      if ((side === 'top' || side === 'bottom') && (suffix === 'start' || suffix === 'end')) {
+        const rtl = triggerDirection === 'rtl';
+        const desiredLeft = suffix === 'start' ? (rtl ? a.right - b.width : a.left) : (rtl ? a.left : a.right - b.width);
+        const fallbackLeft = suffix === 'start' ? (rtl ? a.left : a.right - b.width) : (rtl ? a.right - b.width : a.left);
+        desiredFits = desiredLeft >= viewportLeft && desiredLeft + b.width <= viewportRight;
+        fallbackFits = fallbackLeft >= viewportLeft && fallbackLeft + b.width <= viewportRight;
+      }
+      const alignmentFallback = !desiredAligned && oppositeAligned && !desiredFits && fallbackFits;
+      const aligned = desiredAligned || alignmentFallback;
+      const token = p.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+      const result = { requested: p, token, surfaceClass: surface.className, triggerDirection, surfaceDirection, side, actualSide, suffix, sideMatches, aligned, desiredAligned, oppositeAligned, alignmentFallback, desiredFits, fallbackFits, insideViewport,        floatingDirectionReads: (() => { const reads = (window.__buiFloatingDirectionProbe?.reports ?? []).filter(x => x.id === surface.id); return { count: reads.length, directions: [...new Set(reads.map(x => x.direction))] }; })() };
+      window.__buiLastRtlGeometry = result;
+      // Keep polling until Floating UI has finished positioning. A flip is
+      // accepted only when the final surface remains completely in-viewport.
+      return triggerDirection === 'rtl' && surfaceDirection === 'rtl' && sideMatches && aligned ? result : false;
+    })()`), `measure RTL ${placement}`, 5000).catch(() => cdp.js('window.__buiLastRtlGeometry || false')) : false;
+    const pass = !!geometry && geometry.surfaceClass.split(/\s+/).includes(geometry.token) && geometry.triggerDirection === 'rtl' && geometry.surfaceDirection === 'rtl' && geometry.sideMatches && geometry.aligned && geometry.floatingDirectionReads.count > 0 && geometry.floatingDirectionReads.directions.length === 1 && geometry.floatingDirectionReads.directions[0] === 'rtl';
+    record(`RTL ${placement} resolves to its logical side and alignment`, pass, { target, opened, geometry });
+    if (opened) {
+      await press('Escape', 'Escape', 27);
+      await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'false'`), `close RTL ${placement}`, 5000).catch(() => false);
+    }
+  }
+  await cdp.js(`(() => { if (window.__buiFloatingDirectionProbe) { window.getComputedStyle = window.__buiFloatingDirectionProbe.nativeGetComputedStyle; delete window.__buiFloatingDirectionProbe; } document.getElementById('dropdown-select-placement-matrix')?.setAttribute('dir', 'ltr'); })()`);
   const forcedTriggerId = await cdp.js(`(() => {
     const heading = [...document.querySelectorAll('h3')].find(item => item.textContent.trim() === 'Single selection');
     return heading?.nextElementSibling?.querySelector('button[data-bui-dropdown-select-trigger]')?.id ?? null;

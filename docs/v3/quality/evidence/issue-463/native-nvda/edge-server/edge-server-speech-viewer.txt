@@ -1,1 +1,1 @@
-No usable NVDA component speech announcements were captured. The window text contained Edge and MateMCP Companion chrome only; this run is not spoken screen-reader acceptance.
+﻿

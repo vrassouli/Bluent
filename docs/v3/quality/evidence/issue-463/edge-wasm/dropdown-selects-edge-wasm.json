@@ -3,7 +3,7 @@
   "branch": "v3/issue-463-dropdownselect",
   "browser": "Edge headless (installed Dev01 browser)",
   "renderMode": "Blazor WebAssembly Debug demo host",
-  "url": "http://127.0.0.1:62909/components/dropdown-selects",
+  "url": "http://127.0.0.1:51115/components/dropdown-selects",
   "assertions": [
     {
       "name": "interactive Blazor showcase mounted with native disclosure triggers",
@@ -166,9 +166,9 @@
       "name": "Popover opens and connects aria-expanded/aria-controls to a real surface",
       "pass": true,
       "details": {
-        "id": "f1ad58057",
+        "id": "f79cc7708",
         "expanded": "true",
-        "controls": "f51e0f5f4_listbox",
+        "controls": "f22f96651_listbox",
         "targetExists": true,
         "targetVisible": true,
         "activationMode": "CDP pointer",
@@ -204,7 +204,7 @@
       "name": "ArrowDown transfers focus into the listbox and resolves aria-activedescendant",
       "pass": true,
       "details": {
-        "id": "f51e0f5f4_listbox_option_1",
+        "id": "f22f96651_listbox_option_1",
         "position": "2",
         "setSize": "100",
         "focusOnListbox": true
@@ -215,13 +215,13 @@
       "pass": true,
       "details": {
         "firstActive": {
-          "id": "f51e0f5f4_listbox_option_1",
+          "id": "f22f96651_listbox_option_1",
           "position": "2",
           "setSize": "100",
           "focusOnListbox": true
         },
         "nextActive": {
-          "id": "f51e0f5f4_listbox_option_2",
+          "id": "f22f96651_listbox_option_2",
           "position": "3"
         }
       }
@@ -230,7 +230,7 @@
       "name": "End moves to the final option and keeps it in the virtualized DOM",
       "pass": true,
       "details": {
-        "id": "f51e0f5f4_listbox_option_99",
+        "id": "f22f96651_listbox_option_99",
         "position": "100",
         "setSize": "100"
       }
@@ -239,7 +239,7 @@
       "name": "Home returns to the first option",
       "pass": true,
       "details": {
-        "id": "f51e0f5f4_listbox_option_0",
+        "id": "f22f96651_listbox_option_0",
         "position": "1"
       }
     },
@@ -259,8 +259,8 @@
       "pass": true,
       "details": {
         "keyboardActive": {
-          "listboxId": "f3eae9bea_listbox",
-          "optionId": "f3eae9bea_listbox_option_0"
+          "listboxId": "f4524d81e_listbox",
+          "optionId": "f4524d81e_listbox_option_0"
         },
         "keyboardBefore": {
           "selected": "true",
@@ -277,8 +277,8 @@
       "pass": true,
       "details": {
         "keyboardActive": {
-          "listboxId": "f3eae9bea_listbox",
-          "optionId": "f3eae9bea_listbox_option_0"
+          "listboxId": "f4524d81e_listbox",
+          "optionId": "f4524d81e_listbox_option_0"
         },
         "keyboardBefore": {
           "selected": "true",
@@ -303,7 +303,7 @@
       "pass": true,
       "details": {
         "outsideSetup": {
-          "triggerId": "f1ad58057",
+          "triggerId": "f79cc7708",
           "expanded": "false",
           "triggerPoint": {
             "x": 494,
@@ -325,15 +325,15 @@
       "pass": true,
       "details": {
         "topPlacementPoint": {
-          "id": "f66974ebc",
+          "id": "f734028c4",
           "x": 494,
           "y": 426.5
         },
         "topGeometry": {
           "triggerTop": 412.5,
-          "surfaceTop": 168.5,
+          "surfaceTop": 388.5,
           "surfaceBottom": 406.5,
-          "surfaceHeight": 238
+          "surfaceHeight": 18
         }
       }
     },
@@ -342,7 +342,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f35ff6e48",
+          "id": "f3b67d5dd",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -370,6 +370,10 @@
             "left": 300.75,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -379,7 +383,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f284cab50",
+          "id": "f10bc4e79",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -407,6 +411,10 @@
             "left": 300.75,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -416,7 +424,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f74384396",
+          "id": "f61ff9cff",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -444,6 +452,10 @@
             "left": 224.515625,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -453,7 +465,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f556011f3",
+          "id": "f42149982",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -481,6 +493,10 @@
             "left": 377,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -490,7 +506,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f3a1ef219",
+          "id": "f37bf62a4",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -518,6 +534,10 @@
             "left": 343,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -527,7 +547,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f5966cc48",
+          "id": "f590ea2fb",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -555,6 +575,10 @@
             "left": 258.515625,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -564,7 +588,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f2bf3bb6f",
+          "id": "f26863dc1",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -592,6 +616,10 @@
             "left": 377,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -601,7 +629,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f2afcb36b",
+          "id": "f77567e90",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -629,6 +657,10 @@
             "left": 377,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -638,7 +670,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f2812de2c",
+          "id": "f6e7318e8",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -666,6 +698,10 @@
             "left": 343,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -675,7 +711,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f4d00b1f8",
+          "id": "f30221458",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -703,6 +739,10 @@
             "left": 258.515625,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -712,7 +752,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f22a34430",
+          "id": "f6bba1b75",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -740,6 +780,10 @@
             "left": 224.515625,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
           }
         }
       }
@@ -749,7 +793,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f1c5a046",
+          "id": "f3c575501",
           "x": 357,
           "y": 240,
           "hit": "I"
@@ -777,6 +821,449 @@
             "left": 224.515625,
             "width": 112.484375,
             "height": 178
+          },
+          "floatingDirectionReads": {
+            "count": 0,
+            "directions": []
+          }
+        }
+      }
+    },
+    {
+      "name": "Placement matrix host can switch to scoped RTL",
+      "pass": true,
+      "details": {
+        "rtlMatrixReady": true
+      }
+    },
+    {
+      "name": "RTL Top resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f3b67d5dd",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "Top",
+          "token": "top",
+          "surfaceClass": "bui-popover-surface default top show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "top",
+          "actualSide": "top",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 89,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL Bottom resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f10bc4e79",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "Bottom",
+          "token": "bottom",
+          "surfaceClass": "bui-popover-surface default bottom show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "bottom",
+          "actualSide": "bottom",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 103,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL Left resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f61ff9cff",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "Left",
+          "token": "left",
+          "surfaceClass": "bui-popover-surface default left show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "left",
+          "actualSide": "left",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 78,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL Right resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f42149982",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "Right",
+          "token": "right",
+          "surfaceClass": "bui-popover-surface default right show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "right",
+          "actualSide": "left",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 109,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL TopStart resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f37bf62a4",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "TopStart",
+          "token": "top-start",
+          "surfaceClass": "bui-popover-surface default top-start show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "top",
+          "actualSide": "top",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 101,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL TopEnd resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f590ea2fb",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "TopEnd",
+          "token": "top-end",
+          "surfaceClass": "bui-popover-surface default top-end show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "top",
+          "actualSide": "top",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": false,
+          "oppositeAligned": true,
+          "alignmentFallback": true,
+          "desiredFits": false,
+          "fallbackFits": true,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 109,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL RightStart resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f26863dc1",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "RightStart",
+          "token": "right-start",
+          "surfaceClass": "bui-popover-surface default right-start show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "right",
+          "actualSide": "left",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 116,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL RightEnd resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f77567e90",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "RightEnd",
+          "token": "right-end",
+          "surfaceClass": "bui-popover-surface default right-end show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "right",
+          "actualSide": "left",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 116,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL BottomStart resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f6e7318e8",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "BottomStart",
+          "token": "bottom-start",
+          "surfaceClass": "bui-popover-surface default bottom-start show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "bottom",
+          "actualSide": "bottom",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 104,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL BottomEnd resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f30221458",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "BottomEnd",
+          "token": "bottom-end",
+          "surfaceClass": "bui-popover-surface default bottom-end show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "bottom",
+          "actualSide": "bottom",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": false,
+          "oppositeAligned": true,
+          "alignmentFallback": true,
+          "desiredFits": false,
+          "fallbackFits": true,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 112,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL LeftStart resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f6bba1b75",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "LeftStart",
+          "token": "left-start",
+          "surfaceClass": "bui-popover-surface default left-start show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "left",
+          "actualSide": "left",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 78,
+            "directions": [
+              "rtl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "RTL LeftEnd resolves to its logical side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f3c575501",
+          "x": 663,
+          "y": 240
+        },
+        "opened": true,
+        "geometry": {
+          "requested": "LeftEnd",
+          "token": "left-end",
+          "surfaceClass": "bui-popover-surface default left-end show",
+          "triggerDirection": "rtl",
+          "surfaceDirection": "rtl",
+          "side": "left",
+          "actualSide": "left",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "desiredAligned": true,
+          "oppositeAligned": false,
+          "alignmentFallback": false,
+          "desiredFits": true,
+          "fallbackFits": false,
+          "insideViewport": true,
+          "floatingDirectionReads": {
+            "count": 67,
+            "directions": [
+              "rtl"
+            ]
           }
         }
       }
@@ -811,7 +1298,7 @@
             "buttonCount": 2,
             "label": "Dismiss Name 1",
             "title": "Dismiss Name 1",
-            "html": "<button aria-label=\"Dismiss Name 1\" title=\"Dismiss Name 1\" id=\"f8c4a210\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f57cf630f\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
+            "html": "<button aria-label=\"Dismiss Name 1\" title=\"Dismiss Name 1\" id=\"f1941eb58\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f73a83cf4\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
           }
         },
         "afterDismiss": {
@@ -819,8 +1306,8 @@
           "clearButtonCount": 1,
           "clearLabel": "Clear selected value: Name 0",
           "triggerText": "Name 0",
-          "selectedText": "Selected values: ebb41a44-d575-4742-8841-200e0d2c97ce",
-          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f2b039878\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f3eae9bea_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f399f76c6\" class=\"bui-button transparent select dropdown-trigger\" _bl_7=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f297c158e\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f41666320\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 0</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 0\" title=\"Clear selected value: Name 0\" id=\"f67658bd9\" class=\"bui-button icon transparent small dropdown-clear\"><!--!--><i aria-hidden=\"true\" id=\"f6b232f36\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f7752679f\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: ebb41a44-d575-4742-8841-200e0d2c97ce</pre>"
+          "selectedText": "Selected values: c46b2926-b7a4-45bd-adf3-a21f8175435b",
+          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f1e69b7ff\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f4524d81e_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f2e69a8e1\" class=\"bui-button transparent select dropdown-trigger\" _bl_7=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f4310314d\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fd877e93\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 0</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 0\" title=\"Clear selected value: Name 0\" id=\"f25beb877\" class=\"bui-button icon transparent small dropdown-clear\"><!--!--><i aria-hidden=\"true\" id=\"f5f76d756\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f727a0d7d\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: c46b2926-b7a4-45bd-adf3-a21f8175435b</pre>"
         },
         "exceptions": []
       }
@@ -922,7 +1409,7 @@
           },
           {
             "tag": "input",
-            "id": "fc9a9369",
+            "id": "f1e88758d",
             "className": "",
             "left": 279,
             "right": 335,
@@ -956,7 +1443,7 @@
       }
     }
   ],
-  "passed": 39,
+  "passed": 52,
   "failed": 0,
   "runtimeExceptions": [],
   "hostLogTail": null

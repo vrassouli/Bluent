@@ -1,12 +1,12 @@
 ﻿{
-    "browserProcessId":  77788,
-    "browserWindowTitle":  "127.0.0.1:61733/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
+    "browserProcessId":  85984,
+    "browserWindowTitle":  "127.0.0.1:61754/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
     "triggerName":  "Select departments",
     "triggerControlType":  "ControlType.Button",
     "invocation":  "Native Enter",
-    "nvdaProcessId":  35548,
+    "nvdaProcessId":  71276,
     "nvdaVersion":  "2026.3.2",
-    "speechViewerProcessId":  35548,
+    "speechViewerProcessId":  71276,
     "speechViewerWindow":  "NVDA Speech Viewer",
     "before":  "",
     "afterFocus":  "",
@@ -17,8 +17,8 @@
                          "Name":  "Select departments",
                          "ControlType":  "ControlType.Button",
                          "ClassName":  "bui-button icon transparent small dropdown-trigger icon-only",
-                         "AutomationId":  "f3cdad3d2",
-                         "ProcessId":  77788,
+                         "AutomationId":  "f35225a60",
+                         "ProcessId":  85984,
                          "HasKeyboardFocus":  true
                      },
     "focusAfterOpen":  {
@@ -26,23 +26,23 @@
                            "ControlType":  "ControlType.Edit",
                            "ClassName":  "",
                            "AutomationId":  "_filter",
-                           "ProcessId":  77788,
+                           "ProcessId":  85984,
                            "HasKeyboardFocus":  true
                        },
     "focusAfterArrow":  {
                             "Name":  "Name 0",
                             "ControlType":  "ControlType.ListItem",
                             "ClassName":  "listitem selected ",
-                            "AutomationId":  "f7f29d379_listbox_option_0",
-                            "ProcessId":  77788,
+                            "AutomationId":  "f6b67cd65_listbox_option_0",
+                            "ProcessId":  85984,
                             "HasKeyboardFocus":  true
                         },
     "focusAfterEscape":  {
                              "Name":  "Select departments",
                              "ControlType":  "ControlType.Button",
                              "ClassName":  "bui-button icon transparent small dropdown-trigger icon-only",
-                             "AutomationId":  "f3cdad3d2",
-                             "ProcessId":  77788,
+                             "AutomationId":  "f35225a60",
+                             "ProcessId":  85984,
                              "HasKeyboardFocus":  true
                          },
     "nodesAfterOpen":  [
@@ -52,7 +52,7 @@
                                "ClassName":  "OmniboxViewViews",
                                "AutomationId":  "view_1017",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Filter options",
@@ -60,79 +60,79 @@
                                "ClassName":  "",
                                "AutomationId":  "_filter",
                                "HasKeyboardFocus":  true,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Options",
                                "Type":  "ControlType.List",
                                "ClassName":  "flex-fill overflow-auto bui-dropdown-list-viewport",
-                               "AutomationId":  "f7f29d379_listbox",
+                               "AutomationId":  "f6b67cd65_listbox",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 0",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem selected ",
-                               "AutomationId":  "f7f29d379_listbox_option_0",
+                               "AutomationId":  "f6b67cd65_listbox_option_0",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 1",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem selected ",
-                               "AutomationId":  "f7f29d379_listbox_option_1",
+                               "AutomationId":  "f6b67cd65_listbox_option_1",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 2",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_2",
+                               "AutomationId":  "f6b67cd65_listbox_option_2",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 3",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_3",
+                               "AutomationId":  "f6b67cd65_listbox_option_3",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 4",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_4",
+                               "AutomationId":  "f6b67cd65_listbox_option_4",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 5",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_5",
+                               "AutomationId":  "f6b67cd65_listbox_option_5",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 6",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_6",
+                               "AutomationId":  "f6b67cd65_listbox_option_6",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "Name 7",
                                "Type":  "ControlType.ListItem",
                                "ClassName":  "listitem ",
-                               "AutomationId":  "f7f29d379_listbox_option_7",
+                               "AutomationId":  "f6b67cd65_listbox_option_7",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            },
                            {
                                "Name":  "",
@@ -140,7 +140,7 @@
                                "ClassName":  "Textfield",
                                "AutomationId":  "",
                                "HasKeyboardFocus":  false,
-                               "ProcessId":  77788
+                               "ProcessId":  85984
                            }
                        ],
     "nodesAfterArrow":  [
@@ -150,7 +150,7 @@
                                 "ClassName":  "OmniboxViewViews",
                                 "AutomationId":  "view_1017",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Filter options",
@@ -158,79 +158,79 @@
                                 "ClassName":  "",
                                 "AutomationId":  "_filter",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Options",
                                 "Type":  "ControlType.List",
                                 "ClassName":  "flex-fill overflow-auto bui-dropdown-list-viewport",
-                                "AutomationId":  "f7f29d379_listbox",
+                                "AutomationId":  "f6b67cd65_listbox",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 0",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem selected ",
-                                "AutomationId":  "f7f29d379_listbox_option_0",
+                                "AutomationId":  "f6b67cd65_listbox_option_0",
                                 "HasKeyboardFocus":  true,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 1",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem selected ",
-                                "AutomationId":  "f7f29d379_listbox_option_1",
+                                "AutomationId":  "f6b67cd65_listbox_option_1",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 2",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_2",
+                                "AutomationId":  "f6b67cd65_listbox_option_2",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 3",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_3",
+                                "AutomationId":  "f6b67cd65_listbox_option_3",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 4",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_4",
+                                "AutomationId":  "f6b67cd65_listbox_option_4",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 5",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_5",
+                                "AutomationId":  "f6b67cd65_listbox_option_5",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 6",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_6",
+                                "AutomationId":  "f6b67cd65_listbox_option_6",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "Name 7",
                                 "Type":  "ControlType.ListItem",
                                 "ClassName":  "listitem ",
-                                "AutomationId":  "f7f29d379_listbox_option_7",
+                                "AutomationId":  "f6b67cd65_listbox_option_7",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             },
                             {
                                 "Name":  "",
@@ -238,15 +238,15 @@
                                 "ClassName":  "Textfield",
                                 "AutomationId":  "",
                                 "HasKeyboardFocus":  false,
-                                "ProcessId":  77788
+                                "ProcessId":  85984
                             }
                         ],
     "focusAfterFirstEscape":  {
                                   "Name":  "Name 0",
                                   "ControlType":  "ControlType.ListItem",
                                   "ClassName":  "listitem selected ",
-                                  "AutomationId":  "f7f29d379_listbox_option_0",
-                                  "ProcessId":  77788,
+                                  "AutomationId":  "f6b67cd65_listbox_option_0",
+                                  "ProcessId":  85984,
                                   "HasKeyboardFocus":  true
                               },
     "escapeAfterFirst":  "",
@@ -326,27 +326,27 @@
                         {
                             "Name":  "Select a department",
                             "Class":  "bui-button transparent select dropdown-trigger",
-                            "Id":  "f3a3314ac"
+                            "Id":  "f3a36853e"
                         },
                         {
                             "Name":  "Clear selected value: Name 1",
                             "Class":  "bui-button icon transparent small dropdown-clear",
-                            "Id":  "f38826088"
+                            "Id":  "f3749a00"
                         },
                         {
                             "Name":  "Dismiss Name 0",
                             "Class":  "bui-tag ",
-                            "Id":  "f7d8d885f"
+                            "Id":  "f3c829c6d"
                         },
                         {
                             "Name":  "Dismiss Name 1",
                             "Class":  "bui-tag ",
-                            "Id":  "f2d503099"
+                            "Id":  "f60a35044"
                         },
                         {
                             "Name":  "Select departments",
                             "Class":  "bui-button icon transparent small dropdown-trigger icon-only",
-                            "Id":  "f3cdad3d2"
+                            "Id":  "f35225a60"
                         }
                     ]
 }
