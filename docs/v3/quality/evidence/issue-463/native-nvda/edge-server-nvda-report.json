@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-08T09:22:31.8286636+03:30",
+  "nvdaVersion": "2026.3",
+  "browser": "Microsoft Edge",
+  "renderMode": "Production InteractiveServer",
+  "browserAssertions": 40,
+  "speechViewerCharacters": 577,
+  "matchedAccessibilityTerms": [
+    "selected"
+  ],
+  "requiredTokens": [
+    "DropdownSelect",
+    "selection list",
+    "list box",
+    "option"
+  ],
+  "matchedRequiredTokenCount": 0,
+  "passed": false,
+  "evidenceFile": "edge-server-speech-viewer.txt"
+}

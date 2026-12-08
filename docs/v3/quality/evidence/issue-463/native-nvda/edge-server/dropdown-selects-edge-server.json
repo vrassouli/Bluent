@@ -1,0 +1,1190 @@
+{
+  "issue": 463,
+  "branch": "v3/issue-463-dropdownselect",
+  "browser": "Edge native foreground window (isolated profile)",
+  "renderMode": "Production-published InteractiveServer",
+  "url": "http://127.0.0.1:60408/compatibility/dropdown-selects-server",
+  "assertions": [
+    {
+      "name": "production-published InteractiveServer circuit completed first interactive render",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "interactive Blazor showcase mounted with native disclosure triggers",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "NVDA announces DropdownSelect trigger and listbox; native Escape restores trigger focus and closes popup",
+      "pass": true,
+      "details": {
+        "browserProcessId": 44504,
+        "browserWindowTitle": "127.0.0.1:60408/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
+        "triggerName": "Select departments",
+        "triggerControlType": "ControlType.Button",
+        "invocation": "Native Enter",
+        "nvdaProcessId": 50364,
+        "nvdaVersion": "2026.3.2",
+        "speechViewerProcessId": 50364,
+        "speechViewerWindow": "NVDA Speech Viewer",
+        "before": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\r",
+        "afterFocus": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \r",
+        "afterOpen": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rexpanded\rFilter options  edit  Search  blank\r",
+        "afterArrowDown": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rexpanded\rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+        "afterEscape": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rexpanded\rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  expanded  opens list  \r",
+        "triggerFocus": {
+          "Name": "Select departments",
+          "ControlType": "ControlType.Button",
+          "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
+          "AutomationId": "f1978502a",
+          "ProcessId": 44504,
+          "HasKeyboardFocus": true
+        },
+        "focusAfterOpen": {
+          "Name": "Filter options",
+          "ControlType": "ControlType.Edit",
+          "ClassName": "",
+          "AutomationId": "_filter",
+          "ProcessId": 44504,
+          "HasKeyboardFocus": true
+        },
+        "focusAfterArrow": {
+          "Name": "Name 0",
+          "ControlType": "ControlType.ListItem",
+          "ClassName": "listitem selected ",
+          "AutomationId": "f4214f2e9_listbox_option_0",
+          "ProcessId": 44504,
+          "HasKeyboardFocus": true
+        },
+        "focusAfterEscape": {
+          "Name": "Select departments",
+          "ControlType": "ControlType.Button",
+          "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
+          "AutomationId": "f1978502a",
+          "ProcessId": 44504,
+          "HasKeyboardFocus": true
+        },
+        "nodesAfterOpen": [
+          {
+            "Name": "Address and search bar",
+            "Type": "ControlType.Edit",
+            "ClassName": "OmniboxViewViews",
+            "AutomationId": "view_1017",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Filter options",
+            "Type": "ControlType.Edit",
+            "ClassName": "",
+            "AutomationId": "_filter",
+            "HasKeyboardFocus": true,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Options",
+            "Type": "ControlType.List",
+            "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
+            "AutomationId": "f4214f2e9_listbox",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 0",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem selected ",
+            "AutomationId": "f4214f2e9_listbox_option_0",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 1",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem selected ",
+            "AutomationId": "f4214f2e9_listbox_option_1",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 2",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_2",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 3",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_3",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 4",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_4",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 5",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_5",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 6",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_6",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 7",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_7",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "",
+            "Type": "ControlType.Edit",
+            "ClassName": "Textfield",
+            "AutomationId": "",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          }
+        ],
+        "nodesAfterArrow": [
+          {
+            "Name": "Address and search bar",
+            "Type": "ControlType.Edit",
+            "ClassName": "OmniboxViewViews",
+            "AutomationId": "view_1017",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Filter options",
+            "Type": "ControlType.Edit",
+            "ClassName": "",
+            "AutomationId": "_filter",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Options",
+            "Type": "ControlType.List",
+            "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
+            "AutomationId": "f4214f2e9_listbox",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 0",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem selected ",
+            "AutomationId": "f4214f2e9_listbox_option_0",
+            "HasKeyboardFocus": true,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 1",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem selected ",
+            "AutomationId": "f4214f2e9_listbox_option_1",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 2",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_2",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 3",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_3",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 4",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_4",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 5",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_5",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 6",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_6",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "Name 7",
+            "Type": "ControlType.ListItem",
+            "ClassName": "listitem ",
+            "AutomationId": "f4214f2e9_listbox_option_7",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          },
+          {
+            "Name": "",
+            "Type": "ControlType.Edit",
+            "ClassName": "Textfield",
+            "AutomationId": "",
+            "HasKeyboardFocus": false,
+            "ProcessId": 44504
+          }
+        ],
+        "focusAfterFirstEscape": {
+          "Name": "Name 0",
+          "ControlType": "ControlType.ListItem",
+          "ClassName": "listitem selected ",
+          "AutomationId": "f4214f2e9_listbox_option_0",
+          "ProcessId": 44504,
+          "HasKeyboardFocus": true
+        },
+        "escapeAfterFirst": "Bluent v3 Design System - Penpot - Personal - Microsoft​ Edge  window\rBluent v3 Design System - Penpot - Microsoft Edge  region\rBluent v3 Design System - Penpot\rgraphic       graphic       graphic       clickable  Palette bar  region    list  with 2 items     out of list  out of region\r \r \r  Drawing tools  tool bar    list  with 8 items        R  ectangle (R)\r      \rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r0408/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rexpanded\rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+        "focusAnnouncement": "main landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \r",
+        "openAnnouncement": "expanded\rFilter options  edit  Search  blank\r",
+        "arrowAnnouncement": "Options  list\rName 0  1 of 100\r",
+        "escapeAnnouncement": "Select departments  menu button  expanded  opens list  \r",
+        "matchedTokens": [
+          "Select departments",
+          "selected",
+          "option",
+          "expanded",
+          "collapsed"
+        ],
+        "buttonNames": [
+          {
+            "Name": "Minimize",
+            "Class": "EdgeWindowsCaptionButton",
+            "Id": "view_2"
+          },
+          {
+            "Name": "Maximize",
+            "Class": "EdgeWindowsCaptionButton",
+            "Id": "view_3"
+          },
+          {
+            "Name": "Close",
+            "Class": "EdgeWindowsCaptionButton",
+            "Id": "view_7"
+          },
+          {
+            "Name": "Back",
+            "Class": "BackForwardButton",
+            "Id": "view_1001"
+          },
+          {
+            "Name": "Refresh",
+            "Class": "ReloadButton",
+            "Id": "view_1003"
+          },
+          {
+            "Name": "View site information",
+            "Class": "LocationIconView",
+            "Id": "view_1015"
+          },
+          {
+            "Name": "Add this page to favorites (Ctrl+D)",
+            "Class": "StarView",
+            "Id": "view_1006"
+          },
+          {
+            "Name": "Favorites",
+            "Class": "HubToggleToolbarButton",
+            "Id": "view_1007"
+          },
+          {
+            "Name": "Sign in, Personal Profile",
+            "Class": "EdgeAvatarToolbarButton",
+            "Id": "view_1009"
+          },
+          {
+            "Name": "Settings and more (Alt+F)",
+            "Class": "BrowserAppMenuButton",
+            "Id": "view_1011"
+          },
+          {
+            "Name": "Chat",
+            "Class": "EdgeCopilotToolbarLabelButton",
+            "Id": "view_1079"
+          },
+          {
+            "Name": "Copilot menu",
+            "Class": "EdgeCopilotDropdownMenuButton",
+            "Id": "view_1096"
+          },
+          {
+            "Name": "Close",
+            "Class": "ImageButton",
+            "Id": ""
+          },
+          {
+            "Name": "Select a department",
+            "Class": "bui-button transparent select dropdown-trigger",
+            "Id": "f300ed8c5"
+          },
+          {
+            "Name": "Clear selected value: Name 1",
+            "Class": "bui-button icon transparent small dropdown-clear",
+            "Id": "f79b28744"
+          },
+          {
+            "Name": "Dismiss Name 0",
+            "Class": "bui-tag ",
+            "Id": "f6886549b"
+          },
+          {
+            "Name": "Dismiss Name 1",
+            "Class": "bui-tag ",
+            "Id": "f194df7e4"
+          },
+          {
+            "Name": "Select departments",
+            "Class": "bui-button icon transparent small dropdown-trigger icon-only",
+            "Id": "f1978502a"
+          }
+        ],
+        "postEscapeDomState": {
+          "expanded": "false",
+          "triggerId": "f1978502a",
+          "activeId": "f1978502a",
+          "activeName": "Select departments",
+          "focusedTrigger": true,
+          "listboxVisible": false
+        }
+      }
+    },
+    {
+      "name": "all disclosure triggers are native buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "no nested interactive buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "multi-select initial values hydrate into two Tags",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "multi-select Tags expose separate native dismiss buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "HideClear suppresses every selected Tag dismiss action",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "disabled state reaches the native trigger",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "invalid state reaches the trigger accessibility tree",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "RTL showcase host resolves to RTL",
+      "pass": true,
+      "details": {
+        "triggerCount": 20,
+        "allNativeButtons": true,
+        "nestedButtons": 0,
+        "multiTagCount": 2,
+        "multiDismissCount": 2,
+        "hideClearDismissCount": 0,
+        "disabled": true,
+        "invalid": 1,
+        "rtlDirection": "rtl"
+      }
+    },
+    {
+      "name": "Popover opens and connects aria-expanded/aria-controls to a real surface",
+      "pass": true,
+      "details": {
+        "id": "f300ed8c5",
+        "expanded": "true",
+        "controls": "f4c734079_listbox",
+        "targetExists": true,
+        "targetVisible": true,
+        "activationMode": "CDP pointer",
+        "pointerDiagnostic": false
+      }
+    },
+    {
+      "name": "BottomStart placement is applied to the visible popup surface",
+      "pass": true,
+      "details": {
+        "triggerBottom": 249.25,
+        "triggerLeft": 129,
+        "surfaceTop": 255.25,
+        "surfaceBottom": 453.25,
+        "surfaceLeft": 129,
+        "requestedPlacement": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "DropdownList popup exposes a named listbox and options with valid ids and selected states",
+      "pass": true,
+      "details": {
+        "role": "listbox",
+        "label": "Options",
+        "count": 8,
+        "allHaveStableIds": true,
+        "allExposeSelectedState": true,
+        "nestedInteractiveCount": 0
+      }
+    },
+    {
+      "name": "ArrowDown transfers focus into the listbox and resolves aria-activedescendant",
+      "pass": true,
+      "details": {
+        "id": "f4c734079_listbox_option_1",
+        "position": "2",
+        "setSize": "100",
+        "focusOnListbox": true
+      }
+    },
+    {
+      "name": "ArrowDown advances to the next option",
+      "pass": true,
+      "details": {
+        "firstActive": {
+          "id": "f4c734079_listbox_option_1",
+          "position": "2",
+          "setSize": "100",
+          "focusOnListbox": true
+        },
+        "nextActive": {
+          "id": "f4c734079_listbox_option_2",
+          "position": "3"
+        }
+      }
+    },
+    {
+      "name": "End moves to the final option and keeps it in the virtualized DOM",
+      "pass": true,
+      "details": {
+        "id": "f4c734079_listbox_option_99",
+        "position": "100",
+        "setSize": "100"
+      }
+    },
+    {
+      "name": "Home returns to the first option",
+      "pass": true,
+      "details": {
+        "id": "f4c734079_listbox_option_0",
+        "position": "1"
+      }
+    },
+    {
+      "name": "Multi-select listbox reports multiselect state and selected options without nested controls",
+      "pass": true,
+      "details": {
+        "multi": "true",
+        "optionCount": 8,
+        "selectedCount": 2,
+        "nestedInteractiveCount": 0,
+        "allExposeSelectedState": true
+      }
+    },
+    {
+      "name": "Enter toggles the active multi-select option off",
+      "pass": true,
+      "details": {
+        "keyboardActive": {
+          "listboxId": "f4214f2e9_listbox",
+          "optionId": "f4214f2e9_listbox_option_1"
+        },
+        "keyboardBefore": {
+          "selected": "true",
+          "count": 2
+        },
+        "keyboardDeselected": {
+          "selected": "false",
+          "count": 1
+        }
+      }
+    },
+    {
+      "name": "Space toggles the active multi-select option back on",
+      "pass": true,
+      "details": {
+        "keyboardActive": {
+          "listboxId": "f4214f2e9_listbox",
+          "optionId": "f4214f2e9_listbox_option_1"
+        },
+        "keyboardBefore": {
+          "selected": "true",
+          "count": 2
+        },
+        "keyboardReselected": {
+          "selected": "true",
+          "count": 2
+        }
+      }
+    },
+    {
+      "name": "Escape closes the popup and restores trigger focus",
+      "pass": true,
+      "details": {
+        "expanded": "false",
+        "focused": true
+      }
+    },
+    {
+      "name": "Outside click dismisses the open DropdownSelect popup",
+      "pass": true,
+      "details": {
+        "outsideSetup": {
+          "triggerId": "f300ed8c5",
+          "expanded": "false",
+          "triggerPoint": {
+            "x": 489.5,
+            "y": 235.25
+          },
+          "outsidePoint": {
+            "x": 505.5,
+            "y": 100.75
+          }
+        },
+        "outsideClosed": {
+          "expanded": "false",
+          "surfaceVisible": false
+        }
+      }
+    },
+    {
+      "name": "TopStart placement renders the popup above its trigger",
+      "pass": true,
+      "details": {
+        "topPlacementPoint": {
+          "id": "f443de2e7",
+          "x": 489.5,
+          "y": 678.5
+        },
+        "topGeometry": {
+          "triggerTop": 664.5,
+          "surfaceTop": 420.5,
+          "surfaceBottom": 658.5,
+          "surfaceHeight": 238
+        }
+      }
+    },
+    {
+      "name": "Top resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f7a2fa68f",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "Top",
+          "token": "top",
+          "surfaceClass": "bui-popover-surface default top show",
+          "side": "top",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 148,
+            "right": 405.171875,
+            "bottom": 326,
+            "left": 299.8125,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "Bottom resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f4bad564f",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "Bottom",
+          "token": "bottom",
+          "surfaceClass": "bui-popover-surface default bottom show",
+          "side": "bottom",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 366,
+            "right": 405.171875,
+            "bottom": 544,
+            "left": 299.8125,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "Left resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f1f011de3",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "Left",
+          "token": "left",
+          "surfaceClass": "bui-popover-surface default left show",
+          "side": "left",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 257,
+            "right": 332.5,
+            "bottom": 435,
+            "left": 227.140625,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "Right resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f639495ec",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "Right",
+          "token": "right",
+          "surfaceClass": "bui-popover-surface default right show",
+          "side": "right",
+          "suffix": "center",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 257,
+            "right": 477.859375,
+            "bottom": 435,
+            "left": 372.5,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "TopStart resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f55dd8d52",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "TopStart",
+          "token": "top-start",
+          "surfaceClass": "bui-popover-surface default top-start show",
+          "side": "top",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 148,
+            "right": 443.859375,
+            "bottom": 326,
+            "left": 338.5,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "TopEnd resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f20abc236",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "TopEnd",
+          "token": "top-end",
+          "surfaceClass": "bui-popover-surface default top-end show",
+          "side": "top",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 148,
+            "right": 366.5,
+            "bottom": 326,
+            "left": 261.140625,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "RightStart resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f58bc444",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "RightStart",
+          "token": "right-start",
+          "surfaceClass": "bui-popover-surface default right-start show",
+          "side": "right",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 332,
+            "right": 477.859375,
+            "bottom": 510,
+            "left": 372.5,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "RightEnd resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f16955275",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "RightEnd",
+          "token": "right-end",
+          "surfaceClass": "bui-popover-surface default right-end show",
+          "side": "right",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 182,
+            "right": 477.859375,
+            "bottom": 360,
+            "left": 372.5,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "BottomStart resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f374ae38d",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "BottomStart",
+          "token": "bottom-start",
+          "surfaceClass": "bui-popover-surface default bottom-start show",
+          "side": "bottom",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 366,
+            "right": 443.859375,
+            "bottom": 544,
+            "left": 338.5,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "BottomEnd resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f24837676",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "BottomEnd",
+          "token": "bottom-end",
+          "surfaceClass": "bui-popover-surface default bottom-end show",
+          "side": "bottom",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 366,
+            "right": 366.5,
+            "bottom": 544,
+            "left": 261.140625,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "LeftStart resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f7f216c4c",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "LeftStart",
+          "token": "left-start",
+          "surfaceClass": "bui-popover-surface default left-start show",
+          "side": "left",
+          "suffix": "start",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 332,
+            "right": 332.5,
+            "bottom": 510,
+            "left": 227.140625,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "LeftEnd resolves to its requested side and alignment",
+      "pass": true,
+      "details": {
+        "target": {
+          "id": "f6617704a",
+          "x": 352.5,
+          "y": 346,
+          "hit": "I"
+        },
+        "opened": true,
+        "activationMode": "CDP pointer",
+        "geometry": {
+          "requested": "LeftEnd",
+          "token": "left-end",
+          "surfaceClass": "bui-popover-surface default left-end show",
+          "side": "left",
+          "suffix": "end",
+          "sideMatches": true,
+          "aligned": true,
+          "trigger": {
+            "top": 332,
+            "right": 366.5,
+            "bottom": 360,
+            "left": 338.5
+          },
+          "popup": {
+            "top": 182,
+            "right": 332.5,
+            "bottom": 360,
+            "left": 227.140625,
+            "width": 105.359375,
+            "height": 178
+          }
+        }
+      }
+    },
+    {
+      "name": "Reduced-motion preference suppresses the nonessential underline transition",
+      "pass": true,
+      "details": {
+        "mediaMatches": true,
+        "transitionDuration": "0s"
+      }
+    },
+    {
+      "name": "Tag dismissal removes the chosen value and switches to the remaining single-value clear presentation",
+      "pass": true,
+      "details": {
+        "dismissedName": "Dismiss Name 0",
+        "multiClicked": {
+          "clicked": true,
+          "before": {
+            "tagCount": 2,
+            "buttonCount": 2,
+            "label": "Dismiss Name 0",
+            "title": "Dismiss Name 0",
+            "html": "<button aria-label=\"Dismiss Name 0\" title=\"Dismiss Name 0\" id=\"f51570bec\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 0</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f40f3f545\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
+          }
+        },
+        "afterDismiss": {
+          "tagCount": 0,
+          "clearButtonCount": 1,
+          "clearLabel": "Clear selected value: Name 1",
+          "triggerText": "Name 1",
+          "selectedText": "Selected values: 12f1fc43-222e-49c2-ba60-3537bd99e604",
+          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f25be1533\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f4214f2e9_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f1978502a\" class=\"bui-button transparent select dropdown-trigger\" _bl_66b62274-7815-4186-b955-2d15a97fae98=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f19ed8e40\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f7a8c36bc\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 1</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 1\" title=\"Clear selected value: Name 1\" id=\"f4ec2e02\" class=\"bui-button icon transparent small dropdown-clear\"><!--!--><i aria-hidden=\"true\" id=\"f20874229\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fa4ef809\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: 12f1fc43-222e-49c2-ba60-3537bd99e604</pre>"
+        },
+        "exceptions": []
+      }
+    },
+    {
+      "name": "320px viewport does not create page-level horizontal overflow",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "visualViewport": 305,
+        "rootClientWidth": 305,
+        "rootScrollWidth": 305,
+        "bodyClientWidth": 289,
+        "bodyScrollWidth": 289,
+        "main": {
+          "x": 8,
+          "y": -40,
+          "width": 289,
+          "height": 2599.09375,
+          "top": -40,
+          "right": 297,
+          "bottom": 2559.09375,
+          "left": 8
+        },
+        "sectionWidth": 243.40625,
+        "right": 274.203125,
+        "overflow": false,
+        "offenders": []
+      }
+    }
+  ],
+  "passed": 39,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "hostLogTail": null
+}

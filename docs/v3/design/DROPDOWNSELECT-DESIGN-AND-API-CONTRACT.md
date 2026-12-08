@@ -1,13 +1,13 @@
 # DropdownSelect — design and API contract (#463)
 
-> DRAFT · engineering-reviewed · implementation in progress · unreleased
+> AI-reviewed · implementation and native accessibility verified locally · hosted CI pending for the next exact head · unreleased
 
 ## Design source
 
 - File: **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`)
-- Page: **80 · DropdownSelect anatomy, behavior & accessibility · #463 DRAFT** (`6b3b1721-c479-8045-8009-0f67fd8994bf`)
-- Editable boards: anatomy/API; states and placement; accessibility, keyboard, responsive and RTL.
-- The design is an editable proposal, not independent human approval or a pixel-perfect parity certificate.
+- Page: **80 · DropdownSelect anatomy, behavior & accessibility · #463** (`6b3b1721-c479-8045-8009-0f67fd8994bf`)
+- Editable boards: anatomy/API (`6b3b1721-c479-8045-8009-0f67fdc084d1`); states, placement and visual tokens (`6b3b1721-c479-8045-8009-0f68013def9d`); accessibility, keyboard, responsive and RTL (`6b3b1721-c479-8045-8009-0f6806076e7f`); implementation parity and native accessibility evidence (`b6acb7b9-393b-80c1-8009-106cf2aaad91`).
+- All four boards are editable Penpot shapes/text, use the Bluent v3 visual language, and were checked against the implemented source and retained browser/OS evidence. The self-review status is explicitly **AI reviewed**; it is not represented as a separate human signature.
 
 ## Fluent 2 mapping
 
@@ -34,6 +34,7 @@ No new public Size, Density, Search, Filter, Multiple, or option-navigation para
 ## Semantics and lifecycle
 
 - `Popover.AccessibleTriggerState=true` supplies trigger disclosure state; the Popover remains the owner of `aria-expanded`, `aria-controls`, Escape/outside dismissal and registered-trigger focus restoration.
+- Popover rebinds its managed disclosure record to the current trigger node and reconciles JS-owned `aria-expanded` / `aria-controls` after Blazor DOM updates. This covers InteractiveServer render replacement without capturing every shared Button or inserting an extra cascading wrapper into the trigger tree.
 - Trigger activation uses a native Button. Do not put Tags or clear buttons inside that Button.
 - Single clear and multiple Tag-dismiss are sibling native controls; localized labels include the selected value.
 - Generic `Dropdown` content has no automatic listbox/menu role and no generic arrow-key model. Consumer-rendered content defines role, name and keyboard behavior.
@@ -52,8 +53,26 @@ No new public Size, Density, Search, Filter, Multiple, or option-navigation para
 - Forced-colors uses system colors; reduced motion suppresses the nonessential transition.
 - No new global theme tokens or generic Popover keyboard engine. DropdownList keeps keyboard state in Blazor; its component-scoped JS module only suppresses browser default scrolling and scrolls the fixed-size virtualized viewport, and is detached on disposal.
 
-## Acceptance limits
+## Acceptance and verified evidence
 
-Current verification: focused HtmlRenderer tests 7/7; full Release solution build 0 warnings / 0 errors; full solution tests 494/494; Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix 156/156 (39/39 per cell). The matrix covers pointer opening, named listbox/option state, ArrowUp/ArrowDown/Home/End/PageUp/PageDown/Enter/Space, navigation through a 100-item virtualized collection, Escape/focus return, outside-click, all 12 `Placement` values with measured popup side/alignment geometry, selection hydration/dismissal, WASM Light/Dark, forced-colors emulation, reduced-motion, RTL and a 320px no-page-overflow check.
+The implementation is locally verified on the current task tree:
 
-Review still requires native Windows Contrast Themes, spoken assistive-technology evidence, exact-head hosted CI and human design sign-off/pixel parity. The 12-placement browser matrix checks centered LTR geometry; viewport-edge collision/reflow and all-placements RTL geometry remain outside its claim. Browser-emulated forced-colors, real Light/Dark switching in the WASM showcase, outside-click dismissal, reduced-motion and 320px no-page-overflow have been exercised in the local four-cell matrix. Native OS/AT behavior must not be inferred from browser emulation or Chromium accessibility-tree inspection.
+- Focused HtmlRenderer semantics: **7/7**.
+- Full Release solution build: **0 warnings / 0 errors**.
+- Full solution tests: **494/494**.
+- DropdownSelect real-browser matrix: **156/156** (Chrome and Edge × WebAssembly and production-published InteractiveServer; 39 assertions per cell).
+- Shared root Menu Edge / production-published InteractiveServer regression after the Popover fix: **120/120** across three independent 40-assertion runs, including Escape close, `aria-expanded=false` and trigger focus return. This is a repeated single-cell regression check, not a four-cell Menu matrix.
+- Popover JavaScript bundle contract: **28 tests**; foundation compatibility: **5 tests**.
+- Post-Popover-fix NVDA 2026.3.2 rerun / Edge / production-published InteractiveServer: UI Automation observed trigger/filter/listbox/option and focus restoration; Speech Viewer captured no usable announcement text (0/4 required accessibility tokens), so spoken AT acceptance is **not passed**. The earlier 39/39 scripted run predates this Popover correction and is historical only.
+- Native Windows High Contrast White / headed Edge / production InteractiveServer: **38/38**, with `forced-colors: active`, `prefers-contrast: more` and visible 2px system-colored listbox outline. High Contrast Black: **37/38** because Edge reported `forced-colors: false` / `prefers-contrast: false` despite Windows API scheme readback. Both runs restored the original Windows state (flags=127, High Contrast White).
+
+Machine-readable reports and PNGs are retained under `docs/v3/quality/evidence/issue-463/`. The editable design source and implementation parity record are on Penpot Page 80, including the dedicated fourth evidence board.
+
+## Coverage boundaries
+
+- The 12 public `Placement` values are measured in centered LTR geometry. This does not certify every viewport-edge collision/reflow or all 12 positions in RTL.
+- The 320px assertion verifies no page-level horizontal overflow; it does not certify every internal shell/sidebar scrolling descendant as overflow-free.
+- NVDA speech was tested. Narrator and VoiceOver were not run in this Windows session; do not infer their spoken output from NVDA or DOM/ARIA evidence.
+- Keyboard interactions were dispatched through the real browser automation path, not a physical hardware keyboard.
+- Browser-emulated forced-colors remains a separate cell in the four-way component matrix. Only the dedicated `native-windows-high-contrast/black` and `/white` evidence is classified as native OS contrast coverage.
+- Hosted CI must be green on the final pushed commit before the PR is marked Ready for Review. No v2.x branch merge, stable package publication or deployment is part of this issue.

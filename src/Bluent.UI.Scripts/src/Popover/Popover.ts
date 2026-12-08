@@ -21,6 +21,10 @@ export class Popover {
     private readonly _managedTriggerAria = new Map<string, {
         trigger: Element; expanded: boolean; controls: boolean; persistentControls: boolean;
     }>();
+    // Blazor Server may reconcile a managed trigger's render-tree attributes
+    // after Popover has updated them. Keep one owner-scoped observer so live
+    // disclosure state survives both attribute writes and trigger replacement.
+    private _managedTriggerObserver: MutationObserver | null = null;
 
     // #418's opt-in flag is not yet declared in the #420 branch's public
     // PopoverSettings type. This private, read-only compatibility guard
@@ -57,18 +61,103 @@ export class Popover {
         if (controls && persistentControls)
             trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
         this._managedTriggerAria.set(settings.triggerId, { trigger, expanded, controls, persistentControls });
+        if (expanded)
+            this.ensureManagedTriggerObserver();
     }
-    private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
-        const entry = this._managedTriggerAria.get(settings.triggerId);
-        const trigger = this.getTrigger(settings) as HTMLElement | null;
-        if (!entry || !trigger)
+    private ensureManagedTriggerObserver(): void {
+        if (this._managedTriggerObserver || this._managedTriggerAria.size === 0 || !document.documentElement)
             return;
 
-        // Blazor Server may replace the trigger element while keeping the same
-        // component ID (for example during a render caused by focus or surface
-        // dismissal). The managed ARIA record must follow the current DOM node;
-        // otherwise Escape can hide the surface but leave aria-expanded=true on
-        // the replacement trigger because the previous reference is detached.
+        this._managedTriggerObserver = new MutationObserver(() => {
+            if (this._disposed)
+                return;
+
+            // The open-surface registry is authoritative. The CSS show class
+            // only covers the initial opening window before registry insertion.
+            this._managedTriggerAria.forEach((managed, triggerId) => {
+                if (!managed.expanded)
+                    return; // Never override author-supplied aria-expanded.
+
+                const trigger = document.getElementById(triggerId) as HTMLElement | null;
+                if (!trigger)
+                    return;
+
+                const surface = document.getElementById(triggerId + '_surface');
+                const visible = this._openSurfaces.some(open => open.triggerId === triggerId) ||
+                    (surface?.classList.contains('show') === true && !this._closingSurfaces.has(triggerId));
+                const expected = visible ? 'true' : 'false';
+
+                // Blazor can replace the element while preserving its id.
+                // Follow the current node before reconciling its live state.
+                if (managed.trigger !== trigger)
+                    managed.trigger = trigger;
+
+                if (trigger.getAttribute('aria-expanded') !== expected)
+                    trigger.setAttribute('aria-expanded', expected);
+
+                if (managed.controls) {
+                    const controlsId = triggerId + '_surface';
+                    if (visible || managed.persistentControls) {
+                        if (trigger.getAttribute('aria-controls') !== controlsId)
+                            trigger.setAttribute('aria-controls', controlsId);
+                    }
+                    else if (trigger.getAttribute('aria-controls') === controlsId) {
+                        trigger.removeAttribute('aria-controls');
+                    }
+                }
+            });
+        });
+
+        this._managedTriggerObserver.observe(document.documentElement, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['aria-expanded', 'aria-controls', 'id']
+        });
+    }
+    private cleanupManagedTriggerObserverIfIdle(): void {
+        let hasOwnedDisclosure = false;
+        this._managedTriggerAria.forEach(managed => {
+            if (managed.expanded)
+                hasOwnedDisclosure = true;
+        });
+        if (hasOwnedDisclosure || !this._managedTriggerObserver)
+            return;
+
+        this._managedTriggerObserver.disconnect();
+        this._managedTriggerObserver = null;
+    }
+    private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        if (!trigger)
+            return;
+
+        let entry = this._managedTriggerAria.get(settings.triggerId);
+        if (!entry) {
+            // A Blazor Server render can unbind the old trigger record while the
+            // same managed Button remains mounted. A later Escape/close ack can
+            // then arrive before setPopover has rebound the replacement node.
+            // Recover only component-owned disclosures; never take ownership of
+            // a consumer-authored aria-expanded/aria-controls pair.
+            const componentOwnsDisclosureState =
+                trigger.getAttribute('data-bui-managed-menu-trigger') === 'true';
+            const labelInfoTrigger = this.isLabelInfoTrigger(trigger);
+            const optInDisclosure = this.isOptInDisclosure(settings);
+            if (!componentOwnsDisclosureState && !labelInfoTrigger && !optInDisclosure)
+                return;
+
+            entry = {
+                trigger,
+                expanded: true,
+                controls: true,
+                persistentControls: true
+            };
+            this._managedTriggerAria.set(settings.triggerId, entry);
+            this.ensureManagedTriggerObserver();
+        }
+
+        // Always resolve the current node by stable trigger ID. InteractiveServer
+        // may replace it between the initial close and the async hide acknowledgement.
         if (entry.trigger !== trigger)
             entry.trigger = trigger;
 
@@ -210,6 +299,7 @@ export class Popover {
                 managed.trigger.removeAttribute('aria-controls');
             this._managedTriggerAria.delete(triggerId);
         }
+        this.cleanupManagedTriggerObserverIfIdle();
     }
 
     private installOutsideClick(settings: PopoverSettings): void {
@@ -386,6 +476,8 @@ export class Popover {
         this._closingSurfaces.clear();
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
         this._menuTypeahead.clear();
+        this._managedTriggerObserver?.disconnect();
+        this._managedTriggerObserver = null;
         // The library intentionally compiles TypeScript to ES5, so avoid
         // spreading Map iterators (which requires downlevelIteration).
         const geometryIds = new Set<string>();

@@ -1,6 +1,6 @@
 # Bluent v3 DropdownSelect — Issue #463 task Skill
 
-> **In progress · unreleased.** Use only for `v3/issue-463-dropdownselect`, targeting `bluent-v3`. The current 2.x reference remains authoritative for released consumers.
+> **In progress · locally verified · hosted CI gated · unreleased.** Use only for `v3/issue-463-dropdownselect`, targeting `bluent-v3`. The current 2.x reference remains authoritative for released consumers.
 
 ## Workflow gate — do not bypass
 
@@ -12,7 +12,7 @@ The maintainer issued a narrow one-issue exception for **DropdownSelect #463 onl
 - Design/API contract: `docs/v3/design/DROPDOWNSELECT-DESIGN-AND-API-CONTRACT.md`
 - Complete public API/callback/type/asset inventory: `docs/v3/design/DROPDOWNSELECT-API-ASSET-INVENTORY.md`
 - Migration ledger: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M49
-- Owned Penpot: Bluent v3 Design System, Page 80, `6b3b1721-c479-8045-8009-0f67fd8994bf`; editable anatomy/API, states/placement and accessibility/keyboard/RTL boards
+- Owned Penpot: Bluent v3 Design System, Page 80, `6b3b1721-c479-8045-8009-0f67fd8994bf`; four editable boards including implementation parity/native accessibility evidence (`b6acb7b9-393b-80c1-8009-106cf2aaad91`)
 - Source: `src/Bluent.UI/Components/DropdownSelectComponent/`
 - Wrapper: `src/Bluent.UI/Components/DropdownListComponent/`
 - Styles/resources: `src/Bluent.UI/Styles/Components/_dropdown-select.scss` and `DropdownSelectComponent/Resources/`
@@ -57,7 +57,7 @@ dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build
 ~~~
 
-The current browser matrix is Chrome/Edge × WebAssembly/production-published InteractiveServer, 156/156 assertions (39/39 per cell). It covers initial multi-value hydration, named listbox/option semantics, ArrowUp/ArrowDown, Home/End, PageUp/PageDown, Enter/Space, virtualization through 100 options, stable disclosure trigger, Escape/focus restoration, outside-click, RTL, 320px no-page-overflow, browser-emulated forced-colors, reduced-motion, real Light/Dark switching in the WASM demo Header, and all 12 public Placement values with actual popup geometry/alignment checks. The placement matrix is centered LTR; viewport-edge/reflow combinations and all-placements RTL geometry are not claimed. Native Windows Contrast Themes, spoken AT, hosted exact-head CI and human design sign-off/pixel parity remain explicit Review gates; do not infer them from browser emulation or Chromium AX.
+The current browser matrix is Chrome/Edge × WebAssembly/production-published InteractiveServer, 156/156 assertions (39/39 per cell). It covers initial multi-value hydration, named listbox/option semantics, keyboard navigation/virtualization, Escape/focus restoration, outside-click, RTL, 320px no-page-overflow, browser-emulated forced-colors, reduced-motion, Light/Dark switching in the WASM demo Header, and all 12 public Placement values with actual popup geometry/alignment checks. The placement matrix is centered LTR; viewport-edge/reflow combinations and all-placements RTL geometry are not claimed. Native High Contrast White passes 38/38; High Contrast Black is 37/38 because Edge did not expose native forced-colors. Current-head NVDA UI Automation observed the interaction/focus sequence, but Speech Viewer recorded no usable announcement text, so spoken AT acceptance is not passed. Hosted exact-head CI and design/pixel-parity acceptance remain gates.
 
 ## Branch/release isolation
 
@@ -67,3 +67,13 @@ All edits stay on `v3/issue-463-dropdownselect`; PR target is `bluent-v3`. Do no
 
 - `Button.FocusAsync()` is an internal focus handoff used by `DropdownSelect` after clearing or dismissing a value. Keep its native `ElementReferenceCapture` opt-in by the existing `data-bui-dropdown-select-trigger` unmatched attribute; do not capture every Button and do not insert an extra cascading wrapper around the Popover trigger.
 - Ordinary Buttons must retain their original render-tree shape (region sequence 13). Only the DropdownSelect trigger requests the element reference at sequence 13 and opens its content region at sequence 14.
+
+
+## 2026-12-08 implementation and accessibility verification
+
+- Popover's managed disclosure record follows the current trigger element and reconciles JS-owned `aria-expanded` / `aria-controls` after Blazor Server DOM replacement. Shared Button element capture is opt-in via the existing DropdownSelect trigger marker; never add a cascading wrapper around the Popover trigger.
+- DropdownSelect browser matrix: 156/156 (Chrome/Edge × Server/WASM). Shared root Menu Edge / production-published InteractiveServer regression after the Popover fix: 120/120 across three independent 40/40 runs; this is a repeated single-cell regression, not a four-cell Menu matrix. Popover JS bundle contract 28 tests; foundation compatibility 5 tests. Full Release solution: 0 warnings/errors, 494/494 tests.
+- Post-Popover-fix NVDA 2026.3.2 rerun on Edge / production InteractiveServer: UI Automation observed the named trigger, filter edit, listbox/options, active option and trigger focus after Escape; Speech Viewer captured no usable announcement text (0/4 required tokens), so spoken AT acceptance is **not passed**. An earlier pre-fix 39/39 scripted run is historical only. Temporary NVDA profile/process were removed and the user's config stayed unchanged.
+- Native Windows High Contrast White on headed Edge / production InteractiveServer: 38/38, including `forced-colors: active` and a visible 2px system-colored focus outline. High Contrast Black: 37/38; Windows API readback reported Black but Edge returned `forced-colors: false` / `prefers-contrast: false`, so native Black contrast is **not verified**. Both runs restored the original Windows state (flags=127, High Contrast White).
+- Native reports/screenshots live in `docs/v3/quality/evidence/issue-463/native-nvda/` and `native-windows-high-contrast/{black,white}/`. Editable implementation evidence is Penpot Page 80, board `b6acb7b9-393b-80c1-8009-106cf2aaad91`.
+- Coverage limits remain explicit: all 12 placements are tested in centered LTR geometry, not all viewport-edge collisions or every RTL placement; no Narrator/VoiceOver or physical-keyboard claim. Recheck exact-head hosted CI after every push.

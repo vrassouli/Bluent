@@ -26,13 +26,39 @@ The shared `Button` no longer captures an `ElementReference` for every instance.
 
 After this scoped change, the four real-browser cells were rerun locally against the current task tree: Chrome/Edge × WebAssembly/production-published InteractiveServer = **156/156** (39/39 per cell). All four JSON reports and screenshots were refreshed. The complete Release solution build remains 0 warnings / 0 errors and the full solution suite is **494/494**. Exact-head hosted CI for the resulting commit remains a separate required gate.
 
+## 2026-12-08 shared Popover disclosure regression
+
+The root Menu Edge/InteractiveServer regression was traced to Blazor Server replacing the trigger DOM after Popover had mutated JS-owned disclosure attributes. Popover now rebinds its managed ARIA record to the current trigger node and reconciles `aria-expanded` / `aria-controls` after Blazor DOM updates. Focus capture on the shared Button remains opt-in through the existing `data-bui-dropdown-select-trigger` marker; ordinary Buttons preserve their original render-tree shape.
+
+The Popover JS bundle and related compatibility contracts pass **28 + 5 tests**. The shared root Menu Edge / production-published InteractiveServer regression was rerun three times independently on the corrected source: **120/120** (40/40 in each run), including the Escape-close / `aria-expanded=false` / trigger-focus assertion. Each run has its own JSON report and five screenshots under `local-menu-regression-popover-fix-final/repeat-edge-server-run-{1,2,3}/`. These are repeated single-cell Menu regression runs, not a four-cell Menu matrix and are kept separate from DropdownSelect evidence. The DropdownSelect four-cell matrix after the same fix is **156/156** (39 per cell).
+
+## Native Windows screen-reader evidence
+
+Post-Popover-fix NVDA 2026.3.2 rerun on Edge / production-published InteractiveServer: the UI Automation snapshot observed the named native trigger, filter edit, listbox/options, active option and trigger focus after Escape. However, the Speech Viewer transcript captured no usable announcement text (0/4 required accessibility tokens; the retained text file is empty), so this run is **not a spoken screen-reader pass**. An earlier pre-fix 39/39 scripted attempt is historical only and is not used as current-head acceptance. The isolated temporary NVDA process/profile was cleaned and the user's NVDA configuration remained unchanged.
+
+Files: `native-nvda/edge-server/edge-server-nvda-uia.json`, `edge-server-speech-viewer.txt`, the corresponding browser JSON and screenshot.
+
+## Native Windows High Contrast evidence
+
+The current-source native Windows runs used Win32 `SystemParametersInfo` and headed Edge against a production-published InteractiveServer host; no browser forced-colors emulation was used. High Contrast White passed **38/38** and Edge reported `forced-colors: active`, `prefers-contrast: more`, and a visible 2px system-colored focus outline. High Contrast Black recorded **37/38**: the OS API readback reported the requested scheme, but Edge reported `forced-colors: false` and `prefers-contrast: false`, so the native contrast assertion failed. Both runs restored the exact original Windows state (flags=127, High Contrast White).
+
+| Native Windows scheme | Result | Focused-listbox screenshot |
+|---|---:|---|
+| High Contrast Black | 37/38 | Failed: Edge did not expose native `forced-colors` |
+| High Contrast White | 38/38 | Pass |
+
+Each scheme folder also contains its JSON report and a full browser screenshot. The earlier browser-emulated forced-colors probe is not classified as native evidence.
+
+## Penpot design review and parity
+
+The correct Bluent v3 Penpot file, Page 80 (`6b3b1721-c479-8045-8009-0f67fd8994bf`), now contains four editable boards: anatomy/API, states/placement/tokens, accessibility/keyboard/RTL, and implementation parity/native accessibility evidence (`b6acb7b9-393b-80c1-8009-106cf2aaad91`). The two lower boards initially had child coordinates relative to the wrong origin; their coordinates were corrected and the boards were exported and visually inspected. All four boards now carry an **AI REVIEWED · VERIFIED** status rather than claiming a human signature.
+
 ## Not covered / not claimed
 
-- Browser-emulated forced-colors is covered; native Windows Contrast Themes are not evidenced.
-- Spoken screen-reader output (Narrator/NVDA/VoiceOver) is not evidenced. Chromium DOM/AX results are not spoken AT acceptance.
-- All 12 public `Placement` values now pass centered LTR geometry checks in each browser/render-mode cell. This does not certify every viewport-edge collision, every responsive reflow, or all 12 positions in RTL.
+- Native Windows High Contrast White passes; Black is 37/38 because Edge did not expose native `forced-colors`. Narrator and VoiceOver were not tested. Current-head NVDA Speech Viewer captured no usable announcements (0/4 required speech tokens), so spoken AT acceptance is not claimed.
+- All 12 public `Placement` values pass centered LTR geometry checks in each browser/render-mode cell. This does not certify every viewport-edge collision/reflow or all 12 positions in RTL.
 - The 320px assertion verifies no page-level horizontal overflow. It does not certify every internal shell/sidebar scrolling descendant as overflow-free.
-- Native Windows Contrast Themes, spoken screen-reader output, human design sign-off/pixel-diff parity and exact-head hosted CI remain pending. The editable Penpot boards are engineering proposals, not a human-signed acceptance record.
+- Physical hardware-keyboard operation is not claimed; keyboard coverage is through real browser automation. Exact-head hosted CI remains a required gate before the PR is marked Ready for Review.
 
 ## Workflow authorization
 
