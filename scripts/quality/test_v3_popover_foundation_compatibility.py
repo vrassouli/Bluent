@@ -64,6 +64,13 @@ class FoundationInteropCompatibility(unittest.TestCase):
             "not-yet-integrated",
         )
 
+    def test_positioning_applies_offset_before_flip_and_both_axis_collision_shift(self):
+        start = self.ts.index("const middleware: Middleware[] = [")
+        end = self.ts.index("        ];", start) + len("        ];")
+        middleware = self.ts[start:end]
+        self.assertLess(middleware.index("offset(settings.offset)"), middleware.index("flip({ padding: settings.padding })"))
+        self.assertLess(middleware.index("flip({ padding: settings.padding })"), middleware.index("shift({ padding: settings.padding, crossAxis: true })"))
+
     def test_explicit_opt_in_preserves_collapsed_surface_idref_and_rebind_state(self):
         self.assertIn("persistentControls = this.isOptInDisclosure(settings)", self.ts)
         self.assertIn("if (controls && persistentControls)", self.ts)

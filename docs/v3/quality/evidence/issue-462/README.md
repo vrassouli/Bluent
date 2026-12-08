@@ -3,7 +3,7 @@
 Date: 2026-12-07
 Task branch: `v3/issue-462-menulist`
 Base: `bluent-v3`
-Status: local evidence refresh; exact-head hosted CI and broader acceptance remain separate gates.
+Status: local evidence refreshed; nested MenuItem viewport regression fixed and verified on Chrome WASM/InteractiveServer; exact-head hosted CI and broader acceptance remain separate gates.
 
 ## Design provenance
 
@@ -189,10 +189,44 @@ Environment: MacBook3 / macOS, Google Chrome 158, Blazor WebAssembly Debug host 
 | Escape from the open root menu | Menu closes and focus returns to the exact `Project commands` trigger |
 | Desktop 1200 × 757 and narrow 390 × 844 | Root menu remains inside the viewport; showcase section and trigger fit the 390px content width |
 
-**Open cross-component visual gap:** at 390 × 844 in LTR, opening the nested submenu positions its 128px surface at approximately x=276.6, so its right edge reaches x=404.6 (about 14.6 CSS px beyond the 390px viewport). The submenu trigger hardcodes `Placement.RightStart` in `MenuItem.razor`; generic Popover uses Floating UI `flip()` and `shift()`, but this narrow viewport case still overflows. MenuItem/submenu trigger placement is owned by #517 and collision placement by shared Popover; no out-of-scope change was made from #462. Do not count nested-submenu narrow-viewport visual parity as passed until the owner addresses this.
+**Historical cross-component visual finding (2026-12-07; resolved locally 2026-12-08):** the 390 × 844 LTR nested submenu had extended approximately 14.6 CSS px beyond the viewport. The shared Popover collision-positioning fix and dedicated Chrome WASM/InteractiveServer regression are recorded in [Nested MenuItem submenu viewport containment](#nested-menuitem-submenu-viewport-containment--2026-12-08). The new Windows Chrome/Edge × WASM/InteractiveServer matrix is still pending exact-head hosted CI; native OS/AT and pixel-diff evidence remain separate.
 
 This was a live manual browser smoke. No additional PNG/JSON artifact was persisted for this run. It is not native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or pixel-diff evidence.
 
 ## Release and compatibility boundary
 
 No `Dev`, `main`, stable/v2.x branch, released package, NuGet publication, deployment or stable consumer documentation is part of this task. The single direct `MenuList` API remains `ChildContent`; the v3-only keyboard compatibility change is that disabled menuitems stay in the navigation sequence but cannot activate. The existing 2.x skip-disabled behavior is unchanged.
+
+
+## Nested MenuItem submenu viewport containment — 2026-12-08
+
+The shared Popover positioning pipeline now applies the anchor `offset()` before collision detection and enables cross-axis `shift()`. That lets Floating UI evaluate the final submenu rectangle against both viewport axes, rather than calculating collision placement before the trigger gap is applied or shifting only on the primary axis.
+
+A dedicated probe exercises the real nested MenuItem fixture on `/components/menus` (and `/compatibility/menus-server` for InteractiveServer). It opens the parent and child through the rendered Blazor callbacks, measures the detached surface's actual `getBoundingClientRect()`, checks the copied `dir` context, and captures screenshots. This is a geometry/positioning contract; DOM `.click()` is used to activate Blazor callbacks, so the probe does not claim trusted pointer-input acceptance or assistive-technology certification.
+
+| Browser / renderer | Checks | Passed | Failed |
+| --- | ---: | ---: | ---: |
+| Google Chrome · Debug WebAssembly | 15 | 15 | 0 |
+| Google Chrome · Production InteractiveServer | 15 | 15 | 0 |
+| **Local total** | **30** | **30** | **0** |
+
+Each renderer covers 1200, 390 and 320 CSS px in LTR and RTL, submenu bounds inside the viewport (tolerance 1 CSS px), detached-surface direction, no JavaScript exceptions, no unexpected console errors and no unexpected network failures. At 390px LTR, the surface is now measured at x=237.40–383.40 (0px overflow); at 320px LTR, x=166.75–312.75 (0px overflow). At 390px RTL, x=236.36–382.36 (0px overflow); at 320px RTL, x=166.36–312.36 (0px overflow). All runs shut down their own host/browser processes successfully.
+
+Evidence is retained separately so the two renderers cannot overwrite each other's report:
+
+- `menuitem-submenu-viewport/wasm-chrome/menuitem-submenu-viewport.json` and six `submenu-{ltr,rtl}-{1200,390,320}.png` screenshots.
+- `menuitem-submenu-viewport/server-chrome/menuitem-submenu-viewport.json` and six corresponding screenshots.
+
+Reproduce locally on macOS with Chrome:
+
+```bash
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/menuitem-submenu-viewport/wasm-chrome' \
+  node scripts/quality/probe_v3_menuitem_submenu_viewport.mjs WASM chrome
+
+CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+BLUENT_V3_EVIDENCE_DIR='docs/v3/quality/evidence/issue-462/menuitem-submenu-viewport/server-chrome' \
+  node scripts/quality/probe_v3_menuitem_submenu_viewport.mjs SERVER chrome
+```
+
+The new probe is part of `.github/workflows/v3-menu-runtime-contract.yml` and runs in the existing Windows Chrome/Edge × WASM/InteractiveServer matrix; reports and screenshots are uploaded with the Menu evidence. Edge is not installed on this local MacBook3 host, so **Edge is not claimed locally**. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, and reviewer-approved pixel-diff parity remain separate evidence gates.
