@@ -65,5 +65,5 @@ All edits stay on `v3/issue-463-dropdownselect`; PR target is `bluent-v3`. Do no
 
 ## Internal focus-reference plumbing
 
-- `Button.FocusAsync()` is an internal focus handoff used by `DropdownSelect` after clearing or dismissing a value. Keep its native `ElementReferenceCapture` opt-in through the named cascading value `BluentButtonFocusReference`; only the DropdownSelect trigger Button should request it.
-- Ordinary Buttons must retain their original render-tree shape (region sequence 13). The opted-in DropdownSelect trigger captures element reference at sequence 13 and opens its content region at sequence 14. Do not make the capture global, as shared Button rendering is also used by Menu and other components.
+- `Button.FocusAsync()` is an internal focus handoff used by `DropdownSelect` after clearing or dismissing a value. Keep its native `ElementReferenceCapture` opt-in by the existing `data-bui-dropdown-select-trigger` unmatched attribute; do not capture every Button and do not insert an extra cascading wrapper around the Popover trigger.
+- Ordinary Buttons must retain their original render-tree shape (region sequence 13). Only the DropdownSelect trigger requests the element reference at sequence 13 and opens its content region at sequence 14.

@@ -22,15 +22,13 @@
 
             @* Keep one stable Button instance as the registered Popover trigger.
                Only its presentation changes when selection moves between 0/1/many values. *@
-            <CascadingValue Name="BluentButtonFocusReference" Value="true" IsFixed="true">
-                <Button @ref="_triggerButton"
-                        Text="@(_options.Count <= 1 ? GetTriggerText() : null)"
-                        Icon="@FluentIcons.ChevronDown"
-                        Appearance="ButtonAppearance.Transparent"
-                        Size="@(_options.Count > 1 ? ButtonSize.Small : ButtonSize.Medium)"
-                        Class="@(_options.Count > 1 ? "dropdown-trigger icon-only" : "select dropdown-trigger")"
-                        AdditionalAttributes="GetTriggerAdditionalAttributes()" />
-            </CascadingValue>
+            <Button @ref="_triggerButton"
+                    Text="@(_options.Count <= 1 ? GetTriggerText() : null)"
+                    Icon="@FluentIcons.ChevronDown"
+                    Appearance="ButtonAppearance.Transparent"
+                    Size="@(_options.Count > 1 ? ButtonSize.Small : ButtonSize.Medium)"
+                    Class="@(_options.Count > 1 ? "dropdown-trigger icon-only" : "select dropdown-trigger")"
+                    AdditionalAttributes="GetTriggerAdditionalAttributes()" />
 
             @if (_options.Count == 1 && CanClear)
             {

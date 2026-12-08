@@ -1,6 +1,6 @@
 # Issue #463 — DropdownSelect browser evidence
 
-## Current checkpoint (2026-12-07)
+## Current checkpoint (2026-12-08)
 
 The shared `/components/dropdown-selects` showcase was exercised in all four installed-browser/render-mode combinations. Each run used a fresh isolated browser profile; InteractiveServer ran from a production-published host. The isolated browser profile and owned host process were cleaned after every run.
 
@@ -19,6 +19,12 @@ Coverage includes native disclosure triggers and no nested interactive controls;
 The WebAssembly cells additionally use the real demo Header Dark theme Switch to change the document theme and verify the DropdownSelect computed background/foreground colors, then restore Light. The InteractiveServer compatibility fixture intentionally has no shared Header, so that one Header-specific assertion is not run in Server. Each cell has the same 39 assertions because the WASM-only theme check is balanced by the Server-only first-interactive-render check.
 
 The initial disclosure probe uses a bounded, reported native-button recovery only when the CDP pointer hit-test confirms that the intended point is over the actual trigger but pointer activation does not complete; the JSON report records `activationMode` and `pointerDiagnostic`. The passing Edge/Server run activated through the CDP pointer path (`pointerDiagnostic=false`).
+
+## 2026-12-08 focus-reference regression follow-up
+
+The shared `Button` no longer captures an `ElementReference` for every instance. Focus capture is opt-in only when the existing `data-bui-dropdown-select-trigger` unmatched attribute is present on the `DropdownSelect` trigger. Ordinary Buttons, including Menu triggers, retain the original render-tree region shape. A temporary cascading wrapper around the Popover trigger was rejected because it disconnected the disclosure state; the final implementation uses the existing trigger marker directly and keeps the Popover trigger as a direct child.
+
+After this scoped change, the four real-browser cells were rerun locally against the current task tree: Chrome/Edge × WebAssembly/production-published InteractiveServer = **156/156** (39/39 per cell). All four JSON reports and screenshots were refreshed. The complete Release solution build remains 0 warnings / 0 errors and the full solution suite is **494/494**. Exact-head hosted CI for the resulting commit remains a separate required gate.
 
 ## Not covered / not claimed
 
