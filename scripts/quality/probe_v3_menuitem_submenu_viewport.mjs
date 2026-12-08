@@ -121,7 +121,7 @@ try {
   await poll(async () => { if (app.exitCode !== null) throw new Error(app.tail); return (await fetch(url).catch(() => null))?.ok === true; }, 'Menus demo host');
   const profile = join(work, 'browser');
   browser = launch(browserPath, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-extensions', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--remote-allow-origins=*', '--user-data-dir=' + profile, 'about:blank']);
-  const debugPort = Number(await poll(() => { const file = join(profile, 'DevToolsActivePort'); if (browser.exitCode !== null) throw new Error(browser.tail); return existsSync(file) ? readFileSync(file, 'utf8').trim().split(/\r?\n/)[0] : null; }, 'Chrome DevTools port', 25000));
+  const debugPort = Number(await poll(() => { const file = join(profile, 'DevToolsActivePort'); if (existsSync(file)) return readFileSync(file, 'utf8').trim().split(/\r?\n/)[0]; if (browser.exitCode !== null) throw new Error(browser.tail); return null; }, 'Chrome DevTools port', 25000));
   const targets = await (await fetch('http://127.0.0.1:' + debugPort + '/json/list')).json(); const tab = targets.find(x => x.type === 'page' && x.webSocketDebuggerUrl); if (!tab) throw new Error('No Chrome page target');
   cdp = new CDP(tab.webSocketDebuggerUrl); await cdp.open();
   await cdp.send('Page.enable'); await cdp.send('Runtime.enable'); await cdp.send('Log.enable'); await cdp.send('Network.enable');
@@ -163,6 +163,9 @@ try {
   const json = JSON.stringify(report, null, 2); writeFileSync(join(output, 'menuitem-submenu-viewport.json'), json);
   if (evidenceDir) writeFileSync(join(evidenceDir, 'menuitem-submenu-viewport.json'), json);
   console.log(JSON.stringify({ summary: report.summary, failed: checks.filter(x => !x.pass), error: report.error, appTail: report.appTail, cleanup: { browserStopped, appStopped }, evidenceDir }, null, 2));
-  if (!report.error && report.summary.failed === 0 && browserStopped && appStopped) rmSync(work, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); else console.warn('Failing evidence retained at ' + work);
+  if (!report.error && report.summary.failed === 0 && browserStopped && appStopped) {
+    try { rmSync(work, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); }
+    catch (error) { console.warn('Probe passed; temporary browser files remain for deferred cleanup: ' + work + ' (' + error.code + ')'); }
+  } else console.warn('Failing evidence retained at ' + work);
 }
-if (report.error || report.summary.failed > 0) process.exitCode = 1;
+if (report.error || report.summary.failed > 0) process.exitCode = 1; else process.exitCode = 0;

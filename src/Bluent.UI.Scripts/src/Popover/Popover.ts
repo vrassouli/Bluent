@@ -35,6 +35,11 @@ export class Popover {
     // updated its live disclosure state. Observe only owned aria-expanded
     // changes and Blazor child replacement while managed disclosures exist.
     private _managedTriggerAriaObserver: MutationObserver | null = null;
+    private _lastPointerMoveTarget: EventTarget | null = null;
+    private readonly _documentPointerMove = (event: PointerEvent): void => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen')
+            this._lastPointerMoveTarget = event.target;
+    };
 
     private syncManagedTriggerAriaObserver(): void {
         let hasManagedDisclosure = false;
@@ -251,6 +256,10 @@ export class Popover {
 
     constructor(dotNetRef: any) {
         this._dotNetRef = dotNetRef;
+        // A scroll can move a hover-triggered submenu underneath a stationary
+        // pointer and synthesize mouseenter. Track real pointer movement so
+        // keyboard scrolling does not accidentally open hover submenus.
+        document.addEventListener('pointermove', this._documentPointerMove, true);
     }
 
     setPopover(settings: PopoverSettings) {
@@ -274,6 +283,12 @@ export class Popover {
                         // a menu after its command has already closed it.
                         if (trigger.getAttribute('aria-haspopup') === 'menu' && event.type === 'click')
                             return;
+                        if (triggerEvent === 'mouseenter') {
+                            const pointerTarget = this._lastPointerMoveTarget;
+                            if (!(pointerTarget instanceof Node) ||
+                                (pointerTarget !== trigger && !trigger.contains(pointerTarget)))
+                                return;
+                        }
                         this.cancelTooltipHide(settings.triggerId);
                         const surface = <HTMLElement>this.getSurface(settings);
                         if (surface) {
@@ -487,6 +502,8 @@ export class Popover {
         if (this._disposed)
             return;
         this._disposed = true;
+        document.removeEventListener('pointermove', this._documentPointerMove, true);
+        this._lastPointerMoveTarget = null;
         for (const id of Array.from(this._triggerHandlers.keys()))
             this.unbindTrigger(id);
         for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
@@ -906,6 +923,12 @@ export class Popover {
         const target = surface ?? (this.getSurface(settings) as HTMLElement | null);
         const trigger = this.getTrigger(settings) as HTMLElement | null;
         if (!target || !trigger)
+            return;
+
+        // Menu portals own direction through the scoped menu-context observer.
+        // Do not let the general Popover observer remove/overwrite that dir
+        // attribute; both observers watch documentElement subtree mutations.
+        if (target.querySelector('[role="menu"]'))
             return;
 
         const direction = window.getComputedStyle(trigger).direction;

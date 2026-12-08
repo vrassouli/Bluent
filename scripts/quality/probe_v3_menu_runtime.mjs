@@ -16,6 +16,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const mode = (process.argv[2] || process.env.BLUENT_V3_RENDER_MODE || 'WASM').toUpperCase();
 const engine = (process.argv[3] || process.env.BLUENT_V3_BROWSER_NAME || 'chrome').toLowerCase();
+const nativeForcedColors = process.env.BLUENT_NATIVE_FORCED_COLORS === '1';
 if (!['WASM', 'SERVER'].includes(mode)) throw new Error('Usage: probe_v3_menu_runtime.mjs [WASM|Server] [chrome|edge]');
 if (!['chrome', 'edge'].includes(engine)) throw new Error('Browser must be chrome or edge');
 const browserPath = engine === 'chrome'
@@ -433,18 +434,21 @@ try {
   const dark = await waitState(visible, 'dark theme open');
   const darkStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),m=s?.querySelector('[role="menu"]');const c=getComputedStyle(s);return {background:c.backgroundColor,color:c.color,border:c.borderTopColor,shadow:c.boxShadow,theme:document.documentElement.getAttribute('data-bui-theme'),menuName:m?.getAttribute('aria-label')};})()`);
   check('dark theme keeps the root surface visible and named', dark.visible && darkStyle.theme === 'dark' && darkStyle.menuName === 'File commands', darkStyle);
-  check('light and dark root surface computed styles are distinct', lightStyle.background !== darkStyle.background || lightStyle.color !== darkStyle.color || lightStyle.border !== darkStyle.border, { light:lightStyle, dark:darkStyle });
+  if (nativeForcedColors)
+    check('native High Contrast system palette overrides application light/dark colors', lightStyle.background === darkStyle.background && lightStyle.color === darkStyle.color, { light:lightStyle, dark:darkStyle });
+  else
+    check('light and dark root surface computed styles are distinct', lightStyle.background !== darkStyle.background || lightStyle.color !== darkStyle.color || lightStyle.border !== darkStyle.border, { light:lightStyle, dark:darkStyle });
   await cdp.screenshot('menu-dark-open.png');
   await cdp.key('Escape','Escape',27); await waitState(hidden,'close Dark menu');
 
-  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]});
+  if (!nativeForcedColors) await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]});
   await cdp.click(triggerSel);
   const forced = await waitState(visible, 'forced-colors root open');
   const forcedStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),c=getComputedStyle(s),b=getComputedStyle(t);return {media:matchMedia('(forced-colors: active)').matches,background:c.backgroundColor,color:c.color,border:c.borderTopColor,outline:b.outlineColor,forcedColorAdjust:c.forcedColorAdjust,menuCount:s?.querySelectorAll('[role="menu"]').length};})()`);
   check('browser forced-colors emulation preserves a visible single semantic Menu surface', forced.visible && forcedStyle.media && forcedStyle.menuCount === 1, forcedStyle);
   await cdp.screenshot('menu-forced-colors-open.png');
   await cdp.key('Escape','Escape',27); await waitState(hidden,'close forced-colors menu');
-  await cdp.send('Emulation.setEmulatedMedia',{features:[]});
+  if (!nativeForcedColors) await cdp.send('Emulation.setEmulatedMedia',{features:[]});
 
   // Keep the browser-level accessibility tree distinct from native screen-reader evidence.
   await cdp.click(triggerSel);
@@ -452,6 +456,7 @@ try {
   check('open Menu retains one named semantic menu and managed trigger disclosure', ax.trigger.role === 'button' && ax.trigger.hasPopup === 'menu' && ax.trigger.expanded === 'true' && ax.surfaceCount === 1 && ax.menuRole === 'menu' && ax.menuLabel === 'File commands', ax);
   await cdp.key('Escape','Escape',27); await waitState(hidden,'final close');
 
+  report.nativeForcedColors = nativeForcedColors;
   report.hostUrl = hostUrl;
   report.url = url;
   report.runtimeExceptions = cdp.exceptions;

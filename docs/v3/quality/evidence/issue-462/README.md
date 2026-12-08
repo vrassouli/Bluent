@@ -1,9 +1,66 @@
 # MenuList #462 — local implementation evidence
 
-Date: 2026-12-07
-Task branch: `v3/issue-462-menulist`
-Base: `bluent-v3`
-Status: local evidence refreshed; nested MenuItem viewport regression fixed and verified on Chrome WASM/InteractiveServer; exact-head hosted CI and broader acceptance remain separate gates.
+Date: 2026-12-08
+Task branch: `v3/issue-462-menulist-rebased`
+Base: `bluent-v3` at `4ab6b03347a36cff769e13fb2e6305a8dce02e4b`
+Status: local implementation and verification are green. Exact-head hosted CI, independent review, spoken screen-reader acceptance and merge remain open.
+
+## Latest verification (2026-12-08)
+
+This is the authoritative current checkpoint. Dated sections below are historical snapshots and are superseded wherever their status or counts differ.
+
+### Source and build
+
+- The 19-commit MenuList branch was replayed onto the current `bluent-v3` head. Popover's upstream general direction handling and MenuList's scoped direction/language ownership were reconciled; menu portals are excluded from the general direction observer.
+- Hover-triggered submenus now require real pointer movement, preventing a stationary pointer from opening a submenu while keyboard navigation scrolls the menu.
+- `MenuItem` awaits `Popover.CloseAsync`, flushes the close render with `InvokeAsync(StateHasChanged)`, then invokes the consumer callback. This avoids the WebAssembly callback/rerender race.
+- Release solution build: **0 warnings / 0 errors**. Full Release test suite: **498/498**. Focused Menu renderer: **5/5**; focused MenuList renderer: **4/4**.
+- Popover JS bundle contract/tests: **30/30**; Popover foundation compatibility: **8/8**. Docs contract: **0 findings**; Skill contract: **7 files / 0 errors**; Markdown links: **336 files**; public API inventory check passes; `git diff --check` passes.
+- Migration ledger: MenuList #462 owns **M50**; DropdownSelect #463 owns M49; Drawer #460 owns M48.
+
+[Machine-readable verification matrix](browser-matrix.json) records browser versions, all four renderer/browser combinations, consumer and viewport evidence, native High Contrast palette, and final local test totals.
+
+### Browser runtime matrix
+
+The Button-managed MenuList dropdown fixture was run against the published Production host using real CDP pointer and keyboard input. Each cell passed all 76 assertions:
+
+| Browser | InteractiveServer | InteractiveWebAssembly |
+| --- | ---: | ---: |
+| Chrome | 76/76 | 76/76 |
+| Edge | 76/76 | 76/76 |
+| **Total** | **152/152** | **152/152** |
+
+**Overall: 304/304.** This covers disclosure state, exactly-once leaf activation, close/focus return, disabled-item focus without activation, Arrow/Home/End navigation, nested submenu entry/return, LTR/RTL key behavior, Persian typeahead, Unicode normalization, repeat-character cycling, dynamic child updates and the hover/keyboard-scroll interaction.
+
+### Real component consumers
+
+The independent consumer fixture covers Menu, Toolbar, TabList Overflow, DockContainer and DrawingCanvas in all four browser/renderer combinations:
+
+| Browser / renderer | Passed | Failed |
+| --- | ---: | ---: |
+| Chrome / WebAssembly | 24 | 0 |
+| Chrome / InteractiveServer | 24 | 0 |
+| Edge / WebAssembly | 24 | 0 |
+| Edge / InteractiveServer | 24 | 0 |
+| **Total** | **96** | **0** |
+
+Detailed reports and PNG captures are under [consumers](consumers/).
+
+### Nested submenu viewport regression
+
+The viewport geometry probe passed **15/15 in each of Chrome/Edge × WebAssembly/InteractiveServer** (60/60 total). At 320px, 390px and 1200px, in LTR and RTL, both `overflowLeft` and `overflowRight` are **0px**. Per-cell reports and captures are under [submenu-viewport](submenu-viewport/). This closes the earlier 390px LTR right-edge overflow noted in the 2026-12-07 checkpoint.
+
+### Forced colors and native Windows High Contrast
+
+- Native Windows **High Contrast White** was enabled through the Win32 High Contrast API during the Edge headless Production InteractiveServer run. `matchMedia('(forced-colors: active)')` was true, `forced-color-adjust` remained `auto`, one semantic Menu surface remained visible, and the native palette overrode both app themes.
+- The computed surface background `rgb(255, 250, 239)` and text `rgb(61, 61, 61)` matched the actual Win32 `Window` (`#FFFAEF`) and `WindowText` (`#3D3D3D`) colors. The focus outline `rgb(32, 32, 32)` matched the system `ButtonText` color. The earlier cream/brown screenshot was therefore the OS High Contrast palette, not leaked Bluent brand colors.
+- Native Windows High Contrast Menu runtime: **40/40**, with no runtime exceptions or console errors. A separate browser-emulated forced-colors Chrome/WebAssembly run also passed **40/40**.
+- The exact prior Windows setting was restored after the native test: flags `126`, High Contrast disabled, scheme `High Contrast White`.
+- Native screenshot and JSON: [native-high-contrast/server-edge](native-high-contrast/server-edge/); emulated forced-colors evidence: [integration-menu](integration-menu/).
+
+### Remaining acceptance boundaries
+
+Narrator/NVDA/VoiceOver spoken output has **not** been independently tested. No independent third-party designer sign-off or pixel-diff certification is claimed. Hosted exact-head CI, independent PR review and merge into `bluent-v3` remain pending; keep Issue #462 and Project #5 In progress until those gates are accepted.
 
 ## Design provenance
 
@@ -13,7 +70,7 @@ Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9
 - Visual states/composition: `6b3b1721-c479-8045-8009-0f083fe9f268`
 - Keyboard/accessibility/RTL: `6b3b1721-c479-8045-8009-0f085ae34f89`
 
-This records task-level delegated design acceptance, not independent third-party human designer sign-off, pixel-diff certification, native Windows contrast validation, or spoken assistive-technology acceptance.
+This records task-level delegated design acceptance, not independent third-party human designer sign-off or pixel-diff certification. Native Windows High Contrast and spoken assistive-technology acceptance are tracked separately in Latest verification.
 
 Post-implementation Penpot visual audit (2026-12-07) re-exported all three boards. The visual-states board was reflowed so the group note and theme review text remain inside their intended cards; the anatomy board review note was consolidated to remove overlapping duplicate footers; the keyboard board status footer was moved clear of the RTL panel. A geometry audit found no text extending outside its board. This corrects design-board layout only; it is not a runtime pixel-diff baseline or additional independent sign-off.
 
@@ -36,7 +93,7 @@ CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
 
 The checks include the managed Button disclosure relationship, the single named `role="menu"` surface, nine stable direct menuitems plus a Blazor-controlled dynamic item, detached-surface Persian `lang` propagation, disabled-item focus and Enter/Space non-activation, ArrowUp/ArrowDown wrapping, Home/End, Latin typeahead, Persian Arabic Yeh/Kaf equivalence under `fa`, NFC-equivalent labels, exactly-once leaf activation, nested submenu entry/return, LTR/RTL submenu key mirroring, focus-visible ring computed styles for default theme, dark theme and browser-emulated forced-colors (including emulation restoration), repeat-character typeahead cycling, 700ms timeout reset, multi-character prefix matching, and dynamic Blazor child insert/reorder/remove with keyboard order revalidation. The full per-assertion report is [chrome-runtime.json](chrome-runtime.json).
 
-**Evidence scope:** this original 76-check fixture is the Button-managed dropdown regression suite. It verifies live child add/reorder/remove and typeahead repeat/timeout behavior in both renderers. Independent consumer coverage is recorded below. Edge is not installed on the MacBook3 host; the hosted Chrome/Edge matrix is the Edge gate. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and visual pixel-diff parity are not claimed.
+**Evidence scope:** this original 76-check fixture is the Button-managed dropdown regression suite. It verifies live child add/reorder/remove and typeahead repeat/timeout behavior in both renderers. Independent consumer coverage is recorded below. This 2026-12-07 snapshot was captured on MacBook3 and is historical. The Windows Chrome/Edge matrix and native High Contrast are covered in Latest verification. Spoken Narrator/NVDA/VoiceOver and visual pixel-diff parity remain unclaimed.
 
 ## Managed trigger disclosure ownership
 

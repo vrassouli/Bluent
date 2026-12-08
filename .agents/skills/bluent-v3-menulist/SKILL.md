@@ -1,6 +1,6 @@
 # Bluent v3 MenuList — implementation Skill (#462)
 
-> Task-branch guidance only. The component is unreleased and its public consumer authority remains the existing 2.x reference until a v3 release. Work only on `v3/issue-462-menulist` targeting `bluent-v3`.
+> Task-branch guidance only. The component is unreleased and its public consumer authority remains the existing 2.x reference until a v3 release. Work only on `v3/issue-462-menulist-rebased` targeting `bluent-v3` for the rebased closeout; do not modify `main`, `dev` or the 2.x release branches.
 
 ## Sources of truth
 
@@ -8,7 +8,7 @@
 - Canonical component reference: `docs/v3/components/menu-list.md`
 - Design/API decisions and source inventory: `docs/v3/design/MENULIST-DESIGN-AND-API-CONTRACT.md`
 - Menu family ownership: `docs/v3/design/MENU-FAMILY-INTEGRATION-CONTRACT.md`
-- Migration record: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M49
+- Migration record: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M50
 - Evidence ledger: `docs/v3/quality/evidence/issue-462/README.md`
 - Owned Penpot file: Bluent v3 Design System `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 15 `07c521b9-e441-80bd-8008-c4d95657c458`; accepted boards `6b3b1721-c479-8045-8009-0f0804fbaed7`, `6b3b1721-c479-8045-8009-0f083fe9f268`, `6b3b1721-c479-8045-8009-0f085ae34f89`.
 

@@ -104,7 +104,12 @@ public partial class MenuItem
         // can synchronously rerender the menu content; closing first keeps the popover owner
         // and its JS interop reference alive for the close request.
         if (Popover != null)
+        {
             await Popover.CloseAsync();
+            // KeepSurface hides through JS without a component-tree removal.
+            // Flush that close render before the consumer can rerender its menu.
+            await InvokeAsync(StateHasChanged);
+        }
 
         await OnClick.InvokeAsync();
     }
