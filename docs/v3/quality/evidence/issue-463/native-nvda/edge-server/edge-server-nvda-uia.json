@@ -1,352 +1,393 @@
-﻿{
-    "browserProcessId":  85984,
-    "browserWindowTitle":  "127.0.0.1:61754/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
-    "triggerName":  "Select departments",
-    "triggerControlType":  "ControlType.Button",
-    "invocation":  "Native Enter",
-    "nvdaProcessId":  71276,
-    "nvdaVersion":  "2026.3.2",
-    "speechViewerProcessId":  71276,
-    "speechViewerWindow":  "NVDA Speech Viewer",
-    "before":  "",
-    "afterFocus":  "",
-    "afterOpen":  "",
-    "afterArrowDown":  "",
-    "afterEscape":  "",
-    "triggerFocus":  {
-                         "Name":  "Select departments",
-                         "ControlType":  "ControlType.Button",
-                         "ClassName":  "bui-button icon transparent small dropdown-trigger icon-only",
-                         "AutomationId":  "f35225a60",
-                         "ProcessId":  85984,
-                         "HasKeyboardFocus":  true
-                     },
-    "focusAfterOpen":  {
-                           "Name":  "Filter options",
-                           "ControlType":  "ControlType.Edit",
-                           "ClassName":  "",
-                           "AutomationId":  "_filter",
-                           "ProcessId":  85984,
-                           "HasKeyboardFocus":  true
-                       },
-    "focusAfterArrow":  {
-                            "Name":  "Name 0",
-                            "ControlType":  "ControlType.ListItem",
-                            "ClassName":  "listitem selected ",
-                            "AutomationId":  "f6b67cd65_listbox_option_0",
-                            "ProcessId":  85984,
-                            "HasKeyboardFocus":  true
-                        },
-    "focusAfterEscape":  {
-                             "Name":  "Select departments",
-                             "ControlType":  "ControlType.Button",
-                             "ClassName":  "bui-button icon transparent small dropdown-trigger icon-only",
-                             "AutomationId":  "f35225a60",
-                             "ProcessId":  85984,
-                             "HasKeyboardFocus":  true
-                         },
-    "nodesAfterOpen":  [
-                           {
-                               "Name":  "Address and search bar",
-                               "Type":  "ControlType.Edit",
-                               "ClassName":  "OmniboxViewViews",
-                               "AutomationId":  "view_1017",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Filter options",
-                               "Type":  "ControlType.Edit",
-                               "ClassName":  "",
-                               "AutomationId":  "_filter",
-                               "HasKeyboardFocus":  true,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Options",
-                               "Type":  "ControlType.List",
-                               "ClassName":  "flex-fill overflow-auto bui-dropdown-list-viewport",
-                               "AutomationId":  "f6b67cd65_listbox",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 0",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem selected ",
-                               "AutomationId":  "f6b67cd65_listbox_option_0",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 1",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem selected ",
-                               "AutomationId":  "f6b67cd65_listbox_option_1",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 2",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_2",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 3",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_3",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 4",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_4",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 5",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_5",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 6",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_6",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "Name 7",
-                               "Type":  "ControlType.ListItem",
-                               "ClassName":  "listitem ",
-                               "AutomationId":  "f6b67cd65_listbox_option_7",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           },
-                           {
-                               "Name":  "",
-                               "Type":  "ControlType.Edit",
-                               "ClassName":  "Textfield",
-                               "AutomationId":  "",
-                               "HasKeyboardFocus":  false,
-                               "ProcessId":  85984
-                           }
-                       ],
-    "nodesAfterArrow":  [
-                            {
-                                "Name":  "Address and search bar",
-                                "Type":  "ControlType.Edit",
-                                "ClassName":  "OmniboxViewViews",
-                                "AutomationId":  "view_1017",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Filter options",
-                                "Type":  "ControlType.Edit",
-                                "ClassName":  "",
-                                "AutomationId":  "_filter",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Options",
-                                "Type":  "ControlType.List",
-                                "ClassName":  "flex-fill overflow-auto bui-dropdown-list-viewport",
-                                "AutomationId":  "f6b67cd65_listbox",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 0",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem selected ",
-                                "AutomationId":  "f6b67cd65_listbox_option_0",
-                                "HasKeyboardFocus":  true,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 1",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem selected ",
-                                "AutomationId":  "f6b67cd65_listbox_option_1",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 2",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_2",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 3",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_3",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 4",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_4",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 5",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_5",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 6",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_6",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "Name 7",
-                                "Type":  "ControlType.ListItem",
-                                "ClassName":  "listitem ",
-                                "AutomationId":  "f6b67cd65_listbox_option_7",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            },
-                            {
-                                "Name":  "",
-                                "Type":  "ControlType.Edit",
-                                "ClassName":  "Textfield",
-                                "AutomationId":  "",
-                                "HasKeyboardFocus":  false,
-                                "ProcessId":  85984
-                            }
-                        ],
-    "focusAfterFirstEscape":  {
-                                  "Name":  "Name 0",
-                                  "ControlType":  "ControlType.ListItem",
-                                  "ClassName":  "listitem selected ",
-                                  "AutomationId":  "f6b67cd65_listbox_option_0",
-                                  "ProcessId":  85984,
-                                  "HasKeyboardFocus":  true
-                              },
-    "escapeAfterFirst":  "",
-    "focusAnnouncement":  "",
-    "openAnnouncement":  "",
-    "arrowAnnouncement":  "",
-    "escapeAnnouncement":  "",
-    "matchedTokens":  [
-
-                      ],
-    "buttonNames":  [
-                        {
-                            "Name":  "Minimize",
-                            "Class":  "EdgeWindowsCaptionButton",
-                            "Id":  "view_2"
-                        },
-                        {
-                            "Name":  "Maximize",
-                            "Class":  "EdgeWindowsCaptionButton",
-                            "Id":  "view_3"
-                        },
-                        {
-                            "Name":  "Close",
-                            "Class":  "EdgeWindowsCaptionButton",
-                            "Id":  "view_7"
-                        },
-                        {
-                            "Name":  "Back",
-                            "Class":  "BackForwardButton",
-                            "Id":  "view_1001"
-                        },
-                        {
-                            "Name":  "Refresh",
-                            "Class":  "ReloadButton",
-                            "Id":  "view_1003"
-                        },
-                        {
-                            "Name":  "View site information",
-                            "Class":  "LocationIconView",
-                            "Id":  "view_1015"
-                        },
-                        {
-                            "Name":  "Add this page to favorites (Ctrl+D)",
-                            "Class":  "StarView",
-                            "Id":  "view_1006"
-                        },
-                        {
-                            "Name":  "Favorites",
-                            "Class":  "HubToggleToolbarButton",
-                            "Id":  "view_1007"
-                        },
-                        {
-                            "Name":  "Sign in, Personal Profile",
-                            "Class":  "EdgeAvatarToolbarButton",
-                            "Id":  "view_1009"
-                        },
-                        {
-                            "Name":  "Settings and more (Alt+F)",
-                            "Class":  "BrowserAppMenuButton",
-                            "Id":  "view_1011"
-                        },
-                        {
-                            "Name":  "Chat",
-                            "Class":  "EdgeCopilotToolbarLabelButton",
-                            "Id":  "view_1079"
-                        },
-                        {
-                            "Name":  "Copilot menu",
-                            "Class":  "EdgeCopilotDropdownMenuButton",
-                            "Id":  "view_1096"
-                        },
-                        {
-                            "Name":  "Close",
-                            "Class":  "ImageButton",
-                            "Id":  ""
-                        },
-                        {
-                            "Name":  "Select a department",
-                            "Class":  "bui-button transparent select dropdown-trigger",
-                            "Id":  "f3a36853e"
-                        },
-                        {
-                            "Name":  "Clear selected value: Name 1",
-                            "Class":  "bui-button icon transparent small dropdown-clear",
-                            "Id":  "f3749a00"
-                        },
-                        {
-                            "Name":  "Dismiss Name 0",
-                            "Class":  "bui-tag ",
-                            "Id":  "f3c829c6d"
-                        },
-                        {
-                            "Name":  "Dismiss Name 1",
-                            "Class":  "bui-tag ",
-                            "Id":  "f60a35044"
-                        },
-                        {
-                            "Name":  "Select departments",
-                            "Class":  "bui-button icon transparent small dropdown-trigger icon-only",
-                            "Id":  "f35225a60"
-                        }
-                    ]
+{
+  "browserProcessId": 77068,
+  "browserWindowTitle": "127.0.0.1:57650/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
+  "triggerName": "Select departments",
+  "triggerControlType": "ControlType.Button",
+  "invocation": "Native Enter",
+  "nvdaProcessId": 44668,
+  "nvdaVersion": "2026.3.2",
+  "speechViewerProcessId": 44668,
+  "speechViewerWindow": "NVDA Speech Viewer",
+  "speechCaptureSource": "NVDA debug speech.speech.speak events",
+  "speechViewerText": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  collapsed  opens list  \r",
+  "speechAnnouncements": [
+    "Speaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'about:blank - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', 'region', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'App bar', 'navigation landmark', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'Address and search bar', 'search landmark', 'collapsed', 'Search or enter web address', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']",
+    "Speaking [LangChangeCommand ('en_US'), '7650/compatibility/dropdown-selects-server selected']",
+    "Speaking [LangChangeCommand ('en_US'), 'Loading complete']",
+    "Speaking [LangChangeCommand ('en_US'), 'main landmark', 'Select departments', 'menu button', 'collapsed', 'opens list']",
+    "Speaking [LangChangeCommand ('en_US'), 'Filter options', 'edit', CancellableSpeech (still valid), 'Search', CancellableSpeech (still valid), 'blank']",
+    "Speaking [LangChangeCommand ('en_US'), 'Options', 'list', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'Name 0', '1 of 100', CancellableSpeech (still valid)]",
+    "Speaking [LangChangeCommand ('en_US'), 'Select departments', 'menu button', 'collapsed', 'opens list']"
+  ],
+  "speechTranscript": "Speaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'navigation landmark', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'search landmark', 'collapsed', 'Search or enter web address', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), '7650/compatibility/dropdown-selects-server selected']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Select departments', 'menu button', 'collapsed', 'opens list']\r\nSpeaking [LangChangeCommand ('en_US'), 'Filter options', 'edit', CancellableSpeech (still valid), 'Search', CancellableSpeech (still valid), 'blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Options', 'list', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Name 0', '1 of 100', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Select departments', 'menu button', 'collapsed', 'opens list']",
+  "requiredTokens": [
+    "Select departments",
+    "Filter options",
+    "Options",
+    "Name 0",
+    "1 of 100"
+  ],
+  "matchedTokens": [
+    "Select departments",
+    "Filter options",
+    "Options",
+    "Name 0",
+    "1 of 100"
+  ],
+  "missingTokens": [],
+  "before": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\r",
+  "afterFocus": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \r",
+  "afterOpen": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\r",
+  "afterArrowDown": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+  "afterEscape": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  collapsed  opens list  \r",
+  "triggerFocus": {
+    "Name": "Select departments",
+    "ControlType": "ControlType.Button",
+    "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
+    "AutomationId": "f688734a2",
+    "ProcessId": 77068,
+    "HasKeyboardFocus": true
+  },
+  "focusAfterOpen": {
+    "Name": "Filter options",
+    "ControlType": "ControlType.Edit",
+    "ClassName": "",
+    "AutomationId": "_filter",
+    "ProcessId": 77068,
+    "HasKeyboardFocus": true
+  },
+  "focusAfterArrow": {
+    "Name": "Name 0",
+    "ControlType": "ControlType.ListItem",
+    "ClassName": "listitem selected ",
+    "AutomationId": "f18ffdf7d_listbox_option_0",
+    "ProcessId": 77068,
+    "HasKeyboardFocus": true
+  },
+  "focusAfterEscape": {
+    "Name": "Select departments",
+    "ControlType": "ControlType.Button",
+    "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
+    "AutomationId": "f688734a2",
+    "ProcessId": 77068,
+    "HasKeyboardFocus": true
+  },
+  "nodesAfterOpen": [
+    {
+      "Name": "Address and search bar",
+      "Type": "ControlType.Edit",
+      "ClassName": "OmniboxViewViews",
+      "AutomationId": "view_1017",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Filter options",
+      "Type": "ControlType.Edit",
+      "ClassName": "",
+      "AutomationId": "_filter",
+      "HasKeyboardFocus": true,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Options",
+      "Type": "ControlType.List",
+      "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
+      "AutomationId": "f18ffdf7d_listbox",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 0",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem selected ",
+      "AutomationId": "f18ffdf7d_listbox_option_0",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 1",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem selected ",
+      "AutomationId": "f18ffdf7d_listbox_option_1",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 2",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_2",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 3",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_3",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 4",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_4",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 5",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_5",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 6",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_6",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 7",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_7",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "",
+      "Type": "ControlType.Edit",
+      "ClassName": "Textfield",
+      "AutomationId": "",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    }
+  ],
+  "nodesAfterArrow": [
+    {
+      "Name": "Address and search bar",
+      "Type": "ControlType.Edit",
+      "ClassName": "OmniboxViewViews",
+      "AutomationId": "view_1017",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Filter options",
+      "Type": "ControlType.Edit",
+      "ClassName": "",
+      "AutomationId": "_filter",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Options",
+      "Type": "ControlType.List",
+      "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
+      "AutomationId": "f18ffdf7d_listbox",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 0",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem selected ",
+      "AutomationId": "f18ffdf7d_listbox_option_0",
+      "HasKeyboardFocus": true,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 1",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem selected ",
+      "AutomationId": "f18ffdf7d_listbox_option_1",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 2",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_2",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 3",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_3",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 4",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_4",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 5",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_5",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 6",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_6",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "Name 7",
+      "Type": "ControlType.ListItem",
+      "ClassName": "listitem ",
+      "AutomationId": "f18ffdf7d_listbox_option_7",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    },
+    {
+      "Name": "",
+      "Type": "ControlType.Edit",
+      "ClassName": "Textfield",
+      "AutomationId": "",
+      "HasKeyboardFocus": false,
+      "ProcessId": 77068
+    }
+  ],
+  "focusAfterFirstEscape": {
+    "Name": "Name 0",
+    "ControlType": "ControlType.ListItem",
+    "ClassName": "listitem selected ",
+    "AutomationId": "f18ffdf7d_listbox_option_0",
+    "ProcessId": 77068,
+    "HasKeyboardFocus": true
+  },
+  "escapeAfterFirst": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+  "focusAnnouncement": "main landmark    Select departments  menu button  collapsed  opens list  \r",
+  "openAnnouncement": "Filter options  edit  Search  blank\r",
+  "arrowAnnouncement": "Options  list\rName 0  1 of 100\r",
+  "escapeAnnouncement": "Select departments  menu button  collapsed  opens list  \r",
+  "buttonNames": [
+    {
+      "Name": "Minimize",
+      "Class": "EdgeWindowsCaptionButton",
+      "Id": "view_2"
+    },
+    {
+      "Name": "Maximize",
+      "Class": "EdgeWindowsCaptionButton",
+      "Id": "view_3"
+    },
+    {
+      "Name": "Close",
+      "Class": "EdgeWindowsCaptionButton",
+      "Id": "view_7"
+    },
+    {
+      "Name": "Back",
+      "Class": "BackForwardButton",
+      "Id": "view_1001"
+    },
+    {
+      "Name": "Refresh",
+      "Class": "ReloadButton",
+      "Id": "view_1003"
+    },
+    {
+      "Name": "View site information",
+      "Class": "LocationIconView",
+      "Id": "view_1015"
+    },
+    {
+      "Name": "Add this page to favorites (Ctrl+D)",
+      "Class": "StarView",
+      "Id": "view_1006"
+    },
+    {
+      "Name": "Favorites",
+      "Class": "HubToggleToolbarButton",
+      "Id": "view_1007"
+    },
+    {
+      "Name": "Sign in, Personal Profile",
+      "Class": "EdgeAvatarToolbarButton",
+      "Id": "view_1009"
+    },
+    {
+      "Name": "Settings and more (Alt+F)",
+      "Class": "BrowserAppMenuButton",
+      "Id": "view_1011"
+    },
+    {
+      "Name": "Chat",
+      "Class": "EdgeCopilotToolbarLabelButton",
+      "Id": "view_1079"
+    },
+    {
+      "Name": "Copilot menu",
+      "Class": "EdgeCopilotDropdownMenuButton",
+      "Id": "view_1096"
+    },
+    {
+      "Name": "Close",
+      "Class": "ImageButton",
+      "Id": ""
+    },
+    {
+      "Name": "Select a department",
+      "Class": "bui-button transparent select dropdown-trigger",
+      "Id": "f176f7950"
+    },
+    {
+      "Name": "Clear selected value: Name 1",
+      "Class": "bui-button icon transparent small dropdown-clear",
+      "Id": "f5e20c4e4"
+    },
+    {
+      "Name": "Dismiss Name 0",
+      "Class": "bui-tag ",
+      "Id": "fe398e84"
+    },
+    {
+      "Name": "Dismiss Name 1",
+      "Class": "bui-tag ",
+      "Id": "f5b904ecb"
+    },
+    {
+      "Name": "Select departments",
+      "Class": "bui-button icon transparent small dropdown-trigger icon-only",
+      "Id": "f688734a2"
+    }
+  ],
+  "postEscapeDomState": {
+    "expanded": "false",
+    "popupType": "listbox",
+    "controlsId": "f18ffdf7d_listbox",
+    "popupRole": null,
+    "triggerId": "f688734a2",
+    "activeId": "f688734a2",
+    "activeName": "Select departments",
+    "focusedTrigger": true,
+    "listboxVisible": false
+  }
 }

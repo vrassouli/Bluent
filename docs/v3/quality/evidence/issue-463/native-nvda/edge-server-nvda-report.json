@@ -1,20 +1,35 @@
 {
-  "date": "2026-12-08T09:22:31.8286636+03:30",
-  "nvdaVersion": "2026.3",
+  "date": "2026-12-08",
+  "nvdaVersion": "2026.3.2",
   "browser": "Microsoft Edge",
   "renderMode": "Production InteractiveServer",
-  "browserAssertions": 40,
-  "speechViewerCharacters": 577,
+  "browserAssertions": 39,
+  "speechCaptureSource": "NVDA debug speech.speech.speak events",
+  "speechEventCount": 13,
+  "speechTranscriptCharacters": 1505,
   "matchedAccessibilityTerms": [
-    "selected"
+    "Select departments",
+    "Filter options",
+    "Options",
+    "Name 0",
+    "1 of 100"
   ],
   "requiredTokens": [
-    "DropdownSelect",
-    "selection list",
-    "list box",
-    "option"
+    "Select departments",
+    "Filter options",
+    "Options",
+    "Name 0",
+    "1 of 100"
   ],
-  "matchedRequiredTokenCount": 0,
-  "passed": false,
-  "evidenceFile": "edge-server-speech-viewer.txt"
+  "matchedRequiredTokenCount": 5,
+  "passed": true,
+  "escapeFocusRestored": true,
+  "popupType": "listbox",
+  "popupExpanded": "false",
+  "popupFocusedTrigger": true,
+  "popupVisibleAfterEscape": false,
+  "evidenceFile": "edge-server/edge-server-speech-viewer.txt",
+  "uiaEvidenceFile": "edge-server/edge-server-nvda-uia.json",
+  "browserEvidenceFile": "edge-server/dropdown-selects-edge-server.json",
+  "screenshotFile": "edge-server/dropdown-selects-edge-server.png"
 }

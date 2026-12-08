@@ -22,7 +22,7 @@ Local Release verification on this task tree: focused DropdownSelect renderer te
 
 ## Native Windows screen-reader evidence
 
-The latest NVDA 2026.3.2 run on Edge / production-published InteractiveServer exposed the named native trigger, filter edit, listbox/options, active option and trigger focus restoration in UI Automation. The Speech Viewer transcript captured no usable announcement text (0/4 required speech tokens), so this is not a spoken screen-reader pass. A previous local run produced readable announcements, but the result was not repeatable in the latest verification; it is not used to close spoken AT acceptance. The isolated temporary NVDA process/profile was cleaned, and the user's NVDA configuration remained unchanged.
+The latest NVDA 2026.3.2 run on Edge / production-published InteractiveServer passed **39/39 assertions**. The probe now captures NVDA's actual speech.speech.speak output events from its debug log (rather than querying the Speech Viewer window through UI Automation), retaining 13 utterances and matching all five required control announcements: `Select departments`, `Filter options`, `Options`, `Name 0`, and `1 of 100`. UI Automation independently observed the named native trigger, filter edit, listbox/options and active option; ArrowDown focused `Name 0`, and Escape restored focus to `Select departments`. Final DOM state confirmed `aria-haspopup=listbox`, `aria-expanded=false`, and the popup unmounted/hidden. Temporary NVDA process/profile cleanup succeeded; the user's NVDA configuration remained unchanged.
 
 Files: native-nvda/edge-server/edge-server-nvda-uia.json, edge-server-speech-viewer.txt, the corresponding browser JSON and screenshot. Narrator and VoiceOver were not run.
 
@@ -43,7 +43,7 @@ The correct Bluent v3 Penpot file, Page 80 (6b3b1721-c479-8045-8009-0f67fd8994bf
 
 ## Not covered / not claimed
 
-- NVDA UI Automation is verified, but spoken NVDA announcements were not repeatable in the latest run (0/4 useful tokens). Spoken AT acceptance is not passed; Narrator and VoiceOver were not tested.
+- NVDA 2026.3.2 speech and UI Automation are verified on Edge / production InteractiveServer: 39/39 assertions, 13 captured utterances and 5/5 required control announcements, with Escape focus restoration and popup dismissal. Narrator and VoiceOver were not tested.
 - High Contrast Black and White are both verified on native Windows/Edge; browser-emulated forced-colors is retained as a separate browser-matrix check, not substituted for native evidence.
 - All 12 placements have centered LTR and scoped RTL geometry checks in the four browser/render-mode cells. This does not certify every possible viewport-edge collision, nested clipping ancestor, scroll position or responsive reflow.
 - The 320px assertion verifies no page-level horizontal overflow. It does not certify every internal shell/sidebar scrolling descendant as overflow-free.
@@ -62,7 +62,7 @@ The root Menu Edge/InteractiveServer regression was traced to Blazor Server repl
 
 The Popover JS bundle and related compatibility contracts pass **28 + 5 tests**. The shared root Menu Edge / production-published InteractiveServer regression was rerun three times independently on the corrected source: **120/120** (40/40 in each run), including the Escape-close / `aria-expanded=false` / trigger-focus assertion. Each run has its own JSON report and five screenshots under `local-menu-regression-popover-fix-final/repeat-edge-server-run-{1,2,3}/`. These are repeated single-cell Menu regression runs, not a four-cell Menu matrix and are kept separate from DropdownSelect evidence. The DropdownSelect four-cell matrix after the same fix is **156/156** (39 per cell).
 
-## Native Windows screen-reader evidence
+## Historical native Windows screen-reader evidence (superseded by current checkpoint above)
 
 Post-Popover-fix NVDA 2026.3.2 rerun on Edge / production-published InteractiveServer: the UI Automation snapshot observed the named native trigger, filter edit, listbox/options, active option and trigger focus after Escape. However, the Speech Viewer transcript captured no usable announcement text (0/4 required accessibility tokens; the retained text file is empty), so this run is **not a spoken screen-reader pass**. An earlier pre-fix 39/39 scripted attempt is historical only and is not used as current-head acceptance. The isolated temporary NVDA process/profile was cleaned and the user's NVDA configuration remained unchanged.
 

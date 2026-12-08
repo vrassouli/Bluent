@@ -3,7 +3,7 @@
   "branch": "v3/issue-463-dropdownselect",
   "browser": "Edge native foreground window (isolated profile)",
   "renderMode": "Production-published InteractiveServer",
-  "url": "http://127.0.0.1:49988/compatibility/dropdown-selects-server",
+  "url": "http://127.0.0.1:57650/compatibility/dropdown-selects-server",
   "assertions": [
     {
       "name": "production-published InteractiveServer circuit completed first interactive render",
@@ -19,26 +19,59 @@
       "name": "NVDA announces DropdownSelect trigger and listbox; native Escape restores trigger focus and closes popup",
       "pass": true,
       "details": {
-        "browserProcessId": 80096,
-        "browserWindowTitle": "127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
+        "browserProcessId": 77068,
+        "browserWindowTitle": "127.0.0.1:57650/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge",
         "triggerName": "Select departments",
         "triggerControlType": "ControlType.Button",
         "invocation": "Native Enter",
-        "nvdaProcessId": 63500,
+        "nvdaProcessId": 44668,
         "nvdaVersion": "2026.3.2",
-        "speechViewerProcessId": 63500,
+        "speechViewerProcessId": 44668,
         "speechViewerWindow": "NVDA Speech Viewer",
-        "before": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r",
-        "afterFocus": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \r",
-        "afterOpen": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\r",
-        "afterArrowDown": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
-        "afterEscape": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  collapsed  opens list  \r",
+        "speechCaptureSource": "NVDA debug speech.speech.speak events",
+        "speechViewerText": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  collapsed  opens list  \r",
+        "speechAnnouncements": [
+          "Speaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'about:blank - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', 'region', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'App bar', 'navigation landmark', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'Address and search bar', 'search landmark', 'collapsed', 'Search or enter web address', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']",
+          "Speaking [LangChangeCommand ('en_US'), '7650/compatibility/dropdown-selects-server selected']",
+          "Speaking [LangChangeCommand ('en_US'), 'Loading complete']",
+          "Speaking [LangChangeCommand ('en_US'), 'main landmark', 'Select departments', 'menu button', 'collapsed', 'opens list']",
+          "Speaking [LangChangeCommand ('en_US'), 'Filter options', 'edit', CancellableSpeech (still valid), 'Search', CancellableSpeech (still valid), 'blank']",
+          "Speaking [LangChangeCommand ('en_US'), 'Options', 'list', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'Name 0', '1 of 100', CancellableSpeech (still valid)]",
+          "Speaking [LangChangeCommand ('en_US'), 'Select departments', 'menu button', 'collapsed', 'opens list']"
+        ],
+        "speechTranscript": "Speaking [LangChangeCommand ('en_US'), 'MateMCP Companion', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'pane', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'App bar', 'navigation landmark', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Address and search bar', 'search landmark', 'collapsed', 'Search or enter web address', 'Ctrl+', CharacterModeCommand(True), 'L', CharacterModeCommand(False), CancellableSpeech (still valid), 'selected about:blank']\r\nSpeaking [LangChangeCommand ('en_US'), '7650/compatibility/dropdown-selects-server selected']\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'Select departments', 'menu button', 'collapsed', 'opens list']\r\nSpeaking [LangChangeCommand ('en_US'), 'Filter options', 'edit', CancellableSpeech (still valid), 'Search', CancellableSpeech (still valid), 'blank']\r\nSpeaking [LangChangeCommand ('en_US'), 'Options', 'list', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Name 0', '1 of 100', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Select departments', 'menu button', 'collapsed', 'opens list']",
+        "requiredTokens": [
+          "Select departments",
+          "Filter options",
+          "Options",
+          "Name 0",
+          "1 of 100"
+        ],
+        "matchedTokens": [
+          "Select departments",
+          "Filter options",
+          "Options",
+          "Name 0",
+          "1 of 100"
+        ],
+        "missingTokens": [],
+        "before": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\r",
+        "afterFocus": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \r",
+        "afterOpen": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\r",
+        "afterArrowDown": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+        "afterEscape": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\rSelect departments  menu button  collapsed  opens list  \r",
         "triggerFocus": {
           "Name": "Select departments",
           "ControlType": "ControlType.Button",
           "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
-          "AutomationId": "f1b819bae",
-          "ProcessId": 80096,
+          "AutomationId": "f688734a2",
+          "ProcessId": 77068,
           "HasKeyboardFocus": true
         },
         "focusAfterOpen": {
@@ -46,23 +79,23 @@
           "ControlType": "ControlType.Edit",
           "ClassName": "",
           "AutomationId": "_filter",
-          "ProcessId": 80096,
+          "ProcessId": 77068,
           "HasKeyboardFocus": true
         },
         "focusAfterArrow": {
           "Name": "Name 0",
           "ControlType": "ControlType.ListItem",
           "ClassName": "listitem selected ",
-          "AutomationId": "f6aa2b800_listbox_option_0",
-          "ProcessId": 80096,
+          "AutomationId": "f18ffdf7d_listbox_option_0",
+          "ProcessId": 77068,
           "HasKeyboardFocus": true
         },
         "focusAfterEscape": {
           "Name": "Select departments",
           "ControlType": "ControlType.Button",
           "ClassName": "bui-button icon transparent small dropdown-trigger icon-only",
-          "AutomationId": "f1b819bae",
-          "ProcessId": 80096,
+          "AutomationId": "f688734a2",
+          "ProcessId": 77068,
           "HasKeyboardFocus": true
         },
         "nodesAfterOpen": [
@@ -72,7 +105,7 @@
             "ClassName": "OmniboxViewViews",
             "AutomationId": "view_1017",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Filter options",
@@ -80,79 +113,79 @@
             "ClassName": "",
             "AutomationId": "_filter",
             "HasKeyboardFocus": true,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Options",
             "Type": "ControlType.List",
             "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
-            "AutomationId": "f6aa2b800_listbox",
+            "AutomationId": "f18ffdf7d_listbox",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 0",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem selected ",
-            "AutomationId": "f6aa2b800_listbox_option_0",
+            "AutomationId": "f18ffdf7d_listbox_option_0",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 1",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem selected ",
-            "AutomationId": "f6aa2b800_listbox_option_1",
+            "AutomationId": "f18ffdf7d_listbox_option_1",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 2",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_2",
+            "AutomationId": "f18ffdf7d_listbox_option_2",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 3",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_3",
+            "AutomationId": "f18ffdf7d_listbox_option_3",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 4",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_4",
+            "AutomationId": "f18ffdf7d_listbox_option_4",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 5",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_5",
+            "AutomationId": "f18ffdf7d_listbox_option_5",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 6",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_6",
+            "AutomationId": "f18ffdf7d_listbox_option_6",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 7",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_7",
+            "AutomationId": "f18ffdf7d_listbox_option_7",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "",
@@ -160,7 +193,7 @@
             "ClassName": "Textfield",
             "AutomationId": "",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           }
         ],
         "nodesAfterArrow": [
@@ -170,7 +203,7 @@
             "ClassName": "OmniboxViewViews",
             "AutomationId": "view_1017",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Filter options",
@@ -178,79 +211,79 @@
             "ClassName": "",
             "AutomationId": "_filter",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Options",
             "Type": "ControlType.List",
             "ClassName": "flex-fill overflow-auto bui-dropdown-list-viewport",
-            "AutomationId": "f6aa2b800_listbox",
+            "AutomationId": "f18ffdf7d_listbox",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 0",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem selected ",
-            "AutomationId": "f6aa2b800_listbox_option_0",
+            "AutomationId": "f18ffdf7d_listbox_option_0",
             "HasKeyboardFocus": true,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 1",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem selected ",
-            "AutomationId": "f6aa2b800_listbox_option_1",
+            "AutomationId": "f18ffdf7d_listbox_option_1",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 2",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_2",
+            "AutomationId": "f18ffdf7d_listbox_option_2",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 3",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_3",
+            "AutomationId": "f18ffdf7d_listbox_option_3",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 4",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_4",
+            "AutomationId": "f18ffdf7d_listbox_option_4",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 5",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_5",
+            "AutomationId": "f18ffdf7d_listbox_option_5",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 6",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_6",
+            "AutomationId": "f18ffdf7d_listbox_option_6",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "Name 7",
             "Type": "ControlType.ListItem",
             "ClassName": "listitem ",
-            "AutomationId": "f6aa2b800_listbox_option_7",
+            "AutomationId": "f18ffdf7d_listbox_option_7",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           },
           {
             "Name": "",
@@ -258,28 +291,22 @@
             "ClassName": "Textfield",
             "AutomationId": "",
             "HasKeyboardFocus": false,
-            "ProcessId": 80096
+            "ProcessId": 77068
           }
         ],
         "focusAfterFirstEscape": {
           "Name": "Name 0",
           "ControlType": "ControlType.ListItem",
           "ClassName": "listitem selected ",
-          "AutomationId": "f6aa2b800_listbox_option_0",
-          "ProcessId": 80096,
+          "AutomationId": "f18ffdf7d_listbox_option_0",
+          "ProcessId": 77068,
           "HasKeyboardFocus": true
         },
-        "escapeAfterFirst": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge\rApp bar  tool bar\rAddress and search bar  edit  collapsed  has auto complete  Ctrl+  L  selected 127.0.0.1:4\rLoading complete\r127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
-        "focusAnnouncement": "127.0.0.1:49988/compatibility/dropdown-selects-server - Personal - Microsoft​ Edge  window\rmain landmark    heading    level 1  DropdownSelect\rA composable selected-value trigger with a consumer-owned popup. \rmain landmark    Select departments  menu button  collapsed  opens list  \r",
+        "escapeAfterFirst": "MateMCP Companion\rpane\rabout:blank - Profile 1 - Microsoft​ Edge  window\rabout:blank - Microsoft Edge  region\rApp bar  navigation landmark\rAddress and search bar  search landmark  collapsed  Search or enter web address  Ctrl+  L  selected about:blank\r7650/compatibility/dropdown-selects-server selected\rLoading complete\rmain landmark    Select departments  menu button  collapsed  opens list  \rFilter options  edit  Search  blank\rOptions  list\rName 0  1 of 100\r",
+        "focusAnnouncement": "main landmark    Select departments  menu button  collapsed  opens list  \r",
         "openAnnouncement": "Filter options  edit  Search  blank\r",
         "arrowAnnouncement": "Options  list\rName 0  1 of 100\r",
         "escapeAnnouncement": "Select departments  menu button  collapsed  opens list  \r",
-        "matchedTokens": [
-          "Select departments",
-          "selected",
-          "option",
-          "collapsed"
-        ],
         "buttonNames": [
           {
             "Name": "Minimize",
@@ -349,33 +376,36 @@
           {
             "Name": "Select a department",
             "Class": "bui-button transparent select dropdown-trigger",
-            "Id": "f280e6d59"
+            "Id": "f176f7950"
           },
           {
             "Name": "Clear selected value: Name 1",
             "Class": "bui-button icon transparent small dropdown-clear",
-            "Id": "f746165a5"
+            "Id": "f5e20c4e4"
           },
           {
             "Name": "Dismiss Name 0",
             "Class": "bui-tag ",
-            "Id": "f1457aee0"
+            "Id": "fe398e84"
           },
           {
             "Name": "Dismiss Name 1",
             "Class": "bui-tag ",
-            "Id": "f1b9dfb09"
+            "Id": "f5b904ecb"
           },
           {
             "Name": "Select departments",
             "Class": "bui-button icon transparent small dropdown-trigger icon-only",
-            "Id": "f1b819bae"
+            "Id": "f688734a2"
           }
         ],
         "postEscapeDomState": {
           "expanded": "false",
-          "triggerId": "f1b819bae",
-          "activeId": "f1b819bae",
+          "popupType": "listbox",
+          "controlsId": "f18ffdf7d_listbox",
+          "popupRole": null,
+          "triggerId": "f688734a2",
+          "activeId": "f688734a2",
           "activeName": "Select departments",
           "focusedTrigger": true,
           "listboxVisible": false
@@ -506,9 +536,9 @@
       "name": "Popover opens and connects aria-expanded/aria-controls to a real surface",
       "pass": true,
       "details": {
-        "id": "f280e6d59",
+        "id": "f176f7950",
         "expanded": "true",
-        "controls": "f4f9e46ad_listbox",
+        "controls": "fc97ceab_listbox",
         "targetExists": true,
         "targetVisible": true,
         "activationMode": "CDP pointer",
@@ -544,7 +574,7 @@
       "name": "ArrowDown transfers focus into the listbox and resolves aria-activedescendant",
       "pass": true,
       "details": {
-        "id": "f4f9e46ad_listbox_option_1",
+        "id": "fc97ceab_listbox_option_1",
         "position": "2",
         "setSize": "100",
         "focusOnListbox": true
@@ -555,13 +585,13 @@
       "pass": true,
       "details": {
         "firstActive": {
-          "id": "f4f9e46ad_listbox_option_1",
+          "id": "fc97ceab_listbox_option_1",
           "position": "2",
           "setSize": "100",
           "focusOnListbox": true
         },
         "nextActive": {
-          "id": "f4f9e46ad_listbox_option_2",
+          "id": "fc97ceab_listbox_option_2",
           "position": "3"
         }
       }
@@ -570,7 +600,7 @@
       "name": "End moves to the final option and keeps it in the virtualized DOM",
       "pass": true,
       "details": {
-        "id": "f4f9e46ad_listbox_option_99",
+        "id": "fc97ceab_listbox_option_99",
         "position": "100",
         "setSize": "100"
       }
@@ -579,7 +609,7 @@
       "name": "Home returns to the first option",
       "pass": true,
       "details": {
-        "id": "f4f9e46ad_listbox_option_0",
+        "id": "fc97ceab_listbox_option_0",
         "position": "1"
       }
     },
@@ -599,8 +629,8 @@
       "pass": true,
       "details": {
         "keyboardActive": {
-          "listboxId": "f6aa2b800_listbox",
-          "optionId": "f6aa2b800_listbox_option_1"
+          "listboxId": "f18ffdf7d_listbox",
+          "optionId": "f18ffdf7d_listbox_option_1"
         },
         "keyboardBefore": {
           "selected": "true",
@@ -617,8 +647,8 @@
       "pass": true,
       "details": {
         "keyboardActive": {
-          "listboxId": "f6aa2b800_listbox",
-          "optionId": "f6aa2b800_listbox_option_1"
+          "listboxId": "f18ffdf7d_listbox",
+          "optionId": "f18ffdf7d_listbox_option_1"
         },
         "keyboardBefore": {
           "selected": "true",
@@ -643,7 +673,7 @@
       "pass": true,
       "details": {
         "outsideSetup": {
-          "triggerId": "f280e6d59",
+          "triggerId": "f176f7950",
           "expanded": "false",
           "triggerPoint": {
             "x": 489.5,
@@ -665,7 +695,7 @@
       "pass": true,
       "details": {
         "topPlacementPoint": {
-          "id": "f48251d48",
+          "id": "f69bb7a4e",
           "x": 489.5,
           "y": 678.5
         },
@@ -682,7 +712,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f1c3c060d",
+          "id": "f7006882f",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -719,7 +749,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f47ce913a",
+          "id": "f7ce284bc",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -756,7 +786,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f59806bf9",
+          "id": "f39a4e8da",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -793,7 +823,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f3227ea75",
+          "id": "f33450551",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -830,7 +860,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f45b64352",
+          "id": "f54facef2",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -867,7 +897,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f33051435",
+          "id": "f664c624e",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -904,7 +934,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f36dcdee0",
+          "id": "f1898bd18",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -941,7 +971,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f1aeb6325",
+          "id": "f1de3e0f3",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -978,7 +1008,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f6e6673c1",
+          "id": "f11c22e58",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -1015,7 +1045,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f8bca6d9",
+          "id": "f35f10880",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -1052,7 +1082,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f532f7527",
+          "id": "f270b34cd",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -1089,7 +1119,7 @@
       "pass": true,
       "details": {
         "target": {
-          "id": "f598a84fc",
+          "id": "f658694a6",
           "x": 352.5,
           "y": 346,
           "hit": "I"
@@ -1141,7 +1171,7 @@
             "buttonCount": 2,
             "label": "Dismiss Name 0",
             "title": "Dismiss Name 0",
-            "html": "<button aria-label=\"Dismiss Name 0\" title=\"Dismiss Name 0\" id=\"f764e1a21\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 0</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f52621e58\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
+            "html": "<button aria-label=\"Dismiss Name 0\" title=\"Dismiss Name 0\" id=\"f766353f4\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 0</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f19b0f8eb\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button>"
           }
         },
         "afterDismiss": {
@@ -1149,8 +1179,8 @@
           "clearButtonCount": 1,
           "clearLabel": "Clear selected value: Name 1",
           "triggerText": "Name 1",
-          "selectedText": "Selected values: 1c9ff677-5e89-4398-b4d2-e286ac728675",
-          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f16801a3\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f6aa2b800_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f1b819bae\" class=\"bui-button transparent select dropdown-trigger\" _bl_5c748897-e6d6-4bed-b5e1-161d1606fd1e=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f51a1578d\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f57f52663\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 1</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 1\" title=\"Clear selected value: Name 1\" id=\"f69c965d5\" class=\"bui-button icon transparent small dropdown-clear\"><!--!--><i aria-hidden=\"true\" id=\"f586c42df\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f588e1c9d\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: 1c9ff677-5e89-4398-b4d2-e286ac728675</pre>"
+          "selectedText": "Selected values: 28121624-4e21-4950-836b-1fb45bbae979",
+          "html": "<!--!--><!--!--><!--!--><!--!--><div id=\"f3b6cee1c\" class=\"bui-dropdown-select w-100\"><!--!--><button type=\"button\" aria-label=\"Select departments\" aria-haspopup=\"listbox\" aria-controls=\"f18ffdf7d_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f688734a2\" class=\"bui-button transparent select dropdown-trigger\" _bl_d572c892-d41c-4707-9403-724be3b7bc56=\"\" aria-expanded=\"false\"><!--!--><i aria-hidden=\"true\" id=\"f7430ac93\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f23ef8e21\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Name 1</div></div></button><!--!--><button type=\"button\" aria-label=\"Clear selected value: Name 1\" title=\"Clear selected value: Name 1\" id=\"f7e2fdb26\" class=\"bui-button icon transparent small dropdown-clear\"><!--!--><i aria-hidden=\"true\" id=\"f73ce17df\" class=\"bui-icon icon-ic_fluent_dismiss_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f6912846c\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></button></div><!--!-->\n            <pre class=\"mt-3\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">Selected values: 28121624-4e21-4950-836b-1fb45bbae979</pre>"
         },
         "exceptions": []
       }

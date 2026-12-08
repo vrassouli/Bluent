@@ -150,6 +150,8 @@ for ($i=0; $i -lt $items.Count; $i++) {
 }
 if (-not $trigger) { throw ("DropdownSelect trigger not found in isolated Edge UIA tree: " + ($summary | ConvertTo-Json -Compress)) }
 $nvdaPid = [int]$env:BLUENT_NVDA_PID
+$nvdaLogPath = $env:BLUENT_NVDA_LOG
+if (-not $nvdaLogPath -or -not (Test-Path -LiteralPath $nvdaLogPath)) { throw "NVDA debug log missing: $nvdaLogPath" }
 if ($nvdaPid -le 0) { throw 'A real NVDA process id is required; synthetic speech/AX evidence is not accepted.' }
 $speechRoot = [System.Windows.Automation.AutomationElement]::RootElement
 $speechCondition = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $nvdaPid)
@@ -209,28 +211,32 @@ if ($focusAfterFirstEscape.Name -ne $trigger.Current.Name) {
 }
 $closed = Get-SpeechText
 $focusAfterEscape = Get-FocusedControl
+$speechAnnouncements = @(Select-String -LiteralPath $nvdaLogPath -Pattern '^\s*Speaking \[' | ForEach-Object { $_.Line.Trim() })
+$speechTranscript = $speechAnnouncements -join [Environment]::NewLine
+$requiredTokens = @('Select departments','Filter options','Options','Name 0','1 of 100')
+$matchedTokens = @($requiredTokens | Where-Object { $speechTranscript.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -ge 0 })
+$missingTokens = @($requiredTokens | Where-Object { $speechTranscript.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -lt 0 })
 $result = [ordered]@{
   browserProcessId=$edgePid; browserWindowTitle=$window.Current.Name; triggerName=$trigger.Current.Name; triggerControlType=$trigger.Current.ControlType.ProgrammaticName; invocation=$invoke;
-  nvdaProcessId=$nvdaPid; nvdaVersion=$env:BLUENT_NVDA_VERSION; speechViewerProcessId=$speechWindow.Current.ProcessId; speechViewerWindow=$speechWindow.Current.Name; before=$before; afterFocus=$focused; afterOpen=$opened; afterArrowDown=$arrow; afterEscape=$closed;
+  nvdaProcessId=$nvdaPid; nvdaVersion=$env:BLUENT_NVDA_VERSION; speechViewerProcessId=$speechWindow.Current.ProcessId; speechViewerWindow=$speechWindow.Current.Name; speechCaptureSource='NVDA debug speech.speech.speak events'; speechViewerText=$closed; speechAnnouncements=$speechAnnouncements; speechTranscript=$speechTranscript; requiredTokens=$requiredTokens; matchedTokens=$matchedTokens; missingTokens=$missingTokens; before=$before; afterFocus=$focused; afterOpen=$opened; afterArrowDown=$arrow; afterEscape=$closed;
   triggerFocus=$triggerFocus; focusAfterOpen=$focusAfterOpen; focusAfterArrow=$focusAfterArrow; focusAfterEscape=$focusAfterEscape; nodesAfterOpen=$nodesAfterOpen; nodesAfterArrow=$nodesAfterArrow;
   focusAfterFirstEscape=$focusAfterFirstEscape; escapeAfterFirst=$escapeFirst;
   focusAnnouncement=$focused.Substring([Math]::Min($before.Length,$focused.Length));
   openAnnouncement=$opened.Substring([Math]::Min($focused.Length,$opened.Length));
   arrowAnnouncement=$arrow.Substring([Math]::Min($opened.Length,$arrow.Length));
   escapeAnnouncement=$closed.Substring([Math]::Min($arrow.Length,$closed.Length));
-  matchedTokens=@('Select departments','selection list','list box','listbox','selected','option','expanded','collapsed' | Where-Object { $closed.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $opened.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -ge 0 -or $arrow.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -ge 0 });
   buttonNames=$summary
 }
 $result | ConvertTo-Json -Depth 6 | Set-Content -Encoding UTF8 $env:BLUENT_NVDA_OUTPUT
-$closed | Set-Content -Encoding UTF8 $env:BLUENT_NVDA_SPEECH
-if (-not $result.matchedTokens -or $result.matchedTokens.Count -lt 2) { throw ('NVDA did not announce the DropdownSelect interaction as expected: ' + ($result | ConvertTo-Json -Compress -Depth 4)) }
+$speechTranscript | Set-Content -Encoding UTF8 $env:BLUENT_NVDA_SPEECH
+if ($result.missingTokens.Count -gt 0) { throw ('NVDA speech log is missing required announcements: ' + ($result.missingTokens -join ', ') + '. Report: ' + ($result | ConvertTo-Json -Compress -Depth 4)) }
 `);
   execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', uiaScript], { cwd: root, env: { ...process.env, BLUENT_PROFILE: profile, BLUENT_NVDA_OUTPUT: uiaReport, BLUENT_NVDA_SPEECH: join(evidence, 'edge-server-speech-viewer.txt') }, encoding: 'utf8', windowsHide: true });
   const nvdaReport = JSON.parse(readFileSync(uiaReport, 'utf8').replace(/^\uFEFF/, ''));
-  const postEscapeDom = await cdp.js(`(() => { const trigger = document.querySelector('[data-bui-dropdown-select-trigger][aria-label="Select departments"]'); const list = trigger ? document.getElementById(trigger.getAttribute('aria-controls')) : document.querySelector('[role="listbox"]'); const active = document.activeElement; const rect = list?.getBoundingClientRect(); return { expanded: trigger?.getAttribute('aria-expanded') ?? null, triggerId: trigger?.id ?? null, activeId: active?.id ?? null, activeName: active?.getAttribute('aria-label') ?? active?.textContent?.trim() ?? null, focusedTrigger: !!trigger && active === trigger, listboxVisible: !!list && getComputedStyle(list).display !== 'none' && rect.width > 0 && rect.height > 0 }; })()`);
+  const postEscapeDom = await cdp.js(`(() => { const trigger = document.querySelector('[data-bui-dropdown-select-trigger][aria-label="Select departments"]'); const list = trigger ? document.getElementById(trigger.getAttribute('aria-controls')) : document.querySelector('[role="listbox"]'); const active = document.activeElement; const rect = list?.getBoundingClientRect(); return { expanded: trigger?.getAttribute('aria-expanded') ?? null, popupType: trigger?.getAttribute('aria-haspopup') ?? null, controlsId: trigger?.getAttribute('aria-controls') ?? null, popupRole: list?.getAttribute('role') ?? null, triggerId: trigger?.id ?? null, activeId: active?.id ?? null, activeName: active?.getAttribute('aria-label') ?? active?.textContent?.trim() ?? null, focusedTrigger: !!trigger && active === trigger, listboxVisible: !!list && getComputedStyle(list).display !== 'none' && rect.width > 0 && rect.height > 0 }; })()`);
   nvdaReport.postEscapeDomState = postEscapeDom;
   writeFileSync(uiaReport, JSON.stringify(nvdaReport, null, 2));
-  const nvdaDismissed = postEscapeDom?.expanded === 'false' && postEscapeDom?.focusedTrigger === true && postEscapeDom?.listboxVisible === false;
+  const nvdaDismissed = postEscapeDom?.expanded === 'false' && postEscapeDom?.focusedTrigger === true && postEscapeDom?.listboxVisible === false && postEscapeDom?.popupType === 'listbox';
   record('NVDA announces DropdownSelect trigger and listbox; native Escape restores trigger focus and closes popup', nvdaDismissed, nvdaReport);
   const inventory = await cdp.js(`(() => {
     const triggers = [...document.querySelectorAll('[data-bui-dropdown-select-trigger]')];

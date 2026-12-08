@@ -31,6 +31,7 @@ $oldEnvironment = @{
     CHROME_PATH = $env:CHROME_PATH
     BLUENT_NVDA_PID = $env:BLUENT_NVDA_PID
     BLUENT_NVDA_VERSION = $env:BLUENT_NVDA_VERSION
+    BLUENT_NVDA_LOG = $env:BLUENT_NVDA_LOG
 }
 try {
     if (-not (Test-Path $nvdaExe)) { throw "NVDA executable not found: $nvdaExe" }
@@ -64,6 +65,7 @@ try {
     if (-not $speechWindow) { throw "NVDA Speech Viewer was not created for process $nvdaPid. See $nvdaLog" }
     $env:BLUENT_NVDA_PID = [string]$nvdaPid
     $env:BLUENT_NVDA_VERSION = (Get-Item $nvdaExe).VersionInfo.ProductVersion
+    $env:BLUENT_NVDA_LOG = $nvdaLog
     Write-Output "NVDA started in isolated profile: PID=$nvdaPid Version=$env:BLUENT_NVDA_VERSION SpeechViewerPID=$($speechWindow.Current.ProcessId)"
     if($Mode -eq "Server") {
         $project = Join-Path $repo "src\Bluent.UI.Demo.SSR\Bluent.UI.Demo.SSR.csproj"
@@ -120,4 +122,5 @@ finally {
     if($null -eq $oldEnvironment.CHROME_PATH) { Remove-Item Env:CHROME_PATH -ErrorAction SilentlyContinue } else { $env:CHROME_PATH = $oldEnvironment.CHROME_PATH }
     if($null -eq $oldEnvironment.BLUENT_NVDA_PID) { Remove-Item Env:BLUENT_NVDA_PID -ErrorAction SilentlyContinue } else { $env:BLUENT_NVDA_PID = $oldEnvironment.BLUENT_NVDA_PID }
     if($null -eq $oldEnvironment.BLUENT_NVDA_VERSION) { Remove-Item Env:BLUENT_NVDA_VERSION -ErrorAction SilentlyContinue } else { $env:BLUENT_NVDA_VERSION = $oldEnvironment.BLUENT_NVDA_VERSION }
+    if($null -eq $oldEnvironment.BLUENT_NVDA_LOG) { Remove-Item Env:BLUENT_NVDA_LOG -ErrorAction SilentlyContinue } else { $env:BLUENT_NVDA_LOG = $oldEnvironment.BLUENT_NVDA_LOG }
 }
