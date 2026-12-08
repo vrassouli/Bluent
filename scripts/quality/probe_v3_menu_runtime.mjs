@@ -285,9 +285,14 @@ try {
   browser = launch(browserPath, ['--headless=new','--no-sandbox','--disable-gpu','--disable-extensions','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--remote-allow-origins=*',`--user-data-dir=${profile}`,'about:blank']);
   const debugPort = Number(await poll(() => {
     const file = join(profile, 'DevToolsActivePort');
-    if (browser.exitCode !== null) throw new Error(`Browser exited: ${browser.tail()}`);
-    return existsSync(file) ? readFileSync(file, 'utf8').trim().split(/\r?\n/)[0] : null;
+    // Chromium may hand off the browser process on Windows after creating
+    // its DevTools endpoint. Trust the endpoint if it exists; only treat an
+    // early parent exit as a failure while no endpoint has been published.
+    if (existsSync(file)) return readFileSync(file, 'utf8').trim().split(/\r?\n/)[0] || null;
+    if (browser.exitCode !== null) throw new Error('Browser exited before DevTools was ready: ' + browser.tail());
+    return null;
   }, 'Chrome DevTools port', 25000));
+
   const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json/list`)).json();
   const tab = targets.find(x => x.type === 'page' && x.webSocketDebuggerUrl);
   if (!tab) throw new Error('No Chrome DevTools page target found.');

@@ -90,6 +90,31 @@ class PopoverBundleGateTests(unittest.TestCase):
             with self.assertRaisesRegex(BundleContractError,"stale"):
                 same_generated_assets(dist,published)
 
+    def test_managed_disclosure_reconciles_blazor_renders_and_replaced_triggers(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        self.assertIn("this.ensureManagedTriggerObserver();", authored)
+        self.assertIn("this._managedTriggerObserver.observe(document.documentElement, {", authored)
+        self.assertIn("attributeFilter: ['aria-expanded', 'aria-controls', 'id']", authored)
+        self.assertIn("const trigger = document.getElementById(triggerId) as HTMLElement | null", authored)
+        self.assertIn("if (managed.trigger !== trigger)", authored)
+        self.assertIn("if (managed.controls)", authored)
+        self.assertIn("trigger.setAttribute('aria-controls', controlsId)", authored)
+        self.assertIn("trigger.removeAttribute('aria-controls')", authored)
+        self.assertIn("if (trigger.getAttribute('aria-expanded') !== expected)", authored)
+        self.assertIn("this.cleanupManagedTriggerObserverIfIdle();", authored)
+        self.assertIn("const componentOwnsDisclosureState =", authored)
+        self.assertIn("const optInDisclosure = this.isOptInDisclosure(settings)", authored)
+        self.assertIn("this._managedTriggerAria.set(settings.triggerId, entry);", authored)
+
+    def test_managed_disclosure_reconciliation_and_cleanup_are_required(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "this.ensureManagedTriggerObserver();", "this.skipManagedTriggerObserver();"))
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "this._managedTriggerObserver.disconnect();", "this.skipObserverCleanup();"))
+
     def test_missing_artifact_fails(self):
         with tempfile.TemporaryDirectory() as path:
             base=Path(path)

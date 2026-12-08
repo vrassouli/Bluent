@@ -69,7 +69,8 @@ All 58 currently tracked `Bluent.UI` component families have source-verified can
 - [Menu and MenuList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/menu.md)
 - [MessageBar](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/message-bar.md)
 - [NavList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/nav-list.md)
-- [Checkbox v3 implementation record](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/checkbox.md): in-progress task-branch implementation for #434; not a released v3 or 2.x consumer API.\n- [NumericField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/numeric-field.md)
+- [Checkbox v3 implementation record](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/checkbox.md): in-progress task-branch implementation for #434; not a released v3 or 2.x consumer API.
+- [NumericField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/numeric-field.md)
 - [OtpField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/otp-field.md)
 - [Overflow](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/overflow.md)
 - [Overlay](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/overlay.md)
@@ -199,6 +200,19 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - [ActionCard v3 implementation record (#453, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-453-actioncard/docs/v3/components/action-card.md): native button/link and independent disclosure composition, EventCallback<bool> next-state behavior, deferred panel retention, Chrome/Edge × WebAssembly/Production InteractiveServer local matrix (64/64), and 20 integrity-checked browser screenshots; editable Penpot boards are AI-reviewed proposals and native Windows/AT, human design sign-off and exact-head hosted CI remain separate gates. Not released; the existing 2.x ActionCard reference remains authoritative for released consumers.
 
 
+## DropdownSelect v3 implementation record (#463; in progress, unreleased)
+
+- Canonical v3 component contract: docs/v3/components/dropdown-select.md
+- Fluent/API boundary: docs/v3/design/DROPDOWNSELECT-DESIGN-AND-API-CONTRACT.md
+- Complete public API/callback/type/localization/static asset inventory: docs/v3/design/DROPDOWNSELECT-API-ASSET-INVENTORY.md
+- Migration impact: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M49
+- Focused renderer regressions: tests/RegexSampleGeneratorTest/DropdownSelectRenderSemanticsTests.cs (7/7)
+- Showcase: /components/dropdown-selects, src/Bluent.UI.Demo.Pages/Pages/Components/DropdownSelects.razor
+- Browser evidence: Chrome/Edge × WebAssembly/production-published InteractiveServer 108/108; 27/27 in each cell. Covers listbox semantics, keyboard/virtualization, multi-select Enter/Space, Escape/focus, outside-click, TopStart/BottomStart, RTL, 320px page-overflow, WASM Light/Dark switch, browser-emulated forced-colors and reduced-motion. Reports/screenshots: docs/v3/quality/evidence/issue-463/.
+- Release build: 0 warnings/errors; full tests 494/494. Docs/Skill/link quality guards pass.
+- Design source: Bluent v3 Design System, Penpot Page 80; editable DRAFT boards for anatomy/API, state/placement and accessibility/keyboard/RTL. Human design sign-off remains pending.
+- Task Skill: .agents/skills/bluent-v3-dropdownselect/SKILL.md
+- Native Windows Contrast Themes, spoken screen-reader validation, exact-head hosted CI and full 12-placement visual reflow remain pending. Work is isolated to v3/issue-463-dropdownselect; no stable 2.x change or release. Existing 2.x reference remains authoritative for released consumers.
 ## Popover v3 implementation record (#457; in progress, unreleased)
 
 - Canonical v3 component contract and example: docs/v3/components/popover.md

@@ -57,7 +57,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
 
     def test_formatting_and_property_order_are_not_api_changes(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -119,7 +119,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 201)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -153,7 +153,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -189,7 +189,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
 
     def test_stack_455_additive_axis_gap_parameters_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -202,7 +202,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
 
     def test_stack_455_inherited_tooltip_contract_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -234,7 +234,31 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+    def test_dropdownlist_463_records_inherited_lifecycle_override_without_new_parameters(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        key = "Bluent.UI::Bluent.UI.Components.DropdownList`2"
+        dropdown_list = payload["Components"][key]
+        self.assertEqual(dropdown_list["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        self.assertEqual(set(dropdown_list["Properties"]), {
+            "DropdownPlacement", "EmptyContent", "EmptyDisplayText", "FilterPlaceholder",
+            "HideClear", "HideFilter", "ItemContent", "ItemProvider", "ItemSize",
+            "ItemText", "ItemValue", "ItemsProvider", "MaxHeight", "Placeholder",
+            "SelectedItemChanged", "SelectedItemsChanged", "Value", "ValueChanged",
+            "Values", "ValuesChanged",
+        })
+        self.assertEqual(dropdown_list["Methods"], [
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+        ])
+        self.assertEqual(dropdown_list["Constructors"], ["()"])
+        self.assertEqual(dropdown_list["Events"], {})
+        # DisposeAsync was already inherited from BluentUiComponentBase. This
+        # override only releases DropdownList-owned JS/keyboard resources.
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+
     def test_drawer_460_additive_accessibility_and_footer_api_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         drawer = payload["Components"]["Bluent.UI::Bluent.UI.Components.Drawer"]
@@ -281,7 +305,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 825)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 200)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
     def test_switch_checkbox_inheritance_reversion_fails(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         key = "Bluent.UI::Bluent.UI.Components.Switch"

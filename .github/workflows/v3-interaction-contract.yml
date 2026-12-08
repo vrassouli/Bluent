@@ -13,6 +13,16 @@ on:
       - "scripts/quality/v3_p0_policy_prototype/**"
       - "docs/v3/architecture/ADR-0002-P0-CONTRACT-OPTIONS.md"
       - "scripts/quality/probe_v3_popover_runtime.mjs"
+      - "scripts/quality/probe_v3_dropdownselect_runtime.mjs"
+      - "scripts/quality/run_v3_dropdownselect.ps1"
+      - "tests/RegexSampleGeneratorTest/DropdownSelectRenderSemanticsTests.cs"
+      - "src/Bluent.UI.Scripts/src/DropdownList/**"
+      - "src/Bluent.UI/Components/DropdownSelectComponent/**"
+      - "src/Bluent.UI/Components/DropdownListComponent/**"
+      - "src/Bluent.UI/Components/ListComponent/**"
+      - "src/Bluent.UI.Demo.Pages/Pages/Components/DropdownSelects.razor"
+      - "src/Bluent.UI.Demo.SSR/Components/Pages/DropdownSelectsServerProbe.razor"
+      - "src/Bluent.UI/Styles/Components/_dropdown-select.scss"
       - "scripts/quality/check_v3_popover_js_bundle.py"
       - "scripts/quality/test_v3_popover_js_bundle.py"
       - "src/Bluent.UI.Scripts/src/Popover/**"
@@ -135,5 +145,62 @@ jobs:
         with:
           name: v3-popover-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
           path: ${{ runner.temp }}/v3-popover-evidence
+          if-no-files-found: error
+          retention-days: 7
+
+  real-dropdownselect-browser:
+    name: Real DropdownSelect / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WASM, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore solution
+        run: dotnet restore Bluent.sln
+      - name: Rebuild tracked ESM/global JavaScript bundles
+        shell: pwsh
+        run: |
+          npm --prefix src/Bluent.UI.Scripts ci --ignore-scripts --no-audit --no-fund
+          npm --prefix src/Bluent.UI.Scripts run build
+          Copy-Item src/Bluent.UI.Scripts/dist/bluent.ui.js src/Bluent.UI/wwwroot/bluent.ui.js -Force
+          Copy-Item src/Bluent.UI.Scripts/dist/bluent.ui.js.map src/Bluent.UI/wwwroot/bluent.ui.js.map -Force
+          Copy-Item src/Bluent.UI.Scripts/dist/bluent.ui.global.js src/Bluent.UI/wwwroot/bluent.ui.global.js -Force
+          Copy-Item src/Bluent.UI.Scripts/dist/bluent.ui.global.js.map src/Bluent.UI/wwwroot/bluent.ui.global.js.map -Force
+          git diff --exit-code -- src/Bluent.UI.Scripts/dist/ src/Bluent.UI/wwwroot/bluent.ui.js src/Bluent.UI/wwwroot/bluent.ui.js.map src/Bluent.UI/wwwroot/bluent.ui.global.js src/Bluent.UI/wwwroot/bluent.ui.global.js.map
+      - name: Select real installed Chrome or Edge
+        id: browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $selected = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $selected) { throw "Browser missing: ${{ matrix.browser }}" }
+          "CHROME_PATH=$selected" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $mode = if ("${{ matrix.render_mode }}" -eq 'WASM') { 'wasm' } else { 'server' }
+          $browserKey = if ("${{ matrix.browser }}" -eq 'Chrome') { 'chrome' } else { 'edge' }
+          "evidence_path=$browserKey-$mode" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+      - name: Real DropdownSelect interaction and accessibility matrix
+        shell: pwsh
+        run: ./scripts/quality/run_v3_dropdownselect.ps1 -Browser "${{ matrix.browser }}" -Mode "${{ matrix.render_mode == 'Server' && 'Server' || 'WebAssembly' }}"
+      - name: Preserve DropdownSelect screenshots and exact-commit JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-dropdownselect-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: docs/v3/quality/evidence/issue-463/${{ steps.browser.outputs.evidence_path }}/
           if-no-files-found: error
           retention-days: 7

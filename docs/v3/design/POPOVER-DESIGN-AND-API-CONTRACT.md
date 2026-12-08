@@ -64,6 +64,7 @@ Owner methods: `SetTrigger(IBluentComponent)`, `Show()`, `Close()`, `RefreshSurf
 ## Positioning, appearance and responsive ownership
 
 The JS module uses Floating UI `computePosition` with `flip`, `shift`, `offset` and optional `arrow` middleware. `Padding` is passed to `shift`; `Offset` to `offset`. `autoUpdate` tracks trigger/surface layout changes. `SameWidth` uses a trigger `ResizeObserver` to synchronize surface width. `DisplayArrow=false` omits the arrow node; positioning continues without arrow geometry.
+Because the surface is detached from the trigger DOM subtree, the Popover synchronizes the trigger computed CSS direction onto every open surface before Floating UI positioning. A shared observer follows scoped dir changes while detached surfaces remain open. This direction contract is shared by menu, listbox and generic surfaces, so logical Start/End placement remains correct for RTL callers.
 
 The design matrix and showcase include all twelve `Placement` members. `Start` / `End` are alignment variants; `Left` / `Right` are physical sides. RTL geometry must be verified on the hydrated browser component, not inferred from a static diagram.
 

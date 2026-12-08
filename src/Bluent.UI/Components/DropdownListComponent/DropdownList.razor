@@ -1,5 +1,6 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @using Bluent.Core
+@using Microsoft.AspNetCore.Components.Web
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @inherits BluentUiComponentBase
 @typeparam TItem
@@ -9,8 +10,9 @@
                 TValue="TValue"
                 Options="SelectedOptions"
                 ClearOption="OnClearSelection"
+                CanClear="@(!HideClear)"
                 DropdownPlacement="DropdownPlacement"
-                AdditionalAttributes="AdditionalAttributes"
+                AdditionalAttributes="GetDropdownSelectAttributes()"
                 Class="@Class"
                 Style="@Style"
                 Tooltip="@Tooltip"
@@ -22,15 +24,18 @@
         <div class="d-flex flex-column gap-3 overflow-auto" style="max-height: @(MaxHeight)px;">
             @if (!HideFilter)
             {
-                <TextField Value="@_filter"
+                <TextField @ref="_filterField"
+                           Value="@_filter"
                            ValueChanged="OnFilterChanged"
                            ValueExpression="() => _filter"
                            BindValueEvent="oninput"
                            GainFocus
                            autocomplete="off"
+                           aria-label="@FilterAccessibleLabel"
+                           @onkeydown="HandleFilterKeyDown"
                            placeholder="@FilterPlaceholder">
                     <StartAddon>
-                        <Icon Value="@FluentIcons.Filter" />
+                        <Icon Value="@FluentIcons.Filter" aria-hidden="true" />
                     </StartAddon>
                     <EndAddon>
                         @if (!string.IsNullOrEmpty(_filter))
@@ -39,17 +44,32 @@
                                 <Button Appearance="ButtonAppearance.Transparent"
                                         Size="ButtonSize.Small"
                                         Icon="@FluentIcons.Dismiss"
+                                        aria-label="@ClearFilterAccessibleLabel"
                                         OnClick="OnClearFilter" />
                             </div>
                         }
                     </EndAddon>
                 </TextField>
             }
-            <div class="flex-fill overflow-auto">
-                <ItemsList Class="h-100" SelectionMode="@(IsMultiSelect ? SelectionMode.Multiple : SelectionMode.Single)">
-                    <Virtualize @ref=_virtualizer ItemsProvider="ListItemsProvider" ItemSize="ItemSize" Placeholder="Placeholder" EmptyContent="EmptyContent">
+            <div @ref="_listViewport"
+                 class="flex-fill overflow-auto bui-dropdown-list-viewport"
+                 id="@ListboxId"
+                 role="listbox"
+                 tabindex="0"
+                 aria-label="@OptionsAccessibleLabel"
+                 aria-multiselectable="@(IsMultiSelect ? "true" : null)"
+                 aria-activedescendant="@ActiveOptionId"
+                 @onkeydown="HandleListKeyDown"
+                 @onfocus="HandleListFocus">
+                <ItemsList Class="h-100"
+                           SelectionMode="@(IsMultiSelect ? SelectionMode.Multiple : SelectionMode.Single)"
+                           role="presentation">
+                    <Virtualize @ref="_virtualizer" ItemsProvider="ListItemsProvider" ItemSize="ItemSize" Placeholder="Placeholder" EmptyContent="EmptyContent">
                         <ItemContent>
-                            <ListItem @key=context Selected="IsSelected(context)" SelectedChanged="(selected) => OnItemSelectionChanged(context, selected)">
+                            <ListItem @key="context"
+                                      Selected="IsSelected(context)"
+                                      SelectedChanged="(selected) => OnItemSelectionChanged(context, selected)"
+                                      AdditionalAttributes="GetOptionAttributes(context)">
                                 @ItemContentTemplate.Invoke(context)
                             </ListItem>
                         </ItemContent>
@@ -57,6 +77,5 @@
                 </ItemsList>
             </div>
         </div>
-
     </Dropdown>
 </DropdownSelect>
