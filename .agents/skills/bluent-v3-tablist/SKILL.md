@@ -1,0 +1,52 @@
+# Bluent v3 TabList — #465 task handoff (unreleased)
+
+> **Task-branch only.** Work belongs to `v3/issue-465-tablist` and PRs target `bluent-v3`. The existing 2.x consumer reference remains authoritative for released users. The Penpot pages are a proposal until the maintainer records design acceptance.
+
+## Source of truth
+
+1. [Canonical v3 TabList reference](../../../docs/v3/components/tab-list.md).
+2. [Design/API contract](../../../docs/v3/design/TABLIST-DESIGN-AND-API-CONTRACT.md).
+3. [Issue #465](https://github.com/vrassouli/Bluent/issues/465) and task PR.
+4. Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `de793d21-d0c9-803a-8008-d6b84869ec73`; boards are listed in the canonical reference.
+5. Source: `src/Bluent.UI/Components/TabListComponent/`, `src/Bluent.UI/Components/OverflowComponent/`, `src/Bluent.UI.Scripts/src/TabList/`, `src/Bluent.UI/Interops/TabListKeyboardInterop.cs`.
+6. Demo: `/components/tablists`, `src/Bluent.UI.Demo.Pages/Pages/Components/TabLists.razor`.
+7. Renderer tests: `tests/RegexSampleGeneratorTest/TabListRenderSemanticsTests.cs`.
+
+## API contract
+
+- `TabList` direct parameters: Appearance, Size, SelectedIndex, SelectedIndexChanged, OnTabAdded, EmptyContent. Inherit ChildContent and Orientation from Overflow and the common Bluent component/Tooltip base.
+- `Tab` direct parameters: Text, MenuLabel, Icon, Href, Match, Data, DeferredLoading, OnClick, Orientation, ChildContent and Actions.
+- Do not invent a new Disabled, Label, activation-mode, keyboard or panel parameter. `disabled` remains a native unmatched attribute.
+- Do not edit `docs/components/tab-list.md`; that is the existing 2.x consumer reference. Use the `docs/v3/` tree for task-branch documentation.
+
+## Semantics rules
+
+- Panel TabLists consist of panel tabs without Href. Visible tabs are native buttons with tab roles and roving tabindex; panels use reciprocal IDREFs. A tab with no ChildContent has no empty panel or dangling aria-controls.
+- Panel tab stops are conditional: visible text/data-only panels get tabindex=0; panels with sequentially focusable descendants get tabindex=-1 so Tab enters the first descendant control/link; hidden panels get tabindex=-1. The host-scoped MutationObserver watches panel child/visibility/focusability changes and is disposed with TabList.
+- Href is route navigation: preserve native anchors and aria-current. If Text is empty, MenuLabel supplies aria-label unless the consumer already supplies aria-label; keep MenuLabel as the overflow title and do not render it as visible text in the primary strip. A Href list is not a panel tablist. Do not mix Href navigation and panel tabs in the same list.
+- Keyboard activation is manual: arrows/Home/End move focus only; Enter/Space and pointer clicks select. Do not eagerly activate while DeferredLoading content is pending.
+- Horizontal ArrowLeft/Right follows visual order and reverses for RTL; vertical uses Up/Down; Home/End wrap navigation semantics skip disabled and overflow-hidden tabs.
+- Overflow Popover/MenuList owns popup, close, dismissal and focus return. Overflow MenuItem representations are menu items, never a second `role=tab`.
+- JS listeners are scoped to the TabList host and disposed. Do not add document-global listeners or a competing popup/focus engine.
+- Do not infer native Windows Contrast Themes or spoken screen-reader acceptance from Chromium AX or browser forced-colors emulation.
+
+## Verification commands
+
+```bash
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~TabListRenderSemanticsTests
+dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+npm run build --prefix src/Bluent.UI.Scripts
+npm run build:scss --prefix src/Bluent.UI
+node scripts/quality/probe_v3_tablist.mjs  # Chrome + actual local Blazor WebAssembly page; see evidence README
+python scripts/quality/check_v3_docs_contract.py
+python scripts/quality/check_v3_skill_contract.py
+python scripts/quality/check_markdown_links.py
+```
+
+The current local Chrome/WebAssembly probe is **31/31 assertions passed**, including interactive-panel Tab entry, Home/End, Space, Shift+Tab re-entry, dark color-scheme and browser-emulated forced-colors focus visibility. The host and evidence scope are documented in `docs/v3/quality/evidence/issue-465/README.md`. A successful HtmlRenderer test or Release build does not prove production InteractiveServer, Edge, design parity, native OS contrast or spoken AT. Record those evidence classes separately.
+
+## Release isolation
+
+Never merge into `Dev`, `main`, stable/release branches or 2.x. Never publish NuGet packages or deploy the task branch. Issue #465 remains In Progress until the family-level acceptance checklist is complete, the owner decision is recorded, exact-head CI passes and the PR is accepted/merged to `bluent-v3`.

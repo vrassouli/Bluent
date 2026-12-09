@@ -189,6 +189,8 @@ The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/com
 The following pages describe an isolated, unreleased integration line. They are not consumer API documentation for the current stable 2.x NuGet packages.
 
 - [Bluent v3 canonical index](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/README.md)
+- [TabList v3 implementation record (#465, in progress)](https://github.com/vrassouli/Bluent/blob/v3/issue-465-tablist/docs/v3/components/tab-list.md): panel tab semantics, manual keyboard activation, separate native Href anchors, overflow selection/focus behavior and source/build/browser evidence. Penpot remains an engineering proposal, not accepted design; this is not released consumer guidance.
+- [TabList v3 design/API contract](https://github.com/vrassouli/Bluent/blob/v3/issue-465-tablist/docs/v3/design/TABLIST-DESIGN-AND-API-CONTRACT.md)
 - [RangeSlider v3 component record (#443)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/range-slider.md)
 - [RangeSlider design/API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RANGESLIDER-DESIGN-AND-API-CONTRACT.md)
 - [RangeSlider implementation Skill](https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-rangeslider/SKILL.md)

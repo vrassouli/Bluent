@@ -1,0 +1,58 @@
+# TabList #465 — Chrome / WebAssembly evidence
+
+- Branch: `v3/issue-465-tablist`
+- Probe: [`scripts/quality/probe_v3_tablist.mjs`](../../../../../scripts/quality/probe_v3_tablist.mjs)
+- Browser: Chrome headless via DevTools Protocol on MacBook3
+- Hosting: local Blazor WebAssembly Debug host using the root base path (published Release host uses `/Bluent/`; this probe does not alter production base-path configuration)
+- Route: `/components/tablists`
+- Captured: 2026-12-09T18:02:43.586Z
+- Result: **31/31 assertions passed; 0 failed**
+
+## Assertions
+
+- PASS — Panel composition exposes tablist and an accessible name
+- PASS — Panel tabs expose reciprocal tab/panel relationships
+- PASS — Panel selection has exactly one selected visible panel
+- PASS — Selected panels expose a sequential focus target
+- PASS — Href items remain accessible native anchors, not panel tabs
+- PASS — Horizontal ArrowRight moves focus without activating a tab
+- PASS — Enter manually activates focused panel tab
+- PASS — Interactive panel is not an extra sequential focus stop
+- PASS — Tab from a selected tab with interactive content enters its first child control
+- PASS — Shift+Tab from a panel control returns to its selected tab
+- PASS — End moves focus to the last enabled tab without selecting it
+- PASS — Home moves focus to the first enabled tab
+- PASS — Space manually activates the focused panel tab
+- PASS — Tab from the selected tab enters its active panel
+- PASS — Shift+Tab re-enters on the selected tab, not the last focused unselected tab
+- PASS — Vertical TabList declares vertical orientation
+- PASS — Vertical ArrowDown moves focus to the next visible tab
+- PASS — Disabled tabs are skipped by arrow navigation
+- PASS — RTL TabList reports RTL direction and tab semantics
+- PASS — RTL ArrowLeft moves to the next visual tab
+- PASS — 320px TabList moves excess tabs into overflow and shows trigger
+- PASS — Overflow leaves a visible tab navigation entry point
+- PASS — Overflow trigger opens the shared Popover/MenuList surface
+- PASS — Selecting an overflow MenuItem selects and reveals its original panel
+- PASS — Selecting an overflow MenuItem dismisses its Popover and restores focus to the trigger
+- PASS — Browser dark color-scheme emulation is active
+- PASS — Browser forced-colors emulation is active
+- PASS — Native Tab navigation exposes a visible tab focus ring in forced-colors emulation
+- PASS — 320px viewport does not create document-level horizontal scroll
+- PASS — 320px TabList still exposes overflow trigger and hidden tabs
+- PASS — No unexpected browser runtime, console, or HTTP errors
+
+## Artifacts
+
+- `chrome-wasm-report.json` — full structured assertion evidence and diagnostics.
+- `chrome-wasm-desktop.png` — desktop composition and open-overflow diagnostic capture.
+- `chrome-wasm-overflow-selection.png` — selected original panel after choosing the overflow menu item.
+- `chrome-wasm-dark-scheme.png` — browser `prefers-color-scheme: dark` emulation.
+- `chrome-wasm-forced-colors.png` — browser `forced-colors: active` emulation and keyboard focus ring.
+- `chrome-wasm-mobile-320.png` — 320px viewport, no document-level horizontal scroll.
+
+## Scope and limitations
+
+This evidence validates the actual Blazor WebAssembly page and Chromium interactions for the captured source state. It covers semantic roles/IDREFs, keyboard focus/activation (arrows, Home/End, Enter/Space, Tab/Shift+Tab), vertical and RTL navigation, disabled-tab skipping, native Href anchors and accessible names, conditional panel tab stops (text-only panels versus panels with interactive descendants), overflow measurement and trigger, selection through a MenuItem, Popover dismissal/focus return, 320px reflow, browser dark color-scheme emulation and forced-colors focus visibility.
+
+The host is a local Debug WASM host with a root base href; it is not the published Release host. Color-scheme and forced-colors checks are browser emulation only. This is not a pixel-diff approval, Windows native Contrast Themes run, spoken Narrator/NVDA/VoiceOver acceptance, Edge result, production-published InteractiveServer result, or exact-head hosted CI result. Those acceptance gates remain separate.
