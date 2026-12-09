@@ -14,14 +14,14 @@
 - Exact-head hosted CI: **14/14 workflows passed** after rerunning the transient Button Runtime failure; WebKit Portal Lab also passed on rerun. Delegated technical review was recorded as COMMENT, not a human APPROVE. Issue #462 is closed and Project #5 Status is Done.
 - Local release gates at merge: solution build 0 warnings / 0 errors; full tests 498/498; Menu 5/5; MenuList 4/4; Chrome/Edge × Server/WASM MenuList runtime 304/304; real MenuList consumers 96/96; nested submenu viewport 60/60 with zero horizontal overflow at 320/390/1200 LTR/RTL; Popover bundle 32/32 and foundation compatibility 8/8.
 - No stable Dev/main, 2.x package, release or deployment changes. Spoken Narrator/NVDA/VoiceOver, independent human design sign-off and pixel-diff certification are not claimed.
-## 2026-12-07 Drawer #460 — handoff checkpoint
+## 2026-12-07 Drawer #460 — completed
 
-- Keep Issue #460 / Project #5 **In progress** on v3/issue-460-drawer targeting bluent-v3. Commit 7261c591 is pushed; Draft PR #608 targets bluent-v3 and exact-head hosted CI is running. No stable 2.x merge/release.
-- Local gates: Release solution build 0 warnings / 0 errors; 487/487 Release tests; Drawer renderer 11/11; Demo Debug build 0/0; docs 0 findings; Skills 7 files / 0 errors; Overlay 6/6; Sass, JS syntax and diff check pass.
-- Chrome Debug WASM smoke verifies named dialog, fixed header/footer + scroll body, explicit close, Popover Escape before parent, nested Drawer close preserving parent, and scoped Dark/RTL Escape close. The explicitly typed object? OnClose callback removes the previous runtime binding exception. One unidentified network 404 remains; no Blazor/JS runtime exception. Final Tab/Shift+Tab containment and active-element focus return, Edge, native HC, spoken AT and pixel-diff still need evidence.
-- Reviewed compiled API delta: Drawer +6 properties/+2 methods; DrawerContent +2 properties; no prior API removals/signature changes, 140 types / 825 properties / 200 methods. Canonical compiled CLR checker passes; regression suite 18/18. three Drawer boards remain DESIGN DRAFT. Penpot plugin suspended during final status verification, so do not claim board acceptance.
-- This is a narrow one-issue exception only; do not resume the broader family queue or alter #421/#552.
-
+- PR #608 was squash-merged into `bluent-v3` as `450ab42cae662a43c46230be8d8afa68acafaea1` from final reviewed head `fb7c5abc8968f2d16b43477d23b627beeac6e221`. Issue #460 is closed as completed; GitHub Project #5 Status is verified **Done**; Epic #416 checklist and PR #608 completion notes are synchronized.
+- Exact-head hosted CI: **55/55 checks succeeded** across 11 workflow runs; real compatibility-browser matrix: **30/30 jobs**. Local Release solution build: 0 warnings / 0 errors; full solution tests: 487/487; focused Drawer HtmlRenderer: 11/11; compiled CLR API contract: 18/18.
+- Final local Chrome/Debug WebAssembly acceptance verified named dialog semantics, fixed header/footer and long-body scrolling, explicit service close, detached Popover Escape priority, nested Drawer close, scoped Dark/RTL, Tab/Shift+Tab containment and wrapping, and Escape focus restoration to the exact launcher.
+- Penpot Page 77 and all three editable Drawer boards (anatomy/API; positions/sizes/themes; responsive/RTL/accessibility) were inspected and exported. Each visibly carries **AI REVIEWED · DESIGN ACCEPTED** under delegated technical/design review; no independent human designer signature is claimed.
+- Explicit limits: native Windows High Contrast acceptance, spoken NVDA/Narrator/VoiceOver output, pixel-diff certification and an Edge-specific interactive keyboard/focus manual run are not claimed. One earlier browser diagnostic recorded an unidentified network 404 without a surfaced URL; no Blazor/JavaScript runtime exception remained after the callback fix.
+- Scope boundary: merged only to the unreleased `bluent-v3` line. No `Dev`/`main`/2.x source merge, NuGet publication, stable release or deployment change.
 ## 2026-12-06 Menu #461 — active implementation checkpoint
 
 - GitHub Project #5 Status remains **In progress**. Issue #461 stays on isolated branch `v3/issue-461-menu`, targeting `bluent-v3`; no `Dev`, `main`, stable/v2.x, package or deployment changes are included.

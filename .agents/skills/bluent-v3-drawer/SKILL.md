@@ -1,6 +1,6 @@
 # Drawer — Bluent v3 task Skill (#460)
 
-> **In progress · unreleased.** Use this Skill only for the isolated v3/issue-460-drawer task targeting bluent-v3. It is not the 2.x consumer API or a released v3 NuGet contract. Existing 2.x consumers must follow the existing Bluent consumer Skill and installed package version.
+> **Completed · merged into bluent-v3 via PR #608 on 2026-12-07.** Merge commit: 450ab42cae662a43c46230be8d8afa68acafaea1. This Skill documents the merged, still-unreleased v3 Drawer API; it is not the 2.x consumer API or a released v3 NuGet contract. Existing 2.x consumers must follow the existing Bluent consumer Skill and installed package version.
 
 ## Sources of truth
 
@@ -54,4 +54,12 @@ A renderer test or build is not a substitute for real browser keyboard, responsi
 
 ## Branch and release isolation
 
-Work only on v3/issue-460-drawer, targeting bluent-v3. Never merge to Dev, main, stable/release branches or 2.x. Do not publish a NuGet package or deploy. This Skill remains a task handoff until the issue's evidence is complete, the PR is accepted/merged and Project #5 reaches Done.
+The implementation branch v3/issue-460-drawer was squash-merged through PR #608 into bluent-v3 as 450ab42cae662a43c46230be8d8afa68acafaea1. Issue #460 is closed as completed; GitHub Project #5 Status is Done. The final reviewed head was fb7c5abc8968f2d16b43477d23b627beeac6e221.
+
+Final acceptance record (2026-12-07): Release solution build 0 warnings / 0 errors; full Release tests 487/487; focused Drawer HtmlRenderer tests 11/11; compiled CLR API contract 18/18; exact-head hosted CI 55/55 checks across 11 workflow runs; real compatibility-browser workflow 30/30 jobs. Chrome Debug WebAssembly confirms modal Tab / Shift+Tab containment and wrapping, Escape close and focus restoration to the exact launcher, plus nested Drawer and detached Popover behavior.
+
+The three editable Page 77 Penpot boards (anatomy/API, positions/sizes/themes, responsive/RTL/accessibility) were inspected and exported; each visibly carries AI REVIEWED · DESIGN ACCEPTED under delegated technical/design review. This is not an independent human designer signature.
+
+Explicit limits: native Windows High Contrast acceptance, spoken NVDA/Narrator/VoiceOver output, pixel-diff certification and an Edge-specific interactive keyboard/focus manual run are not claimed. One earlier browser diagnostic recorded an unidentified network 404 without a surfaced URL; no Blazor/JavaScript runtime exception remained after the callback fix.
+
+The merged v3 implementation remains unreleased. Never merge it into Dev, main, stable/release branches or 2.x; do not publish NuGet packages or deploy from this task.
