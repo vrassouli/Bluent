@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- [Bluent.UI, v3 development] DropdownList #464 now synchronizes one-way scalar `Value` changes without requiring `ValueChanged`, validates provider-resolved values before replacing the selected snapshot, and cancels superseded virtualized active-item requests on rapid keyboard movement, filter change and disposal. No public parameter or callback is added; released 2.x reference and packages are unchanged. Focused regressions pass 10/10; Release solution build has 0 warnings/errors; full .NET suite passes 508/508; local Chrome/Edge × WebAssembly/production InteractiveServer matrix passes 62/62. Exact-head hosted CI and design/parity review remain pending. See [M52](docs/v3/design/MIGRATION-IMPACT-LEDGER.md) and [DropdownList v3 reference](docs/v3/components/dropdown-list.md).
+- [Bluent.UI.Demo, v3 development] Adds the dedicated `/components/dropdown-lists` showcase for provider-backed scalar/multi selection, external value hydration, presentational item content, filter/empty/clear options, whole-control attributes and Persian RTL. It uses existing APIs only and explicitly excludes unsupported per-option Disabled and type-ahead behavior. This is isolated unreleased v3 work.
+
 Entries should identify affected packages when a change is not ecosystem-wide,
 for example `[Bluent.UI.Charts]`. Breaking changes must start with
 `**Breaking:**` and link to migration guidance.

@@ -1,0 +1,270 @@
+{
+  "issue": 464,
+  "component": "DropdownList",
+  "browser": "Chrome",
+  "mode": "WebAssembly",
+  "route": "/components/dropdown-lists",
+  "url": "http://127.0.0.1:55078/components/dropdown-lists",
+  "createdAt": "2026-12-09T17:15:01.124Z",
+  "checks": [
+    {
+      "name": "interactive Blazor showcase mounted with native dropdown triggers",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "all disclosure triggers are native buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 10,
+        "allButtons": true,
+        "nestedButtons": 0,
+        "rtlDirection": "rtl",
+        "disabled": true,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "no nested interactive buttons",
+      "pass": true,
+      "details": {
+        "triggerCount": 10,
+        "allButtons": true,
+        "nestedButtons": 0,
+        "rtlDirection": "rtl",
+        "disabled": true,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "whole-control disabled state reaches native trigger",
+      "pass": true,
+      "details": {
+        "triggerCount": 10,
+        "allButtons": true,
+        "nestedButtons": 0,
+        "rtlDirection": "rtl",
+        "disabled": true,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "invalid state reaches trigger accessibility surface",
+      "pass": true,
+      "details": {
+        "triggerCount": 10,
+        "allButtons": true,
+        "nestedButtons": 0,
+        "rtlDirection": "rtl",
+        "disabled": true,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "RTL host resolves to right-to-left",
+      "pass": true,
+      "details": {
+        "triggerCount": 10,
+        "allButtons": true,
+        "nestedButtons": 0,
+        "rtlDirection": "rtl",
+        "disabled": true,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "single listbox exposes named listbox and option semantics",
+      "pass": true,
+      "details": {
+        "triggerName": "Choose a person",
+        "hasPopup": "listbox",
+        "controls": "fc5b804_listbox",
+        "role": "listbox",
+        "listName": "Options",
+        "tabIndex": "0",
+        "options": 9,
+        "allOptionsNamed": true,
+        "allHavePositions": true,
+        "nestedInteractive": 0
+      }
+    },
+    {
+      "name": "virtualized options publish logical position and set size",
+      "pass": true,
+      "details": {
+        "triggerName": "Choose a person",
+        "hasPopup": "listbox",
+        "controls": "fc5b804_listbox",
+        "role": "listbox",
+        "listName": "Options",
+        "tabIndex": "0",
+        "options": 9,
+        "allOptionsNamed": true,
+        "allHavePositions": true,
+        "nestedInteractive": 0
+      }
+    },
+    {
+      "name": "option content contains no nested interactive descendants",
+      "pass": true,
+      "details": {
+        "triggerName": "Choose a person",
+        "hasPopup": "listbox",
+        "controls": "fc5b804_listbox",
+        "role": "listbox",
+        "listName": "Options",
+        "tabIndex": "0",
+        "options": 9,
+        "allOptionsNamed": true,
+        "allHavePositions": true,
+        "nestedInteractive": 0
+      }
+    },
+    {
+      "name": "ArrowDown resolves aria-activedescendant to a rendered option",
+      "pass": true,
+      "details": {
+        "id": "fc5b804_listbox_option_1",
+        "selected": "true"
+      }
+    },
+    {
+      "name": "Escape closes the popup and restores focus to its trigger",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "multi-select exposes aria-multiselectable and selected-value tags",
+      "pass": true,
+      "details": {
+        "multi": "true",
+        "options": 9,
+        "selected": 0,
+        "selectedTexts": [],
+        "optionTexts": [
+          {
+            "text": "Name 111 Last name 111",
+            "selected": "false",
+            "position": "112"
+          },
+          {
+            "text": "Name 112 Last name 112",
+            "selected": "false",
+            "position": "113"
+          },
+          {
+            "text": "Name 113 Last name 113",
+            "selected": "false",
+            "position": "114"
+          },
+          {
+            "text": "Name 114 Last name 114",
+            "selected": "false",
+            "position": "115"
+          },
+          {
+            "text": "Name 115 Last name 115",
+            "selected": "false",
+            "position": "116"
+          },
+          {
+            "text": "Name 116 Last name 116",
+            "selected": "false",
+            "position": "117"
+          },
+          {
+            "text": "Name 117 Last name 117",
+            "selected": "false",
+            "position": "118"
+          },
+          {
+            "text": "Name 118 Last name 118",
+            "selected": "false",
+            "position": "119"
+          }
+        ],
+        "wrapperText": "Name 1 Last name 1\nName 3 Last name 3\nSet external values: 2, 5, 8\nClear external values\n\nValues: 1, 3 · ValuesChanged calls: 0 · item callbacks: 0",
+        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f556522cf\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f6674621b\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f6befb623\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f6e04d686\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f4d0ae234\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"f22ffdf5d_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f150a6ab0\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"f21e1a64b\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f553a1f76\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f44efe265\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"fb4b8ca0\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
+        "tagNodes": 10,
+        "scrollTop": 0,
+        "pos": true
+      }
+    },
+    {
+      "name": "multi-select options expose logical positions",
+      "pass": true,
+      "details": {
+        "multi": "true",
+        "options": 9,
+        "selected": 0,
+        "selectedTexts": [],
+        "optionTexts": [
+          {
+            "text": "Name 111 Last name 111",
+            "selected": "false",
+            "position": "112"
+          },
+          {
+            "text": "Name 112 Last name 112",
+            "selected": "false",
+            "position": "113"
+          },
+          {
+            "text": "Name 113 Last name 113",
+            "selected": "false",
+            "position": "114"
+          },
+          {
+            "text": "Name 114 Last name 114",
+            "selected": "false",
+            "position": "115"
+          },
+          {
+            "text": "Name 115 Last name 115",
+            "selected": "false",
+            "position": "116"
+          },
+          {
+            "text": "Name 116 Last name 116",
+            "selected": "false",
+            "position": "117"
+          },
+          {
+            "text": "Name 117 Last name 117",
+            "selected": "false",
+            "position": "118"
+          },
+          {
+            "text": "Name 118 Last name 118",
+            "selected": "false",
+            "position": "119"
+          }
+        ],
+        "wrapperText": "Name 1 Last name 1\nName 3 Last name 3\nSet external values: 2, 5, 8\nClear external values\n\nValues: 1, 3 · ValuesChanged calls: 0 · item callbacks: 0",
+        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f556522cf\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f6674621b\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f6befb623\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f6e04d686\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f4d0ae234\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"f22ffdf5d_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f150a6ab0\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"f21e1a64b\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f553a1f76\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f44efe265\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"fb4b8ca0\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
+        "tagNodes": 10,
+        "scrollTop": 0,
+        "pos": true
+      }
+    },
+    {
+      "name": "external multi-value update is rendered by the parent-owned model",
+      "pass": true,
+      "details": {
+        "clicked": true,
+        "text": "Name 2 Last name 2\nName 5 Last name 5\nName 8 Last name 8\nSet external values: 2, 5, 8\nClear external values\n\nValues: 2, 5, 8 · ValuesChanged calls: 0 · item callbacks: 0"
+      }
+    },
+    {
+      "name": "320px viewport does not introduce horizontal page overflow",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "scrollWidth": 320,
+        "bodyScrollWidth": 320,
+        "overflow": false
+      }
+    }
+  ],
+  "exceptions": []
+}

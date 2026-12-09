@@ -219,10 +219,23 @@ const probeBrowser = async (engine, base, route) => {
   };
 
   const clickSelector = async selector => {
-    const point = await evaluate("(() => { const target = document.querySelector(" + JSON.stringify(selector) + "); if (!target) return null; target.scrollIntoView({ block: 'center' }); const r = target.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()");
-    if (!point) throw Error("Could not resolve interactive element: " + selector);
-    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: point.x, y: point.y, button: "left", clickCount: 1 });
-    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: point.x, y: point.y, button: "left", clickCount: 1 });
+    const locate = async () => evaluate("(() => { const trigger=document.querySelector('[data-testid=button-managed-dropdown-trigger]'); const surfaceId=trigger?.getAttribute('aria-controls'); const surface=surfaceId?document.getElementById(surfaceId):null; const matches=[...document.querySelectorAll(" + JSON.stringify(selector) + ")]; const visible=item => { const r=item.getBoundingClientRect(); if(!item.isConnected || item.getClientRects().length===0 || r.width<=0 || r.height<=0) return false; for(let node=item;node && node instanceof Element;node=node.parentElement){const s=getComputedStyle(node); if(s.display==='none' || s.visibility==='hidden' || Number(s.opacity)===0) return false;} return true; }; const scoped=surface?.querySelector(" + JSON.stringify(selector) + "); const target=(scoped && visible(scoped))?scoped:matches.find(visible); if(!target) return {missing:matches.length===0,candidates:matches.map(item=>{const r=item.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,visible:visible(item)};})}; let r=target.getBoundingClientRect(); let x=r.left+r.width/2,y=r.top+r.height/2; let hit=document.elementFromPoint(x,y); const inViewport=r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight; if(!inViewport || !(hit===target||target.contains(hit))){if(!surface || !surface.contains(target)) target.scrollIntoView({block:'center',inline:'center'}); r=target.getBoundingClientRect(); x=r.left+r.width/2; y=r.top+r.height/2; hit=document.elementFromPoint(x,y);} return {x,y,hitVerified:!!hit&&(hit===target||target.contains(hit)),hitTestId:hit?.getAttribute?.('data-testid')??hit?.closest?.('[data-testid]')?.getAttribute?.('data-testid')??null,inSurface:!!surface?.contains(target),inViewport:r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight}; })()");
+    let point=await locate();
+    if(!point || point.missing) throw Error("Could not resolve interactive element: " + selector + "; " + JSON.stringify(point));
+    let stable=false;
+    for(let attempt=0;attempt<4;attempt++) {
+      if(!point.hitVerified) throw Error("Pointer hit test missed " + selector + "; " + JSON.stringify(point));
+      await send("Input.dispatchMouseEvent", {type:"mouseMoved",x:point.x,y:point.y});
+      await sleep(60);
+      const refreshed=await locate();
+      if(!refreshed || refreshed.missing || !refreshed.hitVerified) throw Error("Target lost after hover: " + selector + "; " + JSON.stringify(refreshed));
+      stable=Math.abs(refreshed.x-point.x)<1 && Math.abs(refreshed.y-point.y)<1;
+      point=refreshed;
+      if(stable) break;
+    }
+    if(!stable) throw Error("Target geometry did not settle after hover: " + selector + "; " + JSON.stringify(point));
+    await send("Input.dispatchMouseEvent", {type:"mousePressed",x:point.x,y:point.y,button:"left",clickCount:1});
+    await send("Input.dispatchMouseEvent", {type:"mouseReleased",x:point.x,y:point.y,button:"left",clickCount:1});
     await sleep(180);
   };
   const waitForManagedDropdown = async (expanded, restoreFocus = false) => {

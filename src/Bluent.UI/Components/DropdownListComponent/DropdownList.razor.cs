@@ -28,6 +28,8 @@ public partial class DropdownList<TItem, TValue>
     private bool _disposed;
     private bool _listKeyboardAttached;
     private bool _triggerKeyboardAttached;
+    private CancellationTokenSource? _activeItemRequest;
+    private long _activeItemRequestVersion;
 
     [Parameter] public Placement DropdownPlacement { get; set; } = Placement.BottomStart;
     [Parameter] public int MaxHeight { get; set; } = 180;
@@ -126,7 +128,10 @@ public partial class DropdownList<TItem, TValue>
 
     protected override async Task OnParametersSetAsync()
     {
-        if (!Equals(_value, Value))
+        // Value/ValueChanged belongs to scalar selection. In multi-select mode,
+        // Values/ValuesChanged is the only selection source; the scalar default
+        // must never overwrite the Values snapshot hydrated above.
+        if (!IsMultiSelect && !Equals(_value, Value))
         {
             _value = Value;
             await OnValueChanged();
@@ -136,16 +141,29 @@ public partial class DropdownList<TItem, TValue>
 
     private async Task OnValueChanged()
     {
-        if (!ValueChanged.HasDelegate)
+        if (IsMultiSelect)
             return;
+
+        // Value may be controlled one-way. Its display snapshot must follow the
+        // parent parameter even when no ValueChanged callback was supplied.
         if (Value is null)
-            await ClearSelection();
-        else
         {
-            var item = ItemProvider?.Invoke(Value);
-            if (item is not null)
-                await AddToSelections(item);
+            await ClearSelection();
+            return;
         }
+
+        var item = ItemProvider?.Invoke(Value);
+        if (item is not null && EqualityComparer<TValue?>.Default.Equals(ItemValue(item), Value))
+        {
+            await AddToSelections(item);
+            return;
+        }
+
+        // The parent owns Value. If its new value cannot be resolved, do not keep
+        // displaying the previous item as though it still represented that value.
+        _selectedItems.Clear();
+        await SelectedItemChanged.InvokeAsync(default);
+        await SelectedItemsChanged.InvokeAsync(Array.Empty<TItem>());
     }
 
     private async ValueTask<ItemsProviderResult<TItem>> ListItemsProvider(ItemsProviderRequest request)
@@ -271,6 +289,7 @@ public partial class DropdownList<TItem, TValue>
 
     private async Task OnFilterChanged(string? filter)
     {
+        CancelActiveItemRequest();
         _filter = filter;
         _activeIndex = -1;
         _activeItem = null;
@@ -364,27 +383,79 @@ public partial class DropdownList<TItem, TValue>
         return null;
     }
 
+    private void CancelActiveItemRequest()
+    {
+        _activeItemRequestVersion++;
+        var request = _activeItemRequest;
+        _activeItemRequest = null;
+        request?.Cancel();
+    }
+
+    private bool IsCurrentActiveItemRequest(CancellationTokenSource request, long version)
+        => !_disposed &&
+           !request.IsCancellationRequested &&
+           version == _activeItemRequestVersion &&
+           ReferenceEquals(_activeItemRequest, request);
+
     private async Task SetActiveIndexAsync(int index)
     {
-        if (_totalItemCount <= 0 || _virtualizer is null)
+        if (_totalItemCount <= 0 || _virtualizer is null || _disposed)
             return;
-        index = Math.Clamp(index, 0, _totalItemCount - 1);
-        _activeIndex = index;
-        if (!_itemsByIndex.TryGetValue(index, out var item))
+
+        CancelActiveItemRequest();
+        var requestVersion = _activeItemRequestVersion;
+        using var requestCancellation = new CancellationTokenSource();
+        _activeItemRequest = requestCancellation;
+
+        try
         {
-            var result = await ItemsProvider(new FilteredItemsProviderRequest(index, 1, _filter, CancellationToken.None));
-            item = result.Items.FirstOrDefault();
-            if (item is not null)
+            index = Math.Clamp(index, 0, _totalItemCount - 1);
+            _activeIndex = index;
+
+            if (!_itemsByIndex.TryGetValue(index, out var item))
             {
-                _itemsByIndex[index] = item;
-                _itemIndices[item] = index;
+                var result = await ItemsProvider(new FilteredItemsProviderRequest(
+                    index, 1, _filter, requestCancellation.Token));
+                if (!IsCurrentActiveItemRequest(requestCancellation, requestVersion))
+                    return;
+
+                item = result.Items.FirstOrDefault();
+                if (item is not null)
+                {
+                    _itemsByIndex[index] = item;
+                    _itemIndices[item] = index;
+                }
             }
+
+            if (!IsCurrentActiveItemRequest(requestCancellation, requestVersion))
+                return;
+
+            _activeItem = item;
+            if (item is null)
+            {
+                await InvokeAsync(StateHasChanged);
+                return;
+            }
+
+            var module = await GetModuleAsync();
+            if (!IsCurrentActiveItemRequest(requestCancellation, requestVersion))
+                return;
+
+            if (module is not null)
+                await module.InvokeVoidAsync("scrollVirtualizedItem", requestCancellation.Token, _listViewport, index, ItemSize);
+
+            if (IsCurrentActiveItemRequest(requestCancellation, requestVersion))
+                await InvokeAsync(StateHasChanged);
         }
-        _activeItem = item;
-        var module = await GetModuleAsync();
-        if (module is not null)
-            await module.InvokeVoidAsync("scrollVirtualizedItem", _listViewport, index, ItemSize);
-        await InvokeAsync(StateHasChanged);
+        catch (OperationCanceledException) when (requestCancellation.IsCancellationRequested)
+        {
+            // A newer keyboard movement, filter change or disposal superseded this request.
+        }
+        finally
+        {
+            if (ReferenceEquals(_activeItemRequest, requestCancellation))
+                _activeItemRequest = null;
+        }
     }
 
     private Task FocusListboxAsync() => _listViewport.FocusAsync(preventScroll: true).AsTask();
@@ -439,6 +510,7 @@ public partial class DropdownList<TItem, TValue>
     public override async ValueTask DisposeAsync()
     {
         _disposed = true;
+        CancelActiveItemRequest();
         _dropdown?.UnregisterSurfaceFocus(FocusPopupAsync);
         try
         {
