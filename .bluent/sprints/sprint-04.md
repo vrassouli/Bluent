@@ -331,3 +331,11 @@ did not change.
 - Owned Penpot Page 80 contains three editable DRAFT boards; the API boundary, selection/trigger semantics and keyboard/accessibility ownership are recorded in the design/API contract.
 - Focused renderer tests 7/7; full Release solution build 0 warnings/errors; full solution tests 494/494; Sass rebuilt (legacy upstream deprecation warnings); docs contract 0 findings; Skill contract 7 files/0 errors; 333 Markdown files link-checked; `git diff --check` clean.
 - Chrome/Edge × WebAssembly/production-published InteractiveServer matrix: **108/108** assertions (27/27 in each cell). Covers dropdown/listbox semantics, keyboard and virtualized navigation, Tag dismissal, outside click, TopStart/BottomStart, RTL, 320px no-page-overflow, WASM Light/Dark switch, forced-colors emulation and reduced motion. Native Windows Contrast Themes, spoken AT, exact-head hosted CI, human Penpot sign-off and the complete 12-placement visual reflow matrix remain open. No PR/review transition or stable Dev/main/2.x source/package is changed.
+
+## Bluent v3 additive component work — Menu family (2026-12-09)
+
+This is a v3 workstream on the separate `bluent-v3` integration branch; it does not change Sprint 4’s historical `Dev`/2.x base scope.
+
+- MenuList #462 is complete: PR #611 was squash-merged into `bluent-v3` as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`; exact-head hosted CI passed 14/14 workflows; Project #5 Done.
+- MenuItem #517 is **In progress** on `v3/issue-517-menuitem`. The accepted Page 81 design/API contract preserves the current public parameters, Checked visual-only and Data passthrough; implementation, showcase, docs, Skill, M51 migration, 505/505 tests and local browser matrix 108/108 are recorded.
+- Hosted exact-head CI and delegated technical review are still required before moving #517 to Review/Done. No Dev/main/stable/2.x changes or package/release/deployment actions are allowed.

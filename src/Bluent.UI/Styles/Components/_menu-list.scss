@@ -98,6 +98,9 @@
         }
 
         &.disabled {
+            // Disabled menuitems remain programmatically focusable in the menu sequence,
+            // but must not receive pointer events that could open a submenu Popover.
+            pointer-events: none;
             color: var(--colorNeutralForegroundDisabled);
 
             &:hover {

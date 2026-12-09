@@ -32,7 +32,7 @@
         <h3 class="mt-8">MenuList keyboard navigation and nested lists</h3>
         <section id="menulist-keyboard-showcase" class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
             <p class="mb-0">
-                Open the menu and use ArrowUp / ArrowDown to move through this list, including the disabled command.
+                Open the menu and use ArrowUp / ArrowDown to move through this list, including disabled commands and the disabled submenu trigger. The checked-looking command is a visual marker only; the link remains a native anchor.
                 Home and End move to the first and last item; printable characters use typeahead. The nested list has
                 its own navigation sequence, and Escape returns to its parent item.
             </p>
@@ -49,6 +49,18 @@
                               disabled
                               OnClick="@(() => RecordMenuListAction("Disabled command"))"
                               data-testid="menulist-showcase-disabled" />
+                    <MenuItem Title="Pinned command" Checked
+                              OnClick="@(() => RecordMenuListAction("Pinned command"))"
+                              data-testid="menulist-showcase-checked" />
+                    <MenuItem Title="Open MenuItem reference" Href="/components/menus#menulist-keyboard-showcase"
+                              data-testid="menulist-showcase-link" />
+                    <MenuItem Title="Unavailable options" disabled data-testid="menulist-showcase-disabled-submenu">
+                        <MenuList aria-label="Unavailable options">
+                            <MenuItem Title="Unavailable child command"
+                                      OnClick="@(() => RecordMenuListAction("Unavailable child command"))"
+                                      data-testid="menulist-showcase-disabled-child" />
+                        </MenuList>
+                    </MenuItem>
                     <MenuItem Title="More options" data-testid="menulist-showcase-submenu">
                         <MenuList aria-label="More options">
                             <MenuItem Title="Archive project"
