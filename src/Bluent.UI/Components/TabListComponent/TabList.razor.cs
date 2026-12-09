@@ -6,7 +6,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class TabList
+public partial class TabList : IAsyncDisposable
 {
     //private bool _shouldCheckOverflow;
     private readonly List<TabListTabItem> _tabItems = new();
@@ -140,7 +140,7 @@ public partial class TabList
         }
     }
 
-    public override async ValueTask DisposeAsync()
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         try
         {
