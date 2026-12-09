@@ -1,10 +1,10 @@
 # Issue #464 — DropdownList evidence ledger
 
-> Current status: **In progress · unreleased**. All evidence is scoped to `v3/issue-464-dropdownlist`; no `Dev`/`main`/stable package or deployment changes are included.
+> Current status: **delegated AI technical/design review complete · ready for `bluent-v3` integration** (unreleased). All evidence is scoped to `v3/issue-464-dropdownlist`; no `Dev`/`main`/stable package or deployment changes are included.
 
 ## Design provenance
 
-Owned Penpot file **Bluent v3 Design System**, Page 82 (`a447c3e1-4964-807c-8009-1202f7b42f06`). Editable boards: anatomy/API (`a447c3e1-4964-807c-8009-12036bf2efce`), states/filtering/virtualization (`a447c3e1-4964-807c-8009-120370be883e`) and accessibility/keyboard/RTL/responsive (`a447c3e1-4964-807c-8009-1203a978261c`). Initial PNG exports were inspected. Boards remain DRAFT; no maintainer/design approval, independent designer sign-off or pixel-diff certification is claimed.
+Owned Penpot file **Bluent v3 Design System**, Page 82 (`a447c3e1-4964-807c-8009-1202f7b42f06`). Editable boards: anatomy/API (`a447c3e1-4964-807c-8009-12036bf2efce`), states/filtering/virtualization (`a447c3e1-4964-807c-8009-120370be883e`) and accessibility/keyboard/RTL/responsive (`a447c3e1-4964-807c-8009-1203a978261c`). All three editable board exports were re-inspected on 2026-12-09 and accepted in a maintainer-requested delegated AI design/API review. Board labels record **AI REVIEWED · DESIGN ACCEPTED (DELEGATED)**. This is not independent human designer sign-off or pixel-diff certification.
 
 ## Local .NET and contract checkpoints
 
@@ -56,6 +56,10 @@ These are local browser-runtime/DOM assertions, not a human visual parity review
 - Multi-select parameter lifecycle no longer runs scalar `Value` synchronization and cannot overwrite the `Values` selection snapshot.
 - Starting a new active virtualized index cancels the previous provider request; filter/dispose paths cancel outstanding requests too.
 
-## Pending gates
+## Exact-head hosted CI and shared browser regression
 
-Exact-head hosted GitHub CI, maintainer technical review, formal design/parity review and final acceptance/merge into `bluent-v3` remain pending. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance are not claimed. Penpot Page 82 remains DRAFT. Project #5 remains **In progress**; a Draft PR may be used for review but does not satisfy the Review/Done acceptance gate.
+The implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea` completed **63/63 GitHub check runs successfully**, with zero failures or pending checks. The Button Runtime workflow (`48391319406`), Compatibility Browsers (`48391319381`) and DropdownSelect interaction/source workflow (`48391320080`) are green. The shared Button probe matrix was rerun locally after its targeting correction: **304/304** across Chrome/Edge × WebAssembly/InteractiveServer; full solution tests remain **508/508**. These figures are tied to the listed SHA; the review-record commit triggers a fresh exact-head CI run.
+
+## Delegated review result and remaining limits
+
+The implementation and retained evidence received a maintainer-requested delegated AI technical/design review on 2026-12-09. The review found no source/API/ARIA/ownership or responsive/RTL contradiction in the reviewed scope. The current public API remains unchanged; per-option `Disabled` and type-ahead are explicitly excluded. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance, independent human designer sign-off, pixel-diff certification and blanket WCAG certification are not claimed. The broader Epic #416 demo/interaction-primitives workstreams (#420/#421) remain tracked separately and do not replace this component-specific evidence.

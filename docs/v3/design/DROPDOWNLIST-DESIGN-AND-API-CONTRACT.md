@@ -1,6 +1,6 @@
 # DropdownList — Fluent design and API contract (#464)
 
-> **Status: engineering proposal / DRAFT · not design-approved.** Scoped to the isolated #464 v3 task branch. Preserves the current public API and shared primitive ownership; adds no new component parameters.
+> **Status: delegated AI design/API parity review accepted 2026-12-09.** This is a maintainer-requested review, not independent human designer sign-off or pixel-diff certification. Scoped to the isolated #464 v3 task branch; preserves the current public API and shared primitive ownership.
 
 ## Provenance and review state
 
@@ -11,7 +11,7 @@
 - Board B — states/virtualization: `a447c3e1-4964-807c-8009-120370be883e`.
 - Board C — accessibility/RTL: `a447c3e1-4964-807c-8009-1203a978261c`.
 - References: [Fluent 2](https://fluent2.microsoft.design/) and [Microsoft Fluent Web Components Listbox](https://learn.microsoft.com/en-us/fluent-ui/web-components/components/listbox).
-- Design-to-code review pending. PNG exports were inspected for layout integrity; this is not pixel-diff or independent designer sign-off.
+- Delegated AI design/API parity review completed 2026-12-09 against all three editable board exports, the current public API/source, and retained Chrome/Edge WebAssembly/InteractiveServer evidence. API ownership, state semantics, keyboard scope, virtualization, RTL and 320px layout align. This is not independent human designer sign-off or pixel-diff certification.
 
 ## Component boundary
 
@@ -44,7 +44,8 @@
 | Direction | LTR / RTL | Logical alignment/placement | Verify rendered geometry |
 | Width | Desktop / narrow 320px | Popup constrained to viewport | No horizontal overflow target |
 | Focus | Keyboard focus-visible | Existing Button focus-ring token | No new focus API |
-| Size/density | Single base size | Existing 32px base surface; ItemSize is virtualization estimate | No Size/Density API |
+| Size/density | Single base size | Existing 32px base surface; ItemSize is the Virtualize estimated row height, not density styling | No Size/Density API |
+| Viewport | MaxHeight | Caps listbox viewport height; overflow scrolls inside the listbox | Does not set row height or popup placement |
 
 ## Keyboard and accessibility contract
 
@@ -65,12 +66,13 @@ The listbox exposes a localized accessible name, `aria-multiselectable` only in 
 
 Keep the current public parameter surface source-compatible. No per-item Disabled, type-ahead, size/density, search, multi-select or keyboard callback API is approved. Exact direct/inherited API, callback signatures, supporting types, resources and JS/CSS assets are in [the API/asset inventory](DROPDOWNLIST-API-ASSET-INVENTORY.md).
 
-## Design decisions pending
+## Delegated design review — 2026-12-09
 
-1. Fluent visual parity and exact theme-token mapping on all three editable boards.
-2. Review selected/active distinction and keyboard behavior against the real browser matrix.
-3. Responsive popup geometry and real RTL measurements, including narrow 320px.
-4. Whether per-option disabled or type-ahead should be separate future product issues. Both remain excluded from #464 implementation.
+1. **Accepted:** the three editable boards represent the actual component boundary and existing public API; no invented `Size`, `Density`, per-option `Disabled` or type-ahead contract is introduced.
+2. **Accepted:** selected state (`aria-selected`) remains distinct from active navigation (`aria-activedescendant`); keyboard ownership matches DropdownList versus Popover and is covered by retained real-browser checks.
+3. **Accepted:** responsive/RTL composition is coherent with the current logical layout; browser evidence verifies RTL direction and no horizontal overflow at 320px.
+4. **Accepted with explicit limits:** `ItemSize` controls the virtualization row-height estimate, `MaxHeight` caps the listbox viewport, and the component retains one base visual size. Neither parameter is a size/density variant API.
+5. **Not claimed:** independent human designer sign-off, pixel-diff certification, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance or blanket WCAG certification. Per-option disabled and type-ahead remain future-scope decisions, not #464 defects.
 
 ## Implementation mapping
 
@@ -80,4 +82,4 @@ Keep the current public parameter surface source-compatible. No per-item Disable
 | States/virtualization | `SetActiveIndexAsync`, provider, `ListItem`, `Virtualize<TItem>` | Provider-backed and multi-select examples |
 | Accessibility/RTL | Listbox markup, keyboard handlers, localized resources, Popover wrapper | RTL section and composed DropdownSelect examples |
 
-No new global tokens or SCSS visual treatment was added in the first implementation pass: current source already includes focus-visible, dark-theme and forced-colors styling. Any visual deviations found by browser parity review must be fixed in the authoritative Penpot proposal before acceptance.
+No new global tokens or SCSS visual treatment was required: current source already includes focus-visible, dark-theme and forced-colors styling. The delegated review accepts the existing token/API boundary and the documented state/layout behavior. Exact pixel-diff comparison, native Windows Contrast Themes and spoken screen-reader acceptance are not claimed.

@@ -86,7 +86,7 @@ Per-option `Disabled` is not part of the current `ListItem`/`DropdownList` API. 
 
 Existing styles supply a keyboard-visible listbox outline using the Button focus-ring variable, a dark-theme fallback, system Highlight colors for forced-colors, and active-option highlighting from existing neutral hover roles. No new global token or public size/density parameter is introduced. `ItemSize` is the Virtualize estimated row height, not a style-density API. The outer field retains the existing single base size.
 
-The owned Penpot page provides the current DRAFT anatomy/API, state/virtualization and accessibility/keyboard/RTL proposal. It is not yet a design approval or pixel-diff baseline. Browser-measured LTR/RTL, theme and 320px responsive evidence is still being built.
+The owned Penpot page provides the reviewed anatomy/API, state/virtualization and accessibility/keyboard/RTL contract. The three boards were accepted through maintainer-requested delegated AI design review; this is not independent human designer sign-off or a pixel-diff baseline. Browser evidence covers RTL direction and 320px no-overflow; native Windows Contrast Themes and spoken screen-reader acceptance are not claimed.
 
 ## Design source
 
@@ -103,6 +103,6 @@ Owned Penpot file: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4
 - Bluent.UI, Demo.Pages and Demo.SSR Release builds with warnings as errors: **0 warnings / 0 errors**.
 - Docs contract: **0 findings**; Skills contract: **7 reviewed files / 0 errors**; Markdown links: **342 files / 0 broken links**; `git diff --check` passes.
 - Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: **62/62 assertions** (15 per WebAssembly cell, 16 per Server cell), zero browser exceptions. Four JSON reports and four screenshots are retained under `docs/v3/quality/evidence/issue-464/runtime/`.
-- Exact-head hosted CI, maintainer/design review and final acceptance remain pending.
+- Exact-head hosted CI for implementation SHA `bc23ece0` passed 63/63 checks. The component received a maintainer-requested delegated AI technical/design review on 2026-12-09 and is ready for integration into `bluent-v3`. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance, pixel-diff certification and independent human designer sign-off are not claimed.
 
 See the [#464 quality evidence ledger](../quality/evidence/issue-464/README.md) for verified runs and limitations. v3 remains unreleased; use the 2.x reference for released packages.

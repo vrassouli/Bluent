@@ -1,6 +1,6 @@
 # Bluent v3 DropdownList — Issue #464 task Skill
 
-> **Implementation in progress · unreleased.** Use this Skill only with the isolated `v3/issue-464-dropdownlist` task branch and a PR targeting `bluent-v3`. The existing 2.x consumer Skill/reference remains authoritative for released packages.
+> **Implementation and verification complete · delegated AI technical/design review accepted · unreleased.** Use this Skill for the #464 `bluent-v3` handoff; the existing 2.x consumer Skill/reference remains authoritative for released packages.
 
 ## Sources of truth
 
@@ -9,7 +9,7 @@
 - Design/API contract: `docs/v3/design/DROPDOWNLIST-DESIGN-AND-API-CONTRACT.md`
 - Source/API/asset inventory: `docs/v3/design/DROPDOWNLIST-API-ASSET-INVENTORY.md`
 - Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M52
-- Owned Penpot: **Bluent v3 Design System**, Page 82, `a447c3e1-4964-807c-8009-1202f7b42f06`; three boards are DRAFT.
+- Owned Penpot: **Bluent v3 Design System**, Page 82, `a447c3e1-4964-807c-8009-1202f7b42f06`; three editable boards are **AI REVIEWED · DESIGN ACCEPTED (DELEGATED REVIEW)**.
 - Source: `src/Bluent.UI/Components/DropdownListComponent/DropdownList.razor(.cs)`
 - Wrapper/trigger: `src/Bluent.UI/Components/DropdownSelectComponent/`
 - Styles/resources: `src/Bluent.UI/Styles/Components/_dropdown-select.scss`, `DropdownListComponent/Resources/`
