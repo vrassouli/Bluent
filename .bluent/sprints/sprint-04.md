@@ -18,13 +18,15 @@
 - The public `/components/menus#menulist-keyboard-showcase` demo now exercises named MenuList, disabled-item focus/non-activation, typeahead, nested-list naming and action callbacks. Chrome 158 / macOS Debug WASM smoke passed at 1200×757 and 390×844: `Home`/`ArrowDown`, `R` typeahead + `Enter`, disabled `Enter` rejection, nested menu open/action and Escape focus return. Demo.Pages Release, SSR Release and WASM Demo Debug builds each passed with 0 warnings / 0 errors. At 390px LTR, root menu fits but nested submenu `Placement.RightStart` extends about 15px beyond the viewport; this remains a #517 / shared Popover placement gap, not claimed as accepted. Full details: `docs/v3/quality/evidence/issue-462/README.md`.
 - Migration ledger row is **M50** (#462); Drawer #460 owns M48. Native Windows High Contrast is verified; spoken Narrator/NVDA/VoiceOver acceptance and pixel-diff parity are not claimed. Replacement PR exact-head hosted CI, independent review and spoken AT acceptance remain open; keep Project #5 In progress until accepted merge into `bluent-v3`.
 
-## ButtonGroup #451 — Bluent v3 task addendum (2026-12-04)
+## ButtonGroup #451 — Bluent v3 task addendum (completed 2026-12-05)
 
-- This is isolated v3 work on `v3/issue-451-buttongroup` from `bluent-v3`; it does not change Sprint 4's historical Dev / v2 scope.
-- Project #5 is In progress after required foundations and the separately accepted #421 Component Lab platform prerequisite were verified.
-- Design provenance: owned Penpot page 73, with editable anatomy/API, states/themes and keyboard/RTL boards.
-- Initial source evidence: focused renderer 3/3, Bluent.UI Release build 0 warnings/errors, Demo.Pages Release build 0 warnings/errors, pinned Sass/bundle successful.
-- Real Chrome/Edge × WebAssembly/production-published InteractiveServer browser matrix: 96/96; focused renderer 3/3, contract regressions 12/12, Demo.Pages Release build 0 warnings/errors. Four JSON reports and 16 PNG QA captures are retained. Exact-head hosted CI, Penpot design/parity sign-off, native OS/AT and final review remain outstanding; no stable release or Dev/main merge.
+- Isolated v3 work on `v3/issue-451-buttongroup` from `bluent-v3`; this did not change Sprint 4's historical Dev / v2 scope.
+- Design provenance: owned Penpot page 73, with editable anatomy/API, states/themes and keyboard/RTL boards; delegated AI parity review accepted and recorded, without claiming independent human approval.
+- Implementation and evidence: one direct ChildContent parameter, inherited base API, semantic group root, logical seams/corners, native child focus/actions and preserved split Button/Popover; focused renderer 3/3, source/API contract PASS, regression 12/12, full Release solution tests 417/417, build 0 warnings/errors, browser matrix 96/96.
+- Exact-head hosted CI passed **56/56** checks, including Compatibility Browser **32/32**.
+- [PR #589](https://github.com/vrassouli/Bluent/pull/589) was squash-merged into `bluent-v3` at `4adc0cccc7c0ece6a6ba47a242230f7dcc715685`; Issue #451 is closed and Project #5 Status is **Done**.
+- Evidence limits remain explicit: diagnostic captures are not a pixel-diff baseline; forced-colors was browser-emulated; native OS High Contrast and spoken screen-reader/native AT acceptance are not claimed. No stable Dev/main merge, v2.x/NuGet release or deployment.
+
 ## Avatar #446 — Bluent v3 task addendum (2026-12-01)
 
 - Isolated branch: v3/issue-446-avatar from bluent-v3; this task does not change Sprint 4's historical Dev / v2 scope.
@@ -299,14 +301,12 @@ Runtime, visual, deployment, package, tag, release, and external CI validation
 were not run or claimed. Packing was not applicable because package content
 did not change.
 
-## Popover #457 — v3 task addendum (2026-12-05)
+## Popover #457 — completion record (2026-12-06)
 
-- Task branch `v3/issue-457-popover` targets `bluent-v3`; Project #5 Status is In progress.
+- Task branch `v3/issue-457-popover` targeted `bluent-v3`; PR [#599](https://github.com/vrassouli/Bluent/pull/599) was technically reviewed and squash-merged into `bluent-v3` at `784738166eae915f7dc1a34c0e3f76a914355694`. Issue #457 is closed and Project #5 Status is **Done**.
 - Preserves the existing API, adds an `IPopoverService` diagnostic regression test, all-12-placement and nested-content showcase cases, canonical v3 docs, four-board Penpot Page 76 proposal, API/event/type/asset inventory, retained reports and task Skill.
 - Local checkpoint: focused tests 9/9; Bluent.UI and Demo.Pages Release builds clean with 0 warnings/errors; JS bundle build passed.
-- Acceptance follow-up (2026-12-06): all four Penpot boards completed delegated AI/agent self-review and are marked AI REVIEWED · DESIGN ACCEPTED (not an independent human designer signature or pixel-diff certification). Native Windows High Contrast Black/White passed with the detached Popover open and settings restored; NVDA 2026.3.0.58174 Speech Viewer confirmed trigger expanded/collapsed, detached grouping, Switch on/off and Escape focus restoration. Browser evidence: 394/394, 18 validated captures; exact-head hosted CI: 56/56 success. Detailed report: docs/v3/quality/evidence/issue-457/acceptance-2026-12-06/README.md. PR is ready for Review; Issue remains open until merge. No stable/v2.x package or deployment changes.
-
-## Overlay #458 — v3 task addendum (2026-12-06)
+- Acceptance follow-up (2026-12-06): all four Penpot boards completed delegated AI/agent self-review and are marked AI REVIEWED · DESIGN ACCEPTED (not an independent human designer signature or pixel-diff certification). Native Windows High Contrast Black/White passed with the detached Popover open and settings restored; NVDA 2026.3.0.58174 Speech Viewer confirmed trigger expanded/collapsed, detached grouping, Switch on/off and Escape focus restoration. Browser evidence: 394/394, 18 validated captures; exact-head hosted CI: 56/56 success. Detailed report: docs/v3/quality/evidence/issue-457/acceptance-2026-12-06/README.md. PR #599 is merged and Issue #457 is closed as completed. No merge to Dev/main/stable, NuGet publication, release or deployment occurred.## Overlay #458 — v3 task addendum (2026-12-06)
 
 - Project #5: **Done**; PR #602 squash-merged into `bluent-v3` as `e207d22d73e1bf8f76d9635eb1d242ee8e0db2ac` from exact head `2c5a873c62d647320eeb75044ef820d5c3d33657`. Issue #458 is closed as completed. #552 authorization remains scoped to #458.
 - Preserve the minimal source API (`ChildContent`, `OnClick` + inherited base surface); consume the existing Light/Dark `--colorBackgroundOverlay` token. No new modal, focus, keyboard or positioning API.
