@@ -1,4 +1,4 @@
-﻿.bui-breadcrumb {
+.bui-breadcrumb {
     --bui-breadcrumb-item-height: 32px;
     --bui-breadcrumb-item-padding: var(--spacingHorizontalSNudge);
     --bui-breadcrumb-text-line-height: var(--lineHeightBase300);
@@ -6,16 +6,29 @@
     --bui-breadcrumb-icon-line-height: var(--lineHeightBase400);
     --bui-breadcrumb-icon-size: 20px;
 
+    display: block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
     > .list {
         list-style-type: none;
         display: flex;
         align-items: center;
-        margin: 0px;
-        padding: 0px;
+        flex-wrap: nowrap;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        margin: 0;
+        padding: 3px 0;
+        margin-block: -3px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-inline: contain;
+        -webkit-overflow-scrolling: touch;
 
         > .item {
             display: flex;
             align-items: center;
+            flex: 0 0 auto;
             color: var(--colorNeutralForeground2);
             box-sizing: border-box;
             text-wrap: nowrap;
@@ -25,7 +38,7 @@
                 font-size: var(--bui-breadcrumb-text-font-size);
                 height: var(--bui-breadcrumb-item-height);
                 padding: var(--bui-breadcrumb-item-padding);
-                margin: 0px;
+                margin: 0;
                 box-sizing: border-box;
                 min-width: unset;
                 color: inherit;
@@ -110,6 +123,8 @@
 
         > .seperator {
             display: flex;
+            align-items: center;
+            flex: 0 0 auto;
 
             > .icon {
                 line-height: var(--bui-breadcrumb-icon-line-height);
@@ -117,9 +132,9 @@
                 height: var(--bui-breadcrumb-icon-size);
                 width: var(--bui-breadcrumb-icon-size);
             }
-          
+
             &:last-child {
-              display: none;
+                display: none;
             }
         }
     }

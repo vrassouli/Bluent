@@ -1,0 +1,218 @@
+{
+  "issue": 467,
+  "capturedAt": "2026-12-09T21:42:13.440Z",
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/components/breadcrumbs",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "showcase renders all expected breadcrumb landmarks",
+      "pass": true,
+      "detail": {
+        "title": "Breadcrumbs",
+        "navCount": 6,
+        "navs": [
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, small",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, medium",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, large",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, long hierarchy",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "مسیر راهنما",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "consumer-provided accessible names reach the nav landmarks",
+      "pass": true,
+      "detail": [
+        "Breadcrumb",
+        "Breadcrumb, small",
+        "Breadcrumb, medium",
+        "Breadcrumb, large",
+        "Breadcrumb, long hierarchy",
+        "مسیر راهنما"
+      ]
+    },
+    {
+      "name": "ordered lists stay single-line and horizontally scrollable",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, small",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, medium",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, large",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, long hierarchy",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "مسیر راهنما",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        }
+      ]
+    },
+    {
+      "name": "Small, Medium and Large sizes resolve to 24px, 32px and 40px",
+      "pass": true,
+      "detail": {
+        "small": "24px",
+        "medium": "32px",
+        "large": "40px"
+      }
+    },
+    {
+      "name": "long hierarchy exceeds its constrained inline viewport",
+      "pass": true,
+      "detail": {
+        "clientWidth": 544,
+        "scrollWidth": 800,
+        "scrollLeft": 0
+      }
+    },
+    {
+      "name": "RTL host direction mirrors the separator",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "separatorTransform": "matrix(-1, 0, 0, -1, 0, 0)"
+      }
+    },
+    {
+      "name": "native Tab can move between breadcrumb links",
+      "pass": true,
+      "detail": {
+        "focused": {
+          "firstFocused": true,
+          "firstTabIndex": 0,
+          "nextExists": true,
+          "nextTabIndex": 0
+        },
+        "keyboard": {
+          "activeIndex": 1,
+          "activeTag": "A",
+          "activeHref": "/business-applications",
+          "focusVisible": true
+        }
+      }
+    },
+    {
+      "name": "current-page anchor without href and aria-current remains a tracked #511 item gap",
+      "pass": true,
+      "detail": {
+        "itemClass": "item current ",
+        "tag": "A",
+        "href": null,
+        "ariaCurrent": null
+      }
+    },
+    {
+      "name": "320px viewport keeps the long breadcrumb constrained and scrollable",
+      "pass": true,
+      "detail": {
+        "viewport": 305,
+        "documentWidth": 305,
+        "navWidth": 245,
+        "listWidth": 245,
+        "listScrollWidth": 800,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    },
+    {
+      "name": "breadcrumb demo does not force page-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "documentWidth": 305,
+        "viewport": 305
+      }
+    },
+    {
+      "name": "Chromium AX tree exposes consumer-named navigation landmarks",
+      "pass": true,
+      "detail": {
+        "breadcrumb": {
+          "role": "navigation",
+          "name": "Breadcrumb"
+        },
+        "rtl": {
+          "role": "navigation",
+          "name": "مسیر راهنما"
+        }
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

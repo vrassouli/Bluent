@@ -1,3 +1,11 @@
+## 2026-12-10 Breadcrumb #467 — root-family implementation checkpoint
+
+- Project #5 Status remains **In progress**. Work is isolated on `v3/issue-467-breadcrumb`, based on `bluent-v3`; no Dev/main/stable/2.x source, package, release or deployment changes.
+- Editable Penpot Page 83 has three DRAFT design boards (anatomy/API, state/RTL/responsive, accessibility/theme/ownership). Source API inventory, v3 reference, migration M53, task Skill and evidence ledger are recorded.
+- Root Breadcrumb styles now keep the trail single-line and horizontally scrollable; the `/components/breadcrumbs` demo covers all three sizes, long paths and Persian RTL. Direct public parameters are unchanged.
+- Release solution build: 0 warnings / 0 errors; full test suite **515/515**; focused renderer/API tests **7/7**; Chrome/Edge × WebAssembly/production static SSR **48/48** browser assertions. Four JSON reports and eight PNG screenshots are under `docs/v3/quality/evidence/issue-467/runtime/`.
+- **Not complete yet:** sibling #511 owns the current item non-link markup, `aria-current`, decorative separator accessibility and child focus ring. The current DOM was verified as an `<a>` without `href` and without `aria-current`; no child semantics are claimed fixed here. Spoken AT, native OS Contrast Themes, independent human design acceptance and exact-head hosted CI/PR review remain open.
+- No merge, Issue close, or Project #5 Review/Done promotion is implied by this checkpoint.
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
