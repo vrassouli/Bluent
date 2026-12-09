@@ -1,3 +1,11 @@
+## 2026-12-09 DropdownList #464 — implementation checkpoint
+
+- Project #5 Status is **In progress**. Work is isolated on `v3/issue-464-dropdownlist`, created from `bluent-v3` at `e92f9c93`. No Dev/main/stable/2.x/package/release/deployment changes.
+- Connected Edge to the owned Penpot file **Bluent v3 Design System** through MCP. Page 82 (`a447c3e1-4964-807c-8009-1202f7b42f06`) contains three editable DRAFT boards for anatomy/API, state/virtualization, and accessibility/keyboard/RTL. No design approval is claimed.
+- Existing #411 multi-value hydration was already fixed in #463 PR #610; #464 preserves it and adds provider-refresh/unresolved-value regression coverage. Current `ListItem` exposes no per-option Disabled API; type-ahead is also not implemented. Both are explicitly excluded, not shown as supported behavior.
+- Implemented scalar one-way Value synchronization (without requiring ValueChanged), rejects mismatched ItemProvider results so stale selection does not remain visible, and makes virtualized active-item requests latest-wins/cancellable on keyboard movement, filter change and disposal. Focused tests 10/10.
+- Added `/components/dropdown-lists` showcase and source-grounded v3 reference, API/asset inventory, DRAFT design/API contract, task Skill and migration M52. Demo.Pages Release build: 0 warnings / 0 errors. Release solution build 0 warnings/errors; full .NET suite 508/508; production SSR host build passes; Chrome/Edge × WebAssembly/production InteractiveServer browser matrix 62/62 (four reports and screenshots, no JS exceptions). Exact-head hosted CI and maintainer/design parity review remain pending; Penpot Page 82 is DRAFT.
+
 ## 2026-12-09 MenuItem #517 — implementation checkpoint
 
 - Project #5 Status is **In progress**. Work is isolated on `v3/issue-517-menuitem`, based on `bluent-v3` after #462 PR #611 merged as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`. No Dev/main/stable/2.x/package/release/deployment changes.

@@ -1,3 +1,10 @@
+## 2026-12-09 DropdownList #464 — implementation checkpoint
+
+- Project #5 Status: **In progress**. Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; based on `e92f9c93`.
+- Penpot Page 82 in the owned Bluent v3 Design System contains three DRAFT design boards.
+- Implementation fixes one-way scalar `Value` display synchronization and cancels superseded virtualized active-item provider requests. Existing multi-value hydration from #463 PR #610 is retained.
+- Focused renderer tests 10/10; Demo.Pages Release build 0 warnings / 0 errors. Release solution build 0 warnings/errors; full .NET suite 508/508; Chrome/Edge × WebAssembly/production InteractiveServer browser matrix 62/62. Exact-head hosted CI and design acceptance remain pending. No stable branch/package/release/deployment changes.
+
 ## 2026-12-09 MenuItem #517 — implementation checkpoint
 
 - Project #5 Status is **In progress**. Work is isolated on `v3/issue-517-menuitem`, based on `bluent-v3` after #462 PR #611 merged as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`. No Dev/main/stable/2.x/package/release/deployment changes.
