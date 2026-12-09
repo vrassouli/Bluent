@@ -1,8 +1,8 @@
 # Menu family integration contract — #461 / #462 / #517
 
-> **Status: DRAFT · engineering coordination only · maintainer/design approval pending.**
+> **Status: ACTIVE COORDINATION · #461 Done · #462 In progress · #517 Backlog.**
 >
-> This document aligns the three separately tracked component issues. It is not a public API approval, design sign-off, or permission to promote #462/#517 from Backlog. The owning issues and their Project #5 Status fields remain authoritative.
+> This document aligns three separately tracked component issues. It records the delegated design acceptance and active implementation checkpoint of #462 only; #517 retains its own independent design/API and Project #5 gates. The owning issues and actual Project #5 Status fields remain authoritative.
 
 ## 1. Goal and ownership
 
@@ -38,12 +38,12 @@ Do not infer missing public members from the design proposal. Any API change mus
 
 ## 3. Shared interaction contract — target behavior
 
-The component-specific #462 source/API baseline and list interaction proposal are tracked in [MENULIST-DESIGN-AND-API-CONTRACT.md](MENULIST-DESIGN-AND-API-CONTRACT.md), and the component-specific #517 item/link/submenu contract is tracked in [MENUITEM-DESIGN-AND-API-CONTRACT.md](MENUITEM-DESIGN-AND-API-CONTRACT.md). Both are DRAFT. The following family-level target must be reconciled in those design/API reviews before either issue becomes implementation-ready.
+The component-specific #462 source/API baseline and accepted list interaction contract are tracked in [MENULIST-DESIGN-AND-API-CONTRACT.md](MENULIST-DESIGN-AND-API-CONTRACT.md). #517 item/link/submenu API remains in [MENUITEM-DESIGN-AND-API-CONTRACT.md](MENUITEM-DESIGN-AND-API-CONTRACT.md) and its own Backlog gate. The following describes the family contract and preserves the ownership boundary.
 
 ### Root Menu (#461)
 
 - The trigger is a disclosure for one root command menu. A managed Bluent Button exposes aria-haspopup=menu, a live aria-expanded value, and an aria-controls reference to its detached surface.
-- Enter, Space, and ArrowDown open the root menu and enter at its first enabled item; ArrowUp opens at its last enabled item.
+- Enter, Space, and ArrowDown open the root menu and focus its first navigable item; ArrowUp opens at its last navigable item. Under #462's v3 APG policy, aria-disabled items remain focusable in that sequence but cannot activate.
 - Escape closes the active root menu and returns focus to the owning trigger only while the menu still owns focus. It must not steal focus after the user deliberately moved elsewhere.
 - Tab and Shift+Tab dismiss the menu tree without trapping the browser's normal tab order.
 - Outside pointer dismissal closes the surface without pulling focus back to the trigger.
@@ -84,12 +84,12 @@ Popover is responsible for mechanics, not menu-specific navigation policy:
 6. Serialize Blazor Server rebind/render acknowledgements without allowing a stale render or transient CSS class to reopen an already-closing disclosure.
 7. Keep component-specific decisions (which item is next, whether a disabled item participates, whether Enter activates a leaf or submenu) in #462/#517 rather than growing a second policy engine inside Popover.
 
-## 5. Current source/design discrepancies to resolve
+## 5. Current source/design boundaries and follow-up ownership
 
-These are observations, not accepted behavior:
+The following records the remaining boundary and follow-up ownership:
 
-- **Menu keyboard policy currently lives partly in Popover TypeScript.** handleMenuKeyDown, getEnabledMenuItems, openMenu, focusMenuItem, and focusOpenedSubmenu currently implement menu-specific decisions in src/Bluent.UI.Scripts/src/Popover/Popover.ts. The target ownership above assigns list navigation to #462 and item/submenu semantics to #517. The implementation path should move those policies to their owners incrementally, while Popover retains reusable dispatch/focus/portal primitives. Do not duplicate the policy while both paths coexist.
-- **Disabled navigation mismatch:** current getEnabledMenuItems() excludes aria-disabled=true items from Arrow navigation. The draft #517 proposal says disabled menu items remain keyboard-focusable but cannot activate. #462/#517 must settle this jointly and test both traversal and non-activation. The preferred APG-aligned target is to allow disabled entries to receive composite-widget focus while ensuring activation is impossible; record an explicit divergence if that target is rejected.
+- **Menu keyboard dispatch remains in the shared Popover TypeScript runtime.** The #462 task has refactored the existing dispatcher to use the current direct `role=menuitem` sequence, NFC/locale-aware typeahead and the APG disabled-item focus policy without adding a parallel keyboard listener or a second navigation engine. Popover continues to own the shared event dispatch, portal, direction/language context, dismissal and focus/lifecycle mechanics; #462 owns the list decisions and #517 the item activation/ARIA contract.
+- **Disabled navigation:** the task-branch sequence includes `aria-disabled=true` entries so they remain focusable in the composite; the #517 item implementation retains the hard non-activation guard. The #428 historical behavior that skipped disabled entries is deliberately updated in v3 only.
 - **Checked semantics are unresolved:** the existing Checked boolean reserves/renders a visual check marker but provides no checkability discriminator or changed callback. Until #517 records an API/product decision, keep it visual and do not emit checked-item ARIA semantics.
 - **Disclosure truth during close:** aria-expanded must follow the logical open-surface registry, not a lingering CSS show class. A surface can be visually transitioning closed while logically closed.
 
@@ -111,13 +111,13 @@ Every browser run must preserve JSON reports and screenshots, distinguish WebAss
 
 ## 7. Issue sequencing and gates
 
-Current GitHub workflow state at the time this draft was written:
+Current GitHub workflow state (2026-12-07):
 
-- #461 — **In progress**; continue its own root-scope PR #601 and root acceptance gates.
-- #462 — **Backlog**; use this contract to complete its own design/API/readiness review. Do not start implementation or move its Project #5 status until its own Backlog → Ready gate is met.
+- #461 — **Done for its issue scope**; PR #601 merged into `bluent-v3` on 2026-12-07. It remains unreleased with the overall v3 integration.
+- #462 — **In progress** after delegated design acceptance and implementation start under the maintainer's standing Fluent-design delegation. Three editable Penpot boards are in the owned Bluent v3 Design System file, page `15 · Bluent native control drafts` (`07c521b9-e441-80bd-8008-c4d95657c458`): anatomy/API `6b3b1721-c479-8045-8009-0f0804fbaed7`, visual states `6b3b1721-c479-8045-8009-0f083fe9f268`, keyboard/accessibility/RTL `6b3b1721-c479-8045-8009-0f085ae34f89`. Decisions: one list navigation owner, APG disabled-item focusability with #517 non-activation, NFC/locale-aware typeahead with Persian Yeh/Kaf alias normalization, preserved 700ms buffer and repeated-key cycling. Implementation and focused Chrome runtime evidence are recorded in the issue evidence ledger; broader browser/consumer coverage, native OS contrast, spoken AT and pixel-diff parity remain unverified and are not claimed.
 - #517 — **Backlog**; complete its own design/API review, including the Checked and disabled-focus decisions, before implementation readiness. Do not start its implementation branch while it remains Backlog.
 
-The coordination document does not change any issue status. Each component still gets an isolated v3/issue-<number>-<topic> branch and a PR targeting bluent-v3. The family is integrated only after the individual component acceptance gates and the cross-family matrix pass. No merge to Dev/main, stable package publication, or release is authorized by this contract.
+The coordination document records but does not mutate issue status. Each component gets an isolated v3/issue-<number>-<topic> branch and a PR targeting bluent-v3. The family is integrated only after the individual component acceptance gates and the cross-family matrix pass. No merge to Dev/main, stable package publication, or release is authorized by this contract.
 
 ## 8. References
 

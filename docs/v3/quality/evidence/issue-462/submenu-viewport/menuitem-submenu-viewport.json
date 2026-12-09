@@ -1,0 +1,497 @@
+{
+  "issue": 517,
+  "scope": "Nested MenuItem submenu viewport containment on the public Menus demo; DOM event activation, geometric acceptance only.",
+  "mode": "SERVER",
+  "browser": "edge",
+  "platform": "win32-x64",
+  "node": "v24.19.0",
+  "timestamp": "2026-12-08T19:51:56.287Z",
+  "checks": [
+    {
+      "name": "nested MenuItem submenu fits 1200px ltr",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 1200,
+        "trigger": {
+          "left": 524.8125,
+          "right": 660.1875,
+          "top": 579.625,
+          "bottom": 611.625
+        },
+        "surface": {
+          "left": 666.1875,
+          "right": 812.1875,
+          "top": 579.625,
+          "bottom": 663.625,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 1185,
+        "placement": "666.188px,579.625px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed ltr direction at 1200px",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 1200,
+        "trigger": {
+          "left": 524.8125,
+          "right": 660.1875,
+          "top": 579.625,
+          "bottom": 611.625
+        },
+        "surface": {
+          "left": 666.1875,
+          "right": 812.1875,
+          "top": 579.625,
+          "bottom": 663.625,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 1185,
+        "placement": "666.188px,579.625px"
+      }
+    },
+    {
+      "name": "nested MenuItem submenu fits 390px ltr",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 390,
+        "trigger": {
+          "left": 119.8125,
+          "right": 255.1875,
+          "top": 701.21875,
+          "bottom": 733.21875
+        },
+        "surface": {
+          "left": 224,
+          "right": 370,
+          "top": 701.21875,
+          "bottom": 785.21875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 375,
+        "placement": "224px,701.219px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed ltr direction at 390px",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 390,
+        "trigger": {
+          "left": 119.8125,
+          "right": 255.1875,
+          "top": 701.21875,
+          "bottom": 733.21875
+        },
+        "surface": {
+          "left": 224,
+          "right": 370,
+          "top": 701.21875,
+          "bottom": 785.21875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 375,
+        "placement": "224px,701.219px"
+      }
+    },
+    {
+      "name": "nested MenuItem submenu fits 320px ltr",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 320,
+        "trigger": {
+          "left": 84.8125,
+          "right": 220.1875,
+          "top": 582.421875,
+          "bottom": 614.421875
+        },
+        "surface": {
+          "left": 154,
+          "right": 300,
+          "top": 582.421875,
+          "bottom": 666.421875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 305,
+        "placement": "154px,582.422px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed ltr direction at 320px",
+      "pass": true,
+      "observed": {
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "viewport": 320,
+        "trigger": {
+          "left": 84.8125,
+          "right": 220.1875,
+          "top": 582.421875,
+          "bottom": 614.421875
+        },
+        "surface": {
+          "left": 154,
+          "right": 300,
+          "top": 582.421875,
+          "bottom": 666.421875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 305,
+        "placement": "154px,582.422px"
+      }
+    },
+    {
+      "name": "nested MenuItem submenu fits 1200px rtl",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 1200,
+        "trigger": {
+          "left": 524.8125,
+          "right": 660.1875,
+          "top": 579.625,
+          "bottom": 611.625
+        },
+        "surface": {
+          "left": 666.1875,
+          "right": 812.1875,
+          "top": 579.625,
+          "bottom": 663.625,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 1185,
+        "placement": "666.188px,579.625px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed rtl direction at 1200px",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 1200,
+        "trigger": {
+          "left": 524.8125,
+          "right": 660.1875,
+          "top": 579.625,
+          "bottom": 611.625
+        },
+        "surface": {
+          "left": 666.1875,
+          "right": 812.1875,
+          "top": 579.625,
+          "bottom": 663.625,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 1185,
+        "placement": "666.188px,579.625px"
+      }
+    },
+    {
+      "name": "nested MenuItem submenu fits 390px rtl",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 390,
+        "trigger": {
+          "left": 119.8125,
+          "right": 255.1875,
+          "top": 701.21875,
+          "bottom": 733.21875
+        },
+        "surface": {
+          "left": 224,
+          "right": 370,
+          "top": 701.21875,
+          "bottom": 785.21875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 375,
+        "placement": "224px,701.219px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed rtl direction at 390px",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 390,
+        "trigger": {
+          "left": 119.8125,
+          "right": 255.1875,
+          "top": 701.21875,
+          "bottom": 733.21875
+        },
+        "surface": {
+          "left": 224,
+          "right": 370,
+          "top": 701.21875,
+          "bottom": 785.21875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 375,
+        "placement": "224px,701.219px"
+      }
+    },
+    {
+      "name": "nested MenuItem submenu fits 320px rtl",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 320,
+        "trigger": {
+          "left": 84.8125,
+          "right": 220.1875,
+          "top": 582.421875,
+          "bottom": 614.421875
+        },
+        "surface": {
+          "left": 154,
+          "right": 300,
+          "top": 582.421875,
+          "bottom": 666.421875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 305,
+        "placement": "154px,582.422px"
+      }
+    },
+    {
+      "name": "detached submenu inherits computed rtl direction at 320px",
+      "pass": true,
+      "observed": {
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "viewport": 320,
+        "trigger": {
+          "left": 84.8125,
+          "right": 220.1875,
+          "top": 582.421875,
+          "bottom": 614.421875
+        },
+        "surface": {
+          "left": 154,
+          "right": 300,
+          "top": 582.421875,
+          "bottom": 666.421875,
+          "width": 146,
+          "height": 84
+        },
+        "overflowLeft": 0,
+        "overflowRight": 0,
+        "documentWidth": 305,
+        "placement": "154px,582.422px"
+      }
+    },
+    {
+      "name": "no browser JavaScript exceptions",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no unexpected browser console warnings/errors",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no unexpected network failures (optional Debug hot-reload settings 404 is allowed)",
+      "pass": true,
+      "observed": []
+    }
+  ],
+  "measurements": [
+    {
+      "direction": "ltr",
+      "surfaceDirection": "ltr",
+      "viewport": 1200,
+      "trigger": {
+        "left": 524.8125,
+        "right": 660.1875,
+        "top": 579.625,
+        "bottom": 611.625
+      },
+      "surface": {
+        "left": 666.1875,
+        "right": 812.1875,
+        "top": 579.625,
+        "bottom": 663.625,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 1185,
+      "placement": "666.188px,579.625px"
+    },
+    {
+      "direction": "ltr",
+      "surfaceDirection": "ltr",
+      "viewport": 390,
+      "trigger": {
+        "left": 119.8125,
+        "right": 255.1875,
+        "top": 701.21875,
+        "bottom": 733.21875
+      },
+      "surface": {
+        "left": 224,
+        "right": 370,
+        "top": 701.21875,
+        "bottom": 785.21875,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 375,
+      "placement": "224px,701.219px"
+    },
+    {
+      "direction": "ltr",
+      "surfaceDirection": "ltr",
+      "viewport": 320,
+      "trigger": {
+        "left": 84.8125,
+        "right": 220.1875,
+        "top": 582.421875,
+        "bottom": 614.421875
+      },
+      "surface": {
+        "left": 154,
+        "right": 300,
+        "top": 582.421875,
+        "bottom": 666.421875,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 305,
+      "placement": "154px,582.422px"
+    },
+    {
+      "direction": "rtl",
+      "surfaceDirection": "rtl",
+      "viewport": 1200,
+      "trigger": {
+        "left": 524.8125,
+        "right": 660.1875,
+        "top": 579.625,
+        "bottom": 611.625
+      },
+      "surface": {
+        "left": 666.1875,
+        "right": 812.1875,
+        "top": 579.625,
+        "bottom": 663.625,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 1185,
+      "placement": "666.188px,579.625px"
+    },
+    {
+      "direction": "rtl",
+      "surfaceDirection": "rtl",
+      "viewport": 390,
+      "trigger": {
+        "left": 119.8125,
+        "right": 255.1875,
+        "top": 701.21875,
+        "bottom": 733.21875
+      },
+      "surface": {
+        "left": 224,
+        "right": 370,
+        "top": 701.21875,
+        "bottom": 785.21875,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 375,
+      "placement": "224px,701.219px"
+    },
+    {
+      "direction": "rtl",
+      "surfaceDirection": "rtl",
+      "viewport": 320,
+      "trigger": {
+        "left": 84.8125,
+        "right": 220.1875,
+        "top": 582.421875,
+        "bottom": 614.421875
+      },
+      "surface": {
+        "left": 154,
+        "right": 300,
+        "top": 582.421875,
+        "bottom": 666.421875,
+        "width": 146,
+        "height": 84
+      },
+      "overflowLeft": 0,
+      "overflowRight": 0,
+      "documentWidth": 305,
+      "placement": "154px,582.422px"
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "networkErrors": [],
+  "summary": {
+    "passed": 15,
+    "failed": 0
+  }
+}

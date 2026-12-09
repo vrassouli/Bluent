@@ -37,7 +37,7 @@
 
 </section>
 
-<section aria-labelledby="button-managed-dropdown-heading">
+<section aria-labelledby="button-managed-dropdown-heading" lang="fa">
     <h2 id="button-managed-dropdown-heading">Button-managed dropdown lifecycle</h2>
     <p>Interactive Button fixture for verifying menu roles, keyboard navigation, nested menus, Escape dismissal, and selection callbacks in the active renderer.</p>
     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-block: 0.5rem;">
@@ -49,9 +49,17 @@
                 data-testid="button-managed-dropdown-trigger">
             <Dropdown>
                 <MenuList aria-label="Managed actions">
+                    @if (_managedDropdownMutationState == 1)
+                    {
+                        <MenuItem Title="Dynamic command" data-testid="button-managed-dropdown-dynamic" />
+                    }
                     <MenuItem Title="Copy"
                               OnClick="RecordManagedDropdownSelection"
                               data-testid="button-managed-dropdown-copy" />
+                    @if (_managedDropdownMutationState == 2)
+                    {
+                        <MenuItem Title="Dynamic command" data-testid="button-managed-dropdown-dynamic" />
+                    }
                     <MenuItem Title="Rename"
                               OnClick="RecordManagedDropdownRename"
                               data-testid="button-managed-dropdown-rename" />
@@ -61,6 +69,7 @@
                     <MenuItem Title="Delete"
                               OnClick="RecordManagedDropdownDelete"
                               data-testid="button-managed-dropdown-delete" />
+                    <MenuItem Title="Revert" data-testid="button-managed-dropdown-revert" />
                     <MenuItem Title="More options" data-testid="button-managed-dropdown-submenu">
                         <MenuList aria-label="More options">
                             <MenuItem Title="Archive"
@@ -68,10 +77,16 @@
                                       data-testid="button-managed-dropdown-archive" />
                         </MenuList>
                     </MenuItem>
+                    <MenuItem Title="يک نمونه"
+                              data-testid="button-managed-dropdown-persian" />
+                    <MenuItem Title="éclair"
+                              data-testid="button-managed-dropdown-nfc" />
+                    <MenuItem Title="Edit" data-testid="button-managed-dropdown-edit" />
                 </MenuList>
             </Dropdown>
         </Button>
     </div>
+    <button type="button" data-testid="button-managed-dropdown-mutate" @onclick="AdvanceManagedDropdownMutation">Mutate menu children</button>
     <p role="status" data-testid="button-managed-dropdown-selection">Dropdown selection: @_managedDropdownSelection; count: @_managedDropdownSelectionCount</p>
 </section>
 
@@ -158,6 +173,7 @@
     private int _toggleClickCount;
     private string _managedDropdownSelection = "none";
     private int _managedDropdownSelectionCount;
+    private int _managedDropdownMutationState;
     private string _drawerResult = "not opened";
     private readonly string _observedRenderer =
         OperatingSystem.IsBrowser() ? "WebAssembly" : "Server";
@@ -193,6 +209,11 @@
     private void OnToggleClick()
     {
         _toggleClickCount++;
+    }
+
+    private void AdvanceManagedDropdownMutation()
+    {
+        _managedDropdownMutationState = (_managedDropdownMutationState + 1) % 3;
     }
 
     private void RecordManagedDropdownSelection()

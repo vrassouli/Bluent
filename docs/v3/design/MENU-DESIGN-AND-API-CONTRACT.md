@@ -46,7 +46,7 @@ Canonical implementation sources:
 
 ### Trigger and host composition
 
-`Menu` is a Popover-backed command surface. A Bluent `Button` is the recommended trigger. The existing `BluentButtonManagedMenuTrigger` cascade makes that Button publish a menu disclosure relationship; the Popover is configured with `AccessibleTriggerState=true`. The host uses `display: contents` to preserve `Menu` inherited identity/class/style/Tooltip without creating another layout box. A non-Bluent custom trigger remains caller-owned and must implement equivalent accessible disclosure semantics.
+`Menu` is a Popover-backed command surface. A Bluent `Button` is the recommended trigger. The existing `BluentButtonManagedMenuTrigger` cascade makes that Button publish a menu disclosure relationship; the Popover is configured with `AccessibleTriggerState=true`. The managed Button emits the initial collapsed `aria-expanded=false` in every renderer, including InteractiveServer. The shared Popover runtime updates the live value on open/close and uses a scoped MutationObserver while managed disclosures exist to reconcile Blazor attribute rewrites and trigger-node replacements against the actual open/closing surface state. The observer disconnects when the last managed trigger is unbound or Popover is disposed. A non-Bluent custom trigger remains caller-owned and must implement equivalent accessible disclosure semantics. The host uses `display: contents` to preserve `Menu` inherited identity/class/style/Tooltip without creating another layout box.
 
 ### Surface role and accessible naming
 

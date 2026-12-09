@@ -31,7 +31,7 @@ Issue #461 owns the `Menu` component: its public parameters, trigger contract, f
 </Menu>
 ```
 
-A Bluent `Button` is the recommended trigger. `Menu` cascades the existing managed-menu marker to that button; its button markup then exposes `aria-haspopup="menu"`, live `aria-expanded` and `aria-controls` for the detached surface. A custom trigger remains consumer-owned and must provide the equivalent focusable disclosure semantics; the `Trigger` fragment itself is not automatically given keyboard semantics when it is not a Bluent Button.
+A Bluent `Button` is the recommended trigger. `Menu` cascades the existing managed-menu marker to that button. The managed Button emits the initial collapsed `aria-expanded="false"` in every renderer, including InteractiveServer. The shared Popover runtime updates the live value as the surface opens and closes. While managed disclosures exist, a scoped observer reconciles Blazor attribute rewrites and trigger-node replacements against the actual open/closing surface state; it disconnects when no managed trigger remains or Popover is disposed. The trigger retains `aria-haspopup="menu"` and the stable `aria-controls` relationship for the detached surface. A custom trigger remains consumer-owned and must provide equivalent focusable disclosure semantics; the `Trigger` fragment itself is not automatically given keyboard semantics when it is not a Bluent Button.
 
 ## Public API inventory
 
@@ -68,11 +68,13 @@ The root trigger delegates to the existing shared Popover keyboard controller. W
 | Key | Root-menu behavior |
 | --- | --- |
 | `Enter` / `Space` | Open the root menu. |
-| `ArrowDown` | Open the root menu and request the first enabled menu item. |
-| `ArrowUp` | Open the root menu and request the last enabled menu item. |
+| `ArrowDown` | Open the root menu and focus the first navigable menu item (including aria-disabled items). |
+| `ArrowUp` | Open the root menu and focus the last navigable menu item (including aria-disabled items). |
 | `Escape` | Close the root menu and restore focus to its trigger. |
 | `Tab` / `Shift+Tab` | Dismiss the root surface and retain native tab navigation; no focus trap is introduced. |
 | Outside pointer interaction | Close the surface through the existing Popover owner. |
+
+The current v3 MenuList policy keeps `aria-disabled="true"` entries in the composite navigation sequence so they may receive focus, while the MenuItem owner blocks activation. This intentionally supersedes the earlier skip-disabled v3 baseline (Migration M47); released 2.x behavior is unchanged.
 
 Once focus enters the menu, item-level navigation, nested submenu behavior, checked/selection roles and item-specific dismissal are provided by `MenuList` and `MenuItem`. They are explicitly out of scope for #461 and are tracked in #462 and #517; this page does not claim their complete accessibility acceptance as part of the Menu root task.
 

@@ -90,30 +90,61 @@ class PopoverBundleGateTests(unittest.TestCase):
             with self.assertRaisesRegex(BundleContractError,"stale"):
                 same_generated_assets(dist,published)
 
+    def test_first_click_waits_for_a_blazor_server_surface_before_showing(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        self.assertIn("void this.showSurface(settings);", authored)
+        self.assertIn("surface = await this.waitForSurface(settings);", authored)
+        self.assertIn("if (!surface)\n            return;", authored)
+        self.assertIn("for (let attempt = 0; attempt < 60; attempt++)", authored)
+
+    def test_first_click_surface_wait_is_a_required_contract(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "surface = await this.waitForSurface(settings);", "surface = this.getSurface(settings);"))
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace(
+                "void this.showSurface(settings);", "void this.renderSurface(settings);"))
+
+    def test_hover_submenus_require_real_pointer_movement(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        self.assertIn("private readonly _documentPointerMove = (event: PointerEvent): void => {", authored)
+        self.assertIn("document.addEventListener('pointermove', this._documentPointerMove, true)", authored)
+        self.assertIn("if (triggerEvent === 'mouseenter')", authored)
+        self.assertIn("trigger.contains(pointerTarget)", authored)
+        self.assertIn("document.removeEventListener('pointermove', this._documentPointerMove, true)", authored)
+
+    def test_general_direction_observer_does_not_override_menu_portal_direction(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        self.assertIn("if (target.querySelector('[role=\"menu\"]'))", authored)
+        self.assertIn("this.syncMenuSurfaceDirection(settings, surface)", authored)
+        self.assertIn("this.syncMenuSurfaceLanguage(settings, surface)", authored)
+
     def test_managed_disclosure_reconciles_blazor_renders_and_replaced_triggers(self):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
-        self.assertIn("this.ensureManagedTriggerObserver();", authored)
-        self.assertIn("this._managedTriggerObserver.observe(document.documentElement, {", authored)
-        self.assertIn("attributeFilter: ['aria-expanded', 'aria-controls', 'id']", authored)
-        self.assertIn("const trigger = document.getElementById(triggerId) as HTMLElement | null", authored)
-        self.assertIn("if (managed.trigger !== trigger)", authored)
-        self.assertIn("if (managed.controls)", authored)
-        self.assertIn("trigger.setAttribute('aria-controls', controlsId)", authored)
-        self.assertIn("trigger.removeAttribute('aria-controls')", authored)
-        self.assertIn("if (trigger.getAttribute('aria-expanded') !== expected)", authored)
-        self.assertIn("this.cleanupManagedTriggerObserverIfIdle();", authored)
-        self.assertIn("const componentOwnsDisclosureState =", authored)
-        self.assertIn("const optInDisclosure = this.isOptInDisclosure(settings)", authored)
-        self.assertIn("this._managedTriggerAria.set(settings.triggerId, entry);", authored)
+        self.assertIn("this.syncManagedTriggerAriaObserver();", authored)
+        self.assertIn("this._managedTriggerAriaObserver.observe(document.documentElement, {", authored)
+        self.assertIn("attributeFilter: ['aria-expanded']", authored)
+        self.assertIn("this.isManagedTriggerMutation(mutation)", authored)
+        self.assertIn("this.reconcileManagedTriggerAria()", authored)
+        self.assertIn("private mutationNodesContain(nodes: NodeList, target: Element | null)", authored)
+        self.assertIn("mutation.removedNodes", authored)
+        self.assertIn("mutation.addedNodes", authored)
+        self.assertIn("const current = this.getTrigger(entry.settings) as HTMLElement | null", authored)
+        self.assertIn("if (entry.trigger !== trigger)", authored)
+        self.assertIn("this._managedTriggerAria.set(settings.triggerId, { settings, trigger, expanded, controls, persistentControls });", authored)
+        self.assertIn("this._managedTriggerAriaObserver?.disconnect();", authored)
+        self.assertNotIn("ensureManagedTriggerObserver", authored)
+        self.assertNotIn("_managedTriggerObserver", authored)
 
     def test_managed_disclosure_reconciliation_and_cleanup_are_required(self):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
         with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
             check_implementation_typescript(authored.replace(
-                "this.ensureManagedTriggerObserver();", "this.skipManagedTriggerObserver();"))
+                "this.syncManagedTriggerAriaObserver();", "this.skipManagedTriggerAriaObserver();"))
         with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
             check_implementation_typescript(authored.replace(
-                "this._managedTriggerObserver.disconnect();", "this.skipObserverCleanup();"))
+                "this._managedTriggerAriaObserver?.disconnect();", "this.skipObserverCleanup();"))
 
     def test_missing_artifact_fails(self):
         with tempfile.TemporaryDirectory() as path:

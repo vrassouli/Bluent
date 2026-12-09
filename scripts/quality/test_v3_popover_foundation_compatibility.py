@@ -64,6 +64,13 @@ class FoundationInteropCompatibility(unittest.TestCase):
             "not-yet-integrated",
         )
 
+    def test_positioning_applies_offset_before_flip_and_both_axis_collision_shift(self):
+        start = self.ts.index("const middleware: Middleware[] = [")
+        end = self.ts.index("        ];", start) + len("        ];")
+        middleware = self.ts[start:end]
+        self.assertLess(middleware.index("offset(settings.offset)"), middleware.index("flip({ padding: settings.padding })"))
+        self.assertLess(middleware.index("flip({ padding: settings.padding })"), middleware.index("shift({ padding: settings.padding, crossAxis: true })"))
+
     def test_explicit_opt_in_preserves_collapsed_surface_idref_and_rebind_state(self):
         self.assertIn("persistentControls = this.isOptInDisclosure(settings)", self.ts)
         self.assertIn("if (controls && persistentControls)", self.ts)
@@ -77,7 +84,30 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("trigger.setAttribute('aria-expanded', initiallyVisible ? 'true' : 'false')", self.ts)
         self.assertIn("if (entry.controls)", self.ts)
         self.assertIn("trigger.removeAttribute('aria-controls')", self.ts)
-        self.assertIn("trigger: Element; expanded: boolean; controls: boolean; persistentControls: boolean", self.ts)
+        self.assertIn("settings: PopoverSettings;", self.ts)
+        self.assertIn("trigger: Element;", self.ts)
+        self.assertIn("expanded: boolean;", self.ts)
+        self.assertIn("controls: boolean;", self.ts)
+        self.assertIn("persistentControls: boolean;", self.ts)
+
+    def test_managed_disclosure_reconciles_blazor_server_trigger_replacement(self):
+        self.assertIn("private _managedTriggerAriaObserver: MutationObserver | null = null", self.ts)
+        self.assertIn("private syncManagedTriggerAriaObserver(): void", self.ts)
+        self.assertIn("private reconcileManagedTriggerAria(): void", self.ts)
+        self.assertIn("private isManagedTriggerMutation(mutation: MutationRecord): boolean", self.ts)
+        self.assertIn("private mutationNodesContain(nodes: NodeList, target: Element | null): boolean", self.ts)
+        self.assertIn("mutations.some(mutation => this.isManagedTriggerMutation(mutation))", self.ts)
+        self.assertIn("target === entry.trigger || target.id === entry.settings.triggerId", self.ts)
+        self.assertIn("this.mutationNodesContain(mutation.removedNodes, entry.trigger as Element)", self.ts)
+        self.assertIn("attributeFilter: ['aria-expanded']", self.ts)
+        self.assertIn("childList: true", self.ts)
+        self.assertIn("const isOpen = this._openSurfaces.some(open => open.triggerId === triggerId)", self.ts)
+        self.assertIn("!this._closingSurfaces.has(triggerId)", self.ts)
+        self.assertIn("this._managedTriggerAria.set(settings.triggerId, { settings, trigger, expanded, controls, persistentControls })", self.ts)
+        self.assertIn("this.syncManagedTriggerAriaObserver()", self.ts)
+        self.assertIn("this._managedTriggerAriaObserver?.disconnect()", self.ts)
+        self.assertIn("this._managedTriggerAria.delete(triggerId)", self.ts)
+        self.assertIn("this._managedTriggerAriaObserver = null", self.ts)
 
     def test_non_opted_click_and_author_owned_aria_remain_separate(self):
         self.assertIn("!this.isOptInDisclosure(settings) && !settings.triggerEvents?.includes('click')", self.ts)
@@ -86,8 +116,26 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("if (managed.expanded", self.ts)
         self.assertIn("if (managed.controls", self.ts)
 
+    def test_menu_surface_focus_handoff_preserves_external_focus_and_newer_surface(self):
+        # Semantic MenuList surfaces participate in the shared menu dispatcher,
+        # independent of whether their consumer uses Menu or a generic Popover.
+        # Focus may move only from that opener/surface (or a lost document focus),
+        # and a stale close transition must never steal focus from a newer surface.
+        self.assertIn(
+            "if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument))",
+            self.ts,
+        )
+        self.assertIn("if (!focusStillOwned)", self.ts)
+        self.assertIn("if (restoreFocus && this._openSurfaces.length === 0)", self.ts)
+        self.assertIn("if (this._disposed || this._openSurfaces.length > 0)", self.ts)
+
     def test_nested_dialog_escape_respects_scope_and_cleanup(self):
-        self.assertIn("event.defaultPrevented || event.isComposing || event.repeat", self.ts)
+        self.assertIn("if (event.isComposing)", self.ts)
+        self.assertIn("if (event.defaultPrevented || event.repeat)", self.ts)
+        self.assertIn("document.addEventListener('compositionstart', this._onDocumentCompositionStart, true)", self.ts)
+        self.assertIn("document.removeEventListener('compositionstart', this._onDocumentCompositionStart, true)", self.ts)
+        self.assertIn("document.addEventListener('focusin', this._onDocumentFocusIn, true)", self.ts)
+        self.assertIn("document.removeEventListener('focusin', this._onDocumentFocusIn, true)", self.ts)
         # Both the Foundation opt-in disclosure and the Label Info action own
         # a scoped, non-modal disclosure. They yield unrelated Escape events
         # to the parent dialog while retaining local Escape dismissal.

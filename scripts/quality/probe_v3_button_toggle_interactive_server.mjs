@@ -5,7 +5,7 @@
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -138,7 +138,7 @@ const localizedDirectionExpression = String.raw`(() => {
   return [inspect("ltr"), inspect("rtl")];
 })()`;
 
-const managedDropdownExpression = "(() => { const trigger = document.querySelector('[data-testid=button-managed-dropdown-trigger]'); const triggerRect = trigger?.getBoundingClientRect(); const hitTarget = triggerRect ? document.elementFromPoint(triggerRect.left + triggerRect.width / 2, triggerRect.top + triggerRect.height / 2) : null; const surface = trigger?.id ? document.getElementById(trigger.id + '_surface') : null; const menu = surface?.querySelector('[role=menu]') ?? null; const copy = document.querySelector('[data-testid=button-managed-dropdown-copy]'); const selection = document.querySelector('[data-testid=button-managed-dropdown-selection]'); const submenuTrigger = document.querySelector('[data-testid=button-managed-dropdown-submenu]'); const submenuSurface = submenuTrigger?.id ? document.getElementById(submenuTrigger.id + '_surface') : null; const items = menu ? [...menu.querySelectorAll('[role=menuitem]')].filter(item => item.closest('[role=menu]') === menu).map(item => ({ id: item.getAttribute('data-testid'), text: item.textContent?.trim() ?? '', role: item.getAttribute('role'), tabIndex: item.getAttribute('tabindex'), disabled: item.getAttribute('aria-disabled') })) : []; const active = document.activeElement; return { triggerFound: !!trigger, rect: triggerRect ? {x:triggerRect.x,y:triggerRect.y,width:triggerRect.width,height:triggerRect.height} : null, hitTarget: hitTarget ? {tag:hitTarget.tagName,testId:hitTarget.getAttribute('data-testid'),id:hitTarget.id,className:String(hitTarget.className)} : null, triggerId: trigger?.id || null, triggerTag: trigger?.tagName || null, hasCaret: !!trigger?.querySelector('.dropdown-icon'), popupAttributeCounts: { hasPopup: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-haspopup').length ?? 0, expanded: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-expanded').length ?? 0, controls: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-controls').length ?? 0 }, hasPopup: trigger?.getAttribute('aria-haspopup') ?? null, expanded: trigger?.getAttribute('aria-expanded') ?? null, controls: trigger?.getAttribute('aria-controls') ?? null, controlsTargetExists: !!trigger && trigger.getAttribute('aria-controls') === trigger.id + '_surface' && !!document.getElementById(trigger.getAttribute('aria-controls')), surfaceFound: !!surface, hidden: !surface || surface.classList.contains('hidden'), visible: !!surface && !surface.classList.contains('hidden') && surface.classList.contains('show'), menuFound: !!menu, menuRole: menu?.getAttribute('role') ?? null, menuLabel: menu?.getAttribute('aria-label') ?? null, items, activeTestId: active?.getAttribute?.('data-testid') ?? null, activeText: active?.textContent?.trim() ?? '', focusWithinMenu: !!menu && !!active && menu.contains(active), triggerFocused: !!trigger && active === trigger, copyFound: !!copy, copyTag: copy?.tagName ?? null, copyText: copy?.textContent?.trim() ?? '', selectionText: selection?.textContent?.trim() ?? '', submenuTriggerFound: !!submenuTrigger, submenuHasPopup: submenuTrigger?.getAttribute('aria-haspopup') ?? null, submenuExpanded: submenuTrigger?.getAttribute('aria-expanded') ?? null, submenuControlsTargetExists: !!submenuTrigger && submenuTrigger.getAttribute('aria-controls') === submenuTrigger.id + '_surface' && !!submenuSurface, submenuVisible: !!submenuSurface && !submenuSurface.classList.contains('hidden') && submenuSurface.classList.contains('show'), submenuHidden: !submenuSurface || submenuSurface.classList.contains('hidden'), submenuMenuLabel: submenuSurface?.querySelector('[role=menu]')?.getAttribute('aria-label') ?? null }; })()";
+const managedDropdownExpression = "(() => { const trigger = document.querySelector('[data-testid=button-managed-dropdown-trigger]'); const triggerRect = trigger?.getBoundingClientRect(); const hitTarget = triggerRect ? document.elementFromPoint(triggerRect.left + triggerRect.width / 2, triggerRect.top + triggerRect.height / 2) : null; const surface = trigger?.id ? document.getElementById(trigger.id + '_surface') : null; const menu = surface?.querySelector('[role=menu]') ?? null; const copy = document.querySelector('[data-testid=button-managed-dropdown-copy]'); const selection = document.querySelector('[data-testid=button-managed-dropdown-selection]'); const submenuTrigger = document.querySelector('[data-testid=button-managed-dropdown-submenu]'); const submenuSurface = submenuTrigger?.id ? document.getElementById(submenuTrigger.id + '_surface') : null; const items = menu ? [...menu.querySelectorAll('[role=menuitem]')].filter(item => item.closest('[role=menu]') === menu).map(item => ({ id: item.getAttribute('data-testid'), text: item.textContent?.trim() ?? '', role: item.getAttribute('role'), tabIndex: item.getAttribute('tabindex'), disabled: item.getAttribute('aria-disabled') })) : []; const active = document.activeElement; return { triggerFound: !!trigger, rect: triggerRect ? {x:triggerRect.x,y:triggerRect.y,width:triggerRect.width,height:triggerRect.height} : null, hitTarget: hitTarget ? {tag:hitTarget.tagName,testId:hitTarget.getAttribute('data-testid'),id:hitTarget.id,className:String(hitTarget.className)} : null, triggerId: trigger?.id || null, triggerTag: trigger?.tagName || null, hasCaret: !!trigger?.querySelector('.dropdown-icon'), popupAttributeCounts: { hasPopup: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-haspopup').length ?? 0, expanded: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-expanded').length ?? 0, controls: trigger?.getAttributeNames().filter(name => name.toLowerCase() === 'aria-controls').length ?? 0 }, hasPopup: trigger?.getAttribute('aria-haspopup') ?? null, expanded: trigger?.getAttribute('aria-expanded') ?? null, controls: trigger?.getAttribute('aria-controls') ?? null, controlsTargetExists: !!trigger && trigger.getAttribute('aria-controls') === trigger.id + '_surface' && !!document.getElementById(trigger.getAttribute('aria-controls')), surfaceFound: !!surface, hidden: !surface || surface.classList.contains('hidden'), visible: !!surface && !surface.classList.contains('hidden') && surface.classList.contains('show'), menuFound: !!menu, menuRole: menu?.getAttribute('role') ?? null, menuLabel: menu?.getAttribute('aria-label') ?? null, surfaceLang: surface?.getAttribute('lang') ?? null, items, activeTestId: active?.getAttribute?.('data-testid') ?? null, activeText: active?.textContent?.trim() ?? '', focusWithinMenu: !!menu && !!active && menu.contains(active), triggerFocused: !!trigger && active === trigger, copyFound: !!copy, copyTag: copy?.tagName ?? null, copyText: copy?.textContent?.trim() ?? '', selectionText: selection?.textContent?.trim() ?? '', submenuTriggerFound: !!submenuTrigger, submenuHasPopup: submenuTrigger?.getAttribute('aria-haspopup') ?? null, submenuExpanded: submenuTrigger?.getAttribute('aria-expanded') ?? null, submenuControlsTargetExists: !!submenuTrigger && submenuTrigger.getAttribute('aria-controls') === submenuTrigger.id + '_surface' && !!submenuSurface, submenuVisible: !!submenuSurface && !submenuSurface.classList.contains('hidden') && submenuSurface.classList.contains('show'), submenuHidden: !submenuSurface || submenuSurface.classList.contains('hidden'), submenuMenuLabel: submenuSurface?.querySelector('[role=menu]')?.getAttribute('aria-label') ?? null }; })()";
 
 const probeBrowser = async (engine, base, route) => {
   const routePath = route === "server" ? "/compatibility/server" : "/compatibility/webassembly";
@@ -148,6 +148,7 @@ const probeBrowser = async (engine, base, route) => {
   const profile = await mkdtemp(join(tmpdir(), "bluent-v3-toggle-cdp-" + engine + "-"));
   let child, ws, sequence = 0;
   const pending = new Map();
+  const cdpTimeoutMs = Number(process.env.BLUENT_CDP_TIMEOUT_MS || 15000);
   let websocketHandshakeStatus = null;
   const websocketEvents = [];
   const checks = [];
@@ -159,7 +160,7 @@ const probeBrowser = async (engine, base, route) => {
   };
   const send = (method, params = {}) => new Promise((resolveResult, rejectResult) => {
     const id = ++sequence;
-    const timer = setTimeout(() => { pending.delete(id); rejectResult(Error("CDP timeout: " + method)); }, 15000);
+    const timer = setTimeout(() => { pending.delete(id); rejectResult(Error("CDP timeout after " + cdpTimeoutMs + "ms: " + method)); }, cdpTimeoutMs);
     pending.set(id, {
       resolve: result => { clearTimeout(timer); resolveResult(result); },
       reject: error => { clearTimeout(timer); rejectResult(error); }
@@ -170,6 +171,15 @@ const probeBrowser = async (engine, base, route) => {
     const result = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue });
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || "Runtime.evaluate failed");
     return returnByValue ? result.result?.value : result.result;
+  };
+  const screenshotDirectory = process.env.BLUENT_MENULIST_SCREENSHOT_DIR
+    ? resolve(root, process.env.BLUENT_MENULIST_SCREENSHOT_DIR)
+    : null;
+  const captureMenuListEvidence = async state => {
+    if (!screenshotDirectory) return;
+    await mkdir(screenshotDirectory, { recursive: true });
+    const screenshot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
+    await writeFile(join(screenshotDirectory, `menu-list-${route}-${state}.png`), Buffer.from(screenshot.data, "base64"));
   };
   const readAxPressed = async () => {
     const result = await evaluate("document.querySelector('[data-testid=\"toggle-semantics-button\"]')", false);
@@ -196,15 +206,14 @@ const probeBrowser = async (engine, base, route) => {
     const current = await evaluate(stateExpression);
     return current && current.pressed === expected && current.status.includes(expected) ? current : null;
   }, 15000, "InteractiveServer state " + expected);
-  const dispatchKey = async (keyName, code, vk, text = undefined, modifiers = 0) => {
+  const dispatchKey = async (keyName, code, vk, text = undefined, modifiers = 0, delay = 350) => {
     const common = { key: keyName, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, ...(modifiers ? { modifiers } : {}) };
     await send("Input.dispatchKeyEvent", { type: "keyDown", ...common, ...(text === undefined ? {} : { text }) });
     await send("Input.dispatchKeyEvent", { type: "keyUp", ...common });
-    await sleep(350);
+    await sleep(delay);
   };
   const pointerClick = async () => {
     const point = await evaluate("(() => { const button = document.querySelector('[data-testid=\"toggle-semantics-button\"]'); button.scrollIntoView({block:'center'}); const r = button.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; })()");
-    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: point.x, y: point.y });
     await send("Input.dispatchMouseEvent", { type: "mousePressed", x: point.x, y: point.y, button: "left", clickCount: 1 });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: point.x, y: point.y, button: "left", clickCount: 1 });
   };
@@ -212,7 +221,6 @@ const probeBrowser = async (engine, base, route) => {
   const clickSelector = async selector => {
     const point = await evaluate("(() => { const target = document.querySelector(" + JSON.stringify(selector) + "); if (!target) return null; target.scrollIntoView({ block: 'center' }); const r = target.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()");
     if (!point) throw Error("Could not resolve interactive element: " + selector);
-    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: point.x, y: point.y });
     await send("Input.dispatchMouseEvent", { type: "mousePressed", x: point.x, y: point.y, button: "left", clickCount: 1 });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: point.x, y: point.y, button: "left", clickCount: 1 });
     await sleep(180);
@@ -289,23 +297,26 @@ console.log("[probe:" + engine + "] initial state=" + JSON.stringify(initial));
     const initialDropdown = await poll(async () => {
       const state = await evaluate(managedDropdownExpression);
       // The parent menu surface can render one interactive turn before a nested
-      // MenuItem registers its KeepSurface popover from OnAfterRender. Wait for
-      // both persistent surfaces so the initial ARIA relationship is measured
-      // after the submenu's aria-controls target actually exists.
+      // MenuItem registers its KeepSurface popover from OnAfterRender. InteractiveServer
+      // also removes the static SSR aria-expanded attribute when it switches to the
+      // interactive render tree; Popover's managed-trigger observer must reconcile
+      // the live collapsed state before this first snapshot. Wait for both surfaces
+      // and the reconciled aria-expanded=false rather than sampling that transient gap.
       return state?.surfaceFound &&
         state.menuFound &&
-        state.items.length === 5 &&
+        state.items.length === 9 &&
+        state.expanded === "false" &&
         state.submenuTriggerFound &&
         state.submenuControlsTargetExists ? state : null;
     }, 15000, "parent and nested submenu surfaces are registered before initial ARIA checks");
     check("managed Button dropdown renders a native button and visible caret", initialDropdown.triggerFound && initialDropdown.triggerTag === "BUTTON" && initialDropdown.hasCaret, initialDropdown);
     check("collapsed Button dropdown exposes menu semantics and a stable controls target", initialDropdown.expanded === "false" && initialDropdown.controls === initialDropdown.triggerId + "_surface" && initialDropdown.controlsTargetExists && initialDropdown.hasPopup === "menu" && initialDropdown.popupAttributeCounts?.hasPopup === 1 && initialDropdown.popupAttributeCounts?.expanded === 1 && initialDropdown.popupAttributeCounts?.controls === 1 && initialDropdown.menuFound && initialDropdown.menuRole === "menu" && initialDropdown.menuLabel === "Managed actions" && initialDropdown.hidden, initialDropdown);
-    check("MenuList items expose menuitem role, roving-focus tabindex and disabled state", initialDropdown.items.length === 5 && initialDropdown.items.every(item => item.role === "menuitem" && item.tabIndex === "-1") && initialDropdown.items.find(item => item.id === "button-managed-dropdown-disabled")?.disabled === "true", initialDropdown.items);
+    check("MenuList items expose menuitem role, roving-focus tabindex and disabled state", initialDropdown.items.length === 9 && initialDropdown.items.every(item => item.role === "menuitem" && item.tabIndex === "-1") && initialDropdown.items.find(item => item.id === "button-managed-dropdown-disabled")?.disabled === "true", initialDropdown.items);
     check("submenu trigger exposes menu popup state and a stable surface relationship", initialDropdown.submenuTriggerFound && initialDropdown.submenuHasPopup === "menu" && initialDropdown.submenuExpanded === "false" && initialDropdown.submenuControlsTargetExists, initialDropdown);
 
     await clickSelector('[data-testid="button-managed-dropdown-trigger"]');
     const openedDropdown = await waitForManagedDropdown(true);
-    check("managed Button dropdown opens and synchronizes aria-expanded=true with its persistent surface", openedDropdown.visible && openedDropdown.expanded === "true" && openedDropdown.controlsTargetExists && openedDropdown.copyFound && openedDropdown.copyText.includes("Copy"), openedDropdown);
+    check("managed Button dropdown opens and inherits scoped Persian lang through its detached portal", openedDropdown.visible && openedDropdown.expanded === "true" && openedDropdown.controlsTargetExists && openedDropdown.copyFound && openedDropdown.copyText.includes("Copy") && openedDropdown.surfaceLang === "fa", openedDropdown);
 
     const focusedDropdownItem = await evaluate("(() => { const item = document.querySelector('[data-testid=\"button-managed-dropdown-copy\"]'); if (!item) return null; item.setAttribute('tabindex', '-1'); item.focus(); return { found: true, tagName: item.tagName, active: document.activeElement === item, text: item.textContent.trim() }; })()");
     check("dropdown command can receive focus for Escape-dismissal validation", focusedDropdownItem?.found && focusedDropdownItem.active && focusedDropdownItem.text.includes("Copy"), focusedDropdownItem);
@@ -328,33 +339,139 @@ console.log("[probe:" + engine + "] initial state=" + JSON.stringify(initial));
     const keyboardOpened = await poll(async () => {
       const state = await evaluate(managedDropdownExpression);
       return state?.visible && state.expanded === "true" && state.activeTestId === "button-managed-dropdown-copy" ? state : null;
-    }, 15000, "ArrowDown opens menu and focuses first enabled menuitem");
-    check("ArrowDown on trigger opens menu and focuses its first enabled item", keyboardOpened.activeTestId === "button-managed-dropdown-copy" && keyboardOpened.focusWithinMenu, keyboardOpened);
+    }, 15000, "ArrowDown opens menu and focuses first navigable menuitem");
+    check("ArrowDown on trigger opens menu and focuses its first navigable item", keyboardOpened.activeTestId === "button-managed-dropdown-copy" && keyboardOpened.focusWithinMenu, keyboardOpened);
+    const lightFocusStyle = await evaluate("(() => { const item = document.activeElement; const style = getComputedStyle(item); return { focusVisible: item.matches(':focus-visible'), outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle, outlineOffset: style.outlineOffset, outlineColor: style.outlineColor }; })()");
+    check("keyboard-focused MenuList item exposes its 2px focus-visible ring in the default theme", lightFocusStyle.focusVisible && lightFocusStyle.outlineWidth === "2px" && lightFocusStyle.outlineStyle !== "none" && lightFocusStyle.outlineOffset === "2px" && lightFocusStyle.outlineColor !== "rgba(0, 0, 0, 0)", lightFocusStyle);
+    await captureMenuListEvidence("light-focus");
+    const originalTheme = await evaluate("document.documentElement.getAttribute('data-bui-theme')");
+    await evaluate("document.documentElement.setAttribute('data-bui-theme', 'dark')");
+    const darkFocusStyle = await evaluate("(() => { const item = document.activeElement; const style = getComputedStyle(item); return { focusVisible: item.matches(':focus-visible'), outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle, outlineOffset: style.outlineOffset, outlineColor: style.outlineColor }; })()");
+    check("keyboard-focused MenuList item retains its focus-visible ring under the dark theme", darkFocusStyle.focusVisible && darkFocusStyle.outlineWidth === "2px" && darkFocusStyle.outlineStyle !== "none" && darkFocusStyle.outlineOffset === "2px" && darkFocusStyle.outlineColor !== "rgba(0, 0, 0, 0)", darkFocusStyle);
+    await captureMenuListEvidence("dark-focus");
+    await evaluate(originalTheme === null ? "document.documentElement.removeAttribute('data-bui-theme')" : `document.documentElement.setAttribute('data-bui-theme', ${JSON.stringify(originalTheme)})`);
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] });
+    const forcedColorsFocusStyle = await evaluate("(() => { const item = document.activeElement; const style = getComputedStyle(item); return { active: matchMedia('(forced-colors: active)').matches, focusVisible: item.matches(':focus-visible'), outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle, outlineOffset: style.outlineOffset, outlineColor: style.outlineColor, boxShadow: style.boxShadow }; })()");
+    check("MenuList focus-visible remains visible with system Highlight in browser forced-colors", forcedColorsFocusStyle.active && forcedColorsFocusStyle.focusVisible && forcedColorsFocusStyle.outlineWidth === "2px" && forcedColorsFocusStyle.outlineStyle !== "none" && forcedColorsFocusStyle.outlineOffset === "2px" && forcedColorsFocusStyle.outlineColor !== "rgba(0, 0, 0, 0)" && forcedColorsFocusStyle.boxShadow === "none", forcedColorsFocusStyle);
+    await captureMenuListEvidence("forced-colors-focus");
+    await send("Emulation.setEmulatedMedia", { features: [] });
+    const restoredForcedColors = await evaluate("matchMedia('(forced-colors: active)').matches");
+    check("browser forced-colors emulation is restored after MenuList style validation", restoredForcedColors === false, restoredForcedColors);
 
     await dispatchKey("ArrowDown", "ArrowDown", 40);
     const downToRename = await evaluate(managedDropdownExpression);
-    check("ArrowDown moves focus to the next enabled menuitem", downToRename.activeTestId === "button-managed-dropdown-rename", downToRename);
+    check("ArrowDown moves focus to the next menuitem", downToRename.activeTestId === "button-managed-dropdown-rename", downToRename);
     await dispatchKey("ArrowDown", "ArrowDown", 40);
-    const skipDisabled = await evaluate(managedDropdownExpression);
-    check("ArrowDown skips aria-disabled menuitems", skipDisabled.activeTestId === "button-managed-dropdown-delete", skipDisabled);
+    const downToDisabled = await evaluate(managedDropdownExpression);
+    check("ArrowDown keeps an aria-disabled menuitem in the focus sequence", downToDisabled.activeTestId === "button-managed-dropdown-disabled" && downToDisabled.focusWithinMenu, downToDisabled);
+    await dispatchKey("Enter", "Enter", 13, "\r");
+    const disabledEnter = await evaluate(managedDropdownExpression);
+    check("Enter cannot activate a focused disabled menuitem", disabledEnter.visible && disabledEnter.activeTestId === "button-managed-dropdown-disabled" && disabledEnter.selectionText.includes("Dropdown selection: Copy; count: 1"), disabledEnter);
+    await dispatchKey(" ", "Space", 32, " ");
+    const disabledSpace = await evaluate(managedDropdownExpression);
+    check("Space cannot activate a focused disabled menuitem", disabledSpace.visible && disabledSpace.activeTestId === "button-managed-dropdown-disabled" && disabledSpace.selectionText.includes("Dropdown selection: Copy; count: 1"), disabledSpace);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const downToDelete = await evaluate(managedDropdownExpression);
+    check("ArrowDown continues after a disabled menuitem", downToDelete.activeTestId === "button-managed-dropdown-delete", downToDelete);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const downToRevert = await evaluate(managedDropdownExpression);
+    check("ArrowDown continues through the direct-child sequence to Revert", downToRevert.activeTestId === "button-managed-dropdown-revert", downToRevert);
     await dispatchKey("ArrowDown", "ArrowDown", 40);
     const downToSubmenu = await evaluate(managedDropdownExpression);
     check("ArrowDown includes the enabled submenu trigger in menu order", downToSubmenu.activeTestId === "button-managed-dropdown-submenu", downToSubmenu);
     await dispatchKey("ArrowDown", "ArrowDown", 40);
     const wrapDown = await evaluate(managedDropdownExpression);
-    check("ArrowDown wraps from the last to first enabled item", wrapDown.activeTestId === "button-managed-dropdown-copy", wrapDown);
+    check("ArrowDown advances from submenu to Persian command", wrapDown.activeTestId === "button-managed-dropdown-persian", wrapDown);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const wrapDownToNfc = await evaluate(managedDropdownExpression);
+    check("ArrowDown advances to the NFC command", wrapDownToNfc.activeTestId === "button-managed-dropdown-nfc", wrapDownToNfc);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const downToEdit = await evaluate(managedDropdownExpression);
+    check("ArrowDown reaches the final Edit item", downToEdit.activeTestId === "button-managed-dropdown-edit", downToEdit);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const wrapDownToFirst = await evaluate(managedDropdownExpression);
+    check("ArrowDown wraps from the final navigable item to first", wrapDownToFirst.activeTestId === "button-managed-dropdown-copy", wrapDownToFirst);
     await dispatchKey("ArrowUp", "ArrowUp", 38);
     const wrapUp = await evaluate(managedDropdownExpression);
-    check("ArrowUp wraps from the first to last enabled item", wrapUp.activeTestId === "button-managed-dropdown-submenu", wrapUp);
+    check("ArrowUp wraps from the first to last navigable item", wrapUp.activeTestId === "button-managed-dropdown-edit", wrapUp);
     await dispatchKey("Home", "Home", 36);
     const home = await evaluate(managedDropdownExpression);
-    check("Home focuses the first enabled menuitem", home.activeTestId === "button-managed-dropdown-copy", home);
+    check("Home focuses the first navigable menuitem", home.activeTestId === "button-managed-dropdown-copy", home);
     await dispatchKey("End", "End", 35);
     const end = await evaluate(managedDropdownExpression);
-    check("End focuses the last enabled menuitem", end.activeTestId === "button-managed-dropdown-submenu", end);
-    await dispatchKey("r", "KeyR", 82, "r");
+    check("End focuses the last navigable menuitem", end.activeTestId === "button-managed-dropdown-edit", end);
+    await dispatchKey("r", "KeyR", 82, "r", 0, 20);
     const typeahead = await evaluate(managedDropdownExpression);
     check("type-ahead finds the first item with a matching text prefix", typeahead.activeTestId === "button-managed-dropdown-rename", typeahead);
+    await dispatchKey("r", "KeyR", 82, "r", 0, 20);
+    const repeatedTypeaheadNext = await evaluate(managedDropdownExpression);
+    check("repeated-character type-ahead cycles to the next matching item", repeatedTypeaheadNext.activeTestId === "button-managed-dropdown-revert", repeatedTypeaheadNext);
+    await dispatchKey("r", "KeyR", 82, "r", 0, 20);
+    const repeatedTypeaheadWrap = await evaluate(managedDropdownExpression);
+    check("repeated-character type-ahead cycles back through matching items", repeatedTypeaheadWrap.activeTestId === "button-managed-dropdown-rename", repeatedTypeaheadWrap);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("r", "KeyR", 82, "r", 0, 20);
+    await dispatchKey("e", "KeyE", 69, "e", 0, 20);
+    const rePrefix = await evaluate(managedDropdownExpression);
+    check("multi-character type-ahead matches the Re prefix", rePrefix.activeTestId === "button-managed-dropdown-revert", rePrefix);
+    await sleep(800);
+    await dispatchKey("e", "KeyE", 69, "e", 0, 20);
+    const timeoutResetTypeahead = await evaluate(managedDropdownExpression);
+    check("type-ahead buffer resets after the 700ms timeout", timeoutResetTypeahead.activeTestId === "button-managed-dropdown-edit", timeoutResetTypeahead);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("ی", "KeyY", 89, "ی", 0, 40);
+    await dispatchKey("ک", "KeyK", 75, "ک", 0, 40);
+    const persianTypeahead = await evaluate(managedDropdownExpression);
+    check("Persian type-ahead matches Arabic Yeh/Kaf item through inherited fa locale", persianTypeahead.activeTestId === "button-managed-dropdown-persian" && persianTypeahead.surfaceLang === "fa", persianTypeahead);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("é", "KeyE", 69, "é");
+    const nfcTypeahead = await evaluate(managedDropdownExpression);
+    check("type-ahead matches canonically equivalent decomposed Unicode labels", nfcTypeahead.activeTestId === "button-managed-dropdown-nfc", nfcTypeahead);
+    await dispatchKey("Escape", "Escape", 27);
+    await waitForManagedDropdown(false, true);
+    await clickSelector('[data-testid="button-managed-dropdown-mutate"]');
+    const dynamicBeforeCopy = await poll(async () => {
+      const state = await evaluate(managedDropdownExpression);
+      return state?.items.length === 10 && state.items[0]?.id === "button-managed-dropdown-dynamic" ? state : null;
+    }, 10000, "Blazor inserts a dynamic menuitem before Copy");
+    check("live MenuList sequence includes a newly inserted first child", dynamicBeforeCopy.items[0].id === "button-managed-dropdown-dynamic", dynamicBeforeCopy.items);
+    await clickSelector('[data-testid="button-managed-dropdown-trigger"]');
+    await waitForManagedDropdown(true);
+    await dispatchKey("Home", "Home", 36);
+    const dynamicFirstFocus = await evaluate(managedDropdownExpression);
+    check("Home focuses a dynamically inserted first menuitem", dynamicFirstFocus.activeTestId === "button-managed-dropdown-dynamic", dynamicFirstFocus);
+    await dispatchKey("Escape", "Escape", 27);
+    await waitForManagedDropdown(false, true);
+    await clickSelector('[data-testid="button-managed-dropdown-mutate"]');
+    const dynamicAfterCopy = await poll(async () => {
+      const state = await evaluate(managedDropdownExpression);
+      return state?.items.length === 10 && state.items[0]?.id === "button-managed-dropdown-copy" && state.items[1]?.id === "button-managed-dropdown-dynamic" ? state : null;
+    }, 10000, "Blazor reorders a dynamic menuitem after Copy");
+    check("live MenuList sequence reflects a dynamically reordered child", dynamicAfterCopy.items[1].id === "button-managed-dropdown-dynamic", dynamicAfterCopy.items);
+    await clickSelector('[data-testid="button-managed-dropdown-trigger"]');
+    await waitForManagedDropdown(true);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const dynamicReorderedFocus = await evaluate(managedDropdownExpression);
+    check("ArrowDown follows the new DOM order after a Blazor child reorder", dynamicReorderedFocus.activeTestId === "button-managed-dropdown-dynamic", dynamicReorderedFocus);
+    await dispatchKey("Escape", "Escape", 27);
+    await waitForManagedDropdown(false, true);
+    await clickSelector('[data-testid="button-managed-dropdown-mutate"]');
+    const dynamicRemoved = await poll(async () => {
+      const state = await evaluate(managedDropdownExpression);
+      return state?.items.length === 9 && state.items.every(item => item.id !== "button-managed-dropdown-dynamic") ? state : null;
+    }, 10000, "Blazor removes the dynamic MenuList child");
+    check("live MenuList sequence removes a deleted child", dynamicRemoved.items.length === 9 && dynamicRemoved.items.every(item => item.id !== "button-managed-dropdown-dynamic"), dynamicRemoved.items);
+    await clickSelector('[data-testid="button-managed-dropdown-trigger"]');
+    await waitForManagedDropdown(true);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const sequenceAfterRemove = await evaluate(managedDropdownExpression);
+    check("ArrowDown returns to the surviving DOM sequence after child removal", sequenceAfterRemove.activeTestId === "button-managed-dropdown-rename", sequenceAfterRemove);
+    await dispatchKey("Home", "Home", 36);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    const renameBeforeEnter = await evaluate(managedDropdownExpression);
+    check("Arrow navigation restores the Rename item before Enter activation", renameBeforeEnter.activeTestId === "button-managed-dropdown-rename", renameBeforeEnter);
 
     await dispatchKey("Enter", "Enter", 13, "\r");
     let lastEnterState = null;
@@ -391,8 +508,10 @@ console.log("[probe:" + engine + "] initial state=" + JSON.stringify(initial));
     await dispatchKey("ArrowDown", "ArrowDown", 40);
     await dispatchKey("ArrowDown", "ArrowDown", 40);
     await dispatchKey("ArrowDown", "ArrowDown", 40);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
+    await dispatchKey("ArrowDown", "ArrowDown", 40);
     const submenuFocus = await evaluate(managedDropdownExpression);
-    check("parent navigation reaches submenu trigger after skipping disabled item", submenuFocus.activeTestId === "button-managed-dropdown-submenu", submenuFocus);
+    check("parent navigation reaches submenu trigger while traversing its disabled item", submenuFocus.activeTestId === "button-managed-dropdown-submenu", submenuFocus);
     await dispatchKey("ArrowRight", "ArrowRight", 39);
     const openedSubmenu = await poll(async () => {
       const state = await evaluate(managedDropdownExpression);

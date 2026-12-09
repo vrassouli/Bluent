@@ -1,0 +1,89 @@
+# MenuList — Bluent v3 implementation reference (#462)
+
+> **Unreleased v3 task-branch contract.** This reference documents the implementation on `v3/issue-462-menulist`, based on `bluent-v3`. It does not replace the released 2.x [Menu reference](../../components/menu.md) and does not imply a stable v3 NuGet release.
+
+## Purpose and composition
+
+`MenuList` is the semantic command-list container used by Bluent menus. It renders one `role="menu"` element and cascades itself to its `MenuItem` children. Use the root [`Menu`](menu.md) component for trigger, surface and dismissal behavior; MenuList owns the list name and the sibling navigation sequence.
+
+```razor
+@using Bluent.UI.Components
+
+<Menu aria-label="File commands">
+    <Trigger>
+        <Button Text="File" />
+    </Trigger>
+    <Items>
+        <MenuItem Title="Open" OnClick="OpenFile" />
+        <MenuItem Title="Save" OnClick="SaveFile" />
+        <MenuItem Title="Delete" disabled />
+    </Items>
+</Menu>
+```
+
+The example uses the existing Menu composition contract; it does not introduce a new MenuList collection API.
+
+## Public API
+
+Package: `Bluent.UI` · Namespace: `Bluent.UI.Components`.
+
+The only direct public `MenuList` parameter is:
+
+| Parameter | Type | Default / behavior |
+| --- | --- | --- |
+| `ChildContent` | `RenderFragment?` | Optional child content; consumers compose existing menu content components. |
+
+Inherited members remain available from `BluentUiComponentBase`: `Id`, `Class`, `Style`, `AdditionalAttributes`, and Tooltip members (`Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`). There is no `Items`, `ActiveIndex`, `Orientation`, `SelectionMode`, density, size, or keyboard callback parameter.
+
+Caller attributes `role`, `id`, `class`, and `style` cannot override the component-owned semantic role and explicitly rendered identity/styling. Other attributes are forwarded. `aria-labelledby` takes precedence over `aria-label`; when neither is supplied the component uses `aria-label="Menu"`. The outer Popover surface is not given a second menu role.
+
+## Keyboard and focus behavior
+
+The active MenuList navigates only its own direct `role="menuitem"` descendants in current rendered DOM order. Nested submenu items are excluded from the parent sequence. Hidden, inert, `display:none`, and non-visible entries are excluded. The sequence is read from the live DOM rather than the private layout registry, so item registration order is not treated as the keyboard order.
+
+| Key | Behavior |
+| --- | --- |
+| ArrowDown / ArrowUp | Move to the next/previous item and wrap at either end. |
+| Home / End | Move to the first/last item in this list. |
+| Printable character | Move to the next item whose accessible label starts with the normalized input. |
+| Tab / Shift+Tab | Dismiss through the shared Popover lifecycle and continue native tab navigation; no focus trap is introduced. |
+| Escape | Close the active surface level through Popover and restore focus to its invoker when the surface still owns focus. |
+| Enter / Space | Delegate activation to the MenuItem contract; MenuList does not activate a leaf itself. |
+
+Disabled menu items remain in Arrow and typeahead traversal with `aria-disabled="true"`; they must never activate by pointer, Enter, Space, or submenu-open input. List navigation owns their inclusion; the item-level guard belongs to [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517). This is an intentional v3 keyboard-sequence difference from the older skip-disabled baseline. The 2.x behavior and package remain unchanged.
+
+### Typeahead and language
+
+Typeahead preserves the existing 700ms input buffer and repeated-character cycling. Input and accessible labels are normalized to Unicode NFC, then locale-lowercased using the nearest `lang` context (falling back to `document.documentElement.lang`). In `fa` locale only, Arabic Yeh (`ي`) and Arabic Kaf (`ك`) are treated as their Persian equivalents (`ی`, `ک`). Diacritics are preserved; broad NFKC folding and transliteration are not applied. Matching uses the item's `aria-labelledby`, then `aria-label`, then the visible `.title` label, not decorative icon/check/chevron text.
+
+A detached menu surface copies the nearest scoped `lang` from its trigger context while open, unless the surface already declares its own language. The shared Popover owner observes relevant `dir`/`lang` context changes and restores the original surface language on close/disposal.
+
+## Interactive example
+
+The runnable WebAssembly showcase is available at [`/components/menus#menulist-keyboard-showcase`](../../../src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor). It demonstrates a named command list, a disabled item that remains focusable but cannot activate, a separately named nested MenuList, and a live result region for leaf-command activation. The page also retains the MenuDivider and MenuItemGroup composition examples.
+
+The showcase was manually exercised in Chrome 158 on the Debug WebAssembly demo host at desktop (1200 × 757) and narrow (390 × 844) viewports. Pointer and keyboard checks covered disabled-item non-activation, Home/ArrowDown focus, typeahead, Enter activation, nested-menu naming/opening, and Escape focus restoration. The root menu remains within the 390px viewport. A separate narrow-screen limitation remains: the nested submenu's existing `Placement.RightStart` can extend roughly 15 CSS pixels beyond the right viewport edge. That placement belongs to MenuItem #517 / shared Popover collision handling, not MenuList's sibling-navigation owner; it is recorded as an open cross-component acceptance gap rather than described as passing. This smoke is not native Windows Contrast Themes, spoken assistive technology or pixel-diff evidence.
+
+## Visual behavior and RTL
+
+The existing source layout is retained: vertical list, 2px row gap, 128–300px list width; MenuItem max-width 290px, min-height 32px and 4px content gap; 16px check column and 20px icon slot. Icon/checkmark columns are reserved list-wide when any child needs them. These are current implementation measurements, not public density or size variants.
+
+Keyboard focus uses a 2px `:focus-visible` outline with the existing Button focus-ring host variable and theme fallbacks. Browser `forced-colors: active` uses the system `Highlight` outline. RTL placement, submenu direction and language context are coordinated by the shared Popover portal; no second positioning, overlay or event registry is added.
+
+## Ownership boundaries
+
+- [Menu #461](https://github.com/vrassouli/Bluent/issues/461) owns root trigger disclosure, root open/close, root placement and lifecycle.
+- **MenuList #462** owns the semantic list name and direct-child navigation/typeahead policy.
+- [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517) owns item ARIA, activation/non-activation, link behavior and submenu trigger state/handoff. Its independent API/Checked decision remains in Backlog.
+- Popover owns detached surfaces, placement/collision, open-surface stack, generic dismissal, shared focus/lifecycle mechanics and interop disposal.
+- MenuDivider #526 and MenuItemGroup #527 own their separator/group semantics; they are not menuitem focus targets.
+
+`MenuItem.Checked` currently controls a visual checkmark column only. It must not be interpreted as checkbox/radio state or used to invent `aria-checked` until #517 decides that API and behavior.
+
+## Design, migration and verification
+
+The delegated design decision is recorded in the [MenuList design/API contract](../design/MENULIST-DESIGN-AND-API-CONTRACT.md). Editable Penpot boards are in the owned **Bluent v3 Design System** file, page **15 · Bluent native control drafts**: anatomy/API `6b3b1721-c479-8045-8009-0f0804fbaed7`, visual states/composition `6b3b1721-c479-8045-8009-0f083fe9f268`, keyboard/accessibility/RTL `6b3b1721-c479-8045-8009-0f085ae34f89`. All three boards are labelled **DESIGN ACCEPTED** under the maintainer's standing delegation; this is not third-party human sign-off or pixel-diff certification.
+
+Migration impact is recorded in [M50](../design/MIGRATION-IMPACT-LEDGER.md). No direct public CLR parameter change is intended. The intentional v3 behavior change is that disabled menu items participate in navigation but cannot activate. The released 2.x contract remains authoritative for released packages.
+
+Current local evidence and remaining limits are in the [#462 evidence ledger](../quality/evidence/issue-462/README.md). The focused Chrome Production-host probe currently passes 152/152 assertions across InteractiveServer and InteractiveWebAssembly (76 each). It covers the managed Button dropdown, disabled focus/non-activation, Persian aliases, NFC labels, nested submenu interactions, repeated-character and multi-character typeahead, the 700ms buffer reset, live DOM order after Blazor child insert/reorder/remove, and focus-visible styling in default/dark/browser-emulated forced-colors themes. It is not the complete Edge/consumer matrix. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, a pixel-diff baseline and every host composition are not claimed. Exact-head hosted CI remains a separate PR gate.
