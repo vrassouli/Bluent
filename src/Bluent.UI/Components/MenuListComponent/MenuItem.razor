@@ -4,20 +4,19 @@
 @if (ChildContent == null)
 {
     __builder.OpenElement(0, GetItemTag());
-    if (IsLink && !IsDisabled)
+    if (IsLink && !IsMenuItemDisabled)
         __builder.AddAttribute(1, "href", Href);
 
-    __builder.AddMultipleAttributes(2, AdditionalAttributes);
+    __builder.AddMultipleAttributes(2, GetItemAttributes());
     __builder.AddAttribute(3, "id", Id);
     __builder.AddAttribute(4, "class", GetComponentClass());
     __builder.AddAttribute(5, "style", Style);
     __builder.AddAttribute(6, "role", "menuitem");
     __builder.AddAttribute(7, "tabindex", "-1");
-    if (IsDisabled)
+    if (IsMenuItemDisabled)
         __builder.AddAttribute(8, "aria-disabled", "true");
     __builder.AddAttribute(9, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-    __builder.AddAttribute(10, "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, HandleKeyDown));
-    __builder.OpenRegion(11);
+    __builder.OpenRegion(10);
 
     @if (MenuList.ShouldRenderCheckmarkBox)
     {
@@ -47,7 +46,7 @@ else
 {
     <Popover @ref="_subMenuPopover" TriggerEvents="mouseenter" DisplayArrow="false" Placement="Placement.RightStart" KeepSurface="true">
         <Trigger>
-            <div @attributes="AdditionalAttributes"
+            <div @attributes="GetItemAttributes()"
                  data-bui-managed-menu-trigger="true"
                  id="@Id"
                  class="@GetComponentClass()"
@@ -57,8 +56,8 @@ else
                  aria-haspopup="menu"
                  aria-expanded="false"
                  aria-controls="@($"{Id}_surface")"
-                 @onclick="ClickHandler"
-                 @onkeydown="HandleKeyDown">
+                 aria-disabled="@GetAriaDisabled()"
+                 @onclick="ClickHandler">
                 @if (MenuList.ShouldRenderCheckmarkBox)
                 {
                     @if (Checked)

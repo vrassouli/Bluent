@@ -1,11 +1,30 @@
-﻿using Bluent.UI.Services.Abstractions;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Components;
 
 public partial class MenuItem
 {
+    private static readonly HashSet<string> ReservedItemAttributes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "disabled",
+        "href",
+        "id",
+        "class",
+        "style",
+        "role",
+        "tabindex",
+        "aria-disabled",
+        "aria-haspopup",
+        "aria-expanded",
+        "aria-controls",
+        "aria-checked",
+        "data-bui-managed-menu-trigger",
+        "onclick",
+        "onkeydown",
+        "onkeyup",
+        "onkeypress"
+    };
+
     private Popover? _subMenuPopover;
 
     [Parameter, EditorRequired]
@@ -35,10 +54,15 @@ public partial class MenuItem
     [Parameter]
     public string? Href { get; set; }
 
-    [Inject]
-    IPopoverService PopoverService { get; set; } = default!;
-
     private bool IsLink => !string.IsNullOrEmpty(Href);
+
+    private bool IsMenuItemDisabled => AdditionalAttributes?.Any(attribute =>
+        string.Equals(attribute.Key, "disabled", StringComparison.OrdinalIgnoreCase) && attribute.Value is true) == true;
+
+    private IEnumerable<KeyValuePair<string, object>> GetItemAttributes()
+        => AdditionalAttributes?.Where(attribute => !ReservedItemAttributes.Contains(attribute.Key)) ?? [];
+
+    private string? GetAriaDisabled() => IsMenuItemDisabled ? "true" : null;
 
     protected override void OnInitialized()
     {
@@ -46,7 +70,6 @@ public partial class MenuItem
             throw new InvalidOperationException($"'{nameof(MenuItem)}' component should be nested in a '{nameof(Components.Menu)}' component.");
 
         MenuList.Add(this);
-
         base.OnInitialized();
     }
 
@@ -67,42 +90,27 @@ public partial class MenuItem
     public override IEnumerable<string> GetClasses()
     {
         yield return "menu-item";
-        if (IsDisabled)
+        if (IsMenuItemDisabled)
             yield return "disabled";
-    }
-
-    private Task HandleKeyDown(KeyboardEventArgs args)
-    {
-        if (args.Key is not ("Enter" or " "))
-            return Task.CompletedTask;
-
-        if (IsDisabled)
-            return Task.CompletedTask;
-
-        if (ChildContent is not null)
-        {
-            _subMenuPopover?.Show();
-            return Task.CompletedTask;
-        }
-
-        // Leaf activation is routed through the shared keyboard controller as a single click.
-        return Task.CompletedTask;
     }
 
     private async Task ClickHandler()
     {
-        if (IsDisabled)
+        if (IsMenuItemDisabled)
             return;
 
         if (ChildContent is not null)
         {
-            _subMenuPopover?.Show();
+            // The shared Popover owns submenu rendering, positioning and focus.
+            // Awaiting the open keeps the first click deterministic in InteractiveServer.
+            if (_subMenuPopover is not null)
+                await _subMenuPopover.ShowAsync();
             return;
         }
 
-        // Close before invoking the consumer callback. In InteractiveWebAssembly, the callback
-        // can synchronously rerender the menu content; closing first keeps the popover owner
-        // and its JS interop reference alive for the close request.
+        // Close before invoking the consumer callback. In InteractiveWebAssembly,
+        // the callback can synchronously rerender menu content; closing first keeps
+        // the Popover owner and its JS interop reference alive for the close request.
         if (Popover != null)
         {
             await Popover.CloseAsync();
@@ -116,7 +124,7 @@ public partial class MenuItem
 
     private string GetItemTag()
     {
-        if (IsLink && !IsDisabled)
+        if (IsLink && !IsMenuItemDisabled)
             return "a";
 
         return "div";

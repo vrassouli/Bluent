@@ -62,7 +62,7 @@ A detached menu surface copies the nearest scoped `lang` from its trigger contex
 
 The runnable WebAssembly showcase is available at [`/components/menus#menulist-keyboard-showcase`](../../../src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor). It demonstrates a named command list, a disabled item that remains focusable but cannot activate, a separately named nested MenuList, and a live result region for leaf-command activation. The page also retains the MenuDivider and MenuItemGroup composition examples.
 
-The showcase was manually exercised in Chrome 158 on the Debug WebAssembly demo host at desktop (1200 × 757) and narrow (390 × 844) viewports. Pointer and keyboard checks covered disabled-item non-activation, Home/ArrowDown focus, typeahead, Enter activation, nested-menu naming/opening, and Escape focus restoration. The root menu remains within the 390px viewport. A separate narrow-screen limitation remains: the nested submenu's existing `Placement.RightStart` can extend roughly 15 CSS pixels beyond the right viewport edge. That placement belongs to MenuItem #517 / shared Popover collision handling, not MenuList's sibling-navigation owner; it is recorded as an open cross-component acceptance gap rather than described as passing. This smoke is not native Windows Contrast Themes, spoken assistive technology or pixel-diff evidence.
+The showcase was manually exercised in Chrome 158 on the Debug WebAssembly demo host at desktop (1200 × 757) and narrow (390 × 844) viewports. Pointer and keyboard checks covered disabled-item non-activation, Home/ArrowDown focus, typeahead, Enter activation, nested-menu naming/opening, and Escape focus restoration. The root menu and nested submenu remain within 320px, 390px and 1200px viewports in LTR and RTL. The nested submenu viewport matrix passed 60/60 assertions with 0px horizontal overflow on the merged #462 head; see the [#462 evidence ledger](../quality/evidence/issue-462/README.md). This smoke is not native Windows Contrast Themes, spoken assistive technology or pixel-diff evidence.
 
 ## Visual behavior and RTL
 
@@ -74,11 +74,11 @@ Keyboard focus uses a 2px `:focus-visible` outline with the existing Button focu
 
 - [Menu #461](https://github.com/vrassouli/Bluent/issues/461) owns root trigger disclosure, root open/close, root placement and lifecycle.
 - **MenuList #462** owns the semantic list name and direct-child navigation/typeahead policy.
-- [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517) owns item ARIA, activation/non-activation, link behavior and submenu trigger state/handoff. Its independent API/Checked decision remains in Backlog.
+- [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517) owns item ARIA, activation/non-activation, link behavior and submenu trigger state/handoff. Its accepted API contract preserves `Title`, `OnClick`, `ChildContent`, `Icon`, `Checked`, `Data` and `Href`; `Checked` remains visual-only and `Data` remains metadata passthrough. Implementation is in progress on `v3/issue-517-menuitem`.
 - Popover owns detached surfaces, placement/collision, open-surface stack, generic dismissal, shared focus/lifecycle mechanics and interop disposal.
 - MenuDivider #526 and MenuItemGroup #527 own their separator/group semantics; they are not menuitem focus targets.
 
-`MenuItem.Checked` currently controls a visual checkmark column only. It must not be interpreted as checkbox/radio state or used to invent `aria-checked` until #517 decides that API and behavior.
+`MenuItem.Checked` is accepted as a visual checkmark marker only. It does not create checkbox/radio semantics or `aria-checked`; any checkable/radio API requires a separate product decision. See the [MenuItem #517 contract](../design/MENUITEM-DESIGN-AND-API-CONTRACT.md).
 
 ## Design, migration and verification
 

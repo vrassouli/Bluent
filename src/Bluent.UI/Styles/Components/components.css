@@ -3846,6 +3846,7 @@
   color: var(--colorNeutralForeground2Pressed);
 }
 .bui-menu-list .menu-item.disabled {
+  pointer-events: none;
   color: var(--colorNeutralForegroundDisabled);
 }
 .bui-menu-list .menu-item.disabled:hover {
