@@ -14,59 +14,59 @@
         "wrapperName": "Arrivals, departures and conditions",
         "panelTabs": [
           {
-            "id": "f576edecd",
+            "id": "f51e4c947",
             "text": "Arrivals",
             "selected": "true",
             "tabIndex": 0,
             "disabled": false,
-            "controls": "f576edecd_panel",
+            "controls": "f51e4c947_panel",
             "visible": true
           },
           {
-            "id": "f647d383c",
+            "id": "f18c3053",
             "text": "Departures",
             "selected": "false",
             "tabIndex": -1,
             "disabled": false,
-            "controls": "f647d383c_panel",
+            "controls": "f18c3053_panel",
             "visible": false
           },
           {
-            "id": "fc9056c9",
+            "id": "f4c2bebb7",
             "text": "Conditions",
             "selected": "false",
             "tabIndex": -1,
             "disabled": false,
-            "controls": "fc9056c9_panel",
+            "controls": "f4c2bebb7_panel",
             "visible": false
           }
         ],
         "panels": [
           {
-            "id": "f576edecd_panel",
+            "id": "f51e4c947_panel",
             "selected": true,
-            "label": "f576edecd",
+            "label": "f51e4c947",
             "tabIndex": 0,
             "visible": true
           },
           {
-            "id": "f647d383c_panel",
+            "id": "f18c3053_panel",
             "selected": false,
-            "label": "f647d383c",
+            "label": "f18c3053",
             "tabIndex": -1,
             "visible": false
           },
           {
-            "id": "fc9056c9_panel",
+            "id": "f4c2bebb7_panel",
             "selected": false,
-            "label": "fc9056c9",
+            "label": "f4c2bebb7",
             "tabIndex": -1,
             "visible": false
           }
         ],
         "overflow": {
           "found": true,
-          "root": "<div data-testid=\"tablist-overflow\" id=\"f7ff32bf8\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f7ff32bf8_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f477d36a8\" class=\"tab-item selected\" role=\"tab\" aria-selected"
+          "root": "<div data-testid=\"tablist-overflow\" id=\"fa3ed440\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"fa3ed440_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f46b9f1b7\" class=\"tab-item selected\" role=\"tab\" aria-selected=\""
         },
         "href": {
           "found": true,
@@ -119,59 +119,59 @@
         "wrapperName": "Arrivals, departures and conditions",
         "panelTabs": [
           {
-            "id": "f576edecd",
+            "id": "f51e4c947",
             "text": "Arrivals",
             "selected": "true",
             "tabIndex": 0,
             "disabled": false,
-            "controls": "f576edecd_panel",
+            "controls": "f51e4c947_panel",
             "visible": true
           },
           {
-            "id": "f647d383c",
+            "id": "f18c3053",
             "text": "Departures",
             "selected": "false",
             "tabIndex": -1,
             "disabled": false,
-            "controls": "f647d383c_panel",
+            "controls": "f18c3053_panel",
             "visible": false
           },
           {
-            "id": "fc9056c9",
+            "id": "f4c2bebb7",
             "text": "Conditions",
             "selected": "false",
             "tabIndex": -1,
             "disabled": false,
-            "controls": "fc9056c9_panel",
+            "controls": "f4c2bebb7_panel",
             "visible": false
           }
         ],
         "panels": [
           {
-            "id": "f576edecd_panel",
+            "id": "f51e4c947_panel",
             "selected": true,
-            "label": "f576edecd",
+            "label": "f51e4c947",
             "tabIndex": 0,
             "visible": true
           },
           {
-            "id": "f647d383c_panel",
+            "id": "f18c3053_panel",
             "selected": false,
-            "label": "f647d383c",
+            "label": "f18c3053",
             "tabIndex": -1,
             "visible": false
           },
           {
-            "id": "fc9056c9_panel",
+            "id": "f4c2bebb7_panel",
             "selected": false,
-            "label": "fc9056c9",
+            "label": "f4c2bebb7",
             "tabIndex": -1,
             "visible": false
           }
         ],
         "overflow": {
           "found": true,
-          "root": "<div data-testid=\"tablist-overflow\" id=\"f7ff32bf8\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f7ff32bf8_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f477d36a8\" class=\"tab-item selected\" role=\"tab\" aria-selected"
+          "root": "<div data-testid=\"tablist-overflow\" id=\"fa3ed440\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"fa3ed440_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f46b9f1b7\" class=\"tab-item selected\" role=\"tab\" aria-selected=\""
         },
         "href": {
           "found": true,
@@ -220,23 +220,23 @@
       "pass": true,
       "detail": [
         {
-          "id": "f576edecd_panel",
+          "id": "f51e4c947_panel",
           "selected": true,
-          "label": "f576edecd",
+          "label": "f51e4c947",
           "tabIndex": 0,
           "visible": true
         },
         {
-          "id": "f647d383c_panel",
+          "id": "f18c3053_panel",
           "selected": false,
-          "label": "f647d383c",
+          "label": "f18c3053",
           "tabIndex": -1,
           "visible": false
         },
         {
-          "id": "fc9056c9_panel",
+          "id": "f4c2bebb7_panel",
           "selected": false,
-          "label": "fc9056c9",
+          "label": "f4c2bebb7",
           "tabIndex": -1,
           "visible": false
         }
@@ -247,23 +247,23 @@
       "pass": true,
       "detail": [
         {
-          "id": "f576edecd_panel",
+          "id": "f51e4c947_panel",
           "selected": true,
-          "label": "f576edecd",
+          "label": "f51e4c947",
           "tabIndex": 0,
           "visible": true
         },
         {
-          "id": "f647d383c_panel",
+          "id": "f18c3053_panel",
           "selected": false,
-          "label": "f647d383c",
+          "label": "f18c3053",
           "tabIndex": -1,
           "visible": false
         },
         {
-          "id": "fc9056c9_panel",
+          "id": "f4c2bebb7_panel",
           "selected": false,
-          "label": "fc9056c9",
+          "label": "f4c2bebb7",
           "tabIndex": -1,
           "visible": false
         }
@@ -438,15 +438,15 @@
         "orientation": "vertical",
         "tabs": [
           {
-            "id": "f3a867819",
+            "id": "f716e1d51",
             "text": "Arrivals"
           },
           {
-            "id": "f45cb4f7",
+            "id": "f50be9091",
             "text": "Departures"
           },
           {
-            "id": "f4c885ce3",
+            "id": "f27165196",
             "text": "Conditions"
           }
         ]
@@ -468,28 +468,28 @@
           "found": true,
           "tabs": [
             {
-              "id": "f469c8f4",
+              "id": "fda80bbf",
               "text": "First Tab",
               "disabled": false,
               "tabIndex": 0,
               "visible": true
             },
             {
-              "id": "f55e9bdd5",
+              "id": "f6eef67fd",
               "text": "Second Tab",
               "disabled": true,
               "tabIndex": -1,
               "visible": true
             },
             {
-              "id": "f78f48a59",
+              "id": "f3df1ef3",
               "text": "Third Tab",
               "disabled": false,
               "tabIndex": -1,
               "visible": true
             },
             {
-              "id": "f29157c27",
+              "id": "f4b773c55",
               "text": "Fourth Tab",
               "disabled": false,
               "tabIndex": -1,
@@ -508,17 +508,17 @@
         "direction": "rtl",
         "tabs": [
           {
-            "id": "f6506f6a4",
+            "id": "f306283bb",
             "text": "نمای کلی",
             "tabIndex": 0
           },
           {
-            "id": "f1c57da37",
+            "id": "f5e97107c",
             "text": "فعالیت‌ها",
             "tabIndex": -1
           },
           {
-            "id": "f36f772ee",
+            "id": "f3b67f13a",
             "text": "گزارش‌ها",
             "tabIndex": -1
           }
@@ -549,7 +549,7 @@
         },
         "tabs": [
           {
-            "id": "f477d36a8",
+            "id": "f46b9f1b7",
             "text": "Overview",
             "selected": "true",
             "tabIndex": 0,
@@ -558,7 +558,7 @@
             "visible": true
           },
           {
-            "id": "f7d63cf3f",
+            "id": "f2f7a489e",
             "text": "Activity",
             "selected": "false",
             "tabIndex": -1,
@@ -567,7 +567,7 @@
             "visible": true
           },
           {
-            "id": "f7795e070",
+            "id": "f1f513050",
             "text": "Reports and analytics",
             "selected": "false",
             "tabIndex": -1,
@@ -576,7 +576,7 @@
             "visible": true
           },
           {
-            "id": "f4ca30484",
+            "id": "f1fb9b5ee",
             "text": "Administration settings",
             "selected": "false",
             "tabIndex": -1,
@@ -585,7 +585,7 @@
             "visible": false
           },
           {
-            "id": "fddd0c71",
+            "id": "f1b40820c",
             "text": "Unavailable destination",
             "selected": "false",
             "tabIndex": -1,
@@ -607,7 +607,7 @@
       "detail": {
         "visibleTabs": [
           {
-            "id": "f477d36a8",
+            "id": "f46b9f1b7",
             "text": "Overview",
             "selected": "true",
             "tabIndex": 0,
@@ -616,7 +616,7 @@
             "visible": true
           },
           {
-            "id": "f7d63cf3f",
+            "id": "f2f7a489e",
             "text": "Activity",
             "selected": "false",
             "tabIndex": -1,
@@ -625,7 +625,7 @@
             "visible": true
           },
           {
-            "id": "f7795e070",
+            "id": "f1f513050",
             "text": "Reports and analytics",
             "selected": "false",
             "tabIndex": -1,
@@ -647,7 +647,7 @@
           },
           "tabs": [
             {
-              "id": "f477d36a8",
+              "id": "f46b9f1b7",
               "text": "Overview",
               "selected": "true",
               "tabIndex": 0,
@@ -656,7 +656,7 @@
               "visible": true
             },
             {
-              "id": "f7d63cf3f",
+              "id": "f2f7a489e",
               "text": "Activity",
               "selected": "false",
               "tabIndex": -1,
@@ -665,7 +665,7 @@
               "visible": true
             },
             {
-              "id": "f7795e070",
+              "id": "f1f513050",
               "text": "Reports and analytics",
               "selected": "false",
               "tabIndex": -1,
@@ -674,7 +674,7 @@
               "visible": true
             },
             {
-              "id": "f4ca30484",
+              "id": "f1fb9b5ee",
               "text": "Administration settings",
               "selected": "false",
               "tabIndex": -1,
@@ -683,7 +683,7 @@
               "visible": false
             },
             {
-              "id": "fddd0c71",
+              "id": "f1b40820c",
               "text": "Unavailable destination",
               "selected": "false",
               "tabIndex": -1,
@@ -712,9 +712,9 @@
           "text": ""
         },
         "opened": {
-          "active": "<div id=\"f7488845\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Administration settings</div></div>",
+          "active": "<div id=\"f19a74c54\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Administration settings</div></div>",
           "surfaces": [
-            "<div id=\"f38f3e543_surface\" class=\"bui-popover-surface default bottom-end show\" data-bui-v3-modal-trigger=\"f38f3e543\" style=\"left: 921.578px; top: 591.969px;\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f42a5cfbf\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f6ef3fb0f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Overview</div></div><!--!-->\n                <!--!--><!--!--><div id=\"f982eab9\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity</div></div><!--!-->\n                <!--!--><!--!--><div"
+            "<div id=\"ff1367fb_surface\" class=\"bui-popover-surface default bottom-end show\" data-bui-v3-modal-trigger=\"ff1367fb\" style=\"left: 921.578px; top: 591.969px;\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f2df28645\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f7379048c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Overview</div></div><!--!-->\n                <!--!--><!--!--><div id=\"fef1e87f\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity</div></div><!--!-->\n                <!--!--><!--!--><div i"
           ]
         }
       }
@@ -725,7 +725,7 @@
       "detail": {
         "overflowSelection": {
           "x": 1009.7734375,
-          "y": 616.2462768554688,
+          "y": 616.9133911132812,
           "visible": true,
           "role": "menuitem",
           "text": "Administration settings"
@@ -779,13 +779,13 @@
       "pass": true,
       "detail": {
         "target": {
-          "targetId": "f24908c59",
+          "targetId": "f587504fb",
           "previousTag": "DIV",
           "previousText": "Administration panel content.",
           "targetFound": true
         },
         "focus": {
-          "id": "f24908c59",
+          "id": "f587504fb",
           "active": true,
           "outlineStyle": "solid",
           "outlineWidth": "2px",
@@ -827,5 +827,5 @@
   "runtimeErrors": [],
   "pass": 31,
   "fail": 0,
-  "capturedAt": "2026-12-09T18:02:43.586Z"
+  "capturedAt": "2026-12-09T21:18:10.083Z"
 }

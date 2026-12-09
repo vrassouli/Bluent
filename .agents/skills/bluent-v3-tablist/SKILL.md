@@ -40,9 +40,9 @@ dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Re
 npm run build --prefix src/Bluent.UI.Scripts
 npm run build:scss --prefix src/Bluent.UI
 node scripts/quality/probe_v3_tablist.mjs  # Chrome + actual local Blazor WebAssembly page; see evidence README
-python scripts/quality/check_v3_docs_contract.py
-python scripts/quality/check_v3_skill_contract.py
-python scripts/quality/check_markdown_links.py
+python3 scripts/quality/check_v3_docs_contract.py
+python3 scripts/quality/check_v3_skill_contract.py
+python3 scripts/quality/check_markdown_links.py
 ```
 
 The current local Chrome/WebAssembly probe is **31/31 assertions passed**, including interactive-panel Tab entry, Home/End, Space, Shift+Tab re-entry, dark color-scheme and browser-emulated forced-colors focus visibility. The host and evidence scope are documented in `docs/v3/quality/evidence/issue-465/README.md`. A successful HtmlRenderer test or Release build does not prove production InteractiveServer, Edge, design parity, native OS contrast or spoken AT. Record those evidence classes separately.

@@ -5,7 +5,7 @@
 - Browser: Chrome headless via DevTools Protocol on MacBook3
 - Hosting: local Blazor WebAssembly Debug host using the root base path (published Release host uses `/Bluent/`; this probe does not alter production base-path configuration)
 - Route: `/components/tablists`
-- Captured: 2026-12-09T18:02:43.586Z
+- Captured: 2026-12-09T21:18:10.083Z (branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132`; rerun after synchronizing latest `bluent-v3`)
 - Result: **31/31 assertions passed; 0 failed**
 
 ## Assertions
@@ -53,6 +53,16 @@
 
 ## Scope and limitations
 
-This evidence validates the actual Blazor WebAssembly page and Chromium interactions for the captured source state. It covers semantic roles/IDREFs, keyboard focus/activation (arrows, Home/End, Enter/Space, Tab/Shift+Tab), vertical and RTL navigation, disabled-tab skipping, native Href anchors and accessible names, conditional panel tab stops (text-only panels versus panels with interactive descendants), overflow measurement and trigger, selection through a MenuItem, Popover dismissal/focus return, 320px reflow, browser dark color-scheme emulation and forced-colors focus visibility.
+This evidence validates the actual Blazor WebAssembly page and Chromium interactions for merged task-branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132`. It covers semantic roles/IDREFs, keyboard focus/activation (arrows, Home/End, Enter/Space, Tab/Shift+Tab), vertical and RTL navigation, disabled-tab skipping, native Href anchors and accessible names, conditional panel tab stops (text-only panels versus panels with interactive descendants), overflow measurement and trigger, selection through a MenuItem, Popover dismissal/focus return, 320px reflow, browser dark color-scheme emulation and forced-colors focus visibility.
 
 The host is a local Debug WASM host with a root base href; it is not the published Release host. Color-scheme and forced-colors checks are browser emulation only. This is not a pixel-diff approval, Windows native Contrast Themes run, spoken Narrator/NVDA/VoiceOver acceptance, Edge result, production-published InteractiveServer result, or exact-head hosted CI result. Those acceptance gates remain separate.
+
+
+## Cross-consumer regression check on merged branch head
+
+The shared MenuList consumer probe was rerun on the same merged branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132` after integrating the newer DropdownList base:
+
+- Chrome / Blazor WebAssembly: **24/24 assertions passed**.
+- Chrome / production-published InteractiveServer: **24/24 assertions passed**.
+
+These checks confirm the updated Overflow/TabList semantic wrapper remains compatible with the existing MenuList consumer fixture. They are separate from the TabList-specific 31-assertion probe above.
