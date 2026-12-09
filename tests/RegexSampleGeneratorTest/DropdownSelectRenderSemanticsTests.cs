@@ -3,6 +3,7 @@ using Bluent.UI.Components;
 using Bluent.UI.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -164,7 +165,137 @@ public sealed class DropdownSelectRenderSemanticsTests
             .GetValue(component)!;
 
         Assert.That(selectedOptions.Select(option => option.Text), Is.EqualTo(new[] { "Operations" }));
+
+        // Replacing the resolver while Values stays unchanged must rehydrate the
+        // selected snapshot from the new provider rather than retain old objects.
+        var refreshedItems = new[]
+        {
+            new SampleItem(1, "Engineering (refreshed)"),
+            new SampleItem(2, "Finance (refreshed)"),
+            new SampleItem(3, "Operations (refreshed)")
+        };
+        componentType.GetProperty("ItemProvider")!.SetValue(component,
+            (Func<int, SampleItem>)(value => refreshedItems.FirstOrDefault(item => item.Id == value)!));
+        synchronize.Invoke(component, null);
+        selectedOptions = (IEnumerable<DropdownOption<int>>)componentType
+            .GetProperty("SelectedOptions", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(component)!;
+        Assert.That(selectedOptions.Select(option => option.Text), Is.EqualTo(new[] { "Operations (refreshed)" }));
+
+        componentType.GetProperty("Values")!.SetValue(component, new[] { 2, 999, 2 });
+        synchronize.Invoke(component, null);
+        selectedOptions = (IEnumerable<DropdownOption<int>>)componentType
+            .GetProperty("SelectedOptions", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(component)!;
+        Assert.That(selectedOptions.Select(option => option.Text), Is.EqualTo(new[] { "Finance (refreshed)" }));
     }
+
+    [Test]
+    public async Task DropdownListDoesNotDisplayStaleSingleSelectionWhenItemProviderCannotResolveExternalValue()
+    {
+        var component = new DropdownList<SampleItem, int>();
+        var componentType = typeof(DropdownList<SampleItem, int>);
+        var selectedItems = (List<SampleItem>)componentType
+            .GetField("_selectedItems", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(component)!;
+        selectedItems.Add(new SampleItem(1, "Engineering"));
+
+        componentType.GetProperty("Value")!.SetValue(component, 2);
+        componentType.GetProperty("ItemProvider")!.SetValue(component,
+            (Func<int, SampleItem>)(_ => new SampleItem(1, "Wrong item")));
+        componentType.GetProperty("ItemValue")!.SetValue(component, (Func<SampleItem, int>)(item => item.Id));
+        componentType.GetProperty("ItemText")!.SetValue(component, (Func<SampleItem?, string>)(item => item?.Name ?? string.Empty));
+
+        var onValueChanged = componentType.GetMethod("OnValueChanged",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        await (Task)onValueChanged.Invoke(component, null)!;
+
+        var selectedOptions = (IEnumerable<DropdownOption<int>>)componentType
+            .GetProperty("SelectedOptions", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(component)!;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(selectedItems, Is.Empty);
+            Assert.That(selectedOptions.Single().Value, Is.EqualTo(2));
+            Assert.That(selectedOptions.Single().Text, Is.Empty);
+        });
+    }
+    [Test]
+    public async Task MultiSelectLifecycleDoesNotRunScalarValueSynchronization()
+    {
+        var component = new DropdownList<SampleItem, int>();
+        var componentType = typeof(DropdownList<SampleItem, int>);
+        var selectedItems = (List<SampleItem>)componentType
+            .GetField("_selectedItems", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(component)!;
+        var selectedItem = new SampleItem(1, "Engineering");
+        selectedItems.Add(selectedItem);
+
+        componentType.GetProperty("ValuesChanged")!.SetValue(component,
+            EventCallback.Factory.Create<IEnumerable<int>>(this, _ => Task.CompletedTask));
+        componentType.GetProperty("Value")!.SetValue(component, 2);
+        componentType.GetProperty("ItemProvider")!.SetValue(component,
+            (Func<int, SampleItem>)(value => new SampleItem(value, $"Item {value}")));
+        componentType.GetProperty("ItemValue")!.SetValue(component, (Func<SampleItem, int>)(item => item.Id));
+        componentType.GetProperty("ItemText")!.SetValue(component, (Func<SampleItem?, string>)(item => item?.Name ?? string.Empty));
+        componentType.GetField("_value", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(component, 1);
+
+        var onParametersSetAsync = componentType.GetMethod("OnParametersSetAsync",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        await (Task)onParametersSetAsync.Invoke(component, null)!;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(selectedItems, Has.Count.EqualTo(1));
+            Assert.That(selectedItems[0], Is.SameAs(selectedItem));
+            Assert.That(selectedItems[0].Id, Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public async Task RapidActiveIndexChangesCancelSupersededVirtualizedItemRequests()
+    {
+        var component = new DropdownList<SampleItem, int>();
+        var componentType = typeof(DropdownList<SampleItem, int>);
+        var cancellationTokens = new List<CancellationToken>();
+
+        componentType.GetField("_totalItemCount", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(component, 10);
+        componentType.GetField("_virtualizer", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .SetValue(component, new Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<SampleItem>());
+        componentType.GetProperty("ItemsProvider")!.SetValue(component,
+            (FilteredItemsProviderDelegate<SampleItem>)(request =>
+            {
+                cancellationTokens.Add(request.CancellationToken);
+                return new ValueTask<ItemsProviderResult<SampleItem>>(WaitUntilCancelledAsync(request.CancellationToken));
+            }));
+
+        var setActiveIndex = componentType.GetMethod("SetActiveIndexAsync",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        var firstRequest = (Task)setActiveIndex.Invoke(component, [1])!;
+        await Task.Yield();
+        var secondRequest = (Task)setActiveIndex.Invoke(component, [2])!;
+
+        Assert.That(cancellationTokens, Has.Count.EqualTo(2));
+        Assert.That(cancellationTokens[0].IsCancellationRequested, Is.True,
+            "A new active index must cancel the previous provider request.");
+        Assert.That(cancellationTokens[1].IsCancellationRequested, Is.False);
+
+        componentType.GetMethod("CancelActiveItemRequest",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(component, null);
+        await Task.WhenAll(firstRequest, secondRequest);
+
+        Assert.That(cancellationTokens.All(token => token.IsCancellationRequested), Is.True);
+    }
+
+    private static async Task<ItemsProviderResult<SampleItem>> WaitUntilCancelledAsync(CancellationToken cancellationToken)
+    {
+        await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+        return new ItemsProviderResult<SampleItem>(Array.Empty<SampleItem>(), 0);
+    }
+
     private static async Task<string> RenderAsync(
         IEnumerable<DropdownOption<int>> options,
         bool canClear = true,

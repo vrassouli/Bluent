@@ -1,3 +1,13 @@
+## 2026-12-09 DropdownList #464 — implementation and delegated review
+
+- Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
+- Owned Penpot Page 82 has three editable boards marked **AI REVIEWED · DESIGN ACCEPTED (DELEGATED)** after the maintainer-requested delegated AI design/API parity review. This is not an independent human designer signature or pixel-diff certification.
+- Implementation fixes one-way scalar `Value` display synchronization and cancels superseded virtualized active-item provider requests. Existing multi-value hydration from #463 PR #610 is retained.
+- Focused renderer tests 10/10; Demo.Pages and Demo.SSR Release builds 0 warnings / 0 errors; full solution build 0 warnings / 0 errors; full .NET suite 508/508; DropdownList Chrome/Edge × WebAssembly/production InteractiveServer browser matrix 62/62; shared Button probe matrix 304/304. Exact implementation-head hosted CI: 63/63 checks passed.
+- Explicitly not claimed: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance, independent human design signature, pixel-diff certification or blanket WCAG certification. Per-option `Disabled` and type-ahead are outside the current public API.
+- The task remains unreleased. No stable `Dev`/`main`/2.x source, NuGet package publication, release or deployment changes.
+
+
 ## 2026-12-09 MenuItem #517 — implementation checkpoint
 
 - Project #5 Status is **In progress**. Work is isolated on `v3/issue-517-menuitem`, based on `bluent-v3` after #462 PR #611 merged as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`. No Dev/main/stable/2.x/package/release/deployment changes.

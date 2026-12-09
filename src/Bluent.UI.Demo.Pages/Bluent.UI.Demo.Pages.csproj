@@ -56,6 +56,7 @@
       <AdditionalFiles Include="Pages\Components\DrawingCanvasComponents\RectSelectionOptions.razor" />
       <AdditionalFiles Include="Pages\Components\DrawingCanvases.razor" />
       <AdditionalFiles Include="Pages\Components\Dropdowns.razor" />
+      <AdditionalFiles Include="Pages\Components\DropdownLists.razor" />
       <AdditionalFiles Include="Pages\Components\Fields.razor" />
       <AdditionalFiles Include="Pages\Components\TextFields.razor" />
       <AdditionalFiles Include="Pages\Components\FileSelects.razor" />
