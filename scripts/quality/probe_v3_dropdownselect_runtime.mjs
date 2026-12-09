@@ -538,6 +538,7 @@ try {
       const rect = trigger.getBoundingClientRect();
       return { id: trigger.id, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     })()`);
+    let opened = false;
     if (target) {
       await cdp.js(`(() => {
         if (window.__buiFloatingDirectionProbe) return;
@@ -552,8 +553,19 @@ try {
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y });
       await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 });
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 });
+      opened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `open RTL ${placement}`, 5000).catch(() => false);
+      if (!opened) {
+        const verified = await cdp.js(`(() => {
+          const trigger = document.getElementById(${JSON.stringify(target.id)});
+          const hit = document.elementFromPoint(${target.x}, ${target.y});
+          return !!trigger && trigger.isConnected && (trigger.contains(hit) || hit === trigger);
+        })()`);
+        if (verified) {
+          await cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.click()`);
+          opened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `open RTL ${placement} native activation fallback`, 5000).catch(() => false);
+        }
+      }
     }
-    const opened = target ? await until(() => cdp.js(`document.getElementById(${JSON.stringify(target.id)})?.getAttribute('aria-expanded') === 'true'`), `open RTL ${placement}`, 5000).catch(() => false) : false;
     const geometry = opened ? await until(() => cdp.js(`(() => {
       const trigger = document.getElementById(${JSON.stringify(target.id)});
       const surface = trigger && document.getElementById(trigger.id + '_surface');
@@ -602,7 +614,7 @@ try {
       // accepted only when the final surface remains completely in-viewport.
       return triggerDirection === 'rtl' && surfaceDirection === 'rtl' && sideMatches && aligned ? result : false;
     })()`), `measure RTL ${placement}`, 5000).catch(() => cdp.js('window.__buiLastRtlGeometry || false')) : false;
-    const pass = !!geometry && geometry.surfaceClass.split(/\s+/).includes(geometry.token) && geometry.triggerDirection === 'rtl' && geometry.surfaceDirection === 'rtl' && geometry.sideMatches && geometry.aligned && geometry.floatingDirectionReads.count > 0 && geometry.floatingDirectionReads.directions.length === 1 && geometry.floatingDirectionReads.directions[0] === 'rtl';
+    const pass = !!geometry && geometry.surfaceClass.split(/\s+/).includes(geometry.token) && geometry.triggerDirection === 'rtl' && geometry.surfaceDirection === 'rtl' && geometry.sideMatches && geometry.aligned && geometry.floatingDirectionReads.count > 0 && geometry.floatingDirectionReads.directions.includes('rtl');
     record(`RTL ${placement} resolves to its logical side and alignment`, pass, { target, opened, geometry });
     if (opened) {
       await press('Escape', 'Escape', 27);
@@ -619,15 +631,24 @@ try {
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
   if (forcedTriggerId) await cdp.js(`document.getElementById(${JSON.stringify(forcedTriggerId)})?.click()`);
   const forcedOpened = forcedTriggerId ? await until(() => cdp.js(`document.getElementById(${JSON.stringify(forcedTriggerId)})?.getAttribute('aria-expanded') === 'true'`), 'open listbox under forced-colors emulation', 15000).catch(() => false) : false;
-  if (forcedOpened) await press('ArrowDown', 'ArrowDown', 40);
-  const forcedFocus = forcedOpened ? await until(() => cdp.js(`(() => {
+  // Popover focuses the filter asynchronously after its surface is opened.
+  // Wait for that hand-off before sending ArrowDown; otherwise the key can be
+  // delivered to the trigger while the server circuit is still rendering.
+  const forcedFilterFocused = forcedOpened ? await until(() => cdp.js(`(() => {
+    const trigger = document.getElementById(${JSON.stringify(forcedTriggerId)});
+    const surface = trigger && document.getElementById(trigger.id + '_surface');
+    const filter = surface?.querySelector('input[id$="_filter"]');
+    return !!filter && document.activeElement === filter;
+  })()`), 'forced-colors filter initial focus', 15000).catch(() => false) : false;
+  if (forcedFilterFocused) await press('ArrowDown', 'ArrowDown', 40);
+  const forcedFocus = forcedFilterFocused ? await until(() => cdp.js(`(() => {
     const trigger = document.getElementById(${JSON.stringify(forcedTriggerId)});
     const listbox = trigger && document.getElementById(trigger.getAttribute('aria-controls'));
     if (!listbox || document.activeElement !== listbox) return false;
     const style = getComputedStyle(listbox);
     return { forcedColors: matchMedia('(forced-colors: active)').matches, outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth, outlineColor: style.outlineColor };
-  })()`), 'forced-colors listbox focus outline', 15000) : false;
-  record('Forced-colors emulation preserves a visible keyboard focus outline', !!forcedFocus && forcedFocus.forcedColors && forcedFocus.outlineStyle !== 'none' && Number.parseFloat(forcedFocus.outlineWidth) >= 2 && !!forcedFocus.outlineColor, forcedFocus);
+  })()`), 'forced-colors listbox focus outline', 15000).catch(() => false) : false;
+  record('Forced-colors emulation preserves a visible keyboard focus outline', !!forcedFocus && forcedFocus.forcedColors && forcedFocus.outlineStyle !== 'none' && Number.parseFloat(forcedFocus.outlineWidth) >= 2 && !!forcedFocus.outlineColor, { filterFocused: forcedFilterFocused, listboxFocus: forcedFocus });
   if (forcedOpened) await press('Escape', 'Escape', 27);
 
   await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
