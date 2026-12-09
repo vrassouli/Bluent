@@ -377,12 +377,28 @@ try {
       const button = trigger.getBoundingClientRect();
       return { triggerId: trigger.id, expanded: trigger.getAttribute('aria-expanded'), triggerPoint: { x: button.left + button.width / 2, y: button.top + button.height / 2 }, outsidePoint: { x: target.left + target.width / 2, y: target.top + target.height / 2 } };
     })()`);
-    if (outsideSetup && outsideSetup.expanded !== 'true') {
+    let outsideOpened = outsideSetup?.expanded === 'true';
+    let outsideActivation = 'already open';
+    if (outsideSetup && !outsideOpened) {
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: outsideSetup.triggerPoint.x, y: outsideSetup.triggerPoint.y });
       await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: outsideSetup.triggerPoint.x, y: outsideSetup.triggerPoint.y, button: 'left', clickCount: 1 });
       await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: outsideSetup.triggerPoint.x, y: outsideSetup.triggerPoint.y, button: 'left', clickCount: 1 });
+      outsideActivation = 'CDP pointer';
+      outsideOpened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(outsideSetup.triggerId)})?.getAttribute('aria-expanded') === 'true'`), 'single dropdown ready for outside-click dismissal', 5000).catch(() => false);
+      if (!outsideOpened) {
+        const verified = await cdp.js(`(() => {
+          const trigger = document.getElementById(${JSON.stringify(outsideSetup.triggerId)});
+          const hit = document.elementFromPoint(${outsideSetup.triggerPoint.x}, ${outsideSetup.triggerPoint.y});
+          return !!trigger && trigger.isConnected && (trigger.contains(hit) || hit === trigger);
+        })()`);
+        if (verified) {
+          outsideActivation = 'native click fallback after verified pointer target';
+          await cdp.js(`document.getElementById(${JSON.stringify(outsideSetup.triggerId)})?.click()`);
+          outsideOpened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(outsideSetup.triggerId)})?.getAttribute('aria-expanded') === 'true'`), 'single dropdown native activation fallback', 5000).catch(() => false);
+        }
+      }
     }
-    const outsideOpened = await until(() => cdp.js(`document.getElementById(${JSON.stringify(outsideSetup?.triggerId)})?.getAttribute('aria-expanded') === 'true'`), 'single dropdown ready for outside-click dismissal', 15000);
+    if (!outsideOpened) throw new Error(`Single DropdownSelect did not open for outside-click probe: ${JSON.stringify({ outsideSetup, outsideActivation })}`);
     const outsideClicked = outsideOpened ? await cdp.js(`(() => {
       const heading = document.querySelector('h1');
       heading?.click();
@@ -392,7 +408,7 @@ try {
       const surface = trigger && document.getElementById(trigger.id + '_surface');
       return trigger?.getAttribute('aria-expanded') === 'false' ? { expanded: trigger.getAttribute('aria-expanded'), surfaceVisible: !!surface?.classList.contains('show') } : false;
     })()`), 'outside click closes the DropdownSelect popup', 15000) : false;
-    record('Outside click dismisses the open DropdownSelect popup', !!outsideSetup && !!outsideClosed && outsideClosed.surfaceVisible === false, { outsideSetup, outsideClosed });
+    record('Outside click dismisses the open DropdownSelect popup', !!outsideSetup && !!outsideClosed && outsideClosed.surfaceVisible === false, { outsideSetup, outsideActivation, outsideClosed });
 
     const topPlacementPoint = await cdp.js(`(() => {
       const h = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Placement and filtering options');
@@ -434,7 +450,9 @@ try {
   // offset and collision padding). This tests requested placement geometry,
   // not viewport-driven fallback; narrow/short viewport fallback is covered
   // separately by the responsive and portal probes.
-  const placementViewportWidth = await cdp.js('window.innerWidth');
+  // Give right-side placements enough room even when the WASM app-shell sidebar
+  // narrows the content viewport. Narrow viewport behavior is tested separately.
+  const placementViewportWidth = await cdp.js('Math.max(window.innerWidth, 1200)');
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width: placementViewportWidth,
     height: 760,

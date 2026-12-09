@@ -4,8 +4,8 @@
   "browser": "Edge",
   "mode": "WebAssembly",
   "route": "/components/dropdown-lists",
-  "url": "http://127.0.0.1:55405/components/dropdown-lists",
-  "createdAt": "2026-12-09T16:15:52.791Z",
+  "url": "http://127.0.0.1:63655/components/dropdown-lists",
+  "createdAt": "2026-12-09T17:15:16.426Z",
   "checks": [
     {
       "name": "interactive Blazor showcase mounted with native dropdown triggers",
@@ -78,7 +78,7 @@
       "details": {
         "triggerName": "Choose a person",
         "hasPopup": "listbox",
-        "controls": "f3122692e_listbox",
+        "controls": "f69f6c351_listbox",
         "role": "listbox",
         "listName": "Options",
         "tabIndex": "0",
@@ -94,7 +94,7 @@
       "details": {
         "triggerName": "Choose a person",
         "hasPopup": "listbox",
-        "controls": "f3122692e_listbox",
+        "controls": "f69f6c351_listbox",
         "role": "listbox",
         "listName": "Options",
         "tabIndex": "0",
@@ -110,7 +110,7 @@
       "details": {
         "triggerName": "Choose a person",
         "hasPopup": "listbox",
-        "controls": "f3122692e_listbox",
+        "controls": "f69f6c351_listbox",
         "role": "listbox",
         "listName": "Options",
         "tabIndex": "0",
@@ -124,7 +124,7 @@
       "name": "ArrowDown resolves aria-activedescendant to a rendered option",
       "pass": true,
       "details": {
-        "id": "f3122692e_listbox_option_1",
+        "id": "f69f6c351_listbox_option_1",
         "selected": "true"
       }
     },
@@ -187,7 +187,7 @@
           }
         ],
         "wrapperText": "Name 1 Last name 1\nName 3 Last name 3\nSet external values: 2, 5, 8\nClear external values\n\nValues: 1, 3 · ValuesChanged calls: 0 · item callbacks: 0",
-        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f16a96783\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f76d200a1\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f629db5db\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f612c9463\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f364465d3\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"f1e32ed85_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f385706e5\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"f2073cb\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4d869793\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f7e510e8c\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"f50108a4b\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
+        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f70750f46\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f7c8afc78\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f4ecd090e\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f37264193\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f142c099d\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"fdc6a482_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f63b0fae4\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"fcb4057\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5a3ee4ea\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f71ea494e\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"f1d24be9b\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
         "tagNodes": 10,
         "scrollTop": 0,
         "pos": true
@@ -247,7 +247,7 @@
           }
         ],
         "wrapperText": "Name 1 Last name 1\nName 3 Last name 3\nSet external values: 2, 5, 8\nClear external values\n\nValues: 1, 3 · ValuesChanged calls: 0 · item callbacks: 0",
-        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f16a96783\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f76d200a1\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f629db5db\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f612c9463\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f364465d3\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"f1e32ed85_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f385706e5\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"f2073cb\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4d869793\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f7e510e8c\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"f50108a4b\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
+        "wrapperHtml": "<section class=\"p-7 rounded-5 shadow-3 mb-5\"><!--!--><!--!--><!--!--><!--!--><div id=\"f70750f46\" class=\"bui-dropdown-select w-100\"><div class=\"select selected-options\"><!--!--><button aria-label=\"Dismiss Name 1 Last name 1\" title=\"Dismiss Name 1 Last name 1\" id=\"f7c8afc78\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 1 Last name 1</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f4ecd090e\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button><!--!--><button aria-label=\"Dismiss Name 3 Last name 3\" title=\"Dismiss Name 3 Last name 3\" id=\"f37264193\" class=\"bui-tag \" type=\"button\"><span class=\"content\"><span class=\"title\" dir=\"auto\">Name 3 Last name 3</span><span class=\"dismiss-visual\" aria-hidden=\"true\"><!--!--><i id=\"f142c099d\" class=\"bui-icon icon-ic_fluent_dismiss_20_regular icon\"></i></span></span></button></div><!--!--><button type=\"button\" aria-label=\"Choose multiple people\" aria-haspopup=\"listbox\" aria-controls=\"fdc6a482_listbox\" data-bui-dropdown-select-trigger=\"true\" id=\"f63b0fae4\" class=\"bui-button icon transparent small dropdown-trigger icon-only\" _bl_6=\"\" aria-expanded=\"true\"><!--!--><i aria-hidden=\"true\" id=\"fcb4057\" class=\"bui-icon icon-ic_fluent_chevron_down_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5a3ee4ea\" class=\"bui-icon icon-ic_fluent_chevron_down_20_regular icon\"></i></button></div><!--!-->\n<div class=\"d-flex flex-wrap gap-2 mt-3\"><!--!--><button type=\"button\" id=\"f71ea494e\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Set external values: 2, 5, 8</div></div></button><!--!--><button type=\"button\" id=\"f1d24be9b\" class=\"bui-button outline \"><div class=\"text \" dir=\"auto\"><div>Clear external values</div></div></button></div><!--!-->\n<p class=\"text-secondary mt-3\">Values: 1, 3<!--!--> · ValuesChanged calls: 0<!--!--> · item callbacks: 0</p></section>",
         "tagNodes": 10,
         "scrollTop": 0,
         "pos": true
