@@ -10,24 +10,24 @@
         "nav": {
           "groups": [
             {
-              "id": "f3ba8f946",
+              "id": "f300afeb5",
               "text": "Components",
-              "controls": "f3ba8f946-submenu",
+              "controls": "f300afeb5-submenu",
               "expanded": "true"
             },
             {
-              "id": "f33eb936",
+              "id": "f1d76571c",
               "text": "Advanced",
-              "controls": "f33eb936-submenu",
+              "controls": "f1d76571c-submenu",
               "expanded": "true"
             }
           ],
           "rtl": true
         },
         "top": {
-          "id": "f3ba8f946",
+          "id": "f300afeb5",
           "text": "Components",
-          "controls": "f3ba8f946-submenu",
+          "controls": "f300afeb5-submenu",
           "expanded": "true"
         }
       }
@@ -37,7 +37,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f3ba8f946",
+        "active": "f300afeb5",
         "hidden": true,
         "parentExpanded": "false"
       }
@@ -71,7 +71,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f33eb936",
+        "active": "f1d76571c",
         "hidden": true,
         "parentExpanded": "true"
       }
@@ -81,7 +81,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f3ba8f946",
+        "active": "f300afeb5",
         "hidden": true,
         "parentExpanded": "false"
       }
@@ -110,8 +110,8 @@
       "name": "Tab follows native order into first child link",
       "passed": true,
       "detail": {
-        "expected": "f4012a52e",
-        "actual": "f4012a52e"
+        "expected": "f651ecfc",
+        "actual": "f651ecfc"
       }
     },
     {

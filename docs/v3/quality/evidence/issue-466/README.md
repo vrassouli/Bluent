@@ -12,7 +12,17 @@
 - Browser: local **Google Chrome headless / Blazor WebAssembly** interaction probe completed on 2026-12-10: **15/15 assertions passed**. Native CDP keyboard input verified Tab order, Enter activation of a native disclosure button, Space toggling at parent and nested levels, and Escape closing the nearest expanded group then its parent with focus restored to each disclosure button. Also verified named navigation/disclosure presence, sibling route-link/disclosure architecture, every `aria-controls` IDREF resolving, no duplicate IDs, RTL specimen presence, and no page-level horizontal overflow at 320px and 390px viewport widths. Raw JSON: `chrome-wasm-interactions.json`; screenshot: `chrome-wasm-interactions.png`. The route-link/disclosure fixture and RTL fixture are DOM-verified. Nested two-level Escape and narrow viewport overflow are covered. Drawer lifecycle, native OS contrast and spoken AT remain separate acceptance gates. Browser run is local diagnostic evidence, not hosted CI or native OS/AT acceptance. Escape handling uses a root-scoped native keydown listener, prevents the same event from collapsing multiple ancestor groups, and is detached during component disposal.
 - Native OS / spoken AT: not run; no native Windows High Contrast or Narrator/NVDA/VoiceOver acceptance is claimed.
 - Hosted CI: pending; local builds are not GitHub Actions evidence.
-- Browser provenance: task branch `v3/issue-466-navlist`; source changes are currently uncommitted on top of `fdc6017df915b2369d276c9347c13cf0c07749f6`. Exact source commit and per-file SHA-256 provenance will be recorded after the task commit and exact-head rerun. The evidence JSON is a raw probe result, not hosted CI evidence.
+- Browser provenance: task branch `v3/issue-466-navlist`; exact source commit `a137d7ad6ee34d3344ab26c0812aa27cae745e58` (15/15 assertions passed on this exact commit).
+
+SHA-256:
+- `NavItem.razor.cs`: `c03bb05d58113463af599a4b3e03664469a999f21288449b4f67c1c8e9ec9920`
+- `NavList.razor.cs`: `83943aa893ba631e78490541592317c0b2a336b59aea7432435524480e4eb272`
+- `NavListKeyboard.ts`: `aebde358dab9fa209f0b6bf5f99d09b8151ae7961afd430ae990aba40a59d4c3`
+- `NavListKeyboardInterop.cs`: `f12098648936e83ac6b907602e9dcc9be28038fb506bff08fd80a8b7b2f8f4ea`
+- Browser JSON: `7da8b6fd890153468450cc93de05b4adb594de5b8e03b0ec3cf2933391314235`
+- Browser screenshot: `e37f32ae98c388cc02206c7569b2ac97bf5c9102eb0cad737381539e0e282f65`
+
+This is local exact-head evidence, not hosted CI, native OS contrast or spoken AT acceptance.
 
 ## Reproduction commands
 
