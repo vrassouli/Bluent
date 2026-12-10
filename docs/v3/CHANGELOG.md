@@ -8,12 +8,7 @@
 
 - Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.
 - Hide separator list items and redundant icons from the accessibility tree. Correct the separator class spelling; inherit size, direction and root focus/scroll behavior from Breadcrumb #467.
-- Add an editable Penpot Page 84 proposal, v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native spoken AT/OS Contrast Themes and combined root acceptance remain separate gates.
-### BreadcrumbItem (#511) — current-page semantics and decorative separators
-
-- Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.
-- Hide separator list items and redundant icons from the accessibility tree. Correct the separator class spelling; inherit size, direction and root focus/scroll behavior from Breadcrumb #467.
-- Add an editable Penpot Page 84 proposal, v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native spoken AT/OS Contrast Themes and combined root acceptance remain separate gates.
+- Add an editable Penpot Page 84 proposal, v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native spoken AT/OS Contrast Themes and native contrast-mode acceptance remain separate gates.
 ### DropdownSelect (#463) — selected-value disclosure and multi-value synchronization
 
 - Retain the existing DropdownSelect/DropdownList public parameter surface; render a native Button trigger that remains a stable component instance across empty/single/multiple selection, and let the shared Popover own disclosure and dismissal lifecycle.

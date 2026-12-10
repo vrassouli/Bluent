@@ -68,7 +68,7 @@ Native NVDA, Narrator and VoiceOver spoken output were not tested. Native Window
 
 ## Remaining workflow gates
 
-- Exact-head GitHub Actions CI and independent PR review.
+- Exact-head GitHub Actions CI: all required workflows passed except the WebKit/macOS Portal Lab job, which was cancelled while queued and has been re-run as attempt 2. Independent PR review is still unrecorded.
 - Review of the DRAFT Penpot boards by the design/maintainer owner.
 - Native spoken AT and native Windows Contrast Themes, if those environments are available.
 - Parent #467 remains dependent on child #511 acceptance and the combined trail. Neither issue should be marked Done until its target-branch PR is accepted and merged into bluent-v3.
