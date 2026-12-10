@@ -55,3 +55,11 @@ The pre-review baseline local Chrome/WebAssembly probe is **31/31 assertions pas
 ## Release isolation
 
 Never merge into `Dev`, `main`, stable/release branches or 2.x. Never publish NuGet packages or deploy the task branch. Issue #465 remains In Progress until the family-level acceptance checklist is complete, the owner decision is recorded, exact-head CI passes and the PR is accepted/merged to `bluent-v3`.
+
+## Current-head native accessibility evidence — 2026-12-10
+
+Exact source SHA `4916d47db38cfeff0d920270318929b3072ebdd5` was tested on Windows 11 Pro build 28000 / Edge 158.0.4370.61. Actual OS High Contrast Black and White each passed 35/35; native `forced-colors: active` and `prefers-contrast: more` were observed without DevTools forced-colors emulation. The runner restores and verifies the original Windows accessibility state after every run. See `docs/v3/quality/evidence/issue-465/windows-edge-native-hc-{black,white}-report.json` and the five screenshots per theme.
+
+NVDA 2026.3.2 (`nvda_noUIAccess`) produced real speech-engine events during native Windows UI Automation of the TabList. The retained transcript confirms group label, tab labels/positions/selected state, `More tabs` menu-button, popup menu, and selection of hidden `Conditions`. No audio output device was available, so audible speaker/headphone playback is not claimed. See `windows-edge-nvda-tablist-report.json` and `windows-edge-nvda-tablist-speech.txt` in the same evidence folder.
+
+Exact-head hosted CI on this evidence source SHA passed 68/68 checks. Evidence/doc-only changes after it must be validated again on the resulting new PR head. The issue stays isolated on this task branch and is not merged/published to stable 2.x.

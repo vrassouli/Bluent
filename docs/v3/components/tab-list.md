@@ -81,9 +81,15 @@ References: [Fluent 2](https://fluent2.microsoft.design/), [WAI-ARIA APG Tabs pa
 | Library build | Release build passed with warnings-as-errors | Build success is not browser acceptance. |
 | JS bundle / Sass | Webpack ESM + global bundles and component Sass compiled | Browser probe separately exercises resize/overflow geometry and focus. |
 | Real browser | Chrome / actual Blazor WebAssembly page: **35/35 assertions passed**. Shared Menu Runtime: Chrome Server and WASM **40/40 each**; MenuList consumer: Chrome Server and WASM **24/24 each**. Reports and PNG captures are in [`quality/evidence/issue-465/`](../quality/evidence/issue-465/README.md). | The TabList-specific probe is a local Debug WASM host using root base path. Shared Server probes are regression evidence, not full TabList Server acceptance. Dark/forced-colors are browser emulation, not OS-level checks; Edge TabList and spoken AT are not certified. |
-| Native OS / spoken AT | Not yet run | Browser AX and forced-colors emulation are not Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver evidence. |
+| Native OS / spoken AT | Windows 11 Pro build 28000 / Edge 158.0.4370.61: native High Contrast Black 35/35 and White 35/35 (no DevTools forced-colors emulation); NVDA 2026.3.2 speech events captured during actual Windows UI Automation of TabList and overflow selection. | The host has no audio output device, so audible playback is not verified; Narrator and VoiceOver were not tested. |
 | Design acceptance | Delegated AI design/API review is recorded as **AI REVIEWED · APPROVED WITH ADAPTATIONS** in the design decision record. | Penpot revision 1123 remains `DRAFT NOT APPROVED` and was not updated in this run; this is not an independent human designer signature or pixel-diff acceptance. |
 
 ## Migration and compatibility
 
 The public parameters and component signatures are preserved. The rendered panel-tab DOM gains explicit ARIA roles/relationships and keyboard focus management; Href-only lists preserve anchor navigation and gain an `aria-current` marker. No new public parameter, enum, service, package or global design token is introduced. Existing released 2.x documentation, CSS assets and packages are unchanged. The implementation remains unreleased until the v3 task PR is reviewed and merged into `bluent-v3`.
+
+## 2026-12-10 native accessibility verification update
+
+The current task head `4916d47db38cfeff0d920270318929b3072ebdd5` was also exercised on Windows 11 Pro build 28000 with Edge 158.0.4370.61. Native Windows High Contrast Black and White each passed 35/35 assertions with no DevTools forced-colors emulation; the operating-system state was restored and read back after each run. See the detailed JSON reports and paired PNGs under `docs/v3/quality/evidence/issue-465/`.
+
+Live NVDA 2026.3.2 speech-engine output was captured during native Windows UI Automation of the TabList and its Overflow menu. The transcript confirms tab-group and item names, ordinal positions/selected state, `More tabs` as a menu button, the popup `menu`, and selection of the hidden `Conditions` tab. This verifies NVDA speech generation and emitted announcements; the test host had no audio output device, so physical audible playback is not claimed. The exact procedure and boundaries are recorded in the evidence README and `windows-edge-nvda-tablist-report.json`.

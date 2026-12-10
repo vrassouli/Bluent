@@ -83,3 +83,26 @@ The TabList run uses a local Debug WASM host with a root base href; it is not th
 - Windows accessibility state was restored after the run. Post-test readback: `flags=126`, `enabled=false`, remembered scheme `High Contrast Black` (the theme is off).
 
 Artifacts: `windows-edge-native-hc-report.json` and the five `windows-edge-native-hc-*.png` screenshots. The separate spoken Narrator/NVDA/VoiceOver acceptance and product-owner design approval are not asserted by this native contrast run.
+## Current-head native Windows and screen-reader evidence — 2026-12-10
+
+This section supersedes the older historical single-theme/older-commit checkpoint above. The evidence below was captured against exact task source commit `4916d47db38cfeff0d920270318929b3072ebdd5` on the isolated `v3/issue-465-tablist` branch.
+
+### Native Windows Contrast Themes
+
+- Host: Windows 11 Pro, version 10.0.28000, build 28000; Microsoft Edge 158.0.4370.61.
+- The operating-system Contrast Themes setting was switched through the native Windows accessibility API and read back before the browser session. Edge reported both `forced-colors: active` and `prefers-contrast: more`. DevTools `Emulation.setEmulatedMedia` was not used for forced-colors.
+- **High Contrast Black: 35/35 assertions passed. High Contrast White: 35/35 assertions passed.** Each report contains the exact source SHA, per-assertion detail and runtime error ledger.
+- Coverage includes tab/panel semantics and reciprocal IDREFs, keyboard activation, disabled-tab skipping, vertical/RTL navigation, the actual Overflow menu surface and original-panel selection, visible 2px system-colored focus outline, and 320px layout without document-level horizontal scroll.
+- The runner restores the original Windows accessibility flags and theme in `finally`, then reads them back. Both runs restored the original state exactly: flags `126`, High Contrast disabled, remembered scheme `High Contrast White`.
+- Repeat with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_tablist_native_highcontrast.ps1 -Scheme Black` and `-Scheme White`.
+- Reports: `windows-edge-native-hc-black-report.json`, `windows-edge-native-hc-white-report.json`. Each has five paired screenshots (`desktop`, `overflow-selection`, `dark-scheme`, `forced-colors`, `mobile-320`).
+
+### Real NVDA speech-engine evidence
+
+- Host/browser: same Windows 11 Pro build 28000 and Edge 158.0.4370.61; NVDA 2026.3.2 (`nvda_noUIAccess`). Source SHA: `4916d47db38cfeff0d920270318929b3072ebdd5`.
+- A live local Debug WebAssembly demo page was opened in Edge. Native Windows UI Automation focused/selected the TabList items; the `More tabs` button was opened with actual keyboard Space; the overflow `Conditions` menu item was invoked and its original tab selected. NVDA `speech.speech.speak` debug output was captured from the running screen reader, not inferred from DOM snapshots.
+- The transcript records `Flight information` as a tab control; `Arrivals` and `Departures` with their tab positions and selected state; `More tabs` as a menu button; the popup as a menu; and `Conditions` announced as the selected third tab after overflow selection.
+- `windows-edge-nvda-tablist-report.json` and `windows-edge-nvda-tablist-speech.txt` are the structured report and recorded spoken-event transcript.
+- The Windows test agent exposes no default audio device. NVDA speech generation and the screen-reader event stream were observed; **audible playback through speakers/headphones is not validated**. The report states this explicitly. NVDA usage-data collection was declined.
+
+Native Windows contrast and screen-reader evidence are now present for the exact prior task head. Exact-head hosted CI on that same SHA was 68/68 green; adding these documentation/artifact-only updates creates a new SHA and requires its own CI result. Native tests do not imply an independent human design signature or pixel-diff approval.

@@ -71,3 +71,13 @@ No public TabList or Tab parameters are added. The shared Overflow customization
 - [WAI-ARIA Authoring Practices — Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 - [WAI-ARIA Authoring Practices — Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)
 - [Chrome modern web guidance — Tabs](https://github.com/GoogleChrome/modern-web-guidance/blob/main/skills/modern-web-guidance/guides/ui-components/tabs.md)
+
+## 2026-12-10 current-head native accessibility evidence
+
+The implementation now has direct native OS and screen-reader evidence on exact task SHA `4916d47db38cfeff0d920270318929b3072ebdd5`:
+
+- Windows 11 Pro build 28000 / Edge 158.0.4370.61 with actual OS High Contrast Black and White: 35/35 assertions in each theme. `forced-colors: active` and `prefers-contrast: more` came from the native OS; DevTools forced-colors emulation was not used. Original Windows accessibility flags/theme were restored and read back after each run.
+- NVDA 2026.3.2 generated and logged real speech events during native UI Automation of tabs and overflow. Announcements include the tab control name, tab labels and positions, selected state, the `More tabs` menu-button role, the `Menu` role, and the selected hidden tab after menu activation.
+- The host has no default audio device; NVDA speech generation is evidenced, but physical audible playback is not. This is not a claim of independent designer sign-off or pixel-diff parity.
+
+The full reports, transcript and Windows captures are maintained in `docs/v3/quality/evidence/issue-465/README.md` and the adjacent evidence files.
