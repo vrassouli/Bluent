@@ -18,7 +18,24 @@
                 <BreadcrumbItem Title="Order 42" />
             </Breadcrumb>
             <p class="mt-3 text-neutral-secondary">
-                The accessible name belongs to the navigation landmark. The last item has no Href and represents the current page.
+                The accessible name belongs to the navigation landmark. The last item represents the current page in the existing item contract; see the linked #511 semantics note below.
+            </p>
+        </section>
+
+        <h2 class="mt-8">Item features: icon and target</h2>
+        <section class="p-6 rounded-5 shadow-3">
+            <Breadcrumb aria-label="Breadcrumb, item features">
+                <BreadcrumbItem Title="Home"
+                                Href="/"
+                                Icon="@FluentIcons.Home" />
+                <BreadcrumbItem Title="Projects"
+                                Href="/projects"
+                                Target="_blank"
+                                Icon="@FluentIcons.Folder" />
+                <BreadcrumbItem Title="Current page" />
+            </Breadcrumb>
+            <p class="mt-3 text-neutral-secondary">
+                The child item supports a native anchor target and optional leading icon. Tooltip parameters are inherited from BluentUiComponentBase; their shared Popover trigger behavior is tracked separately from this family-root change.
             </p>
         </section>
 
@@ -49,7 +66,7 @@
         <h2 class="mt-8">Long hierarchy and narrow layouts</h2>
         <section class="p-6 rounded-5 shadow-3">
             <p class="text-neutral-secondary">
-                The trail remains on one line. When its content is wider than its container, the list can be scrolled horizontally; focus remains on native links.
+                The trail remains on one line. When its content is wider than its container, the list can be scrolled horizontally; native links stay in the normal Tab order.
             </p>
             <div style="max-width: 34rem;">
                 <Breadcrumb aria-label="Breadcrumb, long hierarchy">
@@ -66,8 +83,8 @@
         <h2 class="mt-8">Right-to-left content</h2>
         <section class="p-6 rounded-5 shadow-3" dir="rtl">
             <Breadcrumb aria-label="مسیر راهنما">
-                <BreadcrumbItem Title="خانه" Href="/" />
-                <BreadcrumbItem Title="پروژه‌ها" Href="/projects" />
+                <BreadcrumbItem Title="خانه" Href="/" Icon="@FluentIcons.Home" />
+                <BreadcrumbItem Title="پروژه‌ها" Href="/projects" Icon="@FluentIcons.Folder" />
                 <BreadcrumbItem Title="عملیات منطقه‌ای" Href="/projects/regional" />
                 <BreadcrumbItem Title="گزارش آذرماه" />
             </Breadcrumb>
@@ -77,9 +94,12 @@
         <section class="p-6 rounded-5 shadow-3">
             <ul>
                 <li><code>Breadcrumb</code> exposes <code>ChildContent</code> and <code>Size</code>; Medium is the default.</li>
-                <li><code>BreadcrumbItem</code> exposes <code>Title</code>, <code>Href</code>, <code>Target</code> and optional <code>Icon</code>.</li>
-                <li>There is no automatic route matching, item collection, arrow-key navigation or built-in overflow menu.</li>
-                <li>Use concise labels and provide the navigation landmark name in the consumer's language.</li>
+                <li><code>BreadcrumbItem</code> exposes required <code>Title</code>, optional <code>Href</code>, <code>Target</code> and <code>Icon</code>.</li>
+                <li>Inherited common parameters include <code>Id</code>, <code>Class</code>, <code>Style</code>, <code>AdditionalAttributes</code> and tooltip configuration.</li>
+                <li>Links use native Tab/Shift+Tab and Enter behavior. Breadcrumb adds no arrow-key navigation or roving tabindex; keyboard focus has a visible 2px outline.</li>
+                <li>The trail never wraps. Narrow content scrolls horizontally; there is no collapsed overflow menu, disclosure button, portal or dismissal action in the current API.</li>
+                <li>There is no automatic route matching, item collection, component event, disabled-item parameter, or loading/error state API.</li>
+                <li>Provide a localized accessible name on the navigation landmark. The current-page non-link markup, <code>aria-current</code> and separator tree semantics are owned by #511 and remain under integration.</li>
             </ul>
         </section>
     </div>

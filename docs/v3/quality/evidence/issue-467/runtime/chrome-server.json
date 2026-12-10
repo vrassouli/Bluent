@@ -1,10 +1,10 @@
 {
   "issue": 467,
-  "capturedAt": "2026-12-09T21:42:13.440Z",
+  "capturedAt": "2026-12-10T04:45:15.127Z",
   "browser": "Chrome",
   "mode": "Server",
   "route": "/components/breadcrumbs",
-  "passed": 12,
+  "passed": 17,
   "failed": 0,
   "checks": [
     {
@@ -12,11 +12,18 @@
       "pass": true,
       "detail": {
         "title": "Breadcrumbs",
-        "navCount": 6,
+        "navCount": 7,
         "navs": [
           {
             "tag": "NAV",
             "label": "Breadcrumb",
+            "listTag": "OL",
+            "flexWrap": "nowrap",
+            "overflowX": "auto"
+          },
+          {
+            "tag": "NAV",
+            "label": "Breadcrumb, item features",
             "listTag": "OL",
             "flexWrap": "nowrap",
             "overflowX": "auto"
@@ -64,6 +71,7 @@
       "pass": true,
       "detail": [
         "Breadcrumb",
+        "Breadcrumb, item features",
         "Breadcrumb, small",
         "Breadcrumb, medium",
         "Breadcrumb, large",
@@ -78,6 +86,13 @@
         {
           "tag": "NAV",
           "label": "Breadcrumb",
+          "listTag": "OL",
+          "flexWrap": "nowrap",
+          "overflowX": "auto"
+        },
+        {
+          "tag": "NAV",
+          "label": "Breadcrumb, item features",
           "listTag": "OL",
           "flexWrap": "nowrap",
           "overflowX": "auto"
@@ -146,6 +161,16 @@
       }
     },
     {
+      "name": "demo covers BreadcrumbItem icons and native target",
+      "pass": true,
+      "detail": {
+        "tag": "NAV",
+        "itemCount": 3,
+        "icons": 2,
+        "target": "_blank"
+      }
+    },
+    {
       "name": "native Tab can move between breadcrumb links",
       "pass": true,
       "detail": {
@@ -161,6 +186,55 @@
           "activeHref": "/business-applications",
           "focusVisible": true
         }
+      }
+    },
+    {
+      "name": "keyboard-focused breadcrumb link has a visible 2px focus ring",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineOffset": "2px",
+        "outlineColor": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "breadcrumb focus and surface tokens respond to light/dark theme switch",
+      "pass": true,
+      "detail": {
+        "light": {
+          "element": "HTML",
+          "attribute": "light",
+          "color": "#000",
+          "background": "#fff"
+        },
+        "dark": {
+          "color": "#fff",
+          "background": "#292929"
+        }
+      }
+    },
+    {
+      "name": "forced-colors emulation preserves the native system focus indicator",
+      "pass": true,
+      "detail": {
+        "tag": "A",
+        "focusVisible": true,
+        "matches": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(26, 235, 255)",
+        "forcedColorAdjust": "auto"
+      }
+    },
+    {
+      "name": "reduced-motion preference disables breadcrumb transitions",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transitionDuration": "0s"
       }
     },
     {

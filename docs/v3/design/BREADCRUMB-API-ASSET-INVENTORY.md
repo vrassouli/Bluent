@@ -41,7 +41,7 @@ File: src/Bluent.UI/Styles/Components/_breadcrumb.scss (imported from components
 | Small | item height / text / icon | 24px / Base200 / 16px |
 | Large | item height / text / icon | 40px / Base400 / 22px |
 
-The styling also uses existing spacing, typography, neutral foreground, subtle background, hover/pressed, font, stroke, radius and motion tokens. The RTL selector mirrors the directional chevron. No external image/font or new global token is required.
+The styling also uses existing spacing, typography, neutral foreground, subtle background, hover/pressed, font, stroke, radius and motion tokens. The RTL selector mirrors the directional chevron. No external image/font or new global token is required. Keyboard links use `:focus-visible` with a 2px outline and offset, sourced from `--colorStrokeFocus2` with system `Highlight` fallback. A forced-colors override preserves system Highlight; reduced-motion media disables transitions. These are private stylesheet behaviors and add no public parameter or global token.
 
 ## Demo and validation assets
 

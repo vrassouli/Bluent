@@ -93,6 +93,11 @@
                         }
                     }
                 }
+
+                &:focus-visible {
+                    outline: 2px solid var(--colorStrokeFocus2, Highlight);
+                    outline-offset: 2px;
+                }
             }
 
             &.current {
@@ -167,5 +172,19 @@
                 }
             }
         }
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-breadcrumb > .list > .item > a:focus-visible {
+        outline-color: Highlight;
+        forced-color-adjust: auto;
+        box-shadow: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bui-breadcrumb > .list > .item > a {
+        transition-duration: 0s;
     }
 }

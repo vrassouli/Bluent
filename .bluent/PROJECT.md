@@ -1,3 +1,9 @@
+## 2026-12-10 Breadcrumb #467 — follow-up keyboard and browser evidence
+
+- Added the missing root-level `:focus-visible` outline (2px, offset 2px) using `--colorStrokeFocus2` with system Highlight fallback; added forced-colors Highlight fallback and reduced-motion transition suppression.
+- Demo now proves item icons and native `Target="_blank"` without claiming shared Tooltip pointer runtime. Tooltip parameters remain inherited; their runtime belongs to the shared Tooltip/Popover base and was not certified by #467.
+- Re-ran Chrome/Edge × WebAssembly/production static SSR: **17/17 each, 68/68 total**. New assertions cover focus visibility, theme switch, browser-emulated forced-colors, reduced motion and current #511 DOM gap. Twenty PNG captures and four JSON results are retained.
+- This remains an implementation follow-up on the existing PR; #467 stays In progress until #511 integration and the outstanding native AT/OS and design/review gates are accepted.
 ## 2026-12-10 Breadcrumb #467 — root-family implementation checkpoint
 
 - Project #5 Status remains **In progress**. Work is isolated on `v3/issue-467-breadcrumb`, based on `bluent-v3`; no Dev/main/stable/2.x source, package, release or deployment changes.

@@ -48,12 +48,16 @@ try{
   await poll(()=>evaluate("document.querySelector('h1')?.textContent?.trim()==='Breadcrumbs'"),mode==='Server'?60000:120000,'Breadcrumb showcase did not render');
 
   const desktop=await evaluate("(()=>{const navs=[...document.querySelectorAll('.bui-breadcrumb')];const pick=label=>navs.find(n=>n.getAttribute('aria-label')===label);const small=pick('Breadcrumb, small'),medium=pick('Breadcrumb, medium'),large=pick('Breadcrumb, large'),long=pick('Breadcrumb, long hierarchy'),rtl=pick('مسیر راهنما');const list=n=>n?.querySelector(':scope > ol.list');const css=n=>n?getComputedStyle(n):null;const longList=list(long);const sep=rtl?.querySelector('.seperator .icon');const current=navs[0]?.querySelector('.item.current');const currentLink=current?.querySelector('a');return{current:{itemClass:current?.className??null,tag:currentLink?.tagName??null,href:currentLink?.getAttribute('href')??null,ariaCurrent:currentLink?.getAttribute('aria-current')??null},title:document.querySelector('h1')?.textContent?.trim(),navCount:navs.length,navs:navs.map(n=>({tag:n.tagName,label:n.getAttribute('aria-label'),listTag:list(n)?.tagName,flexWrap:list(n)?css(list(n)).flexWrap:null,overflowX:list(n)?css(list(n)).overflowX:null})),sizes:{small:small?css(small).getPropertyValue('--bui-breadcrumb-item-height').trim():null,medium:medium?css(medium).getPropertyValue('--bui-breadcrumb-item-height').trim():null,large:large?css(large).getPropertyValue('--bui-breadcrumb-item-height').trim():null},long:{clientWidth:longList?.clientWidth,scrollWidth:longList?.scrollWidth,scrollLeft:longList?.scrollLeft},rtl:{direction:rtl?css(rtl).direction:null,separatorTransform:sep?getComputedStyle(sep).transform:null},bodyWidth:document.body.scrollWidth,viewport:document.documentElement.clientWidth};})()");
-  check('showcase renders all expected breadcrumb landmarks',desktop.title==='Breadcrumbs'&&desktop.navCount>=6&&desktop.navs.every(n=>n.tag==='NAV'&&n.listTag==='OL'),{title:desktop.title,navCount:desktop.navCount,navs:desktop.navs});
+  check('showcase renders all expected breadcrumb landmarks',desktop.title==='Breadcrumbs'&&desktop.navCount>=7&&desktop.navs.every(n=>n.tag==='NAV'&&n.listTag==='OL'),{title:desktop.title,navCount:desktop.navCount,navs:desktop.navs});
   check('consumer-provided accessible names reach the nav landmarks',desktop.navs.some(n=>n.label==='Breadcrumb')&&desktop.navs.some(n=>n.label==='مسیر راهنما'),desktop.navs.map(n=>n.label));
   check('ordered lists stay single-line and horizontally scrollable',desktop.navs.every(n=>n.flexWrap==='nowrap'&&n.overflowX==='auto'),desktop.navs);
   check('Small, Medium and Large sizes resolve to 24px, 32px and 40px',desktop.sizes.small==='24px'&&desktop.sizes.medium==='32px'&&desktop.sizes.large==='40px',desktop.sizes);
   check('long hierarchy exceeds its constrained inline viewport',desktop.long.scrollWidth>desktop.long.clientWidth,desktop.long);
   check('RTL host direction mirrors the separator',desktop.rtl.direction==='rtl'&&desktop.rtl.separatorTransform!=='none',desktop.rtl);
+  const features=await evaluate("(()=>{const n=document.querySelector('[aria-label=\"Breadcrumb, item features\"]');return{tag:n?.tagName,itemCount:n?.querySelectorAll(':scope > ol > .item').length,icons:n?.querySelectorAll(':scope > ol > .item .icon').length,target:n?.querySelector('a[target=\"_blank\"]')?.getAttribute('target')};})()");
+  check('demo covers BreadcrumbItem icons and native target',features.tag==='NAV'&&features.icons>=2&&features.target==='_blank',features);
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:4,y:4});
+  await wait(180);
   await screenshot('desktop');
 
   const focused=await evaluate("(()=>{const n=document.querySelector('[aria-label=\"Breadcrumb, long hierarchy\"]');const a=n?.querySelector('.item a[href]');const b=a?.parentElement?.nextElementSibling?.nextElementSibling?.querySelector('a[href]');a?.focus();return{firstFocused:document.activeElement===a,firstTabIndex:a?.tabIndex,nextExists:!!b,nextTabIndex:b?.tabIndex};})()");
@@ -61,6 +65,25 @@ try{
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   const keyboard=await evaluate("(()=>{const n=document.querySelector('[aria-label=\"Breadcrumb, long hierarchy\"]');const links=[...n.querySelectorAll('.item a[href]')];return{activeIndex:links.indexOf(document.activeElement),activeTag:document.activeElement?.tagName,activeHref:document.activeElement?.getAttribute('href'),focusVisible:document.activeElement?.matches(':focus-visible')};})()");
   check('native Tab can move between breadcrumb links',focused.firstFocused&&focused.firstTabIndex===0&&keyboard.activeIndex===1&&keyboard.activeTag==='A',{focused,keyboard});
+  const focusStyle=await evaluate("(()=>{const a=document.activeElement;const s=a&&a.matches('.bui-breadcrumb a')?getComputedStyle(a):null;return{tag:a?.tagName,focusVisible:a?.matches(':focus-visible')??false,outlineStyle:s?.outlineStyle??null,outlineWidth:s?.outlineWidth??null,outlineOffset:s?.outlineOffset??null,outlineColor:s?.outlineColor??null};})()");
+  check('keyboard-focused breadcrumb link has a visible 2px focus ring',keyboard.activeTag==='A'&&focusStyle.focusVisible&&focusStyle.outlineStyle==='solid'&&focusStyle.outlineWidth==='2px'&&focusStyle.outlineOffset==='2px',focusStyle);
+
+  const themeBefore=await evaluate("(()=>{const e=document.querySelector('.bui-breadcrumb')?.closest('[data-bui-theme]')??document.documentElement;const a=document.querySelector('.bui-breadcrumb a[href]');return{element:e.tagName,attribute:e.getAttribute('data-bui-theme'),color:getComputedStyle(e).getPropertyValue('--colorStrokeFocus2').trim(),background:getComputedStyle(e).getPropertyValue('--colorNeutralBackground1').trim()};})()");
+  const themeAfter=await evaluate("(()=>{const e=document.querySelector('.bui-breadcrumb')?.closest('[data-bui-theme]')??document.documentElement;e.setAttribute('data-bui-theme','dark');const a=document.querySelector('.bui-breadcrumb a[href]');return{color:getComputedStyle(e).getPropertyValue('--colorStrokeFocus2').trim(),background:getComputedStyle(e).getPropertyValue('--colorNeutralBackground1').trim()};})()");
+  await wait(150);
+  await screenshot('desktop-dark');
+  await evaluate("(()=>{const e=document.querySelector('.bui-breadcrumb')?.closest('[data-bui-theme]')??document.documentElement;if("+JSON.stringify(themeBefore.attribute)+"===null)e.removeAttribute('data-bui-theme');else e.setAttribute('data-bui-theme',"+JSON.stringify(themeBefore.attribute)+");return true;})()");
+  check('breadcrumb focus and surface tokens respond to light/dark theme switch',themeBefore.background!==themeAfter.background&&themeBefore.color!==themeAfter.color,{light:themeBefore,dark:themeAfter});
+
+  await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]});
+  const forced=await evaluate("(()=>{const a=document.activeElement;const s=a&&a.matches('.bui-breadcrumb a')?getComputedStyle(a):null;return{tag:a?.tagName,focusVisible:a?.matches(':focus-visible')??false,matches:matchMedia('(forced-colors: active)').matches,outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,outlineColor:s.outlineColor,forcedColorAdjust:s.forcedColorAdjust};})()");
+  check('forced-colors emulation preserves the native system focus indicator',forced.matches&&forced.tag==='A'&&forced.focusVisible&&forced.outlineStyle!=='none'&&['2px','3px'].includes(forced.outlineWidth)&&forced.forcedColorAdjust==='auto',forced);
+  await screenshot('forced-colors');
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  const motion=await evaluate("(()=>{const a=document.querySelector('.bui-breadcrumb a[href]');return{matches:matchMedia('(prefers-reduced-motion: reduce)').matches,transitionDuration:getComputedStyle(a).transitionDuration};})()");
+  check('reduced-motion preference disables breadcrumb transitions',motion.matches&&motion.transitionDuration==='0s',motion);
+  await screenshot('reduced-motion');
+  await send('Emulation.setEmulatedMedia',{features:[]});
   check('current-page anchor without href and aria-current remains a tracked #511 item gap',desktop.current.tag==='A'&&desktop.current.href===null&&desktop.current.ariaCurrent===null,desktop.current);
 
   await send('Emulation.setDeviceMetricsOverride',{width:320,height:900,deviceScaleFactor:1,mobile:false});

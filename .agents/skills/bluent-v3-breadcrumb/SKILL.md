@@ -31,9 +31,9 @@
 - Root is one nav landmark containing one ordered list.
 - Previous levels use native links. Current-page non-link rendering and aria-current require the #511 implementation; the current source renders the current item as an anchor without an href attribute and without aria-current; #511 owns the semantic correction.
 - No custom arrow-key navigation, roving tabindex, focus trap, portal, menu, or JavaScript lifecycle belongs to Breadcrumb.
-- Keep the trail one line; constrain the list to available inline size and allow horizontal scrolling. Ensure visible child focus indicators are not clipped.
+- Keep the trail one line; constrain the list to available inline size and allow horizontal scrolling. Ensure visible child focus indicators are not clipped. Root links render a 2px `:focus-visible` outline with a 2px offset using `--colorStrokeFocus2` and the system `Highlight` fallback.
 - Inherit document direction. Mirror the directional separator in RTL and use logical spacing.
-- Keep Small/Medium/Large sizing and shared Fluent-derived tokens; add no global design token.
+- Keep Small/Medium/Large sizing and shared Fluent-derived tokens; add no global design token. In forced-colors mode use system Highlight and preserve forced-color adjustment; for reduced motion disable link transitions.
 
 ## Verification
 
@@ -56,4 +56,4 @@ dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build
 ```
 
-Record only validation that ran against the exact task head. HtmlRenderer verifies server-rendered markup but does not prove browser geometry, native keyboard behavior, accessibility-tree output, spoken AT or visual parity.
+Record only validation that ran against the exact task head. HtmlRenderer verifies server-rendered markup but does not prove browser geometry, native keyboard behavior, accessibility-tree output, spoken AT or visual parity. Forced-colors and reduced-motion checks in this runner are browser-emulated media features only. Tooltip parameters remain inherited from the common UI base; this Skill does not assert successful pointer Tooltip runtime as part of Breadcrumb.

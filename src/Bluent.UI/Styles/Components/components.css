@@ -717,6 +717,10 @@
 .bui-breadcrumb > .list > .item > a:hover:active > .active-icon {
   color: var(--colorNeutralForeground2BrandPressed);
 }
+.bui-breadcrumb > .list > .item > a:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 2px;
+}
 .bui-breadcrumb > .list > .item.current > a {
   font-weight: var(--fontWeightSemibold);
   cursor: default;
@@ -770,6 +774,18 @@
   transform: rotate(180deg);
 }
 
+@media (forced-colors: active) {
+  .bui-breadcrumb > .list > .item > a:focus-visible {
+    outline-color: Highlight;
+    forced-color-adjust: auto;
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-breadcrumb > .list > .item > a {
+    transition-duration: 0s;
+  }
+}
 .rtl .bui-button.rotated, [dir=rtl] .bui-button.rotated {
   writing-mode: sideways-rl;
 }
