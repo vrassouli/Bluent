@@ -74,3 +74,15 @@ Native NVDA, Narrator and VoiceOver spoken output were not tested. Native Window
 - Parent #467 remains dependent on child #511 acceptance and the combined trail. Neither issue should be marked Done until its target-branch PR is accepted and merged into bluent-v3.
 
 This evidence records local technical verification only. It does not claim human design approval, native assistive-technology acceptance or release readiness.
+## Hosted-CI security remediation
+
+The initial hosted Release build surfaced the newly published high-severity ASP.NET Core advisory GHSA-rqwp-67g9-2w53 / CVE-2026-136568 through the transitive Microsoft.Extensions.Validation 10.0.15 package. The repository had explicit ASP.NET Core / Microsoft.Extensions 10.0.15 PackageReferences across ten project files. These were aligned to **10.0.16**, the patched .NET 10 servicing version. This is a dependency-security/build-enablement adjustment only; Breadcrumb public API and runtime behavior are unchanged.
+
+Post-remediation verification on the #511 task branch:
+- Forced solution restore: PASS.
+- Release solution build with warnings treated as errors: 0 warnings / 0 errors.
+- Full task-branch solution tests: 515/515 passed; 0 skipped.
+- NuGet vulnerability audit across all 13 solution projects: no vulnerable packages reported.
+- No explicit 10.0.15 package pins remain in tracked project files.
+
+The combined parent #467 + child #511 preview validation remains the 68/68 browser matrix and 522/522 full test count recorded above. The task-branch-only count is 515/515 because the parent #467 commit is not part of this PR branch.
