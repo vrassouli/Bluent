@@ -1,0 +1,85 @@
+# NavList — Bluent v3 implementation record (#466)
+
+> **Development-only, unreleased v3 task branch.** This record describes work on `v3/issue-466-navlist`, targeting `bluent-v3`. It does not change the released 2.x contract or imply a stable NuGet release. The existing [2.x NavList reference](../../components/nav-list.md) remains authoritative for released consumers.
+
+## Identity and maturity
+
+| Field | Value |
+|---|---|
+| Family / issue | NavList and NavItem / [#466](https://github.com/vrassouli/Bluent/issues/466) |
+| Parent / phase | Epic #416 / Interactive Components / sequence 39 of 66 |
+| Branch / target | `v3/issue-466-navlist` → `bluent-v3` |
+| Package / namespace | `Bluent.UI` / `Bluent.UI.Components` |
+| Source | `src/Bluent.UI/Components/NavListComponent/` |
+| Styles | `src/Bluent.UI/Styles/Components/_nav-list.scss` |
+| JS module | `src/Bluent.UI.Scripts/src/NavList/NavListKeyboard.ts` |
+| Interop | `src/Bluent.UI/Interops/NavListKeyboardInterop.cs` |
+| Showcase | `/components/nav-lists` · `src/Bluent.UI.Demo.Pages/Pages/Components/NavLists.razor` |
+| Focused renderer tests | `tests/RegexSampleGeneratorTest/NavListRenderSemanticsTests.cs` |
+| Design maturity | Three editable Penpot engineering boards; **AI REVIEWED · PENDING SIGN-OFF** |
+
+## Design provenance
+
+Owned Penpot file: **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`). The #466 page is `68e15949-3fec-800f-8009-135751a6a635` and contains:
+
+- Anatomy, public API and disclosure model: `68e15949-3fec-800f-8009-1357a94cdfa0`.
+- Visual states, themes, compact and responsive behavior: `68e15949-3fec-800f-8009-1357ab568e84`.
+- Keyboard, accessibility, RTL and Drawer ownership: `68e15949-3fec-800f-8009-1357ae70a508`.
+
+The boards are editable engineering proposals and are labelled AI REVIEWED · PENDING SIGN-OFF. No human designer approval, independent third-party sign-off, pixel-diff certification or final design acceptance is claimed at this checkpoint.
+
+## Source-backed public API
+
+`NavList` direct parameters remain `ChildContent`, `Compact` and `CollapsedWidth` (default `44px`). `NavItem` direct parameters remain `Text`, `Icon`, `Href`, `Match`, `ChildContent`, `Options`, `Expanded`, `ExpandedChanged` and `AutoCloseDrawer` (default `true`). Existing inherited component and Tooltip parameters remain source-owned. No new public parameter, enum, service or package is introduced.
+
+The public API remains unchanged; the rendered DOM contract is intentionally improved:
+
+- Root uses a native `<nav>` landmark and a semantic `<ul>`. Consumers provide a useful landmark name with `aria-label` or `aria-labelledby`.
+- Each `NavItem` is represented by a `<li>`. Leaf destinations remain native anchors; current routes emit `aria-current="page"`.
+- Expandable non-link groups use a native disclosure `<button>` with `aria-expanded` and `aria-controls` pointing to the nested `<ul>`.
+- An expandable item that also has `Href` renders a sibling route anchor and disclosure button. It never wraps nested links in an anchor or button.
+- `Options` remains a separate sibling action region. It is not nested inside the route link or disclosure control.
+- Disabled route items do not emit an active `href`; their text is non-interactive and marked disabled for assistive technology.
+
+The complete direct parameter/type and DOM/asset inventory is in [the API and asset inventory](../design/NAVLIST-API-ASSET-INVENTORY.md).
+
+## Interaction and ownership contract
+
+- Use ordinary browser Tab / Shift+Tab order across enabled links, disclosure buttons and item actions. There is no custom roving tabindex, `role="menu"`, or `role="menuitem"` for application navigation.
+- Enter activates the focused link or disclosure button. Space activates the native disclosure button.
+- Escape collapses the nearest expanded group and returns focus to that group's disclosure control. In a nested tree, a subsequent Escape can collapse the expanded parent.
+- When focus leaves the NavList landmark, expanded groups are collapsed. Moving focus between controls inside the same NavList does not collapse them.
+- If a controlled `Expanded` value changes from true to false while focus is inside the submenu, focus returns to its disclosure control.
+- The existing NavigationManager location subscription is detached during disposal. A native keydown listener is attached only to the owning NavList root; it resolves the nearest expanded group within that same navigation landmark, prevents a single Escape event from collapsing multiple ancestors, and is detached with the component. The .NET callback reference and JS module reference are also disposed.
+- Drawer remains the owner of overlay, modal focus containment, outside dismissal and Drawer focus restoration. `AutoCloseDrawer` retains its existing behavior on route activation. NavList adds no second Drawer, portal or focus trap.
+- RTL is inherited from the host; logical spacing and directional chevrons adapt. Reduced-motion and forced-colors styles use media queries and system colors respectively.
+
+The detailed design and accessibility decisions, including known limitations, are in [the design/API contract](../design/NAVLIST-DESIGN-AND-API-CONTRACT.md).
+
+## Demo coverage
+
+The `/components/nav-lists` page currently demonstrates route links, a nested group, an expandable group with its own destination, disabled navigation, sibling `Options` actions, Compact presentation, RTL inheritance and the stated Drawer/keyboard ownership boundaries. This is an issue-scoped showcase; it is not evidence that the broader #421 library-wide demo/coverage program is complete.
+
+## Verification checkpoint
+
+| Evidence type | Result | Boundary |
+|---|---|---|
+| Focused HtmlRenderer semantics | **8/8 passed** | Static rendering does not exercise browser event dispatch or focus movement. |
+| `Bluent.UI` Release build | **0 warnings / 0 errors** | Local Release build passed. |
+| `Demo.Pages`, `Demo` and `Demo.SSR` Release builds | **0 warnings / 0 errors** | All three local Release builds passed. |
+| Sass component build | Passed | Not a browser visual check. |
+| JS bundle | Passed | ESM and global bundles built; package assets synchronized. |
+| Real browser | **15/15 Chrome/WASM assertions passed** | Local CDP keyboard/DOM evidence includes 320px and 390px viewport overflow checks; not hosted CI, native OS contrast or spoken AT. |
+| Native OS / spoken AT | **Not run** | No native Windows Contrast Themes, NVDA, Narrator or VoiceOver acceptance is claimed. |
+| Hosted exact-head CI | **Pending** | No CI result is implied by local build success. |
+
+Retained issue-specific evidence and subsequent updates belong in [the #466 evidence log](../quality/evidence/issue-466/README.md).
+
+## Migration and release boundary
+
+The direct CLR parameter surface is preserved. The intentional compatibility change is rendered DOM/interaction structure: consumers that depended on private `div` selectors, wrapper IDs or click-on-parent behavior must review their CSS/DOM assumptions. Route anchors remain anchors; group disclosure is a distinct button. The 2.x reference, CSS assets and packages are not edited. This v3 implementation remains unreleased until the v3 task PR is reviewed and merged into `bluent-v3`.
+
+
+### Escape and nested groups
+
+Escape is handled by a native keydown listener attached to the owning NavList root. It collapses only the nearest expanded group containing the focused element and restores focus to that group's disclosure button; a subsequent Escape closes its parent. The listener is scoped to the owning navigation landmark, ignores nested NavList roots, and is removed with the component.

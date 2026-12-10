@@ -1,51 +1,112 @@
 @namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-@{
-    __builder.OpenElement(0, GetItemTag());
-    __builder.AddMultipleAttributes(1, AdditionalAttributes);
-    __builder.AddAttribute(2, "id", Id);
-    __builder.AddAttribute(3, "class", GetComponentClass());
-    __builder.AddAttribute(4, "style", Style);
-    __builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-
-    if (IsLink)
-    {
-        __builder.AddAttribute(6, "href", Href);
-    }
-
-    __builder.OpenRegion(7);
-}
-<div class="item">
-    <div class="content">
-        @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+<li
+    class="@GetComponentClass()"
+    style="@Style"
+    data-nav-item-key="@Id">
+    <div class="item">
+        @if (IsExpandable && IsLink)
         {
-            <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon"/>
-        }
-        <Icon Value="@Icon" Class="icon"/>
-
-        @if (!string.IsNullOrEmpty(Text))
-        {
-            <div class="text">
-                <div>@Text</div>
+            <div class="primary">
+                @if (!IsDisabled)
+                {
+                    <a @attributes="GetItemAttributes()" id="@Id" class="content" href="@Href" aria-current="@(_isActive ? "page" : null)" @onclick="HandleLinkClick">
+                        <span class="leading-icon">
+                            @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+                            {
+                                <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
+                            }
+                            <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                        </span>
+                        <span class="text">@Text</span>
+                    </a>
+                }
+                else
+                {
+                    <span @attributes="GetItemAttributes()" id="@Id" class="content" aria-disabled="true">
+                        <span class="leading-icon">
+                            @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+                            {
+                                <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
+                            }
+                            <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                        </span>
+                        <span class="text">@Text</span>
+                    </span>
+                }
+                <button @ref="_disclosureButton"
+                        type="button"
+                        class="disclosure-toggle"
+                        aria-label="@DisclosureAccessibleName"
+                        aria-expanded="@IsExpanded.ToString().ToLowerInvariant()"
+                        aria-controls="@SubmenuId"
+                        disabled="@IsDisabled"
+                        @onclick="ToggleExpandedAsync">
+                    <Icon Value="@FluentIcons.ChevronRight" Class="expander" aria-hidden="true" />
+                </button>
             </div>
         }
-
-        @Options
-        
-        @if (IsExpandable)
+        else if (IsExpandable)
         {
-            <Icon Value="@FluentIcons.ChevronRight" Class="expander"/>
+            <button @ref="_disclosureButton"
+                    @attributes="GetItemAttributes()" id="@Id"
+                    type="button"
+                    class="content disclosure"
+                    aria-expanded="@IsExpanded.ToString().ToLowerInvariant()"
+                    aria-controls="@SubmenuId"
+                    disabled="@IsDisabled"
+                    @onclick="ToggleExpandedAsync">
+                <span class="leading-icon">
+                    @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
+                    }
+                    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                </span>
+                <span class="text">@Text</span>
+                <Icon Value="@FluentIcons.ChevronRight" Class="expander" aria-hidden="true" />
+            </button>
+        }
+        else if (IsLink && !IsDisabled)
+        {
+            <a @attributes="GetItemAttributes()" id="@Id" class="content" href="@Href" aria-current="@(_isActive ? "page" : null)" @onclick="HandleLinkClick">
+                <span class="leading-icon">
+                    @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
+                    }
+                    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                </span>
+                <span class="text">@Text</span>
+            </a>
+        }
+        else
+        {
+            <span @attributes="GetItemAttributes()" id="@Id" class="content" aria-disabled="@(IsDisabled ? "true" : null)">
+                <span class="leading-icon">
+                    @if (Icon.HasValue && Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
+                    }
+                    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
+                </span>
+                <span class="text">@Text</span>
+            </span>
+        }
+
+        @if (Options is not null)
+        {
+            <div class="options">@Options</div>
         }
     </div>
-</div>
-@if (ChildContent is not null)
-{
-    <div class="sub-items" @onclick:stopPropagation="true">
-        @ChildContent
-    </div>
-}
-@{
-    __builder.CloseRegion();
-    __builder.CloseElement();
-}
+
+    @if (IsExpandable)
+    {
+        <ul id="@SubmenuId" class="sub-items" hidden="@(!IsExpanded)">
+            <CascadingValue Name="BluentNavItem" Value="this" IsFixed>
+                @ChildContent
+            </CascadingValue>
+        </ul>
+    }
+</li>

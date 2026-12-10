@@ -1,0 +1,198 @@
+{
+  "browser": "Chrome headless CDP",
+  "renderer": "Blazor WebAssembly",
+  "url": "http://127.0.0.1:5010/Bluent/components/nav-lists",
+  "tests": [
+    {
+      "name": "named nav and disclosure present",
+      "passed": true,
+      "detail": {
+        "nav": {
+          "groups": [
+            {
+              "id": "f3ba8f946",
+              "text": "Components",
+              "controls": "f3ba8f946-submenu",
+              "expanded": "true"
+            },
+            {
+              "id": "f33eb936",
+              "text": "Advanced",
+              "controls": "f33eb936-submenu",
+              "expanded": "true"
+            }
+          ],
+          "rtl": true
+        },
+        "top": {
+          "id": "f3ba8f946",
+          "text": "Components",
+          "controls": "f3ba8f946-submenu",
+          "expanded": "true"
+        }
+      }
+    },
+    {
+      "name": "Space toggles expanded group closed",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f3ba8f946",
+        "hidden": true,
+        "parentExpanded": "false"
+      }
+    },
+    {
+      "name": "Space toggles group open",
+      "passed": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false
+      }
+    },
+    {
+      "name": "Space closes nested group",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "hidden": true
+      }
+    },
+    {
+      "name": "Space opens nested group",
+      "passed": true,
+      "detail": {
+        "expanded": "true",
+        "hidden": false
+      }
+    },
+    {
+      "name": "Escape closes nearest nested group and restores focus",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f33eb936",
+        "hidden": true,
+        "parentExpanded": "true"
+      }
+    },
+    {
+      "name": "subsequent Escape closes parent and restores focus",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "active": "f3ba8f946",
+        "hidden": true,
+        "parentExpanded": "false"
+      }
+    },
+    {
+      "name": "route link and disclosure are sibling controls",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "disclosure IDREFs resolve",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "no duplicate IDs",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "RTL specimen exists",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Tab follows native order into first child link",
+      "passed": true,
+      "detail": {
+        "expected": "f4012a52e",
+        "actual": "f4012a52e"
+      }
+    },
+    {
+      "name": "Enter activates native disclosure button",
+      "passed": true,
+      "detail": {
+        "expanded": "false",
+        "hidden": true
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "navs": [
+          {
+            "label": "Primary application navigation",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Project navigation",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Compact application navigation",
+            "clientWidth": 52,
+            "scrollWidth": 52,
+            "overflowX": "visible"
+          },
+          {
+            "label": "پیمایش اصلی",
+            "clientWidth": 268,
+            "scrollWidth": 268,
+            "overflowX": "visible"
+          }
+        ]
+      }
+    },
+    {
+      "name": "390px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "navs": [
+          {
+            "label": "Primary application navigation",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Project navigation",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          },
+          {
+            "label": "Compact application navigation",
+            "clientWidth": 52,
+            "scrollWidth": 52,
+            "overflowX": "visible"
+          },
+          {
+            "label": "پیمایش اصلی",
+            "clientWidth": 338,
+            "scrollWidth": 338,
+            "overflowX": "visible"
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

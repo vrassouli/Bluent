@@ -1,29 +1,106 @@
 @page "/components/nav-lists"
 @namespace Bluent.UI.Demo.Pages.Components
+@using Microsoft.AspNetCore.Components.Routing
 
 <PageTitle>Nav Lists — Bluent</PageTitle>
 
 <div class="p-5 py-md-10 px-md-12">
     <div class="w-100 w-md-50 m-auto">
         <ShowcaseHeader Title="Nav Lists"
-                        Purpose="Build application navigation with route-aware links, nested expandable groups, icons, and drawer-friendly behavior."
+                        Purpose="Build application navigation with route-aware links, nested expandable groups, icons, optional item actions, and drawer-friendly behavior."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="NavList: Compact, CollapsedWidth, and ChildContent. NavItem: Text, Icon, Href, Match, Expanded, Options, and AutoCloseDrawer."
+                        ApiSummary="NavList: Compact, CollapsedWidth, and ChildContent. NavItem: Text, Icon, Href, Match, ChildContent, Options, Expanded, ExpandedChanged, and AutoCloseDrawer."
                         SourcePath="NavLists.razor"
-                        Notes="Use NavList for application navigation. NavItem tracks active routes, and items with child content become expandable groups." />
+                        Notes="Every NavList is a named navigation landmark. Links remain native anchors; expandable items use native disclosure buttons. Escape closes the nearest expanded group and returns focus. Drawer continues to own overlay and dismissal behavior." />
 
-        <h3>Default</h3>
+        <h3>Nested application navigation</h3>
+        <p>Tab through the links and disclosure controls independently. Expand Components or Projects with Enter or Space. A group can also have its own route link without wrapping its nested links in an anchor.</p>
         <section class="p-7 rounded-5 shadow-3">
-            <NavList>
-                <NavItem Text="Dashboard" Icon="@FluentIcons.Home" Href="scenarios/operations-dashboard" />
-                <NavItem Text="Getting started" Icon="@FluentIcons.BookOpen" Href="getting-started" />
-                <NavItem Text="Components" Icon="@FluentIcons.Apps">
-                    <NavItem Text="Buttons" Icon="@FluentIcons.Button" Href="components/buttons" />
-                    <NavItem Text="Button groups" Icon="@FluentIcons.AppsList" Href="components/button-groups" />
-                    <NavItem Text="Data grids" Icon="@FluentIcons.Grid" Href="components/data-grids" />
+            <NavList aria-label="Primary application navigation">
+                <NavItem Text="Overview" Icon="@FluentIcons.Home" Href="/components/nav-lists" Match="NavLinkMatch.All" Tooltip="Open the NavList showcase" />
+                <NavItem Text="Getting started" Icon="@FluentIcons.BookOpen" Href="/getting-started" AutoCloseDrawer="true" />
+                <NavItem Text="Components" Icon="@FluentIcons.Apps" @bind-Expanded="_componentsExpanded">
+                    <NavItem Text="Buttons" Icon="@FluentIcons.Button" Href="/components/buttons" />
+                    <NavItem Text="Button groups" Icon="@FluentIcons.AppsList" Href="/components/button-groups" />
+                    <NavItem Text="Navigation" Icon="@FluentIcons.Navigation" Href="/components/tablists" />
+                    <NavItem Text="Advanced" Icon="@FluentIcons.Document" @bind-Expanded="_advancedExpanded">
+                        <NavItem Text="NavList reference" Icon="@FluentIcons.List" Href="/components/nav-lists" />
+                        <NavItem Text="Button groups" Icon="@FluentIcons.AppsList" Href="/components/button-groups" />
+                    </NavItem>
+                </NavItem>
+                <NavItem Text="Reports" Icon="@FluentIcons.Document" Href="/reports" @bind-Expanded="_reportsExpanded">
+                    <NavItem Text="Daily" Icon="@FluentIcons.CalendarDay" Href="/reports/daily" />
+                    <NavItem Text="Monthly" Icon="@FluentIcons.CalendarMonth" Href="/reports/monthly" />
+                </NavItem>
+                <NavItem Text="Billing" Icon="@FluentIcons.Payment" Href="/billing" disabled />
+            </NavList>
+            <div class="mt-3 text-secondary small">
+                Components expanded: @_componentsExpanded · Reports expanded: @_reportsExpanded
+            </div>
+        </section>
+
+        <h3 class="mt-8">Item actions</h3>
+        <p><code>Options</code> renders beside the item's primary link or disclosure control. The action stays a separate focus stop and is not placed inside the link or disclosure button.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <NavList aria-label="Project navigation">
+                <NavItem Text="Projects" Icon="@FluentIcons.Folder" @bind-Expanded="_projectsExpanded" Tooltip="Expand project navigation">
+                    <Options>
+                        <button type="button" class="nav-list-demo-action" aria-label="Create project" @onclick="CreateProject">
+                            <Icon Value="@FluentIcons.Add" aria-hidden="true" />
+                        </button>
+                    </Options>
+                    <ChildContent>
+                        <NavItem Text="Website refresh" Icon="@FluentIcons.Globe" Href="/projects/website-refresh" />
+                        <NavItem Text="Mobile app" Icon="@FluentIcons.Phone" Href="/projects/mobile-app" />
+                    </ChildContent>
+                </NavItem>
+            </NavList>
+            <p class="mt-3 text-secondary small" aria-live="polite">Create project action invoked @_createdProjects time(s).</p>
+        </section>
+
+        <h3 class="mt-8">Compact navigation</h3>
+        <p>Compact presentation preserves the item's text as its accessible name. Tooltip is available for additional visual context.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <NavList Compact CollapsedWidth="52px" aria-label="Compact application navigation">
+                <NavItem Text="Overview" Icon="@FluentIcons.Home" Href="/components/nav-lists" Tooltip="Overview" />
+                <NavItem Text="Components" Icon="@FluentIcons.Apps" Tooltip="Components" @bind-Expanded="_compactExpanded">
+                    <NavItem Text="Buttons" Icon="@FluentIcons.Button" Href="/components/buttons" />
+                    <NavItem Text="Tab lists" Icon="@FluentIcons.Navigation" Href="/components/tablists" />
                 </NavItem>
             </NavList>
         </section>
+
+        <h3 class="mt-8">Right-to-left host</h3>
+        <p>Direction is inherited from the host. The disclosure chevron and nested-list spacing follow RTL without adding an orientation parameter.</p>
+        <section class="p-7 rounded-5 shadow-3" dir="rtl">
+            <NavList aria-label="پیمایش اصلی">
+                <NavItem Text="خانه" Icon="@FluentIcons.Home" Href="/components/nav-lists" />
+                <NavItem Text="گزارش‌ها" Icon="@FluentIcons.Document" @bind-Expanded="_rtlExpanded">
+                    <NavItem Text="روزانه" Icon="@FluentIcons.CalendarDay" Href="/reports/daily" />
+                    <NavItem Text="ماهانه" Icon="@FluentIcons.CalendarMonth" Href="/reports/monthly" />
+                </NavItem>
+            </NavList>
+        </section>
+
+        <h3 class="mt-8">Interaction and ownership</h3>
+        <ul>
+            <li>Tab and Shift+Tab follow the browser's natural order across links, disclosure buttons, and item actions.</li>
+            <li>Enter activates links and toggles focused disclosure buttons; Space toggles a focused disclosure button.</li>
+            <li>Escape collapses the nearest expanded group and restores focus to its disclosure button. Moving focus outside the navigation collapses expanded groups.</li>
+            <li>NavList does not create an overlay or focus trap. A containing Drawer remains responsible for dismissal and focus restoration.</li>
+        </ul>
     </div>
 </div>
+
+@code {
+    private bool _componentsExpanded = true;
+    private bool _advancedExpanded = true;
+    private bool _reportsExpanded;
+    private bool _projectsExpanded = true;
+    private bool _compactExpanded;
+    private bool _rtlExpanded;
+    private int _createdProjects;
+
+    private void CreateProject() => _createdProjects++;
+}

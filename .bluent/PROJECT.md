@@ -1,3 +1,12 @@
+## 2026-12-10 NavList #466 — implementation checkpoint
+
+- GitHub Project #5 Status: **In progress**. Isolated branch `v3/issue-466-navlist` is based on `bluent-v3`; target PR base remains `bluent-v3`.
+- The source API audit preserves the existing direct `NavList` / `NavItem` parameters. v3 renders a native `nav` landmark and semantic lists; route links and disclosure buttons are separate siblings; `aria-expanded`, `aria-controls`, current route and item Options contracts are source-backed.
+- Three editable Penpot boards are on the owned Bluent v3 Design System file, page `68e15949-3fec-800f-8009-135751a6a635` (anatomy/API `68e15949-3fec-800f-8009-1357a94cdfa0`; visual states `68e15949-3fec-800f-8009-1357ab568e84`; keyboard/accessibility/RTL `68e15949-3fec-800f-8009-1357ae70a508`). They remain DRAFT; no final design acceptance is claimed.
+- Implemented native disclosure controls, sibling route/disclosure controls for groups that also have Href, Escape close/focus return, collapse when focus leaves the NavList, root-scoped focus interop/disposal, RTL/forced-colors/reduced-motion styles and `/components/nav-lists` demo.
+- Focused HtmlRenderer semantics/API suite: **8/8** at the current code checkpoint. Release library and Demo.Pages builds had previously passed with warnings-as-errors; Sass and JS bundle builds passed at their respective checkpoints. Exact final-head rebuild and real browser probe are pending. Native OS contrast/spoken AT and hosted CI are not claimed.
+- Canonical docs, API/asset inventory, design contract, task Skill, evidence log, migration M55 and Unreleased changelog entry are added. No v2.x, Dev/main, stable package, release or deployment was changed.
+
 ## 2026-12-10 TabList #465 — current implementation and accessibility acceptance
 
 - Task branch `v3/issue-465-tablist` and PR [#615](https://github.com/vrassouli/Bluent/pull/615) target `bluent-v3` only. Current task head before base synchronization: `9b4a0cf73047049182a3d62ded34895c210aca25`.
