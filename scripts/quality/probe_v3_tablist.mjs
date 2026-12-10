@@ -84,10 +84,10 @@ async function click(selector) {
     await send('Input.dispatchMouseEvent', { type:'mouseReleased', x:point.x, y:point.y, button:'left', clickCount:1 });
     point.dispatchMode = 'CDP pointer';
   } catch (error) {
-    // Some local Chrome sessions stop acknowledging Input.dispatchMouseEvent
-    // after a long keyboard/focus sequence, while Runtime.evaluate remains
-    // responsive. Preserve a deterministic DOM click fallback and record it;
-    // hosted CI must still exercise the native CDP pointer path.
+    // CI must prove the native pointer path. Only allow the deterministic DOM
+    // click fallback for local runs where some Chrome sessions stop
+    // acknowledging Input.dispatchMouseEvent after long focus sequences.
+    if (process.env.CI) throw error;
     const fallback = await evaluate(`(() => { const e=document.querySelector(${JSON.stringify(selector)}); if(!e || e.disabled) return false; e.click(); return true; })()`);
     if (!fallback) throw error;
     point.dispatchMode = 'HTMLElement.click fallback';
@@ -105,6 +105,7 @@ async function clickByText(selector, text) {
     await send('Input.dispatchMouseEvent', { type:'mouseReleased', x:point.x, y:point.y, button:'left', clickCount:1 });
     point.dispatchMode = 'CDP pointer';
   } catch (error) {
+    if (process.env.CI) throw error;
     const fallback = await evaluate(`(() => { const e=[...document.querySelectorAll(${JSON.stringify(selector)})].find(item => item.textContent.trim() === ${JSON.stringify(text)}); if(!e || !e.isConnected) return false; e.click(); return true; })()`);
     if (!fallback) throw error;
     point.dispatchMode = 'HTMLElement.click fallback';
