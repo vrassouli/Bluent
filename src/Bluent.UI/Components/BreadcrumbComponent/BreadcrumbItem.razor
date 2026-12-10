@@ -1,24 +1,39 @@
 ﻿@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
-<li @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <a href="@Href" target="@Target">
-        @if (Icon.HasValue)
-        {
-            @if (Icon.Value.Filled.HasValue)
+<li @attributes=AdditionalAttributes aria-current="@(IsCurrent ? "page" : null)" id="@Id" class="@GetComponentClass()" style="@Style">
+    @if (IsCurrent)
+    {
+        <span class="current">
+            @if (Icon.HasValue)
             {
-                <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" />
+                @if (Icon.Value.Filled.HasValue)
+                {
+                    <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                }
+                <Icon Class="icon" Value="@Icon" aria-hidden="true" />
             }
-            <Icon Class="icon" Value="@Icon"/>
-        }
-        <div class="title">
-            @Title
-        </div>
-    </a>
+            <span class="title">@Title</span>
+        </span>
+    }
+    else
+    {
+        <a href="@Href" target="@Target">
+            @if (Icon.HasValue)
+            {
+                @if (Icon.Value.Filled.HasValue)
+                {
+                    <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                }
+                <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+            }
+            <span class="title">@Title</span>
+        </a>
+    }
 </li>
 @if (!IsCurrent)
 {
-    <li class="seperator">
-        <Icon Class="icon" Value="@FluentIcons.ChevronRight" />
+    <li class="separator" aria-hidden="true">
+        <Icon Class="icon" Value="@FluentIcons.ChevronRight" aria-hidden="true" />
     </li>
 }

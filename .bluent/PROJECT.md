@@ -1,3 +1,13 @@
+## 2026-12-10 BreadcrumbItem #511 — implementation ready for review
+
+- Project #5 Status: **Review**. PR #617 targets bluent-v3. The preceding product-code head 7e0366f completed 63/63 hosted checks. Latest follow-up adds repeatable consumer-facing minified CSS generation and native Windows 11 + Edge + production InteractiveServer High Contrast evidence (17/17); exact-head hosted CI after this follow-up push remains to be verified. Delegated AI technical review is recorded as a COMMENT, not a maintainer approval.
+- Added three editable Penpot Page 84 boards for anatomy/API, states/interaction, and accessibility/themes/RTL. All three are marked AI REVIEWED · ACCEPTED after delegated design/API parity review. Independent human sign-off and pixel-diff certification are not claimed. Page 83 (#467) was also reviewed and its current-page DOM example corrected to match li[aria-current="page"].
+- Preserved the existing Title/Href/Target/Icon API and inherited base members. Current items are non-link text inside li[aria-current="page"]; ancestor destinations remain native anchors; separators and redundant icons are decorative.
+- Combined parent #467 + child #511 validation passed Chrome/Edge × WebAssembly/production InteractiveServer: 68/68. Narrow viewport document overflow is prevented by the parent-owned root scrollport and the long trail remains internally scrollable.
+- Combined renderer tests passed 14/14; the full preview Release solution build had 0 warnings/errors and full tests passed 522/522. On the child-only task branch, full tests passed 515/515.
+- NuGet security remediation aligned ten project references to patched .NET 10.0.16. All 13 solution projects pass vulnerability audit. The quality-gate security floor and its 51 positive/negative tests pass.
+- Chromium AX exposes the current item as a list item with visible static text; no distinct current-page property was exposed in the tested AX response. Native Windows High Contrast was tested on Windows 11 + Edge + production InteractiveServer: 17/17 assertions passed; the previous OS settings were restored. Spoken NVDA/Narrator/VoiceOver output remains untested.
+- #467 owns root nav/list/layout/scroll/focus; #511 owns item output/semantics. No v2.x, Dev or main changes.
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
