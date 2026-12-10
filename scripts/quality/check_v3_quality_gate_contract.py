@@ -1,4 +1,4 @@
-﻿"""Issue #425: every-PR v3 quality gate with non-interchangeable evidence."""
+"""Issue #425: every-PR v3 quality gate with non-interchangeable evidence."""
 from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET

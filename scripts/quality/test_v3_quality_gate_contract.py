@@ -1,4 +1,4 @@
-"""Explicit negative controls proving v3 quality policy fails closed."""
+﻿"""Explicit negative controls proving v3 quality policy fails closed."""
 from __future__ import annotations
 import unittest
 from pathlib import Path
