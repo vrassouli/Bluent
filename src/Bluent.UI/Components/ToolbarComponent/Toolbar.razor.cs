@@ -4,6 +4,8 @@ namespace Bluent.UI.Components;
 
 public partial class Toolbar
 {
+    private protected override string OverflowButtonAccessibleName => "More commands";
+
     public override IEnumerable<string> GetClasses()
     {
         yield return "bui-toolbar";

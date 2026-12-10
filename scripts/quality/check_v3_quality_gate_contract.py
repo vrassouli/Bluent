@@ -1,4 +1,4 @@
-﻿"""Issue #425: every-PR v3 quality gate with non-interchangeable evidence."""
+"""Issue #425: every-PR v3 quality gate with non-interchangeable evidence."""
 from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
@@ -210,7 +210,7 @@ def check_server_patch(project_xml:str)->None:
          "SSR package patch must use an explicit stable version")
     major,minor,patch=map(int,version.split("."))
     need((major,minor)==(10,0) and patch>=16,
-         "SSR WebAssembly.Server must be at least patched 10.0.16 (Dec 08 2026 security advisory)")
+         "SSR WebAssembly.Server must be at least patched 10.0.16 (Dec 8 2026 Microsoft.Extensions.Validation security advisory)")
 
 def check_devserver_patch(project_xml:str,project_label:str)->None:
     root=ET.fromstring(project_xml)
@@ -222,7 +222,7 @@ def check_devserver_patch(project_xml:str,project_label:str)->None:
          f"{project_label} DevServer patch must use an explicit stable version")
     major,minor,patch=map(int,version.split("."))
     need((major,minor)==(10,0) and patch>=16,
-         f"{project_label} WebAssembly.DevServer must be at least patched 10.0.16 (Dec 08 2026 security advisory)")
+         f"{project_label} WebAssembly.DevServer must be at least patched 10.0.16 (Dec 8 2026 Microsoft.Extensions.Validation security advisory)")
 
 def check_devserver_projects()->None:
     projects=sorted((*ROOT.glob("src/**/*.csproj"),*ROOT.glob("samples/**/*.csproj")))

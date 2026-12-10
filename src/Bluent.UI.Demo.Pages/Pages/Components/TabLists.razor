@@ -1,4 +1,4 @@
-@page "/components/tablists"
+﻿@page "/components/tablists"
 @namespace Bluent.UI.Demo.Pages.Components
 
 <div class="p-5 py-md-10 px-md-12">
@@ -52,7 +52,7 @@
 
         <h3>Disabled</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <TabList SelectedIndex="1">
+            <TabList aria-label="Disabled tab example" SelectedIndex="0">
                 <Tab Text="First Tab"></Tab>
                 <Tab Text="Second Tab" disabled></Tab>
                 <Tab Text="Third Tab"></Tab>
@@ -88,9 +88,10 @@
         </section>
 
         <h3>With Panels</h3>
+        <p>Use Tab/Shift+Tab to enter or leave the tab set. Arrow keys move focus; Enter or Space activates the focused tab.</p>
         <section class="p-7 rounded-5 shadow-3">
             <div class="d-flex flex-wrap">
-                <TabList Class="w-100 w-md-50" @bind-SelectedIndex="_selectedTabIndex">
+                <TabList Class="w-100 w-md-50" aria-label="Arrivals, departures and conditions" @bind-SelectedIndex="_selectedTabIndex">
                     <Tab Text="Arrivals" Icon="@FluentIcons.Airplane">
                         <table>
                             <tr>
@@ -163,7 +164,7 @@
                     </Tab>
                 </TabList>
 
-                <TabList Class="w-100 w-md-50" Orientation="Orientation.Vertical" @bind-SelectedIndex="_selectedTabIndex">
+                <TabList Class="w-100 w-md-50" Orientation="Orientation.Vertical" aria-label="Flight information" @bind-SelectedIndex="_selectedTabIndex">
                     <Tab Text="Arrivals" Icon="@FluentIcons.Airplane">
                         <table>
                             <tr>
@@ -393,13 +394,53 @@
             </TabList>
         </section>
         
+        <h3>Keyboard and Overflow</h3>
+        <p>Resize the browser or use the fixed-width specimen to inspect tabs that move into the shared overflow menu. Arrow keys move focus without changing the selected panel.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <TabList Class="w-100" Style="width: 320px; max-width: 100%;" aria-label="Workspace pages" data-testid="tablist-overflow" SelectedIndex="0">
+                <Tab Text="Overview">
+                    <p>Overview panel content.</p>
+                </Tab>
+                <Tab Text="Activity">
+                    <p>Activity panel content.</p>
+                </Tab>
+                <Tab Text="Reports and analytics">
+                    <p>Reports panel content.</p>
+                </Tab>
+                <Tab Text="Administration settings">
+                    <p>Administration panel content.</p>
+                </Tab>
+                <Tab Text="Unavailable destination" disabled>
+                    <p>This panel is disabled.</p>
+                </Tab>
+            </TabList>
+        </section>
+
+        <section class="p-7 rounded-5 shadow-3">
+            <TabList Class="w-100" Style="width: 700px; max-width: 100%;" aria-label="Keyboard behavior" SelectedIndex="0">
+                <Tab Text="Summary"><p>Summary panel.</p></Tab>
+                <Tab Text="Details"><p>Details panel.</p><button type="button" data-testid="tab-panel-action">Details action</button></Tab>
+                <Tab Text="History"><p>History panel.</p></Tab>
+            </TabList>
+        </section>
+
+        <section class="p-7 rounded-5 shadow-3" dir="rtl">
+            <TabList Class="w-100" aria-label="RTL workspace pages" SelectedIndex="0">
+                <Tab Text="نمای کلی"><p>محتوای نمای کلی</p></Tab>
+                <Tab Text="فعالیت‌ها"><p>محتوای فعالیت‌ها</p></Tab>
+                <Tab Text="گزارش‌ها"><p>محتوای گزارش‌ها</p></Tab>
+            </TabList>
+        </section>
+
         <h3>Urls</h3>
+        <p>These are route links, not panel tabs. Each anchor keeps native navigation and an accessible name from MenuLabel.</p>
         <section class="p-7 rounded-5 shadow-3">
             <TabList Orientation="Orientation.Vertical">
                 <Tab Icon="@FluentIcons.Icons" MenuLabel="Item 1" href="/components/tablists?tab1"></Tab>
                 <Tab Icon="@FluentIcons.Accessibility" MenuLabel="Item 2" href="/components/tablists?tab2"></Tab>
                 <Tab Icon="@FluentIcons.AnimalRabbit" MenuLabel="Item 3" href="/components/tablists?tab3"></Tab>
                 <Tab Icon="@FluentIcons.Beach" MenuLabel="Item 4" href="/components/tablists?tab4"></Tab>
+                <Tab Icon="@FluentIcons.Home" MenuLabel="Current page" href="/components/tablists"></Tab>
             </TabList>
         </section>
 

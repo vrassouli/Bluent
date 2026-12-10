@@ -21,9 +21,12 @@ public class Tab : OverflowItemComponentBase
     [CascadingParameter] public Popover? Popover { get; set; }
     
     private Guid _id = Guid.NewGuid();
+    private int _overflowItemIndex = -1;
 
     protected override void OnInitialized()
     {
+        _overflowItemIndex = RenderContext?.NextItemIndex() ?? -1;
+
         if (Overflow is not TabList tabList)
             throw new InvalidOperationException(
                 $"'{this.GetType().Name}' component should be nested inside a '{nameof(Components.TabList)}' component.");
@@ -47,6 +50,7 @@ public class Tab : OverflowItemComponentBase
         builder.OpenComponent<TabListTabItem>(++seq);
 
         builder.AddAttribute(++seq, nameof(TabListTabItem.Text), Text);
+        builder.AddAttribute(++seq, nameof(TabListTabItem.MenuLabel), MenuLabel);
         builder.AddAttribute(++seq, nameof(TabListTabItem.Icon), Icon);
         builder.AddAttribute(++seq, nameof(TabListTabItem.ChildContent), ChildContent);
         builder.AddAttribute(++seq, nameof(TabListTabItem.Actions), Actions);
@@ -73,10 +77,20 @@ public class Tab : OverflowItemComponentBase
         builder.AddAttribute(3, nameof(MenuItem.Icon), Icon);
         builder.AddAttribute(4, nameof(MenuItem.Data), Data);
         builder.AddAttribute(5, nameof(MenuItem.Href), Href);
-        builder.AddAttribute(6, nameof(MenuItem.OnClick), EventCallback.Factory.Create(this, () =>
+        builder.AddAttribute(6, nameof(MenuItem.OnClick), EventCallback.Factory.Create(this, async () =>
         {
-            (Overflow as TabList)?.SelectTab(this);
-            OnClick.InvokeAsync();
+            if (Overflow is TabList tabList)
+            {
+                if (string.IsNullOrEmpty(Href) && _overflowItemIndex >= 0)
+                    tabList.SelectTab(_overflowItemIndex);
+
+                // MenuItem already requests its normal close. The TabList host
+                // owns the shared Overflow Popover; explicitly finish through
+                // that same instance so pointer selection also restores focus.
+                await tabList.CloseOverflowAsync(restoreFocus: string.IsNullOrEmpty(Href));
+            }
+
+            await OnClick.InvokeAsync();
         }));
 
         builder.CloseComponent();
