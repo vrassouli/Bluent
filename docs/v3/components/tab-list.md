@@ -14,7 +14,7 @@
 | Styles | `src/Bluent.UI/Styles/Components/_tab-list.scss`, `_overflow.scss` |
 | JS module | `src/Bluent.UI.Scripts/src/TabList/TabListKeyboard.ts`, shared `Overflow.ts` |
 | Showcase | `/components/tablists`, `src/Bluent.UI.Demo.Pages/Pages/Components/TabLists.razor` |
-| Design maturity | Penpot engineering proposal; not maintainer-approved yet |
+| Design maturity | AI-reviewed design decision: approved with documented Fluent 2 / WAI-ARIA adaptations (2026-12-10); not a human designer signature |
 
 ## Design provenance and decision boundary
 
@@ -27,7 +27,7 @@ Page `de793d21-d0c9-803a-8008-d6b84869ec73` contains these editable boards:
 - Dark / RTL / vertical: `a447c3e1-4964-807c-8009-1205591dbf13`
 - Responsive / overflow / Href: `a447c3e1-4964-807c-8009-12055a5e2234`
 
-Saved Penpot version: **TabList #465 · implementation-aligned design proposal · 2026-12-09 · DRAFT NOT APPROVED** (file revision 1123). These boards are source-backed engineering proposals; they are not product-owner sign-off, human designer approval, pixel-diff evidence or accessibility certification. Visual and interaction parity must be reviewed separately before the PR enters Review.
+Saved Penpot version: **TabList #465 · implementation-aligned design proposal · 2026-12-09 · DRAFT NOT APPROVED** (file revision 1123). These editable boards were reviewed against Fluent 2 TabList guidance and the WAI-ARIA Tabs/Menu Button patterns. The delegated AI decision is **AI REVIEWED · APPROVED WITH ADAPTATIONS** (see [the design review record](../design/TABLIST-FLUENT-2-DESIGN-REVIEW.md)). The saved Penpot revision 1123 predates this decision and still carries its historical `DRAFT NOT APPROVED` title; it must not be mistaken for an independent human designer signature. This AI review does not certify pixel-diff parity or spoken assistive-technology behavior.
 
 ## Source-backed public API
 

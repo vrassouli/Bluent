@@ -41,6 +41,8 @@ public partial class TabList : IAsyncDisposable
 
     private protected override bool WrapItemsInContainer => true;
 
+    private protected override string OverflowButtonAccessibleName => "More tabs";
+
     internal bool IsPanelMode => _tabItems.Count > 0 && _tabItems.All(tab => !tab.IsLink);
 
     private protected override IReadOnlyDictionary<string, object>? GetItemsContainerAttributes()

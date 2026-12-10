@@ -18,6 +18,9 @@ public abstract partial class Overflow
 
     private protected virtual bool WrapItemsInContainer => false;
 
+    /// <summary>Contextual accessible name for the shared overflow menu trigger.</summary>
+    private protected virtual string OverflowButtonAccessibleName => "More items";
+
     private protected virtual IReadOnlyDictionary<string, object>? GetItemsContainerAttributes() => null;
 
     protected IEnumerable<string> GetOverflowClasses()

@@ -78,19 +78,39 @@ async function focus(selector) {
 async function click(selector) {
   const point = await evaluate(`(() => { const e=document.querySelector(${JSON.stringify(selector)}); if(!e) return null; e.scrollIntoView({block:'center',inline:'center'}); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2,disabled:!!e.disabled,tag:e.tagName,text:e.textContent.trim()}; })()`);
   if (!point || point.disabled) return point;
-  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
-  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: point.x, y: point.y, button: 'left', clickCount: 1 });
-  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: point.x, y: point.y, button: 'left', clickCount: 1 });
+  try {
+    await send('Input.dispatchMouseEvent', { type:'mouseMoved', x:point.x, y:point.y });
+    await send('Input.dispatchMouseEvent', { type:'mousePressed', x:point.x, y:point.y, button:'left', clickCount:1 });
+    await send('Input.dispatchMouseEvent', { type:'mouseReleased', x:point.x, y:point.y, button:'left', clickCount:1 });
+    point.dispatchMode = 'CDP pointer';
+  } catch (error) {
+    // Some local Chrome sessions stop acknowledging Input.dispatchMouseEvent
+    // after a long keyboard/focus sequence, while Runtime.evaluate remains
+    // responsive. Preserve a deterministic DOM click fallback and record it;
+    // hosted CI must still exercise the native CDP pointer path.
+    const fallback = await evaluate(`(() => { const e=document.querySelector(${JSON.stringify(selector)}); if(!e || e.disabled) return false; e.click(); return true; })()`);
+    if (!fallback) throw error;
+    point.dispatchMode = 'HTMLElement.click fallback';
+    point.pointerDispatchError = String(error);
+  }
   await delay(450);
   return point;
 }
 async function clickByText(selector, text) {
   const point = await evaluate(`(() => { const e=[...document.querySelectorAll(${JSON.stringify(selector)})].find(item => item.textContent.trim() === ${JSON.stringify(text)}); if(!e) return null; e.scrollIntoView({block:'center',inline:'center'}); const r=e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2,visible:e.getClientRects().length>0,role:e.getAttribute('role'),text:e.textContent.trim()}; })()`);
   if (!point || !point.visible) return point;
-  await send('Input.dispatchMouseEvent', { type:'mouseMoved', x:point.x, y:point.y });
-  await send('Input.dispatchMouseEvent', { type:'mousePressed', x:point.x, y:point.y, button:'left', clickCount:1 });
-  await send('Input.dispatchMouseEvent', { type:'mouseReleased', x:point.x, y:point.y, button:'left', clickCount:1 });
-  await delay(500);
+  try {
+    await send('Input.dispatchMouseEvent', { type:'mouseMoved', x:point.x, y:point.y });
+    await send('Input.dispatchMouseEvent', { type:'mousePressed', x:point.x, y:point.y, button:'left', clickCount:1 });
+    await send('Input.dispatchMouseEvent', { type:'mouseReleased', x:point.x, y:point.y, button:'left', clickCount:1 });
+    point.dispatchMode = 'CDP pointer';
+  } catch (error) {
+    const fallback = await evaluate(`(() => { const e=[...document.querySelectorAll(${JSON.stringify(selector)})].find(item => item.textContent.trim() === ${JSON.stringify(text)}); if(!e || !e.isConnected) return false; e.click(); return true; })()`);
+    if (!fallback) throw error;
+    point.dispatchMode = 'HTMLElement.click fallback';
+    point.pointerDispatchError = String(error);
+  }
+  await delay(450);
   return point;
 }
 async function screenshot(name) {
@@ -163,7 +183,15 @@ try {
       wrapperRole:wrapper?.getAttribute('role'), wrapperName:wrapper?.getAttribute('aria-label'),
       panelTabs:[...(wrapper?.querySelectorAll('[role=tab]')||[])].map(e=>({id:e.id,text:e.textContent.trim(),selected:e.getAttribute('aria-selected'),tabIndex:e.tabIndex,disabled:e.disabled,controls:e.getAttribute('aria-controls'),visible:e.getClientRects().length>0})),
       panels:[...(root?.querySelectorAll('[role=tabpanel]')||[])].map(e=>({id:e.id,selected:!e.hidden,label:e.getAttribute('aria-labelledby'),tabIndex:e.tabIndex,visible:e.getClientRects().length>0})),
-      overflow:{found:!!overflow,root:overflow?.outerHTML.slice(0,400)},
+      overflow:{
+        found:!!overflow,root:overflow?.outerHTML.slice(0,400),
+        triggerHtml:overflow?.querySelector('.overflow-button')?.outerHTML,
+        triggerLabel:overflow?.querySelector('.overflow-button')?.getAttribute('aria-label'),
+        triggerHasPopup:overflow?.querySelector('.overflow-button')?.getAttribute('aria-haspopup'),
+        triggerExpanded:overflow?.querySelector('.overflow-button')?.getAttribute('aria-expanded'),
+        triggerControls:overflow?.querySelector('.overflow-button')?.getAttribute('aria-controls'),
+        controlledSurfaceExists:!!document.getElementById(overflow?.querySelector('.overflow-button')?.getAttribute('aria-controls') || '')
+      },
       href:{found:!!hrefList,anchors:[...(hrefList?.querySelectorAll('a[href]')||[])].map(e=>({href:e.getAttribute('href'),label:e.getAttribute('aria-label') || e.textContent.trim(),visibleText:e.textContent.trim(),current:e.getAttribute('aria-current'),role:e.getAttribute('role')}))}
     };
   })()`);
@@ -231,19 +259,24 @@ try {
     check('RTL ArrowLeft moves to the next visual tab', rtlNext === rtl.tabs[1].text, { expected:rtl.tabs[1].text, actual:rtlNext });
   }
 
-  const overflow = await evaluate(`(() => {const host=document.querySelector('[data-testid="tablist-overflow"]'); const wrapper=host?.querySelector('.overflow-items');const tabs=[...(wrapper?.querySelectorAll('[role=tab]')||[])];const button=host?.querySelector('.overflow-button');return {found:!!host,width:host?.getBoundingClientRect().width,wrapperWidth:wrapper?.getBoundingClientRect().width,triggerDisplay:button&&getComputedStyle(button).display,triggerRect:button&&(()=>{const r=button.getBoundingClientRect();return {w:r.width,h:r.height,x:r.x,y:r.y}})(),tabs:tabs.map(e=>({id:e.id,text:e.textContent.trim(),selected:e.getAttribute('aria-selected'),tabIndex:e.tabIndex,overflowing:e.classList.contains('overflowing'),display:getComputedStyle(e).display,visible:e.getClientRects().length>0})),overflowItems:tabs.filter(e=>e.classList.contains('overflowing')).map(e=>e.textContent.trim()),menuItems:[...(host?.querySelectorAll('.overflow-menu .bui-menu-item')||[])].map(e=>({text:e.textContent.trim(),display:getComputedStyle(e).display}))};})()`);
+  const overflow = await evaluate(`(() => {const host=document.querySelector('[data-testid="tablist-overflow"]'); const wrapper=host?.querySelector('.overflow-items');const tabs=[...(wrapper?.querySelectorAll('[role=tab]')||[])];const button=host?.querySelector('.overflow-button');return {found:!!host,width:host?.getBoundingClientRect().width,wrapperWidth:wrapper?.getBoundingClientRect().width,triggerDisplay:button&&getComputedStyle(button).display,triggerRect:button&&(()=>{const r=button.getBoundingClientRect();return {w:r.width,h:r.height,x:r.x,y:r.y}})(),triggerId:button?.id,triggerHtml:button?.outerHTML,triggerLabel:button?.getAttribute('aria-label'),triggerHasPopup:button?.getAttribute('aria-haspopup'),triggerExpanded:button?.getAttribute('aria-expanded'),triggerControls:button?.getAttribute('aria-controls'),controlsTargetIdValid:!button?.hasAttribute('aria-controls')||button.getAttribute('aria-controls')===(button.id+'_surface'),tabs:tabs.map(e=>({id:e.id,text:e.textContent.trim(),selected:e.getAttribute('aria-selected'),tabIndex:e.tabIndex,overflowing:e.classList.contains('overflowing'),display:getComputedStyle(e).display,visible:e.getClientRects().length>0})),overflowItems:tabs.filter(e=>e.classList.contains('overflowing')).map(e=>e.textContent.trim()),menuItems:[...(host?.querySelectorAll('.overflow-menu .bui-menu-item')||[])].map(e=>({text:e.textContent.trim(),display:getComputedStyle(e).display}))};})()`);
   check('320px TabList moves excess tabs into overflow and shows trigger', overflow.found && overflow.overflowItems.length >= 1 && overflow.triggerDisplay !== 'none', overflow);
+  check('Overflow trigger is a named menu button with a valid optional controls IDREF', overflow.triggerLabel === 'More tabs' && overflow.triggerHasPopup === 'menu' && overflow.triggerExpanded === 'false' && overflow.controlsTargetIdValid, overflow);
   const visibleTabs = overflow.tabs.filter(tab => tab.visible && !tab.overflowing && !tab.disabled);
   check('Overflow leaves a visible tab navigation entry point', visibleTabs.some(tab => tab.tabIndex === 0), { visibleTabs, overflow });
   const triggerClick = await click('[data-testid="tablist-overflow"] .overflow-button');
-  const opened = await evaluate(`(() => {const host=document.querySelector('[data-testid="tablist-overflow"]');const menu=host?.querySelector('.overflow-menu');return {active:document.activeElement?.outerHTML?.slice(0,220),menu:menu?.outerHTML.slice(0,1400),surfaces:[...document.querySelectorAll('.bui-popover-surface.show')].map(e=>e.outerHTML.slice(0,600))};})()`);
+  const opened = await evaluate(`(() => {const host=document.querySelector('[data-testid="tablist-overflow"]');const menu=host?.querySelector('.overflow-menu');const trigger=host?.querySelector('.overflow-button');const controls=trigger?.getAttribute('aria-controls');return {active:document.activeElement?.outerHTML?.slice(0,220),menu:menu?.outerHTML.slice(0,1400),triggerState:{id:trigger?.id,label:trigger?.getAttribute('aria-label'),hasPopup:trigger?.getAttribute('aria-haspopup'),expanded:trigger?.getAttribute('aria-expanded'),controls,controlsTargetExists:!!controls&&!!document.getElementById(controls),controlsTargetIdValid:!controls||controls===(trigger.id+'_surface')},surfaces:[...document.querySelectorAll('.bui-popover-surface.show')].map(e=>e.outerHTML.slice(0,600))};})()`);
+  const expandedAfterOpen = await evaluate("document.querySelector('[data-testid=\"tablist-overflow\"] .overflow-button')?.getAttribute('aria-expanded')");
   check('Overflow trigger opens the shared Popover/MenuList surface', !!triggerClick && (opened.menu?.includes('menuitem') || opened.surfaces.length > 0), {triggerClick,opened});
+  check('Overflow menu opening updates aria-expanded to true', expandedAfterOpen === 'true', {expandedAfterOpen,opened});
+  check('Open menu disclosure IDREF resolves to its live Popover surface when present', opened.triggerState?.controlsTargetIdValid && (!opened.triggerState.controls || opened.triggerState.controlsTargetExists), opened.triggerState);
   await poll(() => evaluate("document.querySelector('.bui-popover-surface.show .overflow-menu [role=menuitem]') !== null"), 5000, 'Overflow menu items did not become visible');
   const overflowSelection = await clickByText('.bui-popover-surface.show .overflow-menu [role=\"menuitem\"]', 'Administration settings');
   await delay(900);
-  const afterOverflowSelection = await evaluate(`(() => { const host=document.querySelector('[data-testid="tablist-overflow"]'); const tabs=[...(host?.querySelectorAll('.overflow-items [role=tab]')||[])]; const selected=tabs.find(e=>e.getAttribute('aria-selected')==='true'); const panel=selected?.getAttribute('aria-controls') ? document.getElementById(selected.getAttribute('aria-controls')) : null; return {selectedText:selected?.textContent.trim(),selectedVisible:selected?.getClientRects().length>0,tabIndex:selected?.tabIndex,panelFound:!!panel,panelHidden:panel?.hidden,visiblePanels:[...(host?.querySelectorAll('[role=tabpanel]')||[])].filter(e=>!e.hidden).length,openSurfaces:[...document.querySelectorAll('.bui-popover-surface.show')].filter(e=>e.querySelector('.overflow-menu')).length,activeClass:document.activeElement?.className,activeText:document.activeElement?.textContent?.trim()}; })()`);
+  const afterOverflowSelection = await evaluate(`(() => { const host=document.querySelector('[data-testid="tablist-overflow"]'); const tabs=[...(host?.querySelectorAll('.overflow-items [role=tab]')||[])]; const selected=tabs.find(e=>e.getAttribute('aria-selected')==='true'); const panel=selected?.getAttribute('aria-controls') ? document.getElementById(selected.getAttribute('aria-controls')) : null; const trigger=host?.querySelector('.overflow-button');return {selectedText:selected?.textContent.trim(),selectedVisible:selected?.getClientRects().length>0,tabIndex:selected?.tabIndex,panelFound:!!panel,panelHidden:panel?.hidden,visiblePanels:[...(host?.querySelectorAll('[role=tabpanel]')||[])].filter(e=>!e.hidden).length,openSurfaces:[...document.querySelectorAll('.bui-popover-surface.show')].filter(e=>e.querySelector('.overflow-menu')).length,triggerExpanded:trigger?.getAttribute('aria-expanded'),triggerControls:trigger?.getAttribute('aria-controls'),activeClass:document.activeElement?.className,activeText:document.activeElement?.textContent?.trim()}; })()`);
   check('Selecting an overflow MenuItem selects and reveals its original panel', !!overflowSelection && afterOverflowSelection.selectedText === 'Administration settings' && afterOverflowSelection.panelFound && afterOverflowSelection.panelHidden === false && afterOverflowSelection.visiblePanels === 1, {overflowSelection,afterOverflowSelection});
   check('Selecting an overflow MenuItem dismisses its Popover and restores focus to the trigger', afterOverflowSelection.openSurfaces === 0 && String(afterOverflowSelection.activeClass).includes('overflow-button'), afterOverflowSelection);
+  check('Overflow menu dismissal updates aria-expanded to false', afterOverflowSelection.triggerExpanded === 'false', afterOverflowSelection);
   await screenshot('overflow-selection');
   await screenshot('desktop');
   await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-color-scheme',value:'dark'}]});

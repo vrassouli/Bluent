@@ -22,12 +22,18 @@
             </CascadingValue>
         </CascadingValue>
     }
-    <Popover @ref="_overflowPopover" Placement="@(Orientation == Orientation.Horizontal ? Placement.BottomEnd : Placement.RightStart)" KeepSurface>
+    <Popover @ref="_overflowPopover" Placement="@(Orientation == Orientation.Horizontal ? Placement.BottomEnd : Placement.RightStart)"
+             KeepSurface
+             AccessibleTriggerState="true">
         <Trigger>
-            <Button Icon="@FluentIcons.MoreHorizontal"
-                    ShowDropdownIndicator="false"
-                    Appearance="ButtonAppearance.Transparent"
-                    Class="overflow-button align-self-center" />
+            <CascadingValue Name="BluentButtonManagedMenuTrigger" Value="true" IsFixed="true">
+                <Button Icon="@FluentIcons.MoreHorizontal"
+                        ShowDropdownIndicator="false"
+                        Appearance="ButtonAppearance.Transparent"
+                        Tooltip="@OverflowButtonAccessibleName"
+                        aria-label="@OverflowButtonAccessibleName"
+                        Class="overflow-button align-self-center" />
+            </CascadingValue>
         </Trigger>
         <Surface>
             <MenuList Class="overflow-menu">

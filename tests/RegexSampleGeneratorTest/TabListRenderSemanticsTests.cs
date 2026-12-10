@@ -63,6 +63,20 @@ public sealed class TabListRenderSemanticsTests
     }
 
     [Test]
+    public async Task OverflowTriggerHasAnAccessibleMenuButtonNameAndPopupRelationship()
+    {
+        var markup = await RenderTabListAsync(PanelTabs());
+        var trigger = Regex.Matches(markup, "<button[^>]*class=\"[^\"]*overflow-button[^\"]*\"[^>]*>")
+            .Select(match => match.Value).Single();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(trigger, Does.Contain("aria-label=\"More tabs\""));
+            Assert.That(trigger, Does.Contain("aria-haspopup=\"menu\""));
+        });
+    }
+
+    [Test]
     public async Task DeferredPanelKeepsItsTabPanelRelationshipBeforeContentIsLoaded()
     {
         var content = (RenderFragment)(builder =>
@@ -124,7 +138,10 @@ public sealed class TabListRenderSemanticsTests
             Assert.That(markup, Does.Not.Contain("role=\"tab\""));
             Assert.That(markup, Does.Not.Contain("role=\"tabpanel\""));
             Assert.That(markup, Does.Not.Contain("aria-selected="));
-            Assert.That(markup, Does.Not.Contain("aria-controls="));
+            var routeAnchors = Regex.Matches(markup, "<a[^>]*>")
+                .Select(match => match.Value).ToArray();
+            Assert.That(routeAnchors, Is.Not.Empty);
+            Assert.That(routeAnchors.All(anchor => !anchor.Contains("aria-controls=")), Is.True);
         });
     }
 

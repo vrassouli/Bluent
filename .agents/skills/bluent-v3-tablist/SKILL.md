@@ -1,6 +1,6 @@
 # Bluent v3 TabList — #465 task handoff (unreleased)
 
-> **Task-branch only.** Work belongs to `v3/issue-465-tablist` and PRs target `bluent-v3`. The existing 2.x consumer reference remains authoritative for released users. The Penpot pages are a proposal until the maintainer records design acceptance.
+> **Task-branch only.** Work belongs to `v3/issue-465-tablist` and PRs target `bluent-v3`. The existing 2.x consumer reference remains authoritative for released users. The design decision is AI reviewed and approved with documented Fluent 2 / WAI-ARIA adaptations; this is not a human designer signature or pixel-diff certification.
 
 ## Source of truth
 
@@ -26,7 +26,8 @@
 - Href is route navigation: preserve native anchors and aria-current. If Text is empty, MenuLabel supplies aria-label unless the consumer already supplies aria-label; keep MenuLabel as the overflow title and do not render it as visible text in the primary strip. A Href list is not a panel tablist. Do not mix Href navigation and panel tabs in the same list.
 - Keyboard activation is manual: arrows/Home/End move focus only; Enter/Space and pointer clicks select. Do not eagerly activate while DeferredLoading content is pending.
 - Horizontal ArrowLeft/Right follows visual order and reverses for RTL; vertical uses Up/Down; Home/End wrap navigation semantics skip disabled and overflow-hidden tabs.
-- Overflow Popover/MenuList owns popup, close, dismissal and focus return. Overflow MenuItem representations are menu items, never a second `role=tab`.
+- The Overflow trigger is a named menu button (`aria-haspopup="menu"`, Popover-managed `aria-expanded`, contextual Tooltip/`aria-label`: `More tabs`). Shared Button must receive the `BluentButtonManagedMenuTrigger` cascade so the click is delegated to the owning Popover. The trigger remains outside `role=tablist` and is not a `role=tab`; although Fluent 2 recommends a tab-like custom overflow trigger, Bluent deliberately keeps the WAI-ARIA menu-button pattern for its detached Popover/MenuList composition. See [the decision record](../../../docs/v3/design/TABLIST-FLUENT-2-DESIGN-REVIEW.md).
+- Overflow Popover/MenuList owns popup, close, dismissal and focus return. Overflow MenuItem representations are menu items, never a second `role=tab`. `aria-controls` is optional; when emitted, its IDREF must resolve to the actual live Popover surface.
 - JS listeners are scoped to the TabList host and disposed. Do not add document-global listeners or a competing popup/focus engine.
 - Do not infer native Windows Contrast Themes or spoken screen-reader acceptance from Chromium AX or browser forced-colors emulation.
 
@@ -45,7 +46,11 @@ python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py
 ```
 
-The current local Chrome/WebAssembly probe is **31/31 assertions passed**, including interactive-panel Tab entry, Home/End, Space, Shift+Tab re-entry, dark color-scheme and browser-emulated forced-colors focus visibility. The host and evidence scope are documented in `docs/v3/quality/evidence/issue-465/README.md`. A successful HtmlRenderer test or Release build does not prove production InteractiveServer, Edge, design parity, native OS contrast or spoken AT. Record those evidence classes separately.
+The pre-review baseline local Chrome/WebAssembly probe is **31/31 assertions passed**, including interactive-panel Tab entry, Home/End, Space, Shift+Tab re-entry, dark color-scheme and browser-emulated forced-colors focus visibility. The host and evidence scope are documented in `docs/v3/quality/evidence/issue-465/README.md`. A successful HtmlRenderer test or Release build does not prove production InteractiveServer, Edge, design parity, native OS contrast or spoken AT. Record those evidence classes separately.
+
+## Fluent 2 design decision — 2026-12-10
+
+**AI REVIEWED · APPROVED WITH ADAPTATIONS.** Visual direction follows Fluent 2 Transparent/Subtle appearances, selected underline, separate visible focus ring, concise labels, horizontal-first/no-wrap layout, vertical option, RTL logical order, Light/Dark and responsive behavior. Overflow keeps the real menu-button/MenuList composition: do not copy the Fluent sample's tab-like overflow trigger into Bluent, because this trigger owns a menu surface rather than a panel. When many tabs would be hidden at phone width, guide consumers toward Dropdown/Accordion composition. See [the full decision record](../../../docs/v3/design/TABLIST-FLUENT-2-DESIGN-REVIEW.md). This is an agent-authored design review, not a human designer or spoken-AT sign-off.
 
 ## Release isolation
 
