@@ -1,3 +1,12 @@
+## 2026-12-10 TabList #465 — CI fixes and current-source local browser evidence
+
+- Project #5 Status remains **In progress**. Task branch `v3/issue-465-tablist` and Draft PR [#615](https://github.com/vrassouli/Bluent/pull/615) target `bluent-v3`; do not merge or publish. Source/evidence commit: `f257262aad3e35565c98b682eeae06d2324ef0dc`.
+- The completed CI run on previous head `299e7cb5` exposed a transitive .NET security floor miss (`NU1903` on `Microsoft.Extensions.Validation` 10.0.15), a generic menu-selector bug in the Menu Runtime probe, and a real pointer-input regression at the TabList Overflow trigger. Updated direct .NET 10 patch references to 10.0.16 and raised the source quality contract floor; NuGet vulnerability audit now reports no vulnerable packages.
+- The pointer regression was fixed by omitting the inherited `Tooltip` on the icon-only Overflow menu trigger. Tooltip and the menu Popover independently registered on the same trigger; the real Chrome/InteractiveServer consumer A/B changed from a CDP `mousePressed` timeout to **24/24 passed** after removing only Tooltip. The contextual `aria-label` (`More tabs`), `aria-haspopup="menu"`, managed `aria-expanded`, and shared Popover/MenuList behavior remain. No public API was added.
+- Current local Chrome evidence: TabList WASM **35/35**; Menu Runtime WASM and production InteractiveServer **40/40 each**; MenuList consumer WASM and production InteractiveServer **24/24 each**. Focused TabList renderer tests **7/7**; all 515 solution tests and Release build (0 warnings / 0 errors) pass; 51 quality-contract Python tests pass; docs and Skills contracts, Markdown links and NuGet vulnerability audit pass. Full source evidence is linked from `docs/v3/quality/evidence/issue-465/README.md`.
+- Exact-head hosted CI has **not yet been rerun** on the new commits. Keep PR #615 Draft and issue #465 In Progress until current-head CI and the remaining acceptance gates complete. Native Windows High Contrast evidence is from an earlier code-bearing head; spoken Narrator/NVDA/VoiceOver acceptance and pixel-diff approval are not claimed. Penpot revision 1123 remains `DRAFT NOT APPROVED` and was not updated by this work.
+- No changes to stable `Dev`, `main`, v2.x packages, releases or deployments.
+
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.

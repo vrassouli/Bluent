@@ -1,4 +1,4 @@
-# TabList #465 — delegated Fluent 2 design review
+﻿# TabList #465 — delegated Fluent 2 design review
 
 **Decision:** `AI REVIEWED · APPROVED WITH ADAPTATIONS`
 
@@ -43,10 +43,10 @@ The deciding factor is the actual composition and ownership in Bluent:
 The decision is therefore:
 
 1. Keep the visible panel items as `role="tab"` children of the `role="tablist"` with their reciprocal tab/panel ID references.
-2. Keep the Overflow trigger as a native menu button outside the tablist. Give it a contextual accessible name and tooltip (`More tabs` for TabList; `More commands` for Toolbar), `aria-haspopup="menu"`, and Popover-managed `aria-expanded`.
+2. Keep the Overflow trigger as a native menu button outside the tablist. Give it a contextual accessible name (`More tabs` for TabList; `More commands` for Toolbar), `aria-haspopup="menu"`, and Popover-managed `aria-expanded`. Do not register a separate Tooltip Popover on this same trigger.
 3. Button uses Bluent's existing `BluentButtonManagedMenuTrigger` cascade so its click callback delegates to the parent Popover. Popover remains the owner of the disclosure state and dismissal/focus-return lifecycle.
 4. Keep popup `role="menu"` and items `role="menuitem"`. Do not put `role="tab"` on the current sibling trigger or detached MenuItems.
-5. The three-dot glyph is decorative; the button carries the accessible name and tooltip. When `aria-controls` is emitted, its value must resolve to the actual Popover surface; it remains optional where the lifecycle does not expose the live target.
+5. The three-dot glyph is decorative; the button carries the accessible name. A separate Tooltip is intentionally omitted: Bluent’s Tooltip service registers an independent Popover on the same trigger already owned by the menu Popover. The two registrations competed during pointer activation. An A/B rerun of the real Chrome/InteractiveServer consumer probe changed from a CDP `mousePressed` timeout to 24/24 passing after removing only the Tooltip parameter; the `aria-label` remains. When `aria-controls` is emitted, its value must resolve to the actual Popover surface; it remains optional where the lifecycle does not expose the live target.
 6. Selecting an overflow `MenuItem` selects the original panel, closes the Popover and restores focus through the shared Popover implementation.
 
 A future Fluent-exact implementation that moves the overflow trigger into the tablist as a tab would be a different component/DOM design: it would need a defined selection/panel model, roving tabindex integration, popup keyboard behavior and real screen-reader validation. It must not be introduced by adding a lone `role="tab"` attribute to the current sibling button.
@@ -61,7 +61,7 @@ No public TabList or Tab parameters are added. The shared Overflow customization
 
 - Existing Penpot file: **Bluent v3 Design System**, page 44, four editable boards listed in `docs/v3/components/tab-list.md`.
 - Saved Penpot revision 1123 predates this decision and is still titled `DRAFT NOT APPROVED`; the revision title itself must not be presented as a design sign-off. This record captures the agent-authored decision under the maintainer's delegation.
-- Native Windows 11 High Contrast Edge run previously passed 33/33 on code-bearing head `705c093f`. The later Overflow accessible-name/disclosure delta is semantic-only; current-source verification and exact-head CI must still be rerun before the PR is considered ready for merge.
+- Latest local source evidence is recorded in `docs/v3/quality/evidence/issue-465/README.md`: TabList Chrome/WASM 35/35, Menu Runtime Chrome Server and WASM 40/40 each, and MenuList consumer Chrome Server and WASM 24/24 each. These runs include the corrected no-Tooltip Overflow trigger. Hosted exact-head CI and native Windows/AT gates remain separate.
 - Spoken Narrator/NVDA/VoiceOver acceptance and screenshot pixel-diff parity are separate and are not inferred from this review.
 
 ## References

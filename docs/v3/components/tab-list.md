@@ -64,7 +64,7 @@ A Tab with `Href` is route navigation, not a panel tab. Its visible element rema
 
 ### Overflow ownership
 
-The shared `Overflow` infrastructure still owns measurement, trigger, Popover surface, MenuList, dismissal and focus return. The TabList-only `.overflow-items` wrapper is an opt-in measurement container; other Overflow-based components retain their existing DOM shape. A visible tab that moves into the overflow menu is represented by `MenuItem` semantics, not a second `role="tab"`. Selecting an overflow item delegates close/focus behavior to the existing shared Popover implementation. No second popup or focus-restoration engine is introduced.
+The shared `Overflow` infrastructure still owns measurement, trigger, Popover surface, MenuList, dismissal and focus return. Its icon-only trigger uses a contextual `aria-label` (`More tabs` for TabList), `aria-haspopup="menu"` and Popover-managed `aria-expanded`; Tooltip is intentionally omitted on this same trigger because Tooltip registers a competing Popover. The TabList-only `.overflow-items` wrapper is an opt-in measurement container; other Overflow-based components retain their existing DOM shape. A visible tab that moves into the overflow menu is represented by `MenuItem` semantics, not a second `role="tab"`. Selecting an overflow item delegates close/focus behavior to the existing shared Popover implementation. No second popup or focus-restoration engine is introduced.
 
 ## Fluent 2 mapping and deliberate Bluent behavior
 
@@ -80,9 +80,9 @@ References: [Fluent 2](https://fluent2.microsoft.design/), [WAI-ARIA APG Tabs pa
 | Renderer semantics | `TabListRenderSemanticsTests.cs` covers panel roles/IDREFs, roving tabIndex, orientation, deferred panels, disabled items, native Href anchors and icon-only `MenuLabel` accessible naming | HtmlRenderer does not execute browser keyboard listeners or layout. |
 | Library build | Release build passed with warnings-as-errors | Build success is not browser acceptance. |
 | JS bundle / Sass | Webpack ESM + global bundles and component Sass compiled | Browser probe separately exercises resize/overflow geometry and focus. |
-| Real browser | Chrome / actual Blazor WebAssembly page: **31/31 assertions passed**, report and desktop/overflow-selection/dark/forced-colors/320px PNG captures in [`quality/evidence/issue-465/`](../quality/evidence/issue-465/README.md) | This is a local Debug host using root base path. Dark and forced-colors are browser emulation, not OS-level checks; it does not certify Edge, production-published InteractiveServer, native OS contrast or spoken AT. |
+| Real browser | Chrome / actual Blazor WebAssembly page: **35/35 assertions passed**. Shared Menu Runtime: Chrome Server and WASM **40/40 each**; MenuList consumer: Chrome Server and WASM **24/24 each**. Reports and PNG captures are in [`quality/evidence/issue-465/`](../quality/evidence/issue-465/README.md). | The TabList-specific probe is a local Debug WASM host using root base path. Shared Server probes are regression evidence, not full TabList Server acceptance. Dark/forced-colors are browser emulation, not OS-level checks; Edge TabList and spoken AT are not certified. |
 | Native OS / spoken AT | Not yet run | Browser AX and forced-colors emulation are not Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver evidence. |
-| Design acceptance | Penpot proposals saved and visually inspected | Maintainer design decision remains open. |
+| Design acceptance | Delegated AI design/API review is recorded as **AI REVIEWED · APPROVED WITH ADAPTATIONS** in the design decision record. | Penpot revision 1123 remains `DRAFT NOT APPROVED` and was not updated in this run; this is not an independent human designer signature or pixel-diff acceptance. |
 
 ## Migration and compatibility
 

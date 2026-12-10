@@ -1,14 +1,13 @@
-# TabList #465 — Chrome / WebAssembly evidence
+# TabList #465 — current local browser evidence
 
 - Branch: `v3/issue-465-tablist`
-- Probe: [`scripts/quality/probe_v3_tablist.mjs`](../../../../../scripts/quality/probe_v3_tablist.mjs)
+- Source commit: `f257262aad3e35565c98b682eeae06d2324ef0dc` (component and browser-evidence commit; documentation follows in a later commit)
 - Browser: Chrome headless via DevTools Protocol on MacBook3
-- Hosting: local Blazor WebAssembly Debug host using the root base path (published Release host uses `/Bluent/`; this probe does not alter production base-path configuration)
-- Route: `/components/tablists`
-- Captured: 2026-12-09T21:18:10.083Z (branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132`; rerun after synchronizing latest `bluent-v3`)
-- Result: **31/31 assertions passed; 0 failed**
+- TabList host: local Blazor WebAssembly Debug host using the root base path; route `/components/tablists`
+- TabList captured: `2026-12-10T10:07:28.668Z`
+- Result: **35/35 assertions passed; 0 failed**
 
-## Assertions
+## TabList assertions
 
 - PASS — Panel composition exposes tablist and an accessible name
 - PASS — Panel tabs expose reciprocal tab/panel relationships
@@ -31,10 +30,14 @@
 - PASS — RTL TabList reports RTL direction and tab semantics
 - PASS — RTL ArrowLeft moves to the next visual tab
 - PASS — 320px TabList moves excess tabs into overflow and shows trigger
+- PASS — Overflow trigger is a named menu button with a valid optional controls IDREF
 - PASS — Overflow leaves a visible tab navigation entry point
 - PASS — Overflow trigger opens the shared Popover/MenuList surface
+- PASS — Overflow menu opening updates aria-expanded to true
+- PASS — Open menu disclosure IDREF resolves to its live Popover surface when present
 - PASS — Selecting an overflow MenuItem selects and reveals its original panel
 - PASS — Selecting an overflow MenuItem dismisses its Popover and restores focus to the trigger
+- PASS — Overflow menu dismissal updates aria-expanded to false
 - PASS — Browser dark color-scheme emulation is active
 - PASS — Browser forced-colors emulation is active
 - PASS — Native Tab navigation exposes a visible tab focus ring in forced-colors emulation
@@ -42,9 +45,22 @@
 - PASS — 320px TabList still exposes overflow trigger and hidden tabs
 - PASS — No unexpected browser runtime, console, or HTTP errors
 
+## Shared menu/consumer regression evidence
+
+The shared Menu Runtime and MenuList consumer fixtures were rerun with the current Overflow trigger implementation (no Tooltip on the same trigger):
+
+- Menu Runtime, Chrome / Blazor WebAssembly: **40/40 assertions passed**.
+- Menu Runtime, Chrome / production-published InteractiveServer: **40/40 assertions passed**.
+- MenuList consumers, Chrome / Blazor WebAssembly: **24/24 assertions passed**.
+- MenuList consumers, Chrome / production-published InteractiveServer: **24/24 assertions passed**.
+
+The consumer test is an A/B-confirmed regression fix. With both `Tooltip` and the owning menu `Popover` registered on the same icon-only trigger, the real CDP pointer press timed out at `mousePressed`. Removing only the `Tooltip` parameter from the Overflow trigger made the same Chrome/InteractiveServer test pass 24/24; its `aria-label="More tabs"`, menu popup semantics and Popover-managed state remain. The Tooltip base capability is not removed from TabList or other Bluent components; only this trigger avoids registering a second Popover on itself.
+
+These shared fixtures are not a substitute for a TabList-specific production InteractiveServer or Edge result. The TabList-specific probe above exercises the actual WASM demo page and covers roles/IDREFs, keyboard focus/activation, vertical and RTL navigation, Href anchors, overflow measurement and selection, menu dismissal/focus return, 320px layout, dark scheme and browser-emulated forced colors.
+
 ## Artifacts
 
-- `chrome-wasm-report.json` — full structured assertion evidence and diagnostics.
+- `chrome-wasm-report.json` — full structured TabList assertion evidence and diagnostics.
 - `chrome-wasm-desktop.png` — desktop composition and open-overflow diagnostic capture.
 - `chrome-wasm-overflow-selection.png` — selected original panel after choosing the overflow menu item.
 - `chrome-wasm-dark-scheme.png` — browser `prefers-color-scheme: dark` emulation.
@@ -53,19 +69,7 @@
 
 ## Scope and limitations
 
-This evidence validates the actual Blazor WebAssembly page and Chromium interactions for merged task-branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132`. It covers semantic roles/IDREFs, keyboard focus/activation (arrows, Home/End, Enter/Space, Tab/Shift+Tab), vertical and RTL navigation, disabled-tab skipping, native Href anchors and accessible names, conditional panel tab stops (text-only panels versus panels with interactive descendants), overflow measurement and trigger, selection through a MenuItem, Popover dismissal/focus return, 320px reflow, browser dark color-scheme emulation and forced-colors focus visibility.
-
-The host is a local Debug WASM host with a root base href; it is not the published Release host. Color-scheme and forced-colors checks are browser emulation only. This is not a pixel-diff approval, Windows native Contrast Themes run, spoken Narrator/NVDA/VoiceOver acceptance, Edge result, production-published InteractiveServer result, or exact-head hosted CI result. Those acceptance gates remain separate.
-
-
-## Cross-consumer regression check on merged branch head
-
-The shared MenuList consumer probe was rerun on the same merged branch head `9ca3bbe80eb562d8a5553d9e0e75c24f47148132` after integrating the newer DropdownList base:
-
-- Chrome / Blazor WebAssembly: **24/24 assertions passed**.
-- Chrome / production-published InteractiveServer: **24/24 assertions passed**.
-
-These checks confirm the updated Overflow/TabList semantic wrapper remains compatible with the existing MenuList consumer fixture. They are separate from the TabList-specific 31-assertion probe above.
+The TabList run uses a local Debug WASM host with a root base href; it is not the published Release host. Menu Runtime and MenuList consumers separately pass on production-published InteractiveServer as stated above. Color-scheme and forced-colors checks are browser emulation only. This evidence is not a pixel-diff approval, native Windows Contrast Themes verification on the current source commit, spoken Narrator/NVDA/VoiceOver acceptance, Edge TabList result, or exact-head hosted CI result. Those acceptance gates remain separate.
 
 ## Native Windows 11 High Contrast evidence — 2026-12-10
 
