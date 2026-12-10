@@ -7,6 +7,22 @@
 - TabList captured: `2026-12-10T10:07:28.668Z`
 - Result: **35/35 assertions passed; 0 failed**
 
+## Base synchronization and current-merge validation — 2026-12-10
+
+The TabList task branch was synchronized with the then-current `bluent-v3` head (`2335279a`, BreadcrumbItem #511) in merge commit `f79667be`. The merge preserves the BreadcrumbItem implementation, demo, docs, migration M54, tests and native-browser evidence alongside TabList M53. The generated component CSS was rebuilt from the combined SCSS inputs; both the unminified and minified bundles contain the TabList and Breadcrumb selectors and no merge markers.
+
+Validation on the merged source `f79667be` / local MacBook3 workspace:
+
+- Release solution build with warnings as errors: **0 warnings / 0 errors**.
+- Full Release solution suite: **522/522 passed**.
+- Focused TabList renderer semantics: **7/7 passed**.
+- Quality-gate Python contract suite: **51/51 passed**.
+- v3 quality source gate, docs contract and Skills contract: **PASS (0 findings / 0 errors)**; Markdown links checked across **351 files**.
+- Fresh Chrome / actual local Blazor WebAssembly route probe: **35/35 assertions passed**, 0 browser runtime/console/HTTP errors. Pointer trigger and overflow MenuItem activation both used **CDP pointer input**; no DOM-click fallback was used.
+- The regenerated `components.css` and `bluent.ui.components.min.css` contain both `.bui-tab-list` and `.bui-breadcrumb` styles and zero conflict markers.
+
+Native Windows High Contrast Black/White and NVDA evidence remains tied to the exact TabList source commit `4916d47db38cfeff0d920270318929b3072ebdd5` (the merge did not change TabList implementation files). Each native theme run passed 35/35, and NVDA 2026.3.2 speech events/transcript were captured. The host had no audio output; audible device playback is not claimed. A TabList-specific production InteractiveServer/Edge interaction matrix is not separately claimed; shared Menu Runtime and MenuList production InteractiveServer regressions are separately covered below. No pixel-diff certification or independent human designer signature is claimed.
+
 ## TabList assertions
 
 - PASS — Panel composition exposes tablist and an accessible name
