@@ -7,7 +7,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class ItemsList
+public partial class ItemsList : IAsyncDisposable
 {
     private readonly List<ListItem> _items = [];
     private ListItem? _activeItem;
@@ -58,7 +58,7 @@ public partial class ItemsList
         }
     }
 
-    public override async ValueTask DisposeAsync()
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         try
         {
