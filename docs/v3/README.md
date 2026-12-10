@@ -10,6 +10,8 @@
 
 - **Drawer (#460, in progress; unreleased):** [canonical v3 Drawer reference](components/drawer.md), [Fluent design/API contract](design/DRAWER-DESIGN-AND-API-CONTRACT.md), [public API/asset inventory](design/DRAWER-API-ASSET-INVENTORY.md), and [task Skill](../../.agents/skills/bluent-v3-drawer/SKILL.md). Existing service overloads/enums are retained; AccessibleName explicitly emits aria-label, and modal keyboard/focus behavior is opt-in through the shared #418 owner. The demo covers nested Drawer, portalled Popover, body overflow and scoped Dark/RTL theme. Responsive in-flow Drawers do not create an Overlay or focus trap.
 
+- **List (#468, in progress; unreleased):** [canonical List reference](components/list.md), [design/API contract](design/LIST-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/LIST-API-ASSET-INVENTORY.md), [Chrome/Edge runtime evidence](quality/evidence/issue-468/README.md), and [task Skill](../../.agents/skills/bluent-v3-list/SKILL.md). The source-backed public API is retained; selectable, navigation and action/static semantics are separated. Chrome/Edge × WebAssembly/production InteractiveServer local matrix passes 80/80. Native Windows Contrast Themes, spoken AT and independent human design sign-off remain unverified.
+
 ## What is established, and what is not
 
 | Area | Evidence | Boundary |

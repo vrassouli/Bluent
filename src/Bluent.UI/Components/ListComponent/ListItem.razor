@@ -1,64 +1,6 @@
 @inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
-@using Bluent.Core
 
 @{
-    __builder.OpenElement(0, GetItemTag());
-    __builder.AddMultipleAttributes(1, AdditionalAttributes);
-    __builder.AddAttribute(2, "id", GetItemId());
-    __builder.AddAttribute(3, "class", GetComponentClass());
-    __builder.AddAttribute(4, "style", Style);
-    __builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-    
-    if (IsLink)
-    {
-        __builder.AddAttribute(9, "href", Href);
-    }
-    __builder.OpenRegion(10);
-}
-@if (List.SelectionMode == SelectionMode.Multiple)
-{
-    <div class="selector" aria-hidden="@(IsDropdownOption ? "true" : null)">
-        @if (IsDropdownOption)
-        {
-            @if (Selected)
-            {
-                <span class="bui-dropdown-option-check" aria-hidden="true">✓</span>
-            }
-        }
-        else
-        {
-            <Checkbox @bind-Value="Selected" />
-        }
-    </div>
-}
-<div class="content">
-    @if (ChildContent != null)
-    {
-        @ChildContent
-    }
-    else
-    {
-        @if (Icon.HasValue || List.ShouldRenderIcon())
-        {
-            @if (Icon.HasValue && Icon.Value.Filled.HasValue)
-            {
-                <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" />
-            }
-            <Icon Value="@Icon" Class="icon" />
-        }
-        @if (!string.IsNullOrEmpty(Text))
-        {
-            <div class="text">
-                @if (!string.IsNullOrEmpty(Text))
-                {
-                    <div>@Text</div>
-                }
-            </div>
-        }
-    }
-</div>
-@{
-    __builder.CloseRegion();
-    __builder.CloseElement();
+    __builder.AddContent(0, RenderItem);
 }

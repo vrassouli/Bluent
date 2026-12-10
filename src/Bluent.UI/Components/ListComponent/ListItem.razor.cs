@@ -1,13 +1,19 @@
 using Bluent.Core;
 using Bluent.UI.Common.Utilities;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.AspNetCore.Components.Web;
+using System.Linq.Expressions;
 
 namespace Bluent.UI.Components;
 
 public partial class ListItem
 {
     private string? _href;
+    private ElementReference _elementReference;
+    private bool _previousSelected;
+
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public object? Data { get; set; }
     [Parameter] public string? Text { get; set; }
@@ -24,21 +30,69 @@ public partial class ListItem
     [CascadingParameter] public DndContext? DndContext { get; set; }
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
-    private bool IsLink => !string.IsNullOrEmpty(Href);
+    internal bool IsLink => !string.IsNullOrEmpty(Href);
+
+    internal bool IsDisabledItem =>
+        AdditionalAttributes?.TryGetValue("disabled", out var value) == true &&
+        (value is true ||
+         string.Equals(Convert.ToString(value), "true", StringComparison.OrdinalIgnoreCase));
+
     private object GetItemId() =>
         AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("id", out var customId)
             ? customId
             : Id;
-    private bool IsDropdownOption => AdditionalAttributes?.TryGetValue("data-bui-dropdown-option", out var marker) == true &&
-        string.Equals(Convert.ToString(marker), "true", StringComparison.OrdinalIgnoreCase);
-    // private bool IsDraggable => Draggable ?? List.Draggable;
 
-    public ListItem()
+    private bool IsDropdownOption =>
+        AdditionalAttributes?.TryGetValue("data-bui-dropdown-option", out var marker) == true &&
+        string.Equals(Convert.ToString(marker), "true", StringComparison.OrdinalIgnoreCase);
+
+    private RenderFragment RenderItem => builder =>
     {
-        // DragData = () => Data ?? this;
-    }
-    
-    protected override void OnInitialized()
+        if (List.UsesLegacyRenderer)
+            RenderLegacyItem(builder);
+        else if (List.IsSelectionList)
+            RenderSelectionItem(builder);
+        else
+            RenderPlainListItem(builder);
+    };
+
+    private RenderFragment ItemContent => builder =>
+    {
+        if (ChildContent is not null)
+        {
+            builder.AddContent(0, ChildContent);
+            return;
+        }
+
+        if (Icon.HasValue || List.ShouldRenderIcon())
+        {
+            if (Icon.HasValue && Icon.Value.Filled.HasValue)
+            {
+                builder.OpenComponent<Icon>(1);
+                builder.AddAttribute(2, "Value", Icon);
+                builder.AddAttribute(3, "Variant", IconVariant.Filled);
+                builder.AddAttribute(4, "Class", "active-icon");
+                builder.CloseComponent();
+            }
+
+            builder.OpenComponent<Icon>(5);
+            builder.AddAttribute(6, "Value", Icon);
+            builder.AddAttribute(7, "Class", "icon");
+            builder.CloseComponent();
+        }
+
+        if (!string.IsNullOrEmpty(Text))
+        {
+            builder.OpenElement(8, "div");
+            builder.AddAttribute(9, "class", "text");
+            builder.OpenElement(10, "div");
+            builder.AddContent(11, Text);
+            builder.CloseElement();
+            builder.CloseElement();
+        }
+    };
+
+    protected override async Task OnInitializedAsync()
     {
         if (List is null)
             throw new InvalidOperationException($"'{nameof(ListItem)}' component should be nested inside a '{nameof(ItemsList)}' component.");
@@ -47,13 +101,18 @@ public partial class ListItem
             throw new InvalidOperationException($"'{nameof(ListItem)}' component does not support '{nameof(SelectionMode.Multiple)}' selection mode, when rendered as link.");
 
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
-
         List.Add(this);
+        _previousSelected = Selected;
 
         if (Selected)
-            List.OnItemSelectionChanged(this);
+        {
+            if (List.UsesLegacyRenderer)
+                List.OnItemSelectionChanged(this);
+            else
+                await List.OnItemSelectionChangedAsync(this);
+        }
 
-        base.OnInitialized();
+        await base.OnInitializedAsync();
     }
 
     protected override void OnParametersSet()
@@ -63,6 +122,11 @@ public partial class ListItem
             _href = Href;
             CheckLinkActiveState();
         }
+
+        if (Selected && !_previousSelected && List?.IsSelectionList == true)
+            _ = List.SetActiveItemAsync(this);
+
+        _previousSelected = Selected;
 
         base.OnParametersSet();
     }
@@ -83,66 +147,216 @@ public partial class ListItem
             yield return "selected";
     }
 
-    private void ClickHandler()
+    private async Task ClickHandler()
     {
-        if (!IsLink)
+        if (IsDisabledItem)
+            return;
+
+        if (List.IsSelectionList)
+        {
+            await List.SetActiveItemAsync(this);
+            await FocusAsync();
+
+            var selected = List.SelectionMode == SelectionMode.Single || !Selected;
+            if (selected != Selected)
+            {
+                await SetSelectionAsync(selected);
+                await List.OnItemSelectionChangedAsync(this);
+            }
+        }
+        else if (!IsLink && List.UsesLegacyRenderer)
         {
             if (List.SelectionMode == SelectionMode.Single)
             {
-                SetSelection(true);
+                await SetSelectionAsync(true);
                 List.OnItemSelectionChanged(this);
             }
             else if (List.SelectionMode == SelectionMode.Multiple)
             {
-                SetSelection(!Selected);
+                await SetSelectionAsync(!Selected);
                 List.OnItemSelectionChanged(this);
             }
         }
 
-        OnClick.InvokeAsync();
+        await OnClick.InvokeAsync();
     }
 
-    private void DragEndHandler()
+    private Task HandleFocus() => List.SetActiveItemAsync(this);
+
+    internal ValueTask FocusAsync() => _elementReference.FocusAsync(preventScroll: true);
+
+    private void DragEndHandler() => DndContext?.Clear();
+
+    private string GetItemTag() => IsLink ? "a" : "div";
+
+    internal void SetSelection(bool selected) => _ = SetSelectionAsync(selected);
+
+    internal async Task SetSelectionAsync(bool selected)
     {
-        DndContext?.Clear();
-    }
-    
-    private string GetItemTag()
-    {
-        if (IsLink)
-            return "a";
+        if (selected == Selected)
+            return;
 
-        return "div";
-    }
+        Selected = selected;
+        await SelectedChanged.InvokeAsync(Selected);
 
-    internal void SetSelection(bool selected)
-    {
-        if (selected != Selected)
-        {
-            Selected = selected;
-            SelectedChanged.InvokeAsync(Selected);
+        if (selected)
+            AccordionPanel?.Expand();
 
-            if (selected)
-                AccordionPanel?.Expand();
-
-            StateHasChanged();
-        }
+        await InvokeAsync(StateHasChanged);
     }
 
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
-        CheckLinkActiveState();
+        _ = InvokeAsync(CheckLinkActiveStateAsync);
     }
 
-    private void CheckLinkActiveState()
+    private void CheckLinkActiveState() => _ = CheckLinkActiveStateAsync();
+
+    private async Task CheckLinkActiveStateAsync()
     {
         if (!IsLink)
             return;
 
-        var hrefAbsolute = Href == null ? null : NavigationManager.ToAbsoluteUri(Href).AbsoluteUri;
+        var hrefAbsolute = NavigationManager.ToAbsoluteUri(Href!).AbsoluteUri;
         var isActive = UrlMatcher.ShouldMatch(Match, NavigationManager.Uri, hrefAbsolute);
 
         if (isActive != Selected)
-            SetSelection(isActive);
+            await SetSelectionAsync(isActive);
+    }
+
+    private void RenderLegacyItem(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, GetItemTag());
+        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddAttribute(2, "id", GetItemId());
+        builder.AddAttribute(3, "class", GetComponentClass());
+        builder.AddAttribute(4, "style", Style);
+        builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+        if (IsLink)
+            builder.AddAttribute(9, "href", Href);
+
+        builder.OpenRegion(10);
+        if (List.SelectionMode == SelectionMode.Multiple)
+            RenderLegacySelector(builder);
+
+        builder.OpenElement(20, "div");
+        builder.AddAttribute(21, "class", "content");
+        builder.AddContent(22, ItemContent);
+        builder.CloseElement();
+        builder.CloseRegion();
+        builder.CloseElement();
+    }
+
+    private void RenderLegacySelector(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "selector");
+        builder.AddAttribute(2, "aria-hidden", IsDropdownOption ? "true" : null);
+
+        if (IsDropdownOption)
+        {
+            if (Selected)
+            {
+                builder.OpenElement(3, "span");
+                builder.AddAttribute(4, "class", "bui-dropdown-option-check");
+                builder.AddAttribute(5, "aria-hidden", "true");
+                builder.AddContent(6, "✓");
+                builder.CloseElement();
+            }
+        }
+        else
+        {
+            builder.OpenComponent<Checkbox<bool>>(7);
+            builder.AddAttribute(8, "Value", Selected);
+            builder.AddAttribute(9, "ValueChanged", EventCallback.Factory.Create<bool>(this, SetSelection));
+            builder.AddAttribute(10, "ValueExpression", (Expression<Func<bool>>)(() => Selected));
+            builder.CloseComponent();
+        }
+
+        builder.CloseElement();
+    }
+
+    private void RenderSelectionItem(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, "div");
+        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddAttribute(3, "id", GetItemId());
+        builder.AddAttribute(4, "class", GetComponentClass());
+        builder.AddAttribute(5, "style", Style);
+        builder.AddAttribute(6, "role", "option");
+        builder.AddAttribute(7, "aria-selected", Selected ? "true" : "false");
+        builder.AddAttribute(8, "aria-disabled", IsDisabledItem ? "true" : null);
+        builder.AddAttribute(9, "tabindex", List.GetTabIndex(this));
+        builder.AddAttribute(10, "onfocus", EventCallback.Factory.Create<FocusEventArgs>(this, HandleFocus));
+        builder.AddAttribute(11, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+        builder.AddElementReferenceCapture(12, elementReference => _elementReference = elementReference);
+
+        builder.OpenRegion(20);
+        if (List.SelectionMode == SelectionMode.Multiple)
+        {
+            builder.OpenElement(0, "span");
+            builder.AddAttribute(1, "class", "selector");
+            builder.AddAttribute(2, "aria-hidden", "true");
+
+            if (Selected)
+            {
+                builder.OpenElement(3, "span");
+                builder.AddAttribute(4, "class", "bui-list-option-check");
+                builder.AddContent(5, "✓");
+                builder.CloseElement();
+            }
+
+            builder.CloseElement();
+        }
+
+        builder.OpenElement(10, "div");
+        builder.AddAttribute(11, "class", "content");
+        builder.AddContent(12, ItemContent);
+        builder.CloseElement();
+        builder.CloseRegion();
+        builder.CloseElement();
+    }
+    private void RenderPlainListItem(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, "li");
+        builder.AddAttribute(1, "class", GetComponentClass());
+        builder.AddAttribute(2, "style", Style);
+        builder.OpenRegion(3);
+
+        if (IsLink)
+        {
+            builder.OpenElement(0, "a");
+            builder.AddMultipleAttributes(1, AdditionalAttributes);
+            builder.AddAttribute(2, "id", GetItemId());
+            builder.AddAttribute(3, "class", "content");
+            builder.AddAttribute(4, "href", Href);
+            builder.AddAttribute(5, "aria-current", Selected ? "page" : null);
+            builder.AddAttribute(6, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+            builder.AddContent(7, ItemContent);
+            builder.CloseElement();
+        }
+        else if (OnClick.HasDelegate)
+        {
+            builder.OpenElement(10, "button");
+            builder.AddAttribute(11, "type", "button");
+            builder.AddMultipleAttributes(12, AdditionalAttributes);
+            builder.AddAttribute(13, "id", GetItemId());
+            builder.AddAttribute(14, "class", "content");
+            builder.AddAttribute(15, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+            builder.AddContent(16, ItemContent);
+            builder.CloseElement();
+        }
+        else
+        {
+            builder.OpenElement(20, "div");
+            builder.AddMultipleAttributes(21, AdditionalAttributes);
+            builder.AddAttribute(22, "id", GetItemId());
+            builder.AddAttribute(23, "class", "content");
+            builder.AddContent(24, ItemContent);
+            builder.CloseElement();
+        }
+
+        builder.CloseRegion();
+        builder.CloseElement();
     }
 }

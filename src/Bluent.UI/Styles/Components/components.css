@@ -3698,7 +3698,7 @@
 }
 
 .bui-list {
-  list-style-type: none;
+  list-style: none;
   padding: 0;
   margin: 0;
   transition: height var(--durationNormal) var(--curveEasyEaseMax);
@@ -3707,6 +3707,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  min-width: 0;
   text-decoration: none;
   color: var(--colorNeutralForeground2);
 }
@@ -3715,6 +3716,7 @@
   display: flex;
   align-items: center;
   flex: 1;
+  min-width: 0;
   padding: 8px;
   gap: 8px;
   color: inherit;
@@ -3723,7 +3725,11 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   user-select: none;
+  border: 0;
   border-radius: var(--borderRadiusXLarge);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
   transition: background-color var(--durationFast) linear;
   cursor: pointer;
 }
@@ -3754,6 +3760,14 @@
 .bui-list > .listitem > .content:hover:active {
   background-color: var(--colorNeutralBackground3Pressed);
 }
+.bui-list > .listitem > .content:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 2px;
+}
+.bui-list > .listitem > .content:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .bui-list > .listitem.selected > .content {
   font-weight: var(--fontWeightSemibold);
 }
@@ -3762,6 +3776,43 @@
 }
 .bui-list > .listitem.selected > .content > .active-icon + .icon {
   display: none;
+}
+.bui-list[role=listbox] > .listitem {
+  appearance: none;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--borderRadiusXLarge);
+}
+.bui-list[role=listbox] > .listitem:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 2px;
+}
+.bui-list[role=listbox] > .listitem > .content {
+  cursor: inherit;
+  user-select: none;
+}
+.bui-list[role=listbox] > .listitem[aria-disabled=true] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.bui-list.none > .listitem {
+  cursor: default;
+}
+.bui-list.none > .listitem > .content {
+  cursor: default;
+  user-select: text;
+}
+.bui-list.none > .listitem > button.content {
+  cursor: pointer;
+  user-select: none;
+}
+.bui-list.navigation > .listitem > a.content {
+  cursor: pointer;
 }
 .bui-list.single > .listitem > .content {
   margin-inline-start: 8px;
@@ -3785,14 +3836,84 @@
   background-color: var(--colorCompoundBrandStroke);
 }
 .bui-list.multiple > .listitem > .selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  min-height: 36px;
+  margin-inline-start: 8px;
   opacity: 0;
+  color: var(--colorNeutralForeground2BrandSelected);
   transition: opacity var(--durationNormal) var(--curveEasyEaseMax);
 }
-.bui-list.multiple > .listitem:hover > .selector {
+.bui-list.multiple > .listitem > .content {
+  cursor: pointer;
+}
+.bui-list.multiple > .listitem:hover > .selector, .bui-list.multiple > .listitem:focus-visible > .selector {
   opacity: 1;
 }
 .bui-list.multiple > .listitem.selected > .selector {
   opacity: 1;
+}
+.bui-list.multiple > .listitem .bui-list-option-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--colorCompoundBrandStroke);
+  border-radius: var(--borderRadiusSmall);
+  background: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+  font-size: 12px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-list,
+  .bui-list > .listitem,
+  .bui-list > .listitem > .content,
+  .bui-list > .listitem > .selector {
+    transition: none;
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .bui-list > .listitem.selected::before {
+    background-color: Highlight;
+  }
+  .bui-list > .listitem > .content:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .bui-list[role=listbox] > .listitem:focus-visible {
+    outline-color: Highlight;
+  }
+  .bui-list.multiple > .listitem .bui-list-option-check {
+    border-color: ButtonText;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+.bui-list .hierarchy-item-select {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.bui-list .hierarchy-item-select:hover {
+  background: var(--colorNeutralBackground5);
+}
+.bui-list .hierarchy-item-select:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 2px;
 }
 
 .master-container {
