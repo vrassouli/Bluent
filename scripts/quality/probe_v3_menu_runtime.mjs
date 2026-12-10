@@ -320,7 +320,7 @@ try {
     value.expanded === 'false' && !!value.controls,
     'Popover registers the managed trigger collapsed disclosure state');
   check('default managed trigger exposes its menu disclosure relationship', s.triggerFound && s.hasPopup === 'menu' && s.expanded === 'false' && !!s.controls, s);
-  await cdp.click('button[aria-haspopup="menu"]');
+  await cdp.click(triggerSel);
   s = await waitState(visible, 'pointer opens File menu');
   check('pointer opens the detached Menu surface and updates aria-expanded', s.visible && s.expanded === 'true' && s.controlsExists && s.menuCount === 1, s);
   check('Menu root emits one semantic menu node with its caller accessible name', s.controlsExists && s.menuCount === 1 && s.menuRole === 'menu' && s.menuLabel === 'File commands', s);
