@@ -10,12 +10,13 @@
 - Design/API contract: docs/v3/design/BREADCRUMBITEM-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: docs/v3/design/BREADCRUMBITEM-API-ASSET-INVENTORY.md
 - Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M54
-- Penpot file: Bluent v3 Design System, Page 84 68e15949-3fec-800f-8009-13148e3b2284; boards 68e15949-3fec-800f-8009-13148e653e1f, 68e15949-3fec-800f-8009-13148ff593c5, 68e15949-3fec-800f-8009-13149210bcc0. All three editable boards are marked AI REVIEWED · ACCEPTED after delegated source/design parity review. This is not a human designer sign-off; native spoken AT and native Windows Contrast Themes remain unclaimed.
+- Penpot file: Bluent v3 Design System, Page 84 68e15949-3fec-800f-8009-13148e3b2284; boards 68e15949-3fec-800f-8009-13148e653e1f, 68e15949-3fec-800f-8009-13148ff593c5, 68e15949-3fec-800f-8009-13149210bcc0. All three editable boards are marked AI REVIEWED · ACCEPTED after delegated source/design parity review. This is not a human designer sign-off. Native Windows High Contrast was exercised on Windows 11 + Edge + production InteractiveServer, 17/17 assertions; native spoken AT remains untested.
 - Source: src/Bluent.UI/Components/BreadcrumbComponent/BreadcrumbItem.razor(.cs)
 - Style: src/Bluent.UI/Styles/Components/_breadcrumb.scss
 - Tests: tests/RegexSampleGeneratorTest/BreadcrumbItemRenderSemanticsTests.cs
 - Demo: src/Bluent.UI.Demo.Pages/Pages/Components/Breadcrumbs.razor
 - Browser: scripts/quality/probe_v3_breadcrumbitem.mjs, scripts/quality/run_v3_breadcrumbitem.ps1
+- Shipped stylesheet generation: src/Bluent.UI/bundleconfig.json emits wwwroot/bluent.ui.components.min.css from Styles/Components/components.css
 
 ## API rules
 
@@ -56,4 +57,4 @@ Run from the repository root:
     dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
     dotnet test Bluent.sln --configuration Release --no-build --no-restore
 
-Chromium AX inspection is diagnostic; it did not report a separate current property in the tested response, although DOM aria-current="page" and listitem/static-text mapping are checked. Do not call this spoken screen-reader validation. Browser forced-colors and reduced-motion are emulated media features, not native Windows Contrast Themes. Tooltip behavior is inherited shared infrastructure, not an item-specific custom implementation.
+Chromium AX inspection is diagnostic; it did not report a separate current property in the tested response, although DOM aria-current="page" and listitem/static-text mapping are checked. Do not call this spoken screen-reader validation. The standard four-cell matrix uses emulated forced-colors/reduced-motion. A separate 2026-12-10 native Windows High Contrast Edge/production-InteractiveServer run passed 17/17; its JSON and screenshots are in docs/v3/quality/evidence/issue-511/runtime-native-windows/. Native spoken NVDA/Narrator/VoiceOver output remains untested. Tooltip behavior is inherited shared infrastructure, not an item-specific custom implementation.

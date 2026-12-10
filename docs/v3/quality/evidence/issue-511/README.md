@@ -16,7 +16,7 @@ Page ID: 68e15949-3fec-800f-8009-13148e3b2284
 - States/interaction: 68e15949-3fec-800f-8009-13148ff593c5
 - Accessibility/themes/RTL: 68e15949-3fec-800f-8009-13149210bcc0
 
-Three editable boards were exported, visually inspected, and compared with the source DOM/API and combined runtime evidence. A delegated AI design/API parity review found no blocking mismatch; all three boards are marked AI REVIEWED · DESIGN ACCEPTED. This is not an independent human designer signature or pixel-diff certification. The review corrected the Penpot DOM examples so aria-current=""page"" is on the owning li, matching the implemented markup.
+Three editable boards were exported, visually inspected, and compared with the source DOM/API and combined runtime evidence. A delegated AI design/API parity review found no blocking mismatch; all three boards are marked AI REVIEWED · DESIGN ACCEPTED. This is not an independent human designer signature or pixel-diff certification. The review corrected the Penpot DOM examples so aria-current="page" is on the owning li, matching the implemented markup.
 
 ## Combined browser acceptance
 
@@ -60,20 +60,32 @@ BreadcrumbItem preserves its existing direct API: required Title and optional Hr
 
 Ownership stays divided: #511 owns child item output, current-item semantics, item icons and separator behavior; #467 owns the nav/list root, shared sizes, horizontal layout, focus-safe scrollport and root RTL context. The combined preview preserved the parent root CSS rather than moving root responsibilities into the child branch.
 
+## Packaged stylesheet generation
+
+The consumer-facing stylesheet is _content/Bluent.UI/bluent.ui.components.min.css. bundleconfig.json now explicitly generates wwwroot/bluent.ui.components.min.css from the compiled Styles/Components/components.css with BundlerMinifier minification enabled. The exact build was run after removing the previous output to prove regeneration:
+
+    npm run build:scss --prefix src/Bluent.UI
+    dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
+
+The Release build reported Minified wwwroot/bluent.ui.components.min.css, with 0 warnings and 0 errors. The resulting child-owned asset contains the non-link current-span styles, the corrected .separator selector, RTL chevron transform and reduced-motion rule; the legacy .seperator typo is absent. Root scrollport/focus-inset rules are intentionally owned by parent #467 and are not duplicated into this child-only stylesheet output.
+
+## Native Windows High Contrast run
+
+A separate native run was captured on 2026-12-10 using Windows 11, Edge, production-published InteractiveServer and the combined local preview commit 37e076e0d9e0c007a7a6e6e14e5ec204b83bbe46 (parent #467 root commit 19ef2452a8016a5aa7f607ea6fa64716b62da93e plus the #511 implementation). The operating-system High Contrast setting was enabled through the Windows system parameter API; Edge confirmed matchMedia(forced-colors: active) was true. All 17/17 native-run assertions passed, including semantics, link target, item sizes, Tab order, RTL, 320px root scrollport, reduced motion, native forced-colors signal and Chromium AX tree. Four PNG captures and the JSON are retained in runtime-native-windows/. The prior Windows configuration was restored (High Contrast disabled; flags 126; High Contrast White scheme). The native run is distinct from the browser-emulated forced-colors matrix above.
 ## Accessibility evidence limits
 
 Chromium AX inspection maps the current node to a list item and exposes its visible title as static text. The tested Chromium response does not expose a separate current-page property for that node. This is diagnostic evidence only and is not spoken screen-reader validation.
 
-Native NVDA, Narrator and VoiceOver spoken output were not tested. Native Windows Contrast Themes were not tested; the forced-colors result is browser emulation. No blanket WCAG certification is claimed.
+Native Windows High Contrast was tested on Windows 11 with Edge and the production-published InteractiveServer fixture. The operating-system High Contrast flag was enabled for this run (Edge reported matchMedia(forced-colors: active) === true); 17/17 assertions passed. Evidence is in runtime-native-windows/edge-server.json with four captures: desktop, 320px narrow, native forced-colors and reduced-motion. The original OS settings were restored after the run (High Contrast disabled; flags 126; scheme High Contrast White). This native OS check verifies the browser media signal, focus outline and breadcrumb semantics; it is not spoken assistive-technology validation. Native NVDA, Narrator and VoiceOver spoken output were not tested. The separate four-cell runtime matrix uses browser-emulated forced-colors. No blanket WCAG certification is claimed.
 
 ## Remaining workflow gates
 
-- Exact-head GitHub Actions CI: Latest exact-head GitHub Actions CI completed with 63/63 checks succeeded and zero failures. A delegated AI technical review is recorded separately as a COMMENT, not as a maintainer approval.
+- Exact-head GitHub Actions CI: The preceding product-code head 7e0366f989f933bd4126559cfdd37bfaa0d0321b completed 63/63 hosted checks successfully. Subsequent documentation/evidence changes and the minified stylesheet build configuration create a new exact head; its hosted CI must be checked before merge. A delegated AI technical review is recorded separately as a COMMENT, not as a maintainer approval.
 - No additional design/maintainer review is required for the delegated AI review requested in this task; an independent human sign-off is not claimed.
-- Native spoken AT and native Windows Contrast Themes, if those environments are available.
+- Native spoken assistive technology (NVDA, Narrator and VoiceOver) remains untested.
 - Parent #467 remains dependent on child #511 acceptance and the combined trail. Neither issue should be marked Done until its target-branch PR is accepted and merged into bluent-v3.
 
-This evidence records local technical verification and delegated AI design/API parity acceptance. It does not claim an independent human designer signature, native assistive-technology acceptance, native Windows Contrast Themes acceptance or release readiness.
+This evidence records local technical verification and delegated AI design/API parity acceptance. It does not claim an independent human designer signature, native spoken assistive-technology acceptance or blanket WCAG certification. It remains unreleased.
 ## Hosted-CI security remediation
 
 The initial hosted Release build surfaced the newly published high-severity ASP.NET Core advisory GHSA-rqwp-67g9-2w53 / CVE-2026-136568 through the transitive Microsoft.Extensions.Validation 10.0.15 package. The repository had explicit ASP.NET Core / Microsoft.Extensions 10.0.15 PackageReferences across ten project files. These were aligned to **10.0.16**, the patched .NET 10 servicing version. This is a dependency-security/build-enablement adjustment only; Breadcrumb public API and runtime behavior are unchanged.
