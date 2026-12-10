@@ -65,6 +65,6 @@ Use a restrained navigation treatment: neutral surface at rest, subtle hover/pre
 - [ ] Design review and implementation parity accepted against the three Penpot boards.
 - [x] Direct public parameters inventoried and preserved in the renderer contract test.
 - [x] Root/list/disclosure/route/Options DOM structure covered by focused HtmlRenderer tests.
-- [x] Local Chrome/WASM Tab, Space, Enter, Escape, nested focus-return, RTL specimen and 320px/390px viewport checks recorded on exact source commit `a137d7ad6ee34d3344ab26c0812aa27cae745e58` (15/15); hosted CI remains pending.
+- [x] Local Chrome/WASM Tab, Space, Enter, Escape, nested focus-return, RTL specimen and 320px/390px viewport checks recorded on exact source commit `6635d4c1ece2b1a0b8c75691c3eca60e7590d549` (15/15); hosted CI remains pending.
 - [ ] Native OS contrast and relevant spoken AT evidence evaluated or explicitly left unclaimed.
 - [ ] Release builds, full tests, docs/Skill contracts and exact-head hosted CI passed.
