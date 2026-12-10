@@ -18,8 +18,10 @@
         min-inline-size: 0;
         max-inline-size: 100%;
         margin: 0;
-        padding: 3px 0;
-        margin-block: -3px;
+        box-sizing: border-box;
+        padding: 5px;
+        margin-block: -5px;
+        scroll-padding: 5px;
         overflow-x: auto;
         overflow-y: hidden;
         overscroll-behavior-inline: contain;

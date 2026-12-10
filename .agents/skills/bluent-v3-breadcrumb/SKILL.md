@@ -31,7 +31,7 @@
 - Root is one nav landmark containing one ordered list.
 - Previous levels use native links. Current-page non-link rendering and aria-current require the #511 implementation; the current source renders the current item as an anchor without an href attribute and without aria-current; #511 owns the semantic correction.
 - No custom arrow-key navigation, roving tabindex, focus trap, portal, menu, or JavaScript lifecycle belongs to Breadcrumb.
-- Keep the trail one line; constrain the list to available inline size and allow horizontal scrolling. Ensure visible child focus indicators are not clipped. Root links render a 2px `:focus-visible` outline with a 2px offset using `--colorStrokeFocus2` and the system `Highlight` fallback.
+- Keep the trail one line; constrain the list to available inline size and allow horizontal scrolling. Reserve 5px padding on all scrollport edges, with `box-sizing: border-box`, `margin-block: -5px` and `scroll-padding: 5px`, so the 2px outline plus 2px offset remains visible at both horizontal limits and on both block edges. Root links render a 2px `:focus-visible` outline with a 2px offset using `--colorStrokeFocus2` and the system `Highlight` fallback. Verify focus-visible ring geometry with the real browser at `scrollLeft=0` and at the maximum scroll offset; do not add a custom keyboard/scroll JavaScript layer.
 - Inherit document direction. Mirror the directional separator in RTL and use logical spacing.
 - Keep Small/Medium/Large sizing and shared Fluent-derived tokens; add no global design token. In forced-colors mode use system Highlight and preserve forced-color adjustment; for reduced motion disable link transitions.
 

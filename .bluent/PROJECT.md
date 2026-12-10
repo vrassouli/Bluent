@@ -1,3 +1,10 @@
+## 2026-12-10 Breadcrumb #467 — scrollport focus-edge correction
+
+- Browser geometry review found the previous 3px block inset and zero inline inset clipped the root link's 2px outline/2px offset at the scrollport edges. Root list now reserves 5px on every edge (`box-sizing:border-box`, `padding:5px`, `margin-block:-5px`, `scroll-padding:5px`) without changing the public API or adding JavaScript keyboard behavior.
+- Browser probe now measures the focused ring at both `scrollLeft=0` and maximum horizontal scroll. Chrome/Edge × WebAssembly/production static SSR: **18/18 per cell, 72/72 total**, zero failures. Twenty-eight PNG captures (seven per cell) and four JSON results are retained.
+- Earlier published head `c5b01b6e` has 9/9 hosted workflows green. The new scrollport correction is local and needs exact-head CI after push. Full Release build/test and docs guards are being rerun against this follow-up.
+- Project #5 remains **In progress**; PR #616 remains Draft. #511 owns the child current-item semantics/separator. Native spoken AT/OS Contrast Themes, independent design approval and independent PR review remain outstanding. Penpot boards remain DRAFT; the follow-up board sync attempt did not complete.
+- Changes remain on `v3/issue-467-breadcrumb` targeting `bluent-v3`; no Dev/main/stable/2.x code or package was touched.
 ## 2026-12-10 Breadcrumb #467 — follow-up keyboard and browser evidence
 
 - Added the missing root-level `:focus-visible` outline (2px, offset 2px) using `--colorStrokeFocus2` with system Highlight fallback; added forced-colors Highlight fallback and reduced-motion transition suppression.

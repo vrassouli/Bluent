@@ -68,6 +68,14 @@ try{
   const focusStyle=await evaluate("(()=>{const a=document.activeElement;const s=a&&a.matches('.bui-breadcrumb a')?getComputedStyle(a):null;return{tag:a?.tagName,focusVisible:a?.matches(':focus-visible')??false,outlineStyle:s?.outlineStyle??null,outlineWidth:s?.outlineWidth??null,outlineOffset:s?.outlineOffset??null,outlineColor:s?.outlineColor??null};})()");
   check('keyboard-focused breadcrumb link has a visible 2px focus ring',keyboard.activeTag==='A'&&focusStyle.focusVisible&&focusStyle.outlineStyle==='solid'&&focusStyle.outlineWidth==='2px'&&focusStyle.outlineOffset==='2px',focusStyle);
 
+  const focusEdges = await evaluate("(()=>{const n=document.querySelector('[aria-label=\\\"Breadcrumb, long hierarchy\\\"]');const list=n.querySelector(':scope > ol.list');const links=[...n.querySelectorAll('.item a[href]')];const extent=4;const measure=(a)=>{const r=a.getBoundingClientRect(),b=list.getBoundingClientRect();const clip={left:b.left+list.clientLeft,top:b.top+list.clientTop,right:b.left+list.clientLeft+list.clientWidth,bottom:b.top+list.clientTop+list.clientHeight};return{active:document.activeElement===a,focusVisible:a.matches(':focus-visible'),left:r.left-extent-clip.left,right:clip.right-(r.right+extent),top:r.top-extent-clip.top,bottom:clip.bottom-(r.bottom+extent),scrollLeft:list.scrollLeft,maxScrollLeft:list.scrollWidth-list.clientWidth};};list.scrollLeft=0;links[0]?.focus();const leading=measure(links[0]);list.scrollLeft=list.scrollWidth;links.at(-1)?.focus();const trailing=measure(links.at(-1));return{linkCount:links.length,leading,trailing};})()");
+  await screenshot('focus-leading');
+  await screenshot('focus-trailing');
+  const focusEdgesPass = ['left','right','top','bottom'].every(k=>focusEdges.leading[k]>=0&&focusEdges.trailing[k]>=0)
+    && focusEdges.leading.active && focusEdges.trailing.active
+    && focusEdges.leading.scrollLeft===0
+    && focusEdges.trailing.scrollLeft===focusEdges.trailing.maxScrollLeft;
+  check('leading and trailing focused-link focus rings are not clipped at either scroll edge',focusEdgesPass,focusEdges);
   const themeBefore=await evaluate("(()=>{const e=document.querySelector('.bui-breadcrumb')?.closest('[data-bui-theme]')??document.documentElement;const a=document.querySelector('.bui-breadcrumb a[href]');return{element:e.tagName,attribute:e.getAttribute('data-bui-theme'),color:getComputedStyle(e).getPropertyValue('--colorStrokeFocus2').trim(),background:getComputedStyle(e).getPropertyValue('--colorNeutralBackground1').trim()};})()");
   const themeAfter=await evaluate("(()=>{const e=document.querySelector('.bui-breadcrumb')?.closest('[data-bui-theme]')??document.documentElement;e.setAttribute('data-bui-theme','dark');const a=document.querySelector('.bui-breadcrumb a[href]');return{color:getComputedStyle(e).getPropertyValue('--colorStrokeFocus2').trim(),background:getComputedStyle(e).getPropertyValue('--colorNeutralBackground1').trim()};})()");
   await wait(150);

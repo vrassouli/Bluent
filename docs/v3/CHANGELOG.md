@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+### Breadcrumb (#467) — edge-safe focus indicator and scrollable trail
+
+- Reserve a 5px scrollport inset on every edge, with compensating block-axis margins, so the 2px focus outline plus 2px offset remains visible at the first and last horizontal scroll positions.
+- Verify focused-link ring geometry at both scroll limits in Chrome and Edge across WebAssembly and production-published static SSR. Preserve the existing public API and native link/Tab behavior; no custom keyboard JavaScript or overflow-menu API is added.
+- Browser matrix: 18/18 assertions in each of four cells (72/72 total), with 28 PNG captures and four JSON reports. Current-page item semantics remain tracked under #511; native OS contrast, spoken AT and independent design/PR review remain outstanding.
 ### DropdownSelect (#463) — selected-value disclosure and multi-value synchronization
 
 - Retain the existing DropdownSelect/DropdownList public parameter surface; render a native Button trigger that remains a stable component instance across empty/single/multiple selection, and let the shared Popover own disclosure and dismissal lifecycle.

@@ -43,7 +43,7 @@ The current `BreadcrumbItem` source surface is `Title` (required), `Href`, `Targ
 1. Keep the semantic root as a `nav` containing one ordered list.
 2. Let consumers provide a localized `aria-label` or `aria-labelledby` through the inherited `AdditionalAttributes` dictionary. Do not hard-code a default English name.
 3. Keep the hierarchy single-line. On constrained inline size, allow horizontal scrolling instead of wrapping or inventing a menu API.
-4. Keep navigation actions native: Tab/Shift+Tab traverse link items and Enter activates the focused link. Do not create arrow-key or roving-tabindex behavior. Show a 2px `:focus-visible` outline with a 2px offset, using `--colorStrokeFocus2` and system `Highlight` fallback.
+4. Keep navigation actions native: Tab/Shift+Tab traverse link items and Enter activates the focused link. Do not create arrow-key or roving-tabindex behavior. Show a 2px `:focus-visible` outline with a 2px offset, using `--colorStrokeFocus2` and system `Highlight` fallback. Reserve a 5px scrollport inset on all sides (and compensate the block-axis layout with a negative margin) so the outline plus offset is not clipped at either horizontal edge.
 5. Keep separators decorative and out of the accessibility tree; #511 must implement/verify this at item level.
 6. Keep current-page output non-navigational and expose current-page state; #511 owns the exact markup and `aria-current` implementation.
 7. Reuse existing Fluent-derived theme tokens. Add no global token, density API, or theme parameter. In forced-colors media, retain the native `Highlight` outline; under reduced motion, disable link transitions.
@@ -53,7 +53,7 @@ The current `BreadcrumbItem` source surface is `Title` (required), `Href`, `Targ
 
 - Source/API parity: compare compiled direct parameter inventory with this contract.
 - Render semantics: root landmark, accessible-name forwarding, ordered list, ChildContent and all three sizes.
-- Browser behavior: narrow layout scroll, native link focus order, visible focus ring, focused item reveal, LTR/RTL, Light/Dark, browser-emulated forced-colors and reduced motion.
+- Browser behavior: narrow layout scroll, native link focus order, visible focus ring with geometry checked at both horizontal scroll limits, LTR/RTL, Light/Dark, browser-emulated forced-colors and reduced motion.
 - Accessibility: inspect the browser accessibility tree for nav name, list/link/current semantics, decorative separator exclusion and focus visibility.
 - Visual evidence: capture the real Demo at desktop/narrow widths, both directions, Light/Dark and browser forced-colors. Screenshots are diagnostic; no pixel-diff certification unless a separate diff is run.
 - Native OS Contrast Themes and spoken AT remain explicit gates until actually exercised. Chromium emulation and AX-tree inspection are not substitutes.

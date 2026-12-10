@@ -62,7 +62,7 @@ The component inherits `Id`, `Class`, `Style`, `AdditionalAttributes`, `Tooltip`
 | Medium | 32px | `fontSizeBase300` | 20px |
 | Large | 40px | `fontSizeBase400` | 22px |
 
-The trail remains on one line. The ordered list is horizontally scrollable when its children exceed the available inline size; it does not wrap into multiple rows. Native links remain the keyboard targets, and the browser scrolls the focused link into view. The scroll container reserves a small block-axis inset so a child focus indicator is not immediately clipped.
+The trail remains on one line. The ordered list is horizontally scrollable when its children exceed the available inline size; it does not wrap into multiple rows. Native links remain the keyboard targets. The scrollport reserves a 5px inset on all four sides (with a compensating negative block margin), keeping the complete 2px outline plus 2px offset visible at either horizontal edge and at the top/bottom. The browser probe verifies the focused-link ring geometry at both horizontal scroll limits; no custom keyboard-scroll JavaScript is added.
 
 The horizontal-scroll behavior is a deliberately small family-level fallback. Fluent 2 also describes a collapsed overflow-menu treatment for constrained trails. The current Bluent public API has no overflow-menu, disclosure, or item-collection contract, so no functional ellipsis/menu is implied by this implementation.
 

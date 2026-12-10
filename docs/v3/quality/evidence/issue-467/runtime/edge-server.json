@@ -1,10 +1,10 @@
 {
   "issue": 467,
-  "capturedAt": "2026-12-10T04:45:44.483Z",
+  "capturedAt": "2026-12-10T06:31:39.337Z",
   "browser": "Edge",
   "mode": "Server",
   "route": "/components/breadcrumbs",
-  "passed": 17,
+  "passed": 18,
   "failed": 0,
   "checks": [
     {
@@ -148,7 +148,7 @@
       "pass": true,
       "detail": {
         "clientWidth": 544,
-        "scrollWidth": 800,
+        "scrollWidth": 810,
         "scrollLeft": 0
       }
     },
@@ -198,6 +198,33 @@
         "outlineWidth": "2px",
         "outlineOffset": "2px",
         "outlineColor": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "name": "leading and trailing focused-link focus rings are not clipped at either scroll edge",
+      "pass": true,
+      "detail": {
+        "linkCount": 5,
+        "leading": {
+          "active": true,
+          "focusVisible": true,
+          "left": 1,
+          "right": 483.46875,
+          "top": 1,
+          "bottom": 1,
+          "scrollLeft": 0,
+          "maxScrollLeft": 266
+        },
+        "trailing": {
+          "active": true,
+          "focusVisible": true,
+          "left": 262.578125,
+          "right": 145.515625,
+          "top": 1,
+          "bottom": 1,
+          "scrollLeft": 266,
+          "maxScrollLeft": 266
+        }
       }
     },
     {
@@ -255,7 +282,7 @@
         "documentWidth": 305,
         "navWidth": 245,
         "listWidth": 245,
-        "listScrollWidth": 800,
+        "listScrollWidth": 810,
         "overflowX": "auto",
         "flexWrap": "nowrap"
       }
