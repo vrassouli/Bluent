@@ -43,11 +43,34 @@ Each cell produces a JSON record and seven screenshots: desktop Light, 320px, 39
 | Edge / WebAssembly | `runtime/edge-webassembly.json` | `runtime/edge-webassembly-*` |
 | Edge / production InteractiveServer | `runtime/edge-server.json` | `runtime/edge-server-*` |
 
+## Native Windows Contrast Themes and NVDA
+
+**Native acceptance result: 7/7 checks passed.** The test ran on Windows 11 Pro with the built-in **High Contrast White** theme genuinely enabled (not browser-emulated), a headed Microsoft Edge window, and the production-published InteractiveServer route /compatibility/lists-server.
+
+The runner started NVDA **2026.3.2** with an isolated temporary configuration and captured its actual speech.speech.speak debug events. Windows UI Automation inspected the browser accessibility providers; Win32 native keyboard injection exercised the focused options. The test confirmed:
+
+- Windows reports forced-colors: active while native High Contrast White is enabled.
+- Five named Listbox instances render in the live circuit; UI Automation exposes Workspace sections and Choose categories as List controls and their options as ListItem controls.
+- Native ArrowDown moves focus from My files to Recent.
+- Native Space selects the focused Books option in the multiple-select list.
+- NVDA announces all four exercised option names: My files, Recent, Books, and Computers, including list/option context, position and selection state.
+- Forced-colors remains active through native keyboard interaction.
+
+The runner restored the exact original Windows High Contrast state after the test: flags **126**, disabled, with the original High Contrast White scheme retained. NVDA's temporary profile and the test host/browser were cleaned up.
+
+| Artifact | File |
+| --- | --- |
+| Native result (7/7) | native-windows-high-contrast/edge-server-native-hc-white-nvda.json |
+| Windows UI Automation detail | native-windows-high-contrast/edge-server-native-hc-white-nvda-uia.json |
+| NVDA speech-event transcript | native-windows-high-contrast/edge-server-native-hc-white-nvda-speech.txt |
+| Before / after screenshots | native-windows-high-contrast/edge-server-native-hc-white-before-native-uia.png, edge-server-native-hc-white-after-native-uia.png |
+| Test entrypoints | scripts/quality/run_v3_list_native_windows.ps1, probe_v3_list_native_windows.mjs, probe_v3_list_native_uia.ps1 |
+
 ## Evidence limitations
 
 - The browser runner is headless and dispatches synthetic KeyboardEvents through the real DOM/Blazor event pipeline using CDP. This verifies handler/state behavior but does not claim physical keyboard hardware input.
-- Forced-colors and reduced-motion are Chromium emulations. They do **not** substitute for native Windows 11 Contrast Themes.
-- AX-tree output is diagnostic and does **not** establish spoken NVDA, Narrator or VoiceOver acceptance.
-- No native Windows contrast-theme run or spoken screen-reader session was available in this Dev01 pass; these remain unverified, not passed.
+- Forced-colors and reduced-motion in the four-cell browser matrix are Chromium emulations. They do **not** substitute for native Windows Contrast Themes; the separate High Contrast White run above is the genuine OS-level test.
+- AX-tree output is diagnostic and does **not** establish spoken NVDA, Narrator or VoiceOver acceptance. The separate NVDA check is based on actual NVDA speech-event debug records for the four named options only, not a full WCAG or end-to-end speech certification.
+- Native Windows High Contrast White and a scoped NVDA 2026.3.2 speech-event session are now verified in the separate 7/7 native run above. Other Windows Contrast Theme palettes, Narrator, JAWS, VoiceOver and comprehensive spoken-content acceptance remain unverified.
 - The Penpot Page 85 boards are editable but remain Draft / Review Required. No independent human design sign-off or pixel-diff certification is claimed.
 - This is task-branch local runtime evidence. It does not represent hosted GitHub Actions, a merged release, stable 2.x behavior, or a published v3 package.
