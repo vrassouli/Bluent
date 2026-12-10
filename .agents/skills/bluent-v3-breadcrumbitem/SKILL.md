@@ -1,6 +1,6 @@
 # Bluent v3 BreadcrumbItem — Issue #511 task Skill
 
-> Unreleased v3 child component. Use only on v3/issue-511-breadcrumbitem, targeting bluent-v3. Released 2.x Breadcrumb consumers remain governed by the existing 2.x documentation.
+> Unreleased v3 child component, accepted into bluent-v3 by PR #617 (merge commit 2335279a). The v3/issue-511-breadcrumbitem branch is retained for task provenance. Released 2.x Breadcrumb consumers remain governed by the existing 2.x documentation.
 
 ## Source of truth
 

@@ -3,12 +3,18 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
-
 ### BreadcrumbItem (#511) — current-page semantics and decorative separators
 
 - Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.
 - Hide separator list items and redundant icons from the accessibility tree. Correct the separator class spelling; inherit size, direction and root focus/scroll behavior from Breadcrumb #467.
-- Add an editable Penpot Page 84 proposal, v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native spoken AT/OS Contrast Themes and native contrast-mode acceptance remain separate gates.
+- Record three editable Penpot Page 84 boards as AI REVIEWED · ACCEPTED after delegated source/design/API parity review; add the v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native Windows 11 + Edge + production InteractiveServer High Contrast on the combined preview passes 17/17; native spoken NVDA/Narrator/VoiceOver remains untested. The child package stylesheet is reproducibly minified by BundlerMinifier.
+
+
+### Breadcrumb (#467) — edge-safe focus indicator and scrollable trail
+
+- Reserve a 5px scrollport inset on every edge, with compensating block-axis margins, so the 2px focus outline plus 2px offset remains visible at the first and last horizontal scroll positions.
+- Verify focused-link ring geometry at both scroll limits in Chrome and Edge across WebAssembly and production-published static SSR. Preserve the existing public API and native link/Tab behavior; no custom keyboard JavaScript or overflow-menu API is added.
+- Browser matrix: 18/18 assertions in each of four cells (72/72 total), with 28 PNG captures and four JSON reports. Child current-page and separator semantics are now supplied by #511, merged into bluent-v3 by PR #617; spoken AT, independent design approval and PR #616 review remain outstanding.
 ### DropdownSelect (#463) — selected-value disclosure and multi-value synchronization
 
 - Retain the existing DropdownSelect/DropdownList public parameter surface; render a native Button trigger that remains a stable component instance across empty/single/multiple selection, and let the shared Popover own disclosure and dismissal lifecycle.
@@ -121,3 +127,12 @@
 - Correct IsExpandedChanged to deliver the next Boolean value and retain deferred panel content after first expansion.
 - Add group semantics, tooltip keyboard reachability, disabled-link behavior, focus-visible, reduced-motion and forced-colors styling, a source-backed demo and focused renderer tests.
 - Add four editable Penpot boards labelled AI REVIEWED · DESIGN ACCEPTED under delegated task review, including the source-backed single-size/no-density-variant decision; add canonical v3 component/design records, migration entry M42 and task-specific Skill. Native Windows Contrast Themes on Windows 11 Pro build 28000 / Chrome / production InteractiveServer passed 8/8 checks. Local Chrome/Edge × WebAssembly/Production InteractiveServer probes passed 64/64 assertions, with 20 integrity-checked screenshots. All 13 exact-head hosted CI workflows and all reported jobs passed; PR #594 was squash-merged into `bluent-v3` at `1e52484e` on 2026-12-05; Issue #453 is Closed and Project #5 is Done. Spoken Narrator/NVDA/VoiceOver, independent human designer signature and pixel-diff certification are not claimed; screenshots are diagnostic captures from a Windows High Contrast Black host.
+### Breadcrumb (#467) — single-line hierarchy navigation
+
+- Preserve the existing direct API: ChildContent and BreadcrumbSize (Small, Medium, Large, default Medium); do not introduce Fluent React-only props such as item collections or overflow-menu configuration.
+- Keep a named nav landmark containing an ordered list; let consumers localize the landmark name through the inherited AdditionalAttributes surface.
+- Keep the trail on one line and allow horizontal scrolling when it exceeds its inline container; preserve native link Tab/Enter interaction and the existing RTL chevron behavior.
+- Expand /components/breadcrumbs with accessible landmark naming, all three sizes, long-trail/narrow-width and Persian RTL examples. Add the source API inventory, design/API contract, task Skill, focused root-render tests and migration record M53.
+- The child-item non-link current state, separator accessibility and per-item semantics are implemented by sibling #511 and merged into bluent-v3. Root layout, focus-safe scrollport and root RTL remain owned by #467. No automatic route matching, arrow-key navigation, functional overflow menu, new global token, stable 2.x change or release is included.
+
+- **#467 follow-up:** add a visible 2px `:focus-visible` ring to Breadcrumb links, a system `Highlight` fallback for forced-colors, and reduced-motion transition suppression. Expand the demo with native item icons and `Target`, and expand the real-browser matrix with focus/theme/forced-colors/reduced-motion assertions. The shared inherited Tooltip API remains documented but is not claimed as independently browser-verified by this family task.
