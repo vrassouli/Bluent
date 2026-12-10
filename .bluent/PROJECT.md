@@ -1,3 +1,19 @@
+## 2026-12-10 BreadcrumbItem #511 — implementation checkpoint
+
+- Added an editable Penpot Page 84 with three visually inspected DRAFT boards for anatomy/API, states/interaction, and accessibility/themes/RTL. No independent human designer sign-off or pixel-diff approval is claimed.
+- Preserved direct API (Title, Href, Target, Icon) and inherited base members. Current item is now non-link text in an owning li[aria-current="page"]; ancestors remain native anchors; separators and title-redundant icons are hidden from the accessibility tree.
+- Focused renderer regressions: 7/7. Bluent.UI, Demo.Pages and Demo.SSR Release builds passed with 0 warnings/errors. Sass build passed.
+- Browser probe exists for Chrome/Edge × WebAssembly/production Server. Narrow SSR page overflow currently traces to the missing, parent-owned #467 root scrollport stylesheet because the task branch is based on bluent-v3 before PR #616 is merged. Combined #467/#511 validation is required and must not be masked in the child issue.
+- Chromium AX exposes the current item as a list item with visible static text; the test response did not include a separate current-state property. DOM aria-current is verified. Spoken AT and native Windows Contrast Themes remain unclaimed.
+- #511 remains In progress on v3/issue-511-breadcrumbitem, targeting bluent-v3; #467 owns root layout/scroll. No v2.x, Dev or main changes.
+## 2026-12-10 BreadcrumbItem #511 — implementation checkpoint
+
+- Added an editable Penpot Page 84 with three visually inspected DRAFT boards for anatomy/API, states/interaction, and accessibility/themes/RTL. No independent human designer sign-off or pixel-diff approval is claimed.
+- Preserved direct API (Title, Href, Target, Icon) and inherited base members. Current item is now non-link text in an owning li[aria-current="page"]; ancestors remain native anchors; separators and title-redundant icons are hidden from the accessibility tree.
+- Focused renderer regressions: 7/7. Bluent.UI, Demo.Pages and Demo.SSR Release builds passed with 0 warnings/errors. Sass build passed.
+- Browser probe exists for Chrome/Edge × WebAssembly/production Server. Narrow SSR page overflow currently traces to the missing, parent-owned #467 root scrollport stylesheet because the task branch is based on bluent-v3 before PR #616 is merged. Combined #467/#511 validation is required and must not be masked in the child issue.
+- Chromium AX exposes the current item as a list item with visible static text; the test response did not include a separate current-state property. DOM aria-current is verified. Spoken AT and native Windows Contrast Themes remain unclaimed.
+- #511 remains In progress on v3/issue-511-breadcrumbitem, targeting bluent-v3; #467 owns root layout/scroll. No v2.x, Dev or main changes.
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
