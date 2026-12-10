@@ -209,8 +209,8 @@ def check_server_patch(project_xml:str)->None:
     need(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",version) is not None,
          "SSR package patch must use an explicit stable version")
     major,minor,patch=map(int,version.split("."))
-    need((major,minor)==(10,0) and patch>=15,
-         "SSR WebAssembly.Server must be at least patched 10.0.15 (Nov 10 2026 security advisory)")
+    need((major,minor)==(10,0) and patch>=16,
+         "SSR WebAssembly.Server must be at least patched 10.0.16 (Dec 08 2026 security advisory)")
 
 def check_devserver_patch(project_xml:str,project_label:str)->None:
     root=ET.fromstring(project_xml)
@@ -221,8 +221,8 @@ def check_devserver_patch(project_xml:str,project_label:str)->None:
     need(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+",version) is not None,
          f"{project_label} DevServer patch must use an explicit stable version")
     major,minor,patch=map(int,version.split("."))
-    need((major,minor)==(10,0) and patch>=15,
-         f"{project_label} WebAssembly.DevServer must be at least patched 10.0.15 (Nov 10 2026 security advisory)")
+    need((major,minor)==(10,0) and patch>=16,
+         f"{project_label} WebAssembly.DevServer must be at least patched 10.0.16 (Dec 08 2026 security advisory)")
 
 def check_devserver_projects()->None:
     projects=sorted((*ROOT.glob("src/**/*.csproj"),*ROOT.glob("samples/**/*.csproj")))

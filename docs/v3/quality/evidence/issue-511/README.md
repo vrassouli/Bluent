@@ -86,3 +86,4 @@ Post-remediation verification on the #511 task branch:
 - No explicit 10.0.15 package pins remain in tracked project files.
 
 The combined parent #467 + child #511 preview validation remains the 68/68 browser matrix and 522/522 full test count recorded above. The task-branch-only count is 515/515 because the parent #467 commit is not part of this PR branch.
+The repository's fail-closed security quality guard was updated with the same servicing floor: both WebAssembly.Server and WebAssembly.DevServer now require at least .NET 10.0.16. Its 51 positive/negative contract tests pass, including explicit mutation cases proving that 10.0.15, 10.0.14 and 10.0.7 are rejected. The standalone quality gate checker passes.
