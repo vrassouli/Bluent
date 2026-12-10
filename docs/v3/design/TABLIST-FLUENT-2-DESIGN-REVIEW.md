@@ -1,9 +1,13 @@
 # TabList #465 — delegated Fluent 2 design review
 
-**Decision:** `AI REVIEWED · APPROVED WITH ADAPTATIONS`  
-**Date:** 2026-12-10  
-**Reviewer:** OpenAI assistant, at the maintainer's explicit direction to make the decision against Fluent Design standards.  
-**Scope:** Bluent v3 TabList/Tab and the shared Overflow trigger behavior in PR #615.  
+**Decision:** `AI REVIEWED · APPROVED WITH ADAPTATIONS`
+
+**Date:** 2026-12-10
+
+**Reviewer:** OpenAI assistant, at the maintainer's explicit direction to make the decision against Fluent Design standards.
+
+**Scope:** Bluent v3 TabList/Tab and the shared Overflow trigger behavior in PR #615.
+
 **Not claimed:** independent human designer signature, exact pixel parity, spoken screen-reader acceptance, or a release approval.
 
 ## Decision summary
