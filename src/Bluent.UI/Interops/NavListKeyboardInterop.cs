@@ -19,7 +19,7 @@ internal sealed class NavListKeyboardInterop : IAsyncDisposable
         return await _module.InvokeAsync<bool>("NavListKeyboard.isFocusWithin", elementId);
     }
 
-    public async Task<bool> AttachEscapeHandlerAsync(string elementId, DotNetObjectReference<Bluent.UI.Components.NavList> dotNetReference)
+    public async Task<bool> AttachEscapeHandlerAsync(string elementId, DotNetObjectReference<object> dotNetReference)
     {
         _module ??= await _moduleTask.Value;
         return await _module.InvokeAsync<bool>("NavListKeyboard.attachEscapeHandler", elementId, dotNetReference);

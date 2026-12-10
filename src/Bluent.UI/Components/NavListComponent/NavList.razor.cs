@@ -5,11 +5,11 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class NavList
+public partial class NavList : IAsyncDisposable
 {
     private readonly HashSet<NavItem> _items = [];
     private NavListKeyboardInterop? _keyboardInterop;
-    private DotNetObjectReference<NavList>? _dotNetReference;
+    private DotNetObjectReference<object>? _dotNetReference;
     private bool _escapeHandlerAttached;
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
@@ -55,7 +55,7 @@ public partial class NavList
         {
             try
             {
-                _dotNetReference ??= DotNetObjectReference.Create(this);
+                _dotNetReference ??= DotNetObjectReference.Create<object>(new EscapeCallback(this));
                 _escapeHandlerAttached = await _keyboardInterop.AttachEscapeHandlerAsync(Id, _dotNetReference);
             }
             catch (InvalidOperationException)
@@ -71,12 +71,17 @@ public partial class NavList
         await base.OnAfterRenderAsync(firstRender);
     }
 
-    [JSInvokable]
-    public async Task HandleEscapeAsync(string itemId)
+    private async Task CollapseItemFromEscapeAsync(string itemId)
     {
         var item = _items.FirstOrDefault(candidate => string.Equals(candidate.Id, itemId, StringComparison.Ordinal));
         if (item is not null)
             await item.CollapseFromEscapeAsync();
+    }
+
+    private sealed class EscapeCallback(NavList owner)
+    {
+        [JSInvokable]
+        public Task HandleEscapeAsync(string itemId) => owner.CollapseItemFromEscapeAsync(itemId);
     }
 
     private IEnumerable<KeyValuePair<string, object>> GetNavigationAttributes()
@@ -124,7 +129,7 @@ public partial class NavList
         yield return ("--nav-list-collapsed-width", CollapsedWidth);
     }
 
-    public override async ValueTask DisposeAsync()
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         _items.Clear();
 

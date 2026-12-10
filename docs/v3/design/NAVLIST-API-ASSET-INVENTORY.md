@@ -57,3 +57,7 @@ No new public direct parameter, enum, callback, service or package is introduced
 - Shared Bluent base remains Tooltip and component identity owner; the `Id` is attached to the primary focusable link/button so Tooltip focus behavior continues to work.
 - Browser-native anchors and buttons remain navigation and activation owners.
 - No new global listener, generic keyboard manager, popup, portal or overlay is added.
+
+## Lifecycle contract
+
+`NavList` explicitly implements `IAsyncDisposable` so its root-scoped native Escape listener, .NET callback reference and imported JS module are released with the component. The implementation is explicit-interface based: it adds no new public `DisposeAsync` method or component parameter. The current compiled CLR snapshot records declared methods and members but does not serialize interface lists; this lifecycle interface is therefore documented here as an additive implementation capability rather than silently regenerating the shared inventory baseline.
