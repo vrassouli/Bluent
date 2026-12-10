@@ -28,7 +28,7 @@ Namespace: `Bluent.UI.Components`
 
 The navigation label is supplied by the consumer through the inherited `AdditionalAttributes` capture. Localize the label to the page language. The component intentionally does not hard-code an English landmark name.
 
-A final item without an `Href` is the current item according to the existing source contract. The exact non-link/current-page markup and current-page ARIA state are coordinated with #511; see [known limitations](#known-limitations).
+A BreadcrumbItem without an Href renders non-interactive current-page text inside its owning li[aria-current="page"]. Ancestor destinations remain native links; separator list items and redundant icons are hidden from the accessibility tree.
 
 ## Public API
 
@@ -43,7 +43,7 @@ There is no direct `Items`, `OnClick`, `Overflow`, `AriaLabel`, or route-matchin
 
 ### BreadcrumbItem
 
-The existing source surface, whose independent v3 design/implementation is tracked by #511:
+The BreadcrumbItem source surface, implemented in #511 and now merged into the v3 integration line:
 
 | Member | Type | Default | Description |
 |---|---|---|---|
@@ -72,8 +72,8 @@ The horizontal-scroll behavior is a deliberately small family-level fallback. Fl
 - Give the navigation landmark an accessible name with `aria-label` or `aria-labelledby` supplied by the consumer.
 - Ancestor destinations should be native links. Do not replace native navigation with click-only text.
 - The breadcrumb pattern has no special arrow-key interaction. Use normal Tab/Shift+Tab traversal and Enter activation for links.
-- Separators are decoration, not destinations or focus targets. Their accessible-tree treatment is part of #511.
-- Current-page output and `aria-current="page"` are part of the coordinated #511 item contract; do not assume the previous implementation already meets that contract.
+- Separators are sibling list items with aria-hidden="true"; they are not destinations or focus targets.
+- An item without Href renders as non-interactive text, and its owning list item exposes aria-current="page". Ancestor items remain native anchors.
 
 ## Keyboard focus, contrast, and motion
 
@@ -81,7 +81,7 @@ Keyboard focus on an ancestor link is shown with a 2px solid outline and a 2px o
 
 In browser forced-colors mode, the focus ring falls back to the system `Highlight` color and retains native forced-color adjustment. Under `prefers-reduced-motion: reduce`, Breadcrumb link transitions are disabled.
 
-The Chrome/Edge evidence includes browser-emulated forced-colors and reduced-motion checks. These are browser media-feature tests, **not** native Windows Contrast Themes/High Contrast acceptance. Spoken NVDA, Narrator and VoiceOver behavior is also not claimed by Chromium accessibility-tree inspection.
+The Chrome/Edge evidence includes browser-emulated forced-colors and reduced-motion checks. A separate Windows 11 + Edge + production InteractiveServer native High Contrast run for the integrated family passed 17/17 assertions on 2026-12-10. Spoken NVDA, Narrator and VoiceOver behavior remains untested and is not inferred from Chromium accessibility-tree inspection.
 ## Direction, theme, and motion
 
 Direction follows the host `dir` context. The existing separator icon is mirrored in RTL through the host direction selector; labels and icon spacing use the component's logical inline spacing. The size and color styles use existing Fluent-derived tokens; this task adds no global design token, density, or theme parameter. No JavaScript interaction or custom keyboard listener is owned by the Breadcrumb root.
@@ -96,10 +96,9 @@ References:
 
 ## Known limitations and ownership
 
-1. **BreadcrumbItem semantics are being completed in #511.** The current source renders the current item as an anchor without an href attribute and without aria-current; that is not equivalent to a non-link current-page node. The same item issue owns separator presentation/accessible-tree treatment and the aria-current decision.
-2. There is no functional overflow menu or collapsed-item interaction. The ellipsis shown in design annotations is explanatory only. Pointer-tooltip runtime is provided by the shared Tooltip/Popover base and is not included as a verified Breadcrumb-specific behavior in this task.
-3. No automatic route matching, label derivation, item collection, arrow-key navigation, breadcrumb-specific callback, or JavaScript lifecycle is provided.
-4. Native Windows Contrast Themes, spoken screen-reader testing, and exhaustive browser/viewport visual validation are tracked as evidence gates rather than inferred from HtmlRenderer output.
+1. There is no functional overflow menu or collapsed-item interaction. The ellipsis shown in design annotations is explanatory only. Pointer-tooltip runtime is provided by the shared Tooltip/Popover base and is not included as a verified Breadcrumb-specific behavior in this task.
+2. No automatic route matching, label derivation, item collection, arrow-key navigation, breadcrumb-specific callback, or JavaScript lifecycle is provided.
+3. Spoken screen-reader testing (NVDA, Narrator or VoiceOver) and pixel-diff certification are not claimed. Native Windows High Contrast was exercised for the integrated family; the exact scope is recorded in the evidence ledger.
 
 ## Verification
 

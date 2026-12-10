@@ -18,7 +18,7 @@
                 <BreadcrumbItem Title="Order 42" />
             </Breadcrumb>
             <p class="mt-3 text-neutral-secondary">
-                The accessible name belongs to the navigation landmark. The last item represents the current page in the existing item contract; see the linked #511 semantics note below.
+                The last item is non-interactive current-page text with aria-current="page". Separators and redundant icons are decorative.
             </p>
         </section>
 
@@ -35,7 +35,7 @@
                 <BreadcrumbItem Title="Current page" />
             </Breadcrumb>
             <p class="mt-3 text-neutral-secondary">
-                The child item supports a native anchor target and optional leading icon. Tooltip parameters are inherited from BluentUiComponentBase; their shared Popover trigger behavior is tracked separately from this family-root change.
+                Ancestor items use native anchors with optional leading icons and Target. The final item is non-link current-page text with aria-current="page". Tooltip configuration is inherited from the common base and is not claimed as independently browser-tested here.
             </p>
         </section>
 
@@ -99,7 +99,7 @@
                 <li>Links use native Tab/Shift+Tab and Enter behavior. Breadcrumb adds no arrow-key navigation or roving tabindex; keyboard focus has a visible 2px outline.</li>
                 <li>The trail never wraps. Narrow content scrolls horizontally; there is no collapsed overflow menu, disclosure button, portal or dismissal action in the current API.</li>
                 <li>There is no automatic route matching, item collection, component event, disabled-item parameter, or loading/error state API.</li>
-                <li>Provide a localized accessible name on the navigation landmark. The current-page non-link markup, <code>aria-current</code> and separator tree semantics are owned by #511 and remain under integration.</li>
+                <li>Provide a localized accessible name on the navigation landmark. The current page is non-interactive text inside li[aria-current="page"]; separator list items and redundant icons are hidden from the accessibility tree.</li>
             </ul>
         </section>
     </div>

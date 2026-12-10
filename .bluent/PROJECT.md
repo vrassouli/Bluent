@@ -1,24 +1,17 @@
-## 2026-12-10 Breadcrumb #467 — scrollport focus-edge correction
+## 2026-12-10 Breadcrumb family (#467 + #511) — integrated implementation checkpoint
 
-- Browser geometry review found the previous 3px block inset and zero inline inset clipped the root link's 2px outline/2px offset at the scrollport edges. Root list now reserves 5px on every edge (`box-sizing:border-box`, `padding:5px`, `margin-block:-5px`, `scroll-padding:5px`) without changing the public API or adding JavaScript keyboard behavior.
-- Browser probe now measures the focused ring at both `scrollLeft=0` and maximum horizontal scroll. Chrome/Edge × WebAssembly/production static SSR: **18/18 per cell, 72/72 total**, zero failures. Twenty-eight PNG captures (seven per cell) and four JSON results are retained.
-- Earlier published head `c5b01b6e` has 9/9 hosted workflows green. The new scrollport correction is local and needs exact-head CI after push. Full Release build/test and docs guards are being rerun against this follow-up.
-- Project #5 remains **In progress**; PR #616 remains Draft. #511 owns the child current-item semantics/separator. Native spoken AT/OS Contrast Themes, independent design approval and independent PR review remain outstanding. Penpot boards remain DRAFT; the follow-up board sync attempt did not complete.
-- Changes remain on `v3/issue-467-breadcrumb` targeting `bluent-v3`; no Dev/main/stable/2.x code or package was touched.
-## 2026-12-10 Breadcrumb #467 — follow-up keyboard and browser evidence
+- Project #5: #511 is **Done** after PR #617 was squash-merged into bluent-v3 as 2335279a427cf53b3d8d1edd6f84873ef159b494 with **63/63 exact-head checks green**. #467 remains **In progress** while the root integration PR #616 is reconciled and validated.
+- Root task branch: v3/issue-467-breadcrumb → bluent-v3. It now includes the accepted #511 child implementation. No Dev/main/stable/2.x source, package, release or deployment changed.
+- Design: Penpot Page 83 (#467) and Page 84 (#511) have three editable boards each. They are marked **AI REVIEWED · ACCEPTED** after delegated source/design/API parity review; this is not an independent human designer signature or pixel-diff certification.
+- Root contract: one named nav containing an ordered list; single-line horizontally scrollable trail; Small/Medium/Large sizes; logical RTL separator; 2px focus-visible ring with a 5px scrollport inset at every edge; system Highlight fallback and reduced-motion support. Public root API remains ChildContent and Size.
+- Child contract: ancestors are native links with Target; current item is non-interactive text inside li[aria-current="page"]; separators are sibling list items hidden from the accessibility tree and redundant icons are decorative. Existing Title/Href/Target/Icon API is preserved.
+- Combined local acceptance: Chrome/Edge × WebAssembly/production InteractiveServer **68/68** browser assertions; focused combined renderer tests **14/14**; Release solution build **0 warnings/0 errors**; full tests **522/522**. Child-only Release suite **515/515**.
+- Native Windows 11 + Edge + production InteractiveServer High Contrast on the combined preview: **17/17** assertions, including the real OS forced-colors: active signal. The previous Windows High Contrast state was restored. Native spoken NVDA/Narrator/VoiceOver output remains untested; no blanket WCAG certification is claimed.
+- Packaged stylesheet generation is reproducible: bundleconfig.json emits wwwroot/bluent.ui.components.min.css from compiled component CSS; the child current-item, corrected separator, RTL and reduced-motion rules are in the consumer asset.
+- Parent PR #616 is being reconciled with merged bluent-v3; exact-head CI and combined validation must pass before #467 is marked Done.
+- Foundation #421 remains open for its broader 66-family coverage ledger; that project-wide ledger is separate from the completed BreadcrumbItem child issue.
+- All work remains isolated to bluent-v3; no Dev/main/stable/2.x changes.
 
-- Added the missing root-level `:focus-visible` outline (2px, offset 2px) using `--colorStrokeFocus2` with system Highlight fallback; added forced-colors Highlight fallback and reduced-motion transition suppression.
-- Demo now proves item icons and native `Target="_blank"` without claiming shared Tooltip pointer runtime. Tooltip parameters remain inherited; their runtime belongs to the shared Tooltip/Popover base and was not certified by #467.
-- Re-ran Chrome/Edge × WebAssembly/production static SSR: **17/17 each, 68/68 total**. New assertions cover focus visibility, theme switch, browser-emulated forced-colors, reduced motion and current #511 DOM gap. Twenty PNG captures and four JSON results are retained.
-- This remains an implementation follow-up on the existing PR; #467 stays In progress until #511 integration and the outstanding native AT/OS and design/review gates are accepted.
-## 2026-12-10 Breadcrumb #467 — root-family implementation checkpoint
-
-- Project #5 Status remains **In progress**. Work is isolated on `v3/issue-467-breadcrumb`, based on `bluent-v3`; no Dev/main/stable/2.x source, package, release or deployment changes.
-- Editable Penpot Page 83 has three DRAFT design boards (anatomy/API, state/RTL/responsive, accessibility/theme/ownership). Source API inventory, v3 reference, migration M53, task Skill and evidence ledger are recorded.
-- Root Breadcrumb styles now keep the trail single-line and horizontally scrollable; the `/components/breadcrumbs` demo covers all three sizes, long paths and Persian RTL. Direct public parameters are unchanged.
-- Release solution build: 0 warnings / 0 errors; full test suite **515/515**; focused renderer/API tests **7/7**; Chrome/Edge × WebAssembly/production static SSR **48/48** browser assertions. Four JSON reports and eight PNG screenshots are under `docs/v3/quality/evidence/issue-467/runtime/`.
-- **Not complete yet:** sibling #511 owns the current item non-link markup, `aria-current`, decorative separator accessibility and child focus ring. The current DOM was verified as an `<a>` without `href` and without `aria-current`; no child semantics are claimed fixed here. Spoken AT, native OS Contrast Themes, independent human design acceptance and exact-head hosted CI/PR review remain open.
-- No merge, Issue close, or Project #5 Review/Done promotion is implied by this checkpoint.
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.

@@ -3,12 +3,18 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### BreadcrumbItem (#511) — current-page semantics and decorative separators
+
+- Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.
+- Hide separator list items and redundant icons from the accessibility tree. Correct the separator class spelling; inherit size, direction and root focus/scroll behavior from Breadcrumb #467.
+- Record three editable Penpot Page 84 boards as AI REVIEWED · ACCEPTED after delegated source/design/API parity review; add the v3 child reference, design/API contract, source inventory, migration M54, task Skill, renderer regressions and LTR/RTL showcase. Native Windows 11 + Edge + production InteractiveServer High Contrast on the combined preview passes 17/17; native spoken NVDA/Narrator/VoiceOver remains untested. The child package stylesheet is reproducibly minified by BundlerMinifier.
+
 
 ### Breadcrumb (#467) — edge-safe focus indicator and scrollable trail
 
 - Reserve a 5px scrollport inset on every edge, with compensating block-axis margins, so the 2px focus outline plus 2px offset remains visible at the first and last horizontal scroll positions.
 - Verify focused-link ring geometry at both scroll limits in Chrome and Edge across WebAssembly and production-published static SSR. Preserve the existing public API and native link/Tab behavior; no custom keyboard JavaScript or overflow-menu API is added.
-- Browser matrix: 18/18 assertions in each of four cells (72/72 total), with 28 PNG captures and four JSON reports. Current-page item semantics remain tracked under #511; native OS contrast, spoken AT and independent design/PR review remain outstanding.
+- Browser matrix: 18/18 assertions in each of four cells (72/72 total), with 28 PNG captures and four JSON reports. Child current-page and separator semantics are now supplied by #511, merged into bluent-v3 by PR #617; spoken AT, independent design approval and PR #616 review remain outstanding.
 ### DropdownSelect (#463) — selected-value disclosure and multi-value synchronization
 
 - Retain the existing DropdownSelect/DropdownList public parameter surface; render a native Button trigger that remains a stable component instance across empty/single/multiple selection, and let the shared Popover own disclosure and dismissal lifecycle.
@@ -127,6 +133,6 @@
 - Keep a named nav landmark containing an ordered list; let consumers localize the landmark name through the inherited AdditionalAttributes surface.
 - Keep the trail on one line and allow horizontal scrolling when it exceeds its inline container; preserve native link Tab/Enter interaction and the existing RTL chevron behavior.
 - Expand /components/breadcrumbs with accessible landmark naming, all three sizes, long-trail/narrow-width and Persian RTL examples. Add the source API inventory, design/API contract, task Skill, focused root-render tests and migration record M53.
-- Coordinate the child-item non-link current state, separator accessibility and per-item focus treatment with sibling #511. These gaps are explicitly not claimed fixed by the root-family change. No automatic route matching, arrow-key navigation, functional overflow menu, new global token, stable 2.x change or release is included.
+- The child-item non-link current state, separator accessibility and per-item semantics are implemented by sibling #511 and merged into bluent-v3. Root layout, focus-safe scrollport and root RTL remain owned by #467. No automatic route matching, arrow-key navigation, functional overflow menu, new global token, stable 2.x change or release is included.
 
 - **#467 follow-up:** add a visible 2px `:focus-visible` ring to Breadcrumb links, a system `Highlight` fallback for forced-colors, and reduced-motion transition suppression. Expand the demo with native item icons and `Target`, and expand the real-browser matrix with focus/theme/forced-colors/reduced-motion assertions. The shared inherited Tooltip API remains documented but is not claimed as independently browser-verified by this family task.

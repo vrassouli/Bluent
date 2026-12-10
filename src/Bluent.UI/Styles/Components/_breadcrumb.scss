@@ -103,32 +103,51 @@
             }
 
             &.current {
-                > a {
+                > .current {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    height: var(--bui-breadcrumb-item-height);
+                    padding: var(--bui-breadcrumb-item-padding);
+                    margin: 0;
+                    overflow: hidden;
+                    border: var(--strokeWidthThin) solid transparent;
+                    border-radius: var(--borderRadiusMedium);
+                    background-color: transparent;
+                    color: inherit;
+                    font-family: var(--fontFamilyBase);
+                    font-size: var(--bui-breadcrumb-text-font-size);
+                    line-height: var(--bui-breadcrumb-text-line-height);
                     font-weight: var(--fontWeightSemibold);
+                    white-space: nowrap;
                     cursor: default;
+                    user-select: text;
 
-                    &:hover {
-                        color: unset;
-                        background-color: unset;
+                    > .icon,
+                    > .active-icon {
+                        line-height: var(--bui-breadcrumb-icon-line-height);
+                        font-size: var(--bui-breadcrumb-icon-size);
+                        height: var(--bui-breadcrumb-icon-size);
+                        width: var(--bui-breadcrumb-icon-size);
+                        margin-inline-end: var(--spacingHorizontalXS);
+                    }
 
-                        > .active-icon {
-                            color: unset;
-                        }
+                    > .active-icon {
+                        display: none;
+                    }
 
-                        &:active {
-                            color: unset;
-                            background-color: unset;
-
-                            > .active-icon {
-                                color: unset;
-                            }
-                        }
+                    > .title {
+                        display: inline-block;
+                        line-height: inherit;
+                        font-size: inherit;
+                        white-space: nowrap;
                     }
                 }
             }
         }
 
-        > .seperator {
+        > .separator {
             display: flex;
             align-items: center;
             flex: 0 0 auto;
@@ -168,7 +187,7 @@
 .rtl, [dir="rtl"] {
     .bui-breadcrumb {
         > .list {
-            > .seperator {
+            > .separator {
                 > .icon {
                     transform: rotate(180deg);
                 }
