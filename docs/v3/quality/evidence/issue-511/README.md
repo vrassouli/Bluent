@@ -1,11 +1,11 @@
-﻿# BreadcrumbItem #511 — combined validation evidence
+# BreadcrumbItem #511 — combined validation evidence
 
 Branch: v3/issue-511-breadcrumbitem
 Target: bluent-v3
 Implementation commit: 42aa41efa5bba100b0b782d5c648ea8c72e96cbb
 Parent integration tested: #467 commit 19ef2452a8016a5aa7f607ea6fa64716b62da93e
 Validation date: 2026-12-10
-Status: implementation prepared for independent review; unreleased
+Status: delegated AI technical/design review complete; unreleased
 
 ## Design
 
@@ -16,7 +16,7 @@ Page ID: 68e15949-3fec-800f-8009-13148e3b2284
 - States/interaction: 68e15949-3fec-800f-8009-13148ff593c5
 - Accessibility/themes/RTL: 68e15949-3fec-800f-8009-13149210bcc0
 
-Three editable boards were exported and visually inspected. They remain DRAFT proposals; no independent human design sign-off or pixel-diff acceptance is claimed.
+Three editable boards were exported, visually inspected, and compared with the source DOM/API and combined runtime evidence. A delegated AI design/API parity review found no blocking mismatch; all three boards are marked AI REVIEWED · DESIGN ACCEPTED. This is not an independent human designer signature or pixel-diff certification. The review corrected the Penpot DOM examples so aria-current=""page"" is on the owning li, matching the implemented markup.
 
 ## Combined browser acceptance
 
@@ -68,12 +68,12 @@ Native NVDA, Narrator and VoiceOver spoken output were not tested. Native Window
 
 ## Remaining workflow gates
 
-- Exact-head GitHub Actions CI: all required workflows passed except the WebKit/macOS Portal Lab job, which was cancelled while queued and has been re-run as attempt 2. Independent PR review is still unrecorded.
-- Review of the DRAFT Penpot boards by the design/maintainer owner.
+- Exact-head GitHub Actions CI: Latest exact-head GitHub Actions CI completed with 63/63 checks succeeded and zero failures. A delegated AI technical review is recorded separately as a COMMENT, not as a maintainer approval.
+- No additional design/maintainer review is required for the delegated AI review requested in this task; an independent human sign-off is not claimed.
 - Native spoken AT and native Windows Contrast Themes, if those environments are available.
 - Parent #467 remains dependent on child #511 acceptance and the combined trail. Neither issue should be marked Done until its target-branch PR is accepted and merged into bluent-v3.
 
-This evidence records local technical verification only. It does not claim human design approval, native assistive-technology acceptance or release readiness.
+This evidence records local technical verification and delegated AI design/API parity acceptance. It does not claim an independent human designer signature, native assistive-technology acceptance, native Windows Contrast Themes acceptance or release readiness.
 ## Hosted-CI security remediation
 
 The initial hosted Release build surfaced the newly published high-severity ASP.NET Core advisory GHSA-rqwp-67g9-2w53 / CVE-2026-136568 through the transitive Microsoft.Extensions.Validation 10.0.15 package. The repository had explicit ASP.NET Core / Microsoft.Extensions 10.0.15 PackageReferences across ten project files. These were aligned to **10.0.16**, the patched .NET 10 servicing version. This is a dependency-security/build-enablement adjustment only; Breadcrumb public API and runtime behavior are unchanged.

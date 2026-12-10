@@ -10,7 +10,7 @@
 - Design/API contract: docs/v3/design/BREADCRUMBITEM-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: docs/v3/design/BREADCRUMBITEM-API-ASSET-INVENTORY.md
 - Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M54
-- Penpot file: Bluent v3 Design System, Page 84 68e15949-3fec-800f-8009-13148e3b2284; boards 68e15949-3fec-800f-8009-13148e653e1f, 68e15949-3fec-800f-8009-13148ff593c5, 68e15949-3fec-800f-8009-13149210bcc0. All remain DRAFT proposals.
+- Penpot file: Bluent v3 Design System, Page 84 68e15949-3fec-800f-8009-13148e3b2284; boards 68e15949-3fec-800f-8009-13148e653e1f, 68e15949-3fec-800f-8009-13148ff593c5, 68e15949-3fec-800f-8009-13149210bcc0. All three editable boards are marked AI REVIEWED · ACCEPTED after delegated source/design parity review. This is not a human designer sign-off; native spoken AT and native Windows Contrast Themes remain unclaimed.
 - Source: src/Bluent.UI/Components/BreadcrumbComponent/BreadcrumbItem.razor(.cs)
 - Style: src/Bluent.UI/Styles/Components/_breadcrumb.scss
 - Tests: tests/RegexSampleGeneratorTest/BreadcrumbItemRenderSemanticsTests.cs

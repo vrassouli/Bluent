@@ -1,7 +1,7 @@
 ## 2026-12-10 BreadcrumbItem #511 — implementation ready for review
 
-- Project #5 Status: **Review**. PR #617 targets bluent-v3. Hosted checks are green apart from one cancelled WebKit job, which has been re-queued as attempt 2; no review submission has been recorded yet.
-- Added three editable Penpot Page 84 boards for anatomy/API, states/interaction, and accessibility/themes/RTL. They remain DRAFT proposals; no independent human design signature or pixel-diff certification is claimed.
+- Project #5 Status: **Review**. PR #617 targets bluent-v3. Latest exact-head CI completed: 63/63 checks succeeded, with zero failures. Delegated AI technical review is recorded as a COMMENT, not a maintainer approval.
+- Added three editable Penpot Page 84 boards for anatomy/API, states/interaction, and accessibility/themes/RTL. All three are marked AI REVIEWED · ACCEPTED after delegated design/API parity review. Independent human sign-off and pixel-diff certification are not claimed. Page 83 (#467) was also reviewed and its current-page DOM example corrected to match li[aria-current=""page""].
 - Preserved the existing Title/Href/Target/Icon API and inherited base members. Current items are non-link text inside li[aria-current="page"]; ancestor destinations remain native anchors; separators and redundant icons are decorative.
 - Combined parent #467 + child #511 validation passed Chrome/Edge × WebAssembly/production InteractiveServer: 68/68. Narrow viewport document overflow is prevented by the parent-owned root scrollport and the long trail remains internally scrollable.
 - Combined renderer tests passed 14/14; the full preview Release solution build had 0 warnings/errors and full tests passed 522/522. On the child-only task branch, full tests passed 515/515.
