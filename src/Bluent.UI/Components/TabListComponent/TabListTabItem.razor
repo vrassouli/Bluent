@@ -11,16 +11,38 @@
     __builder.AddAttribute(5, "class", GetComponentClass());
     __builder.AddAttribute(6, "style", Style);
     __builder.AddAttribute(7, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-    __builder.OpenRegion(8);
+
+    if (!IsLink && TabList is TabList tabList && tabList.IsPanelMode)
+    {
+        __builder.AddAttribute(8, "role", "tab");
+        __builder.AddAttribute(9, "aria-selected", tabList.IsSelected(this) ? "true" : "false");
+        if (ChildContent is not null)
+            __builder.AddAttribute(10, "aria-controls", tabList.GetTabPanelId(this));
+        __builder.AddAttribute(11, "tabindex", tabList.GetTabIndex(this).ToString());
+    }
+    else if (IsLink)
+    {
+        if (IsLinkActive)
+            __builder.AddAttribute(12, "aria-current", "page");
+
+        if (string.IsNullOrEmpty(Text) &&
+            !string.IsNullOrWhiteSpace(MenuLabel) &&
+            !(AdditionalAttributes?.ContainsKey("aria-label") ?? false))
+        {
+            __builder.AddAttribute(13, "aria-label", MenuLabel);
+        }
+    }
+
+    __builder.OpenRegion(14);
 }
 
 @if (Icon.HasValue)
 {
     @if (Icon.Value.Filled.HasValue)
     {
-        <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" />
+        <Icon Value="@Icon" Variant="IconVariant.Filled" Class="active-icon" aria-hidden="true" />
     }
-    <Icon Value="@Icon" Class="icon"/>
+    <Icon Value="@Icon" Class="icon" aria-hidden="true" />
 }
 @if (!string.IsNullOrEmpty(Text))
 {

@@ -1,11 +1,11 @@
-﻿.bui-tab-list {
+.bui-tab-list {
     display: flex;
 
     > .header {
         > .bui-overflow {
             align-items: stretch;
 
-            > .tab-item {
+            > .overflow-items > .tab-item {
                 text-transform: none;
                 outline-style: none;
                 padding: var(--spacingVerticalM) var(--spacingHorizontalMNudge);
@@ -22,6 +22,12 @@
                 position: relative;
                 text-decoration: none;
                 color: var(--colorNeutralForeground2);
+
+                &:focus-visible {
+                    outline: 2px solid var(--colorStrokeFocus2, Highlight);
+                    outline-offset: 2px;
+                    z-index: 1;
+                }
 
                 > .icon {
                     width: 20px;
@@ -169,7 +175,7 @@
             &.vertical {
                 width: max-content;
 
-                > .tab-item {
+                > .overflow-items > .tab-item {
 
                     &:hover {
                         &:before {
@@ -209,6 +215,11 @@
             flex: 1;
             overflow: auto;
 
+            &:focus-visible {
+                outline: 2px solid var(--colorStrokeFocus2, Highlight);
+                outline-offset: 2px;
+            }
+
             &.selected {
                 display: flex;
             }
@@ -238,7 +249,7 @@
     &.subtle {
         > .header {
             > .bui-overflow {
-                > .tab-item {
+                > .overflow-items > .tab-item {
                     &:hover {
                         background-color: var(--colorSubtleBackgroundHover);
 
@@ -254,7 +265,7 @@
     &.small {
         > .header {
             > .bui-overflow {
-                > .tab-item {
+                > .overflow-items > .tab-item {
                     padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
                     gap: var(--spacingHorizontalXXS);
 
@@ -275,7 +286,7 @@
                 }
 
                 &.vertical {
-                    > .tab-item {
+                    > .overflow-items > .tab-item {
                         &:hover {
                             &:before {
                                 top: var(--spacingHorizontalSNudge);
@@ -302,7 +313,7 @@
     &.large {
         > .header {
             > .bui-overflow {
-                > .tab-item {
+                > .overflow-items > .tab-item {
                     padding: var(--spacingVerticalL) var(--spacingHorizontalMNudge);
                     gap: var(--spacingHorizontalSNudge);
 
@@ -340,7 +351,7 @@
                 }
 
                 &.vertical {
-                    > .tab-item {
+                    > .overflow-items > .tab-item {
                         &:hover {
                             &:before {
                                 top: var(--spacingHorizontalM);
@@ -370,7 +381,7 @@
         &.vertical {
             > .header {
                 > .bui-overflow {
-                    > .tab-item {
+                    > .overflow-items > .tab-item {
                         &:hover {
                             &:before {
                                 right: 0;
@@ -388,5 +399,17 @@
                 }
             }
         }
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-tab-list > .panels > .tab-panel:focus-visible {
+        outline-color: Highlight;
     }
 }

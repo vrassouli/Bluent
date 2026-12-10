@@ -4,17 +4,35 @@
 
 <div id="@GetOverflowId()" class="@string.Join(' ', GetOverflowClasses())">
  
-    <CascadingValue Value="this" IsFixed>
-        <CascadingValue Value="@(new OverflowRenderContext(false))" IsFixed>
-            @ChildContent
+    @if (WrapItemsInContainer)
+    {
+        <div class="overflow-items" @attributes="GetItemsContainerAttributes()">
+            <CascadingValue Value="this" IsFixed>
+                <CascadingValue Value="@(new OverflowRenderContext(false))" IsFixed>
+                    @ChildContent
+                </CascadingValue>
+            </CascadingValue>
+        </div>
+    }
+    else
+    {
+        <CascadingValue Value="this" IsFixed>
+            <CascadingValue Value="@(new OverflowRenderContext(false))" IsFixed>
+                @ChildContent
+            </CascadingValue>
         </CascadingValue>
-    </CascadingValue>
-    <Popover @ref="_overflowPopover" Placement="@(Orientation == Orientation.Horizontal ? Placement.BottomEnd : Placement.RightStart)" KeepSurface>
+    }
+    <Popover @ref="_overflowPopover" Placement="@(Orientation == Orientation.Horizontal ? Placement.BottomEnd : Placement.RightStart)"
+             KeepSurface
+             AccessibleTriggerState="true">
         <Trigger>
-            <Button Icon="@FluentIcons.MoreHorizontal"
-                    ShowDropdownIndicator="false"
-                    Appearance="ButtonAppearance.Transparent"
-                    Class="overflow-button align-self-center" />
+            <CascadingValue Name="BluentButtonManagedMenuTrigger" Value="true" IsFixed="true">
+                <Button Icon="@FluentIcons.MoreHorizontal"
+                        ShowDropdownIndicator="false"
+                        Appearance="ButtonAppearance.Transparent"
+                        aria-label="@OverflowButtonAccessibleName"
+                        Class="overflow-button align-self-center" />
+            </CascadingValue>
         </Trigger>
         <Surface>
             <MenuList Class="overflow-menu">

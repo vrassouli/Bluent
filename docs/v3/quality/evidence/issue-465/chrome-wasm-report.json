@@ -1,0 +1,999 @@
+{
+  "issue": 465,
+  "branch": "v3/issue-465-tablist",
+  "browser": "Chrome",
+  "mode": "WebAssembly (Debug host; root base href)",
+  "route": "/components/tablists",
+  "checks": [
+    {
+      "name": "Panel composition exposes tablist and an accessible name",
+      "pass": true,
+      "detail": {
+        "listCount": 15,
+        "wrapperRole": "tablist",
+        "wrapperName": "Arrivals, departures and conditions",
+        "panelTabs": [
+          {
+            "id": "f17666a60",
+            "text": "Arrivals",
+            "selected": "true",
+            "tabIndex": 0,
+            "disabled": false,
+            "controls": "f17666a60_panel",
+            "visible": true
+          },
+          {
+            "id": "f68547dfe",
+            "text": "Departures",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f68547dfe_panel",
+            "visible": false
+          },
+          {
+            "id": "f77a12cf2",
+            "text": "Conditions",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f77a12cf2_panel",
+            "visible": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "f17666a60_panel",
+            "selected": true,
+            "label": "f17666a60",
+            "tabIndex": 0,
+            "visible": true
+          },
+          {
+            "id": "f68547dfe_panel",
+            "selected": false,
+            "label": "f68547dfe",
+            "tabIndex": -1,
+            "visible": false
+          },
+          {
+            "id": "f77a12cf2_panel",
+            "selected": false,
+            "label": "f77a12cf2",
+            "tabIndex": -1,
+            "visible": false
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "root": "<div data-testid=\"tablist-overflow\" id=\"f768f51fa\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f768f51fa_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f1fbd0d99\" class=\"tab-item selected\" role=\"tab\" aria-selected",
+          "triggerHtml": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc50638e\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc50638e_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f1d128bf7\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31e7d242\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "triggerLabel": "More tabs",
+          "triggerHasPopup": "menu",
+          "triggerExpanded": "false",
+          "triggerControls": "fc50638e_surface",
+          "controlledSurfaceExists": true
+        },
+        "href": {
+          "found": true,
+          "anchors": [
+            {
+              "href": "/components/tablists?tab1",
+              "label": "Item 1",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab2",
+              "label": "Item 2",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab3",
+              "label": "Item 3",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab4",
+              "label": "Item 4",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists",
+              "label": "Current page",
+              "visibleText": "",
+              "current": "page",
+              "role": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Panel tabs expose reciprocal tab/panel relationships",
+      "pass": true,
+      "detail": {
+        "listCount": 15,
+        "wrapperRole": "tablist",
+        "wrapperName": "Arrivals, departures and conditions",
+        "panelTabs": [
+          {
+            "id": "f17666a60",
+            "text": "Arrivals",
+            "selected": "true",
+            "tabIndex": 0,
+            "disabled": false,
+            "controls": "f17666a60_panel",
+            "visible": true
+          },
+          {
+            "id": "f68547dfe",
+            "text": "Departures",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f68547dfe_panel",
+            "visible": false
+          },
+          {
+            "id": "f77a12cf2",
+            "text": "Conditions",
+            "selected": "false",
+            "tabIndex": -1,
+            "disabled": false,
+            "controls": "f77a12cf2_panel",
+            "visible": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "f17666a60_panel",
+            "selected": true,
+            "label": "f17666a60",
+            "tabIndex": 0,
+            "visible": true
+          },
+          {
+            "id": "f68547dfe_panel",
+            "selected": false,
+            "label": "f68547dfe",
+            "tabIndex": -1,
+            "visible": false
+          },
+          {
+            "id": "f77a12cf2_panel",
+            "selected": false,
+            "label": "f77a12cf2",
+            "tabIndex": -1,
+            "visible": false
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "root": "<div data-testid=\"tablist-overflow\" id=\"f768f51fa\" class=\"bui-tab-list horizontal w-100\" style=\"width: 320px; max-width: 100%;\"><div class=\"header\"><div id=\"f768f51fa_overflow\" class=\"bui-overflow horizontal\"><div class=\"overflow-items\" role=\"tablist\" aria-label=\"Workspace pages\"><!--!--><!--!--><!--!--><!--!--><button type=\"button\" id=\"f1fbd0d99\" class=\"tab-item selected\" role=\"tab\" aria-selected",
+          "triggerHtml": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc50638e\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc50638e_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f1d128bf7\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31e7d242\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "triggerLabel": "More tabs",
+          "triggerHasPopup": "menu",
+          "triggerExpanded": "false",
+          "triggerControls": "fc50638e_surface",
+          "controlledSurfaceExists": true
+        },
+        "href": {
+          "found": true,
+          "anchors": [
+            {
+              "href": "/components/tablists?tab1",
+              "label": "Item 1",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab2",
+              "label": "Item 2",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab3",
+              "label": "Item 3",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists?tab4",
+              "label": "Item 4",
+              "visibleText": "",
+              "current": null,
+              "role": null
+            },
+            {
+              "href": "/components/tablists",
+              "label": "Current page",
+              "visibleText": "",
+              "current": "page",
+              "role": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Panel selection has exactly one selected visible panel",
+      "pass": true,
+      "detail": [
+        {
+          "id": "f17666a60_panel",
+          "selected": true,
+          "label": "f17666a60",
+          "tabIndex": 0,
+          "visible": true
+        },
+        {
+          "id": "f68547dfe_panel",
+          "selected": false,
+          "label": "f68547dfe",
+          "tabIndex": -1,
+          "visible": false
+        },
+        {
+          "id": "f77a12cf2_panel",
+          "selected": false,
+          "label": "f77a12cf2",
+          "tabIndex": -1,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "name": "Selected panels expose a sequential focus target",
+      "pass": true,
+      "detail": [
+        {
+          "id": "f17666a60_panel",
+          "selected": true,
+          "label": "f17666a60",
+          "tabIndex": 0,
+          "visible": true
+        },
+        {
+          "id": "f68547dfe_panel",
+          "selected": false,
+          "label": "f68547dfe",
+          "tabIndex": -1,
+          "visible": false
+        },
+        {
+          "id": "f77a12cf2_panel",
+          "selected": false,
+          "label": "f77a12cf2",
+          "tabIndex": -1,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "name": "Href items remain accessible native anchors, not panel tabs",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "anchors": [
+          {
+            "href": "/components/tablists?tab1",
+            "label": "Item 1",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab2",
+            "label": "Item 2",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab3",
+            "label": "Item 3",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists?tab4",
+            "label": "Item 4",
+            "visibleText": "",
+            "current": null,
+            "role": null
+          },
+          {
+            "href": "/components/tablists",
+            "label": "Current page",
+            "visibleText": "",
+            "current": "page",
+            "role": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Horizontal ArrowRight moves focus without activating a tab",
+      "pass": true,
+      "detail": {
+        "before": [
+          "true",
+          "false",
+          "false"
+        ],
+        "afterArrow": {
+          "active": "Details",
+          "selected": [
+            "true",
+            "false",
+            "false"
+          ],
+          "tabIndexes": [
+            -1,
+            0,
+            -1
+          ]
+        }
+      }
+    },
+    {
+      "name": "Enter manually activates focused panel tab",
+      "pass": true,
+      "detail": {
+        "active": "Details",
+        "selected": [
+          "false",
+          "true",
+          "false"
+        ],
+        "visiblePanels": 1,
+        "activePanelTabIndex": -1
+      }
+    },
+    {
+      "name": "Interactive panel is not an extra sequential focus stop",
+      "pass": true,
+      "detail": {
+        "active": "Details",
+        "selected": [
+          "false",
+          "true",
+          "false"
+        ],
+        "visiblePanels": 1,
+        "activePanelTabIndex": -1
+      }
+    },
+    {
+      "name": "Tab from a selected tab with interactive content enters its first child control",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "Details action",
+        "testId": "tab-panel-action"
+      }
+    },
+    {
+      "name": "Shift+Tab from a panel control returns to its selected tab",
+      "pass": true,
+      "detail": {
+        "role": "tab",
+        "text": "Details",
+        "selected": "true",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "End moves focus to the last enabled tab without selecting it",
+      "pass": true,
+      "detail": {
+        "expected": "History",
+        "actual": "History"
+      }
+    },
+    {
+      "name": "Home moves focus to the first enabled tab",
+      "pass": true,
+      "detail": {
+        "expected": "Summary",
+        "actual": "Summary"
+      }
+    },
+    {
+      "name": "Space manually activates the focused panel tab",
+      "pass": true,
+      "detail": {
+        "active": "Summary",
+        "selected": [
+          "true",
+          "false",
+          "false"
+        ]
+      }
+    },
+    {
+      "name": "Tab from the selected tab enters its active panel",
+      "pass": true,
+      "detail": {
+        "role": "tabpanel",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Shift+Tab re-enters on the selected tab, not the last focused unselected tab",
+      "pass": true,
+      "detail": {
+        "role": "tab",
+        "text": "Summary",
+        "selected": "true",
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Vertical TabList declares vertical orientation",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "orientation": "vertical",
+        "tabs": [
+          {
+            "id": "f6805d41e",
+            "text": "Arrivals"
+          },
+          {
+            "id": "f42f0d746",
+            "text": "Departures"
+          },
+          {
+            "id": "f5f3dbb30",
+            "text": "Conditions"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vertical ArrowDown moves focus to the next visible tab",
+      "pass": true,
+      "detail": {
+        "expected": "Departures",
+        "actual": "Departures"
+      }
+    },
+    {
+      "name": "Disabled tabs are skipped by arrow navigation",
+      "pass": true,
+      "detail": {
+        "disabled": {
+          "found": true,
+          "tabs": [
+            {
+              "id": "f35c0b495",
+              "text": "First Tab",
+              "disabled": false,
+              "tabIndex": 0,
+              "visible": true
+            },
+            {
+              "id": "f75dae6ad",
+              "text": "Second Tab",
+              "disabled": true,
+              "tabIndex": -1,
+              "visible": true
+            },
+            {
+              "id": "fa5d6942",
+              "text": "Third Tab",
+              "disabled": false,
+              "tabIndex": -1,
+              "visible": true
+            },
+            {
+              "id": "f146cff55",
+              "text": "Fourth Tab",
+              "disabled": false,
+              "tabIndex": -1,
+              "visible": true
+            }
+          ]
+        },
+        "next": "Third Tab"
+      }
+    },
+    {
+      "name": "RTL TabList reports RTL direction and tab semantics",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "direction": "rtl",
+        "tabs": [
+          {
+            "id": "f58fe1a0b",
+            "text": "نمای کلی",
+            "tabIndex": 0
+          },
+          {
+            "id": "f184b4b07",
+            "text": "فعالیت‌ها",
+            "tabIndex": -1
+          },
+          {
+            "id": "f181913b6",
+            "text": "گزارش‌ها",
+            "tabIndex": -1
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL ArrowLeft moves to the next visual tab",
+      "pass": true,
+      "detail": {
+        "expected": "فعالیت‌ها",
+        "actual": "فعالیت‌ها"
+      }
+    },
+    {
+      "name": "320px TabList moves excess tabs into overflow and shows trigger",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "width": 492,
+        "wrapperWidth": 460,
+        "triggerDisplay": "flex",
+        "triggerRect": {
+          "w": 32,
+          "h": 32,
+          "x": 1066,
+          "y": 358.96875
+        },
+        "triggerId": "fc50638e",
+        "triggerHtml": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc50638e\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc50638e_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f1d128bf7\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31e7d242\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+        "triggerLabel": "More tabs",
+        "triggerHasPopup": "menu",
+        "triggerExpanded": "false",
+        "triggerControls": "fc50638e_surface",
+        "controlsTargetIdValid": true,
+        "tabs": [
+          {
+            "id": "f1fbd0d99",
+            "text": "Overview",
+            "selected": "true",
+            "tabIndex": 0,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f75addf8e",
+            "text": "Activity",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f7ad258ac",
+            "text": "Reports and analytics",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f453ec8d7",
+            "text": "Administration settings",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          },
+          {
+            "id": "f69fba18b",
+            "text": "Unavailable destination",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          }
+        ],
+        "overflowItems": [
+          "Administration settings",
+          "Unavailable destination"
+        ],
+        "menuItems": []
+      }
+    },
+    {
+      "name": "Overflow trigger is a named menu button with a valid optional controls IDREF",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "width": 492,
+        "wrapperWidth": 460,
+        "triggerDisplay": "flex",
+        "triggerRect": {
+          "w": 32,
+          "h": 32,
+          "x": 1066,
+          "y": 358.96875
+        },
+        "triggerId": "fc50638e",
+        "triggerHtml": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc50638e\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc50638e_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f1d128bf7\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31e7d242\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+        "triggerLabel": "More tabs",
+        "triggerHasPopup": "menu",
+        "triggerExpanded": "false",
+        "triggerControls": "fc50638e_surface",
+        "controlsTargetIdValid": true,
+        "tabs": [
+          {
+            "id": "f1fbd0d99",
+            "text": "Overview",
+            "selected": "true",
+            "tabIndex": 0,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f75addf8e",
+            "text": "Activity",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f7ad258ac",
+            "text": "Reports and analytics",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f453ec8d7",
+            "text": "Administration settings",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          },
+          {
+            "id": "f69fba18b",
+            "text": "Unavailable destination",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": true,
+            "display": "none",
+            "visible": false
+          }
+        ],
+        "overflowItems": [
+          "Administration settings",
+          "Unavailable destination"
+        ],
+        "menuItems": []
+      }
+    },
+    {
+      "name": "Overflow leaves a visible tab navigation entry point",
+      "pass": true,
+      "detail": {
+        "visibleTabs": [
+          {
+            "id": "f1fbd0d99",
+            "text": "Overview",
+            "selected": "true",
+            "tabIndex": 0,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f75addf8e",
+            "text": "Activity",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          },
+          {
+            "id": "f7ad258ac",
+            "text": "Reports and analytics",
+            "selected": "false",
+            "tabIndex": -1,
+            "overflowing": false,
+            "display": "flex",
+            "visible": true
+          }
+        ],
+        "overflow": {
+          "found": true,
+          "width": 492,
+          "wrapperWidth": 460,
+          "triggerDisplay": "flex",
+          "triggerRect": {
+            "w": 32,
+            "h": 32,
+            "x": 1066,
+            "y": 358.96875
+          },
+          "triggerId": "fc50638e",
+          "triggerHtml": "<button type=\"button\" aria-label=\"More tabs\" id=\"fc50638e\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"fc50638e_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f1d128bf7\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f31e7d242\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "triggerLabel": "More tabs",
+          "triggerHasPopup": "menu",
+          "triggerExpanded": "false",
+          "triggerControls": "fc50638e_surface",
+          "controlsTargetIdValid": true,
+          "tabs": [
+            {
+              "id": "f1fbd0d99",
+              "text": "Overview",
+              "selected": "true",
+              "tabIndex": 0,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f75addf8e",
+              "text": "Activity",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f7ad258ac",
+              "text": "Reports and analytics",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": false,
+              "display": "flex",
+              "visible": true
+            },
+            {
+              "id": "f453ec8d7",
+              "text": "Administration settings",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": true,
+              "display": "none",
+              "visible": false
+            },
+            {
+              "id": "f69fba18b",
+              "text": "Unavailable destination",
+              "selected": "false",
+              "tabIndex": -1,
+              "overflowing": true,
+              "display": "none",
+              "visible": false
+            }
+          ],
+          "overflowItems": [
+            "Administration settings",
+            "Unavailable destination"
+          ],
+          "menuItems": []
+        }
+      }
+    },
+    {
+      "name": "Overflow trigger opens the shared Popover/MenuList surface",
+      "pass": true,
+      "detail": {
+        "triggerClick": {
+          "x": 1082,
+          "y": 569.96875,
+          "disabled": false,
+          "tag": "BUTTON",
+          "text": "",
+          "dispatchMode": "CDP pointer"
+        },
+        "opened": {
+          "active": "<div id=\"f522a1718\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Administration settings</div></div>",
+          "triggerState": {
+            "id": "fc50638e",
+            "label": "More tabs",
+            "hasPopup": "menu",
+            "expanded": "true",
+            "controls": "fc50638e_surface",
+            "controlsTargetExists": true,
+            "controlsTargetIdValid": true
+          },
+          "surfaces": [
+            "<div id=\"fc50638e_surface\" class=\"bui-popover-surface default bottom-end show\" data-bui-v3-modal-trigger=\"fc50638e\" style=\"left: 921.578px; top: 591.969px;\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f733bf885\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f3d0d7149\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Overview</div></div><!--!-->\n                <!--!--><!--!--><div id=\"f50fa8b\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity</div></div><!--!-->\n                <!--!--><!--!--><div id"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Overflow menu opening updates aria-expanded to true",
+      "pass": true,
+      "detail": {
+        "expandedAfterOpen": "true",
+        "opened": {
+          "active": "<div id=\"f522a1718\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Administration settings</div></div>",
+          "triggerState": {
+            "id": "fc50638e",
+            "label": "More tabs",
+            "hasPopup": "menu",
+            "expanded": "true",
+            "controls": "fc50638e_surface",
+            "controlsTargetExists": true,
+            "controlsTargetIdValid": true
+          },
+          "surfaces": [
+            "<div id=\"fc50638e_surface\" class=\"bui-popover-surface default bottom-end show\" data-bui-v3-modal-trigger=\"fc50638e\" style=\"left: 921.578px; top: 591.969px;\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f733bf885\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f3d0d7149\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Overview</div></div><!--!-->\n                <!--!--><!--!--><div id=\"f50fa8b\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Activity</div></div><!--!-->\n                <!--!--><!--!--><div id"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Open menu disclosure IDREF resolves to its live Popover surface when present",
+      "pass": true,
+      "detail": {
+        "id": "fc50638e",
+        "label": "More tabs",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "fc50638e_surface",
+        "controlsTargetExists": true,
+        "controlsTargetIdValid": true
+      }
+    },
+    {
+      "name": "Selecting an overflow MenuItem selects and reveals its original panel",
+      "pass": true,
+      "detail": {
+        "overflowSelection": {
+          "x": 1009.7734375,
+          "y": 616.9133911132812,
+          "visible": true,
+          "role": "menuitem",
+          "text": "Administration settings",
+          "dispatchMode": "CDP pointer"
+        },
+        "afterOverflowSelection": {
+          "selectedText": "Administration settings",
+          "selectedVisible": true,
+          "tabIndex": 0,
+          "panelFound": true,
+          "panelHidden": false,
+          "visiblePanels": 1,
+          "openSurfaces": 0,
+          "triggerExpanded": "false",
+          "triggerControls": "fc50638e_surface",
+          "activeClass": "bui-button icon transparent overflow-button align-self-center",
+          "activeText": ""
+        }
+      }
+    },
+    {
+      "name": "Selecting an overflow MenuItem dismisses its Popover and restores focus to the trigger",
+      "pass": true,
+      "detail": {
+        "selectedText": "Administration settings",
+        "selectedVisible": true,
+        "tabIndex": 0,
+        "panelFound": true,
+        "panelHidden": false,
+        "visiblePanels": 1,
+        "openSurfaces": 0,
+        "triggerExpanded": "false",
+        "triggerControls": "fc50638e_surface",
+        "activeClass": "bui-button icon transparent overflow-button align-self-center",
+        "activeText": ""
+      }
+    },
+    {
+      "name": "Overflow menu dismissal updates aria-expanded to false",
+      "pass": true,
+      "detail": {
+        "selectedText": "Administration settings",
+        "selectedVisible": true,
+        "tabIndex": 0,
+        "panelFound": true,
+        "panelHidden": false,
+        "visiblePanels": 1,
+        "openSurfaces": 0,
+        "triggerExpanded": "false",
+        "triggerControls": "fc50638e_surface",
+        "activeClass": "bui-button icon transparent overflow-button align-self-center",
+        "activeText": ""
+      }
+    },
+    {
+      "name": "Browser dark color-scheme emulation is active",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "tabListBackground": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "Browser forced-colors emulation is active",
+      "pass": true,
+      "detail": {
+        "active": true
+      }
+    },
+    {
+      "name": "Native Tab navigation exposes a visible tab focus ring in forced-colors emulation",
+      "pass": true,
+      "detail": {
+        "target": {
+          "targetId": "f4ee444d9",
+          "previousTag": "DIV",
+          "previousText": "Administration panel content.",
+          "targetFound": true
+        },
+        "focus": {
+          "id": "f4ee444d9",
+          "active": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgba(0, 230, 255, 0.8)",
+          "focusVisible": true
+        }
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal scroll",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "hostWidth": 268,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": 3,
+        "trigger": "flex"
+      }
+    },
+    {
+      "name": "320px TabList still exposes overflow trigger and hidden tabs",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "hostWidth": 268,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": 3,
+        "trigger": "flex"
+      }
+    },
+    {
+      "name": "No unexpected browser runtime, console, or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "pass": 35,
+  "fail": 0,
+  "capturedAt": "2026-12-10T13:23:58.531Z"
+}

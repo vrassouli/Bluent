@@ -1,4 +1,4 @@
-export class Overflow {
+﻿export class Overflow {
     private _element: HTMLElement;
     private _overflowMenu: HTMLElement;
     private _isHorizontal: boolean;
@@ -33,14 +33,22 @@ export class Overflow {
         try {
             this.disconnectMutionObserver();
 
-            let children = Array.from(this._element.children)
+            const itemsContainer = this._element.querySelector<HTMLElement>(':scope > .overflow-items');
+            let children = Array.from((itemsContainer ?? this._element).children)
                 .filter(child => !child.classList.contains('overflow-button'));
             let overflowMenuChildren = Array.from(this._overflowMenu.children);
 
             this.clearOverflowingItems(children);
             this.clearOverflowingItems(overflowMenuChildren);
 
-            let firstOverflow = this.getFirstOverflowIndex(children);
+            let firstOverflow = this.getFirstOverflowIndex(children, itemsContainer ?? this._element, itemsContainer !== null, false);
+
+            // The trigger starts hidden and therefore does not initially consume
+            // flex space inside the opt-in items wrapper. Once overflow is found,
+            // reserve its width before marking items so visible tabs never end up
+            // clipped behind the trigger.
+            if (itemsContainer && firstOverflow !== -1)
+                firstOverflow = this.getFirstOverflowIndex(children, itemsContainer, true, true);
 
             this.setOverflowingItems(firstOverflow, children);
             this.setOverflowingItems(firstOverflow, overflowMenuChildren);
@@ -72,31 +80,33 @@ export class Overflow {
         }
     }
 
-    private getFirstOverflowIndex(children: Array<Element>): number {
+    private getFirstOverflowIndex(children: Array<Element>, container: HTMLElement, hasItemsContainer: boolean, reserveOverflowButton: boolean): number {
         if (this._isHorizontal) {
-            let paddingStart = parseInt(window.getComputedStyle(this._element, null).getPropertyValue('padding-inline-start'));
-            let paddingEnd = parseInt(window.getComputedStyle(this._element, null).getPropertyValue('padding-inline-end'));
-            let width = this._element.clientWidth;
-            let availableWidth = width - paddingStart - paddingEnd;
+            let computedStyle = window.getComputedStyle(container, null);
+            let paddingStart = parseInt(computedStyle.getPropertyValue('padding-inline-start')) || 0;
+            let paddingEnd = parseInt(computedStyle.getPropertyValue('padding-inline-end')) || 0;
+            let width = container.clientWidth;
+            let availableWidth = width - paddingStart - paddingEnd - (hasItemsContainer && !reserveOverflowButton ? 0 : this._overflowButtonWidth);
 
             for (let i = 0; i < children.length; i++) {
                 let child = children[i];
                 let offsetEnd = this.getOffsetEnd(child) - paddingStart;
 
-                if ((offsetEnd + this._overflowButtonWidth) > availableWidth) {
+                if (offsetEnd > availableWidth) {
                     return i;
                 }
             }
         } else {
-            let paddingTop = parseInt(window.getComputedStyle(this._element, null).getPropertyValue('padding-top'));
-            let paddingBottom = parseInt(window.getComputedStyle(this._element, null).getPropertyValue('padding-bottom'));
-            let Height = this._element.clientHeight;
-            let availableHeight = Height - paddingTop - paddingBottom;
+            let computedStyle = window.getComputedStyle(container, null);
+            let paddingTop = parseInt(computedStyle.getPropertyValue('padding-top')) || 0;
+            let paddingBottom = parseInt(computedStyle.getPropertyValue('padding-bottom')) || 0;
+            let Height = container.clientHeight;
+            let availableHeight = Height - paddingTop - paddingBottom - (hasItemsContainer && !reserveOverflowButton ? 0 : this._overflowButtonHeight);
 
             for (let i = 0; i < children.length; i++) {
                 let child = children[i];
                 let offsetEnd = (<HTMLElement>child).offsetTop + (<HTMLElement>child).offsetHeight - paddingTop;
-                if ((offsetEnd + this._overflowButtonHeight) > availableHeight) {
+                if (offsetEnd > availableHeight) {
                     return i;
                 }
             }

@@ -1,15 +1,21 @@
 ﻿using Bluent.UI.Components.TabListComponent;
+using Bluent.UI.Interops;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class TabList
+public partial class TabList : IAsyncDisposable
 {
     //private bool _shouldCheckOverflow;
     private readonly List<TabListTabItem> _tabItems = new();
     private readonly List<Tab> _tabs = new();
     private bool _selectedIndexWasSpecified;
+    private TabListKeyboardInterop? _keyboardInterop;
+    private bool _keyboardInitialized;
+
+    [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
     [Parameter] public TabListAppearance Appearance { get; set; } = TabListAppearance.Transparent;
     [Parameter] public TabListSize Size { get; set; } = TabListSize.Medium;
@@ -33,6 +39,70 @@ public partial class TabList
         }
     }
 
+    private protected override bool WrapItemsInContainer => true;
+
+    private protected override string OverflowButtonAccessibleName => "More tabs";
+
+    internal bool IsPanelMode => _tabItems.Count > 0 && _tabItems.All(tab => !tab.IsLink);
+
+    private protected override IReadOnlyDictionary<string, object>? GetItemsContainerAttributes()
+    {
+        if (!IsPanelMode)
+            return null;
+
+        var attributes = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["role"] = "tablist"
+        };
+
+        if (Orientation == Orientation.Vertical)
+            attributes["aria-orientation"] = "vertical";
+
+        if (AdditionalAttributes?.TryGetValue("aria-labelledby", out var labelledBy) == true &&
+            !string.IsNullOrWhiteSpace(labelledBy?.ToString()))
+        {
+            attributes["aria-labelledby"] = labelledBy!;
+        }
+        else if (AdditionalAttributes?.TryGetValue("aria-label", out var label) == true &&
+                 !string.IsNullOrWhiteSpace(label?.ToString()))
+        {
+            attributes["aria-label"] = label!;
+        }
+
+        return attributes;
+    }
+
+    private IReadOnlyDictionary<string, object>? GetRootAttributes()
+    {
+        if (!IsPanelMode || AdditionalAttributes is null)
+            return AdditionalAttributes;
+
+        var attributes = new Dictionary<string, object>(AdditionalAttributes, StringComparer.OrdinalIgnoreCase);
+        attributes.Remove("role");
+        attributes.Remove("aria-label");
+        attributes.Remove("aria-labelledby");
+        attributes.Remove("aria-orientation");
+        return attributes;
+    }
+
+    internal string GetTabPanelId(TabListTabItem tabItem) => $"{tabItem.Id}_panel";
+
+    internal int GetTabIndex(TabListTabItem tabItem)
+    {
+        if (!IsPanelMode)
+            return -1;
+
+        var enabledTabs = _tabItems.Where(tab => !tab.IsDisabledTab).ToArray();
+        if (enabledTabs.Length == 0)
+            return -1;
+
+        var selected = SelectedTab;
+        if (selected is null || selected.IsDisabledTab)
+            selected = enabledTabs[0];
+
+        return ReferenceEquals(tabItem, selected) ? 0 : -1;
+    }
+
     public override IEnumerable<string> GetClasses()
     {
         yield return "bui-tab-list";
@@ -53,18 +123,38 @@ public partial class TabList
         await base.SetParametersAsync(parameters);
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
-            StateHasChanged();
+        await base.OnAfterRenderAsync(firstRender);
 
-        // if (_shouldCheckOverflow)
-        // {
-        //     CheckOverflow();
-        //     _shouldCheckOverflow = false;
-        // }
+        if (!RendererInfo.IsInteractive || !IsPanelMode)
+            return;
 
-        base.OnAfterRender(firstRender);
+        if (!_keyboardInitialized)
+        {
+            _keyboardInterop = new TabListKeyboardInterop(JsRuntime);
+            await _keyboardInterop.AttachAsync(GetOverflowId());
+            _keyboardInitialized = true;
+        }
+        else if (_keyboardInterop is not null)
+        {
+            await _keyboardInterop.SyncAsync();
+        }
+    }
+
+    async ValueTask IAsyncDisposable.DisposeAsync()
+    {
+        try
+        {
+            if (_keyboardInterop is not null)
+                await _keyboardInterop.DisposeAsync();
+        }
+        finally
+        {
+            _keyboardInterop = null;
+            _keyboardInitialized = false;
+            await base.DisposeAsync();
+        }
     }
 
     internal void Add(TabListTabItem tabItem)

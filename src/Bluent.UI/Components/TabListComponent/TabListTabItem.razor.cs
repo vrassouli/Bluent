@@ -22,7 +22,10 @@ public partial class TabListTabItem
     [CascadingParameter] public Overflow TabList { get; set; } = default!;
     [Inject] private NavigationManager NavigationManager { get; set; } = default!;
 
-    private bool IsLink => !string.IsNullOrEmpty(Href);
+    internal bool IsLink => !string.IsNullOrEmpty(Href);
+    internal bool IsDisabledTab => IsDisabled;
+    internal bool IsLinkActive => _isLinkActive;
+    private bool _isLinkActive;
 
     protected override void OnInitialized()
     {
@@ -67,16 +70,16 @@ public partial class TabListTabItem
         if (Orientation != Orientation.Horizontal)
             yield return Orientation.ToString().Kebaberize();
 
-        if (TabList is TabList tabList && tabList.IsSelected(this))
+        if (IsLink ? _isLinkActive : TabList is TabList tabList && tabList.IsSelected(this))
             yield return "selected";
     }
 
-    private void ClickHandler()
+    private async Task ClickHandler()
     {
-        if (TabList is TabList tabList)
+        if (!IsLink && TabList is TabList tabList)
             tabList.SelectTab(this);
 
-        OnClick.InvokeAsync();
+        await OnClick.InvokeAsync();
     }
 
     internal void OnStateChanged()
@@ -105,12 +108,10 @@ public partial class TabListTabItem
         var hrefAbsolute = Href == null ? null : NavigationManager.ToAbsoluteUri(Href).AbsoluteUri;
         var isActive = UrlMatcher.ShouldMatch(Match, NavigationManager.Uri, hrefAbsolute);
 
-        if (TabList is TabList tabList)
+        if (_isLinkActive != isActive)
         {
-            if (isActive)
-                tabList.SelectTab(this);
-            else
-                tabList.DeselectTab(this);
+            _isLinkActive = isActive;
+            StateHasChanged();
         }
     }
 }

@@ -1,4 +1,4 @@
-using Bluent.UI.Interops;
+﻿using Bluent.UI.Interops;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -15,6 +15,13 @@ public abstract partial class Overflow
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public Orientation Orientation { get; set; } = Orientation.Horizontal;
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
+
+    private protected virtual bool WrapItemsInContainer => false;
+
+    /// <summary>Contextual accessible name for the shared overflow menu trigger.</summary>
+    private protected virtual string OverflowButtonAccessibleName => "More items";
+
+    private protected virtual IReadOnlyDictionary<string, object>? GetItemsContainerAttributes() => null;
 
     protected IEnumerable<string> GetOverflowClasses()
     {
@@ -65,6 +72,9 @@ public abstract partial class Overflow
             await base.DisposeAsync();
         }
     }
+
+    internal Task CloseOverflowAsync(bool restoreFocus = false)
+        => _overflowPopover?.CloseAsync(restoreFocus) ?? Task.CompletedTask;
 
     protected void CheckOverflow()
     {

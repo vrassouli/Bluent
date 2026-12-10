@@ -8,6 +8,27 @@
         flex-shrink: 0;
     }
 
+    > .overflow-items {
+        box-sizing: border-box;
+        display: flex;
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        min-block-size: 0;
+        overflow: hidden;
+    }
+
+    &.horizontal {
+        > .overflow-items {
+            flex-direction: row;
+        }
+    }
+
+    &.vertical {
+        > .overflow-items {
+            flex-direction: column;
+        }
+    }
+
     &.vertical {
         flex-direction: column;
     }
@@ -16,7 +37,8 @@
         flex-direction: row;
     }
 
-    > .overflowing {
+    > .overflowing,
+    > .overflow-items > .overflowing {
         display: none !important;
     }
 

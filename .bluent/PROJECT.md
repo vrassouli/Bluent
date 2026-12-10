@@ -12,6 +12,19 @@
 - Foundation #421 remains open for its broader 66-family coverage ledger; that project-wide ledger is separate from the completed BreadcrumbItem child issue.
 - All work remains isolated to bluent-v3; no Dev/main/stable/2.x changes.
 
+## 2026-12-10 TabList #465 — current implementation and accessibility acceptance
+
+- Task branch `v3/issue-465-tablist` and PR [#615](https://github.com/vrassouli/Bluent/pull/615) target `bluent-v3` only. Current task head before base synchronization: `9b4a0cf73047049182a3d62ded34895c210aca25`.
+- Implementation and local validation: full Release solution build with warnings as errors (0 warnings / 0 errors), full test suite 515/515, focused TabList renderer 7/7, quality-contract tests 51/51, docs and Skills contracts clean, Markdown links validated, NuGet vulnerability audit clean. Current Chrome/Blazor WASM TabList probe: 35/35; shared Menu Runtime: Chrome WASM and production InteractiveServer 40/40 each; MenuList consumers: Chrome WASM and production InteractiveServer 24/24 each.
+- Overflow pointer regression fixed by removing the inherited Tooltip only from the icon-only trigger that already owns the menu Popover; named menu-button semantics and shared Popover/MenuList behavior remain. No public API was added. Direct .NET 10 patch references are 10.0.16 and quality gates reject older vulnerable references.
+- Design: maintainer-delegated AI review is **AI REVIEWED · ACCEPTED WITH ADAPTATIONS**. Page 44 and the contract/light/dark/responsive boards were updated and read back in the owned Penpot file. Fluent 2 overflow's tab-like recommendation is deliberately adapted to the detached menu-button/MenuList owner model to preserve WAI-ARIA ownership. This is not an independent human designer signature or pixel-diff certification.
+- Native accessibility evidence on source SHA `4916d47db38cfeff0d920270318929b3072ebdd5`: Windows 11 Pro / Edge 158 High Contrast Black and White each 35/35; NVDA 2026.3.2 live speech-engine events/transcript recorded for group, tabs, menu button, popup and hidden-tab selection. The host had no audio output device, so physical audible playback is not claimed. Narrator/VoiceOver are not claimed.
+- Exact-head GitHub Actions for evidence/doc head `9b4a0cf73047049182a3d62ded34895c210aca25`: 14/14 workflows and 68/68 checks passed. This head adds evidence/docs/scripts only; TabList source was exercised at `4916d47db38cfeff0d920270318929b3072ebdd5`.
+- Synchronized the task branch with `bluent-v3` BreadcrumbItem #511 in merge commit `f79667be`; preserved both tasks and regenerated combined component CSS. On the merged tree: Release build 0 warnings/errors, full suite 522/522, TabList renderer 7/7, quality contracts 51/51, docs/Skills/links pass, and fresh Chrome/WASM TabList 35/35 using real CDP pointer input.
+- Keep the work unreleased and isolated: no stable `Dev`/`main`, 2.x packages, releases or deployments were changed.
+
+## 2026-12-10 BreadcrumbItem #511 — implementation ready for review
+
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
