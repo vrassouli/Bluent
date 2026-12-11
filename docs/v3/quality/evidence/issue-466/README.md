@@ -29,6 +29,7 @@
 - `src/Bluent.UI.Scripts/src/Popover/Popover.ts` now associates pending focus restoration with a monotonically increasing generation. Every subsequent open or close invalidates older delayed acknowledgements; only the latest dismissal may perform the async focus repair. No public API changed.
 - Local Chrome regression: **124/124 × 3** on WASM and **93/93** on production InteractiveServer, with zero failed assertions. Full .NET suite **537/537**; all four Release builds **0 warnings / 0 errors**.
 - Evidence summary: `popover-focus-generation-local-validation.json`; individual run reports are retained as `popover-wasm-focus-generation-1/2/3.json` and `popover-server-focus-generation.json`. The Windows hosted rerun on the next PR merge SHA remains the final confirmation gate.
+- The checker and tests now enforce the generation-owned focus contract: Map-backed pending restore generations, invalidation on later opens/closes, and rejection of stale async acknowledgements. The exact Node 24 workflow step reproduces locally with zero dist diff; Popover bundle tests **33/33** and Label contract tests **11/11**.
 
 SHA-256:
 - `NavItem.razor.cs`: `c03bb05d58113463af599a4b3e03664469a999f21288449b4f67c1c8e9ec9920`
@@ -40,6 +41,8 @@ SHA-256:
 - `ItemsList.razor.cs`: `c2a90a57937d1b344b0e37e10f9b735b713b5031abaf0dba96d746500931c2de`
 - `ListItem.razor.cs`: `a22f38d37f4dac49b9a24cfbb93bad72b8f78c4b5ad9ae87db44f244b4b6e93f`
 - `Popover.ts`: `714d5b5075e7763dae9669e9712c42fdece8a2ba560cd9ccc2e4d26747223c05`
+- `Popover bundle contract checker`: `c0e95d343f4dcbfb1a812f0647dba475b86db48e0dc751985efdb8e6bca7c57f`
+- `Popover bundle contract tests`: `ffaa7767cb67a8f32fcc2e6c3a89af0bebbf26403ba1ade0d1b8d39fdd27f35c`
 - `Popover focus-generation contract test`: `bbdf040de4c2a3510631465fe3a57bd14be704eef6e3681d00e670365b720bc2`
 - `NavLists.razor`: `82508156964695f4440ff7bd5d31e943ec37a26eb2759ce6e0bbcb07663d8a36`
 - `NavListDrawerContent.razor`: `4d582ba7058d25d63e4d942b1eea06c9f3bdb23699d35d2c6dec5b2c49cc974f`
