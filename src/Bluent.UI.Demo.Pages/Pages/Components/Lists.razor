@@ -13,21 +13,21 @@
 
         <h3>Default</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList>
-                <ListItem Text="My files" Icon="@FluentIcons.Folder"></ListItem>
-                <ListItem Text="Recent" Icon="@FluentIcons.History" Selected></ListItem>
-                <ListItem Text="Shared" Icon="@FluentIcons.People"></ListItem>
-                <ListItem Text="Recycle bin" Icon="@FluentIcons.BinRecycle"></ListItem>
+            <ItemsList aria-label="Workspace sections">
+                <ListItem Text="My files" Icon="@FluentIcons.Folder" @bind-Selected="_isMyFilesSelected"></ListItem>
+                <ListItem Text="Recent" Icon="@FluentIcons.History" @bind-Selected="_isRecentSelected"></ListItem>
+                <ListItem Text="Shared" Icon="@FluentIcons.People" @bind-Selected="_isSharedSelected"></ListItem>
+                <ListItem Text="Recycle bin" Icon="@FluentIcons.BinRecycle" @bind-Selected="_isRecycleBinSelected"></ListItem>
             </ItemsList>
         </section>
 
         <h3>Multiselect</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList SelectionMode="SelectionMode.Multiple" SelectedItemsChanged="SelectedItemsChanged">
-                <ListItem Text="Books" Icon="@FluentIcons.Book"></ListItem>
-                <ListItem Text="Computers" Icon="@FluentIcons.Desktop"></ListItem>
-                <ListItem Text="Cars" Icon="@FluentIcons.VehicleCar" Selected></ListItem>
-                <ListItem Text="Animals" Icon="@FluentIcons.AnimalDog"></ListItem>
+            <ItemsList SelectionMode="SelectionMode.Multiple" SelectedItemsChanged="SelectedItemsChanged" aria-label="Choose categories">
+                <ListItem Text="Books" Icon="@FluentIcons.Book" @bind-Selected="_isBooksSelected"></ListItem>
+                <ListItem Text="Computers" Icon="@FluentIcons.Desktop" @bind-Selected="_isComputersSelected"></ListItem>
+                <ListItem Text="Cars" Icon="@FluentIcons.VehicleCar" @bind-Selected="_isCarsSelected"></ListItem>
+                <ListItem Text="Animals" Icon="@FluentIcons.AnimalDog" @bind-Selected="_isAnimalsSelected"></ListItem>
             </ItemsList>
 
             <Card Class="mt-3">
@@ -39,17 +39,19 @@
 
         <h3>No selection</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList SelectionMode="SelectionMode.None">
+            <ItemsList SelectionMode="SelectionMode.None" aria-label="Available categories">
                 <ListItem Text="Books" Icon="@FluentIcons.Book"></ListItem>
                 <ListItem Text="Computers" Icon="@FluentIcons.Desktop"></ListItem>
                 <ListItem Text="Cars" Icon="@FluentIcons.VehicleCar"></ListItem>
                 <ListItem Text="Animals" Icon="@FluentIcons.AnimalDog"></ListItem>
+                <ListItem Text="Refresh lists" OnClick="RefreshLists" />
             </ItemsList>
+            <p class="mt-2">Refresh invoked: @_refreshCount</p>
         </section>
 
         <h3>No icon</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList>
+            <ItemsList aria-label="Books without icons">
                 <ListItem Text="Books"></ListItem>
                 <ListItem Text="Computers"></ListItem>
                 <ListItem Text="Cars"></ListItem>
@@ -59,7 +61,7 @@
 
         <h3>Mixed icon</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList>
+            <ItemsList aria-label="Mixed icon items">
                 <ListItem Text="Books" Icon="@FluentIcons.Book"></ListItem>
                 <ListItem Text="Computers"></ListItem>
                 <ListItem Text="Cars" Icon="@FluentIcons.VehicleCar"></ListItem>
@@ -69,7 +71,7 @@
 
         <h3>Navigation</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList>
+            <ItemsList SelectionMode="SelectionMode.None" aria-label="External and internal destinations">
                 <ListItem Text="Github" Href="https://github.com" target="_blank"></ListItem>
                 <ListItem Text="Microsoft" Href="https://microsoft.com" target="_blank"></ListItem>
                 <ListItem Text="Google" Href="https://google.com" target="_blank"></ListItem>
@@ -82,7 +84,7 @@
 
         <h3>Custom content</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ItemsList>
+            <ItemsList aria-label="Recent documents">
                 <ListItem>
                     <div class="d-flex gap-3 justify-content-center">
                         <Avatar Initials="MM" AutoColor />
@@ -126,7 +128,7 @@
         <section class="p-7 rounded-5 shadow-3">
             <Accordion>
                 <AccordionPanel Header="Category 1">
-                    <ItemsList>
+                    <ItemsList SelectionMode="SelectionMode.None" aria-label="Category one navigation">
                         <ListItem Text="Github" Href="https://github.com" target="_blank"></ListItem>
                         <ListItem Text="Microsoft" Href="https://microsoft.com" target="_blank"></ListItem>
                         <ListItem Text="Google" Href="https://google.com" target="_blank"></ListItem>
@@ -134,7 +136,7 @@
                     </ItemsList>
                 </AccordionPanel>
                 <AccordionPanel Header="Category 2">
-                    <ItemsList>
+                    <ItemsList SelectionMode="SelectionMode.None" aria-label="Category two navigation">
                         <ListItem Text="Bluent Lists" Href="/components/lists" Match="NavLinkMatch.All"></ListItem>
                         <ListItem Text="Bluent Lists 1" Href="/components/lists?id=item1" Match="NavLinkMatch.All"></ListItem>
                         <ListItem Text="Bluent Lists 2" Href="/components/lists?id=item2" Match="NavLinkMatch.All"></ListItem>
@@ -182,8 +184,19 @@
 
 @code {
     string? _selectedItems;
+    private bool _isMyFilesSelected;
+    private bool _isRecentSelected = true;
+    private bool _isSharedSelected;
+    private bool _isRecycleBinSelected;
+    private bool _isBooksSelected;
+    private bool _isComputersSelected;
+    private bool _isCarsSelected = true;
+    private bool _isAnimalsSelected;
+    private int _refreshCount;
     List<DataGridSampleModel> _selectedDataListItems = new();
     private List<DataGridSampleModel> _dataSource = DataGridSampleModel.LoadSample(1000).ToList();
+
+    private void RefreshLists() => _refreshCount++;
 
     private void SelectedItemsChanged(IEnumerable<ListItem> items)
     {

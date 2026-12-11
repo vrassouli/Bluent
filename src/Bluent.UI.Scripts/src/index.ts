@@ -1,7 +1,8 @@
-﻿import { AudioCapture } from './AudioCapture/AudioCapture';
+import { AudioCapture } from './AudioCapture/AudioCapture';
 import { initializeCardKeyboard } from './Card/CardKeyboard';
 import { DataGrid } from './DataGrid/DataGrid';
 import { attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem } from './DropdownList/DropdownList';
+import { attachListKeyboard, detachListKeyboard } from './List/ListKeyboard';
 import { DomHelper } from './DomHelper/DomHelper';
 import { OtpField } from './OtpField/OtpField';
 import { Overflow } from './Overflow/Overflow';
@@ -13,5 +14,5 @@ import { Theme } from './Theme/Theme';
 // Import initialization (was side-effect); export explicitly
 import { initializeBluentUI } from './autoInit';
 
-export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, Popover, ScrollSync, TabListKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem };
+export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, Popover, ScrollSync, TabListKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard };
 export { getTextSelection, setTextSelection, trackTextSelection, stopTrackingTextSelection } from './TextField/TextField';

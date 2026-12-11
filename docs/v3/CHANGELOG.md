@@ -3,6 +3,13 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### List (#468) — semantic modes, selection keyboard and navigation
+
+- Preserve the ItemsList/ListItem public parameters while introducing explicit listbox/option semantics for Single and Multiple, and native ul/li/a or ul/li/button semantics for navigation and None mode.
+- Add roving focus, Arrow/Home/End/Space behavior, stable SelectedItemsChanged snapshots, accessible names, theme/RTL/focus/reduced-motion/forced-colors styling, and a scoped keyboard scroll guard.
+- Preserve DataList and DropdownList internal composition; adapt HierarchyItemBrowser; add controlled-selection showcase and renderer/browser regression coverage.
+- Local Chrome/Edge × WebAssembly/production InteractiveServer matrix: 80/80 assertions; no console/network failures. Native Windows Contrast Themes, spoken screen-reader acceptance and independent human design sign-off remain unverified.
+
 ### BreadcrumbItem (#511) — current-page semantics and decorative separators
 
 - Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.

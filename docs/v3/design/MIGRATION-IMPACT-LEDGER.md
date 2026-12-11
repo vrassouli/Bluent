@@ -579,3 +579,12 @@ Implementation evidence (2026-12-05): task branch `v3/issue-456-tooltip`; focuse
 | Validation | Existing source exposed known semantics gaps. | Focused renderer tests 7/7; combined parent/child Chrome/Edge × WebAssembly/production InteractiveServer 68/68; combined renderer tests 14/14; combined Release solution build 0 warnings/errors and tests 522/522; native Windows 11 + Edge + production InteractiveServer High Contrast 17/17; latest child-head hosted CI 63/63. | #511 is Done after PR #617 was accepted into bluent-v3. Parent #467 remains In progress until PR #616 passes its integrated exact-head CI and is merged. |
 
 Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-3fec-800f-8009-13148e3b2284); anatomy/API 68e15949-3fec-800f-8009-13148e653e1f, states/interaction 68e15949-3fec-800f-8009-13148ff593c5, accessibility/themes/RTL 68e15949-3fec-800f-8009-13149210bcc0. All editable boards are AI REVIEWED · ACCEPTED after delegated source/design parity review. This is not an independent human designer signature or pixel-diff certification. Task branch v3/issue-511-breadcrumbitem targets bluent-v3; no Dev/main/stable/2.x code or package is changed.
+
+
+### M21 — List (#468)
+
+- **2.x behavior:** ItemsList/ListItem use generic rows, native anchors and a nested Checkbox for Multiple selection; direct List has no defined keyboard/roving-focus contract.
+- **v3 behavior:** Direct Single/Multiple become named listbox/option; Href becomes native ul/li/a; None becomes ul/li with native action buttons or static rows. Selection is controlled through the existing Selected/SelectedChanged API.
+- **Change risk:** DOM/keyboard behavior changes; public parameters remain unchanged. DataList<TItem> derived behavior and DropdownList role=presentation rendering stay guarded on the legacy path. HierarchyItemBrowser is adapted to None mode. No drag, provider or virtualization API is added.
+- **Acceptance evidence:** Focused renderer tests 7/7; full Release solution build 0 warnings/errors; full .NET suite 536/536; Chrome/Edge × WebAssembly/production InteractiveServer matrix 80/80 (four 20/20 cells). Native Windows Contrast Themes, spoken AT and independent human design approval remain unverified. v3-only task branch; 2.x packages unchanged.
+- **References:** [List reference](../components/list.md), [design/API contract](LIST-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](LIST-API-ASSET-INVENTORY.md), and [runtime evidence](../quality/evidence/issue-468/README.md).

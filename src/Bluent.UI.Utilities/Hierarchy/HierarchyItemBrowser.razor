@@ -67,13 +67,11 @@
             }
             else
             {
-                <ItemsList Class="flex-fill h-100 overflow-auto">
+                <ItemsList SelectionMode="Bluent.Core.SelectionMode.None" Class="flex-fill h-100 overflow-auto">
                     @foreach (var item in FilteredItems)
                     {
-                        <ListItem Selected="IsSelected(item)"
-                                  SelectedChanged="selected => ItemSelectionChanged(item, selected)">
-                            <div class="d-flex gap-3 align-items-center overflow-auto w-100"
-                                 @ondblclick="() => HandleItemDoubleClick(item)">
+                        <ListItem Selected="IsSelected(item)">
+                            <div class="d-flex gap-3 align-items-center overflow-auto w-100">
                                 <Icon Value="@GetIcon(item)" Class="fs-4"/>
                                 @if (_newItem == item)
                                 {
@@ -95,9 +93,15 @@
                                 }
                                 else
                                 {
-                                    <div class="text-truncate flex-fill">@item.Name</div>
+                                    <button type="button"
+                                            class="hierarchy-item-select text-truncate flex-fill"
+                                            aria-pressed="@(IsSelected(item) ? "true" : "false")"
+                                            @onclick="() => ItemSelectionChanged(item, true)"
+                                            @ondblclick="() => HandleItemDoubleClick(item)">
+                                        @item.Name
+                                    </button>
 
-                                    if (OnRenameItem.HasDelegate || OnDeleteItem.HasDelegate)
+                                    @if (OnRenameItem.HasDelegate || OnDeleteItem.HasDelegate)
                                     {
                                         <ButtonGroup>
                                             @if (OnRenameItem.HasDelegate)
