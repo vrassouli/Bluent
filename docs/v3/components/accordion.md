@@ -74,6 +74,8 @@ Use the application's existing Bluent stylesheet links; Accordion does not add a
 
 Public methods on `AccordionPanel` are `Expand()`, `Collapse()` and `Toggle()`. They are also callable through a Razor component reference.
 
+The sole additive public API in #469, `HeadingLevel`, has an exact Release-CLR migration review and regression pin: [Accordion #469 API migration review](../design/ACCORDION-API-MIGRATION-REVIEW.md).
+
 ### Inherited members
 
 Both components inherit `BluentUiComponentBase` / `BluentComponentBase`. The shared surface includes the computed `Id`, `Class`, `Style`, unmatched `AdditionalAttributes`, and the root tooltip parameters `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, and `DisplayTooltipArrow`. Shared base lifecycle methods are not Accordion-specific API.

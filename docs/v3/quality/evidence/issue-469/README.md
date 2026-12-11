@@ -37,6 +37,16 @@
 | Demo SSR Release build | **Passed · 0 warnings / 0 errors** | `dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror` |
 | Sass build | **Passed** | `npm run build:scss --prefix src/Bluent.UI`; upstream Bootstrap / legacy Sass deprecation warnings remain. |
 
+## Compiled public API census
+
+The #469 additive API review is recorded in [Accordion API migration review](../../../design/ACCORDION-API-MIGRATION-REVIEW.md). A separate Release metadata candidate was compared before promoting the canonical snapshot: exactly one existing type entry changed (`AccordionPanel`) and exactly one property was added (`HeadingLevel: Int32 | get=True set=True | ParameterAttribute`). There are no added/removed CLR types, no removed or changed existing property signatures, no changes to base type/methods/fields/constructors/events, no other changed component entry, and no changes to the eight shared-base contracts or Scope. The canonical inventory is now 140 component types / **826 declared properties** / 201 methods / 8 shared bases / 23 shared-base properties.
+
+- Compiled snapshot checker: **PASS** against the Release assemblies.
+- Compiled-contract regression suite: **20/20**; exact AccordionPanel property set/signature, base type, six methods and aggregate totals are pinned.
+- Existing #418 additive API ledger suite: **8/8**; its only update is the current aggregate property count from 825 to 826. Its Dialog/Popover-specific delta assertions remain unchanged.
+- Public inventory drift checker and its 20 tests: **PASS**.
+
+This is a task-scoped, additive, unreleased v3 API decision under #469. It does not grant blanket permission for new public parameters in other component families, resume the wider Component Lab queue or authorize #507.
 ## Real browser evidence — 88/88
 
 The source-owned runner `scripts/quality/run_v3_accordion_browser.ps1` publishes/starts the correct host, launches a disposable headless browser profile, drives actual input using Chromium CDP, saves JSON + viewport screenshots, and cleans only its own browser processes. The probe is `scripts/quality/probe_v3_accordion_browser.mjs`.

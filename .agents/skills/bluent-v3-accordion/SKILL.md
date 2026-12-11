@@ -8,10 +8,11 @@
 2. [Canonical v3 Accordion reference](../../../docs/v3/components/accordion.md).
 3. [Fluent design/API contract](../../../docs/v3/design/ACCORDION-DESIGN-AND-API-CONTRACT.md).
 4. [Public API and asset inventory](../../../docs/v3/design/ACCORDION-API-ASSET-INVENTORY.md).
-5. [Migration ledger M58](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
-6. [Quality evidence](../../../docs/v3/quality/evidence/issue-469/README.md).
-7. Editable Figma fallback: [working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `0:1`; [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). This is an editable engineering proposal, not independent human design approval or pixel-diff acceptance.
-8. Source: `src/Bluent.UI/Components/AccordionComponent/`; style: `src/Bluent.UI/Styles/Components/_accordion.scss`; showcase: `/components/accordions`.
+5. [Compiled public API migration review](../../../docs/v3/design/ACCORDION-API-MIGRATION-REVIEW.md).
+6. [Migration ledger M58](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
+7. [Quality evidence](../../../docs/v3/quality/evidence/issue-469/README.md).
+8. Editable Figma fallback: [working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `0:1`; [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). This is an editable engineering proposal, not independent human design approval or pixel-diff acceptance.
+9. Source: `src/Bluent.UI/Components/AccordionComponent/`; style: `src/Bluent.UI/Styles/Components/_accordion.scss`; showcase: `/components/accordions`.
 
 ## Isolation and workflow
 

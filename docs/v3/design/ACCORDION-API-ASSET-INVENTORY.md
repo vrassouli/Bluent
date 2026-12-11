@@ -19,6 +19,7 @@
 | Consumer reference | `docs/v3/components/accordion.md` | v3 reference, not 2.x |
 | Design contract | `docs/v3/design/ACCORDION-DESIGN-AND-API-CONTRACT.md` | Task design/API decisions |
 | Migration record | `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M58 | 2.x → v3 impact |
+| API change review | `docs/v3/design/ACCORDION-API-MIGRATION-REVIEW.md` | Exact reviewed compiled-CLR delta for HeadingLevel |
 | Figma design | [Working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc) | Editable fallback design proposal |
 
 ## Direct public parameters
@@ -106,6 +107,10 @@ The panel root ID is the stable base for `{Id}-header` and `{Id}-panel`. A calle
 - Rendered DOM changes materially from clickable generic header to heading + native button + sibling action + stable panel.
 - Consumers targeting private legacy header descendant selectors may need to update.
 - 2.x code, documentation, assets and packages are not modified; this v3 implementation is unreleased.
+
+## Compiled public API snapshot
+
+The canonical Release CLR snapshot contains 140 component types, **826 declared component properties**, 201 methods, 139 constructors, 13 events and eight shared-base contracts / 23 shared-base properties. #469 adds only `AccordionPanel.HeadingLevel` (Int32, ParameterAttribute); the [task-scoped compiled API migration review](ACCORDION-API-MIGRATION-REVIEW.md) documents the candidate comparison. The exact compiled-contract regression suite passes 20/20.
 
 ## Current evidence (2026-12-11)
 

@@ -113,7 +113,11 @@ Both components keep the shared `BluentUiComponentBase` surface, including compu
 
 Current code implementation is recorded in `src/Bluent.UI/Components/AccordionComponent/` and `src/Bluent.UI/Styles/Components/_accordion.scss`. The real-browser acceptance matrix and parity screenshots must be added to [the issue #469 evidence record](../quality/evidence/issue-469/README.md) before the issue enters Review.
 
-## 5. Acceptance boundaries
+## 5. Compiled public API review
+
+The sole additive public parameter is reviewed in [Accordion API migration review](ACCORDION-API-MIGRATION-REVIEW.md). That record includes the exact Release metadata diff, compatibility rationale and snapshot regression coverage. No other public API addition is part of #469.
+
+## 6. Acceptance boundaries
 
 This contract is task-local and unreleased. Figma variant count does not prove browser parity; HtmlRenderer output does not prove real keyboard, layout, contrast or screen-reader behavior. Chrome/Edge runtime checks, WebAssembly and published InteractiveServer behavior, narrow viewport/RTL/theme coverage, forced-colors, native OS contrast, and spoken assistive technology must be reported separately. Human design approval is not inferred from agent-authored boards or source implementation.
 
