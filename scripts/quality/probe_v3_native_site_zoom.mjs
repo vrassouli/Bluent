@@ -4,7 +4,7 @@
 import {spawn,execFileSync} from "node:child_process";
 import {mkdtempSync,mkdirSync,writeFileSync,existsSync,readFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {dirname,join,resolve} from "node:path";
+import {basename,dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 const root=resolve(fileURLToPath(new URL("../../",import.meta.url)));
 const browserPath=process.env.CHROME_PATH;
@@ -54,6 +54,9 @@ function cleanupOwned(profileRoot){
  if(!profileRoot.includes("bluent-v3-425-native-zoom-"))
   throw Error("Unsafe unscoped Chromium cleanup attempted");
  const uniqueRoot=dirname(profileRoot);
+ const processName=basename(browserPath).toLowerCase();
+ if(!["chrome.exe","msedge.exe"].includes(processName))
+  throw Error("Unsupported scoped Chromium process: "+processName);
  // The short-lived Chrome launcher can exit while its browser, renderer, GPU,
  // utility and crashpad children remain. Query Win32_Process with a server-side
  // CommandLine LIKE filter for this run's random profile token. Never enumerate
@@ -62,17 +65,21 @@ function cleanupOwned(profileRoot){
   "$root=$env:BLUENT_V3_ZOOM_OWNED_ROOT",
   "$leaf=[IO.Path]::GetFileName($root)",
   "if(-not $root -or $leaf -notmatch '^bluent-v3-425-native-zoom-[A-Za-z0-9]+$'){throw 'Unsafe profile token'}",
-  "$filter=\"Name='chrome.exe' AND CommandLine LIKE '%$leaf%'\"",
+  "$processName=$env:BLUENT_V3_ZOOM_PROCESS_NAME",
+  "if($processName -notin @('chrome.exe','msedge.exe')){throw 'Unsafe browser process name'}",
+  "$filter=\"Name='$processName' AND CommandLine LIKE '%$leaf%'\"",
   "$items=@(Get-CimInstance Win32_Process -Filter $filter)",
   "$killed=0",
   "foreach($item in $items){try{Stop-Process -Id $item.ProcessId -Force -ErrorAction Stop;$killed++}catch{}}",
-  "Start-Sleep -Milliseconds 250",
+  "$deadline=(Get-Date).AddSeconds(8)",
+  "$left=@(Get-CimInstance Win32_Process -Filter $filter)",
+  "while($left.Count -gt 0 -and (Get-Date) -lt $deadline){Start-Sleep -Milliseconds 250;$left=@(Get-CimInstance Win32_Process -Filter $filter)}",
   "$left=@(Get-CimInstance Win32_Process -Filter $filter)",
   "Write-Output \"matched=$($items.Count) killed=$killed remaining=$($left.Count)\"",
   "if($left.Count -gt 0){exit 17}"
  ].join("\n");
  return execFileSync("powershell.exe",["-NoProfile","-NonInteractive","-Command",code],
-  {env:{...process.env,BLUENT_V3_ZOOM_OWNED_ROOT:uniqueRoot},
+  {env:{...process.env,BLUENT_V3_ZOOM_OWNED_ROOT:uniqueRoot,BLUENT_V3_ZOOM_PROCESS_NAME:processName},
    windowsHide:true,encoding:"utf8",timeout:15000}).trim();
 }
 const metricExpr="(()=>{const sels=['h1','#compatibility-input','[data-testid=event-count]','[data-testid=popover-trigger]'];const items=sels.map(selector=>{const e=document.querySelector(selector),r=e?.getBoundingClientRect();return {selector,exists:!!e,left:r?.left,right:r?.right,width:r?.width}});const offenders=[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:String(e.className?.baseVal??e.className??'').slice(0,75),left:r.left,right:r.right,width:r.width}}).filter(x=>x.right>innerWidth+.5||x.left<-.5).slice(0,15);return {devicePixelRatio,viewportWidth:innerWidth,documentScrollWidth:document.documentElement.scrollWidth,rootFont:getComputedStyle(document.documentElement).fontSize,blazorReady:!!window.Blazor,blazorInteractive:document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true',items,offenders}})()";
@@ -210,7 +217,7 @@ for(const factor of [2,4]){
 const summary={schema:1,renderMode,scope:"actual Chromium per-site zoom loaded before browser launch; fail on SETTLED document overflow; initial Chart.js width is separately recorded",source:"Chromium persisted per_host_zoom_levels",browser:process.env.BLUENT_V3_BROWSER_NAME||"local",results,errors:results.flatMap(r=>r.errors)};
 const report=join(outputDir,"native-site-zoom-"+summary.browser+"-"+renderMode+".json");
 writeFileSync(report,JSON.stringify(summary,null,2));
-try{rmSync(work,{recursive:true,force:true,maxRetries:5,retryDelay:200});}catch(e){summary.errors.push("Temporary profile deletion: "+String(e));}
+try{rmSync(work,{recursive:true,force:true,maxRetries:12,retryDelay:300});}catch(e){summary.errors.push("Temporary profile deletion: "+String(e));}
 for(const r of results)console.log("NATIVE SITE ZOOM",summary.browser,r.factor+"00%",r.checks.filter(c=>c.pass).length+"/"+r.checks.length,
  "viewport="+r.metrics?.viewportWidth,"scroll="+r.metrics?.documentScrollWidth,
  "overflow="+r.documentOverflowPx,"cleanup="+r.cleanup,"errors="+r.errors.length);

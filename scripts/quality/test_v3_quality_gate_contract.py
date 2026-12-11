@@ -277,6 +277,15 @@ class V3QualityContractTests(unittest.TestCase):
         with self.assertRaisesRegex(QualityContractError,"site zoom evidence missing"):
             check_native_site_zoom_source(unsafe)
 
+    def test_native_zoom_cleanup_targets_the_selected_chromium_executable(self):
+        from pathlib import Path
+        source=(Path(__file__).resolve().parent/"probe_v3_native_site_zoom.mjs").read_text(encoding="utf-8-sig")
+        self.assertIn("basename(browserPath).toLowerCase()",source)
+        self.assertIn("[\"chrome.exe\",\"msedge.exe\"]",source)
+        self.assertIn("BLUENT_V3_ZOOM_PROCESS_NAME",source)
+        self.assertIn("Name=\u0027$processName\u0027 AND CommandLine LIKE",source)
+        self.assertNotIn("Name=\u0027chrome.exe\u0027 AND CommandLine LIKE",source)
+
     def test_native_zoom_waits_for_first_interactive_render(self):
         from pathlib import Path
         probe_path=Path(__file__).resolve().parent/"probe_v3_native_site_zoom.mjs"
