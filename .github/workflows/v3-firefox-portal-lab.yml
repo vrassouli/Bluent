@@ -13,7 +13,7 @@ on:
       - "src/Bluent.UI.Demo.SSR/**"
 
 concurrency:
-  group: bluent-v3-firefox-portal
+  group: bluent-v3-firefox-portal-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
