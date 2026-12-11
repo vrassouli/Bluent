@@ -4248,6 +4248,10 @@
   .bui-nav-list .bui-nav-item .active-icon {
     color: currentColor;
   }
+  [data-bui-theme=dark] .bui-nav-list .bui-nav-item .content:focus-visible, [data-bui-theme=dark] .bui-nav-list .bui-nav-item .disclosure-toggle:focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .bui-nav-list, .bui-nav-list .bui-nav-item .content, .bui-nav-list .bui-nav-item .text, .bui-nav-list .bui-nav-item .expander {

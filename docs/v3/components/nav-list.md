@@ -58,7 +58,7 @@ The detailed design and accessibility decisions, including known limitations, ar
 
 ## Demo coverage
 
-The `/components/nav-lists` page currently demonstrates route links, a nested group, an expandable group with its own destination, disabled navigation, sibling `Options` actions, Compact presentation, RTL inheritance and the stated Drawer/keyboard ownership boundaries. This is an issue-scoped showcase; it is not evidence that the broader #421 library-wide demo/coverage program is complete.
+The `/components/nav-lists` page currently demonstrates route links, a nested group, an expandable group with its own destination, disabled navigation, sibling `Options` actions, Compact presentation, RTL inheritance and a named modal Drawer containing NavList. The Drawer showcase demonstrates its own modal focus/dismissal ownership and contrasts `AutoCloseDrawer=false` with the default close-on-route behavior. This is an issue-scoped showcase; it is not evidence that the broader #421 library-wide demo/coverage program is complete.
 
 ## Verification checkpoint
 
@@ -69,9 +69,9 @@ The `/components/nav-lists` page currently demonstrates route links, a nested gr
 | `Demo.Pages`, `Demo` and `Demo.SSR` Release builds | **0 warnings / 0 errors** | All three local Release builds passed. |
 | Sass component build | Passed | Not a browser visual check. |
 | JS bundle | Passed | ESM and global bundles built; package assets synchronized. |
-| Real browser | **15/15 Chrome/WASM assertions passed** | Local CDP keyboard/DOM evidence includes 320px and 390px viewport overflow checks; not hosted CI, native OS contrast or spoken AT. |
+| Real browser | **19/19 Chrome/WASM assertions passed** | Local CDP verifies disclosure Enter/Space/Escape, nested focus return, native focusable DOM order, RTL, named modal Drawer, initial focus, AutoCloseDrawer false/true transition and 320px/390px overflow. CDP Tab injection is not counted as native Tab evidence; Drawer zero-motion removal/focus return is independently verified. Not hosted CI, native OS contrast or spoken AT. |
 | Native OS / spoken AT | **Not run** | No native Windows Contrast Themes, NVDA, Narrator or VoiceOver acceptance is claimed. |
-| Hosted exact-head CI | **Pending** | No CI result is implied by local build success. |
+| Theme / forced-colors | Chrome emulation for dark, forced-colors and reduced-motion together; 2px focus ring resolves to system `Highlight`, dark foreground resolves to `#d6d6d6`, 5 named navigation landmarks in AX tree. | Native Windows High Contrast and spoken AT remain separate acceptance gates. |\n| Hosted exact-head CI | **Pending recheck on current pushed head** | The interaction-source contract passed on a previous source head; full workflow matrix must be dispatched and confirmed for the final evidence commit. |
 
 Retained issue-specific evidence and subsequent updates belong in [the #466 evidence log](../quality/evidence/issue-466/README.md).
 

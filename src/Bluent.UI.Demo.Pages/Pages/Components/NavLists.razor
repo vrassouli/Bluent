@@ -1,6 +1,9 @@
 @page "/components/nav-lists"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Microsoft.AspNetCore.Components.Routing
+@using Bluent.UI.Components.DrawerComponent
+@using Bluent.UI.Demo.Pages.Pages.Components.DrawerComponents
+@using Bluent.UI.Services.Abstractions
 
 <PageTitle>Nav Lists — Bluent</PageTitle>
 
@@ -83,6 +86,15 @@
             </NavList>
         </section>
 
+        <h3 class="mt-8">Drawer-owned navigation</h3>
+        <p>NavList stays a navigation landmark inside the Drawer. The Drawer owns modal behavior, Escape dismissal and focus restoration; a selected route closes it by default, while <code>AutoCloseDrawer="false"</code> keeps it open.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <Button id="nav-drawer-launcher"
+                    Text="Open navigation drawer"
+                    Appearance="ButtonAppearance.Primary"
+                    OnClick="OpenNavigationDrawer" />
+        </section>
+
         <h3 class="mt-8">Interaction and ownership</h3>
         <ul>
             <li>Tab and Shift+Tab follow the browser's natural order across links, disclosure buttons, and item actions.</li>
@@ -101,6 +113,23 @@
     private bool _compactExpanded;
     private bool _rtlExpanded;
     private int _createdProjects;
+
+    [Inject] private IDrawerService DrawerService { get; set; } = default!;
+
+    private async Task OpenNavigationDrawer()
+    {
+        _ = await DrawerService.ShowAsync<NavListDrawerContent>(
+            null,
+            new DrawerConfiguration
+            {
+                AccessibleName = "Navigation menu",
+                AccessibleDescription = "Choose a destination from the application navigation.",
+                CloseButtonLabel = "Close navigation menu",
+                ReturnFocusTargetId = "nav-drawer-launcher",
+                EnableModalKeyboard = true,
+                InitialFocusTargetId = "drawer-nav-stay-open"
+            });
+    }
 
     private void CreateProject() => _createdProjects++;
 }

@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+### NavList (#466) — semantic navigation and nested disclosure
+
+- Preserve the existing direct and inherited `NavList` / `NavItem` public API. Replace the private clickable `div` hierarchy with a named native `nav`, semantic nested lists, native route anchors and separate native disclosure buttons (`aria-expanded` / `aria-controls`); route links and disclosure controls remain siblings when a group also has a destination.
+- Add root-scoped Escape handling with nearest-group collapse, nested focus restoration, focus-out collapse and explicit async disposal of the JS listener/module/callback reference. Keep natural browser focus order; do not introduce menu roles, roving tabindex, a focus trap or a NavList-owned overlay.
+- Expand `/components/nav-lists` with route, nested, compact, disabled, item-action, RTL and Drawer-owned navigation scenarios. The Drawer fixture exercises modal ownership, initial focus, and `AutoCloseDrawer` behavior.
+- Local evidence: focused renderer **8/8**, Chrome/WASM **19/19**, JS/Sass builds, public inventory/API contracts, package boundary, interaction primitives, docs/Skill contracts and Release builds for Bluent.UI/Demo.Pages/Demo/SSR all pass; builds are **0 warnings / 0 errors**. A separate reduced-motion/zero-animation Drawer check confirms fallback removal and launcher focus restoration.
+- Exact-head hosted CI, Penpot maintainer sign-off, native OS Contrast Themes/spoken AT and completion of the normal 250ms Drawer animation branch remain open. No stable 2.x/Dev source, NuGet publication, release or deployment is changed.
+
+
 ### BreadcrumbItem (#511) — current-page semantics and decorative separators
 
 - Preserve the existing Title, Href, Target and Icon API. Ancestor destinations stay native anchors; a null/empty Href now renders a non-interactive current item with aria-current="page" on its owning list item.

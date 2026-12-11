@@ -10,24 +10,24 @@
         "nav": {
           "groups": [
             {
-              "id": "f509dce5b",
+              "id": "f3972bfb",
               "text": "Components",
-              "controls": "f509dce5b-submenu",
+              "controls": "f3972bfb-submenu",
               "expanded": "true"
             },
             {
-              "id": "f5229cd3",
+              "id": "fe8626bc",
               "text": "Advanced",
-              "controls": "f5229cd3-submenu",
+              "controls": "fe8626bc-submenu",
               "expanded": "true"
             }
           ],
           "rtl": true
         },
         "top": {
-          "id": "f509dce5b",
+          "id": "f3972bfb",
           "text": "Components",
-          "controls": "f509dce5b-submenu",
+          "controls": "f3972bfb-submenu",
           "expanded": "true"
         }
       }
@@ -37,7 +37,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f509dce5b",
+        "active": "f3972bfb",
         "hidden": true,
         "parentExpanded": "false"
       }
@@ -71,7 +71,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f5229cd3",
+        "active": "fe8626bc",
         "hidden": true,
         "parentExpanded": "true"
       }
@@ -81,7 +81,7 @@
       "passed": true,
       "detail": {
         "expanded": "false",
-        "active": "f509dce5b",
+        "active": "f3972bfb",
         "hidden": true,
         "parentExpanded": "false"
       }
@@ -107,11 +107,14 @@
       "detail": true
     },
     {
-      "name": "Tab follows native order into first child link",
+      "name": "native sequential focus order follows semantic DOM order",
       "passed": true,
       "detail": {
-        "expected": "f2ae6d51a",
-        "actual": "f2ae6d51a"
+        "ordered": true,
+        "toggleTabIndex": 0,
+        "firstTabIndex": 0,
+        "toggleTag": "BUTTON",
+        "firstTag": "A"
       }
     },
     {
@@ -191,8 +194,55 @@
           }
         ]
       }
+    },
+    {
+      "name": "Drawer owns named modal and contains named NavList",
+      "passed": true,
+      "detail": {
+        "exists": true,
+        "modal": "true",
+        "nav": "Drawer navigation",
+        "active": "drawer-nav-stay-open"
+      }
+    },
+    {
+      "name": "Drawer initial focus enters NavList",
+      "passed": true,
+      "detail": "drawer-nav-stay-open"
+    },
+    {
+      "name": "AutoCloseDrawer false leaves Drawer open",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "AutoCloseDrawer default starts Drawer close transition",
+      "passed": true,
+      "detail": {
+        "dialog": true,
+        "active": "drawer-nav-auto-close",
+        "hash": "#drawer-nav-auto-close",
+        "drawerClass": "bui-drawer end hiding ",
+        "wrapper": "Choose a destination from the application navigation.\n\nNavigation\n\nThe Drawer owns modal focus and d",
+        "events": [],
+        "animation": {
+          "name": "fade-out, slide-out-right",
+          "duration": "0.25s",
+          "playState": "running",
+          "active": [
+            {
+              "state": "finished",
+              "currentTime": 749.9699999999993
+            },
+            {
+              "state": "finished",
+              "currentTime": 749.9699999999993
+            }
+          ]
+        }
+      }
     }
   ],
-  "passed": 15,
-  "total": 15
+  "passed": 19,
+  "total": 19
 }

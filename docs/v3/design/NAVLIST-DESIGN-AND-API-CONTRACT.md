@@ -65,6 +65,6 @@ Use a restrained navigation treatment: neutral surface at rest, subtle hover/pre
 - [ ] Design review and implementation parity accepted against the three Penpot boards.
 - [x] Direct public parameters inventoried and preserved in the renderer contract test.
 - [x] Root/list/disclosure/route/Options DOM structure covered by focused HtmlRenderer tests.
-- [x] Local Chrome/WASM Tab, Space, Enter, Escape, nested focus-return, RTL specimen and 320px/390px viewport checks recorded on exact source commit `6e75f2c5bc35fa2e8d800741ba1c2b63fb4dc241` (15/15); hosted CI remains pending.
+- [x] Local Chrome/WASM 19/19 assertions recorded on task branch: Space/Enter disclosure activation, nested Escape focus return, semantic DOM focus order, IDREFs, RTL specimen, named modal Drawer/initial focus, AutoCloseDrawer behavior and 320px/390px viewport checks. CDP Tab injection did not exercise browser default traversal and is not claimed as native Tab acceptance. A separate zero-motion Drawer check verifies fallback removal and launcher focus return; ordinary non-zero animation completion remains unverified. Hosted exact-head CI remains pending.
 - [ ] Native OS contrast and relevant spoken AT evidence evaluated or explicitly left unclaimed.
 - [ ] Release builds, full tests, docs/Skill contracts and exact-head hosted CI passed.

@@ -96,6 +96,16 @@
     &.active::before, &.has-active-descendant::before { background-color: Highlight; }
     .active-icon { color: currentColor; }
   }
+
+  // The dark-theme focus selector has greater specificity than the base
+  // forced-colors rule, so repeat the system-color override at equal
+  // specificity to keep high-contrast focus visible in Dark + Forced Colors.
+  [data-bui-theme="dark"] .bui-nav-list .bui-nav-item {
+    .content:focus-visible, .disclosure-toggle:focus-visible {
+      outline-color: Highlight;
+      box-shadow: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

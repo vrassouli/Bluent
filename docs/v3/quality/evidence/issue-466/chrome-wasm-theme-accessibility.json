@@ -1,0 +1,67 @@
+{
+  "browser": "Google Chrome headless via CDP",
+  "renderer": "Blazor WebAssembly",
+  "source": "v3/issue-466-navlist; local working tree includes forced-colors specificity fix",
+  "emulation": {
+    "theme": "dark",
+    "forcedColors": true,
+    "reducedMotion": true,
+    "colorScheme": true,
+    "reducedMotionNavTransition": "1e-05s"
+  },
+  "darkTheme": {
+    "rootTheme": "dark",
+    "neutralForeground2": "#d6d6d6",
+    "navLinkComputedColorAfterTransition": "rgb(214, 214, 214)",
+    "expectedDarkForeground": "rgb(214, 214, 214)",
+    "matchesExpected": true
+  },
+  "forcedColorsFocus": {
+    "focused": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "computedOutlineColor": "rgba(0, 230, 255, 0.8)",
+    "systemHighlightComputedColor": "rgba(0, 230, 255, 0.8)",
+    "darkThemeBrandFallback": "#6790cf",
+    "outlineUsesSystemHighlight": true,
+    "outlineDoesNotUseDarkBrandFallback": true,
+    "genericRuleInsideForcedColorsMedia": true,
+    "darkSpecificityOverrideInsideForcedColorsMedia": true,
+    "darkOverrideRule": {
+      "parents": [
+        "(forced-colors: active)"
+      ],
+      "selector": "[data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .content:focus-visible, [data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .disclosure-toggle:focus-visible",
+      "css": "[data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .content:focus-visible, [data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .disclosure-toggle:focus-visible { outline-color: highlight; box-shadow: none; }"
+    }
+  },
+  "accessibilityTree": {
+    "nodeCount": 811,
+    "namedNavigationLandmarks": [
+      {
+        "role": "navigation",
+        "name": "Demo navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Primary application navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Project navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Compact application navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "پیمایش اصلی"
+      }
+    ]
+  },
+  "limitations": [
+    "Chrome emulation only; not a native Windows High Contrast/forced-colors acceptance run.",
+    "No spoken assistive technology (Narrator, NVDA or VoiceOver) was used."
+  ]
+}
