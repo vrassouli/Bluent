@@ -208,7 +208,13 @@ export class Popover {
     private readonly _pendingHides = new Map<string, {
         surface: HTMLElement; listener: EventListener; timer: number;
     }>();
-    private readonly _restoreFocusAfterHide = new Set<string>();
+    // Only the most recent dismissal may repair focus after its asynchronous
+    // Blazor hide acknowledgement. A newer Popover can open and close before
+    // an older acknowledgement/timer runs, leaving the stack empty again;
+    // checking only _openSurfaces.length would let that stale callback steal
+    // focus back to an older trigger.
+    private readonly _restoreFocusAfterHide = new Map<string, number>();
+    private _focusRestoreGeneration = 0;
     private _disposed = false;
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
         if (event.isComposing) {
@@ -540,11 +546,16 @@ export class Popover {
     public async showSurface(settings: PopoverSettings) {
         if (this._disposed)
             return;
+
+        // Any subsequent open supersedes a pending focus restoration from a
+        // previous surface, even if this surface also closes before that
+        // previous InteractiveServer acknowledgement completes.
+        this._focusRestoreGeneration++;
+        this._restoreFocusAfterHide.clear();
         this._closingSurfaces.delete(settings.triggerId);
         // A closing animation or pointer-leave timer must never hide a reopened surface.
         this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
-        this._restoreFocusAfterHide.delete(settings.triggerId);
         let surface = <HTMLElement>this.getSurface(settings);
 
         if (!surface) {
@@ -1206,6 +1217,11 @@ export class Popover {
     }
 
     public hideSurface(settings: PopoverSettings, restoreFocus = false) {
+        // A newer close request supersedes every older asynchronous repair.
+        // When this dismissal owns focus restoration, its generation is
+        // captured below and revalidated after the Blazor hide acknowledgement.
+        const focusRestoreGeneration = ++this._focusRestoreGeneration;
+        this._restoreFocusAfterHide.clear();
         if (settings.isTooltip) this.cancelTooltipHide(settings.triggerId);
         const surface = this.getSurface(settings) as HTMLElement | null;
         const menu = surface?.querySelector('[role="menu"]') as HTMLElement | null;
@@ -1225,7 +1241,7 @@ export class Popover {
         this.unbindFocusLeave(settings.triggerId);
         this.setDisclosureExpanded(settings, false);
         if (restoreFocus) {
-            this._restoreFocusAfterHide.add(settings.triggerId);
+            this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);
             this.restoreFocus(settings);
         }
 
@@ -1278,7 +1294,9 @@ export class Popover {
         }
         surface?.classList.add('hidden');
 
-        const restoreFocus = this._restoreFocusAfterHide.delete(settings.triggerId);
+        const restoreFocusGeneration = this._restoreFocusAfterHide.get(settings.triggerId);
+        this._restoreFocusAfterHide.delete(settings.triggerId);
+        const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration;
         // Escape restores focus immediately when hide is requested. Its later
         // transition completion may run after the user has opened another
         // surface; in that case the newer surface now owns focus and the stale
@@ -1290,14 +1308,14 @@ export class Popover {
         if (restoreFocus) {
             // InteractiveServer can complete a render after the portal is
             // hidden. Re-check after that callback, but only repair focus if
-            // the browser dropped it to the document/closing surface.
+            // this dismissal still owns the latest focus-restoration generation.
             void hideTask.then(() => {
                 window.setTimeout(() => {
-                    // The user may have opened another Popover while this surface's
-                    // InteractiveServer hide acknowledgement was in flight. Its
-                    // focus now belongs to that newer surface; never let a stale
-                    // close completion pull focus back to the older trigger.
-                    if (this._disposed || this._openSurfaces.length > 0)
+                    // A newer surface may already have opened AND closed by
+                    // this point. An empty stack alone is not enough: only the
+                    // exact latest dismissal may perform the delayed repair.
+                    if (this._disposed || this._openSurfaces.length > 0 ||
+                        this._focusRestoreGeneration !== restoreFocusGeneration)
                         return;
 
                     // InteractiveServer may finish its dismissal render after the

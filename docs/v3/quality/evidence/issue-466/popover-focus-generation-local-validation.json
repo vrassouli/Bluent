@@ -1,0 +1,52 @@
+{
+  "subject": "Stale async Popover focus-restoration regression",
+  "discoveredBy": {
+    "pullRequest": 619,
+    "previousHead": "33f6ea24927813e2af74a9aae6f5ce730bee1e82",
+    "workflowRun": 48742654614,
+    "job": "Real Popover / Chrome / WASM",
+    "jobId": 149838438429,
+    "symptom": "A late hide acknowledgement from an older Popover could restore focus to its trigger after a newer Popover had also closed."
+  },
+  "fix": {
+    "source": "src/Bluent.UI.Scripts/src/Popover/Popover.ts",
+    "approach": "Use a monotonic focus-restoration generation. Every new open/close supersedes earlier delayed hide acknowledgements. A callback can repair focus only while its captured generation is still current and no surface is open.",
+    "publicApiChanged": false
+  },
+  "localRegressionRuns": [
+    {
+      "name": "Chrome WASM #1",
+      "renderer": "WASM",
+      "passed": 124,
+      "total": 124,
+      "failed": [],
+      "errors": []
+    },
+    {
+      "name": "Chrome WASM #2",
+      "renderer": "WASM",
+      "passed": 124,
+      "total": 124,
+      "failed": [],
+      "errors": []
+    },
+    {
+      "name": "Chrome WASM #3",
+      "renderer": "WASM",
+      "passed": 124,
+      "total": 124,
+      "failed": [],
+      "errors": []
+    },
+    {
+      "name": "Chrome production InteractiveServer",
+      "renderer": "Server",
+      "passed": 93,
+      "total": 93,
+      "failed": [],
+      "errors": []
+    }
+  ],
+  "result": "PASS",
+  "limitation": "The failing hosted Windows Chrome/WASM job must be rerun on the next exact PR merge SHA. Local Chrome results do not replace that run."
+}
