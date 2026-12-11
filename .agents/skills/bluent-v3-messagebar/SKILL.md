@@ -1,6 +1,6 @@
 # Bluent v3 MessageBar — Issue #471 task Skill
 
-> **Implementation proposal on task branch; not merged or released.** Use only for the isolated v3 MessageBar task branch v3/issue-471-messagebar targeting bluent-v3. The current 2.x MessageBar reference and consumer Skill remain authoritative for released packages.
+> **Completed and squash-merged into `bluent-v3` via PR #622 on 2026-12-11 (merge commit `4b28922728c138b7129d84ab16e55c70c7e8819a`).** Issue #471 is closed and Project #5 Status is Done. This is unreleased v3 work; the existing 2.x consumer reference and Skill remain authoritative for released packages.
 
 ## Sources of truth
 
@@ -19,11 +19,11 @@
 
 ## Branch, status and release boundaries
 
-- Keep all work on v3/issue-471-messagebar, based on current bluent-v3.
-- PR base must be bluent-v3. Never merge, cherry-pick or publish this work to Dev, main, stable branches or 2.x NuGet.
-- Project #5 Status follows Backlog → Ready → In progress → Review → Done. Issue #471 is currently In progress; mark Review only after reviewable PR and evidence are ready. Done requires accepted merge into bluent-v3.
+- Completed task branch: `v3/issue-471-messagebar`; merged task code now lives on `bluent-v3`.
+- PR #622 targeted and was merged into `bluent-v3`. Never merge, cherry-pick or publish this work to Dev, main, stable branches or 2.x NuGet.
+- Project #5 Status for #471 is Done; Issue #471 is closed after the accepted merge into `bluent-v3`.
 - Foundations #417/#418/#419/#420/#425 are closed. The Component Lab platform prerequisite from #421 was accepted and integrated via #551/#557; the wider 66-family coverage ledger remains open but is not a component-specific blocker for #471.
-- Do not claim independent human design approval or pixel-diff/AT certification based on the Figma proposal.
+- Delegated Figma parity review was accepted under explicit maintainer direction. This is not an independent third-party design signature or pixel-diff certification. Native Windows High Contrast Black is verified; High Contrast White and spoken NVDA/Narrator/VoiceOver output are not claimed.
 
 ## Public API contract
 
@@ -65,9 +65,9 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 python scripts/quality/test_v3_compiled_contract.py -v
 ~~~
 
-Observed task checkpoint: focused tests **10/10**; full solution tests **554/554**; full Release solution build **0 warnings / 0 errors** after dotnet restore Bluent.sln; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed with upstream Sass/Bootstrap deprecation warnings. Refreshed restore assets use Microsoft.AspNetCore.Components.WebAssembly.Server **10.0.16** from the existing SSR project reference. Local Release package Bluent.UI.1.0.0.nupkg packed successfully and was inspected: 54 entries, assembly and README present, static web assets and fa-IR/Bluent.UI.resources.dll included, and bui-message-bar found in the packaged component CSS. No package was published.
+Observed task checkpoint: focused tests **10/10**; full solution tests **567/567**; full Release solution build **0 warnings / 0 errors** after dotnet restore Bluent.sln; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed with upstream Sass/Bootstrap deprecation warnings. Refreshed restore assets use Microsoft.AspNetCore.Components.WebAssembly.Server **10.0.16** from the existing SSR project reference. Local Release package Bluent.UI.1.0.0.nupkg packed successfully and was inspected: 54 entries, assembly and README present, static web assets and fa-IR/Bluent.UI.resources.dll included, and bui-message-bar found in the packaged component CSS. No package was published.
 
-Browser, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and design-parity review remain separate evidence gates. HtmlRenderer does not certify browser focus or spoken assistive technology.
+Chrome/Edge runtime evidence, native Windows High Contrast Black and delegated Figma/source parity review are recorded in the evidence log. High Contrast White and spoken Narrator/NVDA/VoiceOver output are not claimed. HtmlRenderer does not certify browser focus or spoken assistive technology.
 
 ## Maintenance rule
 
