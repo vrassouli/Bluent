@@ -60,9 +60,7 @@ Then run the full solution Release build/tests, repository docs/Skill/link check
 
 ## Current design provenance
 
-Penpot file `Bluent v3 Design System`; Page 85; boards:
-- `68e15949-3fec-800f-8009-135961d5a06f` — anatomy/API/semantics
-- `68e15949-3fec-800f-8009-135a2aeebc0d` — states/themes/responsive
-- `68e15949-3fec-800f-8009-135a313ca383` — keyboard/ARIA/RTL
-
-All current boards remain Draft / Review Required; don't claim independent human sign-off.
+- Primary owned Penpot file: `Bluent v3 Design System`, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 85 `68e15949-3fec-800f-8009-135961a0b6b1`. The page remains Draft / Review Required while the Penpot MCP connection is unavailable.
+- Repository-authorized Figma fallback: owned Bluent v3 working design file key `JfxkDgSbNr8W0ppUZPQPHc`, page `00 · Foundation research (#417)`. Issue-specific editable boards: `292:5` (anatomy/API/semantics), `292:63` (states/themes/responsive and 200% zoom 7/7), `292:120` (keyboard/ARIA/RTL). [Open the List anatomy board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=292-5).
+- The Figma boards are native editable frames/text and record delegated AI technical review. They are not independent human designer sign-off, pixel-diff certification or blanket accessibility certification.
+- Genuine native browser zoom acceptance: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_list_zoom.ps1`. Evidence lives in `docs/v3/quality/evidence/issue-468/zoom/`; 7/7 checks passed using native Win32 keyboard input, DPR 1→2, a 50% CSS viewport width, zero horizontal overflow, four visible options and exact Ctrl+0 restoration.

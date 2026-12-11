@@ -2,7 +2,7 @@
 
 **Issue:** #468
 **Implementation baseline:** 2026-12-10
-**Design state:** three editable Penpot boards; Draft / Review Required. Not an independent human design approval.
+**Design state:** three editable issue-specific Figma fallback boards created 2026-12-11 after the canonical Penpot connection became unavailable. Delegated AI technical review is recorded; no independent human design sign-off or pixel-diff approval is claimed.
 
 ## Design provenance
 
@@ -16,7 +16,15 @@ Page 85 — **85 · List anatomy & behavior contract · #468 · DRAFT** (`68e159
 | States, themes and responsive behavior | Rest, hover, focus-visible, selected, Light/Dark, 320/390/desktop | `68e15949-3fec-800f-8009-135a2aeebc0d` |
 | Keyboard, accessibility and RTL | ARIA ownership, keyboard, route/lifecycle, RTL and exclusions | `68e15949-3fec-800f-8009-135a313ca383` |
 
-The boards are editable and were exported and visually inspected. They remain design drafts; the implementation and browser matrix establish code behavior, not independent human design sign-off or assistive-technology certification.
+The original Penpot Page 85 remains a Draft / Review Required source because the Penpot MCP connection was unavailable during close-out. Per the repository fallback workflow, the issue-specific design record was completed in the owned Bluent v3 Figma working file instead. The three editable boards are on page `00 · Foundation research (#417)` at x=22600 onwards (kept in the existing page because this Figma file is at its three-page plan limit):
+
+| Board | Purpose | Figma node |
+| --- | --- | --- |
+| `01 · List anatomy, API & semantic modes` | Anatomy, API surface, selection/navigation/action modes | `292:5` |
+| `02 · List states, themes & responsive behavior` | Default/hover/selected/focus, Light/Dark, responsive and verified 200% zoom state | `292:63` |
+| `03 · List keyboard, accessibility & RTL` | Keyboard, ARIA, lifecycle, direction and exclusions | `292:120` |
+
+Figma file key: `JfxkDgSbNr8W0ppUZPQPHc`. [Open the List anatomy board in Figma](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=292-5). The boards use editable native frames/text rather than flattened reference screenshots. Their status is a delegated AI technical design review only; it is not an independent human designer signature, pixel-diff certification or blanket accessibility certification.
 
 ## Semantic ownership
 
@@ -80,8 +88,18 @@ Keyboard selection uses the same item state/callback path. Arrow movement in mul
 - `HierarchyItemBrowser` uses None mode with a dedicated item-selection button and separate rename/delete buttons.
 - Production InteractiveServer is exercised through `/compatibility/lists-server`, an explicit `@rendermode InteractiveServer` wrapper that hosts the exact shared Lists showcase; the ordinary shared route is prerendered in the SSR host.
 
+
+
+## Genuine 200% browser zoom acceptance
+
+A separate test was run in a headed Microsoft Edge window against the production-published InteractiveServer route `/compatibility/lists-server`. Browser zoom was changed using native Windows `keybd_event` keyboard input (`Ctrl+Shift+OEM_PLUS` five times); no CDP device-scale factor, CSS zoom, page transform or viewport emulation was used.
+
+**Result: 7/7 checks passed.** The measured `devicePixelRatio` changed from 1 to 2, the CSS viewport width changed from 1016 to 508 pixels, the document had no horizontal overflow (500/500 CSS pixels), all four named options remained rendered and visible with 36px option height, `Ctrl+0` restored the original DPR and viewport exactly, and the browser emitted no unexpected console, exception, HTTP or network errors.
+
+Evidence: [the zoom QA report](../quality/evidence/issue-468/zoom/edge-server-native-browser-zoom-200.json), with before/200%/reset screenshots in the same directory. Reproduce with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_list_zoom.ps1` on the Windows Dev01 runner.
+
 ## Acceptance evidence and limitations
 
 The four-cell Chrome/Edge × WebAssembly/production InteractiveServer matrix is recorded in [the #468 browser evidence report](../quality/evidence/issue-468/README.md): 20/20 assertions passed in each cell. Renderer contract coverage is `ItemsListRenderSemanticsTests`. The browser probe uses Chromium DevTools Protocol to drive the real Blazor event handlers and capture DOM/AX diagnostics.
 
-Chromium forced-colors and reduced-motion are browser emulations, not native Windows Contrast Themes verification. Chromium accessibility-tree output is diagnostic, not spoken Narrator/NVDA/VoiceOver acceptance. The Dev01 session has not recorded a native Windows contrast run or a spoken screen-reader session. The Penpot Page 85 boards remain Draft / Review Required; do not infer human design approval or pixel-diff parity from the browser screenshots.
+Chromium forced-colors and reduced-motion are browser emulations, not native Windows Contrast Themes verification. Chromium accessibility-tree output is diagnostic, not spoken Narrator/NVDA/VoiceOver acceptance. A separate native Windows 11 High Contrast White run with headed Edge, Windows UI Automation and NVDA 2026.3.2 passed 7/7 checks. NVDA speech-event evidence covers the four exercised option names and native ArrowDown/Space paths only; other contrast palettes, Narrator, JAWS, VoiceOver and comprehensive spoken-content acceptance remain unverified. The issue-specific Figma fallback boards are editable and carry delegated AI technical review status. The original Penpot Page 85 remains Draft / Review Required while its MCP connection is unavailable. Do not infer independent human design approval or pixel-diff parity from the design boards or browser screenshots.

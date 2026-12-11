@@ -66,11 +66,38 @@ The runner restored the exact original Windows High Contrast state after the tes
 | Before / after screenshots | native-windows-high-contrast/edge-server-native-hc-white-before-native-uia.png, edge-server-native-hc-white-after-native-uia.png |
 | Test entrypoints | scripts/quality/run_v3_list_native_windows.ps1, probe_v3_list_native_windows.mjs, probe_v3_list_native_uia.ps1 |
 
+
+
+## Genuine browser zoom at 200%
+
+**Native browser zoom result: 7/7 checks passed.** A headed Microsoft Edge instance loaded the production-published InteractiveServer route `/compatibility/lists-server`. A Win32 `keybd_event` helper sent five real `Ctrl+Shift+OEM_PLUS` keystrokes to the isolated, foreground Edge process. The test did not use CDP device emulation, CSS zoom, a page transform or an emulated viewport.
+
+| Measurement | 100% baseline | Native 200% zoom |
+| --- | ---: | ---: |
+| `devicePixelRatio` | 1 | 2 |
+| CSS viewport width | 1016px | 508px |
+| document client / scroll width | 1001 / 1001px | 500 / 500px |
+| List option height | 36px | 36px |
+| Named options rendered / visible | 4 / 4 | 4 / 4 |
+| Horizontal document overflow | No | No |
+
+`Ctrl+0` restored the original browser DPR and CSS viewport width exactly. No unexpected console, exception, HTTP or network errors were recorded.
+
+| Artifact | File |
+| --- | --- |
+| Machine-readable result (7/7) | `zoom/edge-server-native-browser-zoom-200.json` |
+| 100% baseline screenshot | `zoom/edge-server-zoom-100-percent.png` |
+| Native 200% screenshot | `zoom/edge-server-zoom-200-percent.png` |
+| Restored 100% screenshot | `zoom/edge-server-zoom-reset-100-percent.png` |
+| Runner | `scripts/quality/run_v3_list_zoom.ps1` |
+| Browser probe | `scripts/quality/probe_v3_list_zoom.mjs` |
+| Native keyboard helper | `scripts/quality/probe_v3_list_zoom_keys.ps1` |
+
 ## Evidence limitations
 
 - The browser runner is headless and dispatches synthetic KeyboardEvents through the real DOM/Blazor event pipeline using CDP. This verifies handler/state behavior but does not claim physical keyboard hardware input.
 - Forced-colors and reduced-motion in the four-cell browser matrix are Chromium emulations. They do **not** substitute for native Windows Contrast Themes; the separate High Contrast White run above is the genuine OS-level test.
 - AX-tree output is diagnostic and does **not** establish spoken NVDA, Narrator or VoiceOver acceptance. The separate NVDA check is based on actual NVDA speech-event debug records for the four named options only, not a full WCAG or end-to-end speech certification.
 - Native Windows High Contrast White and a scoped NVDA 2026.3.2 speech-event session are now verified in the separate 7/7 native run above. Other Windows Contrast Theme palettes, Narrator, JAWS, VoiceOver and comprehensive spoken-content acceptance remain unverified.
-- The Penpot Page 85 boards are editable but remain Draft / Review Required. No independent human design sign-off or pixel-diff certification is claimed.
+- The original Penpot Page 85 remains Draft / Review Required because its MCP connection was unavailable during close-out. Three editable issue-specific boards were authored in the owned Bluent v3 Figma working file as the repository-authorized fallback (file `JfxkDgSbNr8W0ppUZPQPHc`, page `00 · Foundation research (#417)`, nodes `292:5`, `292:63`, `292:120`). Their state is delegated AI technical review only; no independent human design sign-off or pixel-diff certification is claimed.
 - This is task-branch local runtime evidence. It does not represent hosted GitHub Actions, a merged release, stable 2.x behavior, or a published v3 package.
