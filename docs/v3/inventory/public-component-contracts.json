@@ -752,6 +752,7 @@
         "Header": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
         "HeaderAction": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "HeaderIcon": "System.Nullable\u00601\u003CBluent.UI.Icons.IconDefinition\u003E | get=True set=True | ParameterAttribute",
+        "HeadingLevel": "Int32 | get=True set=True | ParameterAttribute",
         "PanelClasses": "String | get=True set=True | ParameterAttribute"
       },
       "Methods": [

@@ -10,64 +10,129 @@
 }
 
 .bui-accordion > .accordion-panel > .header {
-  margin: 0;
-  background-color: var(--colorTransparentBackground);
-  color: var(--colorNeutralForeground1);
-  cursor: pointer;
-  box-sizing: border-box;
-  min-height: 44px;
-  padding-inline-start: var(--spacingHorizontalMNudge);
-  padding-inline-end: var(--spacingHorizontalM);
-  padding-top: 0px;
-  padding-bottom: 0px;
-  border-width: 0px;
-  position: relative;
-  align-items: center;
   display: flex;
-  line-height: var(--lineHeightBase300);
-  font-weight: var(--fontWeightRegular);
-  font-size: var(--fontSizeBase300);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalS);
+  min-height: 44px;
+  margin: 0;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorTransparentBackground);
+  box-sizing: border-box;
   font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  padding-block: 0;
+  padding-inline: var(--spacingHorizontalMNudge) var(--spacingHorizontalM);
 }
-.bui-accordion > .accordion-panel > .header > .expander {
-  height: 100%;
+.bui-accordion > .accordion-panel > .header > .header-heading {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  gap: var(--spacingHorizontalS);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:hover {
+  background-color: var(--colorTransparentBackgroundHover);
+  color: var(--colorNeutralForeground1Hover);
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:active {
+  background-color: var(--colorTransparentBackgroundPressed);
+  color: var(--colorNeutralForeground1Pressed);
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:focus-visible {
+  outline: 2px solid var(--bui-accordion-focus-ring-color, var(--colorBrandBackground));
+  outline-offset: 2px;
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .expander {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
   font-size: var(--fontSizeBase500);
   line-height: var(--lineHeightBase100);
-  align-items: center;
-  display: flex;
-  padding-inline-end: var(--spacingHorizontalS);
+  padding-inline-end: var(--spacingHorizontalXS);
 }
-.bui-accordion > .accordion-panel > .header > .expander > i {
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .expander > .bui-icon {
   transition-property: transform;
   transition-duration: var(--durationSlower);
   transition-timing-function: var(--curveDecelerateMid);
 }
-.bui-accordion > .accordion-panel > .header > .icon {
-  height: 100%;
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
   font-size: var(--fontSizeBase500);
   line-height: var(--lineHeightBase500);
-  align-items: center;
-  display: flex;
-  padding-inline-end: var(--spacingHorizontalS);
 }
-.bui-accordion > .accordion-panel > .header > .title {
-  flex: 1;
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bui-accordion > .accordion-panel > .header > .action {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  margin-inline-start: auto;
 }
 .bui-accordion > .accordion-panel > .panel {
-  display: none;
-  margin: 0 var(--spacingHorizontalM);
-}
-.bui-accordion > .accordion-panel.expanded > .header > .expander > i {
-  transform: rotate(90deg) !important;
-}
-.bui-accordion > .accordion-panel.expanded > .panel {
   display: block;
+  margin-block: 0;
+  margin-inline: var(--spacingHorizontalM);
+  min-width: 0;
+}
+.bui-accordion > .accordion-panel > .panel[hidden] {
+  display: none !important;
+}
+.bui-accordion > .accordion-panel.expanded > .header > .header-heading > .header-button > .expander > .bui-icon {
+  transform: rotate(90deg);
 }
 
-.rtl .bui-accordion > .accordion-panel > .header > .expander > i, [dir=rtl] .bui-accordion > .accordion-panel > .header > .expander > i {
+.rtl .bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .expander > .bui-icon, [dir=rtl] .bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .expander > .bui-icon {
   transform: rotate(180deg);
 }
+.rtl .bui-accordion > .accordion-panel.expanded > .header > .header-heading > .header-button > .expander > .bui-icon, [dir=rtl] .bui-accordion > .accordion-panel.expanded > .header > .header-heading > .header-button > .expander > .bui-icon {
+  transform: rotate(90deg);
+}
 
+[data-bui-theme=dark] .bui-accordion .header-button:focus-visible {
+  outline-color: var(--bui-accordion-focus-ring-color, var(--colorBrandForeground2));
+}
+
+@media (forced-colors: active) {
+  .bui-accordion .header-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-accordion > .accordion-panel > .header > .header-heading > .header-button,
+  .bui-accordion > .accordion-panel > .header > .header-heading > .header-button > .expander > .bui-icon {
+    transition-duration: 0ms !important;
+  }
+}
 .bui-action-card {
   --bui-card-border-radius: var(--borderRadiusMedium);
   --bui-action-card-size: 20px;

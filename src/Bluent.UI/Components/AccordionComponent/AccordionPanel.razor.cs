@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Components;
 
@@ -15,8 +15,14 @@ public partial class AccordionPanel
     [Parameter] public string? CollapsedClasses { get; set; }
     [Parameter] public string? ExpandedHeaderClasses { get; set; }
     [Parameter] public string? CollapsedHeaderClasses { get; set; }
+    [Parameter] public int HeadingLevel { get; set; } = 3;
     [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }
+
     [CascadingParameter] public Accordion Accordion { get; set; } = default!;
+
+    internal string HeaderId => $"{Id}-header";
+    internal string PanelId => $"{Id}-panel";
+    internal int NormalizedHeadingLevel => Math.Clamp(HeadingLevel, 1, 6);
 
     protected override void OnInitialized()
     {
@@ -26,6 +32,12 @@ public partial class AccordionPanel
         Accordion.Add(this);
 
         base.OnInitialized();
+    }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        Accordion.OnPanelParametersApplied(this);
     }
 
     public override ValueTask DisposeAsync()
@@ -51,12 +63,12 @@ public partial class AccordionPanel
     public string GetHeaderClasses()
     {
         var list = new List<string> { "header" };
-        
+
         if (Expanded && !string.IsNullOrEmpty(ExpandedHeaderClasses))
             list.Add(ExpandedHeaderClasses);
         else if (!Expanded && !string.IsNullOrEmpty(CollapsedHeaderClasses))
             list.Add(CollapsedHeaderClasses);
-        
+
         return string.Join(" ", list);
     }
 
@@ -85,13 +97,25 @@ public partial class AccordionPanel
     {
         if (Expanded)
             return;
-        
+
         Accordion.OnPanelExpanding(this);
 
         Expanded = true;
         InvokeAsync(() => ExpandedChanged.InvokeAsync(Expanded));
-    
+
         StateHasChanged();
+    }
+
+    private string? GetAriaDisabled()
+    {
+        return Expanded && Accordion.HeaderAction == AccordionHeaderAction.Expand
+            ? "true"
+            : null;
+    }
+
+    private string? GetPanelRole()
+    {
+        return Accordion.ShouldRenderPanelRegion ? "region" : null;
     }
 
     private void ClickHandler()

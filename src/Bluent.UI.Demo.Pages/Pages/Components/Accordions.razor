@@ -3,100 +3,183 @@
 @using Bluent.UI.Interops.Abstractions
 
 <div class="p-5 py-md-10 px-md-12 anim-slide-in-end anim-fade-in">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <h1>Accordion</h1>
+        <p class="mb-6">
+            Group related information into independently labelled sections. The examples below cover the current
+            v3 API, expansion policies, parent callbacks, deferred child rendering, independent header actions and RTL.
+        </p>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <h2>Single-open · expand only (default)</h2>
+        <p>Opening another section closes the previously expanded section. An expanded header cannot be collapsed in the default Expand mode.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
             <Accordion>
-                <AccordionPanel Header="Accordion header 1" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 1</div>
+                <AccordionPanel Header="Order summary" HeaderIcon="@FluentIcons.Receipt" HeadingLevel="3">
+                    <p>Three items are ready to ship. The order total is $128.00 before tax.</p>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 2" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 2</div>
+                <AccordionPanel Header="Shipping address" HeaderIcon="@FluentIcons.Home" HeadingLevel="3">
+                    <p>221B Baker Street<br />London NW1 6XE</p>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 3" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 3</div>
+                <AccordionPanel Header="Payment method" HeaderIcon="@FluentIcons.Receipt" HeadingLevel="3">
+                    <p>Visa ending in 4242. The next invoice is scheduled for 18 December.</p>
                 </AccordionPanel>
             </Accordion>
         </section>
 
-        <h3>Header action</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <h2>Independent header actions</h2>
+        <p>Action controls are siblings of the disclosure button. Activating an action updates this message without toggling its panel.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
             <Accordion>
-                <AccordionPanel Header="Accordion header 1" HeaderIcon="@FluentIcons.Rocket">
+                <AccordionPanel Header="Billing contact" HeaderIcon="@FluentIcons.ContactCard" HeadingLevel="3">
                     <HeaderAction>
-                        <Button Icon="@FluentIcons.Delete" />
+                        <Button Text="Edit contact" OnClick="EditBillingContact" />
                     </HeaderAction>
                     <ChildContent>
-                        <div>Accordion panel 1</div>
+                        <p>Alex Morgan · alex@example.test</p>
                     </ChildContent>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 2" HeaderIcon="@FluentIcons.Rocket">
+                <AccordionPanel Header="Delivery instructions" HeaderIcon="@FluentIcons.Note" HeadingLevel="3">
                     <HeaderAction>
-                        <Button Icon="@FluentIcons.Delete" />
+                        <Button Text="Edit notes" OnClick="EditDeliveryInstructions" />
                     </HeaderAction>
                     <ChildContent>
-                        <div>Accordion panel 2</div>
-                    </ChildContent>
-                </AccordionPanel>
-                <AccordionPanel Header="Accordion header 3" HeaderIcon="@FluentIcons.Rocket">
-                    <HeaderAction>
-                        <Button Icon="@FluentIcons.Delete" />
-                    </HeaderAction>
-                    <ChildContent>
-                        <div>Accordion panel 3</div>
+                        <p>Leave the parcel with reception if nobody answers.</p>
                     </ChildContent>
                 </AccordionPanel>
             </Accordion>
+            <p class="mt-4" role="status">@_headerActionStatus</p>
         </section>
 
-        <h3>Toggle</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <h2>Collapsible · Toggle mode</h2>
+        <p>Toggle mode lets each expanded item collapse when its own header is activated again.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
             <Accordion HeaderAction="AccordionHeaderAction.Toggle">
-                <AccordionPanel Header="Accordion header 1" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 1
+                <AccordionPanel Header="Account details" HeaderIcon="@FluentIcons.Person" HeadingLevel="3">
+                    <p>Manage the account owner, contact details and notification preferences.</p>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 2" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 2
-                </AccordionPanel>
-                <AccordionPanel Header="Accordion header 3" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 3
+                <AccordionPanel Header="Security" HeaderIcon="@FluentIcons.Shield" HeadingLevel="3">
+                    <p>Review sign-in history and configure multi-factor authentication.</p>
                 </AccordionPanel>
             </Accordion>
         </section>
 
-        <h3>Multiple</h3>
-        <section class="p-7 rounded-5 shadow-3">
+        <h2>Multiple expanded sections</h2>
+        <p>Set Multiple to allow several sections to remain expanded at the same time. Toggle is used here so each open section can also collapse independently.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
             <Accordion HeaderAction="AccordionHeaderAction.Toggle" Multiple>
-                <AccordionPanel Header="Accordion header 1" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 1
+                <AccordionPanel Header="Profile" HeaderIcon="@FluentIcons.Person" HeadingLevel="3">
+                    <p>Public profile, display name and preferred language.</p>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 2" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 2
+                <AccordionPanel Header="Notifications" HeaderIcon="@FluentIcons.Alert" HeadingLevel="3">
+                    <p>Email digests, operational alerts and product updates.</p>
                 </AccordionPanel>
-                <AccordionPanel Header="Accordion header 3" HeaderIcon="@FluentIcons.Rocket">
-                    Accordion panel 3
+                <AccordionPanel Header="Privacy" HeaderIcon="@FluentIcons.Shield" HeadingLevel="3">
+                    <p>Data export, retention settings and connected applications.</p>
                 </AccordionPanel>
             </Accordion>
         </section>
 
-        <h3>Deferred Loading</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Accordion>
-                <AccordionPanel DeferredLoading Header="Accordion header 1" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 1</div>
+        <h2>Parent callbacks and programmatic methods</h2>
+        <p>ExpandedChanged reports each state transition. The public Toggle, Expand and Collapse methods can also be called through a component reference.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel @ref="_programmaticPanel"
+                                Header="Advanced settings"
+                                HeaderIcon="@FluentIcons.Settings"
+                                HeadingLevel="3"
+                                Expanded="@_programmaticExpanded"
+                                ExpandedChanged="OnProgrammaticExpandedChanged">
+                    <p>These settings are displayed when the section is expanded.</p>
                 </AccordionPanel>
-                <AccordionPanel DeferredLoading Header="Accordion header 2" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 2</div>
-                </AccordionPanel>
-                <AccordionPanel DeferredLoading Header="Accordion header 3" HeaderIcon="@FluentIcons.Rocket">
-                    <div>Accordion panel 3</div>
+            </Accordion>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <Button Text="Expand()" OnClick="ExpandProgrammaticPanel" />
+                <Button Text="Collapse()" OnClick="CollapseProgrammaticPanel" />
+                <Button Text="Toggle()" OnClick="ToggleProgrammaticPanel" />
+            </div>
+            <p class="mt-3" role="status">
+                Parent state: @(_programmaticExpanded ? "Expanded" : "Collapsed") ·
+                ExpandedChanged calls: @_expandedChangedCount
+            </p>
+        </section>
+
+        <h2>Deferred child rendering</h2>
+        <p>DeferredLoading keeps the accessible panel shell available but does not render ChildContent while collapsed. The child subtree is removed again when the panel collapses.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Header="Load account activity" HeaderIcon="@FluentIcons.History" DeferredLoading HeadingLevel="3">
+                    <p>The deferred child subtree is now mounted. In a real application, place expensive content or a data-loading child component here.</p>
+                    <ul>
+                        <li>Recent sign-ins</li>
+                        <li>Profile changes</li>
+                        <li>Billing events</li>
+                    </ul>
                 </AccordionPanel>
             </Accordion>
         </section>
+
+        <h2>Heading level, IDs and styling hooks</h2>
+        <p>Use HeadingLevel to fit the surrounding document outline. IDs and custom attributes are forwarded by the base component; the panel and trigger IDs are derived from the root ID.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel id="profile-preferences"
+                                Header="Profile preferences"
+                                HeaderIcon="@FluentIcons.Person"
+                                HeadingLevel="4"
+                                Tooltip="Preferences for this profile"
+                                PanelClasses="p-3"
+                                ExpandedClasses="border-start border-3 ps-4"
+                                CollapsedClasses="opacity-75"
+                                ExpandedHeaderClasses="fw-semibold"
+                                CollapsedHeaderClasses="fw-normal">
+                    <p>This panel uses heading level 4, a caller-supplied root ID, inherited tooltip support and the existing state-specific class hooks.</p>
+                </AccordionPanel>
+            </Accordion>
+        </section>
+
+        <h2>RTL composition</h2>
+        <p>The disclosure chevron and action slot use logical inline placement. This sample keeps the text in Persian to make direction and mixed-direction content easy to inspect.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8" dir="rtl" lang="fa">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Header="جزئیات حساب کاربری" HeaderIcon="@FluentIcons.Person" HeadingLevel="3">
+                    <p>نام کاربر: علی رضایی</p>
+                    <p dir="ltr">user@example.test · ID 2026-469</p>
+                </AccordionPanel>
+                <AccordionPanel Header="تنظیمات اعلان‌ها" HeaderIcon="@FluentIcons.Alert" HeadingLevel="3">
+                    <p>اعلان‌های ایمیلی و پیام‌های سیستمی.</p>
+                </AccordionPanel>
+            </Accordion>
+        </section>
+
+        <h2>Responsive and theme checks</h2>
+        <p>Resize the browser to 320px and 768px, then use the application theme switcher to inspect Light and Dark. Header labels may wrap; the action remains a separate focusable control and the page should not gain horizontal overflow.</p>
     </div>
 </div>
 
 @code {
+    private string _headerActionStatus = "No header action activated yet.";
+    private AccordionPanel? _programmaticPanel;
+    private bool _programmaticExpanded;
+    private int _expandedChangedCount;
+
+    private void RecordHeaderAction(string section)
+    {
+        _headerActionStatus = $"Independent action activated: {section}. The panel disclosure state is unchanged.";
+    }
+
+    private Task OnProgrammaticExpandedChanged(bool expanded)
+    {
+        _programmaticExpanded = expanded;
+        _expandedChangedCount++;
+        return Task.CompletedTask;
+    }
+
+    private void EditBillingContact() => RecordHeaderAction("Billing contact");
+    private void EditDeliveryInstructions() => RecordHeaderAction("Delivery instructions");
+
+    private void ExpandProgrammaticPanel() => _programmaticPanel?.Expand();
+
+    private void CollapseProgrammaticPanel() => _programmaticPanel?.Collapse();
+
+    private void ToggleProgrammaticPanel() => _programmaticPanel?.Toggle();
 }
