@@ -97,3 +97,21 @@ Never mark the issue Review/Done or claim 100% coverage until the remaining evid
 - Both browsers verified: Default/Information/Success `role=status`; Warning/Danger `role=alert`; accessible names on dismiss controls; Actions outside each live-region body; controlled Hide/Show; parent-owned OnDismiss; sequential keyboard-generated Tab to Hide and Dismiss with a visible 2px focus ring; RTL at 320x780 without horizontal overflow; distinct Light/Dark warning surfaces; and CSS Forced Colors emulation using system surface/text colors with a visible border.
 - Keyboard events were generated through the browser DevTools Protocol, not physical hardware. Forced Colors used browser emulation, not a native Windows Contrast Theme session. No Narrator/NVDA/VoiceOver spoken-output or independent Figma parity approval is claimed. Existing Chrome Enter-activation/focus-after-removal findings remain separately recorded above.
 - Hosted CI on head `452f0f6b3ac9dcf40ec68947d45dd90674440a1f` was running/queued when this evidence was recorded; see PR #622 for the live check state.
+
+## 2026-12-11 hosted CI follow-up — commit `210e9e9b`
+
+The following hosted workflows completed successfully on the task branch head `210e9e9b7c1dbacad57928e40da9e4444a3e929d`:
+
+- Baseline Quality Gate: pass (Release build/tests/five-package validation and evidence policy/source-doc checks).
+- Public Component Census / compiled CLR export baseline: pass.
+- Documentation Contract: pass.
+- Skill Routing Contract: pass.
+- Token Contract: pass.
+- Local Package Boundary: pass.
+- Component Lab Pilot: **4/4** Chrome/Edge × WebAssembly/InteractiveServer cells passed.
+- Firefox Portal Lab: pass (InteractiveServer D2-D5).
+- WebKit Portal Lab: pass (macOS InteractiveServer D2-D5).
+
+The separate DropdownSelect/Popover browser workflow was still queued at the time of this record. A manual `workflow_dispatch` of the full compatibility matrix was queued for this SHA, but it does not replace the required pull-request event check. That run superseded/cancelled the automatic PR-event attempt through the workflow's same-branch concurrency group. A subsequent PR synchronization is required to produce the exact-head PR check; see PR #622 for the current run.
+
+The Firefox and WebKit workflows' concurrency groups were corrected in this task branch to include `${{ github.event.pull_request.number || github.ref }}`, preventing unrelated PRs from cancelling each other's portal evidence. This change is infrastructure-only and does not change product behavior.
