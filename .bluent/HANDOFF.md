@@ -272,3 +272,12 @@ Documentation typos, broken links, and skill-routing drift should be fixed direc
 - Release tests 476/476; full Solution and Bluent.UI/Demo Release builds 0 warnings/errors; public inventory 66/66; docs 0 findings; Skills 7 files/0 errors; 327 Markdown links; TypeScript bundle builds; Popover/interaction tests 26 + 36 + 5 all passed.
 - Exact-head CI: 13/13 workflows, 36/36 compatibility jobs, zero failures; four Dialog cells (Chrome/Edge × WebAssembly/InteractiveServer) each 31/31.
 - Native High Contrast Black verified; six keyboard events used DevTools, not physical hardware. Narrator Speech Recap partial; NVDA/VoiceOver and full spoken reading remain unverified.
+
+## 2026-12-12 — Overflow #472 implementation checkpoint
+
+- Project #5 Status: In progress. Work is isolated on v3/issue-472-overflow, based on bluent-v3; no Dev/main/stable/v2.x branch changes.
+- Scope exception for #472 only is documented in #552 and #472. The public abstract base and existing consumer APIs are preserved; no standalone Overflow element or new public variant was introduced.
+- Editable design/API/lifecycle/accessibility proposal: Figma working file page 0:1, boards 413:204, 413:236, 413:268; the Starter page limit prevented a new page. This is an engineering proposal, not independent human designer sign-off.
+- Internal fix: owned ResizeObserver and MutationObserver are disconnected during JS disposal; .NET invokes JS cleanup before releasing the JS proxy and module.
+- Focused local checks: lifecycle Python 5/5, .NET interop 1/1, Bluent.UI Release build 0 warnings/errors, ESM/global build and shipped bundle parity pass. Four-cell live consumer browser evidence, full solution validation, exact-head hosted CI and review remain open.
+- Canonical records: docs/v3/components/overflow.md, design/API contract, API inventory, M60 migration entry, evidence README and .agents/skills/bluent-v3-overflow/SKILL.md.

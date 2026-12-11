@@ -1528,3 +1528,11 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Figma boards and source/API/runtime received a delegated design parity audit under explicit user direction; see `docs/v3/design/ACCORDION-DESIGN-REVIEW.md`. This is not an independent designer signature or pixel-diff certification.
 - Exact-head hosted CI was green across all 13 workflows on `1d477b31993c86b9a54dd33ffa1f4b949dd20e28`; it must be repeated after the native evidence/documentation commit.
 - Keep #469 in Project #5 In progress until that exact-head CI is green and PR #621 is review-ready. Do not mark Done before integration into `bluent-v3`; no Dev/main/stable/2.x merge, package publication or deployment is authorized.
+
+## Active task — Overflow #472 (2026-12-12)
+
+- Work is isolated on v3/issue-472-overflow from bluent-v3; the GitHub Project #5 item is In progress.
+- Overflow remains an abstract public composition base. Current concrete consumer families are Toolbar and TabList; no new standalone Overflow API is being added.
+- Current implementation change owns and disconnects both JS observers and calls cleanup before releasing the interop references.
+- Focused local lifecycle checks and Bluent.UI Release build are green. Browser matrix, full Release validation, exact-head CI and technical review are not yet complete.
+- See docs/v3/quality/evidence/issue-472/README.md for precise evidence and open gates.

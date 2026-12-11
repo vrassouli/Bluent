@@ -18,7 +18,18 @@ internal class OverflowInterop : IAsyncDisposable
         try
         {
             if (_overflowReference is not null)
-                await _overflowReference.DisposeAsync();
+            {
+                try
+                {
+                    // Releasing the .NET proxy does not run cleanup on the JS object.
+                    // Disconnect its observers before disposing the reference.
+                    await _overflowReference.InvokeVoidAsync("dispose");
+                }
+                finally
+                {
+                    await _overflowReference.DisposeAsync();
+                }
+            }
         }
         catch (JSDisconnectedException)
         {
@@ -65,5 +76,4 @@ internal class OverflowInterop : IAsyncDisposable
 
         return _overflowReference;
     }
-
 }

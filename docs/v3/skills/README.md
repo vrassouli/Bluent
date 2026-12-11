@@ -42,3 +42,5 @@ The [ActionCard #453 task Skill](../../../.agents/skills/bluent-v3-actioncard/SK
 
 
 The [Dialog #459 task Skill](../../../.agents/skills/bluent-v3-dialog/SKILL.md) routes the isolated Dialog implementation to its source-backed v3 API/design record. Use only on v3/issue-459-dialog; #418 keyboard/ARIA features are opt-in and experimental, and released 2.x consumers remain on the existing Dialog reference.
+
+The [Overflow #472 task Skill](../../../.agents/skills/bluent-v3-overflow/SKILL.md) routes work to the source-backed [Overflow composition record](../components/overflow.md), its Toolbar / TabList consumers, the Figma composition/lifecycle/ownership proposal, and the observer-disposal regression. The class remains abstract; do not generate standalone Overflow markup or consumer variants. The task is unreleased and stays isolated on v3/issue-472-overflow.
