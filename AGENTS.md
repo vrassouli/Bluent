@@ -149,3 +149,16 @@ A pull request should state:
 - remaining risks or unverified behavior
 
 Never hide failed or skipped validation.
+
+## Task-branch cleanup after completion
+
+After a task branch's pull request has been successfully merged and the final repository/project status has been verified, clean up its task branch as part of the same completion workflow. On the configured Dev01 checkout:
+
+1. Confirm the working tree is clean and identify the current branch before switching.
+2. Switch to the correct long-lived integration branch (bluent-v3 for v3 work; otherwise the repository's designated integration branch) and update it from its matching remote.
+3. Delete the completed local task branch only after confirming its PR is merged and its changes are present in the integration branch.
+4. Delete the matching remote task branch only when its PR is merged and no other open PR or active work depends on it.
+5. Prune stale remote-tracking references and verify the final branch list and working-tree status.
+6. Never delete or rename long-lived/protected branches such as Dev, main, or bluent-v3; never delete unmerged, open-PR, or otherwise active task branches. If merge status or ownership is uncertain, leave the branch and report it rather than guessing.
+
+This cleanup is mandatory for every completed task; do not wait for the maintainer to request it.
