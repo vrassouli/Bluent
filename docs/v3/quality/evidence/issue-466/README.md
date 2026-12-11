@@ -13,7 +13,15 @@
 - Theme / accessibility: Chrome's Accessibility tree contains **5 named navigation landmarks** (811 AX nodes inspected). After the dark-theme transition settles, NavList link foreground resolves to `rgb(214, 214, 214)` matching `--colorNeutralForeground2: #d6d6d6`. Combined Dark + Forced Colors + Reduced Motion emulation confirms the focused disclosure has a 2px solid outline whose computed value matches the system `Highlight` color and differs from the dark-theme brand fallback; the specificity override is present after the generic forced-colors rule inside the emitted media block. Reduced-motion transition duration resolves to `0.00001s`. Evidence: `chrome-wasm-theme-accessibility.json` and `chrome-wasm-theme-forced-colors.png`. This is Chrome emulation, not native OS acceptance.
 - Native accessibility gaps: no Windows High Contrast/forced-colors run and no spoken screen-reader acceptance with Narrator, NVDA or VoiceOver. The recorded macOS system keyboard run does not replace these OS/screen-reader checks.
 - Hosted CI: the seven v3 workflow_dispatch runs on predecessor merge SHA `6eacf104f000c59f931efca01d547fa5d7bb5ac5` were all green (Baseline 2/2, Public Census 2/2, Package Boundary 1/1, Docs 1/1, Skills 1/1, Interaction Source Contract 9/9, Compatibility Browsers 36/36). The subsequent exact-head PR run on `33f6ea24927813e2af74a9aae6f5ce730bee1e82` exposed one Windows Chrome/WASM Popover focus-restoration race. A monotonic generation fix is now implemented and local Popover runtime passes WASM 124/124 × 3 and production InteractiveServer 93/93. The failing hosted job must rerun on the new exact head; this is not yet claimed green.
-- Browser provenance: working tree based on merge head `6eacf104f000c59f931efca01d547fa5d7bb5ac5` plus the same-page Drawer fixture correction; post-merge headless 19/19, headed Drawer auto-close/Escape and macOS native keyboard acceptance (13/13 trusted events).
+- Browser provenance: merged local tree includes List #468 (`1b1d375e0a15c6b308d66611df57b1da1cf7fd39`) plus the NavList/Popover changes. The final package `wwwroot` JS bundles were synchronized from the shared `dist` build before testing. Post-merge Chrome/WASM: NavList 19/19, List 20/20; Popover 124/124 WASM and 93/93 production InteractiveServer; macOS native keyboard 13/13 trusted events. Hosted exact-head CI on the merge commit remains pending.
+
+## Combined List #468 integration validation
+
+- The #468 base was merged into this task branch. Both keyboard modules are registered in the single shared scripts entry point: `ListKeyboard` and `NavListKeyboard`.
+- Rebuilt `src/Bluent.UI.Scripts/dist/bluent.ui.js` and `.global.js`, then copied both bundles and source maps into `src/Bluent.UI/wwwroot`. This matters because the browser imports the NuGet `wwwroot` package asset, not the standalone `dist` build. The final packaged files contain `NavListKeyboard`, `attachEscapeHandler` and the Popover `focusRestoreGeneration` guard.
+- After that synchronization, the real NavList demo passes **19/19** Chrome/WASM assertions (including nested Escape/focus return and Drawer integration), List #468 passes **20/20** Chrome/WASM assertions, and Popover passes **124/124** WASM plus **93/93** production InteractiveServer assertions.
+- The headed macOS system keyboard run against the same combined package records **13/13** trusted key events: seven native Tab steps, two Enter toggles, two Space toggles and nested/parent Escape focus restoration.
+- The merged task commit and hosted exact-head workflow rerun remain pending; no claim of hosted CI success is made from the local matrix.
 
 ## Shared Popover regression follow-up
 
@@ -27,17 +35,22 @@ SHA-256:
 - `NavList.razor.cs`: `c7098dc67a4aca627bdbf0951c32c2a04d84af99f435dc852ed626322849de8b`
 - `NavListKeyboard.ts`: `aebde358dab9fa209f0b6bf5f99d09b8151ae7961afd430ae990aba40a59d4c3`
 - `NavListKeyboardInterop.cs`: `f41a3947dc5b3865228153f52610f3275f83883fa76b7a57d56cc6ab28d25782`
-- `Popover focus-generation contract test`: `bbdf040de4c2a3510631465fe3a57bd14be704eef6e3681d00e670365b720bc2`
+- `ListKeyboard.ts`: `f1a0c87da8951767ef5e8f20f0a459ba779b8a4bf4c398bf365f211585d3fa34`
+- `ListKeyboardInterop.cs`: `dd29afbeec9f72c7a38f15a6477d91b7e3ff4810263d1881c70b47c410fc297e`
+- `ItemsList.razor.cs`: `c2a90a57937d1b344b0e37e10f9b735b713b5031abaf0dba96d746500931c2de`
+- `ListItem.razor.cs`: `a22f38d37f4dac49b9a24cfbb93bad72b8f78c4b5ad9ae87db44f244b4b6e93f`
 - `Popover.ts`: `714d5b5075e7763dae9669e9712c42fdece8a2ba560cd9ccc2e4d26747223c05`
+- `Popover focus-generation contract test`: `bbdf040de4c2a3510631465fe3a57bd14be704eef6e3681d00e670365b720bc2`
 - `NavLists.razor`: `82508156964695f4440ff7bd5d31e943ec37a26eb2759ce6e0bbcb07663d8a36`
 - `NavListDrawerContent.razor`: `4d582ba7058d25d63e4d942b1eea06c9f3bdb23699d35d2c6dec5b2c49cc974f`
 - `NavList SCSS`: `b53d70fc014ffaef190c1529e107b5a0a1e005adc0ca6ae5c2066aff5482b2c3`
-- `Compiled component CSS`: `67e5516f95fed57e041bd8d9781917eb4b127d2ddfbb320ac280fca2649742fb`
-- `Packaged component CSS`: `c9a95c3fdfefe45149952ae826bcb9097b926c83beecb0cbd23cffb38c8a2308`
-- `ESM bundle`: `842c3b5560e43bca2f3e7600ea2ba190a6255989370d414bb13c1e1c6464444a`
-- `Global bundle`: `40821e5ca577272fb98e21dc23bc0088f3a759d2eb493eea0d91cd3930b2e9bd`
-- `Packaged ESM bundle`: `842c3b5560e43bca2f3e7600ea2ba190a6255989370d414bb13c1e1c6464444a`
-- `Packaged global bundle`: `40821e5ca577272fb98e21dc23bc0088f3a759d2eb493eea0d91cd3930b2e9bd`
+- `List SCSS`: `3df5da4bee72736e00714c688234f49129e188b9fbee4e121771f11eaf4c351b`
+- `Compiled component CSS`: `6a99a32342330f48f3dbb0b05b18e8846b2b764ccecb8b4e32fc3dee4823147d`
+- `Packaged component CSS`: `e8b51c86f8f25fc24ec00a9779d60ac8f565d19cb51d1d61d655619f2793a746`
+- `ESM bundle`: `596c50cb83855de3795dd7b174f15a1925d109b0b24faf9325562033d77c8219`
+- `Global bundle`: `9ca9718e7c7b4aa6c737390bfbf1b9fdfabe11601ab4611a56b53e6037426b1c`
+- `Packaged ESM bundle`: `596c50cb83855de3795dd7b174f15a1925d109b0b24faf9325562033d77c8219`
+- `Packaged global bundle`: `9ca9718e7c7b4aa6c737390bfbf1b9fdfabe11601ab4611a56b53e6037426b1c`
 - `Browser JSON`: `ae1c5c76ad44d7bb7ce7bad66064dd72bacd65941587ba1495e63999be3d257f`
 - `Browser screenshot`: `c3a2a2693e02e94dd61d4d39322fbf14fa6a021c6c05b7075424f88c676ac9cb`
 - `Theme/accessibility JSON`: `b1ea5ce2dd2125f9c7e3fff98f6e997e54185a3da9448f31b148a58f26fdc1f7`
@@ -45,13 +58,15 @@ SHA-256:
 - `Drawer zero-motion JSON`: `4fbda60d5af85550ddbfd386cc6e3d9fd5e13701001fd3cf6d4a5799e9b2e3e5`
 - `Drawer normal-auto-close JSON`: `d3f461ed87438a563a52665bd4027d212769097db4f35ffac8b8e46a4bbed73d`
 - `Drawer Escape JSON`: `acbf0b59506e0363cf73223b7ef1c2634fc184fd9902905ad9b08fe4c74c61a2`
-- `Native keyboard JSON`: `97426e12a080cbc22bb1b492e874a4a73d8945307e0b2383c556af12610a0e2b`
-- `Native keyboard screenshot`: `e9849a82ea8ef278417e804054c822c39f3009a357b07bae1a7a22db15f0389a`
+- `Native keyboard JSON`: `dcbb0a208ad98dd0a23ef2d0765d78cac1cd9fdfe10c87223b1ee6dc3f80dbb5`
+- `Native keyboard screenshot`: `4c4304868e46350e4dac9f956538c7ecf92d0f68ee592ab522685597a837fd6a`
 - `Popover focus-generation WASM #1`: `6a7496edb565c796a3964a1108874ac812af9e57d7f76911b86bb3624b67bb40`
 - `Popover focus-generation WASM #2`: `1cdde9aa1e150303fca2e06910e219321ed1d77f15113d8804306d3204d8fe65`
 - `Popover focus-generation WASM #3`: `1cd78553a65a95503f6dfe95effd7bcce30471f30bafdc9fb904ffb252fd3dc0`
 - `Popover focus-generation Server`: `c4d0456b03dbeecfedf8255026530e2da5db600183997548f8b5bb5a573afb4b`
 - `Popover focus-generation summary`: `84198965c770b0595daa013a05ceba9bf0a9811603eb08804eb7b044a0cd4f18`
+- `List WASM browser JSON`: `0e9e4238b0b4221f99c1d7f969f336a730a274aee59797fb60a60111728a90d6`
+- `List WASM desktop screenshot`: `82c550b7b7fac01290b48ec3c954405e806c70f8699d92b43baf82f060b6927f`
 This is local exact-head evidence. `NavList` implements `IAsyncDisposable` explicitly for JS cleanup; no new public `DisposeAsync` member or parameter is introduced. Hosted exact-head CI, maintainer Penpot sign-off, native OS contrast and spoken AT acceptance remain separate gates.
 
 ## Extended local validation — 2026-12-11
@@ -59,7 +74,7 @@ This is local exact-head evidence. `NavList` implements `IAsyncDisposable` expli
 - JavaScript ESM/global bundle build: `npm run build --prefix src/Bluent.UI.Scripts` — PASS.
 - Sass build: `npm run build:scss --prefix src/Bluent.UI` — PASS; subsequent reproducibility check found no generated CSS or JS asset drift.
 - Release builds with `-warnaserror`: `Bluent.UI`, `Bluent.UI.Demo.Pages`, `Bluent.UI.Demo`, and `Bluent.UI.Demo.SSR` — all PASS, **0 warnings / 0 errors**.
-- `NavListRenderSemanticsTests` — **8/8 PASS**; full `RegexSampleGeneratorTest` project — **537/537 PASS**.
+- `NavListRenderSemanticsTests` — **8/8 PASS**; full `RegexSampleGeneratorTest` project — **544/544 PASS** on the merged List/NavList tree.
 - Public inventory: `audit_v3_public_inventory.py --check` PASS; `test_v3_public_inventory.py` **20/20 PASS**.
 - Compiled CLR inventory: **140 public CLR types**, 8 shared owned bases, 825 declared component properties and 23 shared inherited-base declarations; **0 missing / ambiguous / hidden**. Compiled-contract mutation suite **19/19 PASS**.
 - Local read-only NuGet boundary: **9/9 negative/positive tests PASS**; generated `Bluent.UI.1.0.0.nupkg` inspected locally, no unexpected demo-only CSS/JS or font assets. No publish/upload performed.

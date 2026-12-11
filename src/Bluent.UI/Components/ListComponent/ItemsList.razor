@@ -1,8 +1,38 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <CascadingValue Value="this" IsFixed>
-        @ChildContent
-    </CascadingValue>
-</div>
+@if (UsesLegacyRenderer)
+{
+    <div @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@Style">
+        <CascadingValue Value="this" IsFixed>
+            @ChildContent
+        </CascadingValue>
+    </div>
+}
+else if (IsSelectionList)
+{
+    <div @ref="_listElement"
+         @attributes="AdditionalAttributes"
+         id="@Id"
+         class="@GetComponentClass()"
+         style="@Style"
+         role="listbox"
+         aria-multiselectable="@(SelectionMode == Bluent.Core.SelectionMode.Multiple ? "true" : null)"
+         @onkeydown="HandleKeyDownAsync">
+        <CascadingValue Value="this" IsFixed>
+            @ChildContent
+        </CascadingValue>
+    </div>
+}
+else
+{
+    <ul @attributes="AdditionalAttributes"
+        id="@Id"
+        class="@GetComponentClass()"
+        style="@Style"
+        role="list">
+        <CascadingValue Value="this" IsFixed>
+            @ChildContent
+        </CascadingValue>
+    </ul>
+}
