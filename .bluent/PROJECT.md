@@ -1534,5 +1534,5 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Work is isolated on v3/issue-472-overflow from bluent-v3; the GitHub Project #5 item is In progress.
 - Overflow remains an abstract public composition base. Current concrete consumer families are Toolbar and TabList; no new standalone Overflow API is being added.
 - Current implementation change owns and disconnects both JS observers and calls cleanup before releasing the interop references.
-- Focused local lifecycle checks and Bluent.UI Release build are green. Browser matrix, full Release validation, exact-head CI and technical review are not yet complete.
+- Full Release solution build is green (0 warnings/errors) and all 568 tests pass. Lifecycle tests 5/5 + 1/1, docs/Skills/Markdown/inventory checks, JS bundle parity and all four browser cells (24/24 each) are green. Draft PR #625 targets bluent-v3; hosted exact-head CI and technical review remain pending.
 - See docs/v3/quality/evidence/issue-472/README.md for precise evidence and open gates.
