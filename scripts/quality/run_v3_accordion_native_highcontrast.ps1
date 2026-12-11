@@ -1,0 +1,23 @@
+param([ValidateSet('High Contrast Black','High Contrast White')][string[]]$Schemes = @('High Contrast Black','High Contrast White'))
+$ErrorActionPreference='Stop';$repo=(Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path;$helper=Join-Path $PSScriptRoot 'v3_issue418_native_highcontrast.ps1'
+$original=(& powershell.exe -NoProfile -NonInteractive -File $helper -Action get | ConvertFrom-Json);if(-not $original.success){throw 'Unable to capture original native High Contrast state.'}
+$edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe';if(-not (Test-Path $edge)){$edge='C:\Program Files\Microsoft\Edge\Application\msedge.exe'};if(-not (Test-Path $edge)){throw 'Microsoft Edge is not installed.'}
+$listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);try{$listener.Start();$port=$listener.LocalEndpoint.Port}finally{$listener.Stop()};$baseUrl="http://127.0.0.1:$port"
+$hostProcess=$null;$oldEnvironment=$env:ASPNETCORE_ENVIRONMENT;$oldScheme=$env:BLUENT_469_SCHEME;$oldFlags=$env:BLUENT_469_FLAGS;$oldBrowser=$env:BLUENT_469_BROWSER
+try{Push-Location $repo;try{
+ & dotnet build 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj' --configuration Debug --no-restore -warnaserror --nologo --verbosity quiet;if($LASTEXITCODE -ne 0){throw 'Accordion WebAssembly demo Debug build failed.'}
+ $stdout=Join-Path $env:TEMP "bluent-v3-469-native-hc-$PID-host.log";$stderr=Join-Path $env:TEMP "bluent-v3-469-native-hc-$PID-host.err.log";$env:ASPNETCORE_ENVIRONMENT='Development';$project=Join-Path $repo 'src\Bluent.UI.Demo\Bluent.UI.Demo.csproj'
+ $hostProcess=Start-Process dotnet -WorkingDirectory $repo -ArgumentList @('run','--project',$project,'--configuration','Debug','--no-build','--no-launch-profile','--urls',$baseUrl) -PassThru -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+ $ready=$false;for($i=0;$i -lt 150;$i++){if($hostProcess.HasExited){throw "Accordion demo host exited: $(Get-Content $stderr -Raw -ErrorAction SilentlyContinue)"};try{$response=Invoke-WebRequest ($baseUrl+'/components/accordions') -UseBasicParsing -TimeoutSec 3;if($response.StatusCode -eq 200){$ready=$true;break}}catch{};Start-Sleep -Milliseconds 350};if(-not $ready){throw 'Accordion WebAssembly demo host did not become ready.'}
+ foreach($scheme in $Schemes){$flags=[uint32]([uint32]$original.flags -bor [uint32]1);$themeFile=if($scheme -eq 'High Contrast Black'){'hcblack.theme'}else{'hcwhite.theme'};$themePath=Join-Path $env:SystemRoot ("Resources\Ease of Access Themes\"+$themeFile);if(-not (Test-Path $themePath)){throw "Native Windows contrast theme file missing: $themePath"};$schemeArgument=if($scheme -eq 'High Contrast Black'){$themePath}else{$scheme}
+  $set=(& powershell.exe -NoProfile -NonInteractive -File $helper -Action set -Flags $flags -Scheme $schemeArgument | ConvertFrom-Json);if(-not $set.success -or -not $set.enabled -or $set.scheme -ne $scheme){throw "Could not enable/read back native $scheme. $($set|ConvertTo-Json -Compress)"}
+  $readback=(& powershell.exe -NoProfile -NonInteractive -File $helper -Action get | ConvertFrom-Json);if(-not $readback.enabled -or $readback.flags -ne $flags -or $readback.scheme -ne $scheme){throw "Native $scheme readback mismatch: $($readback|ConvertTo-Json -Compress)"}
+  $env:BLUENT_469_SCHEME=$scheme;$env:BLUENT_469_FLAGS=[string]$readback.flags;$env:BLUENT_469_BROWSER=$edge;Write-Output "Running native Windows Contrast Theme test: $scheme / Edge headed / $baseUrl/components/accordions"
+  & node 'scripts/quality/probe_v3_accordion_native_highcontrast.mjs' $baseUrl;if($LASTEXITCODE -ne 0){throw "Accordion native Windows Contrast Theme probe failed for $scheme."}
+ }
+}finally{Pop-Location}}finally{
+ if($hostProcess -and -not $hostProcess.HasExited){Stop-Process -Id $hostProcess.Id -Force -ErrorAction SilentlyContinue}
+ $restore=(& powershell.exe -NoProfile -NonInteractive -File $helper -Action set -Flags ([uint32]$original.flags) -Scheme ([string]$original.scheme) | ConvertFrom-Json);$final=(& powershell.exe -NoProfile -NonInteractive -File $helper -Action get | ConvertFrom-Json)
+ if(-not $restore.success -or -not $final.success -or $final.flags -ne $original.flags -or $final.enabled -ne $original.enabled -or $final.scheme -ne $original.scheme){throw "Native Windows accessibility settings did not restore exactly. Before=$($original|ConvertTo-Json -Compress) After=$($final|ConvertTo-Json -Compress)"}
+ $env:ASPNETCORE_ENVIRONMENT=$oldEnvironment;$env:BLUENT_469_SCHEME=$oldScheme;$env:BLUENT_469_FLAGS=$oldFlags;$env:BLUENT_469_BROWSER=$oldBrowser;Write-Output "Original native Windows accessibility settings restored exactly: $($final|ConvertTo-Json -Compress)"
+}

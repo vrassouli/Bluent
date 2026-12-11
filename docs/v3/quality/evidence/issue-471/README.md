@@ -115,3 +115,19 @@ The following hosted workflows completed successfully on the task branch head `2
 The separate DropdownSelect/Popover browser workflow was still queued at the time of this record. A manual `workflow_dispatch` of the full compatibility matrix was queued for this SHA, but it does not replace the required pull-request event check. That run superseded/cancelled the automatic PR-event attempt through the workflow's same-branch concurrency group. A subsequent PR synchronization is required to produce the exact-head PR check; see PR #622 for the current run.
 
 The Firefox and WebKit workflows' concurrency groups were corrected in this task branch to include `${{ github.event.pull_request.number || github.ref }}`, preventing unrelated PRs from cancelling each other's portal evidence. This change is infrastructure-only and does not change product behavior.
+## 2026-12-11 Native Windows Contrast Themes — High Contrast Black
+
+- Windows 11 Pro build 28000, native High Contrast Black, Microsoft Edge desktop, production-published InteractiveServer route `/compatibility/message-bars-native-highcontrast`.
+- **9/9 assertions passed**. All ten actual showcase MessageBars retained their expected `role=status` / `role=alert`, `aria-atomic`, decorative icon and sibling live-region boundaries. Four native dismiss buttons exposed the localized accessible name `Dismiss message`.
+- Edge reported native `(forced-colors: active)` and `(prefers-contrast: more)`. All intents resolved to system Canvas `rgb(32,32,32)`, CanvasText `rgb(255,255,255)`, visible 1px system borders; body/icon text mapped to CanvasText and `forced-color-adjust:auto`.
+- Chromium accessibility tree: 4 alert nodes, 7 status nodes and 4 named dismiss buttons. Native High Contrast focus ring: 2px solid system `Highlight`.
+- Responsive viewport 320px: no horizontal overflow/clipping in LTR or RTL. No runtime, console or HTTP errors.
+- Original Windows accessibility settings were restored and verified after the test. Screenshot: `windows-edge-native-hc-black.png`; structured report: `windows-edge-native-hc-black-report.json`.
+- High Contrast White was not verified on this host and is not claimed. No spoken NVDA/Narrator/VoiceOver transcript or WCAG contrast certification is claimed.
+## Combined validation after syncing the latest v3 base (2026-12-11)
+
+- Release solution build: **0 warnings / 0 errors**; full solution tests: **567/567 passed, 0 failed, 0 skipped** (Accordion #469 + MessageBar #471).
+- Compiled CLR contract regression: **21/21**; additive API ledger regression: **8/8**; canonical combined inventory: 140 types / 827 properties / 201 methods.
+- Documentation contract: 0 findings; Skills contract: 0 errors; Markdown links: 373 files, 0 broken.
+- Local Chrome/Edge InteractiveServer MessageBar parity: 11/11 each; native Windows High Contrast Black: 9/9. High Contrast White and spoken screen-reader output are not claimed.
+- Historical entries above record the task-branch snapshot before syncing Accordion #469; the combined snapshot now includes its independent HeadingLevel addition alongside MessageBar.DismissButtonLabel.

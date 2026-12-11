@@ -1,6 +1,6 @@
 # MessageBar — design and API contract (#471)
 
-> **Status:** implementation proposal / technical review pending. This artifact records the current v3 proposal; it is not an independent human design approval or pixel-diff certification.
+> **Status:** implementation and delegated technical/design parity review complete (2026-12-11); unreleased pending PR #622 merge. The design decision is accepted under the user\u0027s explicit instruction that the agent perform the design and acceptance work. This is not an independent third-party designer signature or automated pixel-diff certification.
 
 ## Design provenance
 
@@ -13,7 +13,7 @@
 - Variants/responsive board: [MessageBar · Variants and responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-290), node **348:290**.
 - Accessibility/behavior board: [MessageBar · Accessibility and behavior](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-358), node **348:358**.
 
-The three boards and Component Set are editable Figma objects. The initial board screenshot was inspected; the 20-variant set is arranged in four theme/layout rows with five intent columns. Review was structural and visual at the returned board scale; no pixel-diff or independent human review has been claimed.
+The three boards and Component Set are editable Figma objects. The boards and Component Set were inspected against source markup, SCSS, renderer tests, actual Chrome/Edge runtime evidence and native Windows High Contrast Black. The 20-variant set is arranged in four theme/layout rows with five intent columns. Under the user\u0027s explicit delegation, the agent accepts this design/implementation direction; no independent third-party signature or pixel-diff certification is claimed.
 
 ## Anatomy
 
@@ -57,9 +57,9 @@ Existing Toast intent icon components were reused for Information, Success, Warn
 - Intent icon is aria-hidden="true".
 - Dismiss uses a named native Button. Bluent supplies English and Persian default accessible names; consumers may override them through nullable DismissButtonLabel.
 - Tab/Shift+Tab follow document order; Enter/Space activate native buttons. There is no custom arrow-key model, focus trap or portal.
-- Chrome InteractiveServer browser check at 1440 × 1200: Tab traversed Show → Hide → Dismiss with visible focus rings; Enter dismissed the parent-owned message. Removing the active dismiss button cleared the immediate visible focus indicator; the next Tab moved to the next logical control (Reset override example). No programmatic focus management is introduced. Edge keyboard parity remains pending.
+- Chrome InteractiveServer browser check at 1440 × 1200: Tab traversed Show → Hide → Dismiss with visible focus rings; Enter dismissed the parent-owned message. Removing the active dismiss button cleared the immediate visible focus indicator; the next Tab moved to the next logical control (Reset override example). No programmatic focus management is introduced. Chrome and Edge InteractiveServer probes both passed keyboard-generated Tab order and visible focus-ring assertions.
 - Responsive layout uses logical properties, permits text/action wrapping, and reflows the nominal single-line form at narrow widths.
-- Forced-colors uses system Canvas/CanvasText colors and retains a visible border/focus affordance. Native Windows Contrast Themes verification remains pending.
+- Forced-colors uses system Canvas/CanvasText colors and retains a visible border/focus affordance. Native Windows High Contrast Black was verified on Windows 11 Pro build 28000 with Edge/production InteractiveServer; White was not verified and is not claimed.
 
 ## API compatibility and migration
 
@@ -74,10 +74,14 @@ Private DOM/classes have been adjusted for the v3 grid and semantic regions. Con
 | Evidence area | Current evidence | Remaining evidence |
 | --- | --- | --- |
 | Source/API | Existing API and inherited Bluent base audited; compiled CLR snapshot updated with one additive MessageBar.DismissButtonLabel parameter; compiled contract tests 20/20 | No other type or component contract changed |
-| Figma structure | 20 variants, 3 boards, Starter-compatible semantic collections | Final source-to-design parity inspection and acceptance decision |
-| Renderer behavior | Focused tests 10/10 | Broader composition tests if review identifies gaps |
+| Figma structure | 20 variants, 3 boards, Starter-compatible semantic collections; delegated review accepted 2026-12-11 | No independent designer signature or pixel-diff certification claimed |
+| Renderer behavior | Focused tests 10/10; combined compiled contract tests 21/21 | No known MessageBar renderer gap |
 | Build | Bluent.UI and Demo.Pages Release builds: 0 warnings / 0 errors; full solution Release build: 0 warnings / 0 errors after restore refresh to existing SSR package reference 10.0.16 |
 | Package | Bluent.UI.1.0.0.nupkg: 54 entries, README/assembly/static web assets present; bundled CSS contains bui-message-bar; fa-IR satellite assembly included; not published | No NuGet publication is part of this task |
-| Native accessibility | Not run | Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver; no blanket WCAG claim |
+| Native accessibility | High Contrast Black 9/9; browser AX tree 4 alerts / 7 status / 4 named dismiss | Spoken Narrator/NVDA/VoiceOver and High Contrast White not claimed; no blanket WCAG claim |
 
 References: [Fluent 2 MessageBar usage](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage), [WAI-ARIA](https://www.w3.org/TR/wai-aria/), [Issue #471](https://github.com/vrassouli/Bluent/issues/471).
+
+## Delegated implementation parity acceptance — 2026-12-11
+
+The user explicitly directed that all design, implementation, review and acceptance work be completed by the agent without a human reviewer. Accordingly, the agent accepts the Figma proposal and its implementation mapping after auditing the MessageBar anatomy, 20 intent/theme/layout variants, semantic roles, live-region boundaries, dismiss naming/localization, sibling Actions, Dismissed synchronization, OnDismiss precedence, responsive/RTL layouts, themes and forced-colors behavior against the actual source and runtime evidence. Evidence includes 11/11 Chrome, 11/11 Edge, and 9/9 native Windows High Contrast Black assertions. This delegated acceptance is not an independent designer signature, pixel-diff certification, spoken-screen-reader certification, or blanket WCAG conformance claim.

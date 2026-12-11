@@ -1,0 +1,629 @@
+{
+  "issue": 471,
+  "capturedAt": "2026-12-11T18:14:43.112Z",
+  "os": "Windows 11 Pro build 28000",
+  "browser": "Microsoft Edge native desktop",
+  "renderMode": "Production InteractiveServer",
+  "scheme": "black",
+  "nativeContrast": true,
+  "route": "http://127.0.0.1:63831/compatibility/message-bars-native-highcontrast",
+  "pass": 9,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "all ten MessageBars keep correct status/alert semantics and live-region boundaries",
+      "pass": true,
+      "detail": {
+        "count": 10,
+        "mapping": [
+          {
+            "index": 0,
+            "classes": [
+              "bui-message-bar",
+              "success"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "Changes saved Your workspace settings were updated successfully."
+          },
+          {
+            "index": 1,
+            "classes": [
+              "bui-message-bar",
+              "information"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "The synchronization panel is ready. This example records the callback and closes the message from its parent."
+          },
+          {
+            "index": 2,
+            "classes": [
+              "bui-message-bar",
+              "warning"
+            ],
+            "role": "alert",
+            "expected": "alert",
+            "text": "Review required Some profile details are incomplete and may affect your next submission."
+          },
+          {
+            "index": 3,
+            "classes": [
+              "bui-message-bar",
+              "multiline",
+              "danger"
+            ],
+            "role": "alert",
+            "expected": "alert",
+            "text": "Some records could not be saved Check the highlighted fields, correct the invalid values, and retry. Your existing records have not been changed."
+          },
+          {
+            "index": 4,
+            "classes": [
+              "bui-message-bar"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "New items are available in your workspace."
+          },
+          {
+            "index": 5,
+            "classes": [
+              "bui-message-bar",
+              "information"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "A new activity report is available."
+          },
+          {
+            "index": 6,
+            "classes": [
+              "bui-message-bar",
+              "success"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "Your changes have been saved."
+          },
+          {
+            "index": 7,
+            "classes": [
+              "bui-message-bar",
+              "warning"
+            ],
+            "role": "alert",
+            "expected": "alert",
+            "text": "Your session will expire soon."
+          },
+          {
+            "index": 8,
+            "classes": [
+              "bui-message-bar",
+              "danger"
+            ],
+            "role": "alert",
+            "expected": "alert",
+            "text": "The payment could not be completed."
+          },
+          {
+            "index": 9,
+            "classes": [
+              "bui-message-bar",
+              "information"
+            ],
+            "role": "status",
+            "expected": "status",
+            "text": "A scheduled maintenance window begins tonight."
+          }
+        ]
+      }
+    },
+    {
+      "name": "all dismiss controls are native buttons with the localized accessible name",
+      "pass": true,
+      "detail": [
+        {
+          "index": 0,
+          "name": "Dismiss message",
+          "tag": "BUTTON"
+        },
+        {
+          "index": 1,
+          "name": "Dismiss message",
+          "tag": "BUTTON"
+        },
+        {
+          "index": 2,
+          "name": "Dismiss message",
+          "tag": "BUTTON"
+        },
+        {
+          "index": 3,
+          "name": "Dismiss message",
+          "tag": "BUTTON"
+        }
+      ]
+    },
+    {
+      "name": "Edge receives the real Windows Contrast Theme media state",
+      "pass": true,
+      "detail": {
+        "background": "rgb(32, 32, 32)",
+        "text": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "highlight": "rgb(142, 227, 240)",
+        "forced": true,
+        "contrast": true
+      }
+    },
+    {
+      "name": "all MessageBar intents resolve native Canvas/CanvasText with visible system borders",
+      "pass": true,
+      "detail": [
+        {
+          "classes": [
+            "bui-message-bar",
+            "success"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "information"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "warning"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "multiline",
+            "danger"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "information"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "success"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "warning"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "danger"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        },
+        {
+          "classes": [
+            "bui-message-bar",
+            "information"
+          ],
+          "background": "rgb(32, 32, 32)",
+          "foreground": "rgb(255, 255, 255)",
+          "border": "rgb(255, 255, 255)",
+          "borderWidth": "1px",
+          "bodyColor": "rgb(255, 255, 255)",
+          "iconColor": "rgb(255, 255, 255)",
+          "forcedColorAdjust": "auto",
+          "shadow": "none"
+        }
+      ]
+    },
+    {
+      "name": "native browser accessibility tree exposes alert and status regions plus named dismiss controls",
+      "pass": true,
+      "detail": {
+        "alertCount": 4,
+        "statusCount": 7,
+        "dismissCount": 4
+      }
+    },
+    {
+      "name": "dismiss button retains a visible system Highlight focus ring in native Contrast Theme",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "label": "Dismiss message",
+        "outline": "solid",
+        "width": "2px",
+        "offset": "2px",
+        "color": "rgb(142, 227, 240)",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "native Contrast Theme at 320px has no horizontal overflow or clipped MessageBars",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "bars": [
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "ltr"
+          }
+        ]
+      }
+    },
+    {
+      "name": "native Contrast Theme at 320px RTL has no horizontal overflow or clipped MessageBars",
+      "pass": true,
+      "detail": {
+        "direction": "rtl",
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "bars": [
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          },
+          {
+            "left": 46.796875,
+            "right": 273.203125,
+            "width": 226.40625,
+            "direction": "rtl"
+          }
+        ]
+      }
+    },
+    {
+      "name": "native Contrast Theme session has no runtime, console or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "systemColors": {
+    "background": "rgb(32, 32, 32)",
+    "text": "rgb(255, 255, 255)",
+    "border": "rgb(255, 255, 255)",
+    "highlight": "rgb(142, 227, 240)",
+    "forced": true,
+    "contrast": true
+  },
+  "visual": [
+    {
+      "classes": [
+        "bui-message-bar",
+        "success"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "information"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "warning"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "multiline",
+        "danger"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "information"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "success"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "warning"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "danger"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    },
+    {
+      "classes": [
+        "bui-message-bar",
+        "information"
+      ],
+      "background": "rgb(32, 32, 32)",
+      "foreground": "rgb(255, 255, 255)",
+      "border": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "bodyColor": "rgb(255, 255, 255)",
+      "iconColor": "rgb(255, 255, 255)",
+      "forcedColorAdjust": "auto",
+      "shadow": "none"
+    }
+  ],
+  "screenshot": "D:\\projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-471\\windows-edge-native-hc-black.png",
+  "evidenceBoundary": "Native Windows Contrast Themes and Chromium accessibility tree verified for this environment and route. This report does not claim spoken NVDA/Narrator/VoiceOver acceptance, numeric contrast certification, or WCAG conformance."
+}

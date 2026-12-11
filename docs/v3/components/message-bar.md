@@ -1,6 +1,6 @@
 # MessageBar — Bluent v3
 
-> **Maturity:** implementation proposal on **v3/issue-471-messagebar**; not released and not yet accepted/merged. The existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages.
+> **Maturity:** implementation complete on the isolated task branch; PR #622 targets `bluent-v3`; unreleased until that PR is accepted and merged. The existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages. The existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages.
 
 ## Identity
 
@@ -14,7 +14,7 @@
 | Demo | **/components/message-bars** — **src/Bluent.UI.Demo.Pages/Pages/Components/MessageBars.razor** |
 | Focused renderer tests | **tests/RegexSampleGeneratorTest/MessageBarRenderSemanticsTests.cs** |
 | Design | [Bluent v3 Design System — MessageBar](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-426) |
-| Migration | [M58](../design/MIGRATION-IMPACT-LEDGER.md#m58--messagebar-471) |
+| Migration | [M59](../design/MIGRATION-IMPACT-LEDGER.md#m59--messagebar-471) |
 
 ## Purpose and Fluent 2 mapping
 
@@ -70,7 +70,7 @@ The Dismiss button uses a Bluent Button with a built-in English/Persian accessib
 
 The component uses the existing Fluent semantic theme variables: neutral surface/stroke/foreground, and the Success, Info, Warning and Danger status families. CSS uses logical inline/block padding, grid layout, wrapping action content and a narrow-screen reflow at 480px. The forced-colors rule uses system Canvas/CanvasText colors and retains a visible boundary.
 
-The Figma design proposes five intents × two themes × two layout forms (20 surface variants). Dismissible and Actions remain independent options rather than additional variant axes. The Figma Starter file limit requires Light and Dark tokens to be stored in separate single-mode collections.
+The Figma proposal was structurally and visually audited against the implementation under the user\u0027s explicit delegation on 2026-12-11. The Component Set contains five intents × two themes × two layout forms (20 surface variants). Dismissible and Actions remain independent options rather than additional variant axes. The Figma Starter file limit requires Light and Dark tokens to be stored in separate single-mode collections.
 
 ## Minimal consumer example
 
@@ -104,9 +104,9 @@ Follow the canonical [getting started](../README.md) pages for application regis
 
 ## Known limitations and verification boundaries
 
-- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence, accessible naming and the Persian fa-IR fallback. A separate Chrome InteractiveServer check verified native Tab/Enter activation and sequential progression after dismissal; it does not prove spoken screen-reader output, Edge parity or native OS contrast.
-- The Figma artwork is an editable v3 proposal. Its neutral glyph is currently a design placeholder; source uses FluentIcons.Alert. It is not marked as independent human designer approval or pixel-diff certified.
-- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance and cross-render-mode browser verification must be recorded separately when run.
+- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence, accessible naming and the Persian fa-IR fallback. Chrome and Edge production-published InteractiveServer probes each passed 11/11 assertions for role semantics, controlled dismissal, parent-owned OnDismiss, named dismiss buttons, keyboard-generated Tab/focus rings, RTL 320px layout, light/dark theme changes and browser-emulated Forced Colors. A native Windows High Contrast Black Edge/InteractiveServer probe passed 9/9 assertions; see the evidence log.
+- The editable Figma fallback was accepted after delegated technical/design parity review. The neutral glyph remains a Figma placeholder; the implementation uses FluentIcons.Alert. This is not an independent third-party designer signature or automated pixel-diff certification.
+- Native Windows High Contrast Black is verified; High Contrast White was not reliably activated on this host and is not claimed. Spoken Narrator/NVDA/VoiceOver acceptance is not claimed.
 - The initial full-solution build used stale restore assets and reported an NU1903 advisory against 10.0.7. Running dotnet restore Bluent.sln refreshed assets to the existing SSR project reference 10.0.16; the subsequent full Release build passed with 0 warnings and 0 errors. No dependency source change or warning suppression was needed.
 
 ## Verification record
@@ -117,7 +117,22 @@ Follow the canonical [getting started](../README.md) pages for application regis
 | SCSS | npm run build:scss --prefix src/Bluent.UI — passed; upstream Sass/Bootstrap deprecation warnings only |
 | Bluent.UI build | dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors** |
 | Demo.Pages build | dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors** |
-| Compiled CLR contract | python scripts/quality/test_v3_compiled_contract.py -v — **20/20 passed**; canonical inventory now 140 component types / 826 properties / 201 methods |
+| Compiled CLR contract | python scripts/quality/test_v3_compiled_contract.py -v — **21/21 passed**; canonical inventory now 140 component types / 827 properties / 201 methods |
 | Release NuGet pack | Bluent.UI.1.0.0.nupkg — 54 entries; assembly, README, packaged component CSS, and fa-IR/Bluent.UI.resources.dll present. **Not published.** |
-| Full solution build | dotnet restore Bluent.sln; dotnet build Bluent.sln --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors**; refreshed SSR restore assets use the existing 10.0.16 project reference |
-| Browser / native accessibility | Pending; do not infer from HtmlRenderer or source review. |
+| Full solution build | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror` — **0 warnings / 0 errors** on merged Accordion + MessageBar sources |
+| Browser / native accessibility | Chrome 11/11; Edge 11/11; native High Contrast Black 9/9. See `docs/v3/quality/evidence/issue-471/README.md`. | Spoken NVDA/Narrator/VoiceOver and White scheme are not claimed. |
+
+## Combined v3 validation after syncing the latest base
+
+- Full solution Release build: **0 warnings / 0 errors**.
+- Full solution tests: **567/567 passed, 0 failed, 0 skipped** (includes Accordion #469 and MessageBar #471).
+- Compiled CLR contract regression: **21/21**; additive API ledger regression: **8/8**; combined inventory: 140 types / 827 properties / 201 methods.
+- Documentation contract: 0 findings; Skills contract: 0 errors; Markdown links: 373 files, 0 broken.
+- Local Chrome and Edge InteractiveServer MessageBar parity: 11/11 each; Native Windows High Contrast Black: 9/9. No High Contrast White, spoken screen-reader or pixel-diff certification is claimed.
+
+## Combined validation after syncing the latest v3 base
+
+- Full solution Release build: **0 warnings / 0 errors**; full solution tests: **567/567 passed, 0 failed, 0 skipped** (includes Accordion #469 and MessageBar #471).
+- Compiled CLR contract regression: **21/21**; additive API ledger regression: **8/8**; canonical combined inventory: 140 component types / 827 properties / 201 methods.
+- Documentation contract: 0 findings; Skills contract: 0 errors; Markdown links: 373 files, 0 broken.
+- Local Chrome/Edge InteractiveServer MessageBar parity: 11/11 each; native Windows High Contrast Black: 9/9. No High Contrast White, spoken-screen-reader or pixel-diff certification is claimed.

@@ -8,7 +8,7 @@
 - Canonical v3 reference: ../../../docs/v3/components/message-bar.md
 - Design/API contract: ../../../docs/v3/design/MESSAGEBAR-DESIGN-AND-API-CONTRACT.md
 - Source/API/asset inventory: ../../../docs/v3/design/MESSAGEBAR-API-ASSET-INVENTORY.md
-- Migration: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M58
+- Migration: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M59
 - Figma working file: https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-426
 - Component Set: node 348:426; boards 348:192 (anatomy/API), 348:290 (variants/responsive), 348:358 (accessibility/behavior); all on existing page 0:1 because the Starter plan limits pages to three.
 - Source: src/Bluent.UI/Components/MessageBarComponent/

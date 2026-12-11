@@ -1,27 +1,44 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
 <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <div class="@GetHeaderClasses()" @onclick="ClickHandler">
-        <div class="expander">
-            <Icon Value="@FluentIcons.ChevronRight" />
+    <div class="@GetHeaderClasses()">
+        <div class="header-heading" role="heading" aria-level="@NormalizedHeadingLevel">
+            <button id="@HeaderId"
+                    class="header-button"
+                    type="button"
+                    aria-expanded="@(Expanded ? "true" : "false")"
+                    aria-controls="@PanelId"
+                    aria-disabled="@GetAriaDisabled()"
+                    @onclick="ClickHandler">
+                <span class="expander" aria-hidden="true">
+                    <Icon Value="@FluentIcons.ChevronRight" />
+                </span>
+                @if (HeaderIcon.HasValue)
+                {
+                    <span class="icon" aria-hidden="true">
+                        <Icon Value="@HeaderIcon" />
+                    </span>
+                }
+                <span class="title">@Header</span>
+            </button>
         </div>
-        @if (HeaderIcon.HasValue)
-        {
-            <Icon Value="@HeaderIcon" Class="icon" />
-        }
-        <div class="title"><span>@Header</span></div>
-        @if (HeaderAction != null)
+        @if (HeaderAction is not null)
         {
             <div class="action">@HeaderAction</div>
         }
     </div>
-    @if (!DeferredLoading || Expanded)
-    {
-        <div class="panel @PanelClasses">
+
+    <div id="@PanelId"
+         class="panel @PanelClasses"
+         role="@GetPanelRole()"
+         aria-labelledby="@HeaderId"
+         hidden="@(!Expanded)">
+        @if (!DeferredLoading || Expanded)
+        {
             <CascadingValue Value="this" IsFixed>
                 @ChildContent
             </CascadingValue>
-        </div>
-    }
+        }
+    </div>
 </div>

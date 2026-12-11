@@ -31,7 +31,7 @@ OWNERSHIP FIX: TooltipContainer and TooltipSurface are in Bluent.UI/Components/T
 
 ## Compiled component API contract snapshot
 
-The independent .NET 10 metadata tool at scripts/quality/v3_compiled_inventory reads the Release binaries for all four component NuGet libraries **and Bluent.Core**. The canonical [public-component-contracts.json](public-component-contracts.json) snapshots **140 fully qualified public CLR types**, namespaces, base types, abstract flags, **826 declared public properties** (type, getter/setter, Blazor Parameter/CascadingParameter/EditorRequired/SupplyParameterFromQuery attributes), **201 declared public methods** (generic arity, parameter and return types), **139 declared public constructors**, **13 declared CLR events** (including DrawingCanvas pointer/keyboard and DiagramElement events) and currently no declared public fields. EventCallback-typed parameters are covered as ordinary properties.
+The independent .NET 10 metadata tool at scripts/quality/v3_compiled_inventory reads the Release binaries for all four component NuGet libraries **and Bluent.Core**. The canonical [public-component-contracts.json](public-component-contracts.json) snapshots **140 fully qualified public CLR types**, namespaces, base types, abstract flags, **827 declared public properties** (type, getter/setter, Blazor Parameter/CascadingParameter/EditorRequired/SupplyParameterFromQuery attributes), **201 declared public methods** (generic arity, parameter and return types), **139 declared public constructors**, **13 declared CLR events** (including DrawingCanvas pointer/keyboard and DiagramElement events) and currently no declared public fields. EventCallback-typed parameters are covered as ordinary properties.
 
 **Inherited Bluent-owned API is now guarded too:** the analyzer traverses component ancestry and records the actual declarations for **8 public shared component base classes**, including Bluent.Core.BluentComponentBase (public Class/Id/Style/AdditionalAttributes), BluentUiComponentBase (Tooltip and tooltip appearance/placement), generic BluentInputComponentBase and BluentFieldComponentBase, OverflowItemComponentBase and Chart.js bases. These declare **23 public properties** in the snapshot. A change to the shared Tooltip parameter or inherited Core Class parameter therefore fails the CI contract even when the concrete Button or Field source remains untouched. The snapshot stores *declarations and ancestor links*; it does not flatten inherited parameters into each of the 140 components, nor substitute generic type parameters. Framework/external base class changes are outside its scope.
 
@@ -97,6 +97,22 @@ A temporary Release metadata candidate was generated separately and structurally
 
 ### Reviewed #471 MessageBar localized dismiss-name parameter — 2026-12-11
 
-A Release metadata candidate was generated separately and structurally compared with the canonical CLR contract before adoption. Exactly one component entry changed: Bluent.UI::Bluent.UI.Components.MessageBar. It adds one additive Blazor [Parameter], DismissButtonLabel, with signature String | get=True set=True | ParameterAttribute. No existing MessageBar property, method, field, constructor, event or base type changed. The other 139 component entries, all eight shared Bluent-owned base contracts and the Scope map are unchanged; no component type was added or removed. Declared component properties move from **825 to 826**; component methods remain **201**.
+A Release metadata candidate was generated separately and structurally compared with the canonical CLR contract before adoption. Exactly one component entry changed: Bluent.UI::Bluent.UI.Components.MessageBar. It adds one additive Blazor [Parameter], DismissButtonLabel, with signature String | get=True set=True | ParameterAttribute. No existing MessageBar property, method, field, constructor, event or base type changed. The other 139 component entries, all eight shared Bluent-owned base contracts and the Scope map are unchanged; no component type was added or removed. Declared component properties move from **826 to 827**; component methods remain **201**.
 
 The optional value overrides the built-in localized dismiss accessible name. English (Dismiss message) and Persian (بستن پیام) resources are supplied by Bluent; consumers may provide their own localized label when needed. test_messagebar_471_additive_dismiss_accessible_name_parameter_is_recorded pins the exact CLR signature and cumulative snapshot count. This is a reviewed v3-only additive API delta for Issue #471; stable 2.x sources and packages are unchanged.
+
+### Reviewed #469 Accordion heading-level API addition — 2026-12-11
+
+A separate Release metadata candidate was generated at a temporary path and structurally compared with the pre-#469 canonical contract before adoption. Exactly one component entry changed: `Bluent.UI::Bluent.UI.Components.AccordionPanel`. It adds the single Blazor parameter `HeadingLevel` with compiled signature `Int32 | get=True set=True | ParameterAttribute`. The rationale is semantic heading ownership: the correct ARIA heading level is determined by the consumer's page outline and cannot be inferred from the component's visual nesting. The parameter defaults to level 3 and is clamped to 1–6.
+
+The candidate comparison proved:
+- 140 exported component CLR types remain; no type was added or removed.
+- Declared component properties move from **826 to 827**; the only addition is AccordionPanel.HeadingLevel.
+- Declared component methods remain **201**.
+- All existing AccordionPanel property signatures, its base type, methods, fields, constructor and events remain unchanged.
+- The other 139 component entries are identical.
+- All eight Bluent-owned shared-base contracts, their 23 declared properties, and the complete Scope map are structurally identical.
+
+The canonical snapshot was updated only after this comparison. Regression test `test_accordion_469_additive_heading_level_parameter_is_recorded` pins the exact AccordionPanel property set, compiled signature, base type, six methods and cumulative totals. The compiled-contract suite now passes **20/20**. This is a task-scoped, additive, unreleased v3 API decision under #469; it does not grant blanket permission for new parameters in other component families, resume the wider Component Lab queue or authorize #507.
+
+Review: [Accordion #469 API migration review](../design/ACCORDION-API-MIGRATION-REVIEW.md).
