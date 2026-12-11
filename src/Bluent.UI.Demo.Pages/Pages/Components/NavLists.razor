@@ -116,6 +116,7 @@
 
     [Inject] private IDrawerService DrawerService { get; set; } = default!;
 
+
     private async Task OpenNavigationDrawer()
     {
         _ = await DrawerService.ShowAsync<NavListDrawerContent>(

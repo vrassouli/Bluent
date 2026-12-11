@@ -1,4 +1,5 @@
 @using Bluent.UI.Components
+@inject NavigationManager NavigationManager
 
 <DrawerContent Title="Navigation" ShowDismissButton="true" DismissButtonLabel="Close navigation menu">
     <ChildContent>
@@ -7,12 +8,19 @@
             <NavItem Id="drawer-nav-stay-open"
                      Text="Keep drawer open"
                      Icon="@FluentIcons.Home"
-                     Href="#drawer-nav-stay-open"
+                     Href='@DrawerNavigationHref("drawer-nav-stay-open")'
                      AutoCloseDrawer="false" />
             <NavItem Id="drawer-nav-auto-close"
                      Text="Close after selection"
                      Icon="@FluentIcons.BookOpen"
-                     Href="#drawer-nav-auto-close" />
+                     Href='@DrawerNavigationHref("drawer-nav-auto-close")' />
         </NavList>
     </ChildContent>
+    @code {
+        private string DrawerNavigationHref(string targetId)
+        {
+            var currentPage = new Uri(NavigationManager.Uri).GetLeftPart(UriPartial.Path);
+            return $"{currentPage}#{targetId}";
+        }
+    }
 </DrawerContent>
