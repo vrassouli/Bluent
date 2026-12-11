@@ -20,8 +20,8 @@
 - Register `builder.Services.AddBluentUI()` and render one `<Containers />` in the active interactive layout.
 - Normal consumer entry point is `IToastService` with its three existing `ShowAsync` overloads.
 - Standard content uses `ShowAsync(string, Action<ToastConfigurator>?)` and the exact methods `SetMessage`, `SetIntend`, `SetDismissTitle`, `SetDuration`, and `SetPlace`.
-- The direct component parameters are `ChildContent`, `Duration`, `Placement`, `Intend`, and `OnClose`; inherited root and Tooltip parameters remain available. `Toast.Close(dynamic? result = null)` is public.
-- `ToastConfiguration` publicly exposes only `Duration` and `Placement`. Do not invent `Intend`, `SetPlacement`, `ToastIntent`, `OnDismiss`, `ActionContent`, `Progress`, `Size` or a new `@bind` contract.
+- The direct component parameters remain `ChildContent`, `Duration`, `Placement`, and `OnClose`; inherited root (`AdditionalAttributes`) and Tooltip parameters remain available. `Toast.Close(dynamic? result = null)` is public. Do not add a public `Toast.Intend` parameter.
+- `ToastConfiguration` publicly exposes only `Duration` and `Placement`. The standard string-configurator intent remains internal and is mapped by `ToastContainer` to root `role` / `aria-live` through existing `AdditionalAttributes`. Do not invent a public `Toast.Intend`, `ToastConfiguration.Intend`, `SetPlacement`, `ToastIntent`, `OnDismiss`, `ActionContent`, `Progress`, `Size` or a new `@bind` contract.
 - Existing defaults intentionally differ: direct `Toast`/`ToastConfiguration` 2500ms; string configurator 3500ms. Do not silently call these a unified seven-second default. Fluent 2's approx. seven-second passive recommendation is a documented deviation awaiting product decision.
 
 ## Non-negotiable behavior
@@ -51,11 +51,11 @@ npm run build:scss --prefix src/Bluent.UI
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 ```
 
-Verified on Chrome + Debug WebAssembly: desktop 1200×757 and mobile 390×844; all six placements in LTR/RTL; Light/Dark; intent/live-region mappings; dismiss; five-item eviction to four; mobile gutters/no overflow; keyboard focus pause beyond 30 seconds. Focused renderer tests 16/16, full Release tests 560/560, full Release build 0 warnings/errors, Sass and docs/Skill/Markdown checks pass. InteractiveServer probe did not display the service-generated Toast and has no acceptance credit; Edge was unavailable. Reduced-motion/forced-colors rules are source-verified but not browser-emulated; native OS contrast and spoken NVDA/Narrator/VoiceOver remain untested. Do not claim WCAG or AT certification.
+Verified on Chrome + Debug WebAssembly: desktop 1200×757 and mobile 390×844; all six placements in LTR/RTL; Light/Dark; intent/live-region mappings; dismiss; five-item eviction to four; mobile gutters/no overflow; keyboard focus pause beyond 30 seconds. Focused renderer tests 15/15, full Release tests 559/559, full Release build 0 warnings/errors, Sass and docs/Skill/Markdown checks pass. InteractiveServer probe did not display the service-generated Toast and has no acceptance credit; Edge was unavailable. Reduced-motion/forced-colors rules are source-verified but not browser-emulated; native OS contrast and spoken NVDA/Narrator/VoiceOver remain untested. Do not claim WCAG or AT certification.
 
 ## Version routing and completion
 
 - Keep `docs/components/toast.md` unchanged; it remains the existing 2.x consumer reference.
-- Classify M58 source changes accurately: direct `Toast.Intend` is additive; timer, announcement, cap/eviction and container task completion are observable v3 behavior changes; service overloads and public `ToastConfiguration` properties remain unchanged.
+- Classify M58 accurately: public component/configuration/service API and compiled CLR contract remain unchanged; timer, announcement, cap/eviction and container task completion are observable v3 behavior changes, with intent semantics projected through existing `AdditionalAttributes`.
 - Keep this task branch and any PR targeting `bluent-v3` only. Do not merge to `Dev`, `main`, stable, publish NuGet packages or deploy.
 - Issue status remains In Progress until canonical docs, demo, tests, visual/browser evidence and PR are review-ready. Done requires accepted merge into `bluent-v3`.

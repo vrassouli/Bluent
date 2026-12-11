@@ -46,7 +46,7 @@ Upstream reference: [Fluent 2 Toast usage](https://fluent2.microsoft.design/comp
 These are the implementation decisions represented by the current source, not a maintainer design approval:
 
 1. Keep the existing service-first integration (`IToastService`) and existing three service overloads.
-2. Add the direct `Toast.Intend` component parameter so the root announcement urgency is derived from the same five-valued intent already used by the standard-content configurator. Do not expose a new public `ToastConfiguration.Intend` property.
+2. Preserve the existing public `Toast` component parameter surface. Keep the standard string-configurator intent internal in `ToastConfiguration` / `ToastContext`, then map it inside `ToastContainer` to the root `role` and `aria-live` through the already-inherited `Toast.AdditionalAttributes`. Do not add a public `Toast.Intend` parameter or `ToastConfiguration.Intend` property. A standalone Toast defaults to `status` / `polite`; existing callers may override root attributes through `AdditionalAttributes`.
 3. Retain the current public default durations; document the 2500/3500ms mismatch rather than silently changing consumer timing.
 4. Provide one live-region root: `status` / `polite` for None and Info; `alert` / `assertive` for Success, Warning and Error. Set `aria-atomic=true` and do not automatically focus it.
 5. Pause the timeout for pointer hover and focus-within; resume after both have left. A close transition is completed exactly once even when fade and slide animations both finish.
@@ -78,6 +78,6 @@ The task does not add a CTA/action slot, a Progress intent, a public size/densit
 
 ## 7. Review and acceptance gates
 
-The current task checkpoint has real Chrome/WebAssembly Debug evidence on MacBook3: desktop `1200×757` and mobile `390×844`; all six placements in LTR and RTL; Light/Dark visual checks; five intent/live-region mappings; native dismiss; five-item burst eviction to four; mobile gutters/no horizontal overflow; and a keyboard-focus timeout pause lasting beyond 30 seconds. Focused renderer tests are 16/16 and the full Release suite is 560/560.
+The current task checkpoint has real Chrome/WebAssembly Debug evidence on MacBook3: desktop `1200×757` and mobile `390×844`; all six placements in LTR and RTL; Light/Dark visual checks; five intent/live-region mappings; native dismiss; five-item burst eviction to four; mobile gutters/no horizontal overflow; and a keyboard-focus timeout pause lasting beyond 30 seconds. Focused renderer tests are 15/15 and the full Release suite is 559/559.
 
 InteractiveServer remains unverified: the temporary probe route rendered and connected but its service-generated Toast did not appear after the action, so the probe was removed. Edge was unavailable. Reduced-motion/forced-colors are source-verified but were not emulated in the browser; native OS contrast and spoken NVDA/Narrator/VoiceOver acceptance remain open. Renderer tests and successful builds are not browser verification; browser emulation is not native OS or spoken AT evidence. No WCAG conformance, screen-reader certification, independent human design signature or pixel-diff certification is claimed.

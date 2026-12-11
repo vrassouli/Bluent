@@ -8,7 +8,7 @@
                    @key=context
                    Duration="context.Config.Duration"
                    Placement="context.Config.Placement"
-                   Intend="context.Config.Intend"
+                   AdditionalAttributes="@GetAnnouncementAttributes(context.Config.Intend)"
                    OnClose="(result) => { OnToastClose(result, context); }">
                 @context.Content
             </Toast>

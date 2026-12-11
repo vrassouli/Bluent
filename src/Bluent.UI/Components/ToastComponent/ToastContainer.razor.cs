@@ -13,6 +13,17 @@ public partial class ToastContainer : IDisposable
 
     [Inject] private IToastService ToastService { get; set; } = default!;
 
+    private static Dictionary<string, object> GetAnnouncementAttributes(ToastIntend intend)
+    {
+        var polite = intend is ToastIntend.None or ToastIntend.Info;
+        return new Dictionary<string, object>
+        {
+            ["role"] = polite ? "status" : "alert",
+            ["aria-live"] = polite ? "polite" : "assertive"
+        };
+    }
+
+
     protected override void OnInitialized()
     {
         if (ToastService is ToastService toastService)

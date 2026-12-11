@@ -84,7 +84,7 @@ The spelling `SetPlace` and type name `ToastIntend` are the current source API; 
 
 ### `ToastConfiguration`
 
-The public configuration surface contains `Duration` and `Placement`. Its constructor is `ToastConfiguration(int? duration = 2500, ToastPlacement placement = ToastPlacement.BottomEnd)`. A `null` duration disables automatic dismissal. `ToastIntend` is deliberately not exposed as a public configuration property: the standard string overload carries the configurator's intent internally; custom-component overloads use `ToastIntend.None` unless their own content provides additional semantics.
+The public configuration surface contains `Duration` and `Placement`. Its constructor is `ToastConfiguration(int? duration = 2500, ToastPlacement placement = ToastPlacement.BottomEnd)`. A `null` duration disables automatic dismissal. `ToastIntend` is deliberately not exposed as a public configuration property: the standard string overload carries the configurator's intent internally; custom-component and `RenderFragment` overloads use `ToastIntend.None` / polite status by default unless their own content or existing root attributes provide additional semantics.
 
 ## Component surface
 
@@ -95,16 +95,16 @@ The public configuration surface contains `Duration` and `Placement`. Its constr
 | `ChildContent` | `RenderFragment?` | Content rendered inside the toast surface. |
 | `Duration` | `int?` | `2500` milliseconds; `null` disables automatic dismissal. |
 | `Placement` | `ToastPlacement` | `BottomEnd`; used by the shared stack host. |
-| `Intend` | `ToastIntend` | `None`; controls root announcement role/live urgency. |
 | `OnClose` | `EventCallback<dynamic?>` | Invoked once after the hide animation completes. |
 
 The component also exposes `Close(dynamic? result = null)`. A close result is passed to `OnClose`; the service resolves its returned task with that same result. Timer timeout and standard dismiss action close with `null`.
 
 `Toast` inherits common root members from `BluentUiComponentBase` / `BluentComponentBase`, including `Id`, `Class`, `Style`, `AdditionalAttributes`, and the shared Tooltip parameters (`Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`). There is no toast-specific `Size`, `Shape`, `Appearance`, `Variant`, `Progress`, `ActionContent` or `@bind` parameter.
+The direct component parameter surface remains the existing `ChildContent`, `Duration`, `Placement`, and `OnClose`; #470 does **not** add a public `Intend` parameter. The standard string-service overload retains intent privately in its internal configuration and the container projects the corresponding `role` / `aria-live` values through the already-inherited `AdditionalAttributes`. A standalone `Toast` defaults to `status` / `polite`; callers can override those root attributes through the existing `AdditionalAttributes` dictionary.
 
 ## Supported intent and placement values
 
-`ToastIntend` has exactly five values: `None`, `Success`, `Info`, `Warning`, `Error`.
+`ToastIntend` has exactly five values: `None`, `Success`, `Info`, `Warning`, `Error`. It is used by `ToastConfigurator.SetIntend`; it is not a new public `Toast` component parameter or `ToastConfiguration` property.
 
 `ToastPlacement` has exactly six values: `TopStart`, `TopCenter`, `TopEnd`, `BottomStart`, `BottomCenter`, `BottomEnd`. Start/end are logical inline positions and mirror in RTL. Center remains horizontally centered.
 
@@ -147,7 +147,7 @@ Bluent does not add a dedicated toast action slot, progress intent, size/density
 ## Verification status
 
 - Source/API inventory and three editable Figma fallback boards are recorded; the boards remain DRAFT / DESIGN PROPOSAL.
-- Focused `ToastRenderSemanticsTests`: **16/16** passed. Full Release solution test suite: **560/560**. Full solution, `Bluent.UI`, `Bluent.UI.Demo.Pages` and the SSR host Release builds passed with **0 warnings / 0 errors**. Sass generation, docs contract, Skill contract and Markdown-link checks passed.
+- Focused `ToastRenderSemanticsTests`: **15/15** passed. Full Release solution test suite: **559/559**. Full solution, `Bluent.UI`, `Bluent.UI.Demo.Pages` and the SSR host Release builds passed with **0 warnings / 0 errors**. Sass generation, docs contract, Skill contract and Markdown-link checks passed.
 - Real-browser scope completed on **Chrome + Blazor WebAssembly Debug** on MacBook3. Desktop `1200×757` and mobile `390×844` were exercised. All six placements were measured in both LTR and RTL; Light and Dark theme combinations were visually reviewed. All five intent-to-live-region mappings, native dismiss-button activation, five-item burst eviction (four remain), 358px mobile Toast width with 16px side gutters, and no horizontal overflow were verified.
 - Keyboard verification used Tab to reach the real dismiss button (visible focus ring). With a 30-second duration and focus remaining on that button, the Toast was still present after more than 30 seconds; dismissal then remained keyboard operable.
 - An InteractiveServer probe route rendered and established its circuit, but the service-generated Toast did not appear after the button action. That probe was removed; InteractiveServer behavior is **not verified** here. Edge was unavailable on this MacBook. Reduced-motion and forced-colors behavior are covered by source/CSS rules but were not emulated in-browser for this run.

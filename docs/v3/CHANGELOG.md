@@ -6,7 +6,7 @@
 
 ### Toast (#470) — transient feedback, announcement semantics and bounded stacks
 
-- Preserve the three existing `IToastService.ShowAsync` overloads and the public `ToastConfiguration` `Duration` / `Placement` surface. Add the source-backed direct `Toast.Intend` parameter and propagate the string configurator intent internally to the root.
+- Preserve the three existing `IToastService.ShowAsync` overloads, the public `Toast` component parameter surface, and the public `ToastConfiguration` `Duration` / `Placement` surface. Carry the string configurator intent internally and project root announcement semantics through existing `Toast.AdditionalAttributes`; no new public component/configuration API is added.
 - Map None/Info to polite `role=status` and Success/Warning/Error to assertive `role=alert`; add atomic announcement behavior without moving focus or creating modal semantics. Pause auto-dismiss on pointer hover and keyboard focus; make animation completion and close result one-shot.
 - Marshal service events through the Blazor renderer dispatcher, complete pending tasks deterministically when there is no container / on disposal, and cap each placement at four visible Toasts (oldest same-placement item completes with null when evicted).
 - Rework stacks to 16px flex gap, logical RTL placement, responsive 380px maximum width, semantic neutral theme surfaces, reduced motion and forced-colors support. Expand `/components/toasts`, add the canonical v3 reference, API/asset inventory, Figma-backed draft design contract, migration M58 and task Skill.

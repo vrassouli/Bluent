@@ -16,8 +16,18 @@ public partial class Toast
     [Parameter] public RenderFragment? ChildContent { get; set; } = default!;
     [Parameter] public int? Duration { get; set; } = 2500;
     [Parameter] public ToastPlacement Placement { get; set; } = ToastPlacement.BottomEnd;
-    [Parameter] public ToastIntend Intend { get; set; } = ToastIntend.None;
     [Parameter] public EventCallback<dynamic?> OnClose { get; set; }
+
+    private string GetAnnouncementRole() => GetAnnouncementAttribute("role", "status");
+
+    private string GetAnnouncementLive() => GetAnnouncementAttribute("aria-live", "polite");
+
+    private string GetAnnouncementAttribute(string name, string fallback)
+    {
+        return AdditionalAttributes?.TryGetValue(name, out var value) == true && value is not null
+            ? value.ToString() ?? fallback
+            : fallback;
+    }
 
     public override IEnumerable<string> GetClasses()
     {

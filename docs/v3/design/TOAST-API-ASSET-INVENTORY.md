@@ -12,7 +12,6 @@
 | `Toast` | `ChildContent` | `RenderFragment?` | `src/Bluent.UI/Components/ToastComponent/Toast.razor.cs` |
 | `Toast` | `Duration` | `int?`, default `2500` | same |
 | `Toast` | `Placement` | `ToastPlacement`, default `BottomEnd` | same |
-| `Toast` | `Intend` | `ToastIntend`, default `None` | same; additive direct component parameter in #470 |
 | `Toast` | `OnClose` | `EventCallback<dynamic?>` | same |
 | `Toast` | `Close` | `void Close(dynamic? result = null)` | same |
 | `ToastConfiguration` | constructor | `ToastConfiguration(int? duration = 2500, ToastPlacement placement = BottomEnd)` | `src/Bluent.UI/Components/ToastComponent/ToastConfiguration.cs` |
@@ -21,7 +20,7 @@
 | `ToastIntend` | enum | `None`, `Success`, `Info`, `Warning`, `Error` | `src/Bluent.UI/Components/ToastComponent/ToastIntend.cs` |
 | `ToastPlacement` | enum | `TopStart`, `TopCenter`, `TopEnd`, `BottomStart`, `BottomCenter`, `BottomEnd` | `src/Bluent.UI/Components/ToastComponent/ToastPlacement.cs` |
 
-`Toast` inherits common parameters from `BluentUiComponentBase` / `BluentComponentBase`: `Id`, `Class`, `Style`, `AdditionalAttributes`, and Tooltip parameters. There is no `ToastConfiguration.Intend`, `ToastConfigurator.SetPlacement`, `ToastIntent`, `OnDismiss`, `ActionContent`, `Progress`, `Size`, `Shape`, `Appearance` or toast-specific `@bind` member in the audited source.
+`Toast` inherits common parameters from `BluentUiComponentBase` / `BluentComponentBase`: `Id`, `Class`, `Style`, `AdditionalAttributes`, and Tooltip parameters. There is no public `Toast.Intend` parameter, `ToastConfiguration.Intend` property, `ToastConfigurator.SetPlacement`, `ToastIntent`, `OnDismiss`, `ActionContent`, `Progress`, `Size`, `Shape`, `Appearance` or toast-specific `@bind` member in the audited source. The root's `role` / `aria-live` values use the existing inherited `AdditionalAttributes` parameter; the standard configurator's intent remains internal through the service/container pipeline.
 
 ## Internal service/container lifecycle types
 
@@ -31,6 +30,7 @@
 | `ShowToastEventArgs` | Event args carrying the internal Toast context | `src/Bluent.UI/Services/EventArguments/ShowToastEventArgs.cs` |
 | `ToastContainer` | Public Blazor host component subscribed by the shared `Containers` component; group/limit/cleanup owner | `src/Bluent.UI/Components/ToastComponent/ToastContainer.razor(.cs)` |
 | `ToastContext` | Internal content/config/result task/reference holder | `src/Bluent.UI/Components/ToastComponent/ToastContext.cs` |
+| `ToastContainer` → `Toast` | Internal announcement mapping: `ToastConfiguration.Intend` becomes root `role` / `aria-live` values passed through existing `Toast.AdditionalAttributes` | `src/Bluent.UI/Components/ToastComponent/ToastContainer.razor(.cs)` |
 | `ToastDefaultContent` | Internal standard title/message/icon/dismiss composition | `src/Bluent.UI/Components/ToastComponent/ToastDefaultContent.razor` |
 
 `ToastContainer` is hosted by `Containers`; consumer setup is `<Containers />`, not a separately registered Toast JavaScript runtime. There is no Toast-specific JS module or JS interop dependency.

@@ -22,7 +22,7 @@ public sealed class ToastRenderSemanticsTests
     [TestCase(ToastIntend.Error, "alert", "assertive")]
     public async Task RootAnnouncementSemanticsFollowToastIntent(ToastIntend intend, string role, string live)
     {
-        var markup = await RenderToastAsync(intend, "Saved", "Your changes were saved.");
+        var markup = await RenderServiceToastAsync(intend, "Saved", "Your changes were saved.");
         Assert.Multiple(() =>
         {
             Assert.That(markup, Does.Contain($"role=\"{role}\""));
@@ -43,7 +43,7 @@ public sealed class ToastRenderSemanticsTests
             builder.AddContent(2, "Custom workflow content");
             builder.CloseElement();
         };
-        var markup = await RenderToastAsync(ToastIntend.Info, null, null, new Dictionary<string, object?>
+        var markup = await RenderToastAsync(null, null, new Dictionary<string, object?>
         {
             [nameof(Toast.Class)] = "custom-toast",
             [nameof(Toast.Style)] = "max-width: 320px;",
@@ -60,6 +60,8 @@ public sealed class ToastRenderSemanticsTests
             Assert.That(markup, Does.Contain("style=\"max-width: 320px;\""));
             Assert.That(markup, Does.Contain("data-testid=\"toast-root\""));
             Assert.That(markup, Does.Contain("aria-label=\"Background sync status\""));
+            Assert.That(markup, Does.Contain("role=\"status\""));
+            Assert.That(markup, Does.Contain("aria-live=\"polite\""));
             Assert.That(markup, Does.Contain("data-toast-content=\"custom\""));
             Assert.That(markup, Does.Contain("Custom workflow content"));
         });
@@ -73,7 +75,7 @@ public sealed class ToastRenderSemanticsTests
             .Where(property => property.GetCustomAttribute<ParameterAttribute>() is not null)
             .Select(property => property.Name)
             .ToArray();
-        Assert.That(parameters, Is.EquivalentTo(new[] { "ChildContent", "Duration", "Placement", "Intend", "OnClose" }));
+        Assert.That(parameters, Is.EquivalentTo(new[] { "ChildContent", "Duration", "Placement", "OnClose" }));
 
         var configParameters = typeof(ToastConfiguration)
             .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
@@ -278,34 +280,6 @@ public sealed class ToastRenderSemanticsTests
     }
 
     [Test]
-    public async Task StringServiceConfiguratorIntentReachesTheRootAnnouncementSemantics()
-    {
-        await using var services = CreateServices();
-        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
-        string markup = string.Empty;
-
-        await renderer.Dispatcher.InvokeAsync(async () =>
-        {
-            var container = await renderer.RenderComponentAsync<ToastContainer>();
-            await container.QuiescenceTask;
-
-            _ = services.GetRequiredService<IToastService>().ShowAsync("Payment failed", config => config
-                .SetIntend(ToastIntend.Error)
-                .SetDuration(null));
-
-            markup = container.ToHtmlString();
-        });
-
-        Assert.Multiple(() =>
-        {
-            Assert.That(markup, Does.Contain("Payment failed"));
-            Assert.That(markup, Does.Contain("role=\"alert\""));
-            Assert.That(markup, Does.Contain("aria-live=\"assertive\""));
-            Assert.That(markup, Does.Contain("aria-atomic=\"true\""));
-        });
-    }
-
-    [Test]
     public async Task MissingToastContainerCompletesShowAsyncInsteadOfLeavingAnUnobservedTaskPending()
     {
         await using var services = CreateServices();
@@ -314,12 +288,29 @@ public sealed class ToastRenderSemanticsTests
         Assert.That((object?)await result, Is.Null);
     }
 
-    private static async Task<string> RenderToastAsync(ToastIntend intend, string? title, string? message,
+    private static async Task<string> RenderServiceToastAsync(ToastIntend intend, string title, string? message)
+    {
+        await using var services = CreateServices();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        string markup = string.Empty;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var container = await renderer.RenderComponentAsync<ToastContainer>();
+            await container.QuiescenceTask;
+            _ = services.GetRequiredService<IToastService>().ShowAsync(title, config => config
+                .SetMessage(message)
+                .SetIntend(intend)
+                .SetDuration(null));
+            markup = container.ToHtmlString();
+        });
+        return markup;
+    }
+
+    private static async Task<string> RenderToastAsync(string? title, string? message,
         Dictionary<string, object?>? parameters = null)
     {
         parameters ??= new Dictionary<string, object?>();
         parameters[nameof(Toast.Duration)] = null;
-        parameters[nameof(Toast.Intend)] = intend;
         if (!parameters.ContainsKey(nameof(Toast.ChildContent)) && title is not null)
         {
             parameters[nameof(Toast.ChildContent)] = (RenderFragment)(builder =>
