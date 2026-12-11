@@ -4,7 +4,7 @@
 import {spawn,execFileSync} from "node:child_process";
 import {mkdtempSync,mkdirSync,writeFileSync,existsSync,readFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 const root=resolve(fileURLToPath(new URL("../../",import.meta.url)));
 const browserPath=process.env.CHROME_PATH;
@@ -49,32 +49,31 @@ async function until(fn,description,limit=20000){
  while(Date.now()<deadline){try{const value=await fn();if(value)return value;}catch(e){last=String(e);}await wait(250);}
  throw Error("Timed out "+description+" "+last);
 }
-function cleanupOwned(profileRoot,browserPid){
+function cleanupOwned(profileRoot){
  if(process.platform!=="win32")return {supported:false};
- if(!profileRoot.includes("bluent-v3-425-native-zoom-")||!Number.isInteger(browserPid)||browserPid<=0)
+ if(!profileRoot.includes("bluent-v3-425-native-zoom-"))
   throw Error("Unsafe unscoped Chromium cleanup attempted");
- // This probe owns a fresh, unique Chrome process and profile. Kill that
- // process tree by its exact launcher PID instead of enumerating every Chrome
- // process through Win32_Process/WMI (which can hang on heavily loaded hosted
- // runners). /T scopes cleanup to this run's descendants; it cannot touch the
- // user's normal browser or another job's isolated profile.
- let output="";
- try{
-  output=execFileSync("taskkill.exe",["/PID",String(browserPid),"/T","/F"],
-   {windowsHide:true,encoding:"utf8",timeout:12000,stdio:["ignore","pipe","pipe"]}).trim();
- }catch(error){
-  // Chrome can exit normally between the screenshot and cleanup. Treat the
-  // task as complete only when tasklist confirms that the owned root PID is
-  // already gone; all browser launches in this probe use a unique profile.
-  const listing=execFileSync("tasklist.exe",["/FI",`PID eq ${browserPid}`,"/FO","CSV","/NH"],
-   {windowsHide:true,encoding:"utf8",timeout:5000,stdio:["ignore","pipe","pipe"]}).trim();
-  if(listing.includes(`\"${browserPid}\"`))throw Error(`Owned Chrome process tree cleanup failed for PID ${browserPid}: ${error.message}`);
-  output=`owned root PID ${browserPid} already exited; ${error.message}`;
- }
- const listing=execFileSync("tasklist.exe",["/FI",`PID eq ${browserPid}`,"/FO","CSV","/NH"],
-  {windowsHide:true,encoding:"utf8",timeout:5000,stdio:["ignore","pipe","pipe"]}).trim();
- if(listing.includes(`\"${browserPid}\"`))throw Error(`Owned Chrome root PID ${browserPid} remains after taskkill /T /F`);
- return `taskkill tree completed for owned PID ${browserPid}; root remaining=0; ${output}`.trim();
+ const uniqueRoot=dirname(profileRoot);
+ // The short-lived Chrome launcher can exit while its browser, renderer, GPU,
+ // utility and crashpad children remain. Query Win32_Process with a server-side
+ // CommandLine LIKE filter for this run's random profile token. Never enumerate
+ // or terminate unrelated Chrome/Edge processes.
+ const code=[
+  "$root=$env:BLUENT_V3_ZOOM_OWNED_ROOT",
+  "$leaf=[IO.Path]::GetFileName($root)",
+  "if(-not $root -or $leaf -notmatch '^bluent-v3-425-native-zoom-[A-Za-z0-9]+$'){throw 'Unsafe profile token'}",
+  "$filter=\"Name='chrome.exe' AND CommandLine LIKE '%$leaf%'\"",
+  "$items=@(Get-CimInstance Win32_Process -Filter $filter)",
+  "$killed=0",
+  "foreach($item in $items){try{Stop-Process -Id $item.ProcessId -Force -ErrorAction Stop;$killed++}catch{}}",
+  "Start-Sleep -Milliseconds 250",
+  "$left=@(Get-CimInstance Win32_Process -Filter $filter)",
+  "Write-Output \"matched=$($items.Count) killed=$killed remaining=$($left.Count)\"",
+  "if($left.Count -gt 0){exit 17}"
+ ].join("\n");
+ return execFileSync("powershell.exe",["-NoProfile","-NonInteractive","-Command",code],
+  {env:{...process.env,BLUENT_V3_ZOOM_OWNED_ROOT:uniqueRoot},
+   windowsHide:true,encoding:"utf8",timeout:15000}).trim();
 }
 const metricExpr="(()=>{const sels=['h1','#compatibility-input','[data-testid=event-count]','[data-testid=popover-trigger]'];const items=sels.map(selector=>{const e=document.querySelector(selector),r=e?.getBoundingClientRect();return {selector,exists:!!e,left:r?.left,right:r?.right,width:r?.width}});const offenders=[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:String(e.className?.baseVal??e.className??'').slice(0,75),left:r.left,right:r.right,width:r.width}}).filter(x=>x.right>innerWidth+.5||x.left<-.5).slice(0,15);return {devicePixelRatio,viewportWidth:innerWidth,documentScrollWidth:document.documentElement.scrollWidth,rootFont:getComputedStyle(document.documentElement).fontSize,blazorReady:!!window.Blazor,blazorInteractive:document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true',items,offenders}})()";
 for(const factor of [2,4]){
@@ -204,7 +203,7 @@ for(const factor of [2,4]){
  }catch(e){record.errors.push(String(e.stack||e));}
  finally{
   cdp?.close();
-  try{record.cleanup=cleanupOwned(folder,browser?.pid);}catch(e){record.errors.push("Browser cleanup failed: "+String(e));if(browser&&browser.exitCode===null)browser.kill();}
+  try{record.cleanup=cleanupOwned(folder);}catch(e){record.errors.push("Browser cleanup failed: "+String(e));if(browser&&browser.exitCode===null)browser.kill();}
   results.push(record);
  }
 }

@@ -263,17 +263,17 @@ class V3QualityContractTests(unittest.TestCase):
         path=Path(__file__).resolve().parent/"probe_v3_native_site_zoom.mjs"
         check_native_site_zoom_source(path.read_text(encoding="utf-8-sig"))
 
-    def test_native_zoom_cleanup_is_exact_pid_tree_and_does_not_enumerate_user_browsers(self):
+    def test_native_zoom_cleanup_is_scoped_to_the_random_owned_profile(self):
         from pathlib import Path
         source=(Path(__file__).resolve().parent/"probe_v3_native_site_zoom.mjs").read_text(encoding="utf-8-sig")
         check_native_site_zoom_source(source)
-        self.assertIn('cleanupOwned(folder,browser?.pid)',source)
-        self.assertIn('taskkill.exe',[line.split('"')[1] for line in source.splitlines() if 'taskkill.exe' in line][0])
-        self.assertIn('"/T"',source)
-        self.assertIn('"/F"',source)
-        self.assertIn('tasklist.exe',source)
-        self.assertNotIn('Get-CimInstance Win32_Process',source)
-        unsafe=source.replace('"/T"','"/X"',1)
+        self.assertIn('cleanupOwned(folder)',source)
+        self.assertIn('BLUENT_V3_ZOOM_OWNED_ROOT',source)
+        self.assertIn('Get-CimInstance Win32_Process -Filter $filter',source)
+        self.assertIn("CommandLine LIKE '%$leaf%'",source)
+        self.assertIn('remaining=$($left.Count)',source)
+        self.assertNotIn('Get-CimInstance Win32_Process | Where-Object',source)
+        unsafe=source.replace("CommandLine LIKE '%$leaf%'","Name LIKE '%chrome%'",1)
         with self.assertRaisesRegex(QualityContractError,"site zoom evidence missing"):
             check_native_site_zoom_source(unsafe)
 
