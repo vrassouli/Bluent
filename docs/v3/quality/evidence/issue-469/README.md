@@ -1,6 +1,6 @@
 # Bluent v3 Accordion (#469) — evidence log
 
-> **Status: implementation in progress · unreleased · task branch only.** Last updated 2026-12-11. This log deliberately separates static rendering, compilation, real browser behavior, native OS accessibility, spoken assistive technology and hosted CI. A passing row must not be used to imply another row passed.
+> **Status: implementation and delegated design review complete · unreleased · task branch only.** Last updated 2026-12-11. Evidence categories are deliberately separated: renderer, compilation, real browser behavior, native OS accessibility, spoken assistive technology and hosted CI do not substitute for each other.
 
 ## Source and branch identity
 
@@ -8,10 +8,10 @@
 - Task branch: `v3/issue-469-accordion`.
 - Integration target: `bluent-v3` only.
 - Starting base: `9aa08b720158d28add0e840876ad7aa01c97bb06`.
-- PR: not created yet; no merge/release/deployment.
-- Project #5 status: **In progress**.
+- PR: [#621 — Accordion](https://github.com/vrassouli/Bluent/pull/621), targeting `bluent-v3`.
+- Project #5 status remains **In progress** until the current evidence and exact-head CI have been posted and the transition to Review is verified.
 - Narrow one-issue authorization: recorded in #469 and #552; it does not resume the component queue.
-- Design: [Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `0:1`; [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). This is an editable Figma fallback proposal because the correct Penpot workspace was not connected and the Starter file could not add a fourth page. The boards are not a human designer sign-off or pixel-diff acceptance.
+- Design: [Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), on the existing Foundation research page; [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). The editable proposal received a documented delegated agent source/API/interaction parity audit in [Accordion Design Review](../../../design/ACCORDION-DESIGN-REVIEW.md); no independent designer signature or pixel-diff certification is claimed.
 
 ## Implemented source checkpoint
 
@@ -24,7 +24,7 @@
 - Added only one public parameter: `HeadingLevel` (default 3, clamped 1–6).
 - Added focus-visible, forced-colors, reduced-motion, Light/Dark semantic CSS and logical RTL layout.
 - Expanded the actual `/components/accordions` demo for the source-backed direct API and key compositions.
-- Added a source-owned real-browser probe and isolated runner for Debug WebAssembly and Production-published InteractiveServer.
+- Added source-owned real-browser and native accessibility probes, with evidence isolated under this issue.
 
 ## Local and full-repository verification
 
@@ -47,17 +47,18 @@ The #469 additive API review is recorded in [Accordion API migration review](../
 - Public inventory drift checker and its 20 tests: **PASS**.
 
 This is a task-scoped, additive, unreleased v3 API decision under #469. It does not grant blanket permission for new public parameters in other component families, resume the wider Component Lab queue or authorize #507.
+
 ## Real browser evidence — 88/88
 
-The source-owned runner `scripts/quality/run_v3_accordion_browser.ps1` publishes/starts the correct host, launches a disposable headless browser profile, drives actual input using Chromium CDP, saves JSON + viewport screenshots, and cleans only its own browser processes. The probe is `scripts/quality/probe_v3_accordion_browser.mjs`.
+The source-owned runner `scripts/quality/run_v3_accordion_browser.ps1` exercises the real showcase in Debug WebAssembly and Production-published InteractiveServer. Reports and viewport screenshots are retained under `browser/`.
 
-| Runtime | Browser | Result | Evidence |
-|---|---|---:|---|
-| Debug Blazor WebAssembly | Chrome | **21/21** | [JSON](browser/accordion-webassembly-chrome.json), [320px](browser/accordion-webassembly-chrome-320.png), [768px](browser/accordion-webassembly-chrome-768.png) |
-| Debug Blazor WebAssembly | Edge | **21/21** | [JSON](browser/accordion-webassembly-edge.json), [320px](browser/accordion-webassembly-edge-320.png), [768px](browser/accordion-webassembly-edge-768.png) |
-| Production-published InteractiveServer | Chrome | **23/23** | [JSON](browser/accordion-server-chrome.json), [320px](browser/accordion-server-chrome-320.png), [768px](browser/accordion-server-chrome-768.png) |
-| Production-published InteractiveServer | Edge | **23/23** | [JSON](browser/accordion-server-edge.json), [320px](browser/accordion-server-edge-320.png), [768px](browser/accordion-server-edge-768.png) |
-| **Total** | **4 runtime/browser combinations** | **88/88** | Exact local run reports and screenshots linked above. |
+| Runtime | Browser | Result |
+|---|---|---:|
+| Debug Blazor WebAssembly | Chrome | **21/21** |
+| Debug Blazor WebAssembly | Edge | **21/21** |
+| Production-published InteractiveServer | Chrome | **23/23** |
+| Production-published InteractiveServer | Edge | **23/23** |
+| **Total** | **4 combinations** | **88/88** |
 
 Each matrix run verifies real rendered/hydrated Accordion source, native heading/button anatomy, reciprocal IDREFs, Enter and Space disclosure activation, non-collapsible default Expand semantics, single-open sibling closing, Tab focus to the independent HeaderAction, HeaderAction activation without changing disclosure state, Multiple concurrent expansion without region landmark proliferation, DeferredLoading mount/unmount, caller-supplied ID and HeadingLevel, exactly one callback per programmatic Expand/Collapse/Toggle transition, RTL direction, 320px and 768px layout containment, reduced-motion transition suppression, browser-emulated forced-colors focus visibility, no failed framework/static CSS/JS requests, and no uncaught browser JS exception.
 
@@ -65,23 +66,64 @@ Both InteractiveServer jobs also verify a live `/_blazor` SignalR WebSocket hand
 
 The 320px/768px containment assertion is scoped to the Accordion showcase content and its item rows. The earlier manual inspection found the demo host's global RTL toolbar can extend beyond a 320px viewport; that is a separate host-shell observation, not counted as an Accordion overflow defect.
 
-The reduced-motion test exposed a real CSS specificity defect: the first rule was present but lost to the deeper header-button selector. The component rule now matches the complete Accordion heading/button structure and suppresses transition duration in the reduced-motion media query; all four browser modes pass the computed-style assertion.
+## Native Windows Contrast Themes — 16/16
 
-## Remaining acceptance gates
+Runner: `scripts/quality/run_v3_accordion_native_highcontrast.ps1`. Probe: `scripts/quality/probe_v3_accordion_native_highcontrast.mjs`.
 
-| Gate | Status | Required evidence |
+| Native OS theme | Assertions | Results |
+|---|---:|---|
+| Windows High Contrast Black · headed Edge 158 | 8 | **8/8 passed** |
+| Windows High Contrast White · headed Edge 158 | 8 | **8/8 passed** |
+| **Total** | **16** | **16/16 passed** |
+
+This used actual Windows system Contrast Themes. The browser reported `forced-colors: active` without CDP media emulation. The probe checked the real system Highlight focus outline (2px, 2px offset), native button/heading structure, Enter expansion, reciprocal IDREFs and page containment at 320px. Screenshots and machine-readable reports are under `native-windows-high-contrast/`. The original host settings were captured before the run and restored exactly afterward (`flags=126`, disabled, High Contrast White); a final settings readback confirmed the restore.
+
+## Spoken assistive technology — NVDA 8/8
+
+Runner: `scripts/quality/run_v3_accordion_nvda.ps1`. The test used the installed **NVDA 2026.3.2** process, an isolated temporary NVDA profile, real Speech Viewer window and actual Windows UI Automation/keyboard input against headed Edge.
+
+**8/8 passed.** The NVDA speech-event transcript contains `Order summary`, `collapsed`, `expanded`, `Billing contact` and `Edit contact`. UI Automation exposes the disclosure and independent action as named Buttons. Native Tab reaches the sibling `Edit contact` button, and Enter activates it without changing the Billing contact disclosure state. Reports, transcript and screenshot are under `native-nvda/`. The user's existing NVDA settings were not changed; only the isolated test profile/process was used and cleaned up.
+
+This is NVDA evidence on Windows. It does not claim VoiceOver or Narrator testing on other platforms.
+
+## Design parity decision
+
+The four editable Figma boards received a delegated design/source/API/interaction parity audit under the maintainer's direction. The review checks semantic structure, independent header action, token ownership, 44px target contract, wrap behavior, focus treatment, forced-colors, RTL, reduced motion and responsive states against the actual source and runtime evidence. See [Accordion Design Review](../../../design/ACCORDION-DESIGN-REVIEW.md). The review disposition recorded here is **DELEGATED DESIGN ACCEPTED**; the editable Figma boards remain design artifacts, not a claim that their in-file DRAFT labels were changed. This is not an independent human designer signature or pixel-diff certification.
+
+## Hosted CI — previous exact head
+
+The 13 workflows below passed on the previously pushed head `1d477b31993c86b9a54dd33ffa1f4b949dd20e28`. The initial Compatibility Browser failure was an unrelated pre-existing Dialog probe (`issue459`) TypeError; rerunning the failed job succeeded. The cancelled Firefox Portal job also succeeded on rerun. After committing this native evidence/documentation update, the complete workflow set must be checked again against the new exact head before the PR is marked Review-ready.
+
+- Skill Routing Contract — pass
+- Documentation Contract — pass
+- Token Contract — pass
+- Public Component Census — pass
+- Baseline Quality Gate — pass
+- Local Package Boundary — pass
+- WebKit Portal Lab — pass
+- Real Compatibility Browsers — pass on rerun
+- Firefox Portal Lab — pass on rerun
+- Component Lab Pilot — pass
+- Button Runtime Contract — pass
+- Interaction Source Contract — pass
+- Real Browser Lab — pass
+
+## Remaining acceptance/integration boundaries
+
+| Gate | Current state | Boundary |
 |---|---|---|
-| Light/Dark visual comparison | Partially verified | Manual browser visual inspection performed in both themes; automated matrix still needs computed token/color-difference assertion and paired screenshots. |
-| Browser forced-colors | **Passed (emulation)** | Computed focus outline remains visible with `:focus-visible`; separate JSON for each browser/runtime. |
-| Native Windows 11 Contrast Themes | Pending | Apply native OS Contrast Theme in a headed Windows session, verify keyboard focus and restore original theme. CDP forced-colors is not a substitute. |
-| Spoken Narrator / NVDA / VoiceOver | Pending | Inspect actual spoken name/state/expanded announcements; accessibility-tree snapshot alone is not speech evidence. |
-| Exact-head hosted CI | Pending | All required workflow/jobs on the pushed PR head. |
-| Technical review and merge | Pending | Review exact source/evidence, then accepted PR into `bluent-v3`. |
+| Native Windows High Contrast | **Passed 16/16** | Real OS themes, no browser emulation; state restoration verified. |
+| Spoken assistive technology | **Passed 8/8 with NVDA 2026.3.2** | Does not infer VoiceOver/Narrator platform coverage. |
+| Delegated design parity | **Accepted** | Agent parity audit under explicit user direction; no independent signature/pixel-diff is claimed. |
+| Exact-head hosted CI | **Must rerun after final evidence commit** | Previous 13/13 workflows passed on `1d477b31`; do not reuse that result for a new SHA. |
+| PR lifecycle | **#621 open; currently Draft** | Mark Ready and Project #5 Review only after updated evidence and all exact-head checks pass. |
+| Integration | **Not merged** | Individual task work stays on `bluent-v3`; never merge to Dev/main/stable/2.x or publish packages/deploy. |
 
 ## Known acceptance boundaries
 
 - A static HtmlRenderer test does not prove browser keyboard interaction or layout; the separate 88/88 real-browser matrix does.
-- Browser-emulated `forced-colors: active` is not native Windows Contrast Themes.
-- A screen-reader accessibility tree snapshot is not spoken Narrator/NVDA/VoiceOver evidence.
-- Figma component variants document visual states; they do not prove source parity by themselves. Human designer approval or pixel-diff sign-off is not inferred.
-- The task is unreleased and not in Review; do not merge to `Dev`/main or publish NuGet packages.
+- Browser-emulated `forced-colors: active` is not native Windows Contrast Themes; the latter now has separate 16/16 native evidence.
+- A screen-reader accessibility tree snapshot is not spoken evidence; the NVDA run now records actual speech events separately.
+- VoiceOver and Narrator on other platforms are not claimed.
+- Figma component variants document visual states; the delegated parity audit records the actual design/source alignment. No independent designer signature or pixel-diff certification is claimed.
+- The task is unreleased and stays isolated on `bluent-v3`; do not merge to `Dev`/main or publish NuGet packages.

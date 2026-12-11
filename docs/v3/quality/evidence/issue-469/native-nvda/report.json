@@ -1,0 +1,542 @@
+{
+  "issue": 469,
+  "branch": "v3/issue-469-accordion",
+  "browser": "Microsoft Edge headed Windows session",
+  "nvdaVersion": "2026.3.2",
+  "nvdaProcessId": 10992,
+  "speechViewer": "actual NVDA Speech Viewer UIA TextPattern and NVDA debug speech events",
+  "route": "http://127.0.0.1:56536/components/accordions",
+  "assertions": [
+    {
+      "name": "headed Edge mounts the real Accordion Blazor showcase",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Accordion disclosure and independent HeaderAction controls are present in the DOM",
+      "pass": true,
+      "detail": {
+        "buttons": [
+          {
+            "name": "Order summary",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Shipping address",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Payment method",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Billing contact",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Edit contact",
+            "classes": "bui-button ",
+            "header": false
+          },
+          {
+            "name": "Delivery instructions",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Edit notes",
+            "classes": "bui-button ",
+            "header": false
+          },
+          {
+            "name": "Account details",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Security",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Profile",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Notifications",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Privacy",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Advanced settings",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Expand()",
+            "classes": "bui-button ",
+            "header": false
+          },
+          {
+            "name": "Collapse()",
+            "classes": "bui-button ",
+            "header": false
+          },
+          {
+            "name": "Toggle()",
+            "classes": "bui-button ",
+            "header": false
+          },
+          {
+            "name": "Load account activity",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "Profile preferences",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "جزئیات حساب کاربری",
+            "classes": "header-button",
+            "header": true
+          },
+          {
+            "name": "تنظیمات اعلان‌ها",
+            "classes": "header-button",
+            "header": true
+          }
+        ],
+        "actions": [
+          "Edit contact",
+          "Edit notes"
+        ]
+      }
+    },
+    {
+      "name": "actual NVDA Speech Viewer and debug speech channel produced announcements",
+      "pass": true,
+      "detail": {
+        "nvdaPid": 10992,
+        "version": "2026.3.2",
+        "window": "NVDA Speech Viewer",
+        "transcriptLength": 2192
+      }
+    },
+    {
+      "name": "NVDA UIA exposes the disclosure as a named native Button",
+      "pass": true,
+      "detail": {
+        "name": "Order summary",
+        "type": "ControlType.Button"
+      }
+    },
+    {
+      "name": "NVDA speech announces the disclosure name and collapsed/expanded states",
+      "pass": true,
+      "detail": {
+        "matched": [
+          "Order summary",
+          "collapsed",
+          "expanded",
+          "Billing contact",
+          "Edit contact"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "name": "native Tab reaches the independent Edit contact Button and Enter is sent to it",
+      "pass": true,
+      "detail": {
+        "Name": "Edit contact",
+        "ControlType": "ControlType.Button",
+        "ClassName": "bui-button ",
+        "AutomationId": "f784e47aa",
+        "ProcessId": 29064,
+        "HasKeyboardFocus": true
+      }
+    },
+    {
+      "name": "native NVDA Enter expanded Order summary",
+      "pass": true,
+      "detail": {
+        "orderExpanded": "true",
+        "billingExpanded": "false",
+        "status": "Independent action activated: Billing contact. The panel disclosure state is unchanged. | Parent state: Collapsed ·\n                ExpandedChanged calls: 0",
+        "activeName": "Edit contact",
+        "activeTag": "BUTTON"
+      }
+    },
+    {
+      "name": "HeaderAction Enter did not toggle Billing contact and announced independent action",
+      "pass": true,
+      "detail": {
+        "orderExpanded": "true",
+        "billingExpanded": "false",
+        "status": "Independent action activated: Billing contact. The panel disclosure state is unchanged. | Parent state: Collapsed ·\n                ExpandedChanged calls: 0",
+        "activeName": "Edit contact",
+        "activeTag": "BUTTON"
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "uiAutomation": {
+    "browserProcessId": 29064,
+    "browserWindow": "Bluent.UI.Demo - Profile 1 - Microsoft​ Edge",
+    "triggerName": "Order summary",
+    "triggerControlType": "ControlType.Button",
+    "billingTriggerName": "Billing contact",
+    "billingTriggerControlType": "ControlType.Button",
+    "headerActionName": "Edit contact",
+    "headerActionControlType": "ControlType.Button",
+    "nativeKeyboardTabReachedHeaderAction": true,
+    "nvdaProcessId": 10992,
+    "nvdaVersion": "2026.3.2",
+    "speechViewerProcessId": 10992,
+    "speechViewerWindow": "NVDA Speech Viewer",
+    "speechViewerText": "",
+    "speechAnnouncements": [
+      "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Google Chrome', 'window', CancellableSpeech (still valid)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Google Chrome', 'region', CancellableSpeech (still valid)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo', CancellableSpeech (still valid)]",
+      "Speaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'button', 'T', 'oggle demo navigation\\n', CallbackCommand(name=say-all:lineReached), 'link', 'Bluent', CallbackCommand(name=say-all:lineReached), 'button', 'collapsed', 'C', 'hoose theme color\\n', CallbackCommand(name=say-all:lineReached), '￼\\n', CallbackCommand(name=say-all:lineReached), '￼\\n', CallbackCommand(name=say-all:lineReached), 'Demo navigation', 'navigation landmark', 'link', 'Home', CallbackCommand(name=say-all:lineReached), 'link', 'Getting started', CallbackCommand(name=say-all:lineReached), 'link', 'Component Lab (v3)', CallbackCommand(name=say-all:lineReached), 'link', 'Charts', CallbackCommand(name=say-all:lineReached)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Diagrams\\n']",
+      "Speaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Loading complete']",
+      "Speaking [LangChangeCommand ('en_US'), 'region', CancellableSpeech (still valid)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo', CancellableSpeech (still valid)]",
+      "Speaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'Loading']",
+      "Speaking [CallbackCommand(name=say-all:stop)]",
+      "Speaking [LangChangeCommand ('en_US'), 'Order summary', 'button', 'collapsed', 'heading', 'level 3']",
+      "Speaking [LangChangeCommand ('en_US'), 'unavailable', 'expanded']",
+      "Speaking [LangChangeCommand ('en_US'), 'Billing contact', 'button', 'collapsed', 'heading', 'level 3']",
+      "Speaking [LangChangeCommand ('en_US'), 'Edit contact', 'button']",
+      "Speaking [LangChangeCommand ('en_US'), 'Independent action activated: Billing contact. The panel disclosure state is unchanged. ']"
+    ],
+    "speechTranscript": "Speaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Google Chrome', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Google Chrome', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'button', 'T', 'oggle demo navigation\\n', CallbackCommand(name=say-all:lineReached), 'link', 'Bluent', CallbackCommand(name=say-all:lineReached), 'button', 'collapsed', 'C', 'hoose theme color\\n', CallbackCommand(name=say-all:lineReached), '￼\\n', CallbackCommand(name=say-all:lineReached), '￼\\n', CallbackCommand(name=say-all:lineReached), 'Demo navigation', 'navigation landmark', 'link', 'Home', CallbackCommand(name=say-all:lineReached), 'link', 'Getting started', CallbackCommand(name=say-all:lineReached), 'link', 'Component Lab (v3)', CallbackCommand(name=say-all:lineReached), 'link', 'Charts', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Diagrams\\n']\r\nSpeaking [LangChangeCommand ('en_US'), 'about:blank - Microsoft Edge', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo - Profile 1 - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Loading complete']\r\nSpeaking [LangChangeCommand ('en_US'), 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent.UI.Demo', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'Loading']\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Order summary', 'button', 'collapsed', 'heading', 'level 3']\r\nSpeaking [LangChangeCommand ('en_US'), 'unavailable', 'expanded']\r\nSpeaking [LangChangeCommand ('en_US'), 'Billing contact', 'button', 'collapsed', 'heading', 'level 3']\r\nSpeaking [LangChangeCommand ('en_US'), 'Edit contact', 'button']\r\nSpeaking [LangChangeCommand ('en_US'), 'Independent action activated: Billing contact. The panel disclosure state is unchanged. ']",
+    "requiredTokens": [
+      "Order summary",
+      "collapsed",
+      "expanded",
+      "Billing contact",
+      "Edit contact"
+    ],
+    "matchedTokens": [
+      "Order summary",
+      "collapsed",
+      "expanded",
+      "Billing contact",
+      "Edit contact"
+    ],
+    "missingTokens": [],
+    "before": "",
+    "afterTriggerFocus": "",
+    "afterTriggerEnter": "",
+    "afterBillingFocus": "",
+    "afterTab": "",
+    "afterAction": "",
+    "triggerFocusControl": {
+      "Name": "Order summary",
+      "ControlType": "ControlType.Button",
+      "ClassName": "header-button",
+      "AutomationId": "f13f470a2-header",
+      "ProcessId": 29064,
+      "HasKeyboardFocus": true
+    },
+    "afterEnterFocusControl": {
+      "Name": "Order summary",
+      "ControlType": "ControlType.Button",
+      "ClassName": "header-button",
+      "AutomationId": "f13f470a2-header",
+      "ProcessId": 29064,
+      "HasKeyboardFocus": true
+    },
+    "billingFocusControl": {
+      "Name": "Billing contact",
+      "ControlType": "ControlType.Button",
+      "ClassName": "header-button",
+      "AutomationId": "fe5a69f5-header",
+      "ProcessId": 29064,
+      "HasKeyboardFocus": true
+    },
+    "afterTabFocusControl": {
+      "Name": "Edit contact",
+      "ControlType": "ControlType.Button",
+      "ClassName": "bui-button ",
+      "AutomationId": "f784e47aa",
+      "ProcessId": 29064,
+      "HasKeyboardFocus": true
+    },
+    "afterActionFocusControl": {
+      "Name": "Edit contact",
+      "ControlType": "ControlType.Button",
+      "ClassName": "bui-button ",
+      "AutomationId": "f784e47aa",
+      "ProcessId": 29064,
+      "HasKeyboardFocus": true
+    },
+    "buttonInventory": [
+      {
+        "Name": "Minimize",
+        "Class": "EdgeWindowsCaptionButton",
+        "Id": "view_2",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Restore",
+        "Class": "EdgeWindowsCaptionButton",
+        "Id": "view_4",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Close",
+        "Class": "EdgeWindowsCaptionButton",
+        "Id": "view_7",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Back",
+        "Class": "BackForwardButton",
+        "Id": "view_1001",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Refresh",
+        "Class": "ReloadButton",
+        "Id": "view_1003",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "View site information",
+        "Class": "LocationIconView",
+        "Id": "view_1015",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "App available. Install Bluent.UI.Demo",
+        "Class": "EdgePwaInstallView",
+        "Id": "",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Add this page to favorites (Ctrl+D)",
+        "Class": "StarView",
+        "Id": "view_1006",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Favorites",
+        "Class": "HubToggleToolbarButton",
+        "Id": "view_1007",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Profile 1 Profile, Please sign in",
+        "Class": "EdgeAvatarToolbarButton",
+        "Id": "view_1009",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Settings and more (Alt+F)",
+        "Class": "BrowserAppMenuButton",
+        "Id": "view_1011",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Chat",
+        "Class": "EdgeCopilotToolbarLabelButton",
+        "Id": "view_1079",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Copilot menu",
+        "Class": "EdgeCopilotDropdownMenuButton",
+        "Id": "view_1096",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Toggle demo navigation",
+        "Class": "bui-button icon subtle large ",
+        "Id": "f29153af",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Choose theme color",
+        "Class": "bui-button icon subtle large fs-6 rounded-0",
+        "Id": "f45f0173d",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Dark theme",
+        "Class": "",
+        "Id": "fcfd68ca",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Right-to-left layout",
+        "Class": "",
+        "Id": "f6418ba90",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Order summary",
+        "Class": "header-button",
+        "Id": "f13f470a2-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Shipping address",
+        "Class": "header-button",
+        "Id": "f398ba5d8-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Payment method",
+        "Class": "header-button",
+        "Id": "f22ce1400-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Billing contact",
+        "Class": "header-button",
+        "Id": "fe5a69f5-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Edit contact",
+        "Class": "bui-button ",
+        "Id": "f784e47aa",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Delivery instructions",
+        "Class": "header-button",
+        "Id": "f6a8b3df0-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Edit notes",
+        "Class": "bui-button ",
+        "Id": "f63fb737f",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Account details",
+        "Class": "header-button",
+        "Id": "f79805260-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Security",
+        "Class": "header-button",
+        "Id": "f52c21c63-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Profile",
+        "Class": "header-button",
+        "Id": "f68eae4ef-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Notifications",
+        "Class": "header-button",
+        "Id": "f75199574-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Privacy",
+        "Class": "header-button",
+        "Id": "f1b3a7f-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Advanced settings",
+        "Class": "header-button",
+        "Id": "f5b7af5da-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Expand()",
+        "Class": "bui-button ",
+        "Id": "f3cb81ae5",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Collapse()",
+        "Class": "bui-button ",
+        "Id": "fcc76306",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Toggle()",
+        "Class": "bui-button ",
+        "Id": "f7fb49107",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Load account activity",
+        "Class": "header-button",
+        "Id": "f2d8bb91b-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Profile preferences",
+        "Class": "header-button",
+        "Id": "profile-preferences-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "جزئیات حساب کاربری",
+        "Class": "header-button",
+        "Id": "f7545f625-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "تنظیمات اعلان‌ها",
+        "Class": "header-button",
+        "Id": "f79793675-header",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Search tabs",
+        "Class": "EdgeTabActionsMenuButton",
+        "Id": "view_1052",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "Close tab",
+        "Class": "EdgeTabCloseButton",
+        "Id": "view_27",
+        "ProcessId": 29064
+      },
+      {
+        "Name": "New Tab",
+        "Class": "EdgeNewTabButton",
+        "Id": "view_28",
+        "ProcessId": 29064
+      }
+    ]
+  },
+  "domAfterNativeKeys": {
+    "orderExpanded": "true",
+    "billingExpanded": "false",
+    "status": "Independent action activated: Billing contact. The panel disclosure state is unchanged. | Parent state: Collapsed ·\n                ExpandedChanged calls: 0",
+    "activeName": "Edit contact",
+    "activeTag": "BUTTON"
+  }
+}

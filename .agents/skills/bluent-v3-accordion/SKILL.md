@@ -1,6 +1,6 @@
 # Bluent v3 Accordion (#469) — task handoff
 
-> **Implementation in progress · unreleased · task branch only.** This Skill is specific to Accordion #469. It does not resume the wider Component Lab queue or authorize child issue #507 AccordionPanel.
+> **Implementation and delegated design review complete · unreleased · task branch only.** This Skill is specific to Accordion #469. It does not resume the wider Component Lab queue or authorize child issue #507 AccordionPanel.
 
 ## Source of truth
 
@@ -11,7 +11,7 @@
 5. [Compiled public API migration review](../../../docs/v3/design/ACCORDION-API-MIGRATION-REVIEW.md).
 6. [Migration ledger M58](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
 7. [Quality evidence](../../../docs/v3/quality/evidence/issue-469/README.md).
-8. Editable Figma fallback: [working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `0:1`; [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). This is an editable engineering proposal, not independent human design approval or pixel-diff acceptance.
+8. Editable Figma fallback: [working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc); [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3), [states/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40), [keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91), [16-variant component set](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=316-179). This proposal received a delegated source/API/interaction parity audit under explicit user direction; see [Accordion Design Review](../../../docs/v3/design/ACCORDION-DESIGN-REVIEW.md). No independent designer signature or pixel-diff certification is claimed.
 9. Source: `src/Bluent.UI/Components/AccordionComponent/`; style: `src/Bluent.UI/Styles/Components/_accordion.scss`; showcase: `/components/accordions`.
 
 ## Isolation and workflow
@@ -63,7 +63,7 @@ No other Size, Density, Disabled, Loading, Error, Orientation, group-selection o
 - Logical layout for RTL, visible focus, forced-colors Highlight fallback, reduced-motion handling, text wrapping without horizontal page overflow.
 - No JS module or new font/icon asset.
 
-## Verification so far (2026-12-11)
+## Verification (2026-12-11)
 
 - Focused HtmlRenderer tests: 13/13 pass.
 - Full Bluent.sln Release build: pass, 0 warnings / 0 errors.
@@ -72,7 +72,10 @@ No other Size, Density, Disabled, Loading, Error, Orientation, group-selection o
 - Sass compilation: passed; upstream Bootstrap/legacy Sass deprecation warnings remain.
 - Real browser matrix: **88/88** local assertions across Chrome/Edge × Debug WebAssembly/Production-published InteractiveServer; the two Server jobs also verified live SignalR WebSocket 101. Evidence JSON and responsive screenshots are under `docs/v3/quality/evidence/issue-469/browser/`.
 - V3 docs/skills/quality contracts, Component Lab, API inventory and 367-file Markdown link scan: pass.
-- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, exact-head hosted CI and final review remain pending.
+- Native Windows High Contrast Black and White: **16/16** headed Edge assertions with real OS forced-colors and exact restoration of the original OS settings.
+- Spoken assistive technology: **8/8** with NVDA 2026.3.2, actual Speech Viewer/debug speech events and native Tab/Enter to the independent HeaderAction. This does not infer VoiceOver/Narrator cross-platform coverage.
+- Delegated Figma design parity audit: accepted; independent signature/pixel-diff is not claimed.
+- Exact-head hosted CI must be rerun after the final evidence commit; PR #621 remains Draft until that new head passes.
 
 Use the evidence log for the current gate status. Do not infer native/spoken AT acceptance from HtmlRenderer or browser accessibility-tree output.
 
@@ -83,6 +86,8 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --con
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
 npm run build:scss --prefix src/Bluent.UI
+powershell -NoProfile -File scripts/quality/run_v3_accordion_native_highcontrast.ps1
+powershell -NoProfile -File scripts/quality/run_v3_accordion_nvda.ps1
 ```
 
 Update this Skill, canonical reference, API/asset inventory, evidence, migration ledger and the #469 issue/PR together whenever the accepted public contract or verification results change. Never mark #469 Done just because local tests/builds pass.
