@@ -16,7 +16,7 @@ const chrome=process.env.CHROME_PATH||(process.platform==="darwin"?"/Application
 let browser,ws,seq=0;
 const pending=new Map(),checks=[],errors=[];
 const check=(name,pass,detail=null)=>{checks.push({name,pass:!!pass,detail});console.log((pass?"PASS ":"FAIL ")+name);};
-const poll=async(fn,label,max=100)=>{for(let i=0;i<max;i++){try{const v=await fn();if(v)return v;}catch{}await sleep(200);}const diagnostic=await js("({url:location.href,title:document.title,body:(document.body?.innerText||'').slice(0,600),buttons:[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).slice(0,20),failedResources:performance.getEntriesByType('resource').filter(x=>x.responseStatus>=400).map(x=>[x.name,x.responseStatus]).slice(-10)})");throw Error("Timeout: "+label+"; "+JSON.stringify(diagnostic));};
+const poll=async(fn,label,max=100)=>{for(let i=0;i<max;i++){try{const v=await fn();if(v)return v;}catch{}await sleep(200);}const diagnostic=ws?.readyState===1?await js(`({url:location.href,title:document.title,body:(document.body?.innerText||"").slice(0,600),buttons:[...document.querySelectorAll("button")].map(b=>b.textContent.trim()).slice(0,20),failedResources:performance.getEntriesByType("resource").filter(x=>x.responseStatus>=400).map(x=>[x.name,x.responseStatus]).slice(-10)})`): {cdpConnected:false,browserPid:browser?.pid??null,browserExitCode:browser?.exitCode??null,browserSignal:browser?.signalCode??null};throw Error("Timeout: "+label+"; "+JSON.stringify(diagnostic));};
 const send=(method,params={})=>new Promise((resolvePromise,reject)=>{const id=++seq;const timer=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method));},15000);pending.set(id,{resolve:v=>{clearTimeout(timer);resolvePromise(v);},reject});ws.send(JSON.stringify({id,method,params}));});
 const js=async expression=>{const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result?.value;};
 const click=label=>js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==="+JSON.stringify(label)+");if(!b)return false;b.focus();b.click();return true})()");
@@ -25,7 +25,7 @@ const shot=async(name)=>{const r=await send("Page.captureScreenshot",{format:"pn
 
 try{
  browser=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-extensions","--no-first-run","--no-default-browser-check","--remote-debugging-port=0","--remote-allow-origins=*","--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
- const port=await poll(async()=>{const s=await readFile(join(dir,"DevToolsActivePort"),"utf8");return s.trim().split(/\r?\n/)[0];},"Chrome DevTools port",75);
+ const port=await poll(async()=>{const s=await readFile(join(dir,"DevToolsActivePort"),"utf8");return s.trim().split(/\r?\n/)[0];},"Chrome DevTools port",150);
  const pages=await(await fetch("http://127.0.0.1:"+port+"/json/list")).json();
  const page=pages.find(p=>p.type==="page"&&p.webSocketDebuggerUrl);if(!page)throw Error("No CDP page");
  ws=new WebSocket(page.webSocketDebuggerUrl);
