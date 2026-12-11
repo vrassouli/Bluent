@@ -1,6 +1,6 @@
 # MessageBar — Bluent v3
 
-> **Maturity:** implementation complete on the isolated task branch; PR #622 targets `bluent-v3`; unreleased until that PR is accepted and merged. The existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages. The existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages.
+> **Maturity:** implementation complete and squash-merged into `bluent-v3` via [PR #622](https://github.com/vrassouli/Bluent/pull/622) as `4b28922728c138b7129d84ab16e55c70c7e8819a` on 2026-12-11. Issue #471 is closed and Project #5 Status is Done. This remains unreleased v3 work; the existing [2.x MessageBar reference](../../components/message-bar.md) remains authoritative for released packages.
 
 ## Identity
 
