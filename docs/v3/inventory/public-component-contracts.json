@@ -1993,6 +1993,7 @@
       "Properties": {
         "Actions": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+        "DismissButtonLabel": "String | get=True set=True | ParameterAttribute",
         "Dismissable": "Boolean | get=True set=True | ParameterAttribute",
         "Dismissed": "Boolean | get=True set=True | ParameterAttribute",
         "DismissedChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CBoolean\u003E | get=True set=True | ParameterAttribute",

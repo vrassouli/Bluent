@@ -44,7 +44,7 @@ async function cleanupOnlyOwnedBrowserProfiles(profileRoot){
    windowsHide:true,timeout:65000,maxBuffer:1024*1024});
  return {supported:true,output:stdout.trim()};
 }
-async function until(fn,name,timeout=80000){const end=Date.now()+timeout;let last="";while(Date.now()<end){try{const x=await fn();if(x)return x;}catch(e){last=String(e);}await wait(300);}throw Error("Timeout "+name+": "+last);}
+async function until(fn,name,timeout=80000){const end=Date.now()+timeout;let last="";while(Date.now()<end){try{const x=await fn();if(x)return x;}catch(e){last=String(e);}await wait(300);}throw Error("Timeout "+name+": "+last+(name==="CDP port"?"; browser="+(browser?.tail?.()||"no browser diagnostic"):""));}
 class CDP {
  constructor(url){this.ws=new WebSocket(url);this.next=0;this.pending=new Map();this.runtimeExceptions=[];}
  async open(){await new Promise((done,fail)=>{this.ws.addEventListener("open",done,{once:true});this.ws.addEventListener("error",fail,{once:true});});this.ws.addEventListener("message",event=>{const x=JSON.parse(String(event.data));if(x.method==="Runtime.exceptionThrown"){this.runtimeExceptions.push(x.params.exceptionDetails.exception?.description||x.params.exceptionDetails.text);return;}const p=this.pending.get(x.id);if(!p)return;clearTimeout(p.timer);this.pending.delete(x.id);x.error?p.reject(Error(JSON.stringify(x.error))):p.resolve(x.result||{});});}
@@ -122,7 +122,7 @@ try{
  await until(async()=>{if(app&&app.exitCode!==null)throw Error("Demo exited: "+app.tail());return (await fetch(url,{signal:AbortSignal.timeout(1300)})).ok;},"Demo http host");
  const profile=join(work,"browser");
  browser=launch(browserExe,["--headless=new","--no-sandbox","--disable-gpu","--no-first-run","--disable-extensions","--remote-debugging-port=0","--remote-allow-origins=*","--user-data-dir="+profile,"about:blank"]);
- const port=await until(()=>{const f=join(profile,"DevToolsActivePort");if(existsSync(f))return readFileSync(f,"utf8").split(/\r?\n/)[0];if(browser.exitCode!==null)throw Error("Browser died: "+browser.tail());return false;},"CDP port",32000);
+ const port=await until(()=>{const f=join(profile,"DevToolsActivePort");if(existsSync(f))return readFileSync(f,"utf8").split(/\r?\n/)[0];if(browser.exitCode!==null)throw Error("Browser died: "+browser.tail());return false;},"CDP port",90000);
  const tab=await until(async()=>{const items=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();return items.find(x=>x.type==="page"&&x.webSocketDebuggerUrl);},"CDP target");
  cdp=new CDP(tab.webSocketDebuggerUrl);await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");await cdp.send("Page.navigate",{url});
  const mounted=await until(()=>cdp.js("(()=>{const a=[...document.querySelectorAll('button')].filter(x=>x.textContent.includes('Popover trigger'));return document.querySelector('h1')?.textContent==='Popover'&&a.length>=3;})()"),"Blazor WASM popover demo",85000);

@@ -59,7 +59,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # the #442 Slider v3 API migration (+7 properties), and the #443
         # RangeSlider extension (+10 parameters and one lifecycle override).
         # RangeSlider's additive task delta is also guarded independently below.
-        # Avatar adds InitialsSeparator in #446; #450 adds Skeleton.Animation; #455 adds Stack.HorizontalGap and Stack.VerticalGap.
+        # Avatar adds InitialsSeparator in #446; #450 adds Skeleton.Animation; #455 adds Stack.HorizontalGap and Stack.VerticalGap; #471 adds MessageBar.DismissButtonLabel.
         label_properties = types["Bluent.UI::Bluent.UI.Components.Label"]["Properties"]
         base_label_signature = "String | get=True set=True | ParameterAttribute"
         self.assertEqual(label_properties["InfoButtonAriaLabel"], base_label_signature)
@@ -93,8 +93,8 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             avatar_properties["InitialsSeparator"],
             "String | get=True set=True | ParameterAttribute",
         )
-        # #469 adds one AccordionPanel.HeadingLevel parameter to the current shared snapshot; the #418-specific contracts above remain unchanged.
-        self.assertEqual(property_count, 826)
+        # Issue #447 added one Tag parameter; #460 adds eight Drawer/DrawerContent properties and two methods; #469 adds AccordionPanel.HeadingLevel. The #418-specific contracts above remain unchanged.
+        self.assertEqual(property_count, 827)
         # #463 adds DropdownList's explicit override of an inherited DisposeAsync lifecycle member.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 201)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
