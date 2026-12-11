@@ -7,7 +7,7 @@
 - Working file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc).
 - Design tool: Figma fallback. Penpot was not connected to the active workspace, so the repository's approved Figma fallback was used.
 - Existing page: **00 · Foundation research (#417)**, page ID **0:1**. The Figma Starter plan is limited to three pages, so MessageBar artifacts were placed in unused canvas space on the existing foundation page. No page was deleted or repurposed.
-- Saved file version: **2431735592738469509**, “MessageBar v3 proposal · #471”.
+- Saved file version: **2431754807370820978**, “MessageBar v3 proposal · #471”.
 - Component Set: [MessageBar/Surface](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-426), node **348:426**, 20 variants.
 - Anatomy/API board: [MessageBar · Anatomy and API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-192), node **348:192**.
 - Variants/responsive board: [MessageBar · Variants and responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-290), node **348:290**.
@@ -20,7 +20,7 @@ The three boards and Component Set are editable Figma objects. The initial board
 1. Intent icon at inline-start. Decorative; hidden from assistive technology.
 2. Message body. This region alone owns the live-region role.
 3. Optional action fragment. Separate from the announcement region.
-4. Optional dismiss button. Native Bluent Button; accessible name is caller-localizable.
+4. Optional dismiss button. Native Bluent Button; accessible name defaults to Bluent localized resources; an optional DismissButtonLabel override is supported.
 
 The message fragment may contain a concise heading and supporting text. Actions should use Bluent Button/Link where appropriate and remain outside the message's live region.
 
@@ -55,7 +55,7 @@ Existing Toast intent icon components were reused for Information, Success, Warn
 - The role belongs to the message body, not the root, Actions or dismiss control. Avoid a redundant aria-live attribute.
 - aria-atomic="true" applies to the message body.
 - Intent icon is aria-hidden="true".
-- Dismiss uses a named native Button, with DismissButtonLabel supplied/localized by the consumer.
+- Dismiss uses a named native Button. Bluent supplies English and Persian default accessible names; consumers may override them through nullable DismissButtonLabel.
 - Tab/Shift+Tab follow document order; Enter/Space activate native buttons. There is no custom arrow-key model, focus trap or portal.
 - Dismissal must not programmatically steal focus. Browser focus after removing the active control needs real-browser verification.
 - Responsive layout uses logical properties, permits text/action wrapping, and reflows the nominal single-line form at narrow widths.
@@ -63,7 +63,7 @@ Existing Toast intent icon components were reused for Information, Success, Warn
 
 ## API compatibility and migration
 
-The current MessageBarType enum and all existing direct parameters are preserved: Type, Dismissed, DismissedChanged, Dismissable, ChildContent, Actions, Multiline, OnDismiss and Icon. The new DismissButtonLabel parameter is additive.
+The current MessageBarType enum and all existing direct parameters are preserved: Type, Dismissed, DismissedChanged, Dismissable, ChildContent, Actions, Multiline, OnDismiss and Icon. The additive nullable DismissButtonLabel parameter is an optional accessible-name override (default null); Bluent embeds English “Dismiss message” and Persian “بستن پیام” resources.
 
 The Dismissed parameter sync fix changes behavior only where external parent state transitions were previously unable to reopen a locally dismissed component. Existing OnDismiss override precedence is preserved: consumers supplying OnDismiss continue to own the resulting visibility transition. No new JS module, service, static asset or explicit disposal requirement is introduced.
 
@@ -73,11 +73,11 @@ Private DOM/classes have been adjusted for the v3 grid and semantic regions. Con
 
 | Evidence area | Current evidence | Remaining evidence |
 | --- | --- | --- |
-| Source/API | Existing API and inherited Bluent base audited; component compiled | Final compiled API inventory review after full branch diff |
+| Source/API | Existing API and inherited Bluent base audited; compiled CLR snapshot updated with one additive MessageBar.DismissButtonLabel parameter; compiled contract tests 20/20 | No other type or component contract changed |
 | Figma structure | 20 variants, 3 boards, Starter-compatible semantic collections | Final source-to-design parity inspection and acceptance decision |
-| Renderer behavior | Focused tests 9/9 | Broader composition tests if review identifies gaps |
+| Renderer behavior | Focused tests 10/10 | Broader composition tests if review identifies gaps |
 | Build | Bluent.UI and Demo.Pages Release builds: 0 warnings / 0 errors; full solution Release build: 0 warnings / 0 errors after restore refresh to existing SSR package reference 10.0.16 |
-| Package | Bluent.UI.1.0.0.nupkg: 54 entries, README/assembly and static web assets present; bundled CSS contains bui-message-bar; not published | No NuGet publication is part of this task |
+| Package | Bluent.UI.1.0.0.nupkg: 54 entries, README/assembly/static web assets present; bundled CSS contains bui-message-bar; fa-IR satellite assembly included; not published | No NuGet publication is part of this task |
 | Native accessibility | Not run | Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver; no blanket WCAG claim |
 
 References: [Fluent 2 MessageBar usage](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage), [WAI-ARIA](https://www.w3.org/TR/wai-aria/), [Issue #471](https://github.com/vrassouli/Bluent/issues/471).

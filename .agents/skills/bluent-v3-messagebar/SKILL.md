@@ -27,7 +27,7 @@
 
 ## Public API contract
 
-Retain MessageBarType values Default, Warning, Danger, Success, Information and direct parameters Type, Dismissed, DismissedChanged, Dismissable, ChildContent, Actions, Multiline, OnDismiss and Icon. The additive parameter DismissButtonLabel defaults to "Dismiss message" and must be localized by the consumer.
+Retain MessageBarType values Default, Warning, Danger, Success, Information and direct parameters Type, Dismissed, DismissedChanged, Dismissable, ChildContent, Actions, Multiline, OnDismiss and Icon. The additive nullable DismissButtonLabel parameter is an optional accessible-name override. When omitted or blank, Bluent supplies English “Dismiss message” and Persian “بستن پیام”.
 
 Inherited members include Id, Class, Style, AdditionalAttributes, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance and DisplayTooltipArrow. There is no MessageBar-owned JS module, service, overlay, portal, timer, static image or custom disposal contract.
 
@@ -38,7 +38,7 @@ Inherited members include Id, Class, Style, AdditionalAttributes, Tooltip, Toolt
 - When OnDismiss is supplied, preserve its existing override semantics: do not automatically hide or also invoke DismissedChanged; the parent owns the visibility transition.
 - Warning and Danger messages use role=alert; Default, Information and Success use role=status. Do not add a redundant aria-live.
 - The message body alone owns role and aria-atomic=true. The intent icon is aria-hidden. Actions and Dismiss remain siblings outside the live region.
-- The icon-only dismiss Button must receive the localizable DismissButtonLabel. Keep native button keyboard behavior; do not invent roving focus, arrow-key navigation, a focus trap or portal.
+- The icon-only dismiss Button receives a localized accessible name from Bluent by default; DismissButtonLabel optionally overrides it. Keep native button keyboard behavior; do not invent roving focus, arrow-key navigation, a focus trap or portal.
 - Keep the existing intent token families. CSS uses logical properties, wraps at narrow viewports and preserves visible forced-colors boundaries.
 - Keep Actions as a RenderFragment; use normal Bluent Button/Link components. Do not embed interactive controls inside the live-region message text.
 
@@ -62,9 +62,10 @@ Full solution tests:
 
 ~~~powershell
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
+python scripts/quality/test_v3_compiled_contract.py -v
 ~~~
 
-Observed task checkpoint: focused tests **9/9**; full solution tests **553/553**; full Release solution build **0 warnings / 0 errors** after dotnet restore Bluent.sln; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed with upstream Sass/Bootstrap deprecation warnings. Refreshed restore assets use Microsoft.AspNetCore.Components.WebAssembly.Server **10.0.16** from the existing SSR project reference. Local Release package Bluent.UI.1.0.0.nupkg packed successfully and was inspected: 54 entries, assembly and README present, static web assets included, and bui-message-bar found in the packaged component CSS. No package was published.
+Observed task checkpoint: focused tests **10/10**; full solution tests **554/554**; full Release solution build **0 warnings / 0 errors** after dotnet restore Bluent.sln; Bluent.UI and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed with upstream Sass/Bootstrap deprecation warnings. Refreshed restore assets use Microsoft.AspNetCore.Components.WebAssembly.Server **10.0.16** from the existing SSR project reference. Local Release package Bluent.UI.1.0.0.nupkg packed successfully and was inspected: 54 entries, assembly and README present, static web assets and fa-IR/Bluent.UI.resources.dll included, and bui-message-bar found in the packaged component CSS. No package was published.
 
 Browser, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver and design-parity review remain separate evidence gates. HtmlRenderer does not certify browser focus or spoken assistive technology.
 

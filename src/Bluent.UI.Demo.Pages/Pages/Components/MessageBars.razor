@@ -9,7 +9,7 @@
                         Purpose="Keep contextual information, warnings, errors, and success feedback visible beside the work they affect."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="Type, Dismissed/DismissedChanged, Dismissable, DismissButtonLabel, Multiline, ChildContent, Actions, and OnDismiss."
+                        ApiSummary="Type, Dismissed/DismissedChanged, Dismissable, localized dismiss name, Multiline, ChildContent, Actions, and OnDismiss."
                         SourcePath="MessageBars.razor"
                         Notes="Warning and Danger messages announce assertively. Default, Information, and Success announce politely. Keep action controls outside the message text and use a toast for transient completion feedback." />
 
@@ -18,7 +18,6 @@
         <section class="p-7 rounded-5 shadow-3">
             <MessageBar Type="MessageBarType.Success"
                         Dismissable
-                        DismissButtonLabel="Dismiss saved message"
                         @bind-Dismissed="_boundDismissed">
                 <ChildContent>
                     <div>
@@ -41,7 +40,6 @@
         <section class="p-7 rounded-5 shadow-3">
             <MessageBar Type="MessageBarType.Information"
                         Dismissable
-                        DismissButtonLabel="Dismiss sync message"
                         Dismissed="_overrideDismissed"
                         OnDismiss="HandleOverrideDismiss">
                 The synchronization panel is ready. This example records the callback and closes the message from its parent.
@@ -115,7 +113,7 @@
         <ul>
             <li><code>Dismissed</code> and <code>DismissedChanged</code> support controlled visibility; a changed external value can hide or reopen the message.</li>
             <li><code>OnDismiss</code>, when provided, keeps its existing override behavior. The parent must update its own visibility state.</li>
-            <li><code>DismissButtonLabel</code> supplies a localizable accessible name for the icon-only dismiss button.</li>
+            <li><code>DismissButtonLabel</code> is an optional accessible-name override; Bluent supplies English and Persian defaults when it is omitted.</li>
             <li>Warning and Danger use <code>role="alert"</code>; Default, Information, and Success use <code>role="status"</code>.</li>
             <li>The live region covers the message body only. Action buttons and the dismiss control remain siblings.</li>
             <li>Icons are decorative and hidden from assistive technology. No custom keyboard model or JavaScript interop is required.</li>

@@ -20,7 +20,7 @@
 | Dismissed | bool | false | Hidden-state input; changed external parameter transitions synchronize both directions. |
 | DismissedChanged | EventCallback<bool> | default | Receives true from built-in dismissal path. |
 | Dismissable | bool | false | Toggles the close button. |
-| DismissButtonLabel | string | "Dismiss message" | New additive accessible name; consumer localizes it. |
+| DismissButtonLabel | string? | null | Optional accessible-name override; built-in English/Persian resources apply when blank. |
 | ChildContent | RenderFragment? | null | Message content. |
 | Actions | RenderFragment? | null | Separate interactive action slot. |
 | Multiline | bool | false | Adds the multiline layout class. |
@@ -41,7 +41,7 @@ The component inherits from BluentUiComponentBase / BluentComponentBase. The con
 | Dismiss | div.dismiss containing Bluent Button | Button owns native keyboard activation and accessible name |
 | Actions | div.actions containing caller fragment | Consumer owns names and semantics for each action |
 
-No dedicated JavaScript, localized resource file, image, font, package or DI service is added. Existing Bluent icon definitions and theme tokens are reused. The component remains in the existing Bluent.UI package and static component CSS pipeline.
+No dedicated JavaScript, image, font, package or DI service is added. Two embedded MessageBar resources provide English and Persian dismiss names. Existing Bluent icon definitions and theme tokens are reused. The component remains in the existing Bluent.UI package and static component CSS pipeline.
 
 ## CSS token and selector inventory
 

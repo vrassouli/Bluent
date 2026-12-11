@@ -18,7 +18,8 @@
                     Size="ButtonSize.Small"
                     Icon="@FluentIcons.Dismiss"
                     OnClick="HandleDismiss"
-                    aria-label="@DismissButtonLabel" />
+                    aria-label="@GetDismissButtonAccessibleName()"
+                    title="@GetDismissButtonAccessibleName()" />
         </div>
     }
     @if (Actions != null)

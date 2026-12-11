@@ -1,5 +1,7 @@
+using Bluent.UI.Components.MessageBarComponent.Resources;
 using Humanizer;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 
 namespace Bluent.UI.Components;
 
@@ -20,9 +22,12 @@ public partial class MessageBar
     [Parameter] public IconDefinition? Icon { get; set; }
 
     /// <summary>
-    /// Accessible name for the icon-only dismiss button. Localize this value with the containing application.
+    /// Optional accessible name override for the icon-only dismiss button.
+    /// The localized MessageBar resource is used when this value is blank.
     /// </summary>
-    [Parameter] public string DismissButtonLabel { get; set; } = "Dismiss message";
+    [Parameter] public string? DismissButtonLabel { get; set; }
+
+    [Inject] private IStringLocalizer<MessageBarResources> Localizer { get; set; } = default!;
 
     protected override Task OnParametersSetAsync()
     {
@@ -51,6 +56,11 @@ public partial class MessageBar
 
     private string GetLiveRegionRole()
         => Type is MessageBarType.Warning or MessageBarType.Danger ? "alert" : "status";
+
+    private string GetDismissButtonAccessibleName()
+        => string.IsNullOrWhiteSpace(DismissButtonLabel)
+            ? Localizer["DismissMessage"].Value
+            : DismissButtonLabel;
 
     private IconDefinition GetIcon()
     {

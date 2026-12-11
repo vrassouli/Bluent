@@ -34,7 +34,7 @@ Warning and Danger are assertive because they communicate urgency. Do not mark r
 
 ## Public API inventory
 
-The implementation retains the current direct public surface and adds one localizable dismissal name:
+The implementation retains the current direct public surface and adds one optional localized dismissal-name override, backed by built-in English and Persian resources:
 
 | Parameter | Type | Default | Contract |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ The implementation retains the current direct public surface and adds one locali
 | **Dismissed** | bool | false | Controls the component's hidden state. A changed incoming value is authoritative. |
 | **DismissedChanged** | EventCallback<bool> | — | Receives true for the default internal dismissal path. |
 | **Dismissable** | bool | false | Shows the dismiss button. |
-| **DismissButtonLabel** | string | "Dismiss message" | Localizable accessible name for the icon-only dismiss button. |
+| **DismissButtonLabel** | string? | null | Optional accessible-name override. When omitted or blank, Bluent uses its English or Persian localized resource. |
 | **ChildContent** | RenderFragment? | null | Message content. Keep it concise; a heading and supporting text may be composed here. |
 | **Actions** | RenderFragment? | null | Optional action controls, rendered outside the message live region. |
 | **Multiline** | bool | false | Selects the stacked message/action layout. |
@@ -64,7 +64,7 @@ There is no MessageBar-owned JavaScript module, overlay, portal, timer, service 
 
 The message body alone receives the live-region role and aria-atomic="true". The decorative icon has aria-hidden="true". The Dismiss button and supplied Actions remain siblings of the live region so their labels and interactive controls are not swept into assertive announcements.
 
-The Dismiss button uses a Bluent Button with a caller-localizable DismissButtonLabel. Preserve its native button keyboard behavior; no custom arrow-key model, focus trap or programmatic focus theft is introduced.
+The Dismiss button uses a Bluent Button with a built-in English/Persian accessible name. Consumers may override it with DismissButtonLabel. Preserve its native button keyboard behavior; no custom arrow-key model, focus trap or programmatic focus theft is introduced.
 
 ## Styling, themes, RTL and responsive behavior
 
@@ -104,7 +104,7 @@ Follow the canonical [getting started](../README.md) pages for application regis
 
 ## Known limitations and verification boundaries
 
-- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence and accessible naming; they do not prove browser focus behavior, spoken screen-reader output or visual parity.
+- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence, accessible naming and the Persian fa-IR fallback; they do not prove browser focus behavior, spoken screen-reader output or visual parity.
 - The Figma artwork is an editable v3 proposal. Its neutral glyph is currently a design placeholder; source uses FluentIcons.Alert. It is not marked as independent human designer approval or pixel-diff certified.
 - Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance and cross-render-mode browser verification must be recorded separately when run.
 - The initial full-solution build used stale restore assets and reported an NU1903 advisory against 10.0.7. Running dotnet restore Bluent.sln refreshed assets to the existing SSR project reference 10.0.16; the subsequent full Release build passed with 0 warnings and 0 errors. No dependency source change or warning suppression was needed.
@@ -113,9 +113,11 @@ Follow the canonical [getting started](../README.md) pages for application regis
 
 | Evidence | Command / result |
 | --- | --- |
-| Focused renderer tests | dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MessageBarRenderSemanticsTests — **9/9 passed** |
+| Focused renderer tests | dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MessageBarRenderSemanticsTests — **10/10 passed** |
 | SCSS | npm run build:scss --prefix src/Bluent.UI — passed; upstream Sass/Bootstrap deprecation warnings only |
 | Bluent.UI build | dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors** |
 | Demo.Pages build | dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors** |
+| Compiled CLR contract | python scripts/quality/test_v3_compiled_contract.py -v — **20/20 passed**; canonical inventory now 140 component types / 826 properties / 201 methods |
+| Release NuGet pack | Bluent.UI.1.0.0.nupkg — 54 entries; assembly, README, packaged component CSS, and fa-IR/Bluent.UI.resources.dll present. **Not published.** |
 | Full solution build | dotnet restore Bluent.sln; dotnet build Bluent.sln --configuration Release --no-restore -warnaserror — **0 warnings / 0 errors**; refreshed SSR restore assets use the existing 10.0.16 project reference |
 | Browser / native accessibility | Pending; do not infer from HtmlRenderer or source review. |

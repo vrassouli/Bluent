@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Globalization;
 using Bluent.UI.Components;
 using Bluent.UI.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -77,6 +78,36 @@ public class MessageBarRenderSemanticsTests
         });
     }
 
+    [Test]
+    public async Task DismissButtonUsesPersianLocalizedNameWhenNoOverrideIsProvided()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        var originalUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            var persianCulture = CultureInfo.GetCultureInfo("fa-IR");
+            CultureInfo.CurrentCulture = persianCulture;
+            CultureInfo.CurrentUICulture = persianCulture;
+
+            var markup = await RenderMessageBarAsync(new Dictionary<string, object?>
+            {
+                [nameof(MessageBar.Dismissable)] = true,
+                [nameof(MessageBar.ChildContent)] = Content("پیام آزمایشی")
+            });
+
+            var decoded = System.Net.WebUtility.HtmlDecode(markup);
+            Assert.Multiple(() =>
+            {
+                Assert.That(decoded, Does.Contain("aria-label=\"بستن پیام\""));
+                Assert.That(decoded, Does.Contain("title=\"بستن پیام\""));
+            });
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+            CultureInfo.CurrentUICulture = originalUiCulture;
+        }
+    }
     [Test]
     public async Task DismissedParameterCanBeUpdatedInBothDirectionsAndLocalDismissalSurvivesUnchangedParentValue()
     {

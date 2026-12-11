@@ -15,7 +15,7 @@
 - Existing page 0:1, “00 · Foundation research (#417)”, used because the Starter plan limits pages to three.
 - Component Set 348:426; 20 Intent × Theme × Layout variants.
 - Boards: 348:192 (anatomy/API), 348:290 (variants/responsive), 348:358 (accessibility/behavior).
-- Saved version: 2431735592738469509.
+- Saved version: 2431754807370820978.
 - The initial component grid and anatomy board were visually inspected. This is a technical proposal, not independent human design approval or pixel-diff certification.
 
 ## Local validation
@@ -24,11 +24,12 @@
 | --- | --- |
 | npm ci --prefix src/Bluent.UI --no-audit --no-fund | Completed |
 | npm run build:scss --prefix src/Bluent.UI | Passed; upstream Sass/Bootstrap deprecation warnings only |
-| dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MessageBarRenderSemanticsTests | **9/9 passed** |
+| dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~MessageBarRenderSemanticsTests | **10/10 passed** |
 | dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror | **0 warnings / 0 errors** |
 | dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror | **0 warnings / 0 errors** |
-| dotnet test Bluent.sln --configuration Release --no-build --no-restore | **553/553 passed, 0 failed, 0 skipped** |
-| dotnet pack src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror | Passed; Bluent.UI.1.0.0.nupkg inspected (54 entries, README, assembly, static web assets; bundled CSS contains bui-message-bar). Not published. |
+| dotnet test Bluent.sln --configuration Release --no-build --no-restore | **554/554 passed, 0 failed, 0 skipped** |
+| dotnet pack src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror | Passed; Bluent.UI.1.0.0.nupkg inspected (54 entries, README, assembly, static web assets, and fa-IR/Bluent.UI.resources.dll; bundled CSS contains bui-message-bar). Not published. |
+| python scripts/quality/test_v3_compiled_contract.py -v | **20/20 passed**; the reviewed snapshot adds only MessageBar.DismissButtonLabel (825 → 826 declared component properties). |
 | dotnet restore Bluent.sln; dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | **0 warnings / 0 errors**. Restore refreshed stale local assets to the existing Bluent.UI.Demo.SSR project reference 10.0.16; no source dependency change or NU1903 suppression was required. |
 
 ## InteractiveServer browser evidence
@@ -71,3 +72,11 @@ HtmlRenderer is not browser, keyboard, layout, native OS contrast or spoken scre
 - Exact-head GitHub Actions workflows and PR review/acceptance.
 
 Never mark the issue Review/Done or claim 100% coverage until the remaining evidence and required PR review/merge gates are complete.
+
+
+## 2026-12-11 CLR baseline and localization follow-up
+
+- Focused MessageBar renderer tests now pass **10/10**, including the Persian fa-IR localized dismiss-name fallback, the English default and caller override.
+- The compiled Release metadata candidate was structurally compared with the canonical CLR snapshot before update. Exactly one delta: MessageBar adds the optional Blazor Parameter DismissButtonLabel (String, getter/setter); all other 139 component entries, all eight shared base contracts, types, methods, constructors and events remain unchanged. The declared property total is now **826** (previously 825); methods remain 201.
+- The canonical snapshot now pins this exact additive delta. The compiled CLR regression suite passes **20/20** and the compiled inventory checker reports **140 types / 826 properties / 23 inherited-base properties**.
+- Embedded resources: English “Dismiss message”; Persian “بستن پیام”. DismissButtonLabel is now a nullable optional override rather than a required consumer localization value.
