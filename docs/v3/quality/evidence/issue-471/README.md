@@ -43,7 +43,7 @@ Verified in the dedicated Chrome browser:
 - OnDismiss invokes the parent callback, which changes the parent Dismissed value and removes the message; the parent confirmation appears.
 - At viewport **390 × 844**, the page's visible elements stayed within the viewport bounds (zero horizontal overflow offenders); multiline Warning and Danger messages wrapped.
 
-The ordinary WebAssembly demo expects deployment base path /Bluent/; opening it at the root path in the local test host produces unrelated _framework/service-worker path failures. That failed root-path attempt is not treated as component evidence. Edge-specific browser execution, a full keyboard/focus-restoration matrix and browser forced-colors review remain pending.
+The ordinary WebAssembly demo expects deployment base path /Bluent/; opening it at the root path in the local test host produces unrelated _framework/service-worker path failures. That failed root-path attempt is not treated as component evidence. Edge-specific browser execution and focus parity, plus browser forced-colors review, remain pending.
 
 Browser diagnostics after reload contained one 404 for an unidentified host resource; no blanket “zero console errors” claim is made. The SSR probe is a temporary QA route, not a consumer navigation item.
 
@@ -62,9 +62,9 @@ HtmlRenderer is not browser, keyboard, layout, native OS contrast or spoken scre
 
 ## Remaining acceptance evidence
 
-- Edge-specific browser execution and cross-browser parity.
+- Edge-specific keyboard/focus parity and cross-browser parity remain pending.
 - RTL browser verification: Chrome InteractiveServer with inherited dir=rtl at 320 × 780; all status/alert regions retained correct roles and visible content stayed within the viewport (zero horizontal overflow offenders).
-- Keyboard Tab/Shift+Tab and post-dismiss focus verification using a real browser focus assertion.
+- Chrome InteractiveServer keyboard verification at 1440 × 1200: Tab moved focus in order Show message → Hide message → Dismiss; each focused button showed a visible focus ring. Enter activated Dismiss and the parent OnDismiss callback removed the message. Immediately after removal, the browser cleared the visible focus indicator rather than restoring focus to a nearby control; the next Tab moved to the next logical control (Reset override example). No custom focus-stealing code is added. Edge keyboard parity remains pending.
 - Light/Dark and browser forced-colors review.
 - Native Windows Contrast Themes, if available.
 - Spoken Narrator/NVDA/VoiceOver evidence, if available.
@@ -80,3 +80,12 @@ Never mark the issue Review/Done or claim 100% coverage until the remaining evid
 - The compiled Release metadata candidate was structurally compared with the canonical CLR snapshot before update. Exactly one delta: MessageBar adds the optional Blazor Parameter DismissButtonLabel (String, getter/setter); all other 139 component entries, all eight shared base contracts, types, methods, constructors and events remain unchanged. The declared property total is now **826** (previously 825); methods remain 201.
 - The canonical snapshot now pins this exact additive delta. The compiled CLR regression suite passes **20/20** and the compiled inventory checker reports **140 types / 826 properties / 23 inherited-base properties**.
 - Embedded resources: English “Dismiss message”; Persian “بستن پیام”. DismissButtonLabel is now a nullable optional override rather than a required consumer localization value.
+
+
+## 2026-12-11 Chrome keyboard/focus verification and hosted CI review
+
+- A temporary local-only InteractiveServer QA route rendered the actual shared MessageBars showcase. The route was removed after testing and is not part of the task branch.
+- At 1440 × 1200, Chrome Tab order was Show message → Hide message → dismiss button (OnDismiss example); a visible focus ring appeared on each focused button.
+- Enter activated the dismiss button; the parent OnDismiss callback removed the message and displayed its confirmation. Immediately after removing the active button, Chrome exposed no visible focus ring on the next element. Pressing Tab moved focus to the next logical button, Reset override example. The component does not add programmatic focus management or move focus automatically.
+- This confirms native keyboard activation and sequential focus progression in Chrome/InteractiveServer. It does not certify screen-reader speech, Edge focus parity, native Windows contrast, or focus restoration by an application-specific parent.
+- Hosted PR #622 on head 5b6b2efe: Release build/tests/five-package validation passed; token contract, compiled CLR export baseline, public census, docs/skills, component lab, Dialog after rerun, Popover after rerun, DropdownSelect and most browser-family cells passed. At the latest exact-head check, Label Info/Chrome/en-US passed after retry. Edge/WASM retained 51/51 passing assertions but failed only during PowerShell browser-cleanup (ETIMEDOUT). SelectField/Chrome/Server de-DE and fa-IR timed out waiting for a SelectField browser condition; these belong to the separate #437 component scope. The WebKit/macOS InteractiveServer D2-D5 job was canceled before executing steps, including on its retry. These are not MessageBar functional assertions, but remain PR-level CI gates and are not waived.

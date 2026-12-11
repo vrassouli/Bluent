@@ -57,7 +57,7 @@ Existing Toast intent icon components were reused for Information, Success, Warn
 - Intent icon is aria-hidden="true".
 - Dismiss uses a named native Button. Bluent supplies English and Persian default accessible names; consumers may override them through nullable DismissButtonLabel.
 - Tab/Shift+Tab follow document order; Enter/Space activate native buttons. There is no custom arrow-key model, focus trap or portal.
-- Dismissal must not programmatically steal focus. Browser focus after removing the active control needs real-browser verification.
+- Chrome InteractiveServer browser check at 1440 × 1200: Tab traversed Show → Hide → Dismiss with visible focus rings; Enter dismissed the parent-owned message. Removing the active dismiss button cleared the immediate visible focus indicator; the next Tab moved to the next logical control (Reset override example). No programmatic focus management is introduced. Edge keyboard parity remains pending.
 - Responsive layout uses logical properties, permits text/action wrapping, and reflows the nominal single-line form at narrow widths.
 - Forced-colors uses system Canvas/CanvasText colors and retains a visible border/focus affordance. Native Windows Contrast Themes verification remains pending.
 

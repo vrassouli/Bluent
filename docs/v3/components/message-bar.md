@@ -104,7 +104,7 @@ Follow the canonical [getting started](../README.md) pages for application regis
 
 ## Known limitations and verification boundaries
 
-- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence, accessible naming and the Persian fa-IR fallback; they do not prove browser focus behavior, spoken screen-reader output or visual parity.
+- Focused HtmlRenderer tests prove rendered roles, DOM ownership boundaries, dismissal parameter transitions, callback precedence, accessible naming and the Persian fa-IR fallback. A separate Chrome InteractiveServer check verified native Tab/Enter activation and sequential progression after dismissal; it does not prove spoken screen-reader output, Edge parity or native OS contrast.
 - The Figma artwork is an editable v3 proposal. Its neutral glyph is currently a design placeholder; source uses FluentIcons.Alert. It is not marked as independent human designer approval or pixel-diff certified.
 - Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance and cross-render-mode browser verification must be recorded separately when run.
 - The initial full-solution build used stale restore assets and reported an NU1903 advisory against 10.0.7. Running dotnet restore Bluent.sln refreshed assets to the existing SSR project reference 10.0.16; the subsequent full Release build passed with 0 warnings and 0 errors. No dependency source change or warning suppression was needed.
