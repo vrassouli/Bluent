@@ -162,21 +162,23 @@ class PopoverBundleGateTests(unittest.TestCase):
         with self.assertRaisesRegex(BundleContractError,"Escape/focus"):
             check_implementation_typescript(authored.replace("this.restoreFocus(settings)","this.skipFocusRestore(settings)"))
 
-    def test_stale_async_focus_generation_guard_is_required(self):
+    def test_async_focus_restore_repairs_blazor_focus_moves_but_respects_user_input(self):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
-        mutations = (
-            ("private _focusRestoreGeneration = 0;", "private _focusRestoreGeneration = 1;"),
-            ("this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);",
-             "this._restoreFocusAfterHide.set(settings.triggerId, -1);"),
-            ("const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration;",
-             "const restoreFocus = true;"),
-            ("this._focusRestoreGeneration !== restoreFocusGeneration",
-             "this._focusRestoreGeneration === restoreFocusGeneration"),
-        )
-        for before, after in mutations:
-            with self.subTest(before=before):
-                with self.assertRaisesRegex(BundleContractError, "Escape/focus"):
-                    check_implementation_typescript(authored.replace(before, after, 1))
+        self.assertIn("this.beginFocusRestoreIntent(settings, focusRestoreGeneration)", authored)
+        self.assertIn("intent.userInteracted = true", authored)
+        self.assertIn("!focusRestoreIntent.userInteracted", authored)
+        self.assertIn("this._focusRestoreGeneration !== restoreFocusGeneration", authored)
+        self.assertIn("this.clearFocusRestoreIntent(focusRestoreIntent)", authored)
+        for event in ("pointerdown", "keydown", "click"):
+            self.assertIn(f"window.addEventListener('{event}', recordUserIntent, true)", authored)
+            self.assertIn(f"window.removeEventListener('{event}', recordUserIntent, true)", authored)
+
+    def test_async_focus_restore_contract_rejects_missing_user_intent_guard(self):
+        authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace("!focusRestoreIntent.userInteracted", "true"))
+        with self.assertRaisesRegex(BundleContractError, "popover Escape/focus"):
+            check_implementation_typescript(authored.replace("this._focusRestoreGeneration !== restoreFocusGeneration", "false"))
 
     def test_no_motion_transition_completion_cannot_be_dropped(self):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")

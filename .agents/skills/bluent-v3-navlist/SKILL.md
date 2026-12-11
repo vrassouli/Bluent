@@ -1,6 +1,6 @@
 # Bluent v3 NavList — Issue #466 task Skill
 
-> **In progress · unreleased.** Use only for `v3/issue-466-navlist` targeting `bluent-v3`. The existing 2.x NavList reference remains authoritative for released consumers.
+> **Implementation and delegated design review complete · hosted exact-head CI / PR acceptance pending · unreleased.** Use only for `v3/issue-466-navlist` targeting `bluent-v3`. The existing 2.x NavList reference remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -9,7 +9,7 @@
 - Design/API contract: `docs/v3/design/NAVLIST-DESIGN-AND-API-CONTRACT.md`
 - API and assets: `docs/v3/design/NAVLIST-API-ASSET-INVENTORY.md`
 - Evidence: `docs/v3/quality/evidence/issue-466/README.md`
-- Owned Penpot: **Bluent v3 Design System**, page `68e15949-3fec-800f-8009-135751a6a635`; three boards are AI REVIEWED · PENDING SIGN-OFF; no maintainer/human design approval is claimed.
+- Approved Figma fallback: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `00 · Foundation research (#417)` (`0:1`); [Anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-3) (`298:3`), [States/themes/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-45) (`298:45`), [Keyboard/a11y/ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-89) (`298:89`). All are marked `DELEGATED DESIGN ACCEPTED`; this is delegated AI review, not independent human sign-off or pixel-diff certification.
 - Source: `src/Bluent.UI/Components/NavListComponent/`
 - JS helper: `src/Bluent.UI.Scripts/src/NavList/NavListKeyboard.ts`
 - Demo: `/components/nav-lists`
@@ -53,3 +53,12 @@ Treat HtmlRenderer, Release build, real browser, visual/RTL, native OS contrast 
 ## Release boundary
 
 Keep work on `v3/issue-466-navlist`, PR base `bluent-v3` only. Do not merge to `Dev`/`main`, publish stable NuGet packages, alter 2.x assets or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done. Review needs a reviewable PR, exact-head local/hosted evidence, real design references/parity, demo/docs/Skill/migration; Done requires acceptance and merge into `bluent-v3`.
+
+## 2026-12-11 completion checkpoint
+
+- NavList design/API parity has been accepted under the maintainer-delegated task review. The Figma fallback boards are linked above; `NavItem.Icon` is source-verified as `IconDefinition?`.
+- Local Release solution build: 0 warnings / 0 errors. `RegexSampleGeneratorTest`: 544/544. Docs, Skills, Markdown links, interaction source, Popover foundation and Popover JS bundle contracts pass.
+- Shared Popover async focus restoration now ties delayed repair to the exact trigger/generation, repairs render-only focus moves after InteractiveServer acknowledgements, and yields to trusted user pointer/keyboard/click input. Regression tests cover the user-intent and generation guards.
+- Real Chrome Popover runtime: WebAssembly 124/124 and production InteractiveServer 93/93. NavList browser checks remain 19/19, headed native macOS keyboard 13 trusted key events, plus Drawer lifecycle/route auto-close/zero-motion checks. Evidence is under `docs/v3/quality/evidence/issue-466/`.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver have not been tested; browser forced-colors emulation and Chromium AX snapshots are not substitutes. No blanket WCAG certification is claimed.
+- Exact-head GitHub Actions must be green after the final pushed merge-base/evidence commit. Project #5 must remain In progress until PR #619 is reviewable and moves to Review; Done only after it merges into `bluent-v3`. No Dev/main/2.x, package publication, release or deployment.

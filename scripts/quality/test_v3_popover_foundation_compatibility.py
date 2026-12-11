@@ -133,7 +133,15 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertGreaterEqual(self.ts.count("this._restoreFocusAfterHide.clear();"), 2)
         self.assertIn("const focusRestoreGeneration = ++this._focusRestoreGeneration;", self.ts)
         self.assertIn("this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);", self.ts)
-        self.assertIn("const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration;", self.ts)
+        self.assertIn("const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration &&", self.ts)
+        self.assertIn("focusRestoreIntent?.triggerId === settings.triggerId", self.ts)
+        self.assertIn("focusRestoreIntent.generation === restoreFocusGeneration", self.ts)
+        self.assertIn("this.beginFocusRestoreIntent(settings, focusRestoreGeneration);", self.ts)
+        self.assertIn("!focusRestoreIntent.userInteracted && needsFocusRestore", self.ts)
+        self.assertIn("active !== this.getTrigger(settings)", self.ts)
+        self.assertIn("this._focusRestoreGeneration !== restoreFocusGeneration", self.ts)
+        self.assertIn("window.addEventListener('pointerdown', recordUserIntent, true)", self.ts)
+        self.assertIn("window.removeEventListener('pointerdown', recordUserIntent, true)", self.ts)
         self.assertIn(
             "if (this._disposed || this._openSurfaces.length > 0 ||\n                        this._focusRestoreGeneration !== restoreFocusGeneration)",
             self.ts,

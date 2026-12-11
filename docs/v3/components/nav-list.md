@@ -16,17 +16,17 @@
 | Interop | `src/Bluent.UI/Interops/NavListKeyboardInterop.cs` |
 | Showcase | `/components/nav-lists` · `src/Bluent.UI.Demo.Pages/Pages/Components/NavLists.razor` |
 | Focused renderer tests | `tests/RegexSampleGeneratorTest/NavListRenderSemanticsTests.cs` |
-| Design maturity | Three editable Penpot engineering boards; **AI REVIEWED · PENDING SIGN-OFF** |
+| Design maturity | Three editable Figma fallback boards; **DELEGATED DESIGN ACCEPTED** (not independent human sign-off or pixel-diff certification) |
 
 ## Design provenance
 
-Owned Penpot file: **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`). The #466 page is `68e15949-3fec-800f-8009-135751a6a635` and contains:
+The approved design fallback is the existing [Bluent v3 Design System Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `00 · Foundation research (#417)` (`0:1`). Penpot was not available during this task session; repository policy explicitly permits this Figma working file as fallback. Three editable boards document the component:
 
-- Anatomy, public API and disclosure model: `68e15949-3fec-800f-8009-1357a94cdfa0`.
-- Visual states, themes, compact and responsive behavior: `68e15949-3fec-800f-8009-1357ab568e84`.
-- Keyboard, accessibility, RTL and Drawer ownership: `68e15949-3fec-800f-8009-1357ae70a508`.
+- [Anatomy, public API and disclosure model](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-3) (`298:3`).
+- [Visual states, themes and responsive behavior](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-45) (`298:45`).
+- [Keyboard, accessibility, RTL and Drawer ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-89) (`298:89`).
 
-The boards are editable engineering proposals and are labelled AI REVIEWED · PENDING SIGN-OFF. No human designer approval, independent third-party sign-off, pixel-diff certification or final design acceptance is claimed at this checkpoint.
+All three boards are marked **DELEGATED DESIGN ACCEPTED** after source/API/interaction parity review. This is the maintainer-delegated task decision, not an independent human designer signature, third-party sign-off or pixel-diff certification.
 
 ## Source-backed public API
 
@@ -60,7 +60,7 @@ The detailed design and accessibility decisions, including known limitations, ar
 
 The `/components/nav-lists` page currently demonstrates route links, a nested group, an expandable group with its own destination, disabled navigation, sibling `Options` actions, Compact presentation, RTL inheritance and a named modal Drawer containing NavList. The Drawer showcase demonstrates its own modal focus/dismissal ownership and contrasts `AutoCloseDrawer=false` with the default close-on-route behavior. This is an issue-scoped showcase; it is not evidence that the broader #421 library-wide demo/coverage program is complete.
 
-## Verification checkpoint
+## Verification checkpoint — 2026-12-11
 
 | Evidence type | Result | Boundary |
 |---|---|---|
@@ -71,8 +71,11 @@ The `/components/nav-lists` page currently demonstrates route links, a nested gr
 | JS bundle | Passed | ESM and global bundles built; package assets synchronized. |
 | Real browser | **19/19 Chrome/WASM assertions passed** | Local CDP verifies disclosure Enter/Space/Escape, nested focus return, native focusable DOM order, RTL, named modal Drawer, initial focus, AutoCloseDrawer false/true transition and 320px/390px overflow. Headed Chrome verifies the normal 250ms fade-out/animationend and focus return for NavItem auto-close (`chrome-wasm-drawer-autoclose-headed.json`) and Drawer-owned Escape dismissal (`chrome-wasm-drawer-escape-headed.json`); zero-motion fallback is verified in `chrome-wasm-drawer-zero-motion.json`. A separate headed run verifies live macOS system Tab, Enter, Space and Escape input (13 trusted key events). Not hosted CI, native OS contrast or spoken AT. |
 | Native keyboard input | **13/13 trusted key events** | Headed Chrome received macOS system Tab/Enter/Space/Escape input; 7 successive Tab destinations matched the DOM order, Enter/Space toggled disclosure controls, and nested Escape restored focus at each level. See `chrome-wasm-native-keyboard-headed.json`. |
-| Native OS contrast / spoken AT | **Not run** | No Windows High Contrast, Narrator, NVDA or VoiceOver acceptance is claimed; Chrome emulation and macOS keyboard input do not replace those checks. |\n| Theme / forced-colors | Chrome emulation for dark, forced-colors and reduced-motion together; 2px focus ring resolves to system `Highlight`, dark foreground resolves to `#d6d6d6`, 5 named navigation landmarks in AX tree. | Native Windows High Contrast and spoken AT remain separate acceptance gates. |
-| Hosted exact-head CI | **Pending recheck on current pushed head** | Exact-head matrix is running on the current PR head; local validation is not a substitute. |
+| Native OS contrast / spoken AT | **Not run** | No Windows High Contrast, Narrator, NVDA or VoiceOver acceptance is claimed; Chrome emulation and macOS keyboard input do not replace those checks. |
+| Theme / forced-colors | Chrome emulation for dark, forced-colors and reduced-motion together; 2px focus ring resolves to system `Highlight`, dark foreground resolves to `#d6d6d6`, 5 named navigation landmarks in AX tree. | Native Windows High Contrast and spoken AT remain separate acceptance gates. |
+| Full local Release suite | **544/544 passed** | `RegexSampleGeneratorTest` on the merged NavList + current `bluent-v3` base tree. |
+| Popover regression / source contracts | **WASM 124/124; production InteractiveServer 93/93; source 36/36; foundation 8/8; bundle 34/34** | Local Chrome runtime and source/foundation contract evidence. |
+| Hosted exact-head CI | **Pending after final push** | Exact-head matrix must pass on the final pushed task head; predecessor-SHA runs are historical only. |
 
 Retained issue-specific evidence and subsequent updates belong in [the #466 evidence log](../quality/evidence/issue-466/README.md).
 

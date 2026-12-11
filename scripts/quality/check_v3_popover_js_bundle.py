@@ -1,4 +1,4 @@
-﻿"""#420 production bundle/source sync gate.
+"""#420 production bundle/source sync gate.
 
 Assures both ESM and window global generated assets shipped by the library
 correspond to checked-in generated scripts, and newly added popover Escape
@@ -89,15 +89,16 @@ def check_implementation_typescript(src:str)->None:
               "this._closingSurfaces.delete(settings.triggerId)",
               "this._openSurfaces.push(settings);\n        this.setDisclosureExpanded(settings, true)",
               "surface.contains(active)",
-              "private readonly _restoreFocusAfterHide = new Map<string, number>();",
-              "private _focusRestoreGeneration = 0;",
-              "this._focusRestoreGeneration++;",
-              "const focusRestoreGeneration = ++this._focusRestoreGeneration;",
-              "this._restoreFocusAfterHide.clear();",
-              "this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);",
-              "this._restoreFocusAfterHide.get(settings.triggerId)",
-              "const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration;",
-              "if (this._disposed || this._openSurfaces.length > 0 ||",
+              "this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration)",
+              "private _focusRestoreIntent:",
+              "this.beginFocusRestoreIntent(settings, focusRestoreGeneration)",
+              "window.addEventListener('pointerdown', recordUserIntent, true)",
+              "window.addEventListener('keydown', recordUserIntent, true)",
+              "window.addEventListener('click', recordUserIntent, true)",
+              "window.removeEventListener('pointerdown', recordUserIntent, true)",
+              "window.removeEventListener('keydown', recordUserIntent, true)",
+              "window.removeEventListener('click', recordUserIntent, true)",
+              "!focusRestoreIntent.userInteracted",
               "this._focusRestoreGeneration !== restoreFocusGeneration",
               "this._restoreFocusAfterHide.delete(settings.triggerId)",
               "void hideTask.then(() =>",

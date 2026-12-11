@@ -1,4 +1,4 @@
-﻿import { flip, shift, offset, arrow, size, computePosition, autoUpdate, type Middleware } from '@floating-ui/dom';
+import { flip, shift, offset, arrow, size, computePosition, autoUpdate, type Middleware } from '@floating-ui/dom';
 import { PopoverSettings } from './PopoverSettings';
 export class Popover {
     private _dotNetRef: any;
@@ -215,6 +215,12 @@ export class Popover {
     // focus back to an older trigger.
     private readonly _restoreFocusAfterHide = new Map<string, number>();
     private _focusRestoreGeneration = 0;
+    private _focusRestoreIntent: {
+        triggerId: string;
+        generation: number;
+        userInteracted: boolean;
+        cleanup: () => void;
+    } | null = null;
     private _disposed = false;
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
         if (event.isComposing) {
@@ -492,6 +498,8 @@ export class Popover {
             this.unbindDocumentMenuListeners();
         this.cancelPendingHide(triggerId);
         this._restoreFocusAfterHide.delete(triggerId);
+        if (this._focusRestoreIntent?.triggerId === triggerId)
+            this.clearFocusRestoreIntent(this._focusRestoreIntent);
         this._closingSurfaces.delete(triggerId);
         this.unbindTooltipSurface(triggerId);
         this.updateTooltipDescription(triggerId, false);
@@ -529,6 +537,7 @@ export class Popover {
         this.unbindDocumentMenuListeners();
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
         this._restoreFocusAfterHide.clear();
+        this.clearFocusRestoreIntent();
         this._openSurfaces.length = 0;
         this._closingSurfaces.clear();
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
@@ -543,6 +552,44 @@ export class Popover {
         geometryIds.forEach(id => this.cleanupGeometry(id, true));
     }
 
+    private clearFocusRestoreIntent(intent = this._focusRestoreIntent): void {
+        if (!intent)
+            return;
+        intent.cleanup();
+        if (this._focusRestoreIntent === intent)
+            this._focusRestoreIntent = null;
+    }
+
+    private beginFocusRestoreIntent(settings: PopoverSettings, generation: number): void {
+        this.clearFocusRestoreIntent();
+        const intent = {
+            triggerId: settings.triggerId,
+            generation,
+            userInteracted: false,
+            cleanup: (): void => { }
+        };
+        const recordUserIntent = (event: Event): void => {
+            // Only trusted input should cancel the repair. Programmatic events
+            // and Blazor render focus changes must not be mistaken for a user
+            // choosing to move focus elsewhere.
+            if (!event.isTrusted)
+                return;
+            intent.userInteracted = true;
+            intent.cleanup();
+        };
+        intent.cleanup = (): void => {
+            window.removeEventListener('pointerdown', recordUserIntent, true);
+            window.removeEventListener('keydown', recordUserIntent, true);
+            window.removeEventListener('click', recordUserIntent, true);
+        };
+        // Window capture has already passed when the document Escape handler
+        // creates this intent, so the dismissal key itself cannot cancel it.
+        window.addEventListener('pointerdown', recordUserIntent, true);
+        window.addEventListener('keydown', recordUserIntent, true);
+        window.addEventListener('click', recordUserIntent, true);
+        this._focusRestoreIntent = intent;
+    }
+
     public async showSurface(settings: PopoverSettings) {
         if (this._disposed)
             return;
@@ -550,6 +597,7 @@ export class Popover {
         // Any subsequent open supersedes a pending focus restoration from a
         // previous surface, even if this surface also closes before that
         // previous InteractiveServer acknowledgement completes.
+        this.clearFocusRestoreIntent();
         this._focusRestoreGeneration++;
         this._restoreFocusAfterHide.clear();
         this._closingSurfaces.delete(settings.triggerId);
@@ -1220,6 +1268,7 @@ export class Popover {
         // A newer close request supersedes every older asynchronous repair.
         // When this dismissal owns focus restoration, its generation is
         // captured below and revalidated after the Blazor hide acknowledgement.
+        this.clearFocusRestoreIntent();
         const focusRestoreGeneration = ++this._focusRestoreGeneration;
         this._restoreFocusAfterHide.clear();
         if (settings.isTooltip) this.cancelTooltipHide(settings.triggerId);
@@ -1243,11 +1292,13 @@ export class Popover {
         if (restoreFocus) {
             this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);
             this.restoreFocus(settings);
+            this.beginFocusRestoreIntent(settings, focusRestoreGeneration);
         }
 
         if (!surface) {
             this._closingSurfaces.delete(settings.triggerId);
             this._restoreFocusAfterHide.delete(settings.triggerId);
+            this.clearFocusRestoreIntent();
             if (settings.isTooltip) {
                 this.updateTooltipDescription(settings.triggerId, false);
                 this.unbindTooltipSurface(settings.triggerId);
@@ -1296,7 +1347,10 @@ export class Popover {
 
         const restoreFocusGeneration = this._restoreFocusAfterHide.get(settings.triggerId);
         this._restoreFocusAfterHide.delete(settings.triggerId);
-        const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration;
+        const focusRestoreIntent = this._focusRestoreIntent;
+        const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration &&
+            focusRestoreIntent?.triggerId === settings.triggerId &&
+            focusRestoreIntent.generation === restoreFocusGeneration;
         // Escape restores focus immediately when hide is requested. Its later
         // transition completion may run after the user has opened another
         // surface; in that case the newer surface now owns focus and the stale
@@ -1305,33 +1359,38 @@ export class Popover {
             this.restoreFocus(settings);
 
         const hideTask = this._dotNetRef.invokeMethodAsync('HideSurface', settings);
-        if (restoreFocus) {
+        if (restoreFocus && focusRestoreIntent) {
             // InteractiveServer can complete a render after the portal is
-            // hidden. Re-check after that callback, but only repair focus if
-            // this dismissal still owns the latest focus-restoration generation.
+            // hidden and move focus to a neighboring trigger when the original
+            // trigger node is reconciled. Repair that programmatic move, but
+            // never override a subsequent trusted pointer/keyboard/click action.
             void hideTask.then(() => {
                 window.setTimeout(() => {
                     // A newer surface may already have opened AND closed by
                     // this point. An empty stack alone is not enough: only the
                     // exact latest dismissal may perform the delayed repair.
                     if (this._disposed || this._openSurfaces.length > 0 ||
-                        this._focusRestoreGeneration !== restoreFocusGeneration)
+                        this._focusRestoreGeneration !== restoreFocusGeneration) {
+                        this.clearFocusRestoreIntent(focusRestoreIntent);
                         return;
+                    }
 
-                    // InteractiveServer may finish its dismissal render after the
-                    // JS-invokable acknowledgement. Reconcile disclosure against
-                    // the latest trigger node after that render; otherwise a stale
-                    // aria-expanded=true can survive on a server-rendered trigger.
+                    // Reconcile disclosure against the latest trigger node after
+                    // the server render, then restore focus only if the user has
+                    // not deliberately moved it elsewhere in the meantime.
                     this.setDisclosureExpanded(settings, false);
-
                     const active = document.activeElement as HTMLElement | null;
-                    if (!active || !active.isConnected || active === document.body ||
-                        active === document.documentElement || (!!surface && surface.contains(active)))
+                    const needsFocusRestore = !active || !active.isConnected ||
+                        active === document.body || active === document.documentElement ||
+                        (!!surface && surface.contains(active)) || active !== this.getTrigger(settings);
+                    if (!focusRestoreIntent.userInteracted && needsFocusRestore)
                         this.restoreFocus(settings);
+                    this.clearFocusRestoreIntent(focusRestoreIntent);
                 }, 0);
             }).catch(() => {
                 // The immediate restoration above remains valid when a Server
                 // circuit disconnects before its hide acknowledgement arrives.
+                this.clearFocusRestoreIntent(focusRestoreIntent);
             });
         }
 

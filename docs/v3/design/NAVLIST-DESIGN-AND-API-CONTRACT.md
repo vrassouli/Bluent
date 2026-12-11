@@ -1,6 +1,6 @@
 # NavList — Fluent 2 design and API contract (#466)
 
-> **Engineering decision record · AI REVIEWED · PENDING SIGN-OFF.** The visual and interaction proposal is editable in the owned Bluent v3 Penpot file. The three boards have passed this implementation review, but maintainer/human design approval and pixel-diff sign-off are not claimed.
+> **Engineering decision record · DELEGATED DESIGN ACCEPTED.** The visual and interaction proposal is editable in the approved Bluent v3 Figma working file. All three boards were reviewed against the implementation and accepted under the maintainer-delegated design review for this task. This is not an independent human designer signature or pixel-diff certification.
 
 ## 1. Ownership and references
 
@@ -14,7 +14,7 @@
 - Shared lifecycle owners: `BluentUiComponentBase`, `NavigationManager` and `Drawer`
 - Fluent reference: https://fluent2.microsoft.design/components/web/react/core/nav/usage/
 - WAI-ARIA reference: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
-- Owned Penpot file: `b64f6665-c9ab-80b5-8008-c4ac99d9d000`; #466 page `68e15949-3fec-800f-8009-135751a6a635`; boards `68e15949-3fec-800f-8009-1357a94cdfa0`, `68e15949-3fec-800f-8009-1357ab568e84`, `68e15949-3fec-800f-8009-1357ae70a508`.
+- **Approved Figma fallback working file:** [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page `00 · Foundation research (#417)` (`0:1`). Editable NavList boards: [Anatomy / API / semantics](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-3) (`298:3`), [States / themes / responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-45) (`298:45`), [Keyboard / accessibility / ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=298-89) (`298:89`). Penpot was unavailable for this session; the repository workflow explicitly permits the existing Bluent v3 Figma working file as fallback. All three boards are marked `DELEGATED DESIGN ACCEPTED`.
 
 ## 2. Source/API boundary
 
@@ -57,14 +57,14 @@ Use a restrained navigation treatment: neutral surface at rest, subtle hover/pre
 - No roving tabindex, typeahead, `role=menu`, or orientation API is introduced.
 - No new NavList-owned focus trap, portal, or global key listener is introduced.
 - Native OS High Contrast and spoken Narrator/NVDA/VoiceOver acceptance are separate gates; browser forced-colors emulation cannot stand in for native OS validation.
-- The three editable design boards are labelled AI REVIEWED · PENDING SIGN-OFF; no human design acceptance or pixel-diff parity is claimed.
+- The three editable Figma boards are marked DELEGATED DESIGN ACCEPTED after source/API/interaction parity review. This delegated task decision is not an independent human designer signature or pixel-diff certification.
 - The broad library-wide #421 coverage program remains separately in progress; this issue adds a NavList-specific showcase and tests, not closure of #421.
 
 ## 8. Review checklist
 
-- [ ] Design review and implementation parity accepted against the three Penpot boards.
+- [x] Delegated design review and implementation parity accepted against the three editable Figma boards; independent human sign-off and pixel-diff certification are not claimed.
 - [x] Direct public parameters inventoried and preserved in the renderer contract test.
 - [x] Root/list/disclosure/route/Options DOM structure covered by focused HtmlRenderer tests.
 - [x] Local Chrome/WASM 19/19 assertions recorded on task branch: Space/Enter disclosure activation, nested Escape focus return, semantic DOM focus order, IDREFs, RTL specimen, named modal Drawer/initial focus, AutoCloseDrawer behavior and 320px/390px viewport checks. Synthetic CDP Tab injection is not treated as physical keyboard evidence. A separate headed Chrome run uses macOS system keyboard input: 13 trusted key events verify seven sequential Tab destinations, Enter/Space disclosure toggles, and nested Escape focus restoration. Headed Chrome also verifies the normal 250ms Drawer animationend, dialog removal, same-document fragment navigation and launcher focus return for NavItem auto-close; Drawer-owned Escape dismissal and the zero-motion fallback are verified separately. Windows contrast/screen-reader acceptance and hosted exact-head CI remain pending.
-- [ ] Native OS contrast and relevant spoken AT evidence evaluated or explicitly left unclaimed.
-- [ ] Release builds, full tests, docs/Skill contracts and exact-head hosted CI passed.
+- [x] Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver evidence explicitly remain unclaimed; Chrome forced-colors emulation and AX-tree evidence are not substitutes.
+- [x] Local Release builds, full tests, docs/Skill/link contracts and exact-head local browser evidence passed. Exact-head hosted CI is the final post-push gate.
