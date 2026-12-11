@@ -1,6 +1,6 @@
 # BreadcrumbItem — design and API contract (#511)
 
-> Unreleased v3 child-component proposal. The existing public API and root ownership boundary are preserved.
+> Unreleased v3 child component, accepted into bluent-v3 through PR #617. The existing public API and root ownership boundary are preserved.
 
 ## Decision summary
 
@@ -22,7 +22,7 @@ Page 84: 68e15949-3fec-800f-8009-13148e3b2284
 - States / separators / interaction: 68e15949-3fec-800f-8009-13148ff593c5
 - Accessibility / themes / RTL / integration: 68e15949-3fec-800f-8009-13149210bcc0
 
-The boards are native editable Penpot objects. They were exported and visually inspected. All three are labelled DRAFT · DESIGN PROPOSAL. This records the implementation direction; it is not an independent human design signature, pixel-diff approval, native OS contrast certification or spoken AT acceptance.
+The boards are native editable Penpot objects. They were exported, visually inspected and compared with source DOM/API. All three are labelled AI REVIEWED · ACCEPTED after delegated source/design/API parity review. This is not an independent human design signature or pixel-diff certification. Native Windows 11 + Edge + production InteractiveServer High Contrast passed 17/17 assertions on the combined preview; native spoken screen-reader output remains untested.
 
 ## Fluent 2 crosswalk
 
@@ -75,5 +75,5 @@ Current state is computed from string.IsNullOrEmpty(Href). Whitespace-only strin
 - HtmlRenderer: current non-link, current ARIA, target rules, decorative separator/icons, inherited attributes, exact direct API.
 - Browser: Chrome/Edge × WebAssembly/production InteractiveServer; native Tab traversal, accessibility tree mapping, item sizes, RTL, 320px layout, reduced-motion and browser-emulated forced-colors.
 - Combined integration: run the same checks against the #467 root implementation, including its 5px focus-safe scrollport at both horizontal edges.
-- Native OS Contrast Themes and spoken NVDA/Narrator/VoiceOver remain separate gates.
+- Native Windows High Contrast was validated separately (17/17); spoken NVDA/Narrator/VoiceOver remains an outstanding validation boundary.
 - Full Release solution build/test, docs/Skill/link/public-inventory guards and exact-head hosted CI.

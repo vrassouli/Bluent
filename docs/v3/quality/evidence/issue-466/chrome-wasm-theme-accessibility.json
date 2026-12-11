@@ -1,18 +1,26 @@
 {
   "browser": "Google Chrome headless via CDP",
   "renderer": "Blazor WebAssembly",
-  "source": "v3/issue-466-navlist; local working tree includes forced-colors specificity fix",
+  "source": {
+    "taskBranch": "v3/issue-466-navlist",
+    "taskHeadBeforeMerge": "a4334cdc838539f512e8f7077c84043b2d9868ba",
+    "baseCommit": "11bb135e5719bb42ef31586e09aa0ab3396d537e",
+    "note": "Verified on the merge worktree after combining Breadcrumb #467 changes; no human/native OS acceptance is inferred."
+  },
   "emulation": {
     "theme": "dark",
     "forcedColors": true,
     "reducedMotion": true,
     "colorScheme": true,
-    "reducedMotionNavTransition": "1e-05s"
+    "reducedMotionNavTransition": "1e-05s",
+    "darkTransitionSettledBeforeSampling": true,
+    "settleDelayMs": 1000
   },
   "darkTheme": {
     "rootTheme": "dark",
     "neutralForeground2": "#d6d6d6",
     "navLinkComputedColorAfterTransition": "rgb(214, 214, 214)",
+    "parentComputedColor": "rgb(214, 214, 214)",
     "expectedDarkForeground": "rgb(214, 214, 214)",
     "matchesExpected": true
   },

@@ -1,11 +1,26 @@
-## 2026-12-10 NavList #466 — implementation checkpoint
+## 2026-12-11 NavList #466 — merged-base validation checkpoint
 
-- GitHub Project #5 Status: **In progress**. Isolated branch `v3/issue-466-navlist` is based on `bluent-v3`; target PR base remains `bluent-v3`.
-- The source API audit preserves the existing direct `NavList` / `NavItem` parameters. v3 renders a native `nav` landmark and semantic lists; route links and disclosure buttons are separate siblings; `aria-expanded`, `aria-controls`, current route and item Options contracts are source-backed.
-- Three editable Penpot boards are on the owned Bluent v3 Design System file, page `68e15949-3fec-800f-8009-135751a6a635` (anatomy/API `68e15949-3fec-800f-8009-1357a94cdfa0`; visual states `68e15949-3fec-800f-8009-1357ab568e84`; keyboard/accessibility/RTL `68e15949-3fec-800f-8009-1357ae70a508`). They remain DRAFT; no final design acceptance is claimed.
-- Implemented native disclosure controls, sibling route/disclosure controls for groups that also have Href, Escape close/focus return, collapse when focus leaves the NavList, root-scoped focus interop/disposal, RTL/forced-colors/reduced-motion styles and `/components/nav-lists` demo.
-- Focused HtmlRenderer semantics/API suite: **8/8** at the current code checkpoint. Release library and Demo.Pages builds had previously passed with warnings-as-errors; Sass and JS bundle builds passed at their respective checkpoints. Exact final-head rebuild and real browser probe are pending. Native OS contrast/spoken AT and hosted CI are not claimed.
-- Canonical docs, API/asset inventory, design contract, task Skill, evidence log, migration M55 and Unreleased changelog entry are added. No v2.x, Dev/main, stable package, release or deployment was changed.
+- GitHub Project #5 remains **In progress**. PR #619 (`v3/issue-466-navlist` → `bluent-v3`) is still Draft pending exact-head hosted CI and maintainer acceptance.
+- Public `NavList` / `NavItem` parameters are unchanged. The component uses named navigation/list semantics, native route anchors and separate disclosure buttons; Escape closes the nearest group and restores focus. JS listener and .NET callback cleanup are explicit.
+- The `/components/nav-lists` showcase now includes a named modal Drawer example proving initial focus and the existing `AutoCloseDrawer` behavior. Drawer remains the sole modal and focus-return owner.
+- Local evidence on the task tree: focused renderer **8/8**, Chrome/WASM interaction **19/19**, Dark + Forced Colors + Reduced Motion Chrome emulation, public inventory/API contracts, NuGet boundary and docs/Skill/theme/Markdown checks all pass. `Bluent.UI`, Demo.Pages, Demo and SSR Release builds pass with **0 warnings / 0 errors**.
+- The CSS forced-colors cascade now retains system `Highlight` for the disclosure focus outline when Dark theme is also active. Chrome emulation is recorded; native Windows Contrast Themes and spoken AT remain untested.
+- Drawer zero-motion fallback removal and launcher focus restoration are verified. The ordinary 250ms animated close branch did not emit an observable `animationend` in headless Chrome and is not claimed as fully verified.
+- Penpot boards remain **AI REVIEWED · PENDING SIGN-OFF**. Exact-head GitHub Actions, human Penpot sign-off, native OS contrast and screen-reader acceptance remain open. No stable 2.x/Dev/main source, package, release or deployment is changed.
+
+## 2026-12-10 Breadcrumb family (#467 + #511) — integrated implementation checkpoint
+
+- Project #5: #511 is **Done** after PR #617 was squash-merged into bluent-v3 as 2335279a427cf53b3d8d1edd6f84873ef159b494 with **63/63 exact-head checks green**. #467 remains **In progress** while the root integration PR #616 is reconciled and validated.
+- Root task branch: v3/issue-467-breadcrumb → bluent-v3. It now includes the accepted #511 child implementation. No Dev/main/stable/2.x source, package, release or deployment changed.
+- Design: Penpot Page 83 (#467) and Page 84 (#511) have three editable boards each. They are marked **AI REVIEWED · ACCEPTED** after delegated source/design/API parity review; this is not an independent human designer signature or pixel-diff certification.
+- Root contract: one named nav containing an ordered list; single-line horizontally scrollable trail; Small/Medium/Large sizes; logical RTL separator; 2px focus-visible ring with a 5px scrollport inset at every edge; system Highlight fallback and reduced-motion support. Public root API remains ChildContent and Size.
+- Child contract: ancestors are native links with Target; current item is non-interactive text inside li[aria-current="page"]; separators are sibling list items hidden from the accessibility tree and redundant icons are decorative. Existing Title/Href/Target/Icon API is preserved.
+- Combined local acceptance: Chrome/Edge × WebAssembly/production InteractiveServer **68/68** browser assertions; focused combined renderer tests **14/14**; Release solution build **0 warnings/0 errors**; full tests **522/522**. Child-only Release suite **515/515**.
+- Native Windows 11 + Edge + production InteractiveServer High Contrast on the combined preview: **17/17** assertions, including the real OS forced-colors: active signal. The previous Windows High Contrast state was restored. Native spoken NVDA/Narrator/VoiceOver output remains untested; no blanket WCAG certification is claimed.
+- Packaged stylesheet generation is reproducible: bundleconfig.json emits wwwroot/bluent.ui.components.min.css from compiled component CSS; the child current-item, corrected separator, RTL and reduced-motion rules are in the consumer asset.
+- Parent PR #616 is being reconciled with merged bluent-v3; exact-head CI and combined validation must pass before #467 is marked Done.
+- Foundation #421 remains open for its broader 66-family coverage ledger; that project-wide ledger is separate from the completed BreadcrumbItem child issue.
+- All work remains isolated to bluent-v3; no Dev/main/stable/2.x changes.
 
 ## 2026-12-10 TabList #465 — current implementation and accessibility acceptance
 
@@ -20,14 +35,6 @@
 
 ## 2026-12-10 BreadcrumbItem #511 — implementation ready for review
 
-- Project #5 Status: **Review**. PR #617 targets bluent-v3. The preceding product-code head 7e0366f completed 63/63 hosted checks. Latest follow-up adds repeatable consumer-facing minified CSS generation and native Windows 11 + Edge + production InteractiveServer High Contrast evidence (17/17); exact-head hosted CI after this follow-up push remains to be verified. Delegated AI technical review is recorded as a COMMENT, not a maintainer approval.
-- Added three editable Penpot Page 84 boards for anatomy/API, states/interaction, and accessibility/themes/RTL. All three are marked AI REVIEWED · ACCEPTED after delegated design/API parity review. Independent human sign-off and pixel-diff certification are not claimed. Page 83 (#467) was also reviewed and its current-page DOM example corrected to match li[aria-current="page"].
-- Preserved the existing Title/Href/Target/Icon API and inherited base members. Current items are non-link text inside li[aria-current="page"]; ancestor destinations remain native anchors; separators and redundant icons are decorative.
-- Combined parent #467 + child #511 validation passed Chrome/Edge × WebAssembly/production InteractiveServer: 68/68. Narrow viewport document overflow is prevented by the parent-owned root scrollport and the long trail remains internally scrollable.
-- Combined renderer tests passed 14/14; the full preview Release solution build had 0 warnings/errors and full tests passed 522/522. On the child-only task branch, full tests passed 515/515.
-- NuGet security remediation aligned ten project references to patched .NET 10.0.16. All 13 solution projects pass vulnerability audit. The quality-gate security floor and its 51 positive/negative tests pass.
-- Chromium AX exposes the current item as a list item with visible static text; no distinct current-page property was exposed in the tested AX response. Native Windows High Contrast was tested on Windows 11 + Edge + production InteractiveServer: 17/17 assertions passed; the previous OS settings were restored. Spoken NVDA/Narrator/VoiceOver output remains untested.
-- #467 owns root nav/list/layout/scroll/focus; #511 owns item output/semantics. No v2.x, Dev or main changes.
 ## 2026-12-09 DropdownList #464 — implementation and delegated review
 
 - Project #5 Status: **Review** (after PR #614 is marked Ready for review). Branch `v3/issue-464-dropdownlist` targets `bluent-v3`; implementation head `bc23ece0e6f791581143fd4965e65a5995b649ea`.
