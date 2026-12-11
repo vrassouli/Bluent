@@ -1,0 +1,83 @@
+# MessageBar — design and API contract (#471)
+
+> **Status:** implementation proposal / technical review pending. This artifact records the current v3 proposal; it is not an independent human design approval or pixel-diff certification.
+
+## Design provenance
+
+- Working file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc).
+- Design tool: Figma fallback. Penpot was not connected to the active workspace, so the repository's approved Figma fallback was used.
+- Existing page: **00 · Foundation research (#417)**, page ID **0:1**. The Figma Starter plan is limited to three pages, so MessageBar artifacts were placed in unused canvas space on the existing foundation page. No page was deleted or repurposed.
+- Saved file version: **2431735592738469509**, “MessageBar v3 proposal · #471”.
+- Component Set: [MessageBar/Surface](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-426), node **348:426**, 20 variants.
+- Anatomy/API board: [MessageBar · Anatomy and API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-192), node **348:192**.
+- Variants/responsive board: [MessageBar · Variants and responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-290), node **348:290**.
+- Accessibility/behavior board: [MessageBar · Accessibility and behavior](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-358), node **348:358**.
+
+The three boards and Component Set are editable Figma objects. The initial board screenshot was inspected; the 20-variant set is arranged in four theme/layout rows with five intent columns. Review was structural and visual at the returned board scale; no pixel-diff or independent human review has been claimed.
+
+## Anatomy
+
+1. Intent icon at inline-start. Decorative; hidden from assistive technology.
+2. Message body. This region alone owns the live-region role.
+3. Optional action fragment. Separate from the announcement region.
+4. Optional dismiss button. Native Bluent Button; accessible name is caller-localizable.
+
+The message fragment may contain a concise heading and supporting text. Actions should use Bluent Button/Link where appropriate and remain outside the message's live region.
+
+## Variant and property model
+
+The Component Set uses **Intent × Theme × Layout = 5 × 2 × 2 = 20** surface variants:
+
+- Intent: Default, Information, Success, Warning, Danger.
+- Theme: Light, Dark.
+- Layout: SingleLine, Multiline.
+
+Dismissible and Has actions are instance properties, not variant axes. Message content is editable as an instance text property in the Figma specimen; the runtime component continues to use its existing RenderFragment composition API.
+
+## Design tokens
+
+The file uses the existing Toast/Fluent variables as source aliases instead of inventing new brand colors. The MessageBar token collections are Starter-plan compatible: one Light and one Dark collection for Primitives, and one Light and one Dark collection for Semantic Tokens. Each collection has one mode.
+
+Semantic mapping:
+- Neutral surface/stroke/foreground: --colorNeutralBackground3, --colorNeutralStroke1, --colorNeutralForeground1, --colorNeutralForeground3.
+- Success: --colorStatusSuccessBackground1, --colorStatusSuccessForeground1, --colorStatusSuccessBorder1.
+- Info: --colorStatusInfoBackground1, --colorStatusInfoForeground1, --colorStatusInfoBorder1.
+- Warning: --colorStatusWarningBackground1, --colorStatusWarningForeground1, --colorStatusWarningBorder1.
+- Danger: --colorStatusDangerBackground1, --colorStatusDangerForeground1, --colorStatusDangerBorder1.
+- Dismiss action and geometry use existing brand link, spacing and medium radius semantics.
+
+Existing Toast intent icon components were reused for Information, Success, Warning and Danger. The Default variant currently has a neutral exclamation placeholder in Figma; the implementation uses the source-owned FluentIcons.Alert glyph. Replace the placeholder if later parity inspection requires the exact source glyph geometry.
+
+## Interaction and accessibility contract
+
+- Warning/Danger use role="alert" for assertive announcements.
+- Default/Information/Success use role="status" for polite announcements.
+- The role belongs to the message body, not the root, Actions or dismiss control. Avoid a redundant aria-live attribute.
+- aria-atomic="true" applies to the message body.
+- Intent icon is aria-hidden="true".
+- Dismiss uses a named native Button, with DismissButtonLabel supplied/localized by the consumer.
+- Tab/Shift+Tab follow document order; Enter/Space activate native buttons. There is no custom arrow-key model, focus trap or portal.
+- Dismissal must not programmatically steal focus. Browser focus after removing the active control needs real-browser verification.
+- Responsive layout uses logical properties, permits text/action wrapping, and reflows the nominal single-line form at narrow widths.
+- Forced-colors uses system Canvas/CanvasText colors and retains a visible border/focus affordance. Native Windows Contrast Themes verification remains pending.
+
+## API compatibility and migration
+
+The current MessageBarType enum and all existing direct parameters are preserved: Type, Dismissed, DismissedChanged, Dismissable, ChildContent, Actions, Multiline, OnDismiss and Icon. The new DismissButtonLabel parameter is additive.
+
+The Dismissed parameter sync fix changes behavior only where external parent state transitions were previously unable to reopen a locally dismissed component. Existing OnDismiss override precedence is preserved: consumers supplying OnDismiss continue to own the resulting visibility transition. No new JS module, service, static asset or explicit disposal requirement is introduced.
+
+Private DOM/classes have been adjusted for the v3 grid and semantic regions. Consumers must not depend on private 2.x selectors.
+
+## Parity and validation ledger
+
+| Evidence area | Current evidence | Remaining evidence |
+| --- | --- | --- |
+| Source/API | Existing API and inherited Bluent base audited; component compiled | Final compiled API inventory review after full branch diff |
+| Figma structure | 20 variants, 3 boards, Starter-compatible semantic collections | Final source-to-design parity inspection and acceptance decision |
+| Renderer behavior | Focused tests 9/9 | Broader composition tests if review identifies gaps |
+| Build | Bluent.UI and Demo.Pages Release builds: 0 warnings / 0 errors; full solution Release build: 0 warnings / 0 errors after restore refresh to existing SSR package reference 10.0.16 |
+| Package | Bluent.UI.1.0.0.nupkg: 54 entries, README/assembly and static web assets present; bundled CSS contains bui-message-bar; not published | No NuGet publication is part of this task |
+| Native accessibility | Not run | Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver; no blanket WCAG claim |
+
+References: [Fluent 2 MessageBar usage](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage), [WAI-ARIA](https://www.w3.org/TR/wai-aria/), [Issue #471](https://github.com/vrassouli/Bluent/issues/471).
