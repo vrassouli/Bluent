@@ -1,0 +1,75 @@
+{
+  "browser": "Google Chrome headless via CDP",
+  "renderer": "Blazor WebAssembly",
+  "source": {
+    "taskBranch": "v3/issue-466-navlist",
+    "taskHeadBeforeMerge": "a4334cdc838539f512e8f7077c84043b2d9868ba",
+    "baseCommit": "11bb135e5719bb42ef31586e09aa0ab3396d537e",
+    "note": "Verified on the merge worktree after combining Breadcrumb #467 changes; no human/native OS acceptance is inferred."
+  },
+  "emulation": {
+    "theme": "dark",
+    "forcedColors": true,
+    "reducedMotion": true,
+    "colorScheme": true,
+    "reducedMotionNavTransition": "1e-05s",
+    "darkTransitionSettledBeforeSampling": true,
+    "settleDelayMs": 1000
+  },
+  "darkTheme": {
+    "rootTheme": "dark",
+    "neutralForeground2": "#d6d6d6",
+    "navLinkComputedColorAfterTransition": "rgb(214, 214, 214)",
+    "parentComputedColor": "rgb(214, 214, 214)",
+    "expectedDarkForeground": "rgb(214, 214, 214)",
+    "matchesExpected": true
+  },
+  "forcedColorsFocus": {
+    "focused": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "computedOutlineColor": "rgba(0, 230, 255, 0.8)",
+    "systemHighlightComputedColor": "rgba(0, 230, 255, 0.8)",
+    "darkThemeBrandFallback": "#6790cf",
+    "outlineUsesSystemHighlight": true,
+    "outlineDoesNotUseDarkBrandFallback": true,
+    "genericRuleInsideForcedColorsMedia": true,
+    "darkSpecificityOverrideInsideForcedColorsMedia": true,
+    "darkOverrideRule": {
+      "parents": [
+        "(forced-colors: active)"
+      ],
+      "selector": "[data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .content:focus-visible, [data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .disclosure-toggle:focus-visible",
+      "css": "[data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .content:focus-visible, [data-bui-theme=\"dark\"] .bui-nav-list .bui-nav-item .disclosure-toggle:focus-visible { outline-color: highlight; box-shadow: none; }"
+    }
+  },
+  "accessibilityTree": {
+    "nodeCount": 811,
+    "namedNavigationLandmarks": [
+      {
+        "role": "navigation",
+        "name": "Demo navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Primary application navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Project navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "Compact application navigation"
+      },
+      {
+        "role": "navigation",
+        "name": "پیمایش اصلی"
+      }
+    ]
+  },
+  "limitations": [
+    "Chrome emulation only; not a native Windows High Contrast/forced-colors acceptance run.",
+    "No spoken assistive technology (Narrator, NVDA or VoiceOver) was used."
+  ]
+}

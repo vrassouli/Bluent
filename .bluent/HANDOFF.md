@@ -1,3 +1,21 @@
+## 2026-12-11 NavList #466 — implementation and delegated review checkpoint
+
+- Work is isolated in the PR task tree `v3/issue-466-navlist` → `bluent-v3`; the original MacBook3 checkout contains concurrent #468 work and must not be reset or cleaned as part of this task.
+- NavList implementation preserves its source-verified public API and adds native named navigation/list semantics, native anchors + sibling disclosure buttons, scoped nested Escape/focus handling, Drawer ownership, `AutoCloseDrawer`, demo/docs/Skill/API inventory and migration mapping.
+- Shared Popover focus restoration was hardened after the previous hosted Windows Chrome/WASM run exposed an async InteractiveServer focus race: exact trigger + generation ownership, post-render focus repair only for render-caused focus drift, and cancellation on trusted user pointer/keyboard/click input.
+- Local acceptance: Release solution build 0 warnings / 0 errors; `RegexSampleGeneratorTest` 544/544; Release builds for UI, Demo.Pages, Demo and SSR all pass; docs/Skills/Markdown/source contracts pass; Popover bundle 34/34 and foundation compatibility 8/8; NavList Chrome/WASM 19/19; Popover Chrome/WASM 124/124 and production InteractiveServer 93/93; headed macOS system keyboard 13 trusted key events; Drawer route-close/Escape/zero-motion checks pass.
+- Design: Penpot was unavailable, so the authorized Figma fallback was used in the existing [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc) working file. Page `00 · Foundation research (#417)` contains three editable boards (nodes `298:3`, `298:45`, `298:89`) marked **DELEGATED DESIGN ACCEPTED** after source/API/interaction parity review. This is not independent human designer sign-off or pixel-diff certification.
+- Hosted exact-head GitHub Actions remain mandatory after the final task commit is pushed. Keep Project #5 In progress until a reviewable PR and exact-head CI are green; then move to Review, perform delegated technical review and merge only into `bluent-v3`. Close #466 / mark Done only after merge.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not run; browser forced-colors emulation / AX snapshots are not substitutes. No blanket WCAG claim. No Dev/main/2.x source, package publication, release or deployment changes.
+
+## 2026-12-10 NavList #466 — superseded implementation checkpoint (historical)
+
+- Continue on `v3/issue-466-navlist`; PR target is `bluent-v3` only. Project #5 Status is In progress.
+- Source and API contract: `docs/v3/components/nav-list.md`; design contract: `docs/v3/design/NAVLIST-DESIGN-AND-API-CONTRACT.md`; source inventory: `docs/v3/design/NAVLIST-API-ASSET-INVENTORY.md`; evidence: `docs/v3/quality/evidence/issue-466/README.md`; task Skill: `.agents/skills/bluent-v3-navlist/SKILL.md`.
+- Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `68e15949-3fec-800f-8009-135751a6a635`, three boards remain DRAFT. Do not describe design acceptance/parity as complete.
+- The current focused HtmlRenderer suite passes 8/8. Re-run JS bundle, Sass, `Bluent.UI`, Demo.Pages, Demo.SSR, full tests, Docs/Skills/Markdown link contracts on the final head. Then run a real Chrome/WebAssembly probe for native Tab/Enter/Space/Escape, nested focus return, focus-out collapse, current-route semantics, drawer ownership, RTL, reduced motion and responsive overflow. Save JSON/PNG reports with exact source SHA.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver are not yet tested. Do not move to Review until exact-head local/hosted evidence and design review are ready. Keep all work unreleased and isolated from Dev/main/2.x.
+
 ## 2026-12-09 DropdownList #464 — implementation checkpoint
 
 - Project #5 Status is **In progress**. Work is isolated on `v3/issue-464-dropdownlist`, created from `bluent-v3` at `e92f9c93`. No Dev/main/stable/2.x/package/release/deployment changes.

@@ -120,14 +120,32 @@ class FoundationInteropCompatibility(unittest.TestCase):
         # Semantic MenuList surfaces participate in the shared menu dispatcher,
         # independent of whether their consumer uses Menu or a generic Popover.
         # Focus may move only from that opener/surface (or a lost document focus),
-        # and a stale close transition must never steal focus from a newer surface.
+        # and an old asynchronous hide acknowledgement cannot steal focus even
+        # when a newer surface has already opened and closed before it completes.
         self.assertIn(
             "if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument))",
             self.ts,
         )
         self.assertIn("if (!focusStillOwned)", self.ts)
-        self.assertIn("if (restoreFocus && this._openSurfaces.length === 0)", self.ts)
-        self.assertIn("if (this._disposed || this._openSurfaces.length > 0)", self.ts)
+        self.assertIn("private readonly _restoreFocusAfterHide = new Map<string, number>();", self.ts)
+        self.assertIn("private _focusRestoreGeneration = 0;", self.ts)
+        self.assertEqual(self.ts.count("this._focusRestoreGeneration++;"), 1)
+        self.assertGreaterEqual(self.ts.count("this._restoreFocusAfterHide.clear();"), 2)
+        self.assertIn("const focusRestoreGeneration = ++this._focusRestoreGeneration;", self.ts)
+        self.assertIn("this._restoreFocusAfterHide.set(settings.triggerId, focusRestoreGeneration);", self.ts)
+        self.assertIn("const restoreFocus = restoreFocusGeneration === this._focusRestoreGeneration &&", self.ts)
+        self.assertIn("focusRestoreIntent?.triggerId === settings.triggerId", self.ts)
+        self.assertIn("focusRestoreIntent.generation === restoreFocusGeneration", self.ts)
+        self.assertIn("this.beginFocusRestoreIntent(settings, focusRestoreGeneration);", self.ts)
+        self.assertIn("!focusRestoreIntent.userInteracted && needsFocusRestore", self.ts)
+        self.assertIn("active !== this.getTrigger(settings)", self.ts)
+        self.assertIn("this._focusRestoreGeneration !== restoreFocusGeneration", self.ts)
+        self.assertIn("window.addEventListener('pointerdown', recordUserIntent, true)", self.ts)
+        self.assertIn("window.removeEventListener('pointerdown', recordUserIntent, true)", self.ts)
+        self.assertIn(
+            "if (this._disposed || this._openSurfaces.length > 0 ||\n                        this._focusRestoreGeneration !== restoreFocusGeneration)",
+            self.ts,
+        )
 
     def test_nested_dialog_escape_respects_scope_and_cleanup(self):
         self.assertIn("if (event.isComposing)", self.ts)

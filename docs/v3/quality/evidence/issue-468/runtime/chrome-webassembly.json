@@ -1,6 +1,6 @@
 {
   "issue": 468,
-  "capturedAt": "2026-12-10T20:55:55.275Z",
+  "capturedAt": "2026-12-11T08:50:38.830Z",
   "browser": "Chrome",
   "mode": "WebAssembly",
   "route": "/components/lists",
@@ -467,15 +467,15 @@
           "width": 320,
           "viewport": 320,
           "documentWidth": 320,
-          "navWidth": 253,
-          "listScrollWidth": 253
+          "navWidth": 268,
+          "listScrollWidth": 268
         },
         {
           "width": 390,
           "viewport": 390,
           "documentWidth": 390,
-          "navWidth": 323,
-          "listScrollWidth": 323
+          "navWidth": 338,
+          "listScrollWidth": 338
         }
       ]
     },
