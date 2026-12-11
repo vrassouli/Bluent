@@ -1,14 +1,15 @@
-﻿@using Humanizer
+@using Humanizer
 @foreach (var contextGroup in _contexts.GroupBy(x => x.Config.Placement))
 {
-    <div class="bui-toast-stack @(contextGroup.Key.ToString().Kebaberize())">
+    <div class="bui-toast-stack @(contextGroup.Key.ToString().Kebaberize())" data-toast-stack="@contextGroup.Key.ToString()">
         @foreach (var context in contextGroup)
         {
             <Toast @ref=context.ToastReference
                    @key=context
                    Duration="context.Config.Duration"
                    Placement="context.Config.Placement"
-                   OnClose="(result)=>{ OnToastClose(result, context); }">
+                   Intend="context.Config.Intend"
+                   OnClose="(result) => { OnToastClose(result, context); }">
                 @context.Content
             </Toast>
         }

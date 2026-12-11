@@ -1,0 +1,61 @@
+# Bluent v3 Toast — #470 task Skill (unreleased)
+
+> **In progress · task branch `v3/issue-470-toast` · no stable v3 release.** This Skill is a retrieval aid for the isolated v3 implementation only. Released 2.x consumers must use the current 2.x consumer Skill and [Toast reference](../../../docs/components/toast.md).
+
+## Sources of truth
+
+1. [Canonical v3 Toast reference](../../../docs/v3/components/toast.md) — source-backed API, behaviors and evidence boundary.
+2. [Toast design/API contract](../../../docs/v3/design/TOAST-DESIGN-AND-API-CONTRACT.md) — Figma provenance, Fluent 2 mapping, design draft status and open gates.
+3. [Public API and asset inventory](../../../docs/v3/design/TOAST-API-ASSET-INVENTORY.md) — service signatures, parameters, types, icons, CSS tokens and lifecycle source.
+4. [Issue #470](https://github.com/vrassouli/Bluent/issues/470) — acceptance criteria and Project #5 status.
+5. Editable Figma fallback file **Bluent v3 Design System**, key `JfxkDgSbNr8W0ppUZPQPHc`; draft boards: [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-57), [themes/intent/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-120), [accessibility/lifecycle](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-219). All remain DRAFT / DESIGN PROPOSAL; do not imply human sign-off or approval.
+6. Source: `src/Bluent.UI/Components/ToastComponent/`; service `src/Bluent.UI/Services/ToastService.cs`, interface `src/Bluent.UI/Services/Abstractions/IToastService.cs`, style `src/Bluent.UI/Styles/Components/_toast.scss`.
+7. Showcase: `/components/toasts`, `src/Bluent.UI.Demo.Pages/Pages/Components/Toasts.razor`.
+8. Tests: `tests/RegexSampleGeneratorTest/ToastRenderSemanticsTests.cs`.
+9. Migration: [M58](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
+
+## Source-backed API rules
+
+- Use `@using Bluent.UI.Components` and `@using Bluent.UI.Services.Abstractions`.
+- Register `builder.Services.AddBluentUI()` and render one `<Containers />` in the active interactive layout.
+- Normal consumer entry point is `IToastService` with its three existing `ShowAsync` overloads.
+- Standard content uses `ShowAsync(string, Action<ToastConfigurator>?)` and the exact methods `SetMessage`, `SetIntend`, `SetDismissTitle`, `SetDuration`, and `SetPlace`.
+- The direct component parameters are `ChildContent`, `Duration`, `Placement`, `Intend`, and `OnClose`; inherited root and Tooltip parameters remain available. `Toast.Close(dynamic? result = null)` is public.
+- `ToastConfiguration` publicly exposes only `Duration` and `Placement`. Do not invent `Intend`, `SetPlacement`, `ToastIntent`, `OnDismiss`, `ActionContent`, `Progress`, `Size` or a new `@bind` contract.
+- Existing defaults intentionally differ: direct `Toast`/`ToastConfiguration` 2500ms; string configurator 3500ms. Do not silently call these a unified seven-second default. Fluent 2's approx. seven-second passive recommendation is a documented deviation awaiting product decision.
+
+## Non-negotiable behavior
+
+- None/Info: root `role=status`, `aria-live=polite`; Success/Warning/Error: `role=alert`, `aria-live=assertive`; all use `aria-atomic=true`.
+- No automatic focus, focus trap, modal role or Toast-owned overlay. Dismiss remains a keyboard-operable Bluent Link/button named by `DismissTitle`.
+- Pointer hover or keyboard focus inside pauses the timeout. Resume only after both leave. `null` duration disables automatic dismissal.
+- Fade and slide can both raise `animationend`; `OnClose` must complete exactly once.
+- Six placements: TopStart/TopCenter/TopEnd/BottomStart/BottomCenter/BottomEnd. Start/end use logical positions and mirror in RTL.
+- Limit to four toasts per placement. Fifth insertion removes oldest in that placement and completes its `ShowAsync` task with `null`. Different placements have independent limits.
+- Container disposal completes remaining service tasks with `null`. No subscribed container completes a new service task immediately with `null`.
+- Preserve neutral theme surfaces and tokens, 16px stack gap, responsive 380px max width, reduced-motion and forced-colors handling.
+- Keep custom content and result flow; the custom component owns its interactive control names. Do not add a competing nested live region by default.
+
+## Verification
+
+Focused renderer/contract tests:
+
+```bash
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ToastRenderSemanticsTests
+```
+
+Library build and style build:
+
+```bash
+npm run build:scss --prefix src/Bluent.UI
+dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
+```
+
+Verified on Chrome + Debug WebAssembly: desktop 1200×757 and mobile 390×844; all six placements in LTR/RTL; Light/Dark; intent/live-region mappings; dismiss; five-item eviction to four; mobile gutters/no overflow; keyboard focus pause beyond 30 seconds. Focused renderer tests 16/16, full Release tests 560/560, full Release build 0 warnings/errors, Sass and docs/Skill/Markdown checks pass. InteractiveServer probe did not display the service-generated Toast and has no acceptance credit; Edge was unavailable. Reduced-motion/forced-colors rules are source-verified but not browser-emulated; native OS contrast and spoken NVDA/Narrator/VoiceOver remain untested. Do not claim WCAG or AT certification.
+
+## Version routing and completion
+
+- Keep `docs/components/toast.md` unchanged; it remains the existing 2.x consumer reference.
+- Classify M58 source changes accurately: direct `Toast.Intend` is additive; timer, announcement, cap/eviction and container task completion are observable v3 behavior changes; service overloads and public `ToastConfiguration` properties remain unchanged.
+- Keep this task branch and any PR targeting `bluent-v3` only. Do not merge to `Dev`, `main`, stable, publish NuGet packages or deploy.
+- Issue status remains In Progress until canonical docs, demo, tests, visual/browser evidence and PR are review-ready. Done requires accepted merge into `bluent-v3`.

@@ -1,0 +1,83 @@
+# Toast v3 — Fluent design and API contract (#470)
+
+> **Task branch:** `v3/issue-470-toast` → `bluent-v3`
+> **Issue:** [#470](https://github.com/vrassouli/Bluent/issues/470)
+> **Design status:** DRAFT / DESIGN PROPOSAL — parity review and approval pending.
+> **Release status:** unreleased; no stable NuGet API is implied.
+
+## 1. Design provenance
+
+Penpot was not available as the correctly connected Bluent v3 working document for this session. The repository workflow explicitly allows Figma as a fallback. The editable work lives in the owned Bluent v3 Design System Figma file, not the third-party Microsoft Fluent Community kit:
+
+- File: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=0-1), file key `JfxkDgSbNr8W0ppUZPQPHc`.
+- Page: `00 · Foundation research (#417)` (node `0:1`).
+- [01 · Toast anatomy, API & design decisions · #470](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-57), node `336:57`.
+- [02 · Toast themes, intent & responsive behavior · #470](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-120), node `336:120`.
+- [03 · Toast accessibility, lifecycle & acceptance · #470](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-219), node `336:219`.
+
+The boards are editable and were visually inspected in the design tool. They remain labelled **DRAFT / DESIGN PROPOSAL**. This record does not claim independent human designer approval, delegated design acceptance, automated pixel-diff parity or native OS/assistive-technology certification.
+
+## 2. Component intent
+
+Toast provides short, non-blocking feedback for a completed action or workflow event. It is not a substitute for persistent page content, a MessageBar, a Dialog or a decision surface. It does not force focus or create a modal interaction.
+
+The design follows Fluent 2's neutral surface, semantic intent icon, fixed edge placement, bounded stack and brief notification model. The implementation uses Bluent semantic theme variables rather than hard-coded intent-tinted card backgrounds.
+
+## 3. Fluent 2 crosswalk
+
+| Topic | Fluent 2 usage direction | Bluent v3 task-branch contract | Disposition |
+| --- | --- | --- | --- |
+| Surface | Neutral card over application content; intent is communicated with icon/meaning | Neutral theme background/foreground, transparent stroke, medium radius and shadow | Adopted |
+| Intent | Success/info/warning/error variants with appropriate icon and announcement behavior | Existing `ToastIntend`: None, Success, Info, Warning, Error; root status/alert semantics follow intent | Adopted with the source enum retained |
+| Placement | Fixed placement in the viewport | Six existing `ToastPlacement` values; logical start/end and centered options | Preserved / aligned |
+| Stack | Bound the number of visible notifications | Four per placement; newest replaces the oldest in that same stack | Adopted cap; eviction result behavior is Bluent-specific |
+| Spacing | Consistent gap between stacked cards | `16px` CSS flex gap | Adopted |
+| Width | Compact, responsive content | Maximum `380px`, narrower than viewport minus stack padding | Bluent responsive constraint |
+| Duration | Around seven seconds is recommended for passive feedback | Existing 2500ms direct/configuration and 3500ms string-configurator defaults are retained | Documented deviation; unified 7s default requires separate approval |
+| Dismiss | Optional user dismissal | Existing `SetDismissTitle` and cascading `Toast.Close` behavior | Preserved |
+| Focus | Do not steal focus for passive notifications; keyboard access to actions | No automatic focus; native focusable dismiss action; timeout pauses on focus/pointer | Adopted and extended |
+| Motion | Respect user motion preferences | Existing entry/exit animation retained; reduced-motion shortens it to 1ms | Adopted with event-safe CSS |
+| Theme/contrast | Use theme surfaces and maintain system contrast | Semantic theme variables; `Canvas` / `CanvasText` border and background in forced colors | Implemented; native OS check pending |
+
+Upstream reference: [Fluent 2 Toast usage](https://fluent2.microsoft.design/components/web/react/core/toast/usage). Fluent's guidance informs the design; Bluent is not a pixel-identical clone of Fluent React or Web Components.
+
+## 4. Accepted-for-implementation decisions in this task branch
+
+These are the implementation decisions represented by the current source, not a maintainer design approval:
+
+1. Keep the existing service-first integration (`IToastService`) and existing three service overloads.
+2. Add the direct `Toast.Intend` component parameter so the root announcement urgency is derived from the same five-valued intent already used by the standard-content configurator. Do not expose a new public `ToastConfiguration.Intend` property.
+3. Retain the current public default durations; document the 2500/3500ms mismatch rather than silently changing consumer timing.
+4. Provide one live-region root: `status` / `polite` for None and Info; `alert` / `assertive` for Success, Warning and Error. Set `aria-atomic=true` and do not automatically focus it.
+5. Pause the timeout for pointer hover and focus-within; resume after both have left. A close transition is completed exactly once even when fade and slide animations both finish.
+6. Limit each placement independently to four visible items. A fifth replaces the oldest in that placement and completes the displaced service task with `null`.
+7. Complete outstanding service tasks with `null` when the shared container is disposed; complete immediately with `null` when no container is subscribed.
+8. Keep six placements, neutral tokens, 16px stack gap, logical RTL insets, responsive max width, reduced-motion and forced-colors styles.
+
+## 5. Public API boundaries and non-goals
+
+Preserved service API:
+
+- `ShowAsync(RenderFragment, ToastConfiguration?)`
+- `ShowAsync(string, Action<ToastConfigurator>?)`
+- `ShowAsync<TContent>(ToastConfiguration?, IEnumerable<KeyValuePair<string, object?>>?)`
+
+Preserved fluent methods: `SetDuration`, `SetPlace`, `SetMessage`, `SetDismissTitle`, `SetIntend`.
+
+The task does not add a CTA/action slot, a Progress intent, a public size/density/shape parameter, a new service dismissal event, a toast-specific theme parameter, a JS module, an overlay/focus trap or a new package dependency. The standard title/message/dismiss composition and custom-render-fragment/component paths remain distinct.
+
+## 6. Source and asset ownership
+
+- Public/service contract: `src/Bluent.UI/Services/Abstractions/IToastService.cs`, `src/Bluent.UI/Components/ToastComponent/Toast*.cs`.
+- Root semantics, event lifecycle and host: `src/Bluent.UI/Components/ToastComponent/Toast.razor(.cs)` and `ToastContainer.razor(.cs)`.
+- Standard content/icons: `ToastDefaultContent.razor`.
+- Styles: `src/Bluent.UI/Styles/Components/_toast.scss`, generated `components.css`, and packaged `wwwroot/bluent.ui.components.min.css`.
+- Tests: `tests/RegexSampleGeneratorTest/ToastRenderSemanticsTests.cs`.
+- Demo: `/components/toasts`.
+- Source-backed inventory: [TOAST-API-ASSET-INVENTORY.md](TOAST-API-ASSET-INVENTORY.md).
+
+## 7. Review and acceptance gates
+
+The current task checkpoint has real Chrome/WebAssembly Debug evidence on MacBook3: desktop `1200×757` and mobile `390×844`; all six placements in LTR and RTL; Light/Dark visual checks; five intent/live-region mappings; native dismiss; five-item burst eviction to four; mobile gutters/no horizontal overflow; and a keyboard-focus timeout pause lasting beyond 30 seconds. Focused renderer tests are 16/16 and the full Release suite is 560/560.
+
+InteractiveServer remains unverified: the temporary probe route rendered and connected but its service-generated Toast did not appear after the action, so the probe was removed. Edge was unavailable. Reduced-motion/forced-colors are source-verified but were not emulated in the browser; native OS contrast and spoken NVDA/Narrator/VoiceOver acceptance remain open. Renderer tests and successful builds are not browser verification; browser emulation is not native OS or spoken AT evidence. No WCAG conformance, screen-reader certification, independent human design signature or pixel-diff certification is claimed.

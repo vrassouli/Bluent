@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### Toast (#470) — transient feedback, announcement semantics and bounded stacks
+
+- Preserve the three existing `IToastService.ShowAsync` overloads and the public `ToastConfiguration` `Duration` / `Placement` surface. Add the source-backed direct `Toast.Intend` parameter and propagate the string configurator intent internally to the root.
+- Map None/Info to polite `role=status` and Success/Warning/Error to assertive `role=alert`; add atomic announcement behavior without moving focus or creating modal semantics. Pause auto-dismiss on pointer hover and keyboard focus; make animation completion and close result one-shot.
+- Marshal service events through the Blazor renderer dispatcher, complete pending tasks deterministically when there is no container / on disposal, and cap each placement at four visible Toasts (oldest same-placement item completes with null when evicted).
+- Rework stacks to 16px flex gap, logical RTL placement, responsive 380px maximum width, semantic neutral theme surfaces, reduced motion and forced-colors support. Expand `/components/toasts`, add the canonical v3 reference, API/asset inventory, Figma-backed draft design contract, migration M58 and task Skill.
+- Preserve the source's legacy 2500ms direct/configuration and 3500ms string-configurator defaults; Fluent 2's approximately seven-second passive recommendation remains a documented design deviation pending decision. No stable 2.x docs/assets, package, release or deployment is changed.
+
 ### NavList (#466) — semantic navigation and nested disclosure
 
 - Preserve the existing direct and inherited `NavList` / `NavItem` public API. Replace the private clickable `div` hierarchy with a named native `nav`, semantic nested lists, native route anchors and separate native disclosure buttons (`aria-expanded` / `aria-controls`); route links and disclosure controls remain siblings when a group also has a destination.

@@ -6,12 +6,17 @@ public partial class Toast
 {
     private int? _duration;
     private bool _hiding;
+    private bool _closeNotified;
+    private bool _pointerOver;
+    private bool _hasFocus;
+    private volatile bool _disposed;
     private object? _result;
     private Timer? _timer;
 
     [Parameter] public RenderFragment? ChildContent { get; set; } = default!;
     [Parameter] public int? Duration { get; set; } = 2500;
     [Parameter] public ToastPlacement Placement { get; set; } = ToastPlacement.BottomEnd;
+    [Parameter] public ToastIntend Intend { get; set; } = ToastIntend.None;
     [Parameter] public EventCallback<dynamic?> OnClose { get; set; }
 
     public override IEnumerable<string> GetClasses()
@@ -25,61 +30,85 @@ public partial class Toast
     {
         if (_duration != Duration)
         {
-            SetTimer();
             _duration = Duration;
+            SetTimer();
         }
-
         base.OnParametersSet();
     }
 
     public void Close(dynamic? result = null)
     {
+        if (_disposed || _hiding)
+            return;
         _hiding = true;
         _result = result;
+        DisposeTimer();
         StateHasChanged();
     }
 
-    private void AnimationEndedHandler()
+    private async Task AnimationEndedHandler()
     {
-        if (_hiding)
-        {
-            InvokeAsync(() => OnClose.InvokeAsync(_result));
-        }
+        // Both fade and slide animations can raise animationend on the same root.
+        if (!_hiding || _closeNotified)
+            return;
+        _closeNotified = true;
+        await OnClose.InvokeAsync(_result);
     }
 
     private void PointerEnterHandle()
     {
+        _pointerOver = true;
         DisposeTimer();
     }
 
     private void PointerLeaveHandler()
     {
+        _pointerOver = false;
+        SetTimer();
+    }
+
+    private void FocusEnterHandle()
+    {
+        _hasFocus = true;
+        DisposeTimer();
+    }
+
+    private void FocusLeaveHandler()
+    {
+        _hasFocus = false;
         SetTimer();
     }
 
     private void SetTimer()
     {
         DisposeTimer();
-        if (Duration != null)
+        if (!_disposed && !_hiding && !_pointerOver && !_hasFocus && Duration is not null)
+            _timer = new Timer(OnTimerTick, null, Math.Max(0, Duration.Value), Timeout.Infinite);
+    }
+
+    private async void OnTimerTick(object? state)
+    {
+        try
         {
-            _timer = new Timer(OnTimerTick, null, Duration.Value, Timeout.Infinite);
+            await InvokeAsync(() =>
+            {
+                // The timer may already have queued this callback when a
+                // pointer/focus event pauses it. Re-check on the renderer so
+                // the queued timeout cannot close an actively used toast.
+                if (!_disposed && !_pointerOver && !_hasFocus)
+                    Close(null);
+            });
         }
+        catch (ObjectDisposedException) { }
+        catch (InvalidOperationException) when (_disposed) { }
     }
 
-    private void OnTimerTick(object? state)
-    {
-        InvokeAsync(() => { Close(null); });
-    }
-
-    private void DisposeTimer()
-    {
-        _timer?.Dispose();
-    }
+    private void DisposeTimer() => Interlocked.Exchange(ref _timer, null)?.Dispose();
 
     public override ValueTask DisposeAsync()
     {
+        _disposed = true;
         DisposeTimer();
-
         return base.DisposeAsync();
     }
 }
