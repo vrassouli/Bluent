@@ -8,7 +8,7 @@
 2. [Toast design/API contract](../../../docs/v3/design/TOAST-DESIGN-AND-API-CONTRACT.md) — Figma provenance, Fluent 2 mapping, design draft status and open gates.
 3. [Public API and asset inventory](../../../docs/v3/design/TOAST-API-ASSET-INVENTORY.md) — service signatures, parameters, types, icons, CSS tokens and lifecycle source.
 4. [Issue #470](https://github.com/vrassouli/Bluent/issues/470) — acceptance criteria and Project #5 status.
-5. Editable Figma fallback file **Bluent v3 Design System**, key `JfxkDgSbNr8W0ppUZPQPHc`; draft boards: [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-57), [themes/intent/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-120), [accessibility/lifecycle](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-219). All remain DRAFT / DESIGN PROPOSAL; do not imply human sign-off or approval.
+5. Editable Figma fallback file **Bluent v3 Design System**, key `JfxkDgSbNr8W0ppUZPQPHc`; draft boards: [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-57), [themes/intent/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-120), [accessibility/lifecycle](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-219). Their text was corrected against source, visually rechecked, and marked AI REVIEWED · DESIGN ACCEPTED under delegated task-level review. This accepts the design direction for implementation, not an independent human designer signature or pixel-diff certification.
 6. Source: `src/Bluent.UI/Components/ToastComponent/`; service `src/Bluent.UI/Services/ToastService.cs`, interface `src/Bluent.UI/Services/Abstractions/IToastService.cs`, style `src/Bluent.UI/Styles/Components/_toast.scss`.
 7. Showcase: `/components/toasts`, `src/Bluent.UI.Demo.Pages/Pages/Components/Toasts.razor`.
 8. Tests: `tests/RegexSampleGeneratorTest/ToastRenderSemanticsTests.cs`.
@@ -28,7 +28,7 @@
 
 - None/Info: root `role=status`, `aria-live=polite`; Success/Warning/Error: `role=alert`, `aria-live=assertive`; all use `aria-atomic=true`.
 - No automatic focus, focus trap, modal role or Toast-owned overlay. Dismiss remains a keyboard-operable Bluent Link/button named by `DismissTitle`.
-- Pointer hover or keyboard focus inside pauses the timeout. Resume only after both leave. `null` duration disables automatic dismissal.
+- Pointer hover or keyboard focus inside pauses the timeout. When both have left, the full configured timeout restarts (elapsed time is not preserved). `null` duration disables automatic dismissal.
 - Fade and slide can both raise `animationend`; `OnClose` must complete exactly once.
 - Six placements: TopStart/TopCenter/TopEnd/BottomStart/BottomCenter/BottomEnd. Start/end use logical positions and mirror in RTL.
 - Limit to four toasts per placement. Fifth insertion removes oldest in that placement and completes its `ShowAsync` task with `null`. Different placements have independent limits.
@@ -51,7 +51,7 @@ npm run build:scss --prefix src/Bluent.UI
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 ```
 
-Verified on Chrome + Debug WebAssembly: desktop 1200×757 and mobile 390×844; all six placements in LTR/RTL; Light/Dark; intent/live-region mappings; dismiss; five-item eviction to four; mobile gutters/no overflow; keyboard focus pause beyond 30 seconds. Focused renderer tests 15/15, full Release tests 559/559, full Release build 0 warnings/errors, Sass and docs/Skill/Markdown checks pass. InteractiveServer probe did not display the service-generated Toast and has no acceptance credit; Edge was unavailable. Reduced-motion/forced-colors rules are source-verified but not browser-emulated; native OS contrast and spoken NVDA/Narrator/VoiceOver remain untested. Do not claim WCAG or AT certification.
+Verified on Chrome + Debug WebAssembly: desktop 1200×757 and mobile 390×844; all six placements in LTR/RTL; Light/Dark; intent/live-region mappings; dismiss; five-item eviction to four; mobile gutters/no overflow; keyboard focus pause beyond 30 seconds. Focused renderer tests 15/15, full Release tests 559/559, full Release build 0 warnings/errors, Sass and docs/Skill/Markdown checks pass. A temporary Production-published InteractiveServer probe returned prerendered HTML but the MacBook3 browser did not complete a Blazor circuit handshake (no `/_blazor` negotiate/WebSocket request; existing reference probes showed the same inactive hydration marker). The temporary route was removed and has no acceptance credit; Edge was unavailable. Reduced-motion/forced-colors rules are source-verified but not browser-emulated; native OS contrast and spoken NVDA/Narrator/VoiceOver remain untested. Do not claim WCAG or AT certification.
 
 ## Version routing and completion
 

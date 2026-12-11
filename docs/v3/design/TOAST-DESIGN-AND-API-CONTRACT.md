@@ -2,7 +2,7 @@
 
 > **Task branch:** `v3/issue-470-toast` → `bluent-v3`
 > **Issue:** [#470](https://github.com/vrassouli/Bluent/issues/470)
-> **Design status:** DRAFT / DESIGN PROPOSAL — parity review and approval pending.
+> **Design status:** AI REVIEWED · DESIGN ACCEPTED for implementation under delegated task-level review; independent human sign-off and pixel-parity certification are not claimed.
 > **Release status:** unreleased; no stable NuGet API is implied.
 
 ## 1. Design provenance
@@ -15,7 +15,7 @@ Penpot was not available as the correctly connected Bluent v3 working document f
 - [02 · Toast themes, intent & responsive behavior · #470](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-120), node `336:120`.
 - [03 · Toast accessibility, lifecycle & acceptance · #470](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=336-219), node `336:219`.
 
-The boards are editable and were visually inspected in the design tool. They remain labelled **DRAFT / DESIGN PROPOSAL**. This record does not claim independent human designer approval, delegated design acceptance, automated pixel-diff parity or native OS/assistive-technology certification.
+The boards are editable and were visually inspected in the design tool. Their content was corrected against the implemented source, visually rechecked, and their review labels now read **AI REVIEWED · DESIGN ACCEPTED** under delegated task-level review. This accepts the design direction for implementation; it is not an independent human designer signature or automated pixel-diff approval. It also does not certify native OS contrast or assistive-technology behavior.
 
 ## 2. Component intent
 
@@ -49,7 +49,7 @@ These are the implementation decisions represented by the current source, not a 
 2. Preserve the existing public `Toast` component parameter surface. Keep the standard string-configurator intent internal in `ToastConfiguration` / `ToastContext`, then map it inside `ToastContainer` to the root `role` and `aria-live` through the already-inherited `Toast.AdditionalAttributes`. Do not add a public `Toast.Intend` parameter or `ToastConfiguration.Intend` property. A standalone Toast defaults to `status` / `polite`; existing callers may override root attributes through `AdditionalAttributes`.
 3. Retain the current public default durations; document the 2500/3500ms mismatch rather than silently changing consumer timing.
 4. Provide one live-region root: `status` / `polite` for None and Info; `alert` / `assertive` for Success, Warning and Error. Set `aria-atomic=true` and do not automatically focus it.
-5. Pause the timeout for pointer hover and focus-within; resume after both have left. A close transition is completed exactly once even when fade and slide animations both finish.
+5. Pause the timeout for pointer hover and focus-within; when both have left, restart the full configured duration (do not preserve elapsed time). A close transition is completed exactly once even when fade and slide animations both finish.
 6. Limit each placement independently to four visible items. A fifth replaces the oldest in that placement and completes the displaced service task with `null`.
 7. Complete outstanding service tasks with `null` when the shared container is disposed; complete immediately with `null` when no container is subscribed.
 8. Keep six placements, neutral tokens, 16px stack gap, logical RTL insets, responsive max width, reduced-motion and forced-colors styles.
@@ -80,4 +80,4 @@ The task does not add a CTA/action slot, a Progress intent, a public size/densit
 
 The current task checkpoint has real Chrome/WebAssembly Debug evidence on MacBook3: desktop `1200×757` and mobile `390×844`; all six placements in LTR and RTL; Light/Dark visual checks; five intent/live-region mappings; native dismiss; five-item burst eviction to four; mobile gutters/no horizontal overflow; and a keyboard-focus timeout pause lasting beyond 30 seconds. Focused renderer tests are 15/15 and the full Release suite is 559/559.
 
-InteractiveServer remains unverified: the temporary probe route rendered and connected but its service-generated Toast did not appear after the action, so the probe was removed. Edge was unavailable. Reduced-motion/forced-colors are source-verified but were not emulated in the browser; native OS contrast and spoken NVDA/Narrator/VoiceOver acceptance remain open. Renderer tests and successful builds are not browser verification; browser emulation is not native OS or spoken AT evidence. No WCAG conformance, screen-reader certification, independent human design signature or pixel-diff certification is claimed.
+InteractiveServer remains unverified: the temporary Production-published probe returned prerendered HTML but the MacBook3 browser did not complete the Blazor circuit handshake (no `/_blazor` negotiate/WebSocket request; existing reference probes had the same inactive hydration marker). The temporary route was removed; this is not a Toast acceptance pass. Edge was unavailable. Reduced-motion/forced-colors are source-verified but were not emulated in the browser; native OS contrast and spoken NVDA/Narrator/VoiceOver acceptance remain open. Renderer tests and successful builds are not browser verification; browser emulation is not native OS or spoken AT evidence. No WCAG conformance, screen-reader certification, independent human design signature or pixel-diff certification is claimed.

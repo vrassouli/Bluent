@@ -1,6 +1,6 @@
 # Toast v3 — transient workflow feedback (#470)
 
-> **In progress · unreleased · task branch `v3/issue-470-toast`.** This page records the source-backed implementation on the isolated Bluent v3 branch. It is not a stable package/API announcement. Released 2.x consumers must continue using the existing [Toast reference](../../components/toast.md) and their installed package version. The linked Figma boards are editable design proposals, not an accepted design sign-off.
+> **In progress · unreleased · task branch `v3/issue-470-toast`.** This page records the source-backed implementation on the isolated Bluent v3 branch. It is not a stable package/API announcement. Released 2.x consumers must continue using the existing [Toast reference](../../components/toast.md) and their installed package version. The linked Figma boards are AI-reviewed and accepted for implementation under delegated task review; this is not an independent human designer signature or pixel-diff certification.
 
 ## Identity and maturity
 
@@ -15,7 +15,7 @@
 | Task branch | `v3/issue-470-toast` → `bluent-v3` |
 | Showcase | `/components/toasts` — `src/Bluent.UI.Demo.Pages/Pages/Components/Toasts.razor` |
 | Tests | `tests/RegexSampleGeneratorTest/ToastRenderSemanticsTests.cs` |
-| Design maturity | DRAFT / DESIGN PROPOSAL; technical parity review pending |
+| Design maturity | AI REVIEWED · DESIGN ACCEPTED for implementation; pixel-parity and independent human review are not claimed |
 
 ## Setup and service use
 
@@ -122,7 +122,7 @@ The toast root is a non-modal live region and does not receive focus automatical
 
 All roots set `aria-atomic="true"`. The default dismiss action is a keyboard-operable Bluent `Link` rendered as a button when no `Href` is supplied; its text is the caller-provided `DismissTitle`. The component does not trap focus, move focus, or create modal behavior. Custom content owns the semantics and accessible names of its own interactive controls; avoid adding redundant nested live regions without a deliberate reason.
 
-Automatic dismissal is paused while the pointer is over the surface or keyboard focus is inside it. The timeout restarts when both conditions are clear. A close request stops the timer and enters the hide animation. The close callback is idempotent even though the surface can run both fade and slide animations. Disposal always releases the timer.
+Automatic dismissal is paused while the pointer is over the surface or keyboard focus is inside it. When both conditions are clear, the full configured timeout starts again; the previous elapsed portion is not preserved. A close request stops the timer and enters the hide animation. The close callback is idempotent even though the surface can run both fade and slide animations. Disposal always releases the timer.
 
 The shared container marshals service notifications onto the Blazor renderer dispatcher. It bounds each placement to four visible toasts; when a fifth is added, the oldest in that same placement is removed and its pending service task completes with `null`. Different placements have independent limits. Closing a toast updates the container and completes its pending task once. Disposing the container completes any remaining tasks with `null`.
 
@@ -146,9 +146,9 @@ Bluent does not add a dedicated toast action slot, progress intent, size/density
 
 ## Verification status
 
-- Source/API inventory and three editable Figma fallback boards are recorded; the boards remain DRAFT / DESIGN PROPOSAL.
+- Source/API inventory and three editable Figma fallback boards are recorded. The boards were updated, visually rechecked and marked AI REVIEWED · DESIGN ACCEPTED under delegated task-level review. This accepts the design direction for implementation; it is not an independent human designer signature or automated pixel-diff approval.
 - Focused `ToastRenderSemanticsTests`: **15/15** passed. Full Release solution test suite: **559/559**. Full solution, `Bluent.UI`, `Bluent.UI.Demo.Pages` and the SSR host Release builds passed with **0 warnings / 0 errors**. Sass generation, docs contract, Skill contract and Markdown-link checks passed.
 - Real-browser scope completed on **Chrome + Blazor WebAssembly Debug** on MacBook3. Desktop `1200×757` and mobile `390×844` were exercised. All six placements were measured in both LTR and RTL; Light and Dark theme combinations were visually reviewed. All five intent-to-live-region mappings, native dismiss-button activation, five-item burst eviction (four remain), 358px mobile Toast width with 16px side gutters, and no horizontal overflow were verified.
 - Keyboard verification used Tab to reach the real dismiss button (visible focus ring). With a 30-second duration and focus remaining on that button, the Toast was still present after more than 30 seconds; dismissal then remained keyboard operable.
-- An InteractiveServer probe route rendered and established its circuit, but the service-generated Toast did not appear after the button action. That probe was removed; InteractiveServer behavior is **not verified** here. Edge was unavailable on this MacBook. Reduced-motion and forced-colors behavior are covered by source/CSS rules but were not emulated in-browser for this run.
+- A temporary Production-published InteractiveServer probe returned prerendered HTML, but the MacBook3 browser did not complete the Blazor circuit handshake (no `/_blazor` negotiate/WebSocket request; the same inactive hydration marker appeared on existing reference probes). The temporary route was removed. InteractiveServer behavior is **not verified** here; this is an environment/probe limitation, not a Toast acceptance pass. Edge was unavailable on this MacBook. Reduced-motion and forced-colors behavior are covered by source/CSS rules but were not emulated in-browser for this run.
 - HtmlRenderer and browser DOM snapshots do not certify spoken assistive-technology output. No native Windows/macOS Contrast Themes test, NVDA/Narrator/VoiceOver speech test, WCAG conformance or pixel-diff sign-off is claimed. The current 2.x reference remains authoritative for released consumers.
