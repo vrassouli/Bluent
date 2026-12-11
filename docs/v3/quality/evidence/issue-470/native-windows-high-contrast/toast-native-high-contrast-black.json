@@ -1,0 +1,50 @@
+{
+  "issue": 470,
+  "sourceCommit": "52641dd889e5ee4b05e5a085679301a2513f0b8e",
+  "testedAt": "2026-12-11T18:13:07.4770084Z",
+  "os": "Windows 11 Pro",
+  "build": 28000,
+  "browser": "Chrome via Dev01 dedicated browser",
+  "renderMode": "Production InteractiveServer",
+  "route": "/compatibility/toasts-server",
+  "nativeHighContrast": {
+    "scheme": "High Contrast Black",
+    "flags": 127,
+    "enabled": true,
+    "activation": "SystemParametersInfo read-back",
+    "originalState": {
+      "flags": 126,
+      "enabled": false,
+      "scheme": "High Contrast White"
+    },
+    "restoredAfterCapture": true
+  },
+  "checks": [
+    {
+      "passed": true,
+      "name": "Native Windows High Contrast Black was enabled and read back"
+    },
+    {
+      "passed": true,
+      "name": "Production InteractiveServer circuit hydrated"
+    },
+    {
+      "passed": true,
+      "name": "Error Toast rendered visibly with role=alert and aria-live=assertive"
+    },
+    {
+      "passed": true,
+      "name": "Named Dismiss control remained visible"
+    },
+    {
+      "passed": true,
+      "name": "Native high-contrast screenshot shows system black surface, white text and visible white card edge"
+    }
+  ],
+  "result": "5/5",
+  "screenshot": "toast-native-high-contrast-black.png",
+  "limitations": [
+    "The CSS forced-colors media-query match was not queried directly in this capture; the test uses the native Windows scheme and visible system-color rendering.",
+    "No spoken screen-reader test was performed."
+  ]
+}
