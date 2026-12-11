@@ -131,3 +131,9 @@ The Firefox and WebKit workflows' concurrency groups were corrected in this task
 - Documentation contract: 0 findings; Skills contract: 0 errors; Markdown links: 373 files, 0 broken.
 - Local Chrome/Edge InteractiveServer MessageBar parity: 11/11 each; native Windows High Contrast Black: 9/9. High Contrast White and spoken screen-reader output are not claimed.
 - Historical entries above record the task-branch snapshot before syncing Accordion #469; the combined snapshot now includes its independent HeadingLevel addition alongside MessageBar.DismissButtonLabel.
+## 2026-12-11 Popover cold-start retry validation
+
+- Exact-head PR workflow `48851855368` initially recorded the adjacent `Real Popover / Chrome / Server` job as `0/0`, `Timeout CDP port`. The failure artifact confirms that no product assertion ran; Chrome did not create its DevToolsActivePort within the old 32-second cold-start window.
+- The shared `scripts/quality/probe_v3_popover_runtime.mjs` now allows 90 seconds for Chrome/Edge DevTools startup and includes bounded browser stderr tail in the timeout diagnostic. No Popover product behavior was changed.
+- Re-ran the complete official Popover runtime probe locally against production-published InteractiveServer: **Chrome 93/93 passed; Edge 93/93 passed**, zero failures. Coverage includes 12 placements, Escape/focus restoration, ARIA and AX-tree, dynamic manual Show/Close, stacked surfaces, reduced motion/RTL, and Calendar callback lifecycle.
+- The startup-harness fix is committed separately and requires fresh exact-head hosted CI before PR merge.
