@@ -636,7 +636,7 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 | Design / evidence | 2.x design and docs remain source of truth for released packages. | Figma fallback proposal in the owned Bluent v3 Design System: Page 0:1, Component Set 348:426 (20 Intent × Theme × Layout variants), boards 348:192 / 348:290 / 348:358. | Unreleased v3 proposal, not independent human approval or pixel-diff certification. See docs/v3/design/MESSAGEBAR-DESIGN-AND-API-CONTRACT.md and docs/v3/quality/evidence/issue-471/README.md. |
 | Validation | Existing source behavior. | Focused renderer tests 10/10; compiled CLR contract tests 20/20; full solution tests 554/554; full Release solution build 0 warnings/errors after restore refresh to existing SSR reference 10.0.16; Bluent.UI and Demo.Pages Release builds 0 warnings/errors; SCSS rebuild and Bluent.UI pack/contents inspection passed. | Browser/native contrast/spoken AT and exact-head hosted CI remain separate gates. |
 
-## M60 — Toast (#470)
+## M60 — Toast (#470; merged into `bluent-v3` via PR #623 on 2026-12-12; unreleased)
 
 | Area | Existing 2.x/source contract | v3 task-branch contract | Migration impact / evidence |
 |---|---|---|---|
