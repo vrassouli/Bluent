@@ -32,6 +32,14 @@ try {
     if (Test-Path $componentBundle) { Remove-Item $componentBundle -Force }
     Push-Location $repo
     try {
+        # Generate Bluent.UI's minified CSS before the host computes its
+        # Static Web Assets manifest. Generating it only during publish is too
+        # late: the new file is omitted from _content/Bluent.UI in publish output.
+        $componentProject = Join-Path $repo "src\Bluent.UI\Bluent.UI.csproj"
+        & dotnet build $componentProject --configuration Release --no-restore --nologo --verbosity quiet -warnaserror
+        if ($LASTEXITCODE -ne 0) { throw "Current Release Bluent.UI bundle build failed: $LASTEXITCODE" }
+        if (-not (Test-Path $componentBundle)) { throw "Bluent.UI component CSS bundle was not regenerated: $componentBundle" }
+
         & dotnet publish $project --configuration Release --no-restore --output $publishDirectory --nologo --verbosity quiet -warnaserror
         if ($LASTEXITCODE -ne 0) { throw "Production InteractiveServer publish failed: $LASTEXITCODE" }
     } finally { Pop-Location }

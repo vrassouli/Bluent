@@ -40,7 +40,12 @@ try {
     if (Test-Path $componentBundle) { Remove-Item $componentBundle -Force }
     Push-Location $repo
     try {
-        & dotnet build $project --configuration Release --no-restore --nologo --verbosity quiet
+        $componentProject = Join-Path $repo "src\Bluent.UI\Bluent.UI.csproj"
+        & dotnet build $componentProject --configuration Release --no-restore --nologo --verbosity quiet -warnaserror
+        if ($LASTEXITCODE -ne 0) { throw "Current Release Bluent.UI bundle build failed: $LASTEXITCODE" }
+        if (-not (Test-Path $componentBundle)) { throw "Bluent.UI component CSS bundle was not regenerated: $componentBundle" }
+
+        & dotnet build $project --configuration Release --no-restore --nologo --verbosity quiet -warnaserror
         if ($LASTEXITCODE -ne 0) { throw "Current Release WebAssembly demo build failed: $LASTEXITCODE" }
     } finally { Pop-Location }
 

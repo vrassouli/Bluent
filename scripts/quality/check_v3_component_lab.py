@@ -127,9 +127,15 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
     assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "WebAssembly"' in wasm_runner
     assert "probe_v3_datapager.mjs" in wasm_runner
     assert "Remove-Item $componentBundle -Force" in wasm_runner
+    assert '"src\\Bluent.UI\\Bluent.UI.csproj"' in wasm_runner
+    assert wasm_runner.index("dotnet build $componentProject") < wasm_runner.index("dotnet build $project")
+    assert "Bluent.UI component CSS bundle was not regenerated" in wasm_runner
     assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "InteractiveServer"' in server_runner
     assert "probe_v3_datapager.mjs" in server_runner
     assert "Remove-Item $componentBundle -Force" in server_runner
+    assert '"src\\Bluent.UI\\Bluent.UI.csproj"' in server_runner
+    assert server_runner.index("dotnet build $componentProject") < server_runner.index("dotnet publish $project")
+    assert "Bluent.UI component CSS bundle was not regenerated" in server_runner
     assert '@page "/compatibility/data-pagers-server"' in server_route
     assert 'data-ready="@(_interactiveReady ? "true" : "false")"' in server_route
     assert '[SupplyParameterFromQuery(Name = "pageIndex")]' in server_route

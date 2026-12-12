@@ -65,3 +65,11 @@ The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) 
 - The generic compatibility matrix in the same workflow exposed that `probe_v3_compatibility_runtime.mjs` consumes `CHROME_PATH` while the workflow only set `BLUENT_BROWSER_PATH`; the general browser-selection step now sets both. The general compatibility 2×2 must also be green on the pushed head.
 - BundlerMinifier can skip an existing generated `bluent.ui.components.min.css` even when source CSS changed. Both task runners remove that generated output before build/publish; do not remove this freshness guard.
 - Browser forced-colors/reduced-motion media emulation and Chromium AX-tree names are not native Windows Contrast Themes or spoken screen-reader acceptance. Do not claim WCAG certification or a human designer approval.
+
+
+## Production static-web-assets ordering fix (2026-12-12)
+
+- Do not delete `src/Bluent.UI/wwwroot/bluent.ui.components.min.css` and then immediately publish a consuming host. BundlerMinifier can regenerate the CSS during the host's publish build, but by then the Static Web Assets manifest has already computed the RCL asset set; the file is omitted from `wwwroot/_content/Bluent.UI/` and the browser receives HTTP 404.
+- Both `run_v3_datapager.ps1` and `run_v3_datapager_server.ps1` now remove the generated output, explicitly Release-build `src/Bluent.UI/Bluent.UI.csproj`, fail if the bundle was not regenerated, and only then build/publish the consuming host. Preserve this ordering.
+- This was reproduced and corrected locally: separate `dotnet build Bluent.UI` followed by SSR `dotnet publish` placed `bluent.ui.components.min.css` (187,769 bytes) and the theme CSS under the published `wwwroot/_content/Bluent.UI/`; the generated `Bluent.UI.Demo.SSR.staticwebassets.endpoints.json` references the component asset.
+- Windows Chrome/production InteractiveServer run on synthetic merge commit `21d8cd711df23ab36a5b5e771e576bf57e582bd2` passed all 22 functional/interaction/viewport/theme/AX assertions with zero console errors or page exceptions; only the CSS 404 resource assertion failed. Validate this precise static asset fix with the next exact-head 2×2 Windows DataPager matrix.
