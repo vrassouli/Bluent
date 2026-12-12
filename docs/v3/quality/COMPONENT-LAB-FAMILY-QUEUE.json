@@ -1029,13 +1029,13 @@
         "issue": 476,
         "family": "DataPager",
         "classification": "dedicated_component_issue_evidence_not_lab_pilot",
-        "status": "implementation_in_progress",
-        "pullRequest": null,
-        "pullRequestUrl": null,
-        "pullRequestDraft": null,
+        "status": "pr_open_draft",
+        "pullRequest": 631,
+        "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/631",
+        "pullRequestDraft": true,
         "baseBranch": "bluent-v3",
         "taskBranch": "v3/issue-476-datapager",
-        "validatedHead": null,
+        "validatedHead": "1f1910ed39b023fd03af04b7df626bc7d54dd085",
         "localEvidence": {
           "focusedDataPagerRenderSemantics": "20/20",
           "bluentUiReleaseBuild": "0_warnings_0_errors",
@@ -1064,8 +1064,24 @@
           "remaining": "Figma board 491:447 does not yet state MaxPageButtons normalization 1-100; no available design-tool calls remain in current workspace plan quota."
         },
         "hostedCi": {
-          "status": "not_run",
-          "note": "Will be triggered against the exact pushed task-branch head by the PR; local manual Chrome/WebAssembly checks do not substitute for the four-cell hosted matrix."
+          "status": "running",
+          "head": "1f1910ed39b023fd03af04b7df626bc7d54dd085",
+          "runs": [
+            49009744917,
+            49009744969,
+            49009745068,
+            49009745216,
+            49009745091,
+            49009744937,
+            49009744910,
+            49009745054,
+            49009745061,
+            49009745087,
+            49009744981,
+            49009744911,
+            49009745150
+          ],
+          "note": "Draft PR #631 triggers the repository v3 baseline, docs, skills, component inventory, compatibility and browser workflows. No success conclusion is recorded while these runs are queued or in progress."
         },
         "includedInRepresentativePilotCount": false,
         "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."

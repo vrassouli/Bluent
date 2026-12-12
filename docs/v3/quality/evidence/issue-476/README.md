@@ -47,7 +47,7 @@
 
 - Dedicated #476 implementation evidence is **not** a nineteenth Component Lab representative pilot. Shared #421 counters remain 18 representative specimens, 16 browser-backed samples, 0 accepted families.
 - No change to `Dev`, `main`, stable/2.x source, package, NuGet release or deployment.
-- No PR or immutable validated head is recorded yet; the task remains In progress until the required local/runtime evidence and hosted CI are ready.
+- Draft PR [#631](https://github.com/vrassouli/Bluent/pull/631) is open against `bluent-v3` from `v3/issue-476-datapager`. The reviewed implementation head is `1f1910ed39b023fd03af04b7df626bc7d54dd085`; CI is queued/in progress on that exact SHA. The actual GitHub Project status remains In progress, and the PR is not yet merge-ready.
 
 
 ## Delegated AI review checkpoint
@@ -71,4 +71,4 @@
 
 **Findings and dispositions:** (1) The URL-mode boundary contract was explicitly verified against the shared Button implementation and protected by an added render test. (2) The task-specific maximum of 100 is implemented and documented, but the Figma board annotation remains incomplete. (3) Local InteractiveServer interaction and exact-head hosted CI remain external verification gates and are not inferred from successful prerender/build results. No other blocking source/API regression was found in this review checkpoint.
 
-**Acceptance state:** implementation and local code verification complete; overall issue remains In progress pending a stable pushed PR, exact-head CI, final Figma annotation reconciliation, and actual InteractiveServer browser matrix evidence. No protected/released branch is modified.
+**Acceptance state:** implementation and local code verification complete; draft PR #631 is open. Overall issue remains In progress pending successful exact-head CI, final Figma annotation reconciliation, and actual InteractiveServer browser matrix evidence. No protected/released branch is modified.

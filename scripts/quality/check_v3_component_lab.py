@@ -93,7 +93,9 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
     assert task["taskBranch"] == "v3/issue-476-datapager"
     assert task["localEvidence"]["focusedDataPagerRenderSemantics"] == "20/20"
     assert task["localEvidence"]["realEmbeddedResourceManagerLocalization"] == "en-US_and_fa-IR_passed"
-    assert task["hostedCi"]["status"] == "not_run"
+    assert task["hostedCi"]["status"] == "running"
+    assert task["pullRequest"] == 631 and task["pullRequestDraft"] is True
+    assert task["validatedHead"] == "1f1910ed39b023fd03af04b7df626bc7d54dd085"
     assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
     assert queue["familiesWithRepresentativeLabScenario"] == 18
     assert queue["familiesWithRealBrowserSpecimen"] == 16
