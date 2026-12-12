@@ -11,7 +11,7 @@ Date: 2026-12-12 (America/New_York)
 
 ## Executed browser checks
 
-The following behavior was exercised against the rebased `f2ec9ab0` source tree in both Chrome and Edge after the latest `bluent-v3` updates were integrated:
+The following behavior was exercised against the rebased `bluent-v3` tree including DataPager #476 (migration M65) and the DataList #475 task branch (migration M66):
 
 DataList reuses the inherited `IAsyncDisposable` contract through an explicit implementation; no new public `DataList.DisposeAsync` method is declared. Dedicated reflection and runtime tests guard this API boundary.
 
@@ -46,7 +46,7 @@ python scripts\quality\check_markdown_links.py
 git diff --check
 ```
 
-Recorded results: ESM/global JavaScript bundles built; Sass compilation succeeded (the shared legacy/Bootstrap pipeline reports upstream deprecation notices); full Release solution build succeeded with 0 warnings and 0 errors; the .NET suite passed 612/612 with 0 skipped; compiled CLR export baseline passed (140 source candidates, 0 missing/ambiguous/hidden; 838 declared component properties); `Bluent.UI.1.0.0.nupkg` was produced. The documentation contract, Skill contract and local Markdown-link checks are rerun for the submitted head.
+Recorded results: ESM/global JavaScript bundles built; Sass compilation succeeded (the shared legacy/Bootstrap pipeline reports upstream deprecation notices); full Release solution build succeeded with 0 warnings and 0 errors; the .NET suite passed 632/632 with 0 skipped; compiled CLR export baseline passed (140 source candidates, 0 missing/ambiguous/hidden; 838 declared component properties); `Bluent.UI.1.0.0.nupkg` was produced. The documentation contract, Skill contract and local Markdown-link checks are rerun for the submitted head.
 
 ## Known limits / observations
 
