@@ -29,6 +29,9 @@ Preserve the exact direct parameter surface:
 
 `TItem` remains constrained to `class`. Accessible naming is consumer-supplied through inherited `AdditionalAttributes`, normally `aria-label` or `aria-labelledby`.
 
+The compiled CLR surface also contains the public [JSInvokable] callback HandleGridKeyDownAsync(string, bool, int, bool). It must remain public for Blazor JavaScript dispatch, but is an implementation callback—not a consumer command. Do not document it as an application call.
+
+DataGridRow<TItem> and DataGridCell<TItem> remain existing CLR/Razor exports classified internal-path-review; their additive parameters coordinate the owning grid rendering and do not promote them to separately supported consumer components. The reviewed additive contract and baseline comparison are recorded in docs/v3/inventory/ISSUE-474-DATAGRID-API-REVIEW.md.
 ## Ownership and exclusions
 
 - #474 owns the grid root, row stream/virtualization coordination, shared scroll, render-mode lifecycle, grid semantics, keyboard, async states, family demo/docs/evidence.
@@ -63,6 +66,10 @@ dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
 dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
+python scripts/quality/test_v3_compiled_contract.py -v
+dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj -c Release --no-build -- . --check-contracts
+python scripts/quality/audit_v3_public_inventory.py --check
+python -m unittest discover -s scripts/quality -p test_v3_public_inventory.py -v
 python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
