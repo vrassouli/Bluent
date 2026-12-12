@@ -1,0 +1,159 @@
+@page "/components/data-lists"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.Core
+@using Bluent.UI.Demo.Pages.Components.ViewModels
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<PageTitle>Data Lists â€” Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-50 m-auto">
+        <ShowcaseHeader Title="Data Lists"
+                        Purpose="Render collection-backed and provider-backed records as a virtualized list with single- or multiple-selection state."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="Items, ItemsProvider, ItemTemplate, ItemKey, ItemsSize, PlaceHolder, EmptyContent, SelectedItem, SelectedData, SelectionMode, and RefreshDataAsync."
+                        SourcePath="DataLists.razor"
+                        Notes="Use exactly one data source: Items or ItemsProvider. The provider receives Blazor's cancellation token and paging range. Selection modes use listbox semantics; SelectionMode.None uses a semantic list so item templates may contain independent actions." />
+
+        <h3>Collection-backed Â· single selection</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <DataList TItem="DataGridSampleModel"
+                      Items="_featuredPeople"
+                      ItemKey="person => person.Id"
+                      ItemsSize="56"
+                      @bind-SelectedItem="_selectedPerson"
+                      Style="height: 260px; overflow-y: auto;"
+                      aria-label="Featured people">
+                <ItemTemplate Context="person">
+                    <div class="data-list-demo-person">
+                        <div class="data-list-demo-avatar" aria-hidden="true">
+                            @person.FirstName.Substring(0, 1)
+                        </div>
+                        <div class="data-list-demo-person-copy">
+                            <strong>@person.FirstName @person.LastName</strong>
+                            <span>@person.Nationality Â· @person.Birthdate</span>
+                        </div>
+                    </div>
+                </ItemTemplate>
+            </DataList>
+            <p class="mt-3" aria-live="polite">
+                Selected: @(_selectedPerson?.ToString() ?? "None")
+            </p>
+        </section>
+
+        <h3>Provider-backed Â· multiple selection Â· 1,000 records</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p class="mb-3">
+                This example uses a virtualized provider. Scrolling requests only the visible range;
+                each request observes Blazor's cancellation token.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <Button Text="Simulate provider failure" Appearance="ButtonAppearance.Outline"
+                        OnClick="SimulateProviderFailureAsync" />
+                <Button Text="Retry provider" Appearance="ButtonAppearance.Primary"
+                        OnClick="RetryProviderAsync" />
+                <Button Text="Clear selection" Appearance="ButtonAppearance.Subtle"
+                        OnClick="ClearRemoteSelection" />
+            </div>
+            <DataList @ref="_remoteList"
+                      TItem="DataGridSampleModel"
+                      ItemsProvider="LoadPeopleAsync"
+                      ItemKey="person => person.Id"
+                      @bind-SelectedData="_selectedPeople"
+                      SelectionMode="SelectionMode.Multiple"
+                      ItemsSize="56"
+                      Style="height: 300px; overflow-y: auto;"
+                      aria-label="All people, multiple selection">
+                <ItemTemplate Context="person">
+                    <div class="data-list-demo-person">
+                        <div class="data-list-demo-avatar" aria-hidden="true">
+                            @person.FirstName.Substring(0, 1)
+                        </div>
+                        <div class="data-list-demo-person-copy">
+                            <strong>@person.FirstName @person.LastName</strong>
+                            <span>Record #@person.Id Â· @person.Nationality</span>
+                        </div>
+                    </div>
+                </ItemTemplate>
+                <PlaceHolder Context="placeholder">
+                    <div class="data-list-demo-placeholder">
+                        <span class="data-list-placeholder-line"></span>
+                        <span class="data-list-placeholder-line"></span>
+                    </div>
+                </PlaceHolder>
+            </DataList>
+            <p class="mt-3" aria-live="polite">
+                Selected records: @_selectedPeople.Count
+            </p>
+            @if (_selectedPeople.Count > 0)
+            {
+                <ul class="data-list-demo-selection">
+                    @foreach (var person in _selectedPeople)
+                    {
+                        <li @key="person.Id">@person.FirstName @person.LastName</li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <h3>Empty content</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <DataList TItem="DataGridSampleModel"
+                      Items="_emptyPeople"
+                      ItemKey="person => person.Id"
+                      ItemsSize="56"
+                      SelectionMode="SelectionMode.None"
+                      aria-label="No matching people">
+                <ItemTemplate Context="person">
+                    <span>@person.FirstName @person.LastName</span>
+                </ItemTemplate>
+                <EmptyContent>
+                    <span>No people match the current filter.</span>
+                </EmptyContent>
+            </DataList>
+        </section>
+    </div>
+</div>
+
+@code {
+    private readonly List<DataGridSampleModel> _allPeople = DataGridSampleModel.LoadSample(1000).ToList();
+    private readonly List<DataGridSampleModel> _featuredPeople = DataGridSampleModel.LoadSample(8).ToList();
+    private readonly List<DataGridSampleModel> _emptyPeople = [];
+    private DataGridSampleModel? _selectedPerson;
+    private List<DataGridSampleModel> _selectedPeople = [];
+    private DataList<DataGridSampleModel>? _remoteList;
+    private bool _simulateProviderFailure;
+
+    private async ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadPeopleAsync(ItemsProviderRequest request)
+    {
+        await Task.Delay(120, request.CancellationToken);
+        request.CancellationToken.ThrowIfCancellationRequested();
+
+        if (_simulateProviderFailure)
+            throw new InvalidOperationException("The demo provider is configured to fail.");
+
+        var page = _allPeople
+            .Skip(request.StartIndex)
+            .Take(request.Count)
+            .ToArray();
+
+        return new ItemsProviderResult<DataGridSampleModel>(page, _allPeople.Count);
+    }
+
+    private async Task SimulateProviderFailureAsync()
+    {
+        _simulateProviderFailure = true;
+        if (_remoteList is not null)
+            await _remoteList.RefreshDataAsync();
+    }
+
+    private async Task RetryProviderAsync()
+    {
+        _simulateProviderFailure = false;
+        if (_remoteList is not null)
+            await _remoteList.RefreshDataAsync();
+    }
+
+    private void ClearRemoteSelection() => _selectedPeople = [];
+}

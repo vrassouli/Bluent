@@ -52,6 +52,8 @@ public partial class ListItem
             RenderLegacyItem(builder);
         else if (List.IsSelectionList)
             RenderSelectionItem(builder);
+        else if (List.UsesDataListRenderer)
+            RenderDataListStaticItem(builder);
         else
             RenderPlainListItem(builder);
     };
@@ -314,6 +316,17 @@ public partial class ListItem
         builder.AddContent(12, ItemContent);
         builder.CloseElement();
         builder.CloseRegion();
+        builder.CloseElement();
+    }
+    private void RenderDataListStaticItem(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, "div");
+        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddAttribute(2, "id", GetItemId());
+        builder.AddAttribute(3, "class", GetComponentClass());
+        builder.AddAttribute(4, "style", Style);
+        builder.AddAttribute(5, "role", "listitem");
+        builder.AddContent(6, ItemContent);
         builder.CloseElement();
     }
     private void RenderPlainListItem(RenderTreeBuilder builder)

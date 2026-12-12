@@ -284,3 +284,91 @@
         outline-offset: 2px;
     }
 }
+
+.data-list-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.bui-list[data-bui-data-list] {
+    width: 100%;
+    min-width: 0;
+
+    // Blazor Virtualize requires spacer and item elements to form a
+    // single vertical block stack. Shared List rows are flex by default.
+    > .listitem {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.bui-list[data-bui-data-list].multiple {
+    > .listitem {
+        position: relative;
+    }
+
+    > .listitem > .selector {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 8px;
+        z-index: 1;
+        width: 28px;
+        min-height: 0;
+        margin-inline-start: 0;
+        pointer-events: none;
+    }
+
+    > .listitem > .content {
+        padding-inline-start: 44px;
+    }
+}
+.data-list-empty,
+.data-list-error {
+    margin-block-end: 8px;
+    padding: 12px;
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusMedium);
+    color: var(--colorNeutralForeground1);
+}
+
+.data-list-empty {
+    background: var(--colorNeutralBackground2);
+}
+
+.data-list-error {
+    background: var(--colorSubtleBackground);
+}
+
+.data-list-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px 12px;
+}
+
+.data-list-placeholder-line {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 48px;
+    height: 8px;
+    border-radius: var(--borderRadiusCircular);
+    background: var(--colorNeutralBackground5);
+}
+
+@media (forced-colors: active) {
+    .data-list-empty,
+    .data-list-error {
+        border-color: CanvasText;
+        color: CanvasText;
+        background: Canvas;
+    }
+
+    .data-list-placeholder-line {
+        border: 1px solid GrayText;
+        background: Canvas;
+    }
+}

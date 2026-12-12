@@ -13,6 +13,12 @@ public partial class ItemsList : IAsyncDisposable
     private ListItem? _activeItem;
     private bool _hasNavigationItems;
     private ElementReference _listElement;
+
+    internal ElementReference ListElement
+    {
+        get => _listElement;
+        set => _listElement = value;
+    }
     private ListKeyboardInterop? _keyboardInterop;
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
@@ -21,10 +27,12 @@ public partial class ItemsList : IAsyncDisposable
     [Parameter] public SelectionMode SelectionMode { get; set; } = SelectionMode.Single;
     [Parameter] public EventCallback<IEnumerable<ListItem>> SelectedItemsChanged { get; set; }
 
-    internal bool UsesLegacyRenderer =>
+    internal virtual bool UsesLegacyRenderer =>
         GetType() != typeof(ItemsList) ||
         (AdditionalAttributes?.TryGetValue("role", out var role) == true &&
          string.Equals(Convert.ToString(role), "presentation", StringComparison.OrdinalIgnoreCase));
+
+    internal virtual bool UsesDataListRenderer => false;
 
     internal bool IsSelectionList =>
         !UsesLegacyRenderer &&
@@ -133,7 +141,7 @@ public partial class ItemsList : IAsyncDisposable
         _ = SelectedItemsChanged.InvokeAsync(_items.Where(item => item.Selected).ToArray());
     }
 
-    internal async Task OnItemSelectionChangedAsync(ListItem listItem)
+    internal virtual async Task OnItemSelectionChangedAsync(ListItem listItem)
     {
         if (listItem.Selected && SelectionMode == SelectionMode.Single)
         {
@@ -146,6 +154,16 @@ public partial class ItemsList : IAsyncDisposable
         await SelectedItemsChanged.InvokeAsync(selectedItems);
     }
 
+    internal virtual Task<ListItem?> GetVirtualizedNavigationItemAsync(ListItem? currentItem, string key) =>
+        Task.FromResult<ListItem?>(null);
+
+    internal ListItem? FindRegisteredItem(Func<ListItem, bool> predicate) =>
+        _items.FirstOrDefault(predicate);
+
+    internal ValueTask<bool> ScrollToVirtualItemAsync(int index, float itemSize) =>
+        _keyboardInterop is null
+            ? ValueTask.FromResult(false)
+            : _keyboardInterop.ScrollToVirtualItemAsync(_listElement, index, itemSize);
     internal int GetTabIndex(ListItem item)
     {
         if (!IsSelectionList || item.IsDisabledItem)
@@ -180,7 +198,7 @@ public partial class ItemsList : IAsyncDisposable
         return _activeItem;
     }
 
-    private async Task HandleKeyDownAsync(KeyboardEventArgs args)
+    internal async Task HandleKeyDownAsync(KeyboardEventArgs args)
     {
         if (!IsSelectionList || _items.Count == 0)
             return;
@@ -214,7 +232,8 @@ public partial class ItemsList : IAsyncDisposable
             return;
         }
 
-        var nextItem = args.Key switch
+        var nextItem = await GetVirtualizedNavigationItemAsync(activeItem, args.Key);
+        nextItem ??= args.Key switch
         {
             "ArrowDown" => enabledItems[(currentIndex + 1) % enabledItems.Length],
             "ArrowUp" => enabledItems[(currentIndex - 1 + enabledItems.Length) % enabledItems.Length],

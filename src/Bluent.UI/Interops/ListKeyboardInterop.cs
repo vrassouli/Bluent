@@ -22,6 +22,11 @@ internal sealed class ListKeyboardInterop : IAsyncDisposable
         await _module.InvokeAsync<bool>("attachListKeyboard", element);
     }
 
+    public async ValueTask<bool> ScrollToVirtualItemAsync(ElementReference element, int index, float itemSize)
+    {
+        _module ??= await _moduleTask.Value;
+        return await _module.InvokeAsync<bool>("scrollToVirtualListItem", element, index, itemSize);
+    }
     public async ValueTask DisposeAsync()
     {
         try

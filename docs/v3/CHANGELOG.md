@@ -13,6 +13,12 @@
 - Unreleased v3 task-branch work only; the released 2.x DataPager reference and package remain unchanged. Browser forced-colors/reduced-motion and Chromium AX inspection are emulated/diagnostic, not native OS contrast, spoken screen-reader or WCAG certification.
 
 
+### DataList (#475) - collection/provider-backed virtualized selection
+
+- Preserve the existing DataList-owned parameters and `RefreshDataAsync()` method. Add a mutually exclusive collection/provider contract, cancellation-aware range loading, localized loading/empty/error states, and stable selection snapshots. Retain the legacy `SelectedData`/`SelectedItem` behavior and the inherited `IAsyncDisposable` contract; no public DataList API member is added.
+- Add named listbox/option versus static list/listitem semantics, fixed 56px virtualized rows, and absolute-index Home/End/ArrowUp/ArrowDown navigation across a 1,000-record provider. Non-selectable rows may host native actions; selectable option templates remain presentational.
+- Add the collection/provider demo, canonical v3 reference, design/API contract, task Skill, migration M66 and runtime evidence. On the rebased head, Release build is clean, the compiled CLR export snapshot passes without API changes, and 612/612 .NET tests pass. Chrome/Edge local checks cover selection, keyboard boundaries, provider retry, RTL and responsive overflow. Native Windows Contrast Themes, spoken assistive technology and production InteractiveServer/hosted exact-head acceptance remain separate gates. Released 2.x packages are unchanged.
+
 ### Tree (#477) — hierarchy semantics, keyboard focus and checkbox state
 
 - Preserve the source-backed Tree / TreeItem parameter and callback surfaces, including the SharedContext CascadingParameter and the existing compiled CLR contract. Add a named role=tree root, treeitem / group hierarchy semantics, level/position metadata, branch-only expanded state and a single roving Tab stop without inventing aria-selected.
