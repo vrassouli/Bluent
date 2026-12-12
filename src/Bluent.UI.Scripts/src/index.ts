@@ -18,3 +18,4 @@ import { initializeBluentUI } from './autoInit';
 
 export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, NavListKeyboard, Popover, ScrollSync, TabListKeyboard, ToolbarKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard };
 export { getTextSelection, setTextSelection, trackTextSelection, stopTrackingTextSelection } from './TextField/TextField';
+export { attachTreeKeyboard, detachTreeKeyboard, isTreeRtl, activateTreeItem } from "./Tree/TreeKeyboard";
