@@ -4,10 +4,10 @@
 
 - Issue: [#477 — Tree](https://github.com/vrassouli/Bluent/issues/477)
 - Parent epic: [#416 — Bluent v3 component families](https://github.com/vrassouli/Bluent/issues/416)
-- Task branch: v3/issue-477-tree
-- PR target: bluent-v3 only
+- Task branch: `v3/issue-477-tree` (deleted after merge)
+- PR: [#630](https://github.com/vrassouli/Bluent/pull/630), squash-merged into `bluent-v3` on 2026-12-12
 - Local validation date: 2026-12-12
-- Workflow at this checkpoint: In progress; hosted exact-head CI and PR review are still gates.
+- Workflow status: Done; issue #477 is closed and Project #5 Status is Done. Hosted PR checks passed 68/68 on reviewed head `d5a58fe87c2a85c11379a0943a956507fd08fd67`; merge commit: `a168592359f9dce45d21f57dc0093d69fd202ce4`.
 - No Dev/main/stable/2.x branch, published package, release or deployment is changed.
 
 ## Design source
@@ -51,8 +51,8 @@ The three boards were visually inspected and updated to **AI REVIEWED · DELEGAT
 | Demo.Pages Release build | 0 warnings / 0 errors. |
 | InteractiveServer SSR fixture Release build | 0 warnings / 0 errors. |
 | Full solution Release build and complete test suite | 0 warnings / 0 errors; 603/603 tests passed. |
-| TypeScript ESM/global bundle | Build passed before final asset re-verification. |
-| SCSS / shipped CSS | Build passed before final asset re-verification. |
+| TypeScript ESM/global bundle | Build passed; generated Tree keyboard exports are included in shipped assets. |
+| SCSS / shipped CSS | Build passed; regenerated shipped styles include Tree grid and reduced-motion rules. |
 | Browser profiles | Each QA-owned profile cleaned; all four latest runs report 0 remaining Chromium processes. |
 
 ## Browser matrix — 2026-12-12
@@ -78,4 +78,4 @@ Each run stores a JSON report and PNG capture in runtime/. The first exploratory
 - No native OS high-contrast visual check or spoken screen-reader transcript was performed for this issue.
 - No pixel-diff certification or independent human designer sign-off is claimed.
 - Built-in async child loading, provider-backed hierarchy and accessible virtualization are not part of the current Tree API or task acceptance.
-- Exact-head hosted GitHub Actions and final PR acceptance remain pending.
+- Exact-head hosted GitHub Actions: 68/68 checks passed on the reviewed head. PR #630 was accepted and squash-merged into `bluent-v3` at `a168592359f9dce45d21f57dc0093d69fd202ce4` on 2026-12-12; issue #477 is closed and Project #5 Status is Done.

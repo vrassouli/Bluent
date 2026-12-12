@@ -1,8 +1,8 @@
 # Tree #477 — delegated AI engineering review
 
 Date: 2026-12-12
-Branch: v3/issue-477-tree
-PR target: bluent-v3
+Task branch: `v3/issue-477-tree` (deleted after merge)
+PR: [#630](https://github.com/vrassouli/Bluent/pull/630), targeting `bluent-v3`, merged 2026-12-12
 Review type: delegated AI technical, design, API, accessibility and runtime review. No human reviewer or independent designer signature is represented.
 
 ## Criteria reviewed
@@ -36,10 +36,13 @@ Visual review found and corrected a reserved checkbox column in no-checkbox mode
 
 ## Residual boundaries
 
-No built-in async child provider or Tree virtualization adapter exists; neither is claimed. Native Windows Contrast Themes, spoken Narrator/NVDA/JAWS/VoiceOver, independent human designer sign-off, pixel-diff certification and blanket WCAG certification were not performed. Exact-head hosted GitHub Actions and PR acceptance are still required before the workflow can move to Review/Done.
+No built-in async child provider or Tree virtualization adapter exists; neither is claimed. Native Windows Contrast Themes, spoken Narrator/NVDA/JAWS/VoiceOver, independent human designer sign-off, pixel-diff certification and blanket WCAG certification were not performed. Exact-head hosted GitHub Actions passed 68/68 checks, and the delegated AI acceptance review accepted PR #630 for squash merge into `bluent-v3`. These unperformed native/human checks remain explicit evidence boundaries, not claims of completed testing.
 
-## Commit under review
+## Delivery closure
 
-This report is part of the #477 task branch. Update the exact commit below after the evidence/docs checkpoint is committed:
-- Source/evidence checkpoint: pending commit.
-- Hosted CI: pending exact PR head.
+- Exact reviewed source/evidence head: `d5a58fe87c2a85c11379a0943a956507fd08fd67`.
+- Hosted GitHub checks on that exact head: 68/68 passed; zero failed or pending.
+- PR [#630](https://github.com/vrassouli/Bluent/pull/630) was squash-merged into `bluent-v3` on 2026-12-12.
+- Merge commit: `a168592359f9dce45d21f57dc0093d69fd202ce4`.
+- Issue #477 is closed; Project #5 Status is `Done`.
+- The task branch was deleted after merge; no Dev/main/2.x merge, publish or deployment occurred.
