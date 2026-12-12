@@ -24,6 +24,7 @@ def payload():
         if item["classification"] == "public-candidate":
             by_family[item["family"]].append(item)
     specimens = {x["family"]: x for x in pilot["families"]}
+    task_evidence = {x["issue"]: x for x in pilot.get("componentIssueEvidence", [])}
     entries = []
     for family in FAMILIES:
         components = by_family[family]
@@ -75,7 +76,8 @@ def payload():
             "outstanding": (
                 "Full public API/property/event/state mapping, design parity, "
                 "theme/RTL/keyboard/accessibility and all render-mode tests"
-            )
+            ),
+            **({"taskEvidence": task_evidence[ISSUES[family]]} if ISSUES[family] in task_evidence else {})
         })
     assert len(entries) == 66
     assert [x["issue"] for x in entries] == list(range(428, 494))

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### DataPager (#476) — bounded navigation, callback ownership and URL semantics
+
+- Preserve the existing 18 direct parameters while correcting parent-owned asynchronous callback navigation, local uncontrolled state and exact configurable URL query-key behavior. Preserve repeated unrelated query pairs and fragments; keep native anchors and native disabled boundary buttons.
+- Bound page-number rendering to 1–100, normalize page positions, use wide arithmetic for extreme page counts, and expose a named navigation landmark with exactly one `aria-current="page"` plus localized icon-only names.
+- Add the callback/URL/boundary/RTL/custom-label/custom-icon/zero-page/Int32-maximum showcase, canonical reference, Penpot design/API contract, task Skill, M65 migration record and dedicated issue evidence. No page-size, total-items, data-fetch, loading, empty/error or virtualization API is added.
+- Focused renderer tests: 20/20; full Release solution: 623/623 tests and 0 warnings / 0 errors. Windows Chrome/Edge × WebAssembly/production InteractiveServer: 92/92 assertions across four cells; generic browser compatibility matrix 4/4; 68/68 PR checks passed. Hosted JSON reports and 16 screenshots are retained under `docs/v3/quality/evidence/issue-476/browser-windows/`.
+- Unreleased v3 task-branch work only; the released 2.x DataPager reference and package remain unchanged. Browser forced-colors/reduced-motion and Chromium AX inspection are emulated/diagnostic, not native OS contrast, spoken screen-reader or WCAG certification.
+
+
 - [Bluent.UI, v3 development] DataGrid #474 replaces separate frozen/main virtualizer streams with one row virtualization pipeline and sticky frozen cells, adds named grid/row/cell semantics, active-descendant keyboard navigation, RTL-aware horizontal movement, provider busy/empty/error handling, prerender-safe JS initialization and disposal cleanup. The direct DataGrid public parameter/method surface is preserved; `DataGridColumn<TItem>` remains owned by #508. The existing `/components/data-grids` demo is expanded; canonical v3 docs, design/API contract, source inventory, task Skill and migration M61 are added. Figma fallback design is editable but remains an engineering proposal; Penpot was unavailable in this session. Local verification (2026-12-12): TypeScript and SCSS builds passed; Release solution build with -warnaserror passed; focused DataGrid tests 6/6 and full solution tests 574/574; v3 docs contract 0 findings, Skill contract 7 files/0 errors, 382 Markdown files, docs tests 22/22 and Skill tests 6/6. Chrome/Edge x WebAssembly/Release Production InteractiveServer passed 52/52 real-browser assertions with zero console errors or page exceptions. Exact-head hosted CI remains pending; forced-colors is browser-emulated only and native OS contrast, spoken AT and independent design sign-off are not claimed. Unreleased and isolated to `bluent-v3`; 2.x docs/packages are unchanged.
 
 

@@ -84,6 +84,66 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
                and not x["componentDesignAccepted"] and not x["browserMatrixAccepted"]
                for x in queue["families"]), "Lab platform evidence cannot auto-accept family issues"
 
+    # Dedicated component-issue implementation evidence is NOT a representative Lab pilot.
+    datapager = next(x for x in queue["families"] if x["family"] == "DataPager")
+    task = datapager.get("taskEvidence")
+    assert task is not None and task["issue"] == 476
+    assert task["classification"] == "dedicated_component_issue_evidence_not_lab_pilot"
+    assert task["includedInRepresentativePilotCount"] is False
+    assert task["taskBranch"] == "v3/issue-476-datapager"
+    assert task["localEvidence"]["focusedDataPagerRenderSemantics"] == "20/20"
+    assert task["localEvidence"]["realEmbeddedResourceManagerLocalization"] == "en-US_and_fa-IR_passed"
+    # DataPager's owned Penpot artifact is primary; an older Figma draft is historical only.
+    design = task["designReview"]
+    assert design["platform"] == "Penpot"
+    assert design["fileId"] == "b64f6665-c9ab-80b5-8008-c4ac99d9d000"
+    assert design["pageId"] == "f7ee29a8-1f36-8010-8009-162983595365"
+    assert len(design["boards"]) == 3
+    assert "Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100)" in design["verified"]
+    assert task["hostedCi"]["status"] in {"running", "pending_new_commit", "pending_synced_head", "pending_final_head", "success"}
+    assert task["pullRequest"] == 631 and task["pullRequestDraft"] is False
+    assert len(task["validatedHead"]) == 40
+    assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
+    assert queue["familiesWithRepresentativeLabScenario"] == 18
+    assert queue["familiesWithRealBrowserSpecimen"] == 16
+
+    # Issue #476 owns a separate, reproducible 2x2 browser/runtime acceptance matrix.
+    repo_root = Path(__file__).resolve().parents[2]
+    workflow = (repo_root / ".github/workflows/v3-compatibility-browsers.yml").read_text(encoding="utf-8")
+    probe = (repo_root / "scripts/quality/probe_v3_datapager.mjs").read_text(encoding="utf-8")
+    wasm_runner = (repo_root / "scripts/quality/run_v3_datapager.ps1").read_text(encoding="utf-8")
+    server_runner = (repo_root / "scripts/quality/run_v3_datapager_server.ps1").read_text(encoding="utf-8")
+    server_route = (repo_root / "src/Bluent.UI.Demo.SSR/Components/Pages/DataPagersInteractiveServerProbe.razor").read_text(encoding="utf-8")
+    assert "datapager-acceptance:" in workflow
+    assert "browser: [Chrome, Edge]" in workflow
+    assert "render_mode: [WebAssembly, InteractiveServer]" in workflow
+    assert "github.head_ref == 'v3/issue-476-datapager'" in workflow
+    assert "run_v3_datapager.ps1" in workflow and "run_v3_datapager_server.ps1" in workflow
+    assert "async function clickPagerControl" in probe and "Input.dispatchMouseEvent" in probe
+    assert 'runtimeMode === "InteractiveServer" ? 60000 : 15000' in probe
+    assert probe.count("interactionTimeoutMs") == 5
+    assert '"CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append' in workflow
+    assert "forced-colors" in probe and "Accessibility.getFullAXTree" in probe
+    assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "WebAssembly"' in wasm_runner
+    assert "probe_v3_datapager.mjs" in wasm_runner
+    assert "Remove-Item $componentBundle -Force" in wasm_runner
+    assert '"src\\Bluent.UI\\Bluent.UI.csproj"' in wasm_runner
+    assert wasm_runner.index("dotnet build $componentProject") < wasm_runner.index("dotnet build $project")
+    assert "Bluent.UI component CSS bundle was not regenerated" in wasm_runner
+    assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "InteractiveServer"' in server_runner
+    assert "probe_v3_datapager.mjs" in server_runner
+    assert "Remove-Item $componentBundle -Force" in server_runner
+    assert '"src\\Bluent.UI\\Bluent.UI.csproj"' in server_runner
+    assert server_runner.index("dotnet build $componentProject") < server_runner.index("dotnet publish $project")
+    assert "Bluent.UI component CSS bundle was not regenerated" in server_runner
+    assert '@page "/compatibility/data-pagers-server"' in server_route
+    assert 'data-ready="@(_interactiveReady ? "true" : "false")"' in server_route
+    assert '[SupplyParameterFromQuery(Name = "pageIndex")]' in server_route
+    assert 'PageChanged="@OnPageChangedAsync"' in server_route
+    demo_pagers = (repo_root / "src/Bluent.UI.Demo.Pages/Pages/Components/DataPagers.razor").read_text(encoding="utf-8")
+    assert 'id="datapagers-current-page" class="mb-0" aria-live="polite"' in demo_pagers
+    assert 'id="datapagers-current-page" aria-live="polite"' in server_route
+
     design = gate["designReview"]
     assert design["status"] == "pending"
     assert design["platform"] == "Penpot"

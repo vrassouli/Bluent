@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+### DataPager (#476) — bounded navigation, callback ownership and URL semantics
+
+- Preserve the existing 18 direct parameters while correcting parent-owned asynchronous callback navigation, local uncontrolled state and exact configurable URL query-key behavior. Preserve repeated unrelated query pairs and fragments; keep native anchors and native disabled boundary buttons.
+- Bound page-number rendering to 1–100, normalize page positions, use wide arithmetic for extreme page counts, and expose a named navigation landmark with exactly one `aria-current="page"` plus localized icon-only names.
+- Add the callback/URL/boundary/RTL/custom-label/custom-icon/zero-page/Int32-maximum showcase, canonical reference, Penpot design/API contract, task Skill, M65 migration record and dedicated issue evidence. No page-size, total-items, data-fetch, loading, empty/error or virtualization API is added.
+- Focused renderer tests: 20/20; full Release solution: 623/623 tests and 0 warnings / 0 errors. Windows Chrome/Edge × WebAssembly/production InteractiveServer: 92/92 assertions across four cells; generic browser compatibility matrix 4/4; 68/68 PR checks passed. Hosted JSON reports and 16 screenshots are retained under `docs/v3/quality/evidence/issue-476/browser-windows/`.
+- Unreleased v3 task-branch work only; the released 2.x DataPager reference and package remain unchanged. Browser forced-colors/reduced-motion and Chromium AX inspection are emulated/diagnostic, not native OS contrast, spoken screen-reader or WCAG certification.
+
+
 ### Tree (#477) — hierarchy semantics, keyboard focus and checkbox state
 
 - Preserve the source-backed Tree / TreeItem parameter and callback surfaces, including the SharedContext CascadingParameter and the existing compiled CLR contract. Add a named role=tree root, treeitem / group hierarchy semantics, level/position metadata, branch-only expanded state and a single roving Tab stop without inventing aria-selected.

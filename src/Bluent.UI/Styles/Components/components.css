@@ -2414,14 +2414,26 @@
 }
 .bui-data-pager {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  min-width: 0;
 }
-.bui-data-pager > ul {
+.bui-data-pager > .bui-button-group {
   display: flex;
-  gap: 0.5rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.bui-data-pager .bui-data-pager-pages {
+  flex: 0 1 auto;
+}
+.bui-data-pager .bui-data-pager-directional .icon,
+.bui-data-pager .bui-data-pager-directional .active-icon {
+  transform-origin: center;
+}
+.bui-data-pager:dir(rtl) .bui-data-pager-directional .icon, .bui-data-pager:dir(rtl) .bui-data-pager-directional .active-icon {
+  transform: scaleX(-1);
 }
 
 .dialog-wrapper {

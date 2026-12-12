@@ -391,7 +391,51 @@
       "completeDemoAcceptance": false,
       "componentDesignAccepted": false,
       "browserMatrixAccepted": false,
-      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests"
+      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests",
+      "taskEvidence": {
+        "issue": 447,
+        "family": "Tag",
+        "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+        "status": "implementation_complete_draft_pr",
+        "pullRequest": 584,
+        "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/584",
+        "pullRequestDraft": true,
+        "baseBranch": "bluent-v3",
+        "taskBranch": "v3/issue-447-tag",
+        "validatedHead": "2c73c87559852643d1ed3db696133d0a793656bd",
+        "localEvidence": {
+          "fullSolutionTests": "403/403",
+          "focusedTagHtmlRenderer": "16/16",
+          "compiledClrContractTests": "14/14",
+          "compiledClrContractDelta": "one_additive_Tag_DismissButtonAriaLabel_parameter",
+          "chromeWebAssembly": "28/28",
+          "chromeInteractiveServer": "28/28",
+          "edgeWebAssembly": "28/28",
+          "edgeInteractiveServer": "28/28",
+          "totalBrowserAssertions": "112/112",
+          "documentationContract": "0_findings",
+          "skillContract": "0_errors",
+          "markdownLinks": "285_files_0_broken",
+          "cleanupRemainingOwnedBrowserProcesses": 0
+        },
+        "designReview": {
+          "status": "pending",
+          "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "page": 69,
+          "boards": [
+            "2d867da4-b22b-803b-8009-07cc76cc35e0",
+            "2d867da4-b22b-803b-8009-07cc7a6aa29e",
+            "2d867da4-b22b-803b-8009-07cc81141161"
+          ],
+          "approvalEvidence": "Editable AI-reviewed proposal boards exported and inspected; independent maintainer approval and pixel-diff acceptance are not recorded."
+        },
+        "hostedCi": {
+          "status": "rerun_required_after_reviewed_api_snapshot_and_whitespace_fix",
+          "note": "The original PR head exposed the expected Tag API snapshot delta and one trailing-whitespace defect. Both are fixed on the task branch; the updated head must pass exact-head CI."
+        },
+        "includedInRepresentativePilotCount": false,
+        "countingNote": "This issue-specific implementation evidence does not add a 19th Component Lab representative pilot and does not change the 18/66/0 family acceptance counts."
+      }
     },
     {
       "family": "Spinner",
@@ -980,7 +1024,125 @@
       "completeDemoAcceptance": false,
       "componentDesignAccepted": false,
       "browserMatrixAccepted": false,
-      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests"
+      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests",
+      "taskEvidence": {
+        "issue": 476,
+        "family": "DataPager",
+        "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+        "status": "pr_open_ready_for_review",
+        "pullRequest": 631,
+        "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/631",
+        "pullRequestDraft": false,
+        "baseBranch": "bluent-v3",
+        "taskBranch": "v3/issue-476-datapager",
+        "validatedHead": "e138f17081e25d869d81f5b2053175f81bcb0072",
+        "localEvidence": {
+          "focusedDataPagerRenderSemantics": "20/20",
+          "bluentUiReleaseBuild": "0_warnings_0_errors",
+          "demoPagesReleaseBuild": "0_warnings_0_errors",
+          "scssBuild": "passed",
+          "remaining": "accepted_PR_merge_into_bluent-v3_only",
+          "realEmbeddedResourceManagerLocalization": "en-US_and_fa-IR_passed",
+          "fullSolutionReleaseBuild": "0_warnings_0_errors",
+          "fullSolutionReleaseTests": "623/623",
+          "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
+          "productionInteractiveServer": "Chrome_and_Edge_Windows_158_23/23_each_hosted_plus_Chrome_159_23/23_local",
+          "automatedBrowserArtifacts": "hosted_Windows_Chrome_Edge_x_WebAssembly_InteractiveServer_4x23_92/92_JSON_and_16_PNGs_retained_under_browser-windows_plus_local_Chrome_JSON_PNG",
+          "dedicatedBrowserMatrix": "Windows_exact_head_run_49023053971_all_4_cells_passed_23/23_each_92/92_total",
+          "mergedBaseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4",
+          "browserViewportWidths": "320_390_768_1440_all_passed_in_all_4_hosted_Windows_cells_and_both_local_runtimes",
+          "browserDiagnostics": "zero_console_errors_uncaught_runtime_exceptions_or_failed_resources_in_all_4_hosted_Windows_reports_and_both_local_runtimes",
+          "cssBundleFreshness": "fixed_and_hosted_verified: both runners remove stale generated CSS, separately Release-build Bluent.UI, assert the bundle exists, then build/publish the consuming host; all four hosted cells had zero failed static resources",
+          "showcase": "expanded_and_Release-built: all 18 direct parameters across callback, URL, ButtonShape, four boundary Show flags, four text labels, four icon overrides, Page/PageChanged/PageCount/MaxPageButtons/PageQueryParameter; includes Int32.MaxValue with 100-button cap, zero PageCount, normalized invalid Page, beginning/middle/end/short, URL, RTL",
+          "demoReleaseBuild": "Bluent.UI.Demo.Pages Release build passed -warnaserror on current uncommitted docs/demo head; full solution Release build 0 warnings/0 errors and 623/623 tests passed"
+        },
+        "designReview": {
+          "status": "ai_reviewed_penpot_primary_design_implemented_parity_review_recorded",
+          "platform": "Penpot",
+          "file": "Bluent v3 Design System",
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageName": "87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED",
+          "pageId": "f7ee29a8-1f36-8010-8009-162983595365",
+          "boards": [
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629cfeca6f2",
+              "name": "#476 · DataPager anatomy & public API"
+            },
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629e623b8db",
+              "name": "#476 · DataPager states, themes & responsive behavior"
+            },
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629e90a594d",
+              "name": "#476 · DataPager accessibility, keyboard & lifecycle contract"
+            }
+          ],
+          "verified": "Three editable Penpot boards were created, exported and visually inspected. Board 2 states: Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100). AI-authored/reviewed; no independent human designer signature, pixel-diff certification or native spoken AT result is claimed.",
+          "historicalFigmaFallback": {
+            "fileKey": "JfxkDgSbNr8W0ppUZPQPHc",
+            "boards": [
+              "491:204",
+              "491:312",
+              "491:447"
+            ],
+            "role": "historical_alternate_not_current_source_of_truth"
+          }
+        },
+        "hostedCi": {
+          "status": "success",
+          "runId": 49023053971,
+          "runUrl": "https://github.com/vrassouli/Bluent/actions/runs/49023053971",
+          "branchHead": "e138f17081e25d869d81f5b2053175f81bcb0072",
+          "testedMergeCommit": "6a808dd7474cc22def49fe35ccca3eed02d0de42",
+          "dedicatedDataPagerMatrix": {
+            "status": "success",
+            "cells": 4,
+            "passed": 92,
+            "failed": 0,
+            "perCell": {
+              "Chrome/WebAssembly": "23/23",
+              "Chrome/InteractiveServer": "23/23",
+              "Edge/WebAssembly": "23/23",
+              "Edge/InteractiveServer": "23/23"
+            },
+            "browserVersions": {
+              "Chrome": "158.0.8127.108",
+              "Edge": "158.0.4370.61"
+            },
+            "consoleErrors": 0,
+            "uncaughtRuntimeExceptions": 0,
+            "failedResources": 0,
+            "viewportWidthsCssPx": [
+              320,
+              390,
+              768,
+              1440
+            ]
+          },
+          "genericCompatibilityMatrix": {
+            "status": "success",
+            "cells": 4,
+            "passed": 4,
+            "failed": 0
+          },
+          "pullRequestChecks": {
+            "success": 68,
+            "failure": 0,
+            "pending": 0
+          },
+          "baselineRelease": "passed_build_tests_and_five_package_validation",
+          "sourceDocsAndRepoQuality": "docs_skills_token_contract_public_census_package_boundary_component_lab_interaction_source_real_browser_lab_firefox_and_webkit_all_passed",
+          "artifacts": [
+            "browser-windows/chrome-webassembly-datapager.json",
+            "browser-windows/chrome-interactiveserver-datapager.json",
+            "browser-windows/edge-webassembly-datapager.json",
+            "browser-windows/edge-interactiveserver-datapager.json"
+          ],
+          "note": "Four hosted reports and sixteen PNG screenshots retained in repository. CI ran on the synthetic PR merge commit; branchHead records exact task branch head. No native Windows Contrast Themes or spoken screen-reader acceptance is claimed."
+        },
+        "includedInRepresentativePilotCount": false,
+        "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."
+      }
     },
     {
       "family": "Tree",

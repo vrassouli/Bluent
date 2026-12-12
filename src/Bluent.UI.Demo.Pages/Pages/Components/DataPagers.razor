@@ -7,26 +7,132 @@
                         Purpose="Move through multi-page result sets with optional first, previous, next, and last-page navigation."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="PageCount, Page/PageChanged binding, PageQueryParameter, and page-navigation visibility flags."
+                        ApiSummary="PageCount, Page/PageChanged, MaxPageButtons, ButtonShape, directional icons and labels, and PageQueryParameter URL mode."
                         SourcePath="DataPagers.razor"
-                        Notes="PageCount is the number of pages, not the number of records. Query-string integration is demonstrated separately from local binding." />
+                        Notes="PageCount is the number of pages, not the number of records. DataPager owns navigation only; the consuming view or DataGrid owns fetching, page size, loading, empty, and error states." />
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <DataPager PageCount="200" @bind-Page="@_page" ShowFirstPage ShowLastPage ShowNextPage ShowPreviousPage/>
+        <h3>Callback mode · controlled parent state</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-4">
+            <p id="datapagers-current-page" class="mb-0" aria-live="polite">Current page: @_page of @_pageCount</p>
+            <DataPager Page="@_page"
+                       PageChanged="@OnPageChangedAsync"
+                       PageCount="@_pageCount"
+                       MaxPageButtons="@_maxPageButtons"
+                       ButtonShape="ButtonShape.Circular"
+                       ShowFirstPage="true"
+                       ShowPreviousPage="true"
+                       ShowNextPage="true"
+                       ShowLastPage="true"
+                       FirstPageText="First"
+                       PreviousPageText="Previous"
+                       NextPageText="Next"
+                       LastPageText="Last"
+                       aria-label="Orders pages" />
+            <div class="d-flex flex-wrap gap-2">
+                <Button Text="Go to first" OnClick="@(() => SetPageAsync(1))" />
+                <Button Text="Go to middle" OnClick="@(() => SetPageAsync(_pageCount / 2))" />
+                <Button Text="Go to last" OnClick="@(() => SetPageAsync(_pageCount))" />
+            </div>
+            <p class="text-muted mb-0">The parent owns the bound page value and receives the proposed 1-based destination through the awaited PageChanged callback.</p>
         </section>
-        
-        <h3>Links</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <DataPager PageCount="200" Page="@(Page ?? 1)" PageQueryParameter="page" ShowFirstPage ShowLastPage ShowNextPage ShowPreviousPage/>
+
+        <h3>URL mode · custom query key</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p class="mb-0">Current URL page: @(UrlPage ?? 1). Navigation uses native links and writes the configured <code>pageIndex</code> query parameter. Unrelated query values and URL fragments are retained.</p>
+            <DataPager Page="@(UrlPage ?? 1)"
+                       PageCount="200"
+                       MaxPageButtons="7"
+                       ButtonShape="ButtonShape.Circular"
+                       PageQueryParameter="pageIndex"
+                       ShowFirstPage="true"
+                       ShowPreviousPage="true"
+                       ShowNextPage="true"
+                       ShowLastPage="true"
+                       aria-label="URL page navigation" />
+        </section>
+
+        <h3>Custom labels and directional icon overrides</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p class="mb-0">All four existing icon parameters and all four visible boundary labels are consumer-overridable. This specimen also uses the Rounded ButtonShape.</p>
+            <DataPager Page="3"
+                       PageCount="12"
+                       MaxPageButtons="4"
+                       ButtonShape="ButtonShape.Rounded"
+                       FirstPageText="Start"
+                       PreviousPageText="Back"
+                       NextPageText="Forward"
+                       LastPageText="Finish"
+                       FirstButtonIcon="@FluentIcons.Home"
+                       PreviousButtonIcon="@FluentIcons.ArrowUndo"
+                       NextButtonIcon="@FluentIcons.ChevronRight"
+                       LastButtonIcon="@FluentIcons.ArrowRedo"
+                       ShowFirstPage="true"
+                       ShowPreviousPage="true"
+                       ShowNextPage="true"
+                       ShowLastPage="true"
+                       aria-label="Custom labels and icons" />
+        </section>
+
+        <h3>Window boundaries and defensive inputs</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-4">
+            <div>
+                <p class="mb-2">Beginning · page 1 of 20</p>
+                <DataPager Page="1" PageCount="20" MaxPageButtons="5" aria-label="Beginning page window" />
+            </div>
+            <div>
+                <p class="mb-2">Middle · page 10 of 20</p>
+                <DataPager Page="10" PageCount="20" MaxPageButtons="5" aria-label="Middle page window" />
+            </div>
+            <div>
+                <p class="mb-2">End · page 20 of 20</p>
+                <DataPager Page="20" PageCount="20" MaxPageButtons="5" aria-label="End page window" />
+            </div>
+            <div>
+                <p class="mb-2">Short range · four pages</p>
+                <DataPager Page="3" PageCount="4" MaxPageButtons="8" aria-label="Short page window" />
+            </div>
+            <div>
+                <p class="mb-2">Out-of-range parent value · page 999 of 12 (display normalized to 12)</p>
+                <DataPager Page="999" PageCount="12" MaxPageButtons="5" aria-label="Normalized page window" />
+            </div>
+            <div dir="rtl">
+                <p class="mb-2">RTL · ascending page numbers and mirrored directional controls</p>
+                <DataPager Page="10" PageCount="20" MaxPageButtons="5"
+                           ShowFirstPage="true" ShowPreviousPage="true"
+                           ShowNextPage="true" ShowLastPage="true"
+                           aria-label="RTL page navigation" />
+            </div>
+            <div>
+                <p class="mb-2">Very large result set · Int32 maximum page count, bounded to 100 numeric buttons</p>
+                <DataPager Page="@_largePage" PageCount="@int.MaxValue" MaxPageButtons="100" aria-label="Very large page window" />
+            </div>
+            <div>
+                <p class="mb-2">Invalid empty result · PageCount zero (no navigation landmark is rendered)</p>
+                <DataPager Page="1" PageCount="0" MaxPageButtons="5" aria-label="No page navigation" />
+            </div>
+            <p class="text-muted mb-0">For safety, MaxPageButtons is normalized to 1–100. A PageCount of zero renders no navigation landmark. No page-size, total-item, automatic-fetch, or virtualization API is part of DataPager.</p>
         </section>
     </div>
 </div>
 
-@code{
+@code {
+    private int _page = 10;
+    private int _pageCount = 200;
+    private int _maxPageButtons = 5;
+    private int _largePage = int.MaxValue - 1;
 
-    private int _page = 1;
-    [Parameter, SupplyParameterFromQuery(Name = "page")] public int? Page { get; set; }
+    [Parameter, SupplyParameterFromQuery(Name = "pageIndex")]
+    public int? UrlPage { get; set; }
 
+    private Task OnPageChangedAsync(int page)
+    {
+        _page = page;
+        return Task.CompletedTask;
+    }
 
+    private Task SetPageAsync(int page)
+    {
+        _page = page;
+        return Task.CompletedTask;
+    }
 }
