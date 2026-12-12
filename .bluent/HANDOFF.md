@@ -315,3 +315,7 @@ Final matrix completed: Chrome/Edge × WebAssembly/production InteractiveServer 
 ### Toolbar #473 — public CLR baseline preserved
 
 The hosted Public Component Census found the public DisposeAsync() override was a declared-method drift. It is now an explicit IAsyncDisposable.DisposeAsync() re-map that retains JS-module cleanup and calls the inherited base disposal without adding a new public declared method. The local frozen CLR gate now passes (140 public types, 8 shared bases, 827 declared component properties). Full Release build/tests and Chrome/Edge × WASM/production InteractiveServer matrix were rerun: 574/574 tests, 0 build warnings/errors, 94/94 browser assertions; both Server cells SignalR 101.
+
+### Toolbar #473 — MenuList compatibility follow-up
+
+Restored the stable Toolbar demo dropdown name Open menu because the shared MenuList consumer runtime probe uses it to find the Toolbar consumer. The icon now matches the label (FolderOpen). Updated the Toolbar CDP probe accordingly. Local Chrome/Edge × WASM/production Server MenuList consumer matrix passes 96/96 (24 per cell); Toolbar matrix passes 94/94 (23 per WASM, 24 per Server). No MenuList component code changed.

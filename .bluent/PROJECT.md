@@ -1576,3 +1576,11 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Bluent.UI Release build: 0 warnings / 0 errors. Frozen compiled CLR contract now passes: 140 types, 8 shared bases, 827 declared component properties; public source census passes.
 - Full Release solution build: 0 warnings / 0 errors; full tests 574/574; focused Toolbar tests 6/6. Final Chrome/Edge × WebAssembly/production InteractiveServer matrix repeated: 94/94; both Server cells SignalR 101; no runtime JS/HTTP/network failures.
 - This remediation is on the isolated Toolbar task branch and is not merged/released.
+
+## 2026-12-12 Toolbar #473 — MenuList consumer compatibility restored
+
+- Hosted Menu Runtime Contract exposed a fixture selector mismatch: the existing shared MenuList consumer probe expected the Toolbar dropdown trigger accessible name Open menu, while the expanded Toolbar demo had renamed it to Backward.
+- Restored the stable MenuLabel Open menu with the corresponding folder-open icon; updated the Toolbar CDP probe to use the stable name.
+- Re-ran the independent MenuList consumer probe: Chrome/Edge × WebAssembly/production InteractiveServer, 24/24 assertions per cell (96/96 total).
+- Re-ran Toolbar browser matrix: Chrome/Edge × WebAssembly/production InteractiveServer, 23/23 per WASM and 24/24 per Server (94/94 total). All reports are current; both Server cells SignalR 101.
+- No MenuList component implementation was changed; the issue was demo fixture compatibility.

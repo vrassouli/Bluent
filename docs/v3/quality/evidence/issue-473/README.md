@@ -48,6 +48,9 @@ Both production-published InteractiveServer cells observed the /_blazor SignalR 
 
 The nested Popover probe verifies that opening a previously closed detached surface restores exactly one Toolbar roving Tab stop. The generic Popover retains its natural DOM Tab order and does not trap or reorder focus. Toolbar keyboard navigation remains active after focus enters its own commands. The menu probe explicitly filters the visible/focusable direct menu-item sequence. The Overflow surface retains non-overflowed items in its DOM but hides them; those hidden entries are not part of the keyboard traversal sequence. This is expected shared MenuList/Overflow behavior, not a Toolbar-specific exception.
 
+## Shared MenuList consumer compatibility
+
+The expanded Toolbar showcase preserves the stable aria-label="Open menu" hook used by the existing MenuList consumer contract. A local Chrome/Edge × WebAssembly/production InteractiveServer rerun of scripts/quality/probe_v3_menulist_consumers.mjs passed 24/24 assertions in each of four cells (96/96 total). This covers the Toolbar as one of the shared MenuList consumers and confirms that the updated dropdown trigger remains discoverable without changing MenuList behavior.
 ## Native accessibility evidence boundary
 
 Not claimed by this matrix: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, independent human visual design approval, pixel-diff certification or blanket WCAG certification. Chromium accessibility-tree inspection or browser-emulated forced-colors does not substitute for native OS and spoken assistive-technology testing. The design boards remain DRAFT.

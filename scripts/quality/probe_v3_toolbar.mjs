@@ -141,7 +141,7 @@ try {
  const toggleAfter=await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Format');return {pressed:b?.getAttribute('aria-pressed')}})()");
  check("ToolbarButton ToggledChanged updates parent state and aria-pressed",!!toggleResult&&toggleBefore.pressed!==undefined&&toggleAfter.pressed==="true",{toggleBefore,toggleAfter});
 
- await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.getAttribute('aria-label')==='Backward');b?.focus()})()");
+ await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.getAttribute('aria-label')==='Open menu');b?.focus()})()");
  await key("Enter","Enter",13);
  const dropdown=await poll(()=>js("!![...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].find(e=>e.textContent.includes('Document 1'))"));
  check("keyboard Enter opens the actual Dropdown Popover/MenuList",!!dropdown);
@@ -150,7 +150,7 @@ try {
  const menuAfter=await js("(()=>{const s=[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].find(e=>e.textContent.includes('Document 1'));return {inside:!!s?.contains(document.activeElement),role:document.activeElement?.getAttribute('role'),inToolbar:document.querySelector(\""+firstSelector+"\")?.contains(document.activeElement)}})()");
  check("Dropdown MenuList retains ArrowDown; Toolbar does not steal focus",menuFocus.surface&&menuFocus.items>1&&menuFocus.focus&&menuAfter.inside&&!menuAfter.inToolbar,{menuFocus,menuAfter});
  await key("Escape","Escape",27);
- await poll(()=>js("(()=>{const r=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Document actions');const t=[...r.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='Backward');const s=[...document.querySelectorAll('.bui-popover-surface')].find(e=>e.textContent.includes('Document 1'));return s?.classList.contains('hidden')===true&&!s?.classList.contains('show')&&document.activeElement===t})()"));
+ await poll(()=>js("(()=>{const r=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Document actions');const t=[...r.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='Open menu');const s=[...document.querySelectorAll('.bui-popover-surface')].find(e=>e.textContent.includes('Document 1'));return s?.classList.contains('hidden')===true&&!s?.classList.contains('show')&&document.activeElement===t})()"));
 
  await js("(()=>{const r=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Document actions');r.style.width='1700px';r.style.maxWidth='1700px'})()");
  await poll(()=>js("(()=>{const r=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Document actions');const a=[...r.querySelectorAll('a[href]')].find(e=>e.textContent.trim()==='Learn');return !!a&&getComputedStyle(a).display!=='none'&&!a.classList.contains('overflowing')})()"),18000);
