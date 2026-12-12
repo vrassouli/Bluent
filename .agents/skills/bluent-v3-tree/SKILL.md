@@ -1,6 +1,6 @@
 # Bluent v3 Tree — Issue #477 task Skill
 
-> **Implementation and delegated AI review checkpoint complete; unreleased; exact-head hosted CI and PR acceptance pending.** Use this Skill only for v3/issue-477-tree, targeting bluent-v3. The current 2.x Tree reference remains authoritative for released consumers.
+> **Completed and squash-merged into `bluent-v3` via PR #630 on 2026-12-12 (merge commit `a168592359f9dce45d21f57dc0093d69fd202ce4`). Issue #477 is closed and Project #5 is Done. This remains unreleased v3 work; the current 2.x Tree reference remains authoritative for released consumers.** Use this Skill only for the Bluent v3 Tree implementation delivered by issue #477.
 
 ## Sources of truth
 
@@ -54,11 +54,11 @@ python scripts/quality/audit_v3_public_inventory.py
 git diff --check
 ~~~
 
-The 2026-12-12 local browser matrix passes 98/98 assertions: 25/25 in each WebAssembly cell and 24/24 in each production-published InteractiveServer cell. Server runs include SignalR WebSocket 101 and dynamic active-node removal/focus restoration. Browser-emulated forced-colors/reduced-motion and Chromium AX roles do not replace native Windows Contrast Themes or spoken screen-reader acceptance. See the evidence log for precise boundaries and current exact-head hosted CI status.
+The 2026-12-12 local browser matrix passes 98/98 assertions: 25/25 in each WebAssembly cell and 24/24 in each production-published InteractiveServer cell. Server runs include SignalR WebSocket 101 and dynamic active-node removal/focus restoration. Browser-emulated forced-colors/reduced-motion and Chromium AX roles do not replace native Windows Contrast Themes or spoken screen-reader acceptance. Hosted CI passed 68/68 checks on reviewed head `d5a58fe87c2a85c11379a0943a956507fd08fd67`; PR #630 was squash-merged into `bluent-v3` at `a168592359f9dce45d21f57dc0093d69fd202ce4`. See the evidence log for precise boundaries.
 
 ## Workflow and branch isolation
 
 - This is a one-issue exception for Tree #477 only, recorded in #477 and #552. Do not resume adjacent Epic #416 queue work.
-- All changes remain on v3/issue-477-tree; PR base is bluent-v3 only.
+- Implementation was isolated on `v3/issue-477-tree`; PR #630 targeted `bluent-v3` and was squash-merged. The remote and local task branch were deleted after merge.
 - Never merge/cherry-pick to Dev/main/stable/2.x, publish stable NuGet, release or deploy as part of this task.
-- Project #5 Status follows Backlog → Ready → In progress → Review → Done. Do not move to Review until a PR and exact-head evidence are ready; do not move to Done before accepted merge into bluent-v3.
+- Project #5 Status is `Done`; issue #477 is closed after PR #630 merged into `bluent-v3`.
