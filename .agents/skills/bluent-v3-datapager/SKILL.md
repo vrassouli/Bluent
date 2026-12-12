@@ -1,6 +1,6 @@
 # Bluent v3 DataPager — task Skill (#476)
 
-> **Status:** implementation in progress on `v3/issue-476-datapager`; unreleased. The existing [2.x DataPager reference](../../../docs/components/data-pager.md) remains authoritative for released consumers. Do not use this task Skill as evidence of a released v3 package/API.
+> **Status:** implementation and hosted runtime acceptance complete; PR #631 in Review on `v3/issue-476-datapager`; unreleased until merged into `bluent-v3`. The existing [2.x DataPager reference](../../../docs/components/data-pager.md) remains authoritative for released consumers. Do not use this task Skill as evidence of a released v3 package/API.
 
 ## Source of truth
 
@@ -73,3 +73,13 @@ The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) 
 - Both `run_v3_datapager.ps1` and `run_v3_datapager_server.ps1` now remove the generated output, explicitly Release-build `src/Bluent.UI/Bluent.UI.csproj`, fail if the bundle was not regenerated, and only then build/publish the consuming host. Preserve this ordering.
 - This was reproduced and corrected locally: separate `dotnet build Bluent.UI` followed by SSR `dotnet publish` placed `bluent.ui.components.min.css` (187,769 bytes) and the theme CSS under the published `wwwroot/_content/Bluent.UI/`; the generated `Bluent.UI.Demo.SSR.staticwebassets.endpoints.json` references the component asset.
 - Windows Chrome/production InteractiveServer run on synthetic merge commit `21d8cd711df23ab36a5b5e771e576bf57e582bd2` passed all 22 functional/interaction/viewport/theme/AX assertions with zero console errors or page exceptions; only the CSS 404 resource assertion failed. Validate this precise static asset fix with the next exact-head 2×2 Windows DataPager matrix.
+
+
+## Final hosted acceptance checkpoint (2026-12-13)
+
+- Exact task branch head `e138f17081e25d869d81f5b2053175f81bcb0072`; hosted PR run [#49023053971](https://github.com/vrassouli/Bluent/actions/runs/49023053971), synthetic merge commit `6a808dd7474cc22def49fe35ccca3eed02d0de42`: all four DataPager Windows cells succeeded, **23/23 each, 92/92 total**. Chrome `158.0.8127.108`; Edge `158.0.4370.61`.
+- Four hosted JSON reports and sixteen screenshots are retained under `docs/v3/quality/evidence/issue-476/browser-windows/`. All reports show zero console errors, uncaught page exceptions and failed resources. All 320/390/768/1440 CSS-pixel widths passed; tests cover real CDP pointer hit-testing, Enter, parent-owned callback state, URL query preservation, native disabled buttons/anchors, RTL, dark tokens, forced-colors/reduced-motion emulation and Chromium AX named navigation landmarks.
+- The generic compatibility Chrome/Edge × Server/WASM matrix passed 4/4. All **68/68 PR checks** were SUCCESS at this checkpoint, including Release build/tests, docs, Skills, token, public census, package boundary, Component Lab, interaction source, real browser lab and Firefox/WebKit portal checks.
+- Root causes are retained chronologically above: test timeout too short; then component CSS was regenerated too late for Static Web Assets manifest; also `CHROME_PATH` was missing in the generic workflow. The 60s Server wait, pre-host `Bluent.UI` Release build/asset existence guard and dual browser env exports remediate them.
+- The issue is now in Review / the PR is ready for review; it is not Done and the unreleased v3 task is not complete until PR #631 merges into `bluent-v3`. Do not publish or merge to any 2.x branch.
+- Browser forced-colors/reduced-motion and AX-tree checks are emulation/DOM diagnostics, not native Windows Contrast Themes, spoken screen-reader certification, WCAG certification or a human design approval.

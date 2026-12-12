@@ -51,6 +51,28 @@
                        aria-label="URL page navigation" />
         </section>
 
+        <h3>Custom labels and directional icon overrides</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p class="mb-0">All four existing icon parameters and all four visible boundary labels are consumer-overridable. This specimen also uses the Rounded ButtonShape.</p>
+            <DataPager Page="3"
+                       PageCount="12"
+                       MaxPageButtons="4"
+                       ButtonShape="ButtonShape.Rounded"
+                       FirstPageText="Start"
+                       PreviousPageText="Back"
+                       NextPageText="Forward"
+                       LastPageText="Finish"
+                       FirstButtonIcon="@FluentIcons.Home"
+                       PreviousButtonIcon="@FluentIcons.ArrowUndo"
+                       NextButtonIcon="@FluentIcons.ChevronRight"
+                       LastButtonIcon="@FluentIcons.ArrowRedo"
+                       ShowFirstPage="true"
+                       ShowPreviousPage="true"
+                       ShowNextPage="true"
+                       ShowLastPage="true"
+                       aria-label="Custom labels and icons" />
+        </section>
+
         <h3>Window boundaries and defensive inputs</h3>
         <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-4">
             <div>
@@ -80,6 +102,14 @@
                            ShowNextPage="true" ShowLastPage="true"
                            aria-label="RTL page navigation" />
             </div>
+            <div>
+                <p class="mb-2">Very large result set · Int32 maximum page count, bounded to 100 numeric buttons</p>
+                <DataPager Page="@_largePage" PageCount="@int.MaxValue" MaxPageButtons="100" aria-label="Very large page window" />
+            </div>
+            <div>
+                <p class="mb-2">Invalid empty result · PageCount zero (no navigation landmark is rendered)</p>
+                <DataPager Page="1" PageCount="0" MaxPageButtons="5" aria-label="No page navigation" />
+            </div>
             <p class="text-muted mb-0">For safety, MaxPageButtons is normalized to 1–100. A PageCount of zero renders no navigation landmark. No page-size, total-item, automatic-fetch, or virtualization API is part of DataPager.</p>
         </section>
     </div>
@@ -89,6 +119,7 @@
     private int _page = 10;
     private int _pageCount = 200;
     private int _maxPageButtons = 5;
+    private int _largePage = int.MaxValue - 1;
 
     [Parameter, SupplyParameterFromQuery(Name = "pageIndex")]
     public int? UrlPage { get; set; }

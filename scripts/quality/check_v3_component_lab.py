@@ -101,7 +101,7 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
     assert len(design["boards"]) == 3
     assert "Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100)" in design["verified"]
     assert task["hostedCi"]["status"] in {"running", "pending_new_commit", "pending_synced_head", "pending_final_head", "success"}
-    assert task["pullRequest"] == 631 and task["pullRequestDraft"] is True
+    assert task["pullRequest"] == 631 and task["pullRequestDraft"] is False
     assert len(task["validatedHead"]) == 40
     assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
     assert queue["familiesWithRepresentativeLabScenario"] == 18

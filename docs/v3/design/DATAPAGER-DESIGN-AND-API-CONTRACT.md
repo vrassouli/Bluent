@@ -37,10 +37,10 @@ The direct parameters are the 18 entries in [the canonical DataPager v3 referenc
 
 ## Acceptance parity checklist
 
-- [ ] Rendered markup matches the anatomy/API board.
-- [ ] Beginning, middle, end, and short page ranges match the state board.
-- [ ] Light, dark, forced-colors, LTR/RTL, and narrow viewport behavior match the corresponding design decisions.
-- [ ] Keyboard/focus, current-page semantics, icon-only naming, custom accessible naming, and URL behavior match the accessibility board.
-- [ ] Chrome/Edge × WebAssembly/production InteractiveServer runtime evidence is retained on the exact PR head.
+- [x] Rendered markup matches the anatomy/API board (named nav, preserved 18-parameter surface, callback/URL ownership and native controls).
+- [x] Beginning, middle, end, and short page ranges match the state board; large/invalid range cases include Int32 maximum and PageCount zero.
+- [x] Light, dark, browser-emulated forced-colors/reduced-motion, LTR/RTL, and 320/390/768/1440px viewport behavior match the corresponding design decisions.
+- [x] Keyboard/Enter focus, current-page semantics, localized icon-only naming, custom accessible naming, and URL behavior match the accessibility board.
+- [x] Chrome/Edge × WebAssembly/production InteractiveServer runtime evidence is retained for task head `e138f17081e25d869d81f5b2053175f81bcb0072` in the dedicated Windows evidence folder (92/92).
 
 An AI design review pass is not a substitute for implementation parity evidence or native spoken assistive-technology testing.
