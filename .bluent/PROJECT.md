@@ -1529,13 +1529,14 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Exact-head hosted CI was green across all 13 workflows on `1d477b31993c86b9a54dd33ffa1f4b949dd20e28`; it must be repeated after the native evidence/documentation commit.
 - Keep #469 in Project #5 In progress until that exact-head CI is green and PR #621 is review-ready. Do not mark Done before integration into `bluent-v3`; no Dev/main/stable/2.x merge, package publication or deployment is authorized.
 
-## Active task — Overflow #472 (2026-12-12)
+## Completed task — Overflow #472 (2026-12-12)
 
-- Implementation is complete on isolated branch `v3/issue-472-overflow`; PR [#625](https://github.com/vrassouli/Bluent/pull/625) targets `bluent-v3` and is Ready for review. Actual GitHub Project #5 Status is **Review**.
-- Overflow remains an abstract public composition base. Current concrete consumer families are Toolbar and TabList; no standalone Overflow API or invented parameters were added.
-- The implementation owns and disconnects both JS observers, guards callbacks after disposal, and invokes cleanup before releasing the interop references.
-- Local Release solution build: 0 warnings/errors; full tests: 568/568; lifecycle tests: 5/5 + 1/1; docs/Skills/Markdown/inventory contracts and JS bundle parity pass; Chrome/Edge × WASM/production InteractiveServer consumer matrix: 96/96.
-- Delegated task-scoped technical/design acceptance is recorded in `docs/v3/quality/evidence/issue-472/ACCEPTANCE-2026-12-12.md` and the three editable Figma boards (file version `2431956177976943092`). The 10/10 hosted workflows succeeded on implementation head `2fcbfa4b9875965fd04af14294623d7920844726`; the documentation closeout commit still needs exact-head CI.
-- Known bounds: this issue's Overflow browser matrix is horizontal LTR; vertical is source-audited, and shared Popover RTL behavior has separate Issue #457 runtime evidence. Native Windows Contrast Themes, spoken screen-reader output, independent human design sign-off and pixel-diff certification are not claimed.
-- After closeout CI passes, squash-merge only into `bluent-v3`, then close #472 and physically set Project #5 to Done. No Dev/main/2.x source, package publication, stable release or deployment change.
-- See `docs/v3/quality/evidence/issue-472/README.md` for detailed reports and boundaries.
+- **Merged:** PR [#625](https://github.com/vrassouli/Bluent/pull/625) squash-merged into `bluent-v3` at `88dab1fbaa0549c7c54218d20d5b724766e0ba64`. Exact PR head: `b2a58e62f4d427f28531c5d70f681665975d9c0b`.
+- **Tracking:** Issue [#472](https://github.com/vrassouli/Bluent/issues/472) is closed; the actual GitHub Project #5 Status is **Done**. The merged task branch was automatically deleted. Follow-up tracking was recorded on Epic #416.
+- `Bluent.UI.Components.Overflow` remains an abstract public composition base. Toolbar and TabList retain ownership of their consumer APIs, item semantics and keyboard behavior.
+- The scoped lifecycle defect is fixed: both JS observers are retained/disconnected idempotently; .NET invokes JS cleanup before releasing interop references.
+- **Local verification:** Release solution build 0 warnings/errors; 568/568 tests; lifecycle checks 5/5 source + 1/1 .NET interop; four Chrome/Edge × WASM/production InteractiveServer consumer runs 96/96; docs/Skills/Markdown/inventory contracts and JS bundle parity pass.
+- **Hosted verification:** 10/10 workflows and 60/60 checks passed on the exact merged head.
+- Design/API review is recorded in three editable Figma boards, version `2431956177976943092`, and `docs/v3/quality/evidence/issue-472/ACCEPTANCE-2026-12-12.md`. This is delegated task-scoped acceptance, not independent human designer sign-off or pixel-diff certification.
+- Evidence bounds: the Overflow browser matrix is horizontal LTR; vertical behavior is source-audited; shared Popover RTL behavior has separate #457 runtime coverage, not direct Overflow RTL geometry. Native Windows Contrast Themes, spoken screen-reader output and blanket WCAG certification are not claimed.
+- No Dev/main/stable/v2.x source, package publication, release or deployment was changed.

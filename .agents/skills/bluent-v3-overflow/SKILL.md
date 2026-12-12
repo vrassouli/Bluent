@@ -1,6 +1,6 @@
 # Bluent v3 Overflow — Issue #472 task Skill
 
-> **Task-branch retrieval guide; unreleased.** Use only with v3/issue-472-overflow and PRs targeting bluent-v3. The existing 2.x consumer documentation remains authoritative for released packages.
+> **Completed and merged into unreleased `bluent-v3` on 2026-12-12.** PR #625; merge commit `88dab1fbaa0549c7c54218d20d5b724766e0ba64`. Issue #472 is closed and Project #5 is Done. The existing 2.x consumer documentation remains authoritative for released packages.
 
 ## Sources of truth
 
