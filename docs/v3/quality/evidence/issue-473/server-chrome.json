@@ -2,7 +2,7 @@
   "issue": 473,
   "browser": "Chrome",
   "renderMode": "Server",
-  "url": "http://127.0.0.1:58241/compatibility/toolbars-server",
+  "url": "http://127.0.0.1:52521/compatibility/toolbars-server",
   "passed": 24,
   "total": 24,
   "checks": [
@@ -11,7 +11,7 @@
       "pass": true,
       "detail": {
         "type": "websocket",
-        "url": "ws://127.0.0.1:58241/_blazor?id=Wy9tg2zBMVwAgakxJmdDUA",
+        "url": "ws://127.0.0.1:52521/_blazor?id=bIX0WfOQlCRaT6jyxFJKVQ",
         "status": 101
       }
     },
@@ -43,7 +43,7 @@
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f593c9762\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f593c9762_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"f3d2b56a2\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f3d2b56a2_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
           "Italic"
@@ -107,7 +107,7 @@
           -1,
           -1
         ],
-        "label": "Backward"
+        "label": "Open menu"
       }
     },
     {
@@ -167,7 +167,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f262ff31a\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f439ff31a\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3525ca7e\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f7e2b2e97\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f1c4c7f21\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4c5daf5c\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
@@ -229,7 +229,7 @@
       "detail": {
         "role": "menu",
         "items": [
-          "Backward",
+          "Open menu",
           "Forward",
           "Open",
           "Save",
@@ -274,7 +274,7 @@
   "runtimeSignals": [
     {
       "type": "websocket",
-      "url": "ws://127.0.0.1:58241/_blazor?id=Wy9tg2zBMVwAgakxJmdDUA",
+      "url": "ws://127.0.0.1:52521/_blazor?id=bIX0WfOQlCRaT6jyxFJKVQ",
       "status": 101
     }
   ]

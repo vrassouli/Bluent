@@ -2,7 +2,7 @@
   "issue": 473,
   "browser": "Edge",
   "renderMode": "WebAssembly",
-  "url": "http://127.0.0.1:59134/components/toolbars",
+  "url": "http://127.0.0.1:59577/components/toolbars",
   "passed": 23,
   "total": 23,
   "checks": [
@@ -34,7 +34,7 @@
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f346f063\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f346f063_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"f118de38b\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f118de38b_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
           "Italic"
@@ -102,7 +102,7 @@
           -1,
           -1
         ],
-        "label": "Backward"
+        "label": "Open menu"
       }
     },
     {
@@ -162,7 +162,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f50165bc4\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4d629364\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f74d2a2e1\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f698c3a5f\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3112ceb2\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f49ffaf58\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
@@ -224,7 +224,7 @@
       "detail": {
         "role": "menu",
         "items": [
-          "Backward",
+          "Open menu",
           "Forward",
           "Open",
           "Save",
