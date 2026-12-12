@@ -1039,11 +1039,12 @@
         "remaining": "full_solution_build_and_tests_browser_matrix_real_localization_exact_head_hosted_ci_pending",
         "realEmbeddedResourceManagerLocalization": "en-US_and_fa-IR_passed",
         "fullSolutionReleaseBuild": "0_warnings_0_errors",
-        "fullSolutionReleaseTests": "616/616",
+        "fullSolutionReleaseTests": "623/623",
         "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
         "productionInteractiveServer": "prerender_smoke_only_live_circuit_pending",
         "automatedBrowserArtifacts": "not_retained_local_headless_harness_unstable",
-        "dedicatedBrowserMatrix": "dedicated_windows_2x2_workflow_added_not_yet_run_on_current_head"
+        "dedicatedBrowserMatrix": "dedicated_windows_2x2_workflow_added_not_yet_run_on_current_head",
+        "mergedBaseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4"
       },
       "designReview": {
         "status": "ai_reviewed_penpot_primary_design_implemented_parity_review_recorded",
@@ -1078,8 +1079,9 @@
         }
       },
       "hostedCi": {
-        "status": "pending_new_commit",
-        "note": "The existing generic repository matrix passed on the previous head. A dedicated DataPager Chrome/Edge × WebAssembly/InteractiveServer workflow is being committed; first execution will be against the new pushed head."
+        "status": "pending_synced_head",
+        "baseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4",
+        "note": "The previous PR head had the generic workflow suite green. The task branch has now merged the newer bluent-v3 base (Tree #477), resolved Migration M65 and regenerated component CSS. The dedicated DataPager 2x2 job must run on the new merge commit."
       },
       "includedInRepresentativePilotCount": false,
       "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."

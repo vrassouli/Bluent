@@ -23,6 +23,10 @@
 - Added exactly one `aria-current="page"`, caller naming overrides, localized icon-only names, native boundary disabled behavior and `fa-IR` / English resource entries.
 - Added wrapping responsive groups, RTL directional icon mirroring, callback and URL demo specimens, canonical docs and design/API contract.
 
+## Latest base-sync validation (2026-12-12)
+
+After syncing the current `bluent-v3` head (which includes Tree #477), the migration ledger retains Tree M64 and records DataPager as M65. The merged source tree passes the focused DataPager renderer suite **20/20**, full Release solution build **0 warnings / 0 errors**, and full Release solution tests **623/623**. Sass regeneration retained both `.bui-data-pager` and `.bui-tree` in the component stylesheet, and the minified bundle was regenerated from the merged source. The dedicated issue #476 browser 2×2 matrix has not yet executed on this synced PR head.
+
 ## Observed local checks at the initial implementation checkpoint
 
 | Check | Result | Notes |
@@ -39,7 +43,7 @@
 - **Manual Chrome / WebAssembly session:** the actual demo loaded through its `/Bluent/` base-path proxy. The controlled callback pager advanced from page 10 to 11 on click and 11 to 12 with Enter; the URL pager navigated to `?pageIndex=2`; RTL was observed with `dir=rtl`; and all visible pager landmarks stayed within the viewport at 320, 390, 768 and 1440 CSS pixels. This was a manual live-browser check; no automated retained screenshot/artifact is claimed.
 - **Production InteractiveServer host:** the newly added `/compatibility/data-pagers-server` route returned prerendered DataPager markup. The available browser session did not establish a live Blazor circuit or successful event dispatch, so this is only a prerender smoke check, not an InteractiveServer interaction pass.
 - The dedicated local headless/CDP probe was attempted but repeatedly stalled before its first DOM assertion due to the local isolated-browser harness; that experimental script and its failed run artifacts were removed. The failed harness is not counted as product evidence.
-- Full Release solution build and complete solution test suite are now passed: **0 warnings / 0 errors**, **616/616 tests**.
+- Full Release solution build and complete solution test suite are now passed: **0 warnings / 0 errors**, **623/623 tests**.
 - Embedded localization is verified by the real resource manager for English (`en-US`) and Persian (`fa-IR`) in the focused test suite (20/20).
 - A dedicated, repeatable DataPager acceptance runner now exists: `scripts/quality/probe_v3_datapager.mjs`, `run_v3_datapager.ps1` and `run_v3_datapager_server.ps1`. The #476-only GitHub Actions job adds an explicit Chrome/Edge × WebAssembly/InteractiveServer 2×2 matrix and stores JSON/screenshots as artifacts. It checks native hit-tested pointer activation, Enter, URL query/fragment preservation, real disabled buttons, RTL, 320/390/768/1440px bounds, dark theme, forced-colors/reduced-motion emulation, and Chromium accessibility navigation names. This new job has not run yet on a commit that includes the added workflow/probe, so no automated matrix pass is claimed.
 - **Design parity:** the Penpot primary board explicitly records the 1–100 `MaxPageButtons` bound. The earlier Figma fallback copy is historical and not the canonical source for this issue.
@@ -70,7 +74,7 @@
 | InteractiveServer live circuit | Pending dedicated Windows matrix | The production host and route build successfully and prerender; automated live circuit click/Enter/URL interaction is pending the new #476 matrix. |
 | Documentation / demo / Skill / migration | Pass | Canonical v3 reference, demo, task Skill, M64 migration row, design/API contract and issue-specific evidence are present. |
 | Repository quality | Pass | Docs/Skill/link/public-inventory/Component-Lab and `git diff --check` quality commands passed at the recorded checkpoint. Shared Component Lab pilot count remains 18 (not 19). |
-| Solution build/tests | Pass | Release solution build 0 warnings/errors; full suite 616/616. |
+| Solution build/tests | Pass | Release solution build 0 warnings/errors; full suite 623/623. |
 
 **Findings and dispositions:** (1) The URL-mode boundary contract was explicitly verified against the shared Button implementation and protected by an added render test. (2) The task-specific maximum of 100 is implemented and documented in Penpot Board 2. (3) The dedicated DataPager browser workflow and its exact-head runtime evidence remain pending and are not inferred from successful prerender/build results. No other blocking source/API regression was found in this review checkpoint.
 

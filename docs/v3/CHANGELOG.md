@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### Tree (#477) — hierarchy semantics, keyboard focus and checkbox state
+
+- Preserve the source-backed Tree / TreeItem parameter and callback surfaces, including the SharedContext CascadingParameter and the existing compiled CLR contract. Add a named role=tree root, treeitem / group hierarchy semantics, level/position metadata, branch-only expanded state and a single roving Tab stop without inventing aria-selected.
+- Add tree-owned ArrowUp/Down, ArrowLeft/Right (RTL-aware), Home/End, Enter, Space-in-checkbox-mode and locale-aware type-ahead behavior. Keep focus, activation/navigation and checkbox state distinct; preserve native Href/Target links and existing cascade modes.
+- Await checkbox propagation and item callbacks, reject drag/drop onto self/descendants, reconcile parent/DnD registrations and restore focus after collapse, expansion rendering and dynamic active-node removal. Queue child focus until the expanded child group is visible.
+- Correct no-checkbox row geometry, add RTL/keyboard demo coverage, the canonical v3 reference, API/asset inventory, design contract, task Skill, Migration M64 and retained four-cell browser evidence. Reduced-motion disables Tree expander transitions and animations; no new public selection/provider/async-loader/density API is introduced.
+- Local Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes 98/98 assertions (25/25 per WebAssembly cell; 24/24 per Server cell). Focused Tree HtmlRenderer/API tests pass 7/7; full Release solution tests pass 603/603 with 0 warnings / 0 errors. Native OS Contrast Themes, spoken AT, independent human design sign-off and built-in accessible virtualization are not claimed; exact-head hosted CI and PR acceptance remain pending.
+
 ### Toast (#470) — transient feedback, announcement semantics and bounded stacks
 
 - Preserve the three existing `IToastService.ShowAsync` overloads, the public `Toast` component parameter surface, and the public `ToastConfiguration` `Duration` / `Placement` surface. Carry the string configurator intent internally and project root announcement semantics through existing `Toast.AdditionalAttributes`; no new public component/configuration API is added.
