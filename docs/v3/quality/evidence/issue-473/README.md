@@ -4,7 +4,10 @@
 
 ## Design provenance
 
-Owned Figma file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page 00 · Foundation research (#417) (0:1). Editable boards: anatomy/API 449:260; states/responsive 449:301; keyboard/accessibility 449:378. Saved version 2431966794608916811. All boards remain DRAFT; no independent designer sign-off or pixel-diff acceptance is claimed. Penpot was not connected to the correct Bluent v3 file, so the authorized Figma fallback was used. The Microsoft Fluent 2 Community file remains read-only and was not edited.
+Owned Figma file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page 00 · Foundation research (#417) (0:1). Editable boards: anatomy/API 449:260; states/responsive 449:301; keyboard/accessibility 449:378. Saved version 2432012110779459078. All boards remain DRAFT; no independent designer sign-off or pixel-diff acceptance is claimed. Penpot was not connected to the correct Bluent v3 file, so the authorized Figma fallback was used. The Microsoft Fluent 2 Community file remains read-only and was not edited.
+
+
+Design follow-up (2026-12-12): the constrained horizontal Toolbar description on Figma board `449:301` now auto-sizes vertically; its sample surface, buttons, labels and separator were shifted down 22px to remove text overlap. The corrected board was visually rechecked and saved as Figma version `2432012110779459078`. This is a layout-only correction; all three boards remain DRAFT and independent designer sign-off / pixel parity are not claimed.
 
 ## Implemented boundary
 

@@ -10,7 +10,7 @@
 - [Anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-260), node 449:260.
 - [States/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-301), node 449:301.
 - [Keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-378), node 449:378.
-- Saved version: 2431966794608916811.
+- Saved version: 2432012110779459078.
 - Microsoft Fluent 2 Community file remains read-only reference and was not edited.
 
 ## Source and Fluent mapping
