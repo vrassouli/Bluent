@@ -1,0 +1,254 @@
+{
+  "issue": 477,
+  "renderer": "Server",
+  "browser": "Edge",
+  "base": "http://127.0.0.1:52475/compatibility/trees-server",
+  "checks": [
+    {
+      "name": "live Server route renders Tree nodes",
+      "pass": true
+    },
+    {
+      "name": "InteractiveServer after-render marker",
+      "pass": true
+    },
+    {
+      "name": "server Tree has its accessible name",
+      "pass": true,
+      "detail": [
+        "Server keyboard tree"
+      ]
+    },
+    {
+      "name": "tree/treeitem/group roles and hierarchy metadata",
+      "pass": true,
+      "detail": {
+        "nodes": [
+          {
+            "name": "Workspace",
+            "tab": 0,
+            "level": "1",
+            "pos": "1",
+            "size": "1",
+            "expanded": "true",
+            "checked": null
+          },
+          {
+            "name": "Bluent",
+            "tab": -1,
+            "level": "2",
+            "pos": "1",
+            "size": "2",
+            "expanded": "true",
+            "checked": null
+          },
+          {
+            "name": "Components",
+            "tab": -1,
+            "level": "3",
+            "pos": "1",
+            "size": "2",
+            "expanded": "false",
+            "checked": null
+          },
+          {
+            "name": "Tree",
+            "tab": -1,
+            "level": "4",
+            "pos": "1",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Button",
+            "tab": -1,
+            "level": "4",
+            "pos": "2",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "NavList",
+            "tab": -1,
+            "level": "4",
+            "pos": "3",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Documentation",
+            "tab": -1,
+            "level": "3",
+            "pos": "2",
+            "size": "2",
+            "expanded": "false",
+            "checked": null
+          },
+          {
+            "name": "Tree contract",
+            "tab": -1,
+            "level": "4",
+            "pos": "1",
+            "size": "1",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "PuyaStudio",
+            "tab": -1,
+            "level": "2",
+            "pos": "2",
+            "size": "2",
+            "expanded": "false",
+            "checked": null
+          },
+          {
+            "name": "Studio",
+            "tab": -1,
+            "level": "3",
+            "pos": "1",
+            "size": "1",
+            "expanded": null,
+            "checked": null
+          }
+        ],
+        "groups": 5
+      }
+    },
+    {
+      "name": "single roving tab stop",
+      "pass": true
+    },
+    {
+      "name": "branches and leaves expose distinct expansion semantics",
+      "pass": true
+    },
+    {
+      "name": "no false aria-selected semantics",
+      "pass": true
+    },
+    {
+      "name": "focus starts on a real treeitem",
+      "pass": true
+    },
+    {
+      "name": "ArrowDown next item",
+      "pass": true,
+      "detail": "Bluent"
+    },
+    {
+      "name": "ArrowDown nested item",
+      "pass": true,
+      "detail": "Components"
+    },
+    {
+      "name": "ArrowRight enters first child",
+      "pass": true,
+      "detail": "Tree"
+    },
+    {
+      "name": "ArrowLeft returns to parent",
+      "pass": true,
+      "detail": "Components"
+    },
+    {
+      "name": "ArrowLeft collapses branch",
+      "pass": true
+    },
+    {
+      "name": "ArrowRight reopens and enters first child",
+      "pass": true,
+      "detail": "Tree"
+    },
+    {
+      "name": "Home first visible item",
+      "pass": true,
+      "detail": "Workspace"
+    },
+    {
+      "name": "End last visible item",
+      "pass": true,
+      "detail": "PuyaStudio"
+    },
+    {
+      "name": "typeahead searches visible labels",
+      "pass": true,
+      "detail": "PuyaStudio"
+    },
+    {
+      "name": "320px has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "w": 320,
+        "s": 320,
+        "t": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "forced-colors/reduced-motion/focus-visible CSS behavior",
+      "pass": true,
+      "detail": {
+        "f": true,
+        "r": true,
+        "o": "auto",
+        "c": "rgb(26, 235, 255)",
+        "d": "0s"
+      }
+    },
+    {
+      "name": "Chromium AX tree has tree/treeitem roles",
+      "pass": true
+    },
+    {
+      "name": "no unhandled JS errors or attributable application network failures",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "dynamic-removal fixture focuses the target child",
+      "pass": true
+    },
+    {
+      "name": "removing the active TreeItem restores focus to its surviving parent",
+      "pass": true
+    },
+    {
+      "name": "SignalR WebSocket handshake 101",
+      "pass": true,
+      "detail": [
+        {
+          "type": "websocket",
+          "status": 101,
+          "url": "ws://127.0.0.1:52475/_blazor?id=Pzl0YcDBB0zdnwGNeLHDkg"
+        }
+      ]
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "errors": [],
+  "signals": [
+    {
+      "type": "websocket",
+      "status": 101,
+      "url": "ws://127.0.0.1:52475/_blazor?id=Pzl0YcDBB0zdnwGNeLHDkg"
+    },
+    {
+      "type": "unattributed-browser-cache",
+      "message": "net::ERR_CACHE_MISS",
+      "details": {
+        "requestId": "53888.22",
+        "timestamp": 53846.699427,
+        "type": "Other",
+        "errorText": "net::ERR_CACHE_MISS",
+        "canceled": false
+      }
+    }
+  ],
+  "screenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-477\\runtime\\tree-server-edge.png"
+}

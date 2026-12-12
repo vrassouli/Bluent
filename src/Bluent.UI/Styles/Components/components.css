@@ -7161,11 +7161,10 @@ button.bui-tag:disabled {
 }
 
 .bui-tree {
-  --tree-item-level: 1;
   --tree-item-group-indent: var(--spacingHorizontalXXL);
   --tree-item-line-height: var(--lineHeightBase300);
   --tree-item-font-size: var(--fontSizeBase300);
-  --tree-item-min-height: 32px;
+  --tree-item-min-height: 36px;
 }
 .bui-tree .item-group {
   padding: 0;
@@ -7184,13 +7183,21 @@ button.bui-tag:disabled {
   background-color: var(--colorSubtleBackground);
   color: var(--colorNeutralForeground2);
 }
+.bui-tree .item-group > .item:focus {
+  outline: none;
+}
+.bui-tree .item-group > .item:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 2px;
+  z-index: 1;
+}
 .bui-tree .item-group > .item > .layout {
   line-height: var(--tree-item-line-height);
   font-size: var(--tree-item-font-size);
   min-height: var(--tree-item-min-height);
   font-weight: var(--fontWeightRegular);
   display: grid;
-  grid-template-columns: auto auto auto 1fr;
+  grid-template-columns: 24px 24px minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   align-items: center;
   font-family: var(--fontFamilyBase);
@@ -7198,13 +7205,20 @@ button.bui-tag:disabled {
 .bui-tree .item-group > .item > .layout > .expander {
   grid-row: 2;
   grid-column: 1;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 24px;
   min-width: 24px;
+  min-height: 32px;
   box-sizing: border-box;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  background: transparent;
   color: var(--colorNeutralForeground3);
-  padding: var(--spacingVerticalXS) 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
   transition-property: transform;
   transition-duration: var(--durationSlower);
   transition-timing-function: var(--curveDecelerateMid);
@@ -7212,16 +7226,31 @@ button.bui-tag:disabled {
 .bui-tree .item-group > .item > .layout > .expander > .icon {
   line-height: 0;
 }
+.bui-tree .item-group > .item > .layout > .expander:hover {
+  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2);
+}
+.bui-tree .item-group > .item > .layout > .expander:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, Highlight);
+  outline-offset: 1px;
+}
 .bui-tree .item-group > .item > .layout > .check-wrapper {
   grid-row: 2;
   grid-column: 2;
   width: 32px;
-  height: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
-.bui-tree .item-group > .item > .layout > .icon, .bui-tree .item-group > .item > .layout > .expanded-icon {
+.bui-tree .item-group > .item > .layout > .check-wrapper > .bui-checkbox {
+  margin: 0;
+}
+.bui-tree .item-group > .item > .layout > .icon,
+.bui-tree .item-group > .item > .layout > .expanded-icon {
   grid-row: 2;
-  grid-column: 3;
+  grid-column: 2;
   font-size: 20px;
   height: 20px;
   width: 20px;
@@ -7248,7 +7277,8 @@ button.bui-tag:disabled {
 .bui-tree .item-group > .item > .layout > .order-drop.over {
   background-color: var(--colorCompoundBrandBackground) !important;
 }
-.bui-tree .item-group > .item > .layout > .order-drop.over > .indicator, .bui-tree .item-group > .item > .layout > .order-drop.over > .line {
+.bui-tree .item-group > .item > .layout > .order-drop.over > .indicator,
+.bui-tree .item-group > .item > .layout > .order-drop.over > .line {
   background-color: var(--colorNeutralBackground1) !important;
 }
 .bui-tree .item-group > .item > .layout > .order-drop > .indicator {
@@ -7268,7 +7298,7 @@ button.bui-tag:disabled {
   color: var(--colorNeutralForeground2Hover);
   background-color: var(--colorSubtleBackgroundHover);
 }
-.bui-tree .item-group > .item > .layout:hover:active {
+.bui-tree .item-group > .item > .layout:active {
   color: var(--colorNeutralForeground2Pressed);
   background-color: var(--colorSubtleBackgroundPressed);
 }
@@ -7285,23 +7315,36 @@ button.bui-tag:disabled {
 }
 .bui-tree .item-group > .item > .layout .item-content {
   grid-row: 2;
-  grid-column: 4;
+  grid-column: 3;
   color: inherit;
   text-decoration: none;
-  /*                    overflow: hidden;
-                      text-overflow: ellipsis;
-  */
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: var(--spacingVerticalXS);
 }
 .bui-tree .item-group > .item > .layout a.item-content:hover {
   text-decoration: underline;
+}
+.bui-tree .item-group > .item > .layout.with-checkbox {
+  grid-template-columns: 24px 32px 24px minmax(0, 1fr);
+}
+.bui-tree .item-group > .item > .layout.with-checkbox > .check-wrapper {
+  grid-column: 2;
+}
+.bui-tree .item-group > .item > .layout.with-checkbox > .icon,
+.bui-tree .item-group > .item > .layout.with-checkbox > .expanded-icon {
+  grid-column: 3;
+}
+.bui-tree .item-group > .item > .layout.with-checkbox > .item-content {
+  grid-column: 4;
 }
 .bui-tree .item-group > .item > .item-group {
   padding-inline-start: var(--tree-item-group-indent);
   display: none;
 }
 .bui-tree .item-group > .item.expanded > .layout > .expander {
-  transform: rotate(90deg) !important;
+  transform: rotate(90deg);
 }
 .bui-tree .item-group > .item.expanded > .layout > .expanded-icon {
   display: block;
@@ -7310,13 +7353,31 @@ button.bui-tag:disabled {
   display: none;
 }
 .bui-tree .item-group > .item.expanded > .item-group {
-  display: block;
+  display: flex;
 }
 
-.rtl .bui-tree .item-group > .item > .layout > .expander, [dir=rtl] .bui-tree .item-group > .item > .layout > .expander {
+[dir=rtl] .bui-tree .item-group > .item > .layout > .expander {
   transform: rotate(180deg);
 }
+[dir=rtl] .bui-tree .item-group > .item.expanded > .layout > .expander {
+  transform: rotate(90deg);
+}
 
+@media (forced-colors: active) {
+  .bui-tree .item:focus-visible,
+  .bui-tree .item > .layout > .expander:focus-visible {
+    outline-color: Highlight;
+  }
+  .bui-tree .item > .layout > .order-drop.over {
+    outline: 1px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-tree .item > .layout > .expander {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}
 .bui-wizard {
   --wizard-spacing: 7px;
   --wizard-icon-size: 25px;

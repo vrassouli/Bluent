@@ -10,7 +10,7 @@
 
         <h3>Default</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree>
+            <Tree aria-label="Default hierarchical tree">
                 <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                           ExpandedIcon="@FluentIcons.FolderOpen">
                     <TreeItem Title="Item 1.1"/>
@@ -76,7 +76,7 @@
                           OnItemDrop="HandleTreeItemDrop"
                           OnInsertAfter="HandleInsertAfter"
                           CanDrop="OnCanDrop"
-                          CanDrag="OnCanDrag">
+                          CanDrag="OnCanDrag" aria-label="Draggable computer tree">
                         <TreeItem Title="My Computer" Icon="@FluentIcons.Desktop" Expanded>
                             <TreeItem Title="Drive C" Icon="@FluentIcons.HardDrive" Expanded>
                                 @foreach (var item in _myComputerDataSource)
@@ -106,7 +106,7 @@
                         <Tree Draggable="true"
                               OnItemDrop="HandleSharedItemDrop"
                               CanDrop="OnCanDrop"
-                              CanDrag="OnCanDrag">
+                              CanDrag="OnCanDrag" aria-label="Local computer tree">
                             <TreeItem Title="My Computer" Icon="@FluentIcons.Desktop" Expanded>
                                 <TreeItem Title="Drive C" Icon="@FluentIcons.HardDrive" Expanded>
                                     @foreach (var item in _myComputerDataSource)
@@ -121,7 +121,7 @@
                         <Tree Draggable="true"
                               OnItemDrop="HandleSharedItemDrop"
                               CanDrop="OnCanDrop"
-                              CanDrag="OnCanDrag">
+                              CanDrag="OnCanDrag" aria-label="Remote computer tree">
                             <TreeItem Title="Remote PC" Icon="@FluentIcons.Desktop" Expanded>
                                 <TreeItem Title="Shared Folders" Icon="@FluentIcons.MapDrive" Expanded>
                                     @foreach (var item in _remoteComputerDataSource)
@@ -138,7 +138,7 @@
 
         <h3>Navigation</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree>
+            <Tree aria-label="Website navigation tree">
                 <TreeItem Title="Microsoft" Href="http://www.microsoft.com" Target="_blank">
                     <TreeItem Title=".Net" Href="https://dotnet.microsoft.com/" Target="_blank"/>
                     <TreeItem Title="Surface" Href="https://www.microsoft.com/en-us/surface" Target="_blank"/>
@@ -155,7 +155,7 @@
             <div class="row">
                 <div class="col-12 col-md-6">
                     <h4>Independent</h4>
-                    <Tree CheckboxMode="TreeCheckboxMode.Independent">
+                    <Tree CheckboxMode="TreeCheckboxMode.Independent" aria-label="Independent checkbox tree">
                         <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                                   ExpandedIcon="@FluentIcons.FolderOpen">
                             <TreeItem Title="Item 1.1"/>
@@ -218,7 +218,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <h4>Cascade</h4>
-                    <Tree CheckboxMode="TreeCheckboxMode.Cascade">
+                    <Tree CheckboxMode="TreeCheckboxMode.Cascade" aria-label="Cascade checkbox tree">
                         <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                                   ExpandedIcon="@FluentIcons.FolderOpen">
                             <TreeItem Title="Item 1.1"/>
@@ -281,7 +281,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <h4>Cascade Up</h4>
-                    <Tree CheckboxMode="TreeCheckboxMode.CascadeUp">
+                    <Tree CheckboxMode="TreeCheckboxMode.CascadeUp" aria-label="Cascade-up checkbox tree">
                         <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                                   ExpandedIcon="@FluentIcons.FolderOpen">
                             <TreeItem Title="Item 1.1"/>
@@ -344,7 +344,7 @@
                 </div>
                 <div class="col-12 col-md-6">
                     <h4>Cascade Down</h4>
-                    <Tree CheckboxMode="TreeCheckboxMode.CascadeDown">
+                    <Tree CheckboxMode="TreeCheckboxMode.CascadeDown" aria-label="Cascade-down checkbox tree">
                         <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                                   ExpandedIcon="@FluentIcons.FolderOpen">
                             <TreeItem Title="Item 1.1"/>
@@ -410,7 +410,7 @@
 
         <h3>Circular Checkboxes</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree CheckboxMode="TreeCheckboxMode.Cascade" CircularCheckboxes>
+            <Tree CheckboxMode="TreeCheckboxMode.Cascade" CircularCheckboxes aria-label="Circular checkbox tree">
                 <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                           ExpandedIcon="@FluentIcons.FolderOpen">
                     <TreeItem Title="Item 1.1"/>
@@ -474,7 +474,7 @@
 
         <h3>Expand on expander only</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree ToggleSubItemsOnClick="false">
+            <Tree ToggleSubItemsOnClick="false" aria-label="Expander-only tree">
                 <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                           ExpandedIcon="@FluentIcons.FolderOpen">
                     <TreeItem Title="Item 1.1"/>
@@ -533,7 +533,7 @@
 
         <h3>Check on item click</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree ToggleSubItemsOnClick="false" ToggleCheckStateOnClick="true" CheckboxMode="TreeCheckboxMode.Cascade">
+            <Tree ToggleSubItemsOnClick="false" ToggleCheckStateOnClick="true" CheckboxMode="TreeCheckboxMode.Cascade" aria-label="Check-on-item-click tree">
                 <TreeItem Title="Item 1" Icon="@FluentIcons.Folder"
                           ExpandedIcon="@FluentIcons.FolderOpen">
                     <TreeItem Title="Item 1.1"/>
@@ -592,7 +592,7 @@
 
         <h3>Disabled Checkboxes</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Tree CheckboxMode="TreeCheckboxMode.Cascade">
+            <Tree CheckboxMode="TreeCheckboxMode.Cascade" aria-label="Disabled checkbox tree">
                 <TreeItem Title="Item 1" DisableCheckBox="true" Icon="@FluentIcons.Folder"
                           ExpandedIcon="@FluentIcons.FolderOpen">
                     <TreeItem Title="Item 1.1"/>
@@ -649,6 +649,52 @@
             </Tree>
         </section>
 
+        <h3>Keyboard and RTL navigation</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p class="mb-4">Tab enters the tree once. Use Arrow Up/Down to move, Arrow Left/Right to collapse or expand and move through the hierarchy, Home/End for the first or last visible node, Enter to activate, and type-to-search to find an item. Focus is not selection.</p>
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <h4>LTR keyboard navigation</h4>
+                    <Tree aria-label="Project workspace keyboard example">
+                        <TreeItem Title="Workspace" Icon="@FluentIcons.Folder" Expanded>
+                            <TreeItem Title="Bluent" Icon="@FluentIcons.Folder" Expanded>
+                                <TreeItem Title="Components" Icon="@FluentIcons.Folder" Expanded>
+                                    <TreeItem Title="Tree.razor" Icon="@FluentIcons.Document" />
+                                    <TreeItem Title="Tree.razor.cs" Icon="@FluentIcons.Document" />
+                                    <TreeItem Title="TreeKeyboard.ts" Icon="@FluentIcons.Document" />
+                                </TreeItem>
+                                <TreeItem Title="Documentation" Icon="@FluentIcons.Folder">
+                                    <TreeItem Title="Tree design contract" Icon="@FluentIcons.Document" />
+                                </TreeItem>
+                            </TreeItem>
+                            <TreeItem Title="PuyaStudio" Icon="@FluentIcons.Folder">
+                                <TreeItem Title="Studio" Icon="@FluentIcons.Folder" />
+                                <TreeItem Title="Runner" Icon="@FluentIcons.Folder" />
+                            </TreeItem>
+                            <TreeItem Title="Release notes" Icon="@FluentIcons.Document" />
+                        </TreeItem>
+                    </Tree>
+                </div>
+                <div class="col-12 col-md-6" dir="rtl">
+                    <h4>RTL Persian labels</h4>
+                    <Tree aria-label="درخت پوشه‌های پروژه">
+                        <TreeItem Title="فضای کاری" Icon="@FluentIcons.Folder" Expanded>
+                            <TreeItem Title="بلونت" Icon="@FluentIcons.Folder" Expanded>
+                                <TreeItem Title="کامپوننت‌ها" Icon="@FluentIcons.Folder" Expanded>
+                                    <TreeItem Title="درخت" Icon="@FluentIcons.Document" />
+                                    <TreeItem Title="دکمه" Icon="@FluentIcons.Document" />
+                                </TreeItem>
+                                <TreeItem Title="مستندات" Icon="@FluentIcons.Folder">
+                                    <TreeItem Title="راهنمای مهاجرت" Icon="@FluentIcons.Document" />
+                                </TreeItem>
+                            </TreeItem>
+                            <TreeItem Title="پویـا استودیو" Icon="@FluentIcons.Folder" />
+                            <TreeItem Title="یادداشت انتشار" Icon="@FluentIcons.Document" />
+                        </TreeItem>
+                    </Tree>
+                </div>
+            </div>
+        </section>
         <h3>Dropdown</h3>
         <section class="p-7 rounded-5 shadow-3">
             <Button Text="Click to open">
@@ -656,7 +702,7 @@
                     <Tree Draggable="true"
                           OnItemDrop="HandleTreeItemDrop"
                           CanDrop="OnCanDrop"
-                          CanDrag="OnCanDrag">
+                          CanDrag="OnCanDrag" aria-label="Dropdown file tree">
                         <TreeItem Title="My Computer" Icon="@FluentIcons.Desktop" Expanded>
                             <TreeItem Title="Drive C" Icon="@FluentIcons.HardDrive" Expanded>
                                 @foreach (var item in _myComputerDataSource)

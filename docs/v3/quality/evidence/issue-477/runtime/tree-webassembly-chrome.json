@@ -1,0 +1,424 @@
+{
+  "issue": 477,
+  "renderer": "WebAssembly",
+  "browser": "Chrome",
+  "base": "http://127.0.0.1:63765/components/trees",
+  "checks": [
+    {
+      "name": "live WebAssembly route renders Tree nodes",
+      "pass": true
+    },
+    {
+      "name": "every demo tree has a unique accessible name",
+      "pass": true,
+      "detail": [
+        "Default hierarchical tree",
+        "Draggable computer tree",
+        "Local computer tree",
+        "Remote computer tree",
+        "Website navigation tree",
+        "Independent checkbox tree",
+        "Cascade checkbox tree",
+        "Cascade-up checkbox tree",
+        "Cascade-down checkbox tree",
+        "Circular checkbox tree",
+        "Expander-only tree",
+        "Check-on-item-click tree",
+        "Disabled checkbox tree",
+        "Project workspace keyboard example",
+        "درخت پوشه‌های پروژه",
+        "Dropdown file tree"
+      ]
+    },
+    {
+      "name": "tree/treeitem/group roles and hierarchy metadata",
+      "pass": true,
+      "detail": {
+        "nodes": [
+          {
+            "name": "Workspace",
+            "tab": 0,
+            "level": "1",
+            "pos": "1",
+            "size": "1",
+            "expanded": "true",
+            "checked": null
+          },
+          {
+            "name": "Bluent",
+            "tab": -1,
+            "level": "2",
+            "pos": "1",
+            "size": "3",
+            "expanded": "true",
+            "checked": null
+          },
+          {
+            "name": "Components",
+            "tab": -1,
+            "level": "3",
+            "pos": "1",
+            "size": "2",
+            "expanded": "true",
+            "checked": null
+          },
+          {
+            "name": "Tree.razor",
+            "tab": -1,
+            "level": "4",
+            "pos": "1",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Tree.razor.cs",
+            "tab": -1,
+            "level": "4",
+            "pos": "2",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "TreeKeyboard.ts",
+            "tab": -1,
+            "level": "4",
+            "pos": "3",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Documentation",
+            "tab": -1,
+            "level": "3",
+            "pos": "2",
+            "size": "2",
+            "expanded": "false",
+            "checked": null
+          },
+          {
+            "name": "Tree design contract",
+            "tab": -1,
+            "level": "4",
+            "pos": "1",
+            "size": "1",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "PuyaStudio",
+            "tab": -1,
+            "level": "2",
+            "pos": "2",
+            "size": "3",
+            "expanded": "false",
+            "checked": null
+          },
+          {
+            "name": "Studio",
+            "tab": -1,
+            "level": "3",
+            "pos": "1",
+            "size": "2",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Runner",
+            "tab": -1,
+            "level": "3",
+            "pos": "2",
+            "size": "2",
+            "expanded": null,
+            "checked": null
+          },
+          {
+            "name": "Release notes",
+            "tab": -1,
+            "level": "2",
+            "pos": "3",
+            "size": "3",
+            "expanded": null,
+            "checked": null
+          }
+        ],
+        "groups": 5
+      }
+    },
+    {
+      "name": "single roving tab stop",
+      "pass": true
+    },
+    {
+      "name": "branches and leaves expose distinct expansion semantics",
+      "pass": true
+    },
+    {
+      "name": "no false aria-selected semantics",
+      "pass": true
+    },
+    {
+      "name": "checkbox mode exposes tri-state values",
+      "pass": true,
+      "detail": [
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false",
+        "false"
+      ]
+    },
+    {
+      "name": "checkbox inputs do not create extra accessible tab stops",
+      "pass": true,
+      "detail": [
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ],
+        [
+          -1,
+          "true"
+        ]
+      ]
+    },
+    {
+      "name": "focus starts on a real treeitem",
+      "pass": true
+    },
+    {
+      "name": "ArrowDown next item",
+      "pass": true,
+      "detail": "Bluent"
+    },
+    {
+      "name": "ArrowDown nested item",
+      "pass": true,
+      "detail": "Components"
+    },
+    {
+      "name": "ArrowRight enters first child",
+      "pass": true,
+      "detail": "Tree.razor"
+    },
+    {
+      "name": "ArrowLeft returns to parent",
+      "pass": true,
+      "detail": "Components"
+    },
+    {
+      "name": "ArrowLeft collapses branch",
+      "pass": true
+    },
+    {
+      "name": "ArrowRight reopens and enters first child",
+      "pass": true,
+      "detail": "Tree.razor"
+    },
+    {
+      "name": "Home first visible item",
+      "pass": true,
+      "detail": "Workspace"
+    },
+    {
+      "name": "End last visible item",
+      "pass": true,
+      "detail": "Release notes"
+    },
+    {
+      "name": "typeahead searches visible labels",
+      "pass": true,
+      "detail": "PuyaStudio"
+    },
+    {
+      "name": "RTL Persian root focus",
+      "pass": true
+    },
+    {
+      "name": "RTL ArrowRight collapses parent",
+      "pass": true
+    },
+    {
+      "name": "RTL ArrowLeft opens and enters first child",
+      "pass": true,
+      "detail": "بلونت"
+    },
+    {
+      "name": "320px has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "w": 320,
+        "s": 320,
+        "t": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "forced-colors/reduced-motion/focus-visible CSS behavior",
+      "pass": true,
+      "detail": {
+        "f": true,
+        "r": true,
+        "o": "auto",
+        "c": "rgb(26, 235, 255)",
+        "d": "0s"
+      }
+    },
+    {
+      "name": "Chromium AX tree has tree/treeitem roles",
+      "pass": true
+    },
+    {
+      "name": "no unhandled JS errors or attributable application network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 25,
+  "failed": 0,
+  "errors": [],
+  "signals": [
+    {
+      "type": "unattributed-browser-cache",
+      "message": "net::ERR_CACHE_MISS",
+      "details": {
+        "requestId": "54420.255",
+        "timestamp": 53825.105346,
+        "type": "Other",
+        "errorText": "net::ERR_CACHE_MISS",
+        "canceled": false
+      }
+    }
+  ],
+  "screenshot": "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-477\\runtime\\tree-webassembly-chrome.png"
+}
