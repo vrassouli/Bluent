@@ -167,3 +167,11 @@
 - The child-item non-link current state, separator accessibility and per-item semantics are implemented by sibling #511 and merged into bluent-v3. Root layout, focus-safe scrollport and root RTL remain owned by #467. No automatic route matching, arrow-key navigation, functional overflow menu, new global token, stable 2.x change or release is included.
 
 - **#467 follow-up:** add a visible 2px `:focus-visible` ring to Breadcrumb links, a system `Highlight` fallback for forced-colors, and reduced-motion transition suppression. Expand the demo with native item icons and `Target`, and expand the real-browser matrix with focus/theme/forced-colors/reduced-motion assertions. The shared inherited Tooltip API remains documented but is not claimed as independently browser-verified by this family task.
+
+### Toolbar (#473) — v3 task-branch implementation in progress
+
+- Add role="toolbar" / aria-orientation and a one-Tab-stop roving-focus model. Horizontal/vertical arrow navigation, Home/End, RTL visual order and focus repair when an item moves into Overflow are scoped to the Toolbar root.
+- Preserve the public Toolbar API. Icon-only primary commands use MenuLabel as aria-label fallback only when no visible Text or caller aria-label / aria-labelledby exists.
+- Give ToolbarDivider semantic separator role/orientation matching the visual axis; keep its Overflow representation as MenuDivider.
+- Expand /components/toolbars with named horizontal/vertical/RTL toolbars, adaptive overflow, dropdown, toggle, disabled and native-link examples. Add the source-grounded v3 reference, design/API contract, API inventory, M61 migration, evidence and task Skill.
+- Unreleased on v3/issue-473-toolbar; no stable 2.x branch, package, release or deployment is changed.

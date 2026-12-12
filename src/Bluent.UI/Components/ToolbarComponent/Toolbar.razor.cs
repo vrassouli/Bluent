@@ -1,36 +1,55 @@
-﻿using Humanizer;
+using Bluent.UI.Interops;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class Toolbar
+public partial class Toolbar : IAsyncDisposable
 {
+    private ToolbarKeyboardInterop? _keyboardInterop;
+
+    [Inject]
+    private IJSRuntime JsRuntime { get; set; } = default!;
+
     private protected override string OverflowButtonAccessibleName => "More commands";
 
     public override IEnumerable<string> GetClasses()
     {
         yield return "bui-toolbar";
-        yield return Orientation.ToString().Kebaberize();
+        yield return Orientation.ToString().ToLowerInvariant();
     }
-/*    
-    protected override void BuildRenderTree(RenderTreeBuilder builder)
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        builder.OpenElement(0, "div");
-        builder.AddMultipleAttributes(1, AdditionalAttributes);
-        builder.AddAttribute(2, "id", Id);
-        builder.AddAttribute(3, "class", GetComponentClass());
-        builder.AddAttribute(4, "style", Style);
+        await base.OnAfterRenderAsync(firstRender);
 
-        builder.OpenComponent<CascadingValue<Toolbar>>(5);
-        builder.AddComponentParameter(6, "IsFixed", true);
-        builder.AddComponentParameter(7, "Value", this);
-        builder.AddComponentParameter(8, "ChildContent", b => base.BuildRenderTree(b));
-        builder.CloseComponent();
+        if (!RendererInfo.IsInteractive)
+            return;
 
-        builder.OpenRegion(5);
-        base.BuildRenderTree(builder);
-        builder.CloseRegion();
-
-        builder.CloseElement();
+        if (firstRender)
+        {
+            _keyboardInterop = new ToolbarKeyboardInterop(JsRuntime);
+            await _keyboardInterop.AttachAsync(Id);
+        }
+        else if (_keyboardInterop is not null)
+        {
+            await _keyboardInterop.SyncAsync();
+        }
     }
-*/
+
+    // Re-map the inherited disposal contract explicitly so Toolbar can release
+    // its private JS module without adding a new public declared CLR method.
+    async ValueTask IAsyncDisposable.DisposeAsync()
+    {
+        try
+        {
+            if (_keyboardInterop is not null)
+                await _keyboardInterop.DisposeAsync();
+        }
+        finally
+        {
+            _keyboardInterop = null;
+            await base.DisposeAsync();
+        }
+    }
 }

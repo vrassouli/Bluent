@@ -29,6 +29,12 @@ Each step is **explicit**. Do not skip directly from Backlog to In progress/Done
 - If review requests changes, move **Review → In progress**, revise the task PR, then **In progress → Review** again.
 - Superseded/duplicate/unplanned closure must record traceability, `not_planned` or equivalent reason, and not claim that an unfixed defect was completed.
 
+## Delegated AI review and acceptance ownership
+
+When the maintainer delegates a Bluent task to an AI implementation agent, that agent is also the responsible reviewer for the complete acceptance pass. The agent must independently inspect the source and diff, check every acceptance criterion, audit the API and behavior against Microsoft Fluent 2 and Bluent conventions, review the owned design artifact and implementation parity, evaluate accessibility and responsive/RTL/theme states, run the relevant tests and real-browser checks, inspect documentation/demo/Skill/migration coverage, and fix all blocking findings it can address. **Do not require the maintainer to repeat the instruction or recruit a human reviewer for work the agent can perform.**
+
+CI success alone is not a design or product acceptance decision. The agent records the exact reviewed commit, criteria, findings/severity, evidence, remediation and remaining limitations in the PR/issue. The review must be labelled accurately as AI-performed; never claim a human approval or a test/design/AT result that did not happen. When this delegated review is complete and all Review-gate evidence is present, the agent may record the task as reviewed and advance the actual Project Status according to the normal workflow. Do not mark Done until the required integration into `bluent-v3` has actually occurred. If a protected-branch permission, GitHub reviewer rule, or truly human-only product decision remains, finish every other available review and remediation step and identify only that narrow external gate.
+
 ## Role permissions / automation contract
 
 - **Groomer:** inspect **Backlog** to clarify requirements and promote only truly actionable items to **Ready**. If an item needs decisions, stop or flag it; **do not auto-run Analysis**. Never write implementation commits or close completed tasks.

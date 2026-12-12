@@ -19,7 +19,7 @@ const browserPath = engine === 'chrome'
 if (!existsSync(browserPath)) throw new Error(`${engine} executable not found: ${browserPath}`);
 const work = mkdtempSync(join(tmpdir(), 'bluent-v3-menulist-462-'));
 const output = join(work, 'evidence'); mkdirSync(output, { recursive: true });
-const checks = []; const exceptions = []; let app; let browser; let cdp; let hostUrl; let port;
+const checks = []; const exceptions = []; let app; let browser; let browserProfile; let cdp; let hostUrl; let port;
 const report = { issue: 462, scope: 'Real MenuList consumers: Menu, Toolbar, TabList Overflow, DockContainer, DrawingCanvas.', mode, browser: engine, platform: `${process.platform}-${process.arch}`, node: process.version, timestamp: new Date().toISOString(), checks, exceptions };
 const check = (name, pass, observed = undefined) => { checks.push({ name, pass: !!pass, ...(observed === undefined ? {} : { observed }) }); if (!pass) console.error(`[${engine}/${mode}] FAIL: ${name}${observed === undefined ? '' : ` ${JSON.stringify(observed)}`}`); };
 const poll = async (fn, description, timeout = 30000) => { const end = Date.now() + timeout; let last; while (Date.now() < end) { try { const result = await fn(); if (result) return result; } catch (error) { last = error; } await sleep(180); } throw new Error(`Timeout: ${description}${last ? ` (${last.message})` : ''}`); };
@@ -27,6 +27,13 @@ const freePort = async () => new Promise((resolvePort, reject) => { const server
 const launch = (exe, args, cwd = root, env = process.env) => { const child = spawn(exe, args, { cwd, env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }); let tail = ''; for (const stream of [child.stdout, child.stderr]) stream?.on('data', chunk => tail = (tail + String(chunk)).slice(-7000)); child.tail = () => tail; return child; };
 const waitForClose = async (child, ms = 5000) => { if (!child || child.exitCode !== null || child.signalCode !== null) return true; return await new Promise(resolveDone => { let settled = false; const done = value => { if (settled) return; settled = true; child.off('close', onClose); clearTimeout(timer); resolveDone(value); }; const onClose = () => done(true); const timer = setTimeout(() => done(false), ms); timer.unref?.(); child.once('close', onClose); }); };
 const stop = async child => { if (!child || child.exitCode !== null || child.signalCode !== null) return true; if (process.platform === 'win32' && child.pid) { const exited = waitForClose(child, 7000); await new Promise(done => { const killer = spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' }); killer.once('error', done); killer.once('close', done); setTimeout(done, 3500).unref(); }); return await exited; } child.kill('SIGTERM'); let exited = await waitForClose(child, 2500); if (!exited) { child.kill('SIGKILL'); exited = await waitForClose(child, 2500); } return exited; };
+const stopBrowserProfile = async profile => {
+  if (process.platform !== 'win32' || !profile) return true;
+  const escaped = profile.replace(/'/g, "''");
+  const script = `$profile='${escaped}'; for($attempt=0;$attempt -lt 12;$attempt++){ $owned=@(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.Contains($profile) }); if($owned.Count -eq 0){ exit 0 }; foreach($process in $owned){ Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue }; Start-Sleep -Milliseconds 150 }; $remaining=@(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.Contains($profile) }); if($remaining.Count -eq 0){ exit 0 }; exit 1`;
+  const cleaner = spawn('powershell.exe', ['-NoLogo','-NoProfile','-NonInteractive','-Command',script], { windowsHide:true, stdio:'ignore' });
+  return await new Promise(resolveClean => { let settled=false; const finish=value=>{ if(settled)return; settled=true; clearTimeout(timer); resolveClean(value); }; const timer=setTimeout(()=>{ cleaner.kill(); finish(false); },10000); cleaner.once('close',code=>finish(code===0)); cleaner.once('error',()=>finish(false)); });
+};
 class CDP {
   constructor(url) { this.ws = new WebSocket(url); this.sequence = 0; this.pending = new Map(); this.exceptions = []; this.consoleErrors = []; this.networkErrors = []; }
   async open() { await new Promise((resolveOpen, rejectOpen) => { this.ws.addEventListener('open', resolveOpen, { once: true }); this.ws.addEventListener('error', rejectOpen, { once: true }); }); this.ws.addEventListener('message', event => { const value = JSON.parse(String(event.data)); if (value.method === 'Runtime.exceptionThrown') { this.exceptions.push(value.params.exceptionDetails.exception?.description || value.params.exceptionDetails.text); return; } if (value.method === 'Log.entryAdded' && ['error', 'warning'].includes(value.params.entry.level)) { this.consoleErrors.push({ level: value.params.entry.level, text: value.params.entry.text }); return; } if (value.method === 'Network.responseReceived' && value.params.response.status >= 400) { this.networkErrors.push({ url: value.params.response.url, status: value.params.response.status }); return; } if (value.method === 'Network.loadingFailed') { this.networkErrors.push({ errorText: value.params.errorText, requestId: value.params.requestId }); return; } const pending = this.pending.get(value.id); if (!pending) return; clearTimeout(pending.timer); this.pending.delete(value.id); value.error ? pending.reject(new Error(JSON.stringify(value.error))) : pending.resolve(value.result || {}); }); }
@@ -65,9 +72,39 @@ const assertMenuHasItemsAndKeyboard = async (name, predicate, expectedItem) => {
   const nav = await cdp.evaluate(`(() => {const surface=document.getElementById(${JSON.stringify(menu.surfaceId)});const menu=surface?.querySelector('[role="menu"]');const items=menu?[...menu.querySelectorAll('[role="menuitem"]')].filter(x=>x.closest('[role="menu"]')===menu):[];const active=document.activeElement;return {focusInside:!!menu&&menu.contains(active),activeText:active?.textContent?.trim()||'',activeIndex:items.indexOf(active),count:items.length,focusTag:active?.tagName,focusId:active?.id,focusClass:active?.className,focusOuter:active?.outerHTML?.slice(0,900),activeMenuItem:active?.closest('[role="menuitem"]')?.outerHTML?.slice(0,500),surfaces:[...document.querySelectorAll('.bui-popover-surface.show:not(.hidden)')].map(x=>({id:x.id,menu:x.querySelector('[role="menu"]')?.getAttribute('aria-label')})),triggerStates:[...document.querySelectorAll('[aria-haspopup="menu"]')].map(x=>({id:x.id,text:x.textContent.trim(),expanded:x.getAttribute('aria-expanded')}))};})()`);
   check(`${name} begins with focus inside its menu surface`, menu.activeInside, before);
   check(`${name} participates in shared ArrowDown menu focus navigation`, nav.focusInside && nav.count > 0 && nav.activeIndex >= 0, {before,after:nav});
+  await sleep(350);
+  const retained = await cdp.evaluate(`(() => {const surface=document.getElementById(${JSON.stringify(menu.surfaceId)});const menu=surface?.querySelector('[role="menu"]');const active=document.activeElement;return {focusInside:!!menu&&menu.contains(active),activeId:active?.id||'',activeText:active?.textContent?.trim()||'',activeClass:active?.className||'',surfaceClass:surface?.className||'',focusCalls:(window.__menuConsumerFocusCalls||[]).slice(-12)};})()`);
+  check(`${name} retains focus inside its detached menu after host mutations`, retained.focusInside, retained);
   await cdp.screenshot(`${name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${mode.toLowerCase()}.png`);
+  await cdp.evaluate(`window.__menuConsumerEscapeCase=${JSON.stringify(name)};window.__menuConsumerKeyEvents=[];`);
   await cdp.key('Escape', 'Escape', 27);
-  await poll(async () => cdp.evaluate(`(() => {const surface=document.getElementById(${JSON.stringify(menu.surfaceId)});return !surface||surface.classList.contains('hidden')||!surface.classList.contains('show');})()`), `${name} closes with Escape`);
+  try {
+    await poll(async () => cdp.evaluate(`(() => {const surface=document.getElementById(${JSON.stringify(menu.surfaceId)});return !surface||surface.classList.contains('hidden')||!surface.classList.contains('show');})()`), `${name} closes with Escape`);
+  } catch (error) {
+    let diagnostic;
+    try {
+      diagnostic = await cdp.evaluate(`(() => {
+        const describe = node => node ? {tag:node.tagName,id:node.id,className:typeof node.className==='string'?node.className:'',text:node.textContent?.trim()?.slice(0,180),role:node.getAttribute('role'),ariaLabel:node.getAttribute('aria-label'),expanded:node.getAttribute('aria-expanded'),controls:node.getAttribute('aria-controls'),outerHTML:node.outerHTML?.slice(0,900)} : null;
+        const active=document.activeElement;
+        return {
+          caseName:window.__menuConsumerEscapeCase,
+          active:describe(active),
+          activeMenu:describe(active?.closest?.('[role="menu"]')),
+          activeSurface:describe(active?.closest?.('.bui-popover-surface')),
+          targetSurface:(() => {const surface=document.getElementById(${JSON.stringify(menu.surfaceId)});return surface?{id:surface.id,className:surface.className,hidden:surface.classList.contains('hidden'),show:surface.classList.contains('show'),display:getComputedStyle(surface).display,visibility:getComputedStyle(surface).visibility,html:surface.outerHTML.slice(0,2400)}:null;})(),
+          surfaces:[...document.querySelectorAll('.bui-popover-surface')].map(x=>({id:x.id,className:x.className,hidden:x.classList.contains('hidden'),show:x.classList.contains('show'),display:getComputedStyle(x).display,menu:x.querySelector('[role="menu"]')?.id||null})),
+          triggers:[...document.querySelectorAll('[aria-haspopup="menu"],.overflow-button')].map(describe),
+          overflowRoots:[...document.querySelectorAll('.overflow')].map(x=>({id:x.id,html:x.outerHTML.slice(0,1200)})),
+          keyEvents:window.__menuConsumerKeyEvents||[],
+          focusEvents:(window.__menuConsumerFocusEvents||[]).slice(-24),
+          focusCalls:(window.__menuConsumerFocusCalls||[]).slice(-30)
+        };
+      })()`);
+    } catch (snapshotError) { diagnostic={snapshotError:snapshotError?.stack||String(snapshotError)}; }
+    report.escapeFailures ??= [];
+    report.escapeFailures.push({name,error:error?.stack||String(error),diagnostic});
+    throw new Error(`${error?.message||String(error)}; Escape diagnostic=${JSON.stringify(diagnostic)}`);
+  }
   return menu;
 };
 
@@ -77,7 +114,8 @@ try {
   if (mode === 'SERVER') { const published = join(work, 'published'); execFileSync('dotnet', ['publish', 'src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj', '--configuration', 'Release', '--no-restore', '--nologo', '--output', published, '-v', 'quiet'], { cwd: root, windowsHide: true, timeout: 300000, stdio: 'pipe' }); app = launch('dotnet', ['Bluent.UI.Demo.SSR.dll'], published, { ...process.env, ASPNETCORE_ENVIRONMENT: 'Production', ASPNETCORE_URLS: hostUrl }); }
   else { execFileSync('dotnet', ['build', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-restore', '--nologo', '--verbosity', 'quiet'], { cwd: root, windowsHide: true, timeout: 300000, stdio: 'pipe' }); app = launch('dotnet', ['run', '--project', 'src/Bluent.UI.Demo/Bluent.UI.Demo.csproj', '--configuration', 'Debug', '--no-launch-profile', '--no-restore', '--no-build', '--urls', hostUrl], root, { ...process.env, ASPNETCORE_ENVIRONMENT: 'Development', ASPNETCORE_URLS: hostUrl }); }
   await poll(async () => { if (app.exitCode !== null) throw new Error(`Demo host exited: ${app.tail()}`); const response = await fetch(url, { signal: AbortSignal.timeout(1500) }).catch(() => null); return response?.ok === true; }, `Demo ${mode} host ${url}`);
-  const profile = join(work, 'browser');
+  browserProfile = join(work, 'browser');
+  const profile = browserProfile;
   // Chrome's Windows launcher can detach when stdout/stderr are piped. Keep
   // the browser process directly attached, matching the other CDP probes.
   browser = spawn(browserPath, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-extensions', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--remote-allow-origins=*', `--user-data-dir=${profile}`, 'about:blank'], { cwd: root, env: process.env, windowsHide: true, stdio: 'ignore' });
@@ -94,7 +132,7 @@ try {
   await sleep(120);
   await cdp.evaluate(`(() => { const root=document.getElementById('menulist-consumer-overflow_overflow'); if(!root) return false; for(const [name,value] of [['width','176px'],['min-width','176px'],['max-width','176px'],['flex','0 0 176px']]) root.style.setProperty(name,value,'important'); return true; })()`);
   await sleep(180);
-  await cdp.evaluate(`(() => {window.__menuConsumerFocusEvents=[];document.addEventListener('focusin',event=>{const target=event.target;window.__menuConsumerFocusEvents.push({type:'in',time:performance.now(),id:target?.id||'',tag:target?.tagName||'',text:target?.textContent?.trim?.()||'',className:typeof target?.className==='string'?target.className:'',menuId:target?.closest?.('[role=menu]')?.id||'',surfaceId:target?.closest?.('.bui-popover-surface')?.id||''});});document.addEventListener('focusout',event=>{const target=event.target;window.__menuConsumerFocusEvents.push({type:'out',time:performance.now(),id:target?.id||'',tag:target?.tagName||'',text:target?.textContent?.trim?.()||'',className:typeof target?.className==='string'?target.className:'',menuId:target?.closest?.('[role=menu]')?.id||'',surfaceId:target?.closest?.('.bui-popover-surface')?.id||''});});return true;})()`);
+  await cdp.evaluate(`(() => {window.__menuConsumerFocusEvents=[];window.__menuConsumerKeyEvents=[];window.__menuConsumerFocusCalls=[];if(!window.__menuConsumerNativeFocus){window.__menuConsumerNativeFocus=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(...args){window.__menuConsumerFocusCalls.push({time:performance.now(),target:{tag:this.tagName,id:this.id,text:this.textContent?.trim()?.slice(0,100),className:typeof this.className==='string'?this.className:'',ariaLabel:this.getAttribute('aria-label')},stack:new Error().stack});return window.__menuConsumerNativeFocus.apply(this,args);};}document.addEventListener('keydown',event=>{if(event.key==='Escape')window.__menuConsumerKeyEvents.push({phase:'capture',time:performance.now(),trusted:event.isTrusted,defaultPrevented:event.defaultPrevented,target:event.target?.outerHTML?.slice(0,500),active:document.activeElement?.outerHTML?.slice(0,500)});},true);document.addEventListener('keydown',event=>{if(event.key==='Escape')window.__menuConsumerKeyEvents.push({phase:'bubble',time:performance.now(),trusted:event.isTrusted,defaultPrevented:event.defaultPrevented,target:event.target?.outerHTML?.slice(0,500),active:document.activeElement?.outerHTML?.slice(0,500)});});document.addEventListener('focusin',event=>{const target=event.target;window.__menuConsumerFocusEvents.push({type:'in',time:performance.now(),id:target?.id||'',tag:target?.tagName||'',text:target?.textContent?.trim?.()||'',className:typeof target?.className==='string'?target.className:'',menuId:target?.closest?.('[role=menu]')?.id||'',surfaceId:target?.closest?.('.bui-popover-surface')?.id||''});});document.addEventListener('focusout',event=>{const target=event.target;window.__menuConsumerFocusEvents.push({type:'out',time:performance.now(),id:target?.id||'',tag:target?.tagName||'',text:target?.textContent?.trim?.()||'',className:typeof target?.className==='string'?target.className:'',menuId:target?.closest?.('[role=menu]')?.id||'',surfaceId:target?.closest?.('.bui-popover-surface')?.id||''});});return true;})()`);
   const fixture = await cdp.evaluate(`(() => ({sections:[...document.querySelectorAll('[data-testid^="consumer-"]')].map(x=>x.dataset.testid),buttons:[...document.querySelectorAll('[data-testid="menulist-consumer-probe"] button')].map(x=>({text:x.textContent.trim(),id:x.id,cls:x.className,aria:x.getAttribute('aria-label'),popup:x.getAttribute('aria-haspopup'),icons:[...x.querySelectorAll('i,span')].map(i=>i.className).filter(Boolean).slice(0,3)})),tabOverflow:(()=>{const root=document.querySelector('#menulist-consumer-overflow_overflow');const items=root?.querySelector(':scope > .overflow-items')??root;return {root:root?.outerHTML.slice(0,1800),itemsContainer:items?.outerHTML.slice(0,1200),directTabCount:items?.querySelectorAll(':scope > .tab-item').length??0,overflowing:[...items?.querySelectorAll(':scope > .overflowing')??[]].map(x=>x.textContent.trim()),clientWidth:root?.clientWidth,scrollWidth:root?.scrollWidth,computedWidth:root?getComputedStyle(root).width:null,flex:root?getComputedStyle(root).flex:null,minWidth:root?getComputedStyle(root).minWidth:null,items:[...items?.querySelectorAll(':scope > .tab-item')??[]].map(x=>({text:x.textContent.trim(),width:x.getBoundingClientRect().width,flex:getComputedStyle(x).flex,minWidth:getComputedStyle(x).minWidth}))};})()}))()`);
   report.fixture = fixture;
   await cdp.screenshot('consumer-fixture-before-interaction.png');
@@ -137,6 +175,7 @@ try {
     ? cdp.consoleErrors.filter(x => x.level === 'error' && x.text === 'Failed to load resource: the server responded with a status of 404 (Not Found)')
     : [];
   const unexpectedConsoleErrors = cdp.consoleErrors.filter(x => !knownHotReloadConsole404.includes(x));
+  report.focusCalls = await cdp.evaluate('window.__menuConsumerFocusCalls || []');
   report.hostUrl = hostUrl; report.url = url; report.runtimeExceptions = cdp.exceptions;
   report.consoleErrors = cdp.consoleErrors; report.networkErrors = cdp.networkErrors;
   report.ignoredKnownDiagnostics = knownHotReloadMiss.map(x => ({ ...x, reason: 'Optional dotnet Hot Reload settings endpoint is not served by standalone Debug WASM host.' }));
@@ -145,10 +184,11 @@ try {
   check('no failed application network requests across MenuList consumers', applicationNetworkErrors.length === 0, applicationNetworkErrors);
 } catch (error) { report.error = error?.stack || String(error); report.appTail = app?.tail?.() || ''; console.error(report.error); }
 finally {
-  cdp?.close(); const browserStopped = await stop(browser); const appStopped = await stop(app); report.summary = { passed: checks.filter(x => x.pass).length, failed: checks.filter(x => !x.pass).length };
+  cdp?.close(); const browserStopped = await stop(browser); const browserProfileStopped = await stopBrowserProfile(browserProfile); const appStopped = await stop(app); report.cleanup = { browserRootStopped: browserStopped, browserProfileStopped, appStopped }; report.summary = { passed: checks.filter(x => x.pass).length, failed: checks.filter(x => !x.pass).length };
   const outputFile = join(output, `menulist-consumers-${mode.toLowerCase()}-${engine}.json`); writeFileSync(outputFile, JSON.stringify(report, null, 2));
-  console.log(JSON.stringify({ summary: report.summary, output: outputFile, checks: checks.filter(x => !x.pass), error: report.error, appTail: report.appTail }, null, 2));
+  console.log(JSON.stringify({ summary: report.summary, cleanup: report.cleanup, output: outputFile, checks: checks.filter(x => !x.pass), error: report.error, appTail: report.appTail, focusCalls: report.focusCalls }, null, 2));
   if (process.env.BLUENT_V3_EVIDENCE_DIR) { const destination = join(resolve(process.env.BLUENT_V3_EVIDENCE_DIR), `${mode.toLowerCase()}-${engine}`); mkdirSync(destination, { recursive: true }); for (const file of [outputFile, ...['menu-consumer','toolbar-consumer','overflow-consumer','dock-consumer','drawing-consumer'].map(x => join(output, `${x}-${mode.toLowerCase()}.png`)).filter(existsSync)]) writeFileSync(join(destination, file.split(/[\\/]/).pop()), readFileSync(file)); }
-  if (report.summary.failed === 0 && !report.error && browserStopped && appStopped) { try { rmSync(work, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); } catch (error) { report.cleanupWarning = `${error?.code || 'cleanup'}: ${error?.message || String(error)}`; console.warn(`Evidence retained after cleanup warning: ${work}`); } } else console.warn(`Failing consumer evidence retained: ${work}`);
+  const browserTreeStopped = process.platform === 'win32' ? browserProfileStopped : browserStopped;
+  if (report.summary.failed === 0 && !report.error && browserTreeStopped && appStopped) { try { rmSync(work, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); } catch (error) { report.cleanupWarning = `${error?.code || 'cleanup'}: ${error?.message || String(error)}`; console.warn(`Evidence retained after cleanup warning: ${work}`); } } else console.warn(`Consumer evidence retained: ${work}; cleanup=${JSON.stringify(report.cleanup)}`);
 }
 if (report.error || report.summary.failed > 0) process.exitCode = 1;

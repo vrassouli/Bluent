@@ -6883,6 +6883,7 @@ button.bui-tag:disabled {
   width: 100%;
   align-items: center;
 }
+.bui-toolbar.horizontal > .bui-overflow > .bui-toolbar-button,
 .bui-toolbar.horizontal > .bui-overflow > .toolbar-button {
   height: 100%;
 }
@@ -6894,6 +6895,7 @@ button.bui-tag:disabled {
   height: 100%;
   align-items: center;
 }
+.bui-toolbar.vertical > .bui-overflow > .bui-toolbar-button,
 .bui-toolbar.vertical > .bui-overflow > .toolbar-button {
   width: 100%;
 }
@@ -7051,46 +7053,48 @@ button.bui-tag:disabled {
   background-color: inherit;
 }
 
-.toolbar-divider.horizontal {
-  max-width: 1px;
-  min-height: 20px;
-  padding: 0 12px;
-  flex-grow: 1;
+.toolbar-divider {
   box-sizing: border-box;
-  flex-direction: column;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightRegular);
-  font-family: var(--fontFamilyBase);
-  color: var(--colorNeutralForeground2);
   line-height: var(--lineHeightBase200);
-  align-items: center;
-  display: flex;
+  color: var(--colorNeutralForeground2);
 }
-.toolbar-divider.horizontal:before {
-  min-height: 8px;
-  border-right-width: var(--strokeWidthThin);
-  border-color: var(--colorNeutralStroke2);
+.toolbar-divider.horizontal {
+  max-inline-size: 1px;
+  min-block-size: 20px;
+  padding-block: 0;
+  padding-inline: 12px;
+  flex-direction: column;
+}
+.toolbar-divider.horizontal::before, .toolbar-divider.horizontal::after {
   content: "";
-  margin-right: 0px;
-  margin-bottom: 0px;
-  flex-grow: 1;
   display: flex;
-  border-right-style: solid;
+  flex-grow: 1;
+  min-block-size: 8px;
   box-sizing: border-box;
+  border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
 }
-.toolbar-divider.horizontal:after {
-  min-height: 8px;
-  border-right-width: var(--strokeWidthThin);
-  border-right-style: solid;
-  border-color: var(--colorNeutralStroke2);
+.toolbar-divider.vertical {
+  max-block-size: 1px;
+  min-inline-size: 20px;
+  padding-block: 12px;
+  padding-inline: 0;
+  flex-direction: row;
+}
+.toolbar-divider.vertical::before, .toolbar-divider.vertical::after {
   content: "";
-  margin-top: 0px;
-  margin-left: 0px;
-  flex-grow: 1;
   display: flex;
+  flex-grow: 1;
+  min-inline-size: 8px;
   box-sizing: border-box;
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
 }
+
 .bui-tooltip {
   z-index: var(--zIndexTooltip);
   width: max-content;
