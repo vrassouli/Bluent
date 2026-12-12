@@ -1,6 +1,6 @@
 # MessageBar — design and API contract (#471)
 
-> **Status:** implementation and delegated technical/design parity review complete (2026-12-11); unreleased pending PR #622 merge. The design decision is accepted under the user\u0027s explicit instruction that the agent perform the design and acceptance work. This is not an independent third-party designer signature or automated pixel-diff certification.
+> **Status:** delegated design/technical parity review accepted; implementation squash-merged into `bluent-v3` via PR #622 as `4b28922728c138b7129d84ab16e55c70c7e8819a` on 2026-12-11. Issue #471 is closed. This is unreleased v3 work, not an independent third-party designer signature or automated pixel-diff certification.
 
 ## Design provenance
 
@@ -13,7 +13,7 @@
 - Variants/responsive board: [MessageBar · Variants and responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-290), node **348:290**.
 - Accessibility/behavior board: [MessageBar · Accessibility and behavior](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=348-358), node **348:358**.
 
-The three boards and Component Set are editable Figma objects. The boards and Component Set were inspected against source markup, SCSS, renderer tests, actual Chrome/Edge runtime evidence and native Windows High Contrast Black. The 20-variant set is arranged in four theme/layout rows with five intent columns. Under the user\u0027s explicit delegation, the agent accepts this design/implementation direction; no independent third-party signature or pixel-diff certification is claimed.
+The three boards and Component Set are editable Figma objects. The boards and Component Set were inspected against source markup, SCSS, renderer tests, actual Chrome/Edge runtime evidence and native Windows High Contrast Black. The 20-variant set is arranged in four theme/layout rows with five intent columns. Under the maintainer's explicit delegation, the agent accepted this design/implementation direction; no independent third-party signature or pixel-diff certification is claimed.
 
 ## Anatomy
 

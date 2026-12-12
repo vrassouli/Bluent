@@ -7,10 +7,15 @@
 ### Toast (#470) — transient feedback, announcement semantics and bounded stacks
 
 - Preserve the three existing `IToastService.ShowAsync` overloads, the public `Toast` component parameter surface, and the public `ToastConfiguration` `Duration` / `Placement` surface. Carry the string configurator intent internally and project root announcement semantics through existing `Toast.AdditionalAttributes`; no new public component/configuration API is added.
-- Map None/Info to polite `role=status` and Success/Warning/Error to assertive `role=alert`; add atomic announcement behavior without moving focus or creating modal semantics. Pause auto-dismiss on pointer hover and keyboard focus; make animation completion and close result one-shot.
+- Pre-render 24 stable polite `role=status` slots (four per placement) for None/Info; render Success/Warning/Error as sibling `role=alert` nodes outside the empty polite slots, with atomic announcements. This prevents a single urgent message from being observed by both live regions. Preserve focus and non-modal behavior; pause auto-dismiss on pointer hover and keyboard focus; make animation completion and close result one-shot.
 - Marshal service events through the Blazor renderer dispatcher, complete pending tasks deterministically when there is no container / on disposal, and cap each placement at four visible Toasts (oldest same-placement item completes with null when evicted).
-- Rework stacks to 16px flex gap, logical RTL placement, responsive 380px maximum width, semantic neutral theme surfaces, reduced motion and forced-colors support. Expand `/components/toasts`, add the canonical v3 reference, API/asset inventory, Figma-backed draft design contract, migration M58 and task Skill.
+- Rework stacks to 16px flex gap, logical RTL placement, responsive 380px maximum width, semantic neutral theme surfaces, reduced motion and forced-colors support. Expand `/components/toasts`, add the canonical v3 reference, API/asset inventory, Figma-backed draft design contract, migration M60 and task Skill.
 - Preserve the source's legacy 2500ms direct/configuration and 3500ms string-configurator defaults; Fluent 2's approximately seven-second passive recommendation remains a documented design deviation pending decision. No stable 2.x docs/assets, package, release or deployment is changed.
+### Overflow (#472) — shared adaptive composition lifecycle
+
+- Preserve Overflow as a public abstract composition base; keep the consumer API with Toolbar / ToolbarButton / ToolbarDivider and TabList / Tab.
+- Retain and dispose the host ResizeObserver and menu MutationObserver through an idempotent JS cleanup call. Dispose the JS instance before releasing its .NET object reference and module.
+- No direct public API, variant, service, token or 2.x release change is introduced. This is an unreleased v3 task-branch change.
 
 ### NavList (#466) — semantic navigation and nested disclosure
 

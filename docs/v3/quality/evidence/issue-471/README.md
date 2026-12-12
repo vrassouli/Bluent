@@ -5,7 +5,7 @@
 - Issue: https://github.com/vrassouli/Bluent/issues/471
 - Branch: v3/issue-471-messagebar
 - Base: bluent-v3
-- GitHub Project #5 Status: In progress.
+- Initial task checkpoint (2026-12-11): GitHub Project #5 Status was In progress. Final status is recorded below as Done after PR #622 merged.
 - No changes are made to Dev/main/stable/2.x. No package, release or production deployment is authorized.
 
 ## Design
@@ -136,4 +136,10 @@ The Firefox and WebKit workflows' concurrency groups were corrected in this task
 - Exact-head PR workflow `48851855368` initially recorded the adjacent `Real Popover / Chrome / Server` job as `0/0`, `Timeout CDP port`. The failure artifact confirms that no product assertion ran; Chrome did not create its DevToolsActivePort within the old 32-second cold-start window.
 - The shared `scripts/quality/probe_v3_popover_runtime.mjs` now allows 90 seconds for Chrome/Edge DevTools startup and includes bounded browser stderr tail in the timeout diagnostic. No Popover product behavior was changed.
 - Re-ran the complete official Popover runtime probe locally against production-published InteractiveServer: **Chrome 93/93 passed; Edge 93/93 passed**, zero failures. Coverage includes 12 placements, Escape/focus restoration, ARIA and AX-tree, dynamic manual Show/Close, stacked surfaces, reduced motion/RTL, and Calendar callback lifecycle.
-- The startup-harness fix is committed separately and requires fresh exact-head hosted CI before PR merge.
+- The startup-harness fix was committed as `0cb77e625e08c36d22e59fb1ff61e5fb1f5b4444`; exact-head hosted CI passed and PR #622 was squash-merged into `bluent-v3` as `4b28922728c138b7129d84ab16e55c70c7e8819a`.
+## Final acceptance and integration — 2026-12-11
+
+- PR #622 was marked Ready for review after delegated implementation/design parity review. Exact-head hosted CI passed on `0cb77e625e08c36d22e59fb1ff61e5fb1f5b4444` with no failed or pending checks: Real Compatibility Browsers **34/34**, Popover/DropdownSelect interaction **9/9**, Component Lab **4/4**, plus baseline Release build/tests, Firefox, WebKit, package boundary, API census, docs, Skills, token and Button Runtime contracts.
+- [PR #622](https://github.com/vrassouli/Bluent/pull/622) was squash-merged into `bluent-v3` on 2026-12-11. Merge commit: `4b28922728c138b7129d84ab16e55c70c7e8819a`. Reviewed source head: `0cb77e625e08c36d22e59fb1ff61e5fb1f5b4444`.
+- Issue #471 is closed as completed. GitHub Project #5 Status is verified as **Done**. Epic #416 completion checklist and project handoff were updated.
+- Component remains unreleased v3. No stable Dev/main/2.x branch, NuGet publication, stable release or deployment changed.
