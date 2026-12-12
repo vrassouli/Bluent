@@ -6,11 +6,11 @@
 
 ### Tree (#477) — hierarchy semantics, keyboard focus and checkbox state
 
-- Preserve the source-backed Tree / TreeItem parameter and callback surfaces. Add a named role=tree root, treeitem / group hierarchy semantics, level/position metadata, branch-only expanded state and a single roving Tab stop without inventing aria-selected.
+- Preserve the source-backed Tree / TreeItem parameter and callback surfaces, including the SharedContext CascadingParameter and the existing compiled CLR contract. Add a named role=tree root, treeitem / group hierarchy semantics, level/position metadata, branch-only expanded state and a single roving Tab stop without inventing aria-selected.
 - Add tree-owned ArrowUp/Down, ArrowLeft/Right (RTL-aware), Home/End, Enter, Space-in-checkbox-mode and locale-aware type-ahead behavior. Keep focus, activation/navigation and checkbox state distinct; preserve native Href/Target links and existing cascade modes.
-- Await checkbox propagation and item callbacks, reject drag/drop onto self/descendants, reconcile parent/DnD registrations and restore focus when the active node or subtree is collapsed/removed.
-- Correct no-checkbox row geometry, add RTL/keyboard demo coverage, the canonical v3 reference, API/asset inventory, design contract, task Skill, Migration M64 and retained four-cell browser evidence. No new public parameter, provider, async loader, density API, global token, package or 2.x change is introduced.
-- Local Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes 98/98 assertions. Native OS Contrast Themes, spoken AT, independent human design sign-off and built-in accessible virtualization are not claimed; exact-head hosted CI and PR acceptance remain pending.
+- Await checkbox propagation and item callbacks, reject drag/drop onto self/descendants, reconcile parent/DnD registrations and restore focus after collapse, expansion rendering and dynamic active-node removal. Queue child focus until the expanded child group is visible.
+- Correct no-checkbox row geometry, add RTL/keyboard demo coverage, the canonical v3 reference, API/asset inventory, design contract, task Skill, Migration M64 and retained four-cell browser evidence. Reduced-motion disables Tree expander transitions and animations; no new public selection/provider/async-loader/density API is introduced.
+- Local Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes 98/98 assertions (25/25 per WebAssembly cell; 24/24 per Server cell). Focused Tree HtmlRenderer/API tests pass 7/7; full Release solution tests pass 603/603 with 0 warnings / 0 errors. Native OS Contrast Themes, spoken AT, independent human design sign-off and built-in accessible virtualization are not claimed; exact-head hosted CI and PR acceptance remain pending.
 
 ### Toast (#470) — transient feedback, announcement semantics and bounded stacks
 

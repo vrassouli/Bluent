@@ -5,7 +5,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class Tree
+public partial class Tree : IAsyncDisposable
 {
     private readonly List<TreeItem> _items = new();
     private readonly DndContext _dndContext = new();
@@ -319,10 +319,16 @@ public partial class Tree
 
             if (!current.IsExpanded)
             {
-                await current.SetExpandedAsync(true);
                 var firstChild = current.Items.FirstOrDefault();
                 if (firstChild is not null)
-                    await FocusItemAsync(firstChild);
+                {
+                    // The child group remains display:none until the expanded render completes.
+                    // Queue focus for OnAfterRenderAsync so the browser can focus a visible item.
+                    _activeItem = firstChild;
+                    _pendingFocusItem = firstChild;
+                }
+
+                await current.SetExpandedAsync(true);
             }
             else if (current.Items.Count > 0)
             {
@@ -401,7 +407,12 @@ public partial class Tree
         await item.FocusAsync();
     }
 
-    public override async ValueTask DisposeAsync()
+    public override IEnumerable<string> GetClasses()
+    {
+        yield return "bui-tree";
+    }
+
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         if (_disposed)
             return;

@@ -2,7 +2,7 @@
   "issue": 477,
   "renderer": "Server",
   "browser": "Edge",
-  "base": "http://127.0.0.1:52475/compatibility/trees-server",
+  "base": "http://127.0.0.1:62250/compatibility/trees-server",
   "checks": [
     {
       "name": "live Server route renders Tree nodes",
@@ -195,9 +195,10 @@
       "detail": {
         "f": true,
         "r": true,
-        "o": "auto",
+        "o": "solid",
         "c": "rgb(26, 235, 255)",
-        "d": "0s"
+        "d": "0s",
+        "hasExpander": true
       }
     },
     {
@@ -224,7 +225,7 @@
         {
           "type": "websocket",
           "status": 101,
-          "url": "ws://127.0.0.1:52475/_blazor?id=Pzl0YcDBB0zdnwGNeLHDkg"
+          "url": "ws://127.0.0.1:62250/_blazor?id=m81QBoaHuUGahRL6vbPXFA"
         }
       ]
     }
@@ -236,14 +237,14 @@
     {
       "type": "websocket",
       "status": 101,
-      "url": "ws://127.0.0.1:52475/_blazor?id=Pzl0YcDBB0zdnwGNeLHDkg"
+      "url": "ws://127.0.0.1:62250/_blazor?id=m81QBoaHuUGahRL6vbPXFA"
     },
     {
       "type": "unattributed-browser-cache",
       "message": "net::ERR_CACHE_MISS",
       "details": {
-        "requestId": "53888.22",
-        "timestamp": 53846.699427,
+        "requestId": "55884.22",
+        "timestamp": 61268.82173,
         "type": "Other",
         "errorText": "net::ERR_CACHE_MISS",
         "canceled": false

@@ -14,6 +14,23 @@ namespace RegexSampleGeneratorTest;
 public sealed class TreeRenderSemanticsTests
 {
     [Test]
+    public void TreeKeepsItsExistingDeclaredPublicMethodContract()
+    {
+        var publicDeclaredMethods = typeof(Tree)
+            .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
+            .Where(method => !method.IsSpecialName)
+            .Select(method => method.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.That(publicDeclaredMethods, Is.EqualTo(new[] { "GetClasses" }));
+
+        var explicitDispose = typeof(Tree).GetMethod(
+            "System.IAsyncDisposable.DisposeAsync",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(explicitDispose, Is.Not.Null);
+    }
+    [Test]
     public async Task TreeUsesNamedTreeRootRovingTreeitemsAndNestedGroups()
     {
         var markup = await RenderTreeAsync(TreeContent(), new Dictionary<string, object?>

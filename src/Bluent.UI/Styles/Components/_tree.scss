@@ -260,8 +260,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bui-tree .item > .layout > .expander {
-    transition-duration: 0s;
-    transition-delay: 0s;
+  .bui-tree .expander {
+    transition: none !important;
+    animation: none !important;
   }
 }

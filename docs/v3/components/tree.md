@@ -139,4 +139,4 @@ Light/Dark, hover, focus-visible, checked/drag-over, browser-emulated forced-col
 - [Quality evidence and review](../quality/evidence/issue-477/README.md)
 - [Migration M64](../design/MIGRATION-IMPACT-LEDGER.md)
 
-The local Chrome/Edge × WebAssembly/production InteractiveServer matrix passes 98/98 assertions on 2026-12-12. The Server cells also verify active-node removal/focus restoration and SignalR WebSocket 101. Six focused HtmlRenderer/API tests pass. Native Windows Contrast Themes, spoken screen-reader output, independent human design signature, pixel-diff certification and blanket WCAG certification are not claimed. The 2.x Tree reference remains authoritative.
+The local Chrome/Edge × WebAssembly/production InteractiveServer matrix passes 98/98 assertions on 2026-12-12. The Server cells also verify active-node removal/focus restoration and SignalR WebSocket 101. Seven focused HtmlRenderer/API tests pass. Native Windows Contrast Themes, spoken screen-reader output, independent human design signature, pixel-diff certification and blanket WCAG certification are not claimed. The 2.x Tree reference remains authoritative.

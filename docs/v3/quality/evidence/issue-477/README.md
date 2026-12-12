@@ -37,17 +37,20 @@ The three boards were visually inspected and updated to **AI REVIEWED · DELEGAT
 | Active focus could remain on a removed TreeItem. | High | Restores focus to a surviving parent or first remaining visible item after dynamic removal. |
 | Non-checkbox Tree rows reserved a blank checkbox column. | Medium | Compact no-checkbox grid; explicit checkbox variant restores the check column. |
 | SharedContext was accidentally treated as a direct component parameter during the rewrite. | High | Restored the original CascadingParameter contract and added reflection-based regression coverage. |
+| Compiled CLR contract detected the previously omitted root GetClasses() method and an unintended public DisposeAsync override. | High | Restored GetClasses() => bui-tree and switched JS teardown to explicit IAsyncDisposable implementation; compiled CLR baseline and reflection regression now pass. |
+| ArrowRight initially attempted to focus a child while its group was still display:none. | High | Queue the active child and perform focus in OnAfterRenderAsync after the expanded render. Edge/Chrome real-browser tests cover collapse/reopen. |
+| Reduced-motion expander transition was not suppressed by the original duration-only rule. | Medium | Apply transition:none and animation:none with important priority to Tree expanders; all four live browser cells confirm computed 0s. |
 | Penpot specimen implied selection with a focus rail and had low checked-label contrast in Light. | Medium | Removed the rail and corrected checked Light text contrast. |
 
 ## Release validation
 
 | Check | Result |
 |---|---|
-| Focused TreeRenderSemanticsTests | 6/6 passed in Release. |
+| Focused TreeRenderSemanticsTests | 7/7 passed in Release. |
 | Bluent.UI Release build | 0 warnings / 0 errors. |
 | Demo.Pages Release build | 0 warnings / 0 errors. |
 | InteractiveServer SSR fixture Release build | 0 warnings / 0 errors. |
-| Full solution Release build and complete test suite | 0 warnings / 0 errors; 602/602 tests passed. |
+| Full solution Release build and complete test suite | 0 warnings / 0 errors; 603/603 tests passed. |
 | TypeScript ESM/global bundle | Build passed before final asset re-verification. |
 | SCSS / shipped CSS | Build passed before final asset re-verification. |
 | Browser profiles | Each QA-owned profile cleaned; all four latest runs report 0 remaining Chromium processes. |

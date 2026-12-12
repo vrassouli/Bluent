@@ -2,7 +2,7 @@
   "issue": 477,
   "renderer": "WebAssembly",
   "browser": "Chrome",
-  "base": "http://127.0.0.1:63765/components/trees",
+  "base": "http://127.0.0.1:63941/components/trees",
   "checks": [
     {
       "name": "live WebAssembly route renders Tree nodes",
@@ -389,9 +389,10 @@
       "detail": {
         "f": true,
         "r": true,
-        "o": "auto",
+        "o": "solid",
         "c": "rgb(26, 235, 255)",
-        "d": "0s"
+        "d": "0s",
+        "hasExpander": true
       }
     },
     {
@@ -412,8 +413,8 @@
       "type": "unattributed-browser-cache",
       "message": "net::ERR_CACHE_MISS",
       "details": {
-        "requestId": "54420.255",
-        "timestamp": 53825.105346,
+        "requestId": "53616.255",
+        "timestamp": 61323.761735,
         "type": "Other",
         "errorText": "net::ERR_CACHE_MISS",
         "canceled": false
