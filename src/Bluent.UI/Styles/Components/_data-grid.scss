@@ -1,78 +1,167 @@
-﻿.bui-data-grid {
+.bui-data-grid {
     display: flex;
     flex-direction: column;
-    overflow: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
     color: var(--colorNeutralForeground1);
 
-    .rowgroups {
-        display: flex;
-
-        > .rowgroup {
-            .data-row {
-                display: flex;
-                min-height: 32px;
-
-                > .cell {
-                    display: flex;
-                    cursor: default;
-                    flex-shrink: 0;
-                    align-items: center;
-                    padding: 0px var(--spacingHorizontalS);
-                    border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-
-                    > .content {
-                    }
-                }
-            }
-        }
-
-        > .rowgroup.freezed {
-            overflow: hidden;
-        }
-
-        > .rowgroup.main {
-            flex: 1;
-            overflow: auto;
-        }
+    &:focus-visible {
+        outline: 2px solid var(--colorBrandBackground);
+        outline-offset: 2px;
     }
 
     > .header {
+        flex: 0 0 auto;
         overflow: hidden;
 
         > .rowgroups {
-            font-weight: var(--fontWeightSemibold);
+            display: flex;
+            overflow: hidden;
 
-            > .rowgroup {
-                overflow: hidden;
+            > .data-row {
+                font-weight: var(--fontWeightSemibold);
 
-                > .data-row {
-                    > .cell:hover {
-                        color: var(--colorNeutralForeground1Hover);
-                        background-color: var(--colorSubtleBackgroundHover);
-                    }
+                > .cell {
+                    background-color: var(--colorNeutralBackground2);
                 }
             }
         }
     }
 
     > .content {
-        flex: 1;
-        overflow: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
 
         > .rowgroups {
+            width: 100%;
             height: 100%;
             overflow: auto;
+            overscroll-behavior: contain;
 
-            > .rowgroup {
-                height: 100%;
-
-                > .data-row:hover {
-                    > .cell {
-                        color: var(--colorNeutralForeground1Hover);
-                        background-color: var(--colorSubtleBackgroundHover);
-                    }
+            > .data-row {
+                &:hover > .cell {
+                    background-color: var(--colorSubtleBackgroundHover);
+                    color: var(--colorNeutralForeground1Hover);
                 }
             }
         }
+    }
+
+    .data-row {
+        display: flex;
+        width: max-content;
+        min-width: 100%;
+        height: var(--bui-data-grid-row-size, 32px);
+        min-height: var(--bui-data-grid-row-size, 32px);
+
+        > .cell {
+            position: relative;
+            display: flex;
+            box-sizing: border-box;
+            flex: 0 0 auto;
+            align-items: center;
+            height: 100%;
+            min-width: 0;
+            padding: 0 var(--spacingHorizontalS);
+            border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+            background-color: var(--colorNeutralBackground1);
+            cursor: default;
+
+            > .content {
+                min-width: 0;
+                width: 100%;
+            }
+
+            &.is-frozen {
+                position: sticky;
+                z-index: 1;
+                background-color: var(--colorNeutralBackground1);
+            }
+
+            &.header-cell {
+                background-color: var(--colorNeutralBackground2);
+            }
+
+            &.is-active {
+                outline: 2px solid var(--colorBrandBackground);
+                outline-offset: -2px;
+                z-index: 4;
+            }
+
+            &:hover {
+                color: var(--colorNeutralForeground1Hover);
+            }
+        }
+    }
+
+    > .header .data-row > .cell.is-frozen {
+        z-index: 3;
+        background-color: var(--colorNeutralBackground2);
+    }
+
+    .data-row-placeholder {
+        pointer-events: none;
+
+        .placeholder-cell {
+            display: flex;
+            align-items: center;
+
+            .skeleton {
+                display: block;
+                width: 68%;
+                height: 8px;
+                border-radius: var(--borderRadiusCircular);
+                background-color: var(--colorNeutralBackground3);
+                opacity: .8;
+            }
+        }
+    }
+
+    .data-grid-empty,
+    .data-grid-error {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(var(--bui-data-grid-row-size, 32px) * 3);
+        padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+        color: var(--colorNeutralForeground2);
+        text-align: center;
+    }
+
+    .data-grid-error {
+        color: var(--colorPaletteRedForeground1);
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-data-grid {
+        &:focus-visible {
+            outline-color: Highlight;
+        }
+
+        .data-row > .cell {
+            border-bottom-color: CanvasText;
+
+            &.is-active {
+                outline-color: Highlight;
+            }
+
+            &.is-frozen {
+                border-inline-end: 1px solid CanvasText;
+            }
+        }
+
+        .data-row-placeholder .skeleton {
+            background-color: GrayText;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bui-data-grid .data-row-placeholder .skeleton {
+        animation: none;
     }
 }

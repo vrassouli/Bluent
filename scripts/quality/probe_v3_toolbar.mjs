@@ -93,6 +93,9 @@ try {
   roots[1].name==="Document tools"&&roots[1].orientation==="vertical"&&
   roots[2].name==="اقدام‌های سند"&&roots[2].direction==="rtl",roots);
 
+ const verticalSizing=await js("(() => {const r=document.querySelector('.bui-toolbar[aria-label=\"Document tools\"]');const overflow=r?.querySelector(':scope > .bui-overflow');const buttons=[...(overflow?.querySelectorAll(':scope > .bui-toolbar-button')||[])].filter(e=>e.getClientRects().length>0&&getComputedStyle(e).display!=='none');return {overflowWidth:overflow?.getBoundingClientRect().width,buttons:buttons.map(e=>({text:e.textContent.trim(),width:e.getBoundingClientRect().width,computedWidth:getComputedStyle(e).width,alignSelf:getComputedStyle(e).alignSelf}))}})()");
+ check("vertical ToolbarButtons share the available column width",verticalSizing.buttons.length>=2&&verticalSizing.buttons.every(e=>Math.abs(e.width-verticalSizing.buttons[0].width)<=1),verticalSizing);
+
  const nestedTriggerHtml=await js("(()=>[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools')?.outerHTML||null)()");
  await click("[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools')");
  const nestedReady=await poll(()=>js("(()=>{const root=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Selection formatting');const trigger=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools');const buttons=[...root?.querySelectorAll('button')||[]].filter(e=>!e.classList.contains('overflow-button')&&e.getClientRects().length>0);return root&&root.getClientRects().length>0&&trigger?.getAttribute('aria-expanded')==='true'?{buttons:buttons.map(e=>e.textContent.trim())}:null})()"),8000);

@@ -1235,7 +1235,13 @@
       "IsAbstract": false,
       "Properties": {
         "Column": "Bluent.UI.Components.DataGridColumn\u00601\u003C!0\u003E | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
-        "Item": "!0 | get=True set=True | ParameterAttribute"
+        "ColumnIndex": "Int32 | get=True set=True | ParameterAttribute",
+        "FrozenOffset": "Double | get=True set=True | ParameterAttribute",
+        "GridId": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+        "IsActive": "Boolean | get=True set=True | ParameterAttribute",
+        "IsHeader": "Boolean | get=True set=True | ParameterAttribute",
+        "Item": "!0 | get=True set=True | ParameterAttribute",
+        "RowIndex": "Int32 | get=True set=True | ParameterAttribute"
       },
       "Methods": [],
       "Fields": {},
@@ -1251,8 +1257,13 @@
       "BaseType": "Microsoft.AspNetCore.Components.ComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "ActiveColumnIndex": "Int32 | get=True set=True | ParameterAttribute",
+        "ActiveRowIndex": "Int32 | get=True set=True | ParameterAttribute",
         "Columns": "System.Collections.Generic.IEnumerable\u00601\u003CBluent.UI.Components.DataGridColumn\u00601\u003C!0\u003E\u003E | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
-        "Item": "!0 | get=True set=True | ParameterAttribute"
+        "GridId": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+        "IsHeader": "Boolean | get=True set=True | ParameterAttribute",
+        "Item": "!0 | get=True set=True | ParameterAttribute",
+        "RowIndex": "Int32 | get=True set=True | ParameterAttribute"
       },
       "Methods": [],
       "Fields": {},
@@ -1275,6 +1286,7 @@
       "Methods": [
         "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
         "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
+        "HandleGridKeyDownAsync(String,Boolean,Int32,Boolean):System.Threading.Tasks.Task | generic=0",
         "RefreshAsync():System.Threading.Tasks.Task | generic=0"
       ],
       "Fields": {},

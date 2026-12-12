@@ -56,8 +56,8 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(tag["Properties"], expected)
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
 
     def test_messagebar_471_additive_dismiss_accessible_name_parameter_is_recorded(self):
@@ -86,13 +86,88 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(
             sum(len(c["Properties"]) for c in payload["Components"].values()),
-            827,
+            838,
         )
         self.assertEqual(
             sum(len(c["Methods"]) for c in payload["Components"].values()),
-            201,
+            202,
         )
 
+    def test_datagrid_474_additive_grid_and_internal_helper_contract_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        tick = chr(96)
+
+        grid = payload["Components"]["Bluent.UI::Bluent.UI.Components.DataGrid" + tick + "1"]
+        self.assertEqual(grid["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        self.assertEqual(grid["Classification"], "public-candidate")
+        self.assertEqual(grid["Properties"], {
+            "Columns": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+            "ItemsProvider": "Microsoft.AspNetCore.Components.Web.Virtualization.ItemsProviderDelegate" + tick + "1<!0> | get=True set=True | ParameterAttribute",
+            "RowSize": "Int32 | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(grid["Methods"], [
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            "GetClasses():System.Collections.Generic.IEnumerable" + tick + "1<String> | generic=0",
+            "HandleGridKeyDownAsync(String,Boolean,Int32,Boolean):System.Threading.Tasks.Task | generic=0",
+            "RefreshAsync():System.Threading.Tasks.Task | generic=0",
+        ])
+        self.assertEqual(grid["Constructors"], ["()"])
+        self.assertEqual(grid["Fields"], {})
+        self.assertEqual(grid["Events"], {})
+
+        cell_key = "Bluent.UI::Bluent.UI.Components.DataGridComponent.Internal.DataGridCell" + tick + "1"
+        cell = payload["Components"][cell_key]
+        self.assertEqual(cell["Classification"], "internal-path-review")
+        self.assertEqual(cell["BaseType"], "Microsoft.AspNetCore.Components.ComponentBase")
+        self.assertEqual(cell["Properties"], {
+            "Column": "Bluent.UI.Components.DataGridColumn" + tick + "1<!0> | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+            "ColumnIndex": "Int32 | get=True set=True | ParameterAttribute",
+            "FrozenOffset": "Double | get=True set=True | ParameterAttribute",
+            "GridId": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+            "IsActive": "Boolean | get=True set=True | ParameterAttribute",
+            "IsHeader": "Boolean | get=True set=True | ParameterAttribute",
+            "Item": "!0 | get=True set=True | ParameterAttribute",
+            "RowIndex": "Int32 | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(cell["Methods"], [])
+        self.assertEqual(cell["Constructors"], ["()"])
+        self.assertEqual(cell["Fields"], {})
+        self.assertEqual(cell["Events"], {})
+
+        row_key = "Bluent.UI::Bluent.UI.Components.DataGridComponent.Internal.DataGridRow" + tick + "1"
+        row = payload["Components"][row_key]
+        self.assertEqual(row["Classification"], "internal-path-review")
+        self.assertEqual(row["BaseType"], "Microsoft.AspNetCore.Components.ComponentBase")
+        self.assertEqual(row["Properties"], {
+            "ActiveColumnIndex": "Int32 | get=True set=True | ParameterAttribute",
+            "ActiveRowIndex": "Int32 | get=True set=True | ParameterAttribute",
+            "Columns": "System.Collections.Generic.IEnumerable" + tick + "1<Bluent.UI.Components.DataGridColumn" + tick + "1<!0>> | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+            "GridId": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
+            "IsHeader": "Boolean | get=True set=True | ParameterAttribute",
+            "Item": "!0 | get=True set=True | ParameterAttribute",
+            "RowIndex": "Int32 | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(row["Methods"], [])
+        self.assertEqual(row["Constructors"], ["()"])
+        self.assertEqual(row["Fields"], {})
+        self.assertEqual(row["Events"], {})
+
+        # The two helper types were already exported CLR/Razor components and remain
+        # classified internal-path-review. Their added Parameters are the render
+        # contract needed by the owning DataGrid, not a new consumer family API.
+        # HandleGridKeyDownAsync remains public because Blazor JS interop dispatches
+        # [JSInvokable] instance methods through the public CLR surface; it is not
+        # intended for direct consumer invocation.
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(
+            sum(len(c["Properties"]) for c in payload["Components"].values()),
+            838,
+        )
+        self.assertEqual(
+            sum(len(c["Methods"]) for c in payload["Components"].values()),
+            202,
+        )
     def test_formatting_and_property_order_are_not_api_changes(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         # JSON indentation and object member order are not CLR metadata semantics.
@@ -152,8 +227,8 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 202)
 
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -186,8 +261,8 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -222,8 +297,8 @@ class CompiledContractTests(unittest.TestCase):
         # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
     def test_stack_455_additive_axis_gap_parameters_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -235,8 +310,8 @@ class CompiledContractTests(unittest.TestCase):
                          "String | get=True set=True | ParameterAttribute")
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
     def test_stack_455_inherited_tooltip_contract_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -267,8 +342,8 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(skeleton["Events"], {})
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
     def test_dropdownlist_463_records_inherited_lifecycle_override_without_new_parameters(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         key = "Bluent.UI::Bluent.UI.Components.DropdownList`2"
@@ -290,8 +365,8 @@ class CompiledContractTests(unittest.TestCase):
         # override only releases DropdownList-owned JS/keyboard resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
     def test_drawer_460_additive_accessibility_and_footer_api_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -338,8 +413,8 @@ class CompiledContractTests(unittest.TestCase):
 
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
     def test_accordion_469_additive_heading_level_parameter_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         accordion_panel = payload["Components"]["Bluent.UI::Bluent.UI.Components.AccordionPanel"]
@@ -373,8 +448,8 @@ class CompiledContractTests(unittest.TestCase):
         ])
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 827)
-        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 201)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 838)
+        self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 202)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))

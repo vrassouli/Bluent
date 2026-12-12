@@ -2,16 +2,16 @@
   "issue": 473,
   "browser": "Chrome",
   "renderMode": "Server",
-  "url": "http://127.0.0.1:54513/compatibility/toolbars-server",
-  "passed": 24,
-  "total": 24,
+  "url": "http://127.0.0.1:52350/compatibility/toolbars-server",
+  "passed": 25,
+  "total": 25,
   "checks": [
     {
       "name": "production-published InteractiveServer route hydrates and opens SignalR circuit",
       "pass": true,
       "detail": {
         "type": "websocket",
-        "url": "ws://127.0.0.1:54513/_blazor?id=9zLOgjqLDlJL52QVkbGFcg",
+        "url": "ws://127.0.0.1:52350/_blazor?id=X-sodXHMduH4dJPmBayD9A",
         "status": 101
       }
     },
@@ -40,13 +40,59 @@
       ]
     },
     {
+      "name": "vertical ToolbarButtons share the available column width",
+      "pass": true,
+      "detail": {
+        "overflowWidth": 61.9375,
+        "buttons": [
+          {
+            "text": "Open",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "Save",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "Save All",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 61.9375,
+            "computedWidth": "61.9375px",
+            "alignSelf": "auto"
+          }
+        ]
+      }
+    },
+    {
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f65991a3b\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f65991a3b_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"f2455210\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f2455210_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
-          "Italic"
+          "Italic",
+          "Underline"
         ]
       }
     },
@@ -167,7 +213,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f20c7498e\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f23785863\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4a63351d\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f5f14e76\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f37381b57\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f70810d11\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
@@ -274,7 +320,7 @@
   "runtimeSignals": [
     {
       "type": "websocket",
-      "url": "ws://127.0.0.1:54513/_blazor?id=9zLOgjqLDlJL52QVkbGFcg",
+      "url": "ws://127.0.0.1:52350/_blazor?id=X-sodXHMduH4dJPmBayD9A",
       "status": 101
     }
   ]

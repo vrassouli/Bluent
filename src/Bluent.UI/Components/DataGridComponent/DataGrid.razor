@@ -1,4 +1,6 @@
-﻿@namespace Bluent.UI.Components
+﻿@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Bluent.UI.Components.DataGridComponent.Internal
+@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 @typeparam TItem
 
@@ -6,35 +8,67 @@
     @Columns
 </CascadingValue>
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes="AdditionalAttributes"
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@GetGridStyle()"
+     role="grid"
+     tabindex="0"
+     aria-colcount="@_columns.Count"
+     aria-rowcount="@GetAriaRowCount()"
+     aria-activedescendant="@GetActiveDescendant()"
+     aria-busy="@(_isLoading ? "true" : "false")"
+     data-row-size="@EffectiveRowSize">
     <div class="header">
         <div class="rowgroups">
-            @if (_columns.Any(x => x.Freezed))
-            {
-                <div class="rowgroup freezed">
-                    <Bluent.UI.Components.DataGridComponent.Internal.DataGridRow Columns="_columns.Where(x => x.Freezed)" />
-                </div>
-            }
-            <div class="rowgroup main">
-                <Bluent.UI.Components.DataGridComponent.Internal.DataGridRow Columns="_columns.Where(x => !x.Freezed)" />
-            </div>
+            <DataGridRow TItem="TItem"
+                         Columns="_columns"
+                         GridId="@Id"
+                         IsHeader="true" />
         </div>
     </div>
+
     <div class="content">
-        <div class="rowgroups">
-            @if (_columns.Any(x => x.Freezed))
-            {
-                <div class="rowgroup freezed">
-                    <Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize @ref="_freezedVirtualizer" ItemsProvider="ItemsProvider" ItemSize="RowSize">
-                        <Bluent.UI.Components.DataGridComponent.Internal.DataGridRow Columns="_columns.Where(x => x.Freezed)" Item="context" />
-                    </Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize>
-                </div>
-            }
-            <div class="rowgroup main">
-                <Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize @ref="_mainVirtualizer" ItemsProvider="ItemsProvider" ItemSize="RowSize">
-                    <Bluent.UI.Components.DataGridComponent.Internal.DataGridRow Columns="_columns.Where(x => !x.Freezed)" Item="context" />
-                </Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize>
+        @if (_loadError is not null)
+        {
+            <div class="data-grid-error" role="alert">
+                @Localizer["UnableToLoadRecords"]
             </div>
-        </div>
+        }
+        else if (_totalItemCount == 0)
+        {
+            <div class="data-grid-empty" role="status">
+                @Localizer["NoRecordsToDisplay"]
+            </div>
+        }
+        else
+        {
+            <div class="rowgroups">
+                <Virtualize TItem="TItem"
+                            ItemsProvider="LoadItemsAsync"
+                            ItemSize="@EffectiveRowSize"
+                            @ref="_virtualizer">
+                    <ItemContent Context="item">
+                        <DataGridRow TItem="TItem"
+                                     Columns="_columns"
+                                     Item="item"
+                                     GridId="@Id"
+                                     RowIndex="@GetRowIndex(item)"
+                                     ActiveRowIndex="_activeRowIndex"
+                                     ActiveColumnIndex="_activeColumnIndex" />
+                    </ItemContent>
+                    <Placeholder>
+                        <div class="data-row data-row-placeholder" aria-hidden="true">
+                            @foreach (var column in _columns)
+                            {
+                                <div class="cell placeholder-cell" style="@column.GetStyle()">
+                                    <span class="skeleton"></span>
+                                </div>
+                            }
+                        </div>
+                    </Placeholder>
+                </Virtualize>
+            </div>
+        }
     </div>
 </div>

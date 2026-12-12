@@ -2,9 +2,9 @@
   "issue": 473,
   "browser": "Chrome",
   "renderMode": "WebAssembly",
-  "url": "http://127.0.0.1:64838/components/toolbars",
-  "passed": 23,
-  "total": 23,
+  "url": "http://127.0.0.1:49158/components/toolbars",
+  "passed": 24,
+  "total": 24,
   "checks": [
     {
       "name": "three accessible Toolbars expose horizontal, vertical and RTL orientations",
@@ -31,10 +31,55 @@
       ]
     },
     {
+      "name": "vertical ToolbarButtons share the available column width",
+      "pass": true,
+      "detail": {
+        "overflowWidth": 67.796875,
+        "buttons": [
+          {
+            "text": "Open",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "Save",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "Save All",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          },
+          {
+            "text": "",
+            "width": 67.796875,
+            "computedWidth": "67.7969px",
+            "alignSelf": "auto"
+          }
+        ]
+      }
+    },
+    {
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f1a3892ce\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f1a3892ce_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"ffbb36b6\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"ffbb36b6_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
           "Italic"
@@ -162,7 +207,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f3bce3f9d\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f5bc1fe92\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fa330ea4\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f586a2871\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2cb0fe40\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"fc3fc8b6\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",

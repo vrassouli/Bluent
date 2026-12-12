@@ -22,6 +22,16 @@
 - Hosted CI must be checked again against the final rebased/pushed head. Prior results from pre-rebase commits are not counted as current-head CI. Native Windows capture did not separately query the CSS `forced-colors` media-query value; spoken NVDA/Narrator/VoiceOver acceptance, WCAG/screen-reader certification and independent pixel-diff certification are not claimed.
 - Next workflow: commit the source-aligned migration/quality evidence, force-with-lease push only `v3/issue-470-toast`, dispatch and verify exact-head CI, and keep #470 In progress / PR #623 Draft until all required gates and acceptance criteria are met.
 
+## 2026-12-12 DataGrid #474 - engineering review complete; PR ready for review
+
+- Task branch: v3/issue-474-datagrid, rebased onto the current bluent-v3 base including Toast #470. PR #627 targets bluent-v3, is Ready for Review, open, and not merged. GitHub Project #5 remains In progress until acceptance/merge.
+- Implementation: one virtualized row stream, sticky frozen cells, synchronized header/body horizontal scrolling, grid/row/cell semantics, active-descendant keyboard navigation including RTL, async provider cancellation/latest-wins handling, localized loading/empty/error states, and a static-rendering JS interactivity guard. The #508-owned DataGridColumn public contract is unchanged.
+- Local VHD-PC4 Release validation on the Toast-rebased tree: solution build passed with -warnaserror (0 warnings/errors); focused DataGrid renderer tests 6/6; full Release tests 590/590; Issue #418 additive API ledger tests 8/8. Production-published SSR host built successfully using SDK 10.0.403. The merged CSS was regenerated from source after preserving both Toast and DataGrid imports; Bluent.UI Release build passed with 0 warnings/errors.
+- Post-rebase browser matrix after minified CSS regeneration: Chrome 158 and Edge 159 x WebAssembly and Release-published Production InteractiveServer; 13/13 assertions per cell (52/52 total); zero console errors and uncaught page exceptions. Evidence JSON/PNG is under docs/v3/quality/evidence/issue-474/browser-local/.
+- Hosted CI on pre-rebase head 87f2ac1daf05679f45dfcf79b04bbfbf5c177a7d: 13/13 workflows and 67/67 checks passed. The Toast-rebased interim head 78552ad062121a15f935000370c238a0624845c7 had 11/13 workflows and 61/67 check runs successful at the last poll (two running, no failures); the minified CSS/evidence fix must pass its own exact-head CI.
+- Native Windows 11 High Contrast Black was enabled through SPI_SETHIGHCONTRAST and visually inspected in Edge/Production InteractiveServer. Borders, header/cell separation and active focus remained identifiable. Original OS state (flags=126, disabled, High Contrast Black scheme) was restored and read back exactly. Narrator was launched; Windows UI Automation exposed grid/cell names and focus transitions, but spoken output was not independently captured or heard.
+- The three editable Figma boards received engineering parity review for anatomy/API, async states, frozen columns, RTL and keyboard behavior. They are engineering design artifacts, not independent designer sign-off or pixel-diff certification.
+- Remaining evidence boundaries: independently captured spoken Narrator output and independent designer/pixel-diff sign-off. No Dev/main/stable/2.x merge, package publication or deployment.
 ## 2026-12-11 NavList #466 — merged-base validation checkpoint
 
 - GitHub Project #5 remains **In progress** until the final pushed PR head passes hosted CI and PR #619 is accepted/merged into `bluent-v3`. The task workspace is a dedicated worktree so concurrent #468 changes in the original checkout remain untouched.
@@ -1572,7 +1582,7 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Figma fallback boards on page 0:1: 449:260 anatomy/API, 449:301 state/responsive, 449:378 keyboard/accessibility. Saved version 2431966794608916811; all remain DRAFT.
 - Initial implementation adds host role/orientation and scoped roving focus; preserves public API; adds primary icon-only MenuLabel fallback; adds axis-correct ToolbarDivider semantics. Shared Overflow/Popover/MenuList ownership remains unchanged.
 - Local checkpoint: focused renderer tests 6/6; Bluent.UI Release build 0 warnings/errors; Demo.Pages Release build 0 warnings/errors; TypeScript ESM/global build passed. Full CSS/solution/browser/exact-head hosted validation pending.
-- Canonical v3 reference, design/API contract, source inventory, M61 migration, evidence log, task Skill and expanded demo recorded. No 2.x consumer document modified.
+- Canonical v3 reference, design/API contract, source inventory, M62 migration, evidence log, task Skill and expanded demo recorded. No 2.x consumer document modified.
 
 ## 2026-12-12 Toolbar #473 — browser matrix complete
 

@@ -1,98 +1,98 @@
-# Toolbar #473 — implementation and evidence log
+﻿# Toolbar #473 — implementation, independent review and evidence
 
-> In progress · unreleased · task branch v3/issue-473-toolbar → bluent-v3.
+> **Delegated AI technical/design acceptance complete after remediation · exact-head hosted CI pending · unreleased.** PR #628 targets bluent-v3. No stable 2.x package, branch or release is changed.
 
-## Design provenance
+## Design provenance and decision
 
-Owned Figma file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page 00 · Foundation research (#417) (0:1). Editable boards: anatomy/API 449:260; states/responsive 449:301; keyboard/accessibility 449:378. Saved version 2432012110779459078. All boards remain DRAFT; no independent designer sign-off or pixel-diff acceptance is claimed. Penpot was not connected to the correct Bluent v3 file, so the authorized Figma fallback was used. The Microsoft Fluent 2 Community file remains read-only and was not edited.
+Owned design file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page 0:1. Editable boards:
 
+- [Anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-260), node 449:260, status node 449:300.
+- [States/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-301), node 449:301, status node 449:377.
+- [Keyboard/accessibility](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=449-378), node 449:378, status node 449:410.
 
-Design follow-up (2026-12-12): the constrained horizontal Toolbar description on Figma board `449:301` now auto-sizes vertically; its sample surface, buttons, labels and separator were shifted down 22px to remove text overlap. The corrected board was visually rechecked and saved as Figma version `2432012110779459078`. This is a layout-only correction; all three boards remain DRAFT and independent designer sign-off / pixel parity are not claimed.
+Penpot was not connected to the correct Bluent v3 file, so the authorized Figma fallback was used. The Microsoft Fluent 2 Community file remains read-only and was not edited. The three owned boards were read, visually inspected, and compared to source/API behavior, Fluent 2 Toolbar guidance and the WAI-ARIA APG Toolbar pattern. Their footers now state **AI REVIEWED · DESIGN ACCEPTED (DELEGATED)** with explicit evidence boundaries. This is a delegated AI design decision, not a human designer signature, screenshot pixel-diff certification or native assistive-technology sign-off.
 
-## Implemented boundary
+## Independent review findings and remediation
 
-- Preserve public Toolbar, ToolbarButton, ToolbarDivider, ToolbarButtonAppearance and inherited abstract Overflow API surface.
-- Add Toolbar host semantics (role=toolbar, aria-orientation) and root-scoped roving focus: one Tab stop, axis-based arrow keys, Home/End, wrap, RTL visual order and focus repair after responsive overflow.
-- Existing owners remain intact: Button/MenuItem, Popover, MenuList, and Overflow. Toolbar does not add a competing menu keyboard/focus engine or second overflow measurement observer. Its JS-module cleanup explicitly re-maps the inherited IAsyncDisposable contract so no new public declared DisposeAsync() member is introduced.
-- Icon-only primary actions use MenuLabel as aria-label fallback only when no explicit consumer accessible name exists.
-- ToolbarDivider uses semantic separator role and orientation matching the visual axis; Overflow menu output remains MenuDivider.
+### F-01 — ToolbarButton selector mismatch (Medium; fixed)
 
-## Focused renderer and build checkpoint
+The public ToolbarButton emits .bui-toolbar-button, but horizontal and vertical Toolbar layout rules in _toolbar.scss selected only the legacy .toolbar-button. Consequently, axis-specific height/width sizing did not reach the current public component. Added .bui-toolbar-button alongside .toolbar-button in both axis selectors, preserving legacy compatibility. Added a real-browser geometry assertion using getBoundingClientRect() to prove that visible vertical ToolbarButtons share the available column width within 1px.
+
+### F-02 — Migration ledger number collision after base advancement (Low; fixed)
+
+Concurrent base-branch work reused migration record M61. Reconciled the ledger without dropping any record: Overflow #472 = M61, Toolbar #473 = M62, DataGrid #474 = M63. Updated task Skills and project ledger references.
+
+## Implementation and responsibility boundaries
+
+- Preserve the existing Toolbar, ToolbarButton, ToolbarDivider, ToolbarButtonAppearance and inherited abstract Overflow public API.
+- Toolbar owns host semantics (role=toolbar, aria-orientation) and root-scoped roving focus.
+- One Tab stop; axis-aware arrows, Home/End, wrapping, RTL visual order, native Enter/Space and normal Tab exit; skip hidden, inert, disabled and overflowed commands.
+- Dropdown and Overflow menus retain focus ownership when detached; Toolbar does not steal focus from their MenuList.
+- Button owns primary command behavior; Popover owns positioning/dismissal/focus restoration; MenuList owns menu traversal; Overflow owns responsive measurement/observers.
+- Icon-only primary actions use MenuLabel as the accessible name only when the consumer has not supplied an explicit ARIA name.
+- ToolbarDivider uses an axis-correct semantic separator in the toolbar and remains MenuDivider in overflow.
+- No new public API, DI registration, global token, font, icon asset, package or competing keyboard/overflow subsystem.
+
+## Validation after current base sync and review fix
 
 | Check | Result |
 |---|---:|
-| Toolbar HtmlRenderer/source contract tests | 6/6 passed |
-| Bluent.UI Release build | 0 warnings / 0 errors |
-| Demo.Pages Release build | 0 warnings / 0 errors |
-| WebAssembly demo host Release build | 0 warnings / 0 errors |
-| SSR demo host Release build | 0 warnings / 0 errors |
-| TypeScript ESM/global bundle build | passed |
-| Sass build | passed; existing Bootstrap Sass deprecation warnings only |
-| Docs contract / Skill contract / Markdown links | passed |
-| git diff --check | passed |
+| Full Release solution build | 0 warnings / 0 errors |
+| Full solution tests | 596/596 |
+| Toolbar focused HtmlRenderer/source tests | 6/6 |
+| Toolbar Chrome × WebAssembly | 24/24 |
+| Toolbar Chrome × production InteractiveServer | 25/25 |
+| Toolbar Edge × WebAssembly | 24/24 |
+| Toolbar Edge × production InteractiveServer | 25/25 |
+| **Toolbar browser total** | **98/98** |
+| MenuList consumer Chrome/Edge × WASM/production Server | 29/29 per cell; 116/116 total |
+| v3 documentation contract | 0 findings |
+| Skills contract | 7 reviewed files; 0 errors |
+| Markdown links | 392 files checked |
+| Compiled public inventory | 66/66 |
+| node --check / git diff --check | pass |
 
-Latest validation after rebasing onto the current bluent-v3 base also passed: Bluent.sln Release build 0 warnings / 0 errors; 590/590 tests; v3 docs contract 0 findings; Skills contract 0 errors; 386 Markdown files checked; compiled public inventory passes; Popover bundle 34/34 and foundation compatibility 8/8.
+The four Toolbar browser runs exercised horizontal, vertical, RTL, named toolbars, roving tabindex, keyboard movement, Home/End, disabled/toggled state, callbacks, Dropdown/Popover/MenuList ownership, responsive Overflow relocation, focus repair and vertical equal-width geometry. Both production InteractiveServer runs established a SignalR WebSocket with HTTP 101. No unhandled JS exceptions, app HTTP failures or network errors were reported. QA-owned browser/process cleanup reported zero remaining processes.
 
-## Real-browser runtime matrix
+The MenuList consumer probe was independently rerun after base synchronization across Chrome/Edge and WebAssembly/production Server. All four cells passed 29/29; each reported browser-root, browser-profile and app cleanup success.
 
-Runner: scripts/quality/run_v3_toolbar.ps1; CDP probe: scripts/quality/probe_v3_toolbar.mjs. Each run used a fresh GUID-scoped browser profile. Pointer actions use real CDP mouseMoved/mousePressed/mouseReleased input (not HTMLElement.click()), and the callback assertions select the matching live region when the page contains multiple status regions. Cleanup verified zero remaining QA-owned Chromium processes in each cell.
+The branch was synchronized with the advancing bluent-v3 base, including concurrent DataGrid #474 changes. Generated JS/CSS bundles were rebuilt from TypeScript/SCSS using repository build commands, not manually edited. The migration ledger preserves Overflow #472 as M61, Toolbar #473 as M62 and DataGrid #474 as M63.
 
-| Browser | Runtime | Assertions | Result report |
-|---|---|---:|---|
-| Chrome | WebAssembly | 23/23 | webassembly-chrome.json |
-| Chrome | Production-published InteractiveServer | 24/24 | server-chrome.json |
-| Edge | WebAssembly | 23/23 | webassembly-msedge.json |
-| Edge | Production-published InteractiveServer | 24/24 | server-msedge.json |
-| Total | 4 cells | 94/94 | Four JSON reports in this folder |
+## Fluent and accessibility review criteria
 
-Every cell also verifies composability: a Toolbar inside an ancestor Popover keeps its own arrow-key navigation, and when the focused command becomes disabled, focus moves to the next visible command. Every cell verifies the accessible horizontal, vertical and RTL Toolbar hosts; icon-only MenuLabel names; single roving Tab stop; horizontal/vertical/RTL key movement; Home/End; actual Blazor click callback and toggle state; opening a real Dropdown; MenuList keyboard ownership; actual measured responsive Overflow; focus repair when a previously focused command is moved into Overflow; More commands menu item handoff and ArrowDown traversal among visible menu items; and absence of unhandled JS exceptions, application HTTP errors or network failures.
+Reviewed against:
 
-Both production-published InteractiveServer cells observed the /_blazor SignalR WebSocket handshake with HTTP 101. No browser runtime cell produced an unexpected JS exception, application HTTP failure or network error.
+- [Microsoft Fluent 2 — Toolbar usage](https://fluent2.microsoft.design/components/web/react/core/toolbar/usage): group related task actions; maintain a one-row toolbar and use Overflow rather than wrapping; name toolbars; provide accessible names for icon-only commands; keep labels concise.
+- [WAI-ARIA APG — Toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/): toolbar role/name/orientation, one sequential Tab stop, axis-appropriate arrow navigation, optional wrapping and Home/End.
+- [WAI-ARIA APG — Toolbar example](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar/): reference interaction and implementation cautions.
+- Bluent component ownership, Button semantics, Popover/MenuList contracts, Overflow observer/lifecycle contract and existing theme/token architecture.
 
-The nested Popover probe verifies that opening a previously closed detached surface restores exactly one Toolbar roving Tab stop. The generic Popover retains its natural DOM Tab order and does not trap or reorder focus. Toolbar keyboard navigation remains active after focus enters its own commands. The menu probe explicitly filters the visible/focusable direct menu-item sequence. The Overflow surface retains non-overflowed items in its DOM but hides them; those hidden entries are not part of the keyboard traversal sequence. This is expected shared MenuList/Overflow behavior, not a Toolbar-specific exception.
+## Evidence boundaries and remaining gate
 
-## Shared MenuList consumer compatibility
+Not claimed: native Windows Contrast Themes testing, spoken Narrator/NVDA/VoiceOver output, native screen-reader acceptance, screenshot pixel-diff visual certification, or blanket WCAG certification. Browser-emulated forced-colors and AX/DOM inspection do not substitute for native OS and spoken AT testing. The design boards are reviewed behavior/state contracts, not pixel-exact screenshots of the running site.
 
-The expanded Toolbar showcase preserves the stable aria-label="Open menu" hook used by the existing MenuList consumer contract. A local Chrome/Edge × WebAssembly/production InteractiveServer rerun of scripts/quality/probe_v3_menulist_consumers.mjs passed 29/29 assertions in each of four cells (116/116 total). In addition to preserving the stable aria-label="Open menu" consumer hook, the probe waits for delayed host mutations and verifies that a detached MenuList surface retains focus. This caught and now guards a Toolbar focus-steal regression: when a Toolbar command becomes hidden while focus is inside a detached Popover/MenuList, Toolbar updates its roving Tab stop but leaves active focus with the popup owner. The probe also records the focus() call stacks on failure and verifies per-run Chromium process-tree cleanup.
-## Native accessibility evidence boundary
+Local build/test/review evidence is complete. The current final review commit still requires exact-head GitHub hosted CI to finish. PR #628 must remain open until those hosted checks are green; issue #473 must not be marked Done until the reviewed PR is accepted and merged into bluent-v3.
 
-Not claimed by this matrix: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, independent human visual design approval, pixel-diff certification or blanket WCAG certification. Chromium accessibility-tree inspection or browser-emulated forced-colors does not substitute for native OS and spoken assistive-technology testing. The design boards remain DRAFT.
+## Full review record
 
-## Reproducible validation
+See [AI-REVIEW.md](AI-REVIEW.md) for the criteria-by-criteria delegated acceptance decision, findings, remediation and review limitations.
 
-Run from the repository root:
+## Reproducible commands
 
 ~~~powershell
-dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ToolbarRenderSemanticsTests
-dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
-dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
-dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Release --no-restore -warnaserror
-dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
-npm run build --prefix src/Bluent.UI.Scripts
-npm run build:scss --prefix src/Bluent.UI
-
-$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
-pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
-pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode Server
-
-node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
-node scripts/quality/probe_v3_menulist_consumers.mjs Server chrome
-node scripts/quality/probe_v3_menulist_consumers.mjs WASM edge
-node scripts/quality/probe_v3_menulist_consumers.mjs Server edge
-
-$env:CHROME_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
-pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode Server
-
-dotnet test Bluent.sln --configuration Release --no-restore
 dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
+dotnet test Bluent.sln --configuration Release --no-build --no-restore
 python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 python scripts/quality/audit_v3_public_inventory.py --check
-git diff --check
+node --check scripts/quality/probe_v3_toolbar.mjs
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Browser Chrome -Mode WebAssembly
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Browser Chrome -Mode Server
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Browser Edge -Mode WebAssembly
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Browser Edge -Mode Server
+node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
+node scripts/quality/probe_v3_menulist_consumers.mjs Server chrome
+node scripts/quality/probe_v3_menulist_consumers.mjs WASM edge
+node scripts/quality/probe_v3_menulist_consumers.mjs Server edge
 ~~~
-
-## Remaining integration gates
-
-Full solution tests/build, docs/API inventory gates and the four-cell runtime matrix are complete. Remaining gates are exact-head hosted CI, a reviewable PR and final technical/design parity review. The Figma boards remain DRAFT; native Windows Contrast Themes, spoken assistive-technology output and pixel-diff acceptance are not claimed. The task must not move to Done before accepted merge into bluent-v3. No stable Dev/main/2.x code, NuGet package, release or deployment is changed.

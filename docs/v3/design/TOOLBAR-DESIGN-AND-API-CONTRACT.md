@@ -1,6 +1,6 @@
-# Toolbar — Fluent 2 design and API contract (#473)
+﻿# Toolbar — Fluent 2 design and API contract (#473)
 
-> Design proposal and implementation in progress. All three Figma boards remain DRAFT pending source/runtime parity review; no independent designer signature or pixel-diff acceptance is claimed.
+> Implementation and delegated AI design review complete. All three owned Figma boards are marked AI REVIEWED · DESIGN ACCEPTED (DELEGATED). This is not a human designer signature or pixel-diff acceptance.
 
 ## Design provenance
 

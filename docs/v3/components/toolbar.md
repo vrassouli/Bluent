@@ -1,6 +1,6 @@
-# Toolbar — v3 component reference (#473)
+﻿# Toolbar — v3 component reference (#473)
 
-> In progress on v3/issue-473-toolbar; unreleased. The existing 2.x Toolbar reference remains authoritative for released packages.
+> Implementation and delegated AI technical/design review complete; exact-head hosted CI pending; unreleased. The existing 2.x Toolbar reference remains authoritative for released packages.
 
 ## Purpose
 
