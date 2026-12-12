@@ -2278,60 +2278,140 @@
 .bui-data-grid {
   display: flex;
   flex-direction: column;
-  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   color: var(--colorNeutralForeground1);
 }
-.bui-data-grid .rowgroups {
-  display: flex;
-}
-.bui-data-grid .rowgroups > .rowgroup .data-row {
-  display: flex;
-  min-height: 32px;
-}
-.bui-data-grid .rowgroups > .rowgroup .data-row > .cell {
-  display: flex;
-  cursor: default;
-  flex-shrink: 0;
-  align-items: center;
-  padding: 0px var(--spacingHorizontalS);
-  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-}
-.bui-data-grid .rowgroups > .rowgroup.freezed {
-  overflow: hidden;
-}
-.bui-data-grid .rowgroups > .rowgroup.main {
-  flex: 1;
-  overflow: auto;
+.bui-data-grid:focus-visible {
+  outline: 2px solid var(--colorBrandBackground);
+  outline-offset: 2px;
 }
 .bui-data-grid > .header {
+  flex: 0 0 auto;
   overflow: hidden;
 }
 .bui-data-grid > .header > .rowgroups {
-  font-weight: var(--fontWeightSemibold);
-}
-.bui-data-grid > .header > .rowgroups > .rowgroup {
+  display: flex;
   overflow: hidden;
 }
-.bui-data-grid > .header > .rowgroups > .rowgroup > .data-row > .cell:hover {
-  color: var(--colorNeutralForeground1Hover);
-  background-color: var(--colorSubtleBackgroundHover);
+.bui-data-grid > .header > .rowgroups > .data-row {
+  font-weight: var(--fontWeightSemibold);
+}
+.bui-data-grid > .header > .rowgroups > .data-row > .cell {
+  background-color: var(--colorNeutralBackground2);
 }
 .bui-data-grid > .content {
-  flex: 1;
-  overflow: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 .bui-data-grid > .content > .rowgroups {
+  width: 100%;
   height: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
 }
-.bui-data-grid > .content > .rowgroups > .rowgroup {
-  height: 100%;
-}
-.bui-data-grid > .content > .rowgroups > .rowgroup > .data-row:hover > .cell {
-  color: var(--colorNeutralForeground1Hover);
+.bui-data-grid > .content > .rowgroups > .data-row:hover > .cell {
   background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground1Hover);
+}
+.bui-data-grid .data-row {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  height: var(--bui-data-grid-row-size, 32px);
+  min-height: var(--bui-data-grid-row-size, 32px);
+}
+.bui-data-grid .data-row > .cell {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  padding: 0 var(--spacingHorizontalS);
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  background-color: var(--colorNeutralBackground1);
+  cursor: default;
+}
+.bui-data-grid .data-row > .cell > .content {
+  min-width: 0;
+  width: 100%;
+}
+.bui-data-grid .data-row > .cell.is-frozen {
+  position: sticky;
+  z-index: 1;
+  background-color: var(--colorNeutralBackground1);
+}
+.bui-data-grid .data-row > .cell.header-cell {
+  background-color: var(--colorNeutralBackground2);
+}
+.bui-data-grid .data-row > .cell.is-active {
+  outline: 2px solid var(--colorBrandBackground);
+  outline-offset: -2px;
+  z-index: 4;
+}
+.bui-data-grid .data-row > .cell:hover {
+  color: var(--colorNeutralForeground1Hover);
+}
+.bui-data-grid > .header .data-row > .cell.is-frozen {
+  z-index: 3;
+  background-color: var(--colorNeutralBackground2);
+}
+.bui-data-grid .data-row-placeholder {
+  pointer-events: none;
+}
+.bui-data-grid .data-row-placeholder .placeholder-cell {
+  display: flex;
+  align-items: center;
+}
+.bui-data-grid .data-row-placeholder .placeholder-cell .skeleton {
+  display: block;
+  width: 68%;
+  height: 8px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground3);
+  opacity: 0.8;
+}
+.bui-data-grid .data-grid-empty,
+.bui-data-grid .data-grid-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--bui-data-grid-row-size, 32px) * 3);
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  color: var(--colorNeutralForeground2);
+  text-align: center;
+}
+.bui-data-grid .data-grid-error {
+  color: var(--colorPaletteRedForeground1);
 }
 
+@media (forced-colors: active) {
+  .bui-data-grid:focus-visible {
+    outline-color: Highlight;
+  }
+  .bui-data-grid .data-row > .cell {
+    border-bottom-color: CanvasText;
+  }
+  .bui-data-grid .data-row > .cell.is-active {
+    outline-color: Highlight;
+  }
+  .bui-data-grid .data-row > .cell.is-frozen {
+    border-inline-end: 1px solid CanvasText;
+  }
+  .bui-data-grid .data-row-placeholder .skeleton {
+    background-color: GrayText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-data-grid .data-row-placeholder .skeleton {
+    animation: none;
+  }
+}
 .bui-data-pager {
   display: flex;
   gap: 0.5rem;

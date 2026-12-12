@@ -1,15 +1,60 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
+using System.Globalization;
 
 namespace Bluent.UI.Components.DataGridComponent.Internal;
 
-public partial class DataGridCell<TItem> where TItem : class
+public partial class DataGridCell<TItem>
+    where TItem : class
 {
     [Parameter, EditorRequired] public DataGridColumn<TItem> Column { get; set; } = default!;
     [Parameter] public TItem? Item { get; set; }
+    [Parameter, EditorRequired] public string GridId { get; set; } = string.Empty;
+    [Parameter] public int RowIndex { get; set; }
+    [Parameter] public int ColumnIndex { get; set; }
+    [Parameter] public bool IsHeader { get; set; }
+    [Parameter] public bool IsActive { get; set; }
+    [Parameter] public double FrozenOffset { get; set; }
+
+    private string GetCellId() =>
+        IsHeader
+            ? GridId + "-header-" + ColumnIndex
+            : GridId + "-cell-" + RowIndex + "-" + ColumnIndex;
+
+    private string GetClass()
+    {
+        var classes = Column.GetClasses(Item).ToList();
+
+        if (Column.Freezed)
+            classes.Add("is-frozen");
+
+        if (IsHeader)
+            classes.Add("header-cell");
+
+        if (IsActive)
+            classes.Add("is-active");
+
+        return string.Join(' ', classes.Where(value => !string.IsNullOrWhiteSpace(value)));
+    }
+
+    private string GetStyle()
+    {
+        var style = Column.GetStyle();
+
+        if (Column.Freezed)
+        {
+            var offset = FrozenOffset.ToString(CultureInfo.InvariantCulture);
+            style += ";inset-inline-start:" + offset + "px";
+        }
+
+        return style;
+    }
+
+    private string GetContentClass() =>
+        Column.Wrap ? "content" : "content text-truncate";
 
     private RenderFragment? GetContent()
     {
-        if (Item is null)
+        if (IsHeader)
         {
             return builder =>
             {
@@ -20,7 +65,10 @@ public partial class DataGridCell<TItem> where TItem : class
             };
         }
 
-        if (Column.ChildContent != null)
+        if (Item is null)
+            return null;
+
+        if (Column.ChildContent is not null)
             return Column.ChildContent.Invoke(Item);
 
         return builder =>
@@ -30,12 +78,5 @@ public partial class DataGridCell<TItem> where TItem : class
             builder.AddContent(2, Column.GetData(Item));
             builder.CloseElement();
         };
-    }
-
-    private string GetStyle() => Column.GetStyle();
-    private string GetClass() => string.Join(' ', Column.GetClasses(Item));
-    private string GetContentClass()
-    {
-        return string.Join(' ', ["content", Column.Wrap ? null : "text-truncate"]);
     }
 }

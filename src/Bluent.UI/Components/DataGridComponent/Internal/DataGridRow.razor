@@ -1,8 +1,17 @@
 ﻿@typeparam TItem
 
-<div class="data-row">
-    @foreach (var column in Columns)
+<div class="data-row" role="row" aria-rowindex="@(IsHeader ? 1 : RowIndex + 2)">
+    @for (var index = 0; index < _renderedColumns.Length; index++)
     {
-        <DataGridCell Item="Item" Column="column!" />
+        var column = _renderedColumns[index];
+        <DataGridCell TItem="TItem"
+                      Column="column"
+                      Item="Item"
+                      GridId="@GridId"
+                      RowIndex="RowIndex"
+                      ColumnIndex="index"
+                      IsHeader="IsHeader"
+                      IsActive="@(!IsHeader && RowIndex == ActiveRowIndex && index == ActiveColumnIndex)"
+                      FrozenOffset="@GetFrozenOffset(index)" />
     }
 </div>
