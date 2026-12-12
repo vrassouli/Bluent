@@ -50,6 +50,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         self.assertIn("DismissOnEscape()",dialog)
         self.assertIn("DisposeAsync()",dialog)
     def test_compiled_snapshot_counts_and_base_types(self):
+        # Repo-wide compiled counts include the approved additive #474 grid contract.
         types=self.payload["Components"]
         self.assertEqual(len(types),140)
         self.assertEqual(len(self.payload["SharedBaseContracts"]),8)
@@ -94,9 +95,9 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "String | get=True set=True | ParameterAttribute",
         )
         # Issue #447 added one Tag parameter; #460 adds eight Drawer/DrawerContent properties and two methods; #469 adds AccordionPanel.HeadingLevel. The #418-specific contracts above remain unchanged.
-        self.assertEqual(property_count, 827)
+        self.assertEqual(property_count, 838)
         # #463 adds DropdownList's explicit override of an inherited DisposeAsync lifecycle member.
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 201)
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 202)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
