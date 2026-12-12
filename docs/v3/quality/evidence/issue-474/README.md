@@ -54,8 +54,8 @@ The same production DataGrids showcase was exercised in all four browser/runtime
 
 | Browser | Runtime | Result | Probe evidence |
 | --- | --- | --- | --- |
-| Chrome 158.0.8127.108 | WebAssembly | 13/13 passed | `browser-local/chrome-wasm-data-grid.json` |
-| Edge 159.0.4402.55 | WebAssembly | 13/13 passed | `browser-local/edge-wasm-data-grid.json` |
+| Chrome 158.0.8127.108 | WebAssembly | 13/13 passed | `browser-local/chrome-webassembly-data-grid.json` |
+| Edge 159.0.4402.55 | WebAssembly | 13/13 passed | `browser-local/edge-webassembly-data-grid.json` |
 | Chrome 158.0.8127.108 | Production InteractiveServer | 13/13 passed | `browser-local/chrome-interactiveserver-data-grid.json` |
 | Edge 159.0.4402.55 | Production InteractiveServer | 13/13 passed | `browser-local/edge-interactiveserver-data-grid.json` |
 
@@ -68,9 +68,9 @@ Forced-colors was activated through Chromium CDP emulation; this is **not** nati
 - TypeScript ESM/global build and SCSS build passed.
 - Release solution build passed with -warnaserror.
 - Focused DataGridRenderSemanticsTests: **6/6 passed**.
-- Full Release solution suite: **573/573 passed, 0 failed, 0 skipped**.
+- Full Release solution suite: **574/574 passed, 0 failed, 0 skipped**.
 - v3 docs contract: **0 findings**; Skills contract: **7 files reviewed, 0 errors**.
-- Markdown local links: **377 files passed**; docs contract tests: **22/22**; Skill contract tests: **6/6**.
+- Markdown local links: **382 files passed**; docs contract tests: **22/22**; Skill contract tests: **6/6**.
 - git diff --check passed. src/Bluent.UI.Scripts/dist/bluent.ui.js and src/Bluent.UI/wwwroot/bluent.ui.js have matching SHA-256.
 - The four-cell browser matrix above passed **52/52 assertions** with zero browser console errors and zero uncaught page exceptions.
 

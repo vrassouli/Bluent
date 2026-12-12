@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "browserName": "Edge",
-  "browserVersion": "Edg/159.0.4402.55",
+  "browserName": "Chrome",
+  "browserVersion": "Chrome/158.0.8127.108",
   "runtimeMode": "WebAssembly",
-  "url": "http://127.0.0.1:54327/Bluent/components/data-grids",
+  "url": "http://127.0.0.1:55233/Bluent/components/data-grids",
   "checks": [
     {
       "name": "three named grid instances are rendered",
@@ -339,9 +339,9 @@
       "name": "ArrowRight moves active cell and retains root focus",
       "passed": true,
       "details": {
-        "beforeRight": "f4539f759-cell-0-0",
+        "beforeRight": "febb6c4-cell-0-0",
         "afterRight": {
-          "id": "f4539f759-cell-0-1",
+          "id": "febb6c4-cell-0-1",
           "exists": true,
           "focusOnRoot": true
         }
@@ -351,9 +351,9 @@
       "name": "ArrowDown moves to a rendered gridcell",
       "passed": true,
       "details": {
-        "beforeDown": "f4539f759-cell-0-1",
+        "beforeDown": "febb6c4-cell-0-1",
         "afterDown": {
-          "id": "f4539f759-cell-1-1",
+          "id": "febb6c4-cell-1-1",
           "exists": true
         }
       }
@@ -362,8 +362,8 @@
       "name": "RTL ArrowLeft moves toward next logical column",
       "passed": true,
       "details": {
-        "beforeRtlLeft": "f4539f759-cell-1-1",
-        "afterRtlLeft": "f4539f759-cell-1-2"
+        "beforeRtlLeft": "febb6c4-cell-1-1",
+        "afterRtlLeft": "febb6c4-cell-1-2"
       }
     },
     {
