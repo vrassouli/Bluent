@@ -153,6 +153,8 @@ def check_native_site_zoom_source(probe:str)->None:
                  "record.initialMetrics=state", "record.metrics=state", "const renderMode=url.endsWith",
                  '"-"+renderMode+".png"', '"-"+renderMode+".json"',
                  "documentOverflowPx", "remaining=", "cleanupOwned(folder)",
+                 "BLUENT_V3_ZOOM_OWNED_ROOT", "Get-CimInstance Win32_Process -Filter $filter",
+                 "CommandLine LIKE '%$leaf%'", "remaining=$($left.Count)",
                   "blazorInteractive", "v?.blazorInteractive",
                   "data-bluent-compatibility-interactive",
                  'process.exitCode=2', "record.errors.push",
@@ -168,7 +170,8 @@ def check_native_site_zoom_source(probe:str)->None:
         need(term in probe,"real browser persisted site zoom evidence missing: "+term)
     for forbidden in ("Emulation.setDeviceMetricsOverride","Emulation.setPageScaleFactor",
                       "document.documentElement.style.fontSize","--force-device-scale-factor",
-                      "chrome.tabs.setZoom"):
+                      "chrome.tabs.setZoom", "Get-CimInstance Win32_Process | Where-Object",
+                      "Stop-Process -Name", "taskkill.exe /IM", "Get-Process chrome | Stop-Process") :
         need(forbidden not in probe,"native site-zoom probe must not use emulation, CSS scaling or privileged extension: "+forbidden)
 
 def check_compatibility_probe_text(probe_source:str)->None:
