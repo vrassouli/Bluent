@@ -35,6 +35,7 @@ The boards are editable frames and source-aligned engineering proposals. The Pen
 7. Use ItemKey as stable, unique render identity, selection identity, and provider absolute-index identity.
 8. SelectionMode.None allows non-interactive rows and independently interactive descendants; selectable listbox templates must remain presentational and contain no interactive descendants.
 9. DropdownList remains on its established legacy role=presentation composition path. DataList does not change its public API or semantic ownership.
+10. Keep lifecycle cleanup on the inherited `IAsyncDisposable` contract using an explicit interface implementation; do not add a declared public `DataList.DisposeAsync` override.
 
 ## Implementation parity review
 

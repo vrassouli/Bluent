@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Bluent.UI.Components;
 
-public partial class DataList<TItem>
+public partial class DataList<TItem> : IAsyncDisposable
     where TItem : class
 {
     private Virtualize<TItem>? _virtualizer;
@@ -326,10 +326,10 @@ public partial class DataList<TItem>
             await _virtualizer.RefreshDataAsync();
     }
 
-    public override async ValueTask DisposeAsync()
+    ValueTask IAsyncDisposable.DisposeAsync()
     {
         _disposed = true;
         Interlocked.Increment(ref _requestVersion);
-        await base.DisposeAsync();
+        return base.DisposeItemsListAsync();
     }
 }

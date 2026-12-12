@@ -99,6 +99,26 @@ public sealed class DataListRenderSemanticsTests
             "SelectedItem", "SelectedItemChanged"
         }));
         Assert.That(typeof(DataList<Person>).GetMethod(nameof(DataList<Person>.RefreshDataAsync)), Is.Not.Null);
+        Assert.That(
+            typeof(DataList<Person>).GetMethod(
+                nameof(IAsyncDisposable.DisposeAsync),
+                BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly),
+            Is.Null,
+            "DataList must not add a declared public DisposeAsync member to its legacy CLR API.");
+    }
+
+    [Test]
+    public async Task DataListDisposesThroughItsExistingAsyncDisposableContract()
+    {
+        var component = new DataList<Person>();
+
+        await ((IAsyncDisposable)component).DisposeAsync();
+
+        var disposed = (bool)typeof(DataList<Person>)
+            .GetField("_disposed", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .GetValue(component)!;
+
+        Assert.That(disposed, Is.True);
     }
 
     [Test]

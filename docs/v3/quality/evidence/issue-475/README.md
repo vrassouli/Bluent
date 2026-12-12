@@ -13,6 +13,8 @@ Date: 2026-12-12 (America/New_York)
 
 The following behavior was exercised against the rebased `f2ec9ab0` source tree in both Chrome and Edge after the latest `bluent-v3` updates were integrated:
 
+DataList reuses the inherited `IAsyncDisposable` contract through an explicit implementation; no new public `DataList.DisposeAsync` method is declared. Dedicated reflection and runtime tests guard this API boundary.
+
 1. The collection-backed Single list renders eight records; mouse selection plus ArrowDown, Home and End update focus and selection as expected.
 2. The provider-backed Multiple list loads from a 1,000-record source in virtualized ranges. Materialized rows are consistently 56 CSS pixels high and the virtualized extent is 56,000 pixels.
 3. From record 0, End scrolls to and focuses record 999; Home returns to and focuses record 0. ArrowUp at 0 and ArrowDown at 999 do not wrap. ArrowDown from 0 moves to 1.
@@ -44,7 +46,7 @@ python scripts\quality\check_markdown_links.py
 git diff --check
 ```
 
-Recorded results: ESM/global JavaScript bundles built; Sass compilation succeeded (the shared legacy/Bootstrap pipeline reports upstream deprecation notices); full Release solution build succeeded with 0 warnings and 0 errors; the .NET suite passed 611/611 with 0 skipped; `Bluent.UI.1.0.0.nupkg` was produced. The documentation contract, Skill contract and local Markdown-link checks are rerun for the submitted head.
+Recorded results: ESM/global JavaScript bundles built; Sass compilation succeeded (the shared legacy/Bootstrap pipeline reports upstream deprecation notices); full Release solution build succeeded with 0 warnings and 0 errors; the .NET suite passed 612/612 with 0 skipped; compiled CLR export baseline passed (140 source candidates, 0 missing/ambiguous/hidden; 838 declared component properties); `Bluent.UI.1.0.0.nupkg` was produced. The documentation contract, Skill contract and local Markdown-link checks are rerun for the submitted head.
 
 ## Known limits / observations
 

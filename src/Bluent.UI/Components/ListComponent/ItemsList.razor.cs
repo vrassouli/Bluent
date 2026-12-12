@@ -66,7 +66,9 @@ public partial class ItemsList : IAsyncDisposable
         }
     }
 
-    async ValueTask IAsyncDisposable.DisposeAsync()
+    ValueTask IAsyncDisposable.DisposeAsync() => DisposeItemsListAsync();
+
+    internal async ValueTask DisposeItemsListAsync()
     {
         try
         {
