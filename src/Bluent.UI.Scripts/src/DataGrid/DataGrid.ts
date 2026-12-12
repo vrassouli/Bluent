@@ -1,47 +1,108 @@
 import { ScrollSync } from "../ScrollSync/ScrollSync";
 
 export class DataGrid {
-    private _dotNetRef: any;
-    private _id: string;
+    private readonly _dotNetRef: any;
+    private readonly _id: string;
+    private _element: HTMLElement | null = null;
+    private _contentRowGroups: HTMLElement | null = null;
+    private _scrollSync: ScrollSync | null = null;
+
+    private readonly _onKeyDown = (event: KeyboardEvent) => this.handleKeyDown(event);
 
     constructor(dotNetRef: any, id: string) {
         this._dotNetRef = dotNetRef;
         this._id = id;
-
         this.init();
     }
 
-    private init() {
-        var headerRowGroups = <HTMLElement>document.querySelector(`#${this._id}>.header>.rowgroups`);
-        var headerMainRowGroup = document.querySelector(`#${this._id}>.header>.rowgroups>.rowgroup.main`);
-        var contentFreezedRowGroup = <HTMLElement>document.querySelector(`#${this._id}>.content>.rowgroups>.rowgroup.freezed`);
-        var contentMainRowGroup = document.querySelector(`#${this._id}>.content>.rowgroups>.rowgroup.main`);
+    private init(): void {
+        const root = document.getElementById(this._id);
+        if (!root)
+            return;
 
-        headerRowGroups.style.marginInlineEnd = `${this.getScrollbarWidth()}px`;
-        if (contentFreezedRowGroup)
-            contentFreezedRowGroup.style.paddingBottom = `${this.getScrollbarWidth()}px`;
+        const headerRowGroups = root.querySelector<HTMLElement>(":scope > .header > .rowgroups");
+        const contentRowGroups = root.querySelector<HTMLElement>(":scope > .content > .rowgroups");
 
-        new ScrollSync(contentMainRowGroup, [contentFreezedRowGroup], { syncHorizontal: false, syncVertical: true });
-        new ScrollSync(contentMainRowGroup, [headerMainRowGroup], { syncHorizontal: true, syncVertical: false });
+        if (!headerRowGroups || !contentRowGroups)
+            return;
+
+        this._element = root;
+        this._contentRowGroups = contentRowGroups;
+        headerRowGroups.style.marginInlineEnd = this.getScrollbarWidth() + "px";
+
+        this._scrollSync = new ScrollSync(
+            contentRowGroups,
+            [headerRowGroups],
+            { syncHorizontal: true, syncVertical: false });
+
+        root.addEventListener("keydown", this._onKeyDown);
+    }
+
+    private handleKeyDown(event: KeyboardEvent): void {
+        if (event.altKey || event.metaKey || event.shiftKey)
+            return;
+
+        const target = event.target;
+        if (target instanceof HTMLElement &&
+            target !== this._element &&
+            target.closest("input, textarea, select, button, a, [contenteditable='true'], [role='button'], [role='combobox']"))
+            return;
+
+        const handledKeys = new Set([
+            "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight",
+            "Home", "End", "PageUp", "PageDown"
+        ]);
+
+        if (!handledKeys.has(event.key))
+            return;
+
+        event.preventDefault();
+
+        const root = this._element;
+        if (!root)
+            return;
+
+        const content = root.querySelector<HTMLElement>(":scope > .content");
+        const rowSize = Number.parseFloat(root.dataset.rowSize ?? "32") || 32;
+        const pageSize = Math.max(1, Math.floor((content?.clientHeight ?? rowSize) / rowSize));
+        const isRtl = getComputedStyle(root).direction === "rtl";
+
+        void this._dotNetRef.invokeMethodAsync(
+            "HandleGridKeyDownAsync",
+            event.key,
+            isRtl,
+            pageSize,
+            event.ctrlKey).catch(() => {
+                // A late key event can race component disposal or circuit shutdown.
+            });
+    }
+
+    scrollToRow(rowIndex: number, rowSize: number): void {
+        if (this._contentRowGroups)
+            this._contentRowGroups.scrollTop = Math.max(0, rowIndex) * Math.max(1, rowSize);
     }
 
     private getScrollbarWidth(): number {
-        // Create the measurement node
-        var scrollDiv = document.createElement("div");
-        scrollDiv.style.width = '100px';
-        scrollDiv.style.height = '100px';
-        scrollDiv.style.overflow = 'scroll';
-        scrollDiv.style.position = 'absolute';
-        scrollDiv.style.top = '-9999px';
+        const scrollDiv = document.createElement("div");
+        scrollDiv.style.width = "100px";
+        scrollDiv.style.height = "100px";
+        scrollDiv.style.overflow = "scroll";
+        scrollDiv.style.position = "absolute";
+        scrollDiv.style.top = "-9999px";
+
         document.body.appendChild(scrollDiv);
-
-        // Get the scrollbar width
-        var scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth;
-
-        // Delete the DIV 
+        const scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth;
         document.body.removeChild(scrollDiv);
 
         return scrollbarWidth;
+    }
+
+    dispose(): void {
+        this._element?.removeEventListener("keydown", this._onKeyDown);
+        this._scrollSync?.dispose();
+        this._scrollSync = null;
+        this._contentRowGroups = null;
+        this._element = null;
     }
 
     static create(dotNetRef: any, id: string): DataGrid {

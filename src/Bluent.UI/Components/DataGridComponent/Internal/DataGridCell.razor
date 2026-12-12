@@ -1,4 +1,10 @@
 ﻿@typeparam TItem
-<div class="@GetClass()" style="@GetStyle()">
+
+<div id="@GetCellId()"
+     class="@GetClass()"
+     style="@GetStyle()"
+     role="@(IsHeader ? "columnheader" : "gridcell")"
+     aria-colindex="@(ColumnIndex + 1)"
+     tabindex="-1">
     @GetContent()
 </div>

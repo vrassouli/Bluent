@@ -9,13 +9,15 @@
                         Purpose="Present virtualized business records in defined columns, keep key columns visible, and compose custom cell content."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="ItemsProvider, Columns, DataGridColumn Field/Header/Width/Freezed, and custom cell templates."
+                        ApiSummary="ItemsProvider, Columns, RowSize, RefreshAsync, and DataGridColumn Field/Header/Width/Freezed."
                         SourcePath="DataGrids.razor"
-                        Notes="This demo uses an in-memory ItemsProvider. Production paging, sorting, filtering, and authorization remain data-source concerns." />
+                        Notes="This demo uses an in-memory ItemsProvider. The grid owns one virtualized row stream for frozen and scrollable columns; sorting, filtering, paging, and authorization remain data-source responsibilities." />
 
         <h3>Default</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <DataGrid ItemsProvider="LoadData" Style="height: 250px;">
+            <DataGrid ItemsProvider="LoadData"
+                      Style="height: 250px;"
+                      aria-label="People records">
                 <Columns>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.LastName" Width="120" />
@@ -27,9 +29,11 @@
             </DataGrid>
         </section>
 
-        <h3>Freezed Columns</h3>
+        <h3>Frozen columns</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <DataGrid ItemsProvider="LoadData" Style="height: 250px;">
+            <DataGrid ItemsProvider="LoadData"
+                      Style="height: 250px;"
+                      aria-label="People records with frozen name columns">
                 <Columns>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" Freezed />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.LastName" Width="120" Freezed />
@@ -43,7 +47,9 @@
 
         <h3>Custom cells</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <DataGrid ItemsProvider="LoadData" Style="height: 250px;">
+            <DataGrid ItemsProvider="LoadData"
+                      Style="height: 250px;"
+                      aria-label="People records with custom cell content">
                 <Columns>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Header="Full name" Width="150" Freezed>
                         <span>@context.FirstName @context.LastName</span>
@@ -69,14 +75,18 @@
 </div>
 
 @code {
-    private IEnumerable<DataGridSampleModel> _dataSource = DataGridSampleModel.LoadSample(1000);
+    private readonly DataGridSampleModel[] _dataSource = DataGridSampleModel.LoadSample(1000).ToArray();
 
     private ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadData(ItemsProviderRequest request)
     {
-        var data = _dataSource.Skip(request.StartIndex).Take(request.Count);
+        request.CancellationToken.ThrowIfCancellationRequested();
 
-        var result = new ItemsProviderResult<DataGridSampleModel>(data, _dataSource.Count());
+        var data = _dataSource
+            .Skip(request.StartIndex)
+            .Take(request.Count)
+            .ToArray();
 
-        return ValueTask.FromResult(result);
+        return ValueTask.FromResult(
+            new ItemsProviderResult<DataGridSampleModel>(data, _dataSource.Length));
     }
 }
