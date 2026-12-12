@@ -6627,10 +6627,10 @@ button.bui-tag:disabled {
   flex-direction: column-reverse;
   align-items: start;
 }
-.bui-toast-stack.top-start > .bui-toast {
+.bui-toast-stack.top-start .bui-toast {
   animation-name: fade-in, slide-in-left;
 }
-.bui-toast-stack.top-start > .bui-toast.hide {
+.bui-toast-stack.top-start .bui-toast.hide {
   animation-name: fade-out, slide-out-left;
 }
 .bui-toast-stack.top-center {
@@ -6640,10 +6640,10 @@ button.bui-tag:disabled {
   transform: translateX(-50%);
   align-items: center;
 }
-.bui-toast-stack.top-center > .bui-toast {
+.bui-toast-stack.top-center .bui-toast {
   animation-name: fade-in;
 }
-.bui-toast-stack.top-center > .bui-toast.hide {
+.bui-toast-stack.top-center .bui-toast.hide {
   animation-name: fade-out;
 }
 .bui-toast-stack.top-end {
@@ -6652,10 +6652,10 @@ button.bui-tag:disabled {
   flex-direction: column-reverse;
   align-items: end;
 }
-.bui-toast-stack.top-end > .bui-toast {
+.bui-toast-stack.top-end .bui-toast {
   animation-name: fade-in, slide-in-right;
 }
-.bui-toast-stack.top-end > .bui-toast.hide {
+.bui-toast-stack.top-end .bui-toast.hide {
   animation-name: fade-out, slide-out-right;
 }
 .bui-toast-stack.bottom-start {
@@ -6664,10 +6664,10 @@ button.bui-tag:disabled {
   flex-direction: column;
   align-items: start;
 }
-.bui-toast-stack.bottom-start > .bui-toast {
+.bui-toast-stack.bottom-start .bui-toast {
   animation-name: fade-in, slide-in-left;
 }
-.bui-toast-stack.bottom-start > .bui-toast.hide {
+.bui-toast-stack.bottom-start .bui-toast.hide {
   animation-name: fade-out, slide-out-left;
 }
 .bui-toast-stack.bottom-center {
@@ -6677,10 +6677,10 @@ button.bui-tag:disabled {
   transform: translateX(-50%);
   align-items: center;
 }
-.bui-toast-stack.bottom-center > .bui-toast {
+.bui-toast-stack.bottom-center .bui-toast {
   animation-name: fade-in;
 }
-.bui-toast-stack.bottom-center > .bui-toast.hide {
+.bui-toast-stack.bottom-center .bui-toast.hide {
   animation-name: fade-out;
 }
 .bui-toast-stack.bottom-end {
@@ -6689,11 +6689,32 @@ button.bui-tag:disabled {
   flex-direction: column;
   align-items: end;
 }
-.bui-toast-stack.bottom-end > .bui-toast {
+.bui-toast-stack.bottom-end .bui-toast {
   animation-name: fade-in, slide-in-right;
 }
-.bui-toast-stack.bottom-end > .bui-toast.hide {
+.bui-toast-stack.bottom-end .bui-toast.hide {
   animation-name: fade-out, slide-out-right;
+}
+
+.bui-toast-slot {
+  display: contents;
+}
+
+.bui-toast-slot-status {
+  display: flex;
+  max-width: 100%;
+  pointer-events: none;
+}
+.bui-toast-slot-status.is-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .bui-toast {
@@ -6742,16 +6763,16 @@ button.bui-tag:disabled {
   min-width: 0;
 }
 
-.rtl .bui-toast-stack.top-start > .bui-toast, .rtl .bui-toast-stack.bottom-start > .bui-toast, [dir=rtl] .bui-toast-stack.top-start > .bui-toast, [dir=rtl] .bui-toast-stack.bottom-start > .bui-toast {
+.rtl .bui-toast-stack.top-start .bui-toast, .rtl .bui-toast-stack.bottom-start .bui-toast, [dir=rtl] .bui-toast-stack.top-start .bui-toast, [dir=rtl] .bui-toast-stack.bottom-start .bui-toast {
   animation-name: fade-in, slide-in-right;
 }
-.rtl .bui-toast-stack.top-start > .bui-toast.hide, .rtl .bui-toast-stack.bottom-start > .bui-toast.hide, [dir=rtl] .bui-toast-stack.top-start > .bui-toast.hide, [dir=rtl] .bui-toast-stack.bottom-start > .bui-toast.hide {
+.rtl .bui-toast-stack.top-start .bui-toast.hide, .rtl .bui-toast-stack.bottom-start .bui-toast.hide, [dir=rtl] .bui-toast-stack.top-start .bui-toast.hide, [dir=rtl] .bui-toast-stack.bottom-start .bui-toast.hide {
   animation-name: fade-out, slide-out-right;
 }
-.rtl .bui-toast-stack.top-end > .bui-toast, .rtl .bui-toast-stack.bottom-end > .bui-toast, [dir=rtl] .bui-toast-stack.top-end > .bui-toast, [dir=rtl] .bui-toast-stack.bottom-end > .bui-toast {
+.rtl .bui-toast-stack.top-end .bui-toast, .rtl .bui-toast-stack.bottom-end .bui-toast, [dir=rtl] .bui-toast-stack.top-end .bui-toast, [dir=rtl] .bui-toast-stack.bottom-end .bui-toast {
   animation-name: fade-in, slide-in-left;
 }
-.rtl .bui-toast-stack.top-end > .bui-toast.hide, .rtl .bui-toast-stack.bottom-end > .bui-toast.hide, [dir=rtl] .bui-toast-stack.top-end > .bui-toast.hide, [dir=rtl] .bui-toast-stack.bottom-end > .bui-toast.hide {
+.rtl .bui-toast-stack.top-end .bui-toast.hide, .rtl .bui-toast-stack.bottom-end .bui-toast.hide, [dir=rtl] .bui-toast-stack.top-end .bui-toast.hide, [dir=rtl] .bui-toast-stack.bottom-end .bui-toast.hide {
   animation-name: fade-out, slide-out-left;
 }
 

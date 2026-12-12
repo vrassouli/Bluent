@@ -7,7 +7,7 @@
      style="@Style"
      role="@GetAnnouncementRole()"
      aria-live="@GetAnnouncementLive()"
-     aria-atomic="true"
+     aria-atomic="@GetAnnouncementAtomic()"
      @onanimationend="AnimationEndedHandler"
      @onpointerenter="PointerEnterHandle"
      @onpointerleave="PointerLeaveHandler"

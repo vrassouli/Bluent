@@ -15,24 +15,64 @@ namespace RegexSampleGeneratorTest;
 
 public sealed class ToastRenderSemanticsTests
 {
-    [TestCase(ToastIntend.None, "status", "polite")]
-    [TestCase(ToastIntend.Info, "status", "polite")]
-    [TestCase(ToastIntend.Success, "alert", "assertive")]
-    [TestCase(ToastIntend.Warning, "alert", "assertive")]
-    [TestCase(ToastIntend.Error, "alert", "assertive")]
-    public async Task RootAnnouncementSemanticsFollowToastIntent(ToastIntend intend, string role, string live)
+    [TestCase(ToastIntend.None, "presentation", null, true)]
+    [TestCase(ToastIntend.Info, "presentation", null, true)]
+    [TestCase(ToastIntend.Success, "alert", "assertive", false)]
+    [TestCase(ToastIntend.Warning, "alert", "assertive", false)]
+    [TestCase(ToastIntend.Error, "alert", "assertive", false)]
+    public async Task ContainerAnnouncementSemanticsUseSeparateStablePoliteSlotsAndUrgentAlerts(
+        ToastIntend intend, string toastRole, string? toastLive, bool isPolite)
     {
         var markup = await RenderServiceToastAsync(intend, "Saved", "Your changes were saved.");
+        const string slotPattern = "<div class=\"bui-toast-slot-status (?:is-empty|has-toast)\"[^>]*role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">";
+        var toastRoot = Regex.Match(markup, "<div id=\"[^\"]+\" class=\"bui-toast[^\"]*\"[^>]*>");
+        var populatedSlot = Regex.Match(markup,
+            "<div class=\"bui-toast-slot-status has-toast\"[^>]*>(?<content>.*?)</div>", RegexOptions.Singleline);
+        var emptySlot = Regex.Match(markup,
+            "<div class=\"bui-toast-slot-status is-empty\"[^>]*>(?<content>.*?)</div>", RegexOptions.Singleline);
+
         Assert.Multiple(() =>
         {
-            Assert.That(markup, Does.Contain($"role=\"{role}\""));
-            Assert.That(markup, Does.Contain($"aria-live=\"{live}\""));
-            Assert.That(markup, Does.Contain("aria-atomic=\"true\""));
+            Assert.That(Regex.Matches(markup, slotPattern).Count, Is.EqualTo(24),
+                "Each of the six placements must pre-render four stable polite slots.");
+            Assert.That(toastRoot.Success, Is.True, markup);
+            Assert.That(toastRoot.Value, Does.Contain($"role=\"{toastRole}\""));
+            if (isPolite)
+            {
+                Assert.That(populatedSlot.Success, Is.True, markup);
+                Assert.That(populatedSlot.Groups["content"].Value, Does.Contain("class=\"bui-toast "));
+                Assert.That(toastRoot.Value, Does.Not.Contain("aria-live="));
+                Assert.That(toastRoot.Value, Does.Not.Contain("aria-atomic="));
+            }
+            else
+            {
+                Assert.That(emptySlot.Success, Is.True, markup);
+                Assert.That(emptySlot.Groups["content"].Value, Does.Not.Contain("class=\"bui-toast "));
+                Assert.That(toastRoot.Value, Does.Contain($"aria-live=\"{toastLive}\""));
+                Assert.That(toastRoot.Value, Does.Contain("aria-atomic=\"true\""));
+            }
             Assert.That(markup, Does.Contain("Saved"));
             Assert.That(markup, Does.Contain("Your changes were saved."));
         });
     }
 
+    [Test]
+    public async Task ContainerPreRendersTwentyFourStablePoliteSlotsBeforeAnyToast()
+    {
+        await using var services = CreateServices();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+        var markup = await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var container = await renderer.RenderComponentAsync<ToastContainer>();
+            await container.QuiescenceTask;
+            return container.ToHtmlString();
+        });
+
+        Assert.That(Regex.Matches(markup,
+            "<div class=\"bui-toast-slot-status is-empty\"[^>]*role=\"status\" aria-live=\"polite\" aria-atomic=\"true\">" ).Count,
+            Is.EqualTo(24), markup);
+        Assert.That(markup, Does.Not.Contain("class=\"bui-toast "));
+    }
     [Test]
     public async Task ToastPreservesRootAttributesClassStyleAndCustomContent()
     {

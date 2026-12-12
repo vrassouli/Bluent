@@ -13,7 +13,7 @@
         inset-inline-start: 0;
         flex-direction: column-reverse;
         align-items: start;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in, slide-in-left;
             &.hide { animation-name: fade-out, slide-out-left; }
         }
@@ -24,7 +24,7 @@
         flex-direction: column-reverse;
         transform: translateX(-50%);
         align-items: center;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in;
             &.hide { animation-name: fade-out; }
         }
@@ -34,7 +34,7 @@
         inset-inline-end: 0;
         flex-direction: column-reverse;
         align-items: end;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in, slide-in-right;
             &.hide { animation-name: fade-out, slide-out-right; }
         }
@@ -44,7 +44,7 @@
         inset-inline-start: 0;
         flex-direction: column;
         align-items: start;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in, slide-in-left;
             &.hide { animation-name: fade-out, slide-out-left; }
         }
@@ -55,7 +55,7 @@
         flex-direction: column;
         transform: translateX(-50%);
         align-items: center;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in;
             &.hide { animation-name: fade-out; }
         }
@@ -65,13 +65,36 @@
         inset-inline-end: 0;
         flex-direction: column;
         align-items: end;
-        > .bui-toast {
+        .bui-toast {
             animation-name: fade-in, slide-in-right;
             &.hide { animation-name: fade-out, slide-out-right; }
         }
     }
 }
 
+// A stable polite live region exists in every stack slot before content changes.
+// Empty regions remain available to assistive technology without affecting layout.
+.bui-toast-slot {
+    display: contents;
+}
+
+.bui-toast-slot-status {
+    display: flex;
+    max-width: 100%;
+    pointer-events: none;
+
+    &.is-empty {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
 .bui-toast {
     box-sizing: border-box;
     width: min(380px, calc(100vw - 32px));
@@ -121,13 +144,13 @@
 .rtl, [dir=rtl] {
     .bui-toast-stack {
         &.top-start, &.bottom-start {
-            > .bui-toast {
+            .bui-toast {
                 animation-name: fade-in, slide-in-right;
                 &.hide { animation-name: fade-out, slide-out-right; }
             }
         }
         &.top-end, &.bottom-end {
-            > .bui-toast {
+            .bui-toast {
                 animation-name: fade-in, slide-in-left;
                 &.hide { animation-name: fade-out, slide-out-left; }
             }

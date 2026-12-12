@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Bluent.UI.Components.ToastComponent;
 
 namespace Bluent.UI.Components;
 
@@ -18,10 +19,32 @@ public partial class Toast
     [Parameter] public ToastPlacement Placement { get; set; } = ToastPlacement.BottomEnd;
     [Parameter] public EventCallback<dynamic?> OnClose { get; set; }
 
-    private string GetAnnouncementRole() => GetAnnouncementAttribute("role", "status");
+    [CascadingParameter] private ToastContainer? Container { get; set; }
 
-    private string GetAnnouncementLive() => GetAnnouncementAttribute("aria-live", "polite");
+    private string GetAnnouncementRole()
+    {
+        var role = GetAnnouncementAttribute("role", "status");
+        return Container is not null && role == "status" ? "presentation" : role;
+    }
 
+    private string? GetAnnouncementLive()
+    {
+        // Service-created polite toasts inherit the stable status live region
+        // from ToastContainer. Only standalone Toast instances own their root
+        // live region; nested status regions created with their text are not
+        // reliably announced by screen readers.
+        if (Container is not null && GetAnnouncementAttribute("role", "status") == "status")
+            return null;
+
+        return GetAnnouncementAttribute("aria-live", "polite");
+    }
+
+    private string? GetAnnouncementAtomic()
+    {
+        return Container is not null && GetAnnouncementAttribute("role", "status") == "status"
+            ? null
+            : "true";
+    }
     private string GetAnnouncementAttribute(string name, string fallback)
     {
         return AdditionalAttributes?.TryGetValue(name, out var value) == true && value is not null
