@@ -68,11 +68,12 @@ Forced-colors was activated through Chromium CDP emulation; this is **not** nati
 - TypeScript ESM/global build and SCSS build passed.
 - Release solution build passed with -warnaserror.
 - Focused DataGridRenderSemanticsTests: **6/6 passed**.
-- Full Release solution suite: **574/574 passed, 0 failed, 0 skipped**.
+- Full Release solution suite on the Toast-rebased tree: **590/590 passed, 0 failed, 0 skipped**.
 - v3 docs contract: **0 findings**; Skills contract: **7 files reviewed, 0 errors**.
-- Markdown local links: **382 files passed**; docs contract tests: **22/22**; Skill contract tests: **6/6**.
+- Markdown local links: **387 files passed**; docs contract tests: **22/22**; Skill contract tests: **8/8**; compiled contract tests: **22/22**; Issue #418 additive API ledger: **8/8**.
 - git diff --check passed. src/Bluent.UI.Scripts/dist/bluent.ui.js and src/Bluent.UI/wwwroot/bluent.ui.js have matching SHA-256.
-- The four-cell browser matrix above passed **52/52 assertions** with zero browser console errors and zero uncaught page exceptions.
+- After rebasing onto the base containing Toast #470, the minified static-web-asset bundle was found to be stale: it still carried the pre-redesign DataGrid selectors and omitted the frozen-cell position: sticky rule. The repository BuildBundlerMinifier2022 2.9.11 tool regenerated wwwroot/bluent.ui.components.min.css from the current SCSS-generated source; the generated minified asset now includes the frozen sticky rule.
+- The post-rebase Chrome/Edge x WebAssembly/Production InteractiveServer matrix was rerun against that rebuilt asset and passed **52/52 assertions** (13/13 in every cell). Computed position on frozen cells is sticky in both runtimes; all four runs have zero browser console errors and zero uncaught page exceptions.
 
 ## Native Windows accessibility checks (2026-12-12)
 
@@ -83,8 +84,8 @@ Forced-colors was activated through Chromium CDP emulation; this is **not** nati
 
 ## Current review and integration status (2026-12-12)
 
-- The local VHD-PC4 branch v3/issue-474-datagrid is clean and aligned to PR head 87f2ac1daf05679f45dfcf79b04bbfbf5c177a7d.
-- Exact-head hosted CI on that commit completed with **13/13 workflows and 67/67 check runs successful**. PR #627 is Ready for Review, open, and not merged.
+- The local VHD-PC4 branch v3/issue-474-datagrid is clean and based on the Toast-integrated bluent-v3 base; the current pushed pre-asset-fix head was 78552ad062121a15f935000370c238a0624845c7.
+- Hosted CI on the pre-asset-fix head 78552ad062121a15f935000370c238a0624845c7 had 11/13 workflows and 61/67 check runs successful at the last poll, with two workflows running and no failures. The CSS/evidence fix must pass its own exact-head CI. PR #627 is Ready for Review, open, and not merged.
 - Engineering parity review of the three editable Figma boards is complete. The boards remain engineering artifacts; no independent designer signature or pixel-diff certification is claimed.
 - GitHub Project #5 remains **In progress** until the PR is accepted and merged into bluent-v3. No Dev/main/stable/2.x merge, NuGet publication, or deployment is authorized by this task.
 
