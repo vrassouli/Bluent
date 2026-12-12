@@ -4,7 +4,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class Toolbar
+public partial class Toolbar : IAsyncDisposable
 {
     private ToolbarKeyboardInterop? _keyboardInterop;
 
@@ -37,7 +37,9 @@ public partial class Toolbar
         }
     }
 
-    public override async ValueTask DisposeAsync()
+    // Re-map the inherited disposal contract explicitly so Toolbar can release
+    // its private JS module without adding a new public declared CLR method.
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         try
         {

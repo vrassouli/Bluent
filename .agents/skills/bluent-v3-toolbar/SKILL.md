@@ -17,7 +17,7 @@
 ## Guardrails
 - Only PR to bluent-v3. Never merge/cherry-pick to Dev/main/stable/2.x.
 - #473 is a one-issue exception recorded in #473/#552; do not resume adjacent queue work.
-- Preserve Toolbar, ToolbarButton, ToolbarDivider and inherited Overflow public API.
+- Preserve Toolbar, ToolbarButton, ToolbarDivider and inherited Overflow public API. When per-instance JS cleanup is needed, do not add a new public declared DisposeAsync() override; re-map IAsyncDisposable explicitly and delegate to the base contract.
 - Toolbar owns role/orientation and scoped roving focus. One Tab stop, horizontal L/R (reversed RTL), vertical U/D, Home/End, wrap; native Enter/Space and Tab exit.
 - Skip hidden, inert, disabled and overflowing items. Keep keyboard handling out of Popover/MenuList content.
 - Overflow owns measurement/observers; Popover owns dismissal/position/focus restore; MenuList owns menu navigation. Do not duplicate those owners.

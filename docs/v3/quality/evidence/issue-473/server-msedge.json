@@ -2,7 +2,7 @@
   "issue": 473,
   "browser": "Edge",
   "renderMode": "Server",
-  "url": "http://127.0.0.1:54025/compatibility/toolbars-server",
+  "url": "http://127.0.0.1:55735/compatibility/toolbars-server",
   "passed": 24,
   "total": 24,
   "checks": [
@@ -11,7 +11,7 @@
       "pass": true,
       "detail": {
         "type": "websocket",
-        "url": "ws://127.0.0.1:54025/_blazor?id=StWuneefUSXquETgNqo1vw",
+        "url": "ws://127.0.0.1:55735/_blazor?id=SdMXEoo3ImtFTcW9tBP9rA",
         "status": 101
       }
     },
@@ -43,7 +43,7 @@
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f47a82120\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f47a82120_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"f5fb1a81e\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f5fb1a81e_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
           "Italic"
@@ -167,7 +167,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f48da05ab\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f11a452bb\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f16c5fd69\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f3de9b7fc\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f37057b73\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1bff6894\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
@@ -274,7 +274,7 @@
   "runtimeSignals": [
     {
       "type": "websocket",
-      "url": "ws://127.0.0.1:54025/_blazor?id=StWuneefUSXquETgNqo1vw",
+      "url": "ws://127.0.0.1:55735/_blazor?id=SdMXEoo3ImtFTcW9tBP9rA",
       "status": 101
     }
   ]

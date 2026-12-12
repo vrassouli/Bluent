@@ -1568,3 +1568,11 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Final CDP matrix: Chrome/Edge × WebAssembly/production-published InteractiveServer, 94/94 assertions (23/23 per WASM cell, 24/24 per Server cell). Reports under docs/v3/quality/evidence/issue-473; both Server cells SignalR 101. Zero application JS/HTTP/network failures and all QA browser processes cleaned up.
 - Nested Popover behavior follows the shared Popover contract: its detached surface retains natural DOM Tab order and does not trap/reorder focus. Toolbar observes its own ancestor visibility chain and restores exactly one roving entry point when that surface opens; its Arrow navigation remains active while focused. Do not claim Tab from trigger must directly enter a detached generic Popover surface.
 - Dynamic disabled focus repair moves to the next visible command in source order. Full Release solution/test and exact-head CI still remain before Review.
+
+## 2026-12-12 Toolbar #473 — compiled CLR gate remediation
+
+- Hosted Public Component Census exposed one frozen contract mismatch: Toolbar declared a public DisposeAsync() override even though the member already existed through Overflow. The runtime behavior was intended but the new declared public method caused metadata drift.
+- Replaced it with an explicit IAsyncDisposable.DisposeAsync() re-map, which still disposes the private Toolbar JS module and awaits base disposal without adding a public declared method.
+- Bluent.UI Release build: 0 warnings / 0 errors. Frozen compiled CLR contract now passes: 140 types, 8 shared bases, 827 declared component properties; public source census passes.
+- Full Release solution build: 0 warnings / 0 errors; full tests 574/574; focused Toolbar tests 6/6. Final Chrome/Edge × WebAssembly/production InteractiveServer matrix repeated: 94/94; both Server cells SignalR 101; no runtime JS/HTTP/network failures.
+- This remediation is on the isolated Toolbar task branch and is not merged/released.

@@ -311,3 +311,7 @@ Toolbar inside a parent Popover is now a first-class regression scenario. Its ow
 ### Toolbar #473 — final 94/94 browser evidence
 
 Final matrix completed: Chrome/Edge × WebAssembly/production InteractiveServer passed 94/94 assertions (23 per WASM run, 24 per Server run). Both Server cells include SignalR 101. Nested Popover checks now align with its detached-surface contract: preserve native portal Tab order and do not imply a focus trap; verify ancestor visibility restores exactly one Toolbar roving tab stop and arrow navigation works after focusing inside. Disabled focus repair, overflow transfer/focus repair, nested menus and zero-error runtime are covered. All QA-owned browser processes cleaned up. Full solution build/test and exact-head PR CI remain.
+
+### Toolbar #473 — public CLR baseline preserved
+
+The hosted Public Component Census found the public DisposeAsync() override was a declared-method drift. It is now an explicit IAsyncDisposable.DisposeAsync() re-map that retains JS-module cleanup and calls the inherited base disposal without adding a new public declared method. The local frozen CLR gate now passes (140 public types, 8 shared bases, 827 declared component properties). Full Release build/tests and Chrome/Edge × WASM/production InteractiveServer matrix were rerun: 574/574 tests, 0 build warnings/errors, 94/94 browser assertions; both Server cells SignalR 101.

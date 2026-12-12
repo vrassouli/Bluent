@@ -10,7 +10,7 @@ Owned Figma file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgS
 
 - Preserve public Toolbar, ToolbarButton, ToolbarDivider, ToolbarButtonAppearance and inherited abstract Overflow API surface.
 - Add Toolbar host semantics (role=toolbar, aria-orientation) and root-scoped roving focus: one Tab stop, axis-based arrow keys, Home/End, wrap, RTL visual order and focus repair after responsive overflow.
-- Existing owners remain intact: Button/MenuItem, Popover, MenuList, and Overflow. Toolbar does not add a competing menu keyboard/focus engine or second overflow measurement observer.
+- Existing owners remain intact: Button/MenuItem, Popover, MenuList, and Overflow. Toolbar does not add a competing menu keyboard/focus engine or second overflow measurement observer. Its JS-module cleanup explicitly re-maps the inherited IAsyncDisposable contract so no new public declared DisposeAsync() member is introduced.
 - Icon-only primary actions use MenuLabel as aria-label fallback only when no explicit consumer accessible name exists.
 - ToolbarDivider uses semantic separator role and orientation matching the visual axis; Overflow menu output remains MenuDivider.
 
