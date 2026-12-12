@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Overflow (#472) — shared adaptive composition lifecycle
+
+- Preserve Overflow as a public abstract composition base; keep the consumer API with Toolbar / ToolbarButton / ToolbarDivider and TabList / Tab.
+- Retain and dispose the host ResizeObserver and menu MutationObserver through an idempotent JS cleanup call. Dispose the JS instance before releasing its .NET object reference and module.
+- No direct public API, variant, service, token or 2.x release change is introduced. This is an unreleased v3 task-branch change.
+
 ### NavList (#466) — semantic navigation and nested disclosure
 
 - Preserve the existing direct and inherited `NavList` / `NavItem` public API. Replace the private clickable `div` hierarchy with a named native `nav`, semantic nested lists, native route anchors and separate native disclosure buttons (`aria-expanded` / `aria-controls`); route links and disclosure controls remain siblings when a group also has a destination.
