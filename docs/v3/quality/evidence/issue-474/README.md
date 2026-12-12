@@ -74,11 +74,18 @@ Forced-colors was activated through Chromium CDP emulation; this is **not** nati
 - git diff --check passed. src/Bluent.UI.Scripts/dist/bluent.ui.js and src/Bluent.UI/wwwroot/bluent.ui.js have matching SHA-256.
 - The four-cell browser matrix above passed **52/52 assertions** with zero browser console errors and zero uncaught page exceptions.
 
-## Remaining integration gates
+## Native Windows accessibility checks (2026-12-12)
 
-- Final post-rebase source/diff review and exact-head verification.
-- Push the rebased v3/issue-474-datagrid head and verify hosted CI on Draft PR #627 targeting bluent-v3.
-- PR review and acceptance/merge are still required before moving GitHub Project #5 out of In progress.
-- Native Windows Contrast Themes and spoken assistive-technology testing are not represented by browser-emulated forced-colors or DOM assertions.
+- Windows 11 native High Contrast Black was enabled with the repository v3_issue418_native_highcontrast.ps1 helper using SPI_SETHIGHCONTRAST. The DataGrid was viewed in Microsoft Edge against the Release-published Production InteractiveServer route.
+- Visual inspection confirmed that grid borders, header/cell boundaries, and the active-cell focus indicator remain distinguishable in the native High Contrast Black theme. This was a manual native-OS visual check, not a pixel-diff or a quantified contrast-ratio report. High Contrast White was not run.
+- The original Windows accessibility state was restored and read back exactly: flags=126, enabled=false, scheme=High Contrast Black.
+- Narrator was launched during the Edge session. Windows UI Automation exposed the DataGrid's named data items/cells, and native keyboard focus moved through cells and beyond the final grid. No spoken transcript/audio was independently captured or heard; spoken NVDA/JAWS/Narrator/VoiceOver acceptance is therefore not claimed.
 
-Do not infer design sign-off or pixel-diff certification from the editable Figma boards. Do not mark the issue Review/Done until exact-head CI and PR integration gates are satisfied.
+## Current review and integration status (2026-12-12)
+
+- The local VHD-PC4 branch v3/issue-474-datagrid is clean and aligned to PR head 87f2ac1daf05679f45dfcf79b04bbfbf5c177a7d.
+- Exact-head hosted CI on that commit completed with **13/13 workflows and 67/67 check runs successful**. PR #627 is Ready for Review, open, and not merged.
+- Engineering parity review of the three editable Figma boards is complete. The boards remain engineering artifacts; no independent designer signature or pixel-diff certification is claimed.
+- GitHub Project #5 remains **In progress** until the PR is accepted and merged into bluent-v3. No Dev/main/stable/2.x merge, NuGet publication, or deployment is authorized by this task.
+
+Remaining external review boundaries: independently captured spoken Narrator output and independent designer/pixel-diff sign-off. Do not substitute browser-emulated forced-colors, UI Automation, or editable design boards for those forms of evidence.

@@ -1,6 +1,6 @@
 # Bluent v3 DataGrid — Issue #474 task Skill
 
-> **Status: implementation in progress; unreleased.** Work only on `v3/issue-474-datagrid`, with the PR targeting `bluent-v3`. The existing 2.x DataGrid reference remains authoritative for released consumers.
+> **Status: implementation and engineering parity review complete; PR #627 Ready for Review; unreleased.** Work only on v3/issue-474-datagrid, with the PR targeting bluent-v3. The existing 2.x DataGrid reference remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -81,7 +81,7 @@ The probe exercises three named grids, one body virtualization row group per gri
 
 Browser validation found and fixed a stale Release `wwwroot/bluent.ui.js` bundle (old dual-virtualizer code) and a literal `GridId` passed from `DataGridRow` instead of the bound value. The bundle was rebuilt/copied and `GridId="@GridId"` corrected.
 
-Forced-colors is browser emulation, **not** native Windows Contrast Themes acceptance. No spoken NVDA/JAWS/VoiceOver acceptance is claimed. Figma boards are editable engineering proposals, not independent designer sign-off or pixel-diff certification. The final local Release build, focused/full .NET tests, docs/Skill/link contracts and diff check passed on 2026-12-12; exact-head hosted CI, PR review and merge into `bluent-v3` remain outstanding. Keep Project #5 In progress.
+Native Windows 11 High Contrast Black was also visually checked in Edge against the Release-published Production InteractiveServer page; borders, header/cell boundaries and active focus remained identifiable. The original OS state (flags=126, disabled, High Contrast Black scheme) was restored exactly. Narrator was launched and native UI Automation roles/names and focus transitions were inspected; spoken output was not independently captured or heard and is not claimed. Figma boards received engineering parity review, not independent designer sign-off or pixel-diff certification. Local Release build: 0 warnings/errors; focused DataGrid tests 6/6; full solution tests 574/574. Exact-head hosted CI on 87f2ac1daf05679f45dfcf79b04bbfbf5c177a7d: 13/13 workflows and 67/67 check runs passed. PR #627 is Ready for Review, open, and not merged. Keep Project #5 In progress until accepted/merged.
 
 ## Release boundary
 

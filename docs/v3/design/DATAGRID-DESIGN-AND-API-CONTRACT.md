@@ -1,6 +1,6 @@
 # DataGrid — design and API contract (#474)
 
-> **Working status:** implementation in progress; unreleased. This is the v3 task contract, not a released package promise. The DataGridColumn declaration surface is owned by #508.
+> **Working status:** implementation and engineering parity review complete; PR #627 is Ready for Review and remains unreleased. This is the v3 task contract, not a released package promise. The DataGridColumn declaration surface is owned by #508.
 
 ## Design provenance
 
@@ -59,12 +59,13 @@ These states are component implementation behavior, not new public template para
 
 The viewport remains a row/column grid; columns are not transformed into cards. A narrow viewport scrolls the non-frozen region horizontally while the frozen logical-start cells remain aligned to the same row. Logical properties handle RTL. Light/Dark consume existing theme roles; forced-colors must preserve clear cell borders and active focus with system colors.
 
-## Unresolved parity checks
+## Verification status and remaining limits
 
-- Real Chrome and Edge: keyboard transitions, active descendant, page scroll, frozen scrolling, header sync and disposal.
-- WebAssembly and production-published InteractiveServer render modes.
-- RTL, 320px layout, light/dark/culture and browser forced-colors emulation.
-- Native Windows Contrast Themes and spoken assistive technology if the acceptance environment is available.
-- Exact-head hosted CI and visual snapshots.
+- Chrome 158 and Edge 159 x WebAssembly and Release-published Production InteractiveServer: **13/13 assertions per cell, 52/52 total**. The probes cover active-descendant keyboard navigation, RTL horizontal movement, page movement, frozen scrolling, header/body scroll synchronization, disposal, named grids, and 320px layout. All four runs reported zero console errors and zero uncaught page exceptions; JSON and PNG evidence is retained under docs/v3/quality/evidence/issue-474/browser-local/.
+- Light/Dark theme and Chromium forced-colors emulation were checked in the four-cell matrix. The forced-colors run is browser emulation, not native OS evidence.
+- Native Windows 11 High Contrast Black was enabled through SPI_SETHIGHCONTRAST on VHD-PC4 and visually inspected in Edge with the Production InteractiveServer route. Grid borders, header/cell separation, and the active-cell focus indicator remained identifiable. The original state (flags=126, disabled, High Contrast Black scheme) was restored and read back exactly. High Contrast White was not separately tested.
+- Windows Narrator was launched while the Edge page was open. Native UI Automation exposed the grid/cell data items with readable names; keyboard focus moved among cells and Tab could leave the final grid. Spoken output was not independently recorded or heard, so this is not a spoken screen-reader acceptance claim.
+- The three editable Figma boards were reviewed for API scope, anatomy, async states, frozen-column composition, RTL and keyboard semantics. They remain engineering design artifacts; no independent designer signature or pixel-diff certification is claimed.
+- Hosted CI on commit 87f2ac1daf05679f45dfcf79b04bbfbf5c177a7d completed successfully: **13/13 workflow runs and 67/67 check runs**. PR #627 is Ready for Review, open, and not merged.
 
-Browser emulation, AX tree inspection and HtmlRenderer do not by themselves establish native OS contrast or spoken screen-reader acceptance.
+The evidence distinguishes browser/DOM inspection, native UI Automation, native OS contrast, and spoken assistive technology. None is substituted for another. Remaining limits are independent designer/pixel-diff sign-off and an independently captured spoken Narrator transcript. PR review and acceptance/merge into bluent-v3 are still required before the issue can be marked Done.
