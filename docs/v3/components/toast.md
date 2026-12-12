@@ -1,6 +1,6 @@
 # Toast v3 — transient workflow feedback (#470)
 
-> **In progress · unreleased · task branch `v3/issue-470-toast`.** This page records the source-backed implementation on the isolated Bluent v3 branch. It is not a stable package/API announcement. Released 2.x consumers must continue using the existing [Toast reference](../../components/toast.md) and their installed package version. The linked Figma boards are AI-reviewed and accepted for implementation under delegated task review; this is not an independent human designer signature or pixel-diff certification.
+> **Merged into `bluent-v3` via PR #623 · unreleased.** Merge commit: `691304109420bb5f9d0c57c3e0be05bfc1f8dc08`. This page records the source-backed implementation now integrated into the Bluent v3 development line. It is not a stable package/API announcement. Released 2.x consumers must continue using the existing [Toast reference](../../components/toast.md) and their installed package version. The linked Figma boards are AI-reviewed and accepted for implementation under delegated task review; this is not an independent human designer signature or pixel-diff certification.
 
 ## Identity and maturity
 
@@ -12,7 +12,7 @@
 | Main service | `IToastService` |
 | Direct component | `Toast` |
 | Task | [Issue #470](https://github.com/vrassouli/Bluent/issues/470) |
-| Task branch | `v3/issue-470-toast` → `bluent-v3` |
+| Integration | [PR #623](https://github.com/vrassouli/Bluent/pull/623) → `bluent-v3` (merged 2026-12-12) |
 | Showcase | `/components/toasts` — `src/Bluent.UI.Demo.Pages/Pages/Components/Toasts.razor` |
 | Tests | `tests/RegexSampleGeneratorTest/ToastRenderSemanticsTests.cs` |
 | Design maturity | AI REVIEWED · DESIGN ACCEPTED for implementation; pixel-parity and independent human review are not claimed |
