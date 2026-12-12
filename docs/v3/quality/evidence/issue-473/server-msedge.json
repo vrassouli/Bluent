@@ -2,7 +2,7 @@
   "issue": 473,
   "browser": "Edge",
   "renderMode": "Server",
-  "url": "http://127.0.0.1:51512/compatibility/toolbars-server",
+  "url": "http://127.0.0.1:50618/compatibility/toolbars-server",
   "passed": 24,
   "total": 24,
   "checks": [
@@ -11,7 +11,7 @@
       "pass": true,
       "detail": {
         "type": "websocket",
-        "url": "ws://127.0.0.1:51512/_blazor?id=I7xcze8X_cf5LVC832E1lg",
+        "url": "ws://127.0.0.1:50618/_blazor?id=YciwR5KsKIQ-oOv9knImag",
         "status": 101
       }
     },
@@ -43,10 +43,11 @@
       "name": "Toolbar can be rendered inside a parent Popover surface",
       "pass": true,
       "detail": {
-        "trigger": "<button type=\"button\" id=\"f27e819af\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f27e819af_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "trigger": "<button type=\"button\" id=\"f636ea94d\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f636ea94d_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
         "buttons": [
           "Bold",
-          "Italic"
+          "Italic",
+          "Underline"
         ]
       }
     },
@@ -54,7 +55,7 @@
       "name": "opening an ancestor Popover restores exactly one Toolbar Tab stop",
       "pass": true,
       "detail": {
-        "buttons": 2,
+        "buttons": 3,
         "zero": 1,
         "first": 0
       }
@@ -167,7 +168,7 @@
     {
       "name": "primary ToolbarButton invokes its real Blazor callback",
       "pass": true,
-      "detail": "<button type=\"button\" id=\"f70454698\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f72a75832\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1ec1bd33\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+      "detail": "<button type=\"button\" id=\"f7a9d03c6\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f114fa3c7\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3076e792\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
     },
     {
       "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
@@ -274,7 +275,7 @@
   "runtimeSignals": [
     {
       "type": "websocket",
-      "url": "ws://127.0.0.1:51512/_blazor?id=I7xcze8X_cf5LVC832E1lg",
+      "url": "ws://127.0.0.1:50618/_blazor?id=YciwR5KsKIQ-oOv9knImag",
       "status": 101
     }
   ]

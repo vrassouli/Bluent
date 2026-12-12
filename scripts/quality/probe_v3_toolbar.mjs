@@ -36,6 +36,14 @@ const key=async(name,code,vk)=>{
  await send("Input.dispatchKeyEvent",{type:"keyDown",key:name,code,text:name==="Enter"?"\r":undefined,unmodifiedText:name==="Enter"?"\r":undefined,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
  await send("Input.dispatchKeyEvent",{type:"keyUp",key:name,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
 };
+const click=async expression=>{
+ const point=await js(`(()=>{const e=${expression};if(!e)return null;e.scrollIntoView({block:"center",inline:"center"});const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,width:r.width,height:r.height,disabled:!!e.disabled,tag:e.tagName,text:e.textContent?.trim()||""}})()`);
+ if(!point||!point.width||!point.height||point.disabled)throw Error("Toolbar click target is missing, hidden or disabled: "+JSON.stringify(point));
+ await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:point.x,y:point.y,button:"none",buttons:0});
+ await send("Input.dispatchMouseEvent",{type:"mousePressed",x:point.x,y:point.y,button:"left",buttons:1,clickCount:1});
+ await send("Input.dispatchMouseEvent",{type:"mouseReleased",x:point.x,y:point.y,button:"left",buttons:0,clickCount:1});
+ return point;
+};
 try {
  browser=spawn(browserPath,["--headless=new","--no-sandbox","--disable-gpu","--no-first-run",
   "--disable-extensions","--remote-debugging-port=0","--remote-allow-origins=*",
@@ -86,7 +94,7 @@ try {
   roots[2].name==="اقدام‌های سند"&&roots[2].direction==="rtl",roots);
 
  const nestedTriggerHtml=await js("(()=>[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools')?.outerHTML||null)()");
- await js("(()=>[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools')?.click())()");
+ await click("[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools')");
  const nestedReady=await poll(()=>js("(()=>{const root=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Selection formatting');const trigger=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open selection tools');const buttons=[...root?.querySelectorAll('button')||[]].filter(e=>!e.classList.contains('overflow-button')&&e.getClientRects().length>0);return root&&root.getClientRects().length>0&&trigger?.getAttribute('aria-expanded')==='true'?{buttons:buttons.map(e=>e.textContent.trim())}:null})()"),8000);
  check("Toolbar can be rendered inside a parent Popover surface",!!nestedReady&&nestedReady.buttons.length>=2,{trigger:nestedTriggerHtml,buttons:nestedReady?.buttons});
  const nestedRoving=await js("(()=>{const root=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Selection formatting');const buttons=[...root.querySelectorAll('button')].filter(e=>!e.classList.contains('overflow-button')&&e.getClientRects().length>0);return {buttons:buttons.length,zero:buttons.filter(e=>e.tabIndex===0).length,first:buttons[0]?.tabIndex}})()");
@@ -131,13 +139,19 @@ try {
  await js("(()=>{const r=[...document.querySelectorAll('.bui-toolbar')].find(x=>x.getAttribute('aria-label')==='Document actions');[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Save').disabled=false})()");
 
  const openHtml=await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open');return b?.outerHTML||null})()");
- await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open')?.click()})()");
- const clickResult=await poll(()=>js("document.querySelector('[role=status][aria-live=polite]')?.textContent.trim()==='Open clicked.'"));
+ await click("[...document.querySelector(\""+firstSelector+"\").querySelectorAll('button')].find(e=>e.textContent.trim()==='Open')");
+ let clickResult;
+ try {
+  clickResult=await poll(()=>js("[...document.querySelectorAll('[role=status][aria-live=polite]')].some(e=>e.textContent.trim()==='Open clicked.')"));
+ } catch(error) {
+  const diagnostic=await js("(()=>{const root=document.querySelector(\""+firstSelector+"\");const button=[...root.querySelectorAll('button')].find(e=>e.textContent.trim()==='Open');const statusCandidates=[...document.querySelectorAll('p,div,span')].filter(e=>e.textContent.trim()==='Open clicked.'||e.textContent.trim()==='Choose a command to see its action result.').map(e=>({tag:e.tagName,text:e.textContent.trim(),role:e.getAttribute('role'),ariaLive:e.getAttribute('aria-live'),outerHTML:e.outerHTML.slice(0,500)}));return {status:statusCandidates.find(e=>e.text==='Open clicked.')?.text||null,statusSelectorCount:document.querySelectorAll('[role=status][aria-live=polite]').length,statusCandidates,button:button?.outerHTML||null,active:{tag:document.activeElement?.tagName,text:document.activeElement?.textContent?.trim()||'',id:document.activeElement?.id||''},readyState:document.readyState,bodyAroundMessage:document.body.innerHTML.slice(Math.max(0,document.body.innerHTML.indexOf('Open clicked.')-500),document.body.innerHTML.indexOf('Open clicked.')+300),signals:"+JSON.stringify(runtimeSignals)+"}})()");
+  throw Error(error.message+"; Open callback diagnostic="+JSON.stringify(diagnostic));
+ }
  check("primary ToolbarButton invokes its real Blazor callback",!!clickResult,openHtml);
 
  const toggleBefore=await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Format');return {found:!!b,pressed:b?.getAttribute('aria-pressed')}})()");
- await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Format')?.click()})()");
- const toggleResult=await poll(()=>js("document.querySelector('[role=status][aria-live=polite]')?.textContent.trim()==='Format enabled clicked.'"));
+ await click("[...document.querySelector(\""+firstSelector+"\").querySelectorAll('button')].find(e=>e.textContent.trim()==='Format')");
+ const toggleResult=await poll(()=>js("[...document.querySelectorAll('[role=status][aria-live=polite]')].some(e=>e.textContent.trim()==='Format enabled clicked.')"));
  const toggleAfter=await js("(()=>{const r=document.querySelector(\""+firstSelector+"\");const b=[...r.querySelectorAll('button')].find(e=>e.textContent.trim()==='Format');return {pressed:b?.getAttribute('aria-pressed')}})()");
  check("ToolbarButton ToggledChanged updates parent state and aria-pressed",!!toggleResult&&toggleBefore.pressed!==undefined&&toggleAfter.pressed==="true",{toggleBefore,toggleAfter});
 

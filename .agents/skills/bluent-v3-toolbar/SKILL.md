@@ -29,7 +29,7 @@
 ## Browser verification
 
 - Runner: scripts/quality/run_v3_toolbar.ps1 with Mode WebAssembly or Server.
-- Probe: scripts/quality/probe_v3_toolbar.mjs.
+- Probe: scripts/quality/probe_v3_toolbar.mjs. Its callback coverage uses real CDP pointer input rather than synthetic HTMLElement.click(); when multiple live regions exist, assertions must match the one containing the expected callback text.
 - Set CHROME_PATH for Chrome or Edge. Server mode performs a Production publish before starting the host.
 - Final matrix: Chrome/Edge × WebAssembly/production InteractiveServer passed 94/94 assertions (23/23 per WASM cell, 24/24 per production Server cell). Four JSON reports are in docs/v3/quality/evidence/issue-473/.
 - The Toolbar remains keyboard-operable when nested inside an ancestor Popover: exclude only popup surfaces contained by this Toolbar, not an ancestor surface. Observe its ancestor visibility chain to restore exactly one roving Tab stop when the detached surface opens. Preserve the generic Popover natural DOM Tab order; it does not trap/reorder focus. Re-home focus to the next visible source-order command if the previous command becomes disabled or hidden. The Overflow MenuList keyboard sequence is calculated from visible navigable direct menu items, not every menu item retained in the portal DOM. A delayed host-mutation assertion confirms detached MenuList focus is retained (Chrome/Edge × WASM/production Server: 29/29 per cell, 116/116 total). The consumer probe records focus() call stacks on failure and checks complete per-run browser-tree cleanup.

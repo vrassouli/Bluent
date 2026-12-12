@@ -1,0 +1,35 @@
+{
+  "test": "Chromium CDP forced-colors emulation on production-served Bluent Toast CSS",
+  "capturedAt": "2026-12-11T22:22:57.770Z",
+  "browser": "Edg/158.0.4370.61",
+  "expected": {
+    "forcedColors": true,
+    "rootBoxShadow": "none",
+    "contentColor": "CanvasText (system text color)",
+    "contentBackground": "Canvas (system surface color)",
+    "contentBorderColor": "CanvasText (visible system boundary)"
+  },
+  "observed": {
+    "url": "http://127.0.0.1:5189/components/toasts",
+    "forcedColors": true,
+    "toastFound": true,
+    "toastRole": "alert",
+    "dismissName": "Dismiss notification",
+    "rootBoxShadow": "none",
+    "contentColor": "rgb(255, 255, 255)",
+    "contentBackground": "rgb(0, 0, 0)",
+    "contentBorderColor": "rgb(255, 255, 255)",
+    "contentBorderStyle": "solid",
+    "viewport": {
+      "width": 980,
+      "height": 608
+    },
+    "cssFiles": [
+      "http://127.0.0.1:5189/Bluent.UI.Demo.SSR.iw3zpiuw6u.styles.css",
+      "http://127.0.0.1:5189/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "http://127.0.0.1:5189/_content/Bluent.UI/bluent.ui.components.min.css",
+      "http://127.0.0.1:5189/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css"
+    ]
+  },
+  "scope": "Browser-emulated forced-colors CSS behavior only. Not native Windows contrast-theme acceptance or spoken assistive-technology evidence."
+}

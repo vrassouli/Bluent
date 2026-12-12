@@ -13,23 +13,64 @@ const dir=await mkdtemp(join(tmpdir(),"bluent-v3-459-"));
 const out=resolve("docs/v3/quality/evidence/issue-459");
 await mkdir(out,{recursive:true});
 const chrome=process.env.CHROME_PATH||(process.platform==="darwin"?"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
-let browser,ws,seq=0;
+let browser,ws,seq=0,browserStdout="",browserStderr="";
 const pending=new Map(),checks=[],errors=[];
 const check=(name,pass,detail=null)=>{checks.push({name,pass:!!pass,detail});console.log((pass?"PASS ":"FAIL ")+name);};
-const poll=async(fn,label,max=100)=>{for(let i=0;i<max;i++){try{const v=await fn();if(v)return v;}catch{}await sleep(200);}const diagnostic=ws?.readyState===1?await js(`({url:location.href,title:document.title,body:(document.body?.innerText||"").slice(0,600),buttons:[...document.querySelectorAll("button")].map(b=>b.textContent.trim()).slice(0,20),failedResources:performance.getEntriesByType("resource").filter(x=>x.responseStatus>=400).map(x=>[x.name,x.responseStatus]).slice(-10)})`): {cdpConnected:false,browserPid:browser?.pid??null,browserExitCode:browser?.exitCode??null,browserSignal:browser?.signalCode??null};throw Error("Timeout: "+label+"; "+JSON.stringify(diagnostic));};
-const send=(method,params={})=>new Promise((resolvePromise,reject)=>{const id=++seq;const timer=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method));},15000);pending.set(id,{resolve:v=>{clearTimeout(timer);resolvePromise(v);},reject});ws.send(JSON.stringify({id,method,params}));});
+const poll=async(fn,label,max=100)=>{
+ let lastPollError=null;
+ for(let i=0;i<max;i++){
+  try{const v=await fn();if(v)return v;}
+  catch(error){lastPollError=error;if(browser&&((browser.exitCode!==null&&browser.exitCode!==0)||browser.signalCode!==null))break;}
+  await sleep(200);
+ }
+ const diagnostic={
+  browserExitCode:browser?.exitCode??null,
+  browserSignalCode:browser?.signalCode??null,
+  devToolsActivePort:null,
+  lastPollError:lastPollError?.message??null,
+  browserStdout:browserStdout.slice(-3000),
+  browserStderr:browserStderr.slice(-3000)
+ };
+ try{diagnostic.devToolsActivePort=(await readFile(join(dir,"DevToolsActivePort"),"utf8")).trim();}
+ catch(error){diagnostic.devToolsActivePortError=error?.code||error?.message||String(error);}
+ // Only inspect the page after the CDP WebSocket is genuinely open. In
+ // particular, DevToolsActivePort startup diagnostics must never call js().
+ if(ws&&ws.readyState===WebSocket.OPEN){
+  try{diagnostic.page=await js("({url:location.href,title:document.title,body:(document.body?.innerText||'').slice(0,600),buttons:[...document.querySelectorAll('button')].map(b=>b.textContent.trim()).slice(0,20),failedResources:performance.getEntriesByType('resource').filter(x=>x.responseStatus>=400).map(x=>[x.name,x.responseStatus]).slice(-10)})");}
+  catch(error){diagnostic.pageDiagnosticError=error?.message||String(error);}
+ }
+ throw Error("Timeout: "+label+"; "+JSON.stringify(diagnostic));
+};
+const send=(method,params={})=>new Promise((resolvePromise,reject)=>{
+ const id=++seq;
+ const timer=setTimeout(()=>{pending.delete(id);reject(Error("CDP timeout "+method));},15000);
+ pending.set(id,{resolve:v=>{clearTimeout(timer);resolvePromise(v);},reject:error=>{clearTimeout(timer);reject(error);}});
+ if(!ws||ws.readyState!==WebSocket.OPEN){clearTimeout(timer);pending.delete(id);reject(Error("CDP WebSocket is not open for "+method+" (state="+(ws?.readyState??"missing")+")"));return;}
+ try{ws.send(JSON.stringify({id,method,params}));}
+ catch(error){clearTimeout(timer);pending.delete(id);reject(error);}
+});
 const js=async expression=>{const r=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result?.value;};
 const click=label=>js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==="+JSON.stringify(label)+");if(!b)return false;b.focus();b.click();return true})()");
 const key=async(name,code,vk,mods=0)=>{await send("Input.dispatchKeyEvent",{type:"keyDown",key:name,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,modifiers:mods});await send("Input.dispatchKeyEvent",{type:"keyUp",key:name,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,modifiers:mods});};
 const shot=async(name)=>{const r=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false,fromSurface:true});const path=join(out,name);await writeFile(path,Buffer.from(r.data,"base64"));return path;};
 
 try{
- browser=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-extensions","--no-first-run","--no-default-browser-check","--remote-debugging-port=0","--remote-allow-origins=*","--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
- const port=await poll(async()=>{const s=await readFile(join(dir,"DevToolsActivePort"),"utf8");return s.trim().split(/\r?\n/)[0];},"Chrome DevTools port",150);
+ browser=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-extensions","--no-first-run","--no-default-browser-check","--remote-debugging-port=0","--remote-allow-origins=*","--user-data-dir="+dir,"about:blank"],{stdio:["ignore","pipe","pipe"],windowsHide:true});
+ browser.stdout?.on("data",chunk=>{browserStdout=(browserStdout+chunk.toString()).slice(-6000);});
+ browser.stderr?.on("data",chunk=>{browserStderr=(browserStderr+chunk.toString()).slice(-6000);});
+ // Cold/shared Windows CI runners can take more than 15 seconds to create
+ // DevToolsActivePort. Wait up to 60 seconds and report launch diagnostics
+ // without trying to send CDP commands before a WebSocket exists.
+ const port=await poll(async()=>{try{const s=await readFile(join(dir,"DevToolsActivePort"),"utf8");return s.trim().split(/\r?\n/)[0];}catch(error){if((browser.exitCode!==null&&browser.exitCode!==0)||browser.signalCode!==null)throw Error("Chrome exited before DevToolsActivePort (exit="+browser.exitCode+", signal="+browser.signalCode+", fileError="+(error?.code||error?.message)+")");return null;}},"Chrome DevTools port",300);
  const pages=await(await fetch("http://127.0.0.1:"+port+"/json/list")).json();
  const page=pages.find(p=>p.type==="page"&&p.webSocketDebuggerUrl);if(!page)throw Error("No CDP page");
  ws=new WebSocket(page.webSocketDebuggerUrl);
- await new Promise((ok,no)=>{ws.addEventListener("open",ok,{once:true});ws.addEventListener("error",no,{once:true});});
+ await new Promise((ok,no)=>{
+  const timer=setTimeout(()=>no(Error("Chrome CDP WebSocket did not open within 15 seconds")),15000);
+  ws.addEventListener("open",()=>{clearTimeout(timer);ok();},{once:true});
+  ws.addEventListener("error",event=>{clearTimeout(timer);no(Error("Chrome CDP WebSocket error: "+(event?.message||"unknown")));},{once:true});
+  ws.addEventListener("close",event=>{if(ws.readyState!==WebSocket.OPEN){clearTimeout(timer);no(Error("Chrome CDP WebSocket closed before opening (code="+event.code+")"));}},{once:true});
+ });
  ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);if(m.error)p.reject(Error(JSON.stringify(m.error)));else p.resolve(m.result||{});}});
  await send("Page.enable");await send("Runtime.enable");await send("Accessibility.enable");
  await send("Page.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});

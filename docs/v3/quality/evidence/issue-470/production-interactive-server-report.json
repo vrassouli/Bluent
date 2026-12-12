@@ -1,0 +1,34 @@
+{
+  "issue": 470,
+  "testedSourceCommit": "52641dd889e5ee4b05e5a085679301a2513f0b8e",
+  "testHost": "Dev01 / Windows 11 Pro build 28000",
+  "browser": "Chrome 159.0.8154.58",
+  "renderMode": "Production-published InteractiveServer",
+  "temporaryProbe": "src/Bluent.UI.Demo.SSR/Components/Pages/ToastsServerProbe.razor (created only in local worktree, then removed)",
+  "containerComposition": ["Containers", "Toasts showcase"],
+  "checks": [
+    { "name": "InteractiveServer circuit hydrated", "passed": true, "evidence": "toast-server-ready marker visible after OnAfterRenderAsync" },
+    { "name": "Error Toast delivered by IToastService", "passed": true, "evidence": "Toast server runtime verified rendered as role=alert" },
+    { "name": "Error Toast dismiss control", "passed": true, "evidence": "Dismiss server toast removed the Toast from DOM" },
+    { "name": "Info Toast delivered by IToastService", "passed": true, "evidence": "Polite server status verified rendered as role=status" },
+    { "name": "Per-placement maximum is four", "passed": true, "evidence": "Queue five Toasts left Queued notification 2, 3, 4 and 5; notification 1 was evicted" }
+  ],
+  "nativeWindowsContrast": {
+    "scheme": "High Contrast Black",
+    "nativeHighContrastFlags": 127,
+    "errorToastScreenshot": "native-windows-high-contrast/toast-native-high-contrast-black.png",
+    "visualObservation": "Black system surface, white text and visible white card edge; dismiss control remains legible.",
+    "limitations": [
+      "The CSS forced-colors media-query match was not queried directly in this capture.",
+      "No spoken screen-reader test was performed."
+    ],
+    "originalSystemStateRestored": {
+      "flags": 126,
+      "enabled": false,
+      "scheme": "High Contrast White"
+    }
+  },
+  "temporaryRouteRemoved": true,
+  "temporaryServerStopped": true,
+  "result": "5/5 InteractiveServer checks passed; native contrast visual capture retained"
+}

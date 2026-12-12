@@ -47,7 +47,7 @@ public class ToastConfigurator
     {
         get
         {
-            return new ToastConfiguration(_duration, _placement);
+            return new ToastConfiguration(_duration, _placement, _intend);
         }
     }
 

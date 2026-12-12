@@ -31,11 +31,11 @@ Design follow-up (2026-12-12): the constrained horizontal Toolbar description on
 | Docs contract / Skill contract / Markdown links | passed |
 | git diff --check | passed |
 
-Latest full Release validation also passed: Bluent.sln build 0 warnings / 0 errors; 574/574 tests; v3 docs contract 0 findings; Skills contract 0 errors; 382 Markdown files checked; compiled public inventory passes; Popover bundle 34/34 and foundation compatibility 8/8.
+Latest validation after rebasing onto the current bluent-v3 base also passed: Bluent.sln Release build 0 warnings / 0 errors; 590/590 tests; v3 docs contract 0 findings; Skills contract 0 errors; 386 Markdown files checked; compiled public inventory passes; Popover bundle 34/34 and foundation compatibility 8/8.
 
 ## Real-browser runtime matrix
 
-Runner: scripts/quality/run_v3_toolbar.ps1; CDP probe: scripts/quality/probe_v3_toolbar.mjs. Each run used a fresh GUID-scoped browser profile. Cleanup verified zero remaining QA-owned Chromium processes in each cell.
+Runner: scripts/quality/run_v3_toolbar.ps1; CDP probe: scripts/quality/probe_v3_toolbar.mjs. Each run used a fresh GUID-scoped browser profile. Pointer actions use real CDP mouseMoved/mousePressed/mouseReleased input (not HTMLElement.click()), and the callback assertions select the matching live region when the page contains multiple status regions. Cleanup verified zero remaining QA-owned Chromium processes in each cell.
 
 | Browser | Runtime | Assertions | Result report |
 |---|---|---:|---|
