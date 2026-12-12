@@ -38,7 +38,7 @@ Use existing global/theme roles only. No new color, typography, spacing, focus o
 - Home/End moves to first/last visible enabled command; movement wraps.
 - Enter/Space use native activation. Tab/Shift+Tab leave normally.
 - Ignore key events originating inside nested Popover/MenuList content.
-- Exclude disabled and overflowing primary commands. If focused command moves into Overflow, repair focus to a visible command or the More commands trigger.
+- Exclude disabled and overflowing primary commands. If the focused command moves into Overflow while focus remains within the Toolbar, repair focus to a visible command or the More commands trigger. If focus is already inside a detached Popover/MenuList surface, update the Toolbar roving Tab stop without stealing active focus from the popup owner.
 - Consumer must name each toolbar and every icon-only action.
 - Do not replace native OS/AT testing with AX snapshots or browser-emulated forced colors.
 

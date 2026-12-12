@@ -59,7 +59,7 @@ ToolbarDivider declares no direct parameters. The primary representation uses ro
 
 The toolbar has one sequential Tab stop. Horizontal Left/Right moves in visual order (reverse direction in RTL); vertical Up/Down moves between commands. Home/End reach the first/last visible enabled command; movement wraps. Disabled and overflow-hidden primary commands are excluded. Enter/Space remain native activation; Tab/Shift+Tab leave normally.
 
-When focus is inside a Dropdown or Overflow MenuList, the Toolbar handler does not intercept its keys. MenuList owns menu traversal; Popover owns close/dismiss/focus restoration. A Toolbar-root-scoped observer synchronizes the roving Tab stop when the existing overflowing class or native control state changes; it does not duplicate Overflow observers.
+When focus is inside a Dropdown or Overflow MenuList, the Toolbar handler does not intercept its keys. MenuList owns menu traversal; Popover owns close/dismiss/focus restoration. A Toolbar-root-scoped observer synchronizes the roving Tab stop when the existing overflowing class or native control state changes; it does not duplicate Overflow observers. If that mutation hides the previously focused command while focus is already inside a detached Popover/MenuList surface, Toolbar updates its next sequential Tab stop without moving active focus out of the popup; Popover/MenuList retain focus ownership.
 
 ## Styling, themes, RTL and hosting
 

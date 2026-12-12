@@ -20,6 +20,14 @@ function isInsidePopup(element: Element, root: HTMLElement): boolean {
     return popup !== null && root.contains(popup);
 }
 
+function isFocusOwnedByDetachedPopup(root: HTMLElement, activeElement: Element | null): boolean {
+    if (!activeElement || root.contains(activeElement))
+        return false;
+
+    const popup = activeElement.closest(popupSelector);
+    return popup !== null && !root.contains(popup);
+}
+
 function getControlFromTarget(target: EventTarget | null, root: HTMLElement): HTMLElement | null {
     if (!(target instanceof Element))
         return null;
@@ -82,7 +90,12 @@ function syncTabIndex(root: HTMLElement): void {
 
         setRovingTabIndex(controls, replacement);
         lastFocused.set(root, replacement);
-        replacement.focus();
+
+        // A detached Popover/MenuList owns focus while its surface is active.
+        // Keep the Toolbar's next Tab stop ready, but do not steal focus from
+        // that popup when an Overflow mutation hides the previous command.
+        if (!isFocusOwnedByDetachedPopup(root, activeElement instanceof Element ? activeElement : null))
+            replacement.focus();
         return;
     }
 

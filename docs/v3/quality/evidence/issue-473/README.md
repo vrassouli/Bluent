@@ -53,7 +53,7 @@ The nested Popover probe verifies that opening a previously closed detached surf
 
 ## Shared MenuList consumer compatibility
 
-The expanded Toolbar showcase preserves the stable aria-label="Open menu" hook used by the existing MenuList consumer contract. A local Chrome/Edge × WebAssembly/production InteractiveServer rerun of scripts/quality/probe_v3_menulist_consumers.mjs passed 24/24 assertions in each of four cells (96/96 total). This covers the Toolbar as one of the shared MenuList consumers and confirms that the updated dropdown trigger remains discoverable without changing MenuList behavior.
+The expanded Toolbar showcase preserves the stable aria-label="Open menu" hook used by the existing MenuList consumer contract. A local Chrome/Edge × WebAssembly/production InteractiveServer rerun of scripts/quality/probe_v3_menulist_consumers.mjs passed 29/29 assertions in each of four cells (116/116 total). In addition to preserving the stable aria-label="Open menu" consumer hook, the probe waits for delayed host mutations and verifies that a detached MenuList surface retains focus. This caught and now guards a Toolbar focus-steal regression: when a Toolbar command becomes hidden while focus is inside a detached Popover/MenuList, Toolbar updates its roving Tab stop but leaves active focus with the popup owner. The probe also records the focus() call stacks on failure and verifies per-run Chromium process-tree cleanup.
 ## Native accessibility evidence boundary
 
 Not claimed by this matrix: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, independent human visual design approval, pixel-diff certification or blanket WCAG certification. Chromium accessibility-tree inspection or browser-emulated forced-colors does not substitute for native OS and spoken assistive-technology testing. The design boards remain DRAFT.
@@ -74,6 +74,11 @@ npm run build:scss --prefix src/Bluent.UI
 $env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
 pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode Server
+
+node scripts/quality/probe_v3_menulist_consumers.mjs WASM chrome
+node scripts/quality/probe_v3_menulist_consumers.mjs Server chrome
+node scripts/quality/probe_v3_menulist_consumers.mjs WASM edge
+node scripts/quality/probe_v3_menulist_consumers.mjs Server edge
 
 $env:CHROME_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
