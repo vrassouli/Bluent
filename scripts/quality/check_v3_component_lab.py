@@ -84,6 +84,20 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
                and not x["componentDesignAccepted"] and not x["browserMatrixAccepted"]
                for x in queue["families"]), "Lab platform evidence cannot auto-accept family issues"
 
+    # Dedicated component-issue implementation evidence is NOT a representative Lab pilot.
+    datapager = next(x for x in queue["families"] if x["family"] == "DataPager")
+    task = datapager.get("taskEvidence")
+    assert task is not None and task["issue"] == 476
+    assert task["classification"] == "dedicated_component_issue_evidence_not_lab_pilot"
+    assert task["includedInRepresentativePilotCount"] is False
+    assert task["taskBranch"] == "v3/issue-476-datapager"
+    assert task["localEvidence"]["focusedDataPagerRenderSemantics"] == "20/20"
+    assert task["localEvidence"]["realEmbeddedResourceManagerLocalization"] == "en-US_and_fa-IR_passed"
+    assert task["hostedCi"]["status"] == "not_run"
+    assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
+    assert queue["familiesWithRepresentativeLabScenario"] == 18
+    assert queue["familiesWithRealBrowserSpecimen"] == 16
+
     design = gate["designReview"]
     assert design["status"] == "pending"
     assert design["platform"] == "Penpot"

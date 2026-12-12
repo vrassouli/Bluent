@@ -1019,6 +1019,51 @@
       },
       "includedInRepresentativePilotCount": false,
       "countingNote": "This issue-specific implementation evidence does not add a 19th Component Lab representative pilot and does not change the 18/66/0 family acceptance counts."
+    },
+    {
+      "issue": 476,
+      "family": "DataPager",
+      "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+      "status": "implementation_in_progress",
+      "pullRequest": null,
+      "pullRequestUrl": null,
+      "pullRequestDraft": null,
+      "baseBranch": "bluent-v3",
+      "taskBranch": "v3/issue-476-datapager",
+      "validatedHead": null,
+      "localEvidence": {
+        "focusedDataPagerRenderSemantics": "20/20",
+        "bluentUiReleaseBuild": "0_warnings_0_errors",
+        "demoPagesReleaseBuild": "0_warnings_0_errors",
+        "scssBuild": "passed",
+        "remaining": "full_solution_build_and_tests_browser_matrix_real_localization_exact_head_hosted_ci_pending",
+        "realEmbeddedResourceManagerLocalization": "en-US_and_fa-IR_passed",
+        "fullSolutionReleaseBuild": "0_warnings_0_errors",
+        "fullSolutionReleaseTests": "616/616",
+        "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
+        "productionInteractiveServer": "prerender_smoke_only_live_circuit_pending",
+        "automatedBrowserArtifacts": "not_retained_local_headless_harness_unstable"
+      },
+      "designReview": {
+        "status": "ai_reviewed_proposal_implementation_reviewed_design_annotation_follow_up_pending",
+        "platform": "Figma",
+        "fileKey": "JfxkDgSbNr8W0ppUZPQPHc",
+        "pageId": "0:1",
+        "boards": [
+          "491:204",
+          "491:312",
+          "491:447"
+        ],
+        "penpotStatus": "unavailable_active_session_opened_login_page",
+        "approvalEvidence": "Three editable Figma boards were created and visually inspected. This is delegated AI design review of a proposal; no independent human designer signature or screenshot pixel-diff certification is claimed.",
+        "remaining": "Figma board 491:447 does not yet state MaxPageButtons normalization 1-100; no available design-tool calls remain in current workspace plan quota."
+      },
+      "hostedCi": {
+        "status": "not_run",
+        "note": "Will be triggered against the exact pushed task-branch head by the PR; local manual Chrome/WebAssembly checks do not substitute for the four-cell hosted matrix."
+      },
+      "includedInRepresentativePilotCount": false,
+      "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."
     }
   ]
 }
