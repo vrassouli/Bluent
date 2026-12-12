@@ -48,6 +48,7 @@ jobs:
           $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
           "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Exercise real Blazor interactions and capture screenshot evidence
         shell: pwsh
         env:

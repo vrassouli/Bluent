@@ -33,6 +33,11 @@ $oldProfilePrefix = $env:BLUENT_DATAPAGER_PROFILE_PREFIX
 $oldRuntimeMode = $env:BLUENT_DATAPAGER_RUNTIME_MODE
 $oldRoute = $env:BLUENT_DATAPAGER_ROUTE
 try {
+    # BundlerMinifier can incremental-skip an existing minified asset even when its
+    # source changed. Remove only this generated output so each runtime host uses
+    # the exact compiled components.css from the current source head.
+    $componentBundle = Join-Path $repo "src\Bluent.UI\wwwroot\bluent.ui.components.min.css"
+    if (Test-Path $componentBundle) { Remove-Item $componentBundle -Force }
     Push-Location $repo
     try {
         & dotnet build $project --configuration Release --no-restore --nologo --verbosity quiet

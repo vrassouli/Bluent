@@ -1035,21 +1035,24 @@
         "pullRequestDraft": true,
         "baseBranch": "bluent-v3",
         "taskBranch": "v3/issue-476-datapager",
-        "validatedHead": "1f1910ed39b023fd03af04b7df626bc7d54dd085",
+        "validatedHead": "766c10034d85bb82d5bdd292a41d48055113ef4b",
         "localEvidence": {
           "focusedDataPagerRenderSemantics": "20/20",
           "bluentUiReleaseBuild": "0_warnings_0_errors",
           "demoPagesReleaseBuild": "0_warnings_0_errors",
           "scssBuild": "passed",
-          "remaining": "full_solution_build_and_tests_browser_matrix_real_localization_exact_head_hosted_ci_pending",
+          "remaining": "final_commit_and_exact_head_hosted_2x2_ci_pending",
           "realEmbeddedResourceManagerLocalization": "en-US_and_fa-IR_passed",
           "fullSolutionReleaseBuild": "0_warnings_0_errors",
           "fullSolutionReleaseTests": "623/623",
           "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
-          "productionInteractiveServer": "prerender_smoke_only_live_circuit_pending",
-          "automatedBrowserArtifacts": "not_retained_local_headless_harness_unstable",
-          "dedicatedBrowserMatrix": "dedicated_windows_2x2_workflow_added_not_yet_run_on_current_head",
-          "mergedBaseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4"
+          "productionInteractiveServer": "chrome_159.0.8154.58_live_circuit_23/23_passed_local",
+          "automatedBrowserArtifacts": "retained_local_chrome_webassembly_23/23_and_interactiveserver_23/23_json_and_png",
+          "dedicatedBrowserMatrix": "previous_windows_run_chrome_and_edge_webassembly_passed;_interactive_server_wait_timed_out_at_15s_but_eventual_page_update_confirmed;_60s_timeout_fix_and_exact_head_rerun_pending",
+          "mergedBaseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4",
+          "browserViewportWidths": "320_390_768_1440_all_passed_both_local_runtimes",
+          "browserDiagnostics": "zero_console_errors_uncaught_runtime_exceptions_or_failed_resources_both_local_runtimes",
+          "cssBundleFreshness": "bundlerminifier_incremental_skip_reproduced_and_fixed_by_removing_generated_minified_output_before_both_host_builds"
         },
         "designReview": {
           "status": "ai_reviewed_penpot_primary_design_implemented_parity_review_recorded",
@@ -1084,9 +1087,12 @@
           }
         },
         "hostedCi": {
-          "status": "pending_synced_head",
+          "status": "pending_final_head",
           "baseHead": "a168592359f9dce45d21f57dc0093d69fd202ce4",
-          "note": "The previous PR head had the generic workflow suite green. The task branch has now merged the newer bluent-v3 base (Tree #477), resolved Migration M65 and regenerated component CSS. The dedicated DataPager 2x2 job must run on the new merge commit."
+          "lastObservedRun": 49016427186,
+          "observedMergeCommit": "d27f1703e23857efb4f6049156da1f5f9c2a3732",
+          "observed": "DataPager Chrome/Edge WebAssembly jobs passed. Both production InteractiveServer jobs timed out at the probe 15-second event wait although retained diagnostics captured the parent page updated to 11 and no console/runtime/resource errors. General compatibility browser jobs also exposed a workflow environment mismatch: CHROME_PATH was not set even though BLUENT_BROWSER_PATH was. Local fix raises InteractiveServer event waits to 60 seconds and sets both browser variables in the general workflow. Exact-final-head rerun is required.",
+          "note": "Do not infer success from the previous partial matrix. The four-cell DataPager matrix and general four-cell compatibility matrix must be green on the final pushed task branch head."
         },
         "includedInRepresentativePilotCount": false,
         "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."

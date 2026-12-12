@@ -7,7 +7,7 @@
 
 <section class="p-5 d-flex flex-column gap-3">
     <h1>DataPager InteractiveServer acceptance</h1>
-    <p aria-live="polite">Current page: @_callbackPage of 200</p>
+    <p id="datapagers-current-page" aria-live="polite">Current page: @_callbackPage of 200</p>
     <DataPager Page="@_callbackPage"
                PageChanged="@OnPageChangedAsync"
                PageCount="200"
@@ -52,6 +52,7 @@
     private bool _interactiveReady;
     private int _callbackPage = 10;
 
+    [Parameter]
     [SupplyParameterFromQuery(Name = "pageIndex")]
     public int? QueryPage { get; set; }
 

@@ -13,7 +13,7 @@
 
         <h3>Callback mode · controlled parent state</h3>
         <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-4">
-            <p class="mb-0" aria-live="polite">Current page: @_page of @_pageCount</p>
+            <p id="datapagers-current-page" class="mb-0" aria-live="polite">Current page: @_page of @_pageCount</p>
             <DataPager Page="@_page"
                        PageChanged="@OnPageChangedAsync"
                        PageCount="@_pageCount"

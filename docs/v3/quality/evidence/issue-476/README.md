@@ -1,18 +1,19 @@
 # DataPager #476 — implementation and acceptance evidence
 
-> Status: **In progress / unreleased** on `v3/issue-476-datapager`. This record distinguishes observed local evidence from outstanding acceptance gates. It does not claim a final acceptance or human sign-off.
+> Status: **In progress / unreleased** on `v3/issue-476-datapager`. This record distinguishes locally executed evidence, observed hosted CI, and the still-required final-head run. It does not claim final acceptance or human sign-off.
 
 ## Scope and provenance
 
 - Issue: [#476 — DataPager](https://github.com/vrassouli/Bluent/issues/476)
 - Base: `bluent-v3`; task branch: `v3/issue-476-datapager`
+- PR: [#631](https://github.com/vrassouli/Bluent/pull/631), currently Draft, targeting `bluent-v3`
 - Canonical reference: [DataPager v3](../../../components/data-pager.md)
 - Design/API contract: [DataPager design/API](../../../design/DATAPAGER-DESIGN-AND-API-CONTRACT.md)
 - **Primary editable design source:** Penpot — `Bluent v3 Design System` (`fileId=b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page `87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED` (`pageId=f7ee29a8-1f36-8010-8009-162983595365`).
 - Board 1 — `#476 · DataPager anatomy & public API` (`f7ee29a8-1f36-8010-8009-1629cfeca6f2`).
 - Board 2 — `#476 · DataPager states, themes & responsive behavior` (`f7ee29a8-1f36-8010-8009-1629e623b8db`).
 - Board 3 — `#476 · DataPager accessibility, keyboard & lifecycle contract` (`f7ee29a8-1f36-8010-8009-1629e90a594d`).
-- The three Penpot boards are editable, exported and visually inspected. Board 2 explicitly states `MaxPageButtons = clamp(..., 1, 100)`. The earlier Figma fallback boards remain a historical alternate, not the current source of truth. The design is AI-authored and AI-reviewed, not an independent human designer signature or pixel-diff certification.
+- The three Penpot boards are editable, exported and visually inspected. Board 2 records `MaxPageButtons = clamp(MaxPageButtons, 1, 100)`. The earlier Figma drafts are historical alternate work, not the canonical source. This is AI-authored/AI-reviewed work, not an independent human designer signature or pixel-diff certification.
 
 ## Implemented locally
 
@@ -21,61 +22,71 @@
 - Implemented controlled callback mode, unbound local navigation state and query-string URL mode with custom query key, repeated values and fragment preservation.
 - Bounded page controls to a maximum of 100 and used wide arithmetic for extreme page counts.
 - Added exactly one `aria-current="page"`, caller naming overrides, localized icon-only names, native boundary disabled behavior and `fa-IR` / English resource entries.
-- Added wrapping responsive groups, RTL directional icon mirroring, callback and URL demo specimens, canonical docs and design/API contract.
+- Added wrapping responsive groups, RTL directional icon mirroring, callback and URL demo specimens, canonical docs, task Skill and migration ledger M65 (Tree retains M64).
 
-## Latest base-sync validation (2026-12-12)
-
-After syncing the current `bluent-v3` head (which includes Tree #477), the migration ledger retains Tree M64 and records DataPager as M65. The merged source tree passes the focused DataPager renderer suite **20/20**, full Release solution build **0 warnings / 0 errors**, and full Release solution tests **623/623**. Sass regeneration retained both `.bui-data-pager` and `.bui-tree` in the component stylesheet, and the minified bundle was regenerated from the merged source. The dedicated issue #476 browser 2×2 matrix has not yet executed on this synced PR head.
-
-## Observed local checks at the initial implementation checkpoint
+## Build and test validation (2026-12-12)
 
 | Check | Result | Notes |
 |---|---:|---|
-| Focused `DataPagerRenderSemanticsTests` | 20/20 passed | HtmlRenderer/API behavior tests, not a browser matrix. |
-| `Bluent.UI` Release build | 0 warnings / 0 errors | `--no-restore -warnaserror`. |
-| Demo.Pages Release build | 0 warnings / 0 errors | `--no-restore -warnaserror`. |
-| Embedded localization | Passed | English (`en-US`) and Persian (`fa-IR`) resolved from the actual embedded resource manager. |
-| Sass build | Passed | Tracked compiled CSS assets regenerated; upstream deprecation warnings were observed. |
-| `git diff --check` | Passed | Checked at the local branch checkpoint. |
+| Focused `DataPagerRenderSemanticsTests` | 20/20 passed | Renderer/API behavior tests. |
+| Full Release solution build | 0 warnings / 0 errors | `--no-restore -warnaserror`. |
+| Full Release solution tests | 623/623 passed | Includes the synced `bluent-v3` base. |
+| `Bluent.UI`, Demo.Pages and Demo.SSR targeted Release builds | Passed | 0 warnings / 0 errors each at the recorded checkpoint. |
+| Embedded localization | Passed | English (`en-US`) and Persian (`fa-IR`) resolved using the actual embedded resource manager. |
+| Sass / generated component CSS | Passed | The DataPager selectors are present in the minified bundle. |
+| Docs / Skill / Markdown-link / public inventory / Component Lab gates | Passed at the recorded checkpoint | 400 Markdown files checked; 66/66 issue mappings; shared Component Lab counts remain 18 pilots, 16 browser specimens, 0 accepted families. |
 
-## Additional live-browser evidence and remaining gates
+## Retained local real-browser evidence
 
-- **Manual Chrome / WebAssembly session:** the actual demo loaded through its `/Bluent/` base-path proxy. The controlled callback pager advanced from page 10 to 11 on click and 11 to 12 with Enter; the URL pager navigated to `?pageIndex=2`; RTL was observed with `dir=rtl`; and all visible pager landmarks stayed within the viewport at 320, 390, 768 and 1440 CSS pixels. This was a manual live-browser check; no automated retained screenshot/artifact is claimed.
-- **Production InteractiveServer host:** the newly added `/compatibility/data-pagers-server` route returned prerendered DataPager markup. The available browser session did not establish a live Blazor circuit or successful event dispatch, so this is only a prerender smoke check, not an InteractiveServer interaction pass.
-- The dedicated local headless/CDP probe was attempted but repeatedly stalled before its first DOM assertion due to the local isolated-browser harness; that experimental script and its failed run artifacts were removed. The failed harness is not counted as product evidence.
-- Full Release solution build and complete solution test suite are now passed: **0 warnings / 0 errors**, **623/623 tests**.
-- Embedded localization is verified by the real resource manager for English (`en-US`) and Persian (`fa-IR`) in the focused test suite (20/20).
-- A dedicated, repeatable DataPager acceptance runner now exists: `scripts/quality/probe_v3_datapager.mjs`, `run_v3_datapager.ps1` and `run_v3_datapager_server.ps1`. The #476-only GitHub Actions job adds an explicit Chrome/Edge × WebAssembly/InteractiveServer 2×2 matrix and stores JSON/screenshots as artifacts. It checks native hit-tested pointer activation, Enter, URL query/fragment preservation, real disabled buttons, RTL, 320/390/768/1440px bounds, dark theme, forced-colors/reduced-motion emulation, and Chromium accessibility navigation names. This new job has not run yet on a commit that includes the added workflow/probe, so no automated matrix pass is claimed.
-- **Design parity:** the Penpot primary board explicitly records the 1–100 `MaxPageButtons` bound. The earlier Figma fallback copy is historical and not the canonical source for this issue.
-- Browser forced-colors emulation and reduced-motion checks were not completed in a retained browser artifact. Browser emulation would not equal native Windows Contrast Themes; no spoken screen-reader/AT output or WCAG certification is claimed.
-- The final AI technical/design/accessibility review is documented below; it remains a delegated review, not independent human designer/maintainer approval.
+Chrome `159.0.8154.58` was used with the real Blazor hosts and Chromium DevTools Protocol. Each runtime has **23/23 checks passed**:
+
+| Runtime | Result | Retained files |
+|---|---:|---|
+| WebAssembly | 23/23 passed | `browser-local/chrome-webassembly-datapager.json` plus initial, 320px, dark and forced-colors PNGs. |
+| Production `InteractiveServer` | 23/23 passed | `browser-local/chrome-interactiveserver-datapager.json` plus initial, 320px, dark and forced-colors PNGs. |
+
+Both runs verified actual pointer hit-testing, Enter activation, parent-owned callback behavior, URL query navigation with duplicate unrelated query values and a fragment, native disabled buttons and native anchors, RTL layout, the single current-page marker and named navigation landmarks. Both passed at 320, 390, 768 and 1440 CSS-pixel widths without horizontal overflow. Dark-token changes and browser-emulated `forced-colors` / `prefers-reduced-motion` were checked; the Chromium accessibility tree exposed the named navigation landmarks. Each local JSON records `commit: "local"`; these artifacts are local corroboration and are **not represented as proof of a GitHub-hosted exact-SHA run**.
+
+Both local runtime JSON records report zero console errors, zero uncaught page exceptions and zero failed resources. The forced-colors screenshots are browser media emulation only, not a native Windows High Contrast session.
+
+## Hosted CI findings and remediation
+
+The previous Windows run [#49016427186](https://github.com/vrassouli/Bluent/actions/runs/49016427186) ran on the PR's synthetic merge commit `d27f1703e23857efb4f6049156da1f5f9c2a3732`:
+
+- DataPager Chrome/WebAssembly and Edge/WebAssembly cells passed.
+- Both DataPager production `InteractiveServer` cells hit the probe's 15-second event wait. The retained failure artifacts show the page had subsequently advanced to `Current page: 11 of 200`; there were no console errors, uncaught runtime exceptions or failed resources. The probe now allows 60 seconds for `InteractiveServer` interactions while retaining 15 seconds for WebAssembly.
+- The separate general Chrome/Edge × Server/WASM compatibility cells failed before browser execution because the workflow set `BLUENT_BROWSER_PATH` while `probe_v3_compatibility_runtime.mjs` requires `CHROME_PATH`. The general browser-selection step now writes both variables.
+
+The prior run is therefore **not** considered a green final matrix. The dedicated DataPager 2×2 and general compatibility 2×2 must both rerun successfully on the final pushed task-branch head. The component stylesheet generator also exposed an incremental-skip issue: an existing `bluent.ui.components.min.css` could remain stale despite source changes. Both DataPager runners now remove only that generated output before build/publish so BundlerMinifier regenerates it from the current source.
+
+## Design, accessibility and evidence limits
+
+- Penpot provides the editable anatomy/API, responsive/theme and accessibility/keyboard/lifecycle boards, and implementation parity was reviewed against those decisions.
+- Dark theme and forced-colors/reduced-motion media behavior are exercised with browser emulation. This is not native Windows Contrast Themes testing.
+- Chromium's accessibility tree was inspected. Spoken screen-reader output, native assistive-technology acceptance, WCAG certification and screenshot pixel-diff certification are not claimed.
+- The review is AI-performed; it is not an independent human maintainer approval or designer sign-off.
 
 ## Isolation and counting
 
-- Dedicated #476 implementation evidence is **not** a nineteenth Component Lab representative pilot. Shared #421 counters remain 18 representative specimens, 16 browser-backed samples, 0 accepted families.
-- No change to `Dev`, `main`, stable/2.x source, package, NuGet release or deployment.
-- Draft PR [#631](https://github.com/vrassouli/Bluent/pull/631) is open against `bluent-v3` from `v3/issue-476-datapager`. The reviewed implementation head is `1f1910ed39b023fd03af04b7df626bc7d54dd085`; CI is queued/in progress on that exact SHA. The actual GitHub Project status remains In progress, and the PR is not yet merge-ready.
-
+- Dedicated #476 evidence is **not** a nineteenth Component Lab representative pilot. Shared #421 counters remain 18 representative specimens, 16 browser-backed samples and 0 accepted families.
+- No `Dev`, `main`, stable/2.x source, package, NuGet release or deployment was changed.
+- PR [#631](https://github.com/vrassouli/Bluent/pull/631) remains Draft and issue #476 remains In progress until both hosted matrices and exact-head evidence are green and the PR is ready for acceptance. Do not mark Done until the accepted PR has actually merged into `bluent-v3`.
 
 ## Delegated AI review checkpoint
 
-**Scope reviewed:** current issue branch implementation and supporting artifacts before commit. This is an AI-performed review, not a human maintainer review, human designer sign-off, or formal accessibility certification.
-
 | Criterion | Review result | Evidence / limitation |
 |---|---|---|
-| Public API compatibility | Pass | The focused test reflects all 18 direct parameters; no added public pagination API. |
-| State ownership | Pass | Bound `PageChanged` path awaits parent callback without mutating the `Page` parameter; unbound local state is separately covered. |
-| URL behavior | Pass | Exact query key, unrelated duplicate query values and fragment preservation covered in renderer tests; native anchors and native disabled buttons checked. Manual Chrome confirms `pageIndex=2`. |
-| Large/invalid ranges | Pass | Positive count normalization, no markup at non-positive count, 1–100 cap, wide arithmetic, edge windows and `int.MaxValue` page count covered by focused renderer tests. |
-| Semantics and localization | Pass | Named native `nav`, caller naming overrides, single current-page marker, icon-only control labels; real embedded `en-US` and `fa-IR` resource resolution. |
-| Styling / responsive / RTL | Pass (manual Chrome) | Wrapping and RTL direction mirroring are implemented; actual Chrome nav bounds were checked at 320/390/768/1440 CSS px. Penpot Board 2 records the exact 1–100 input bound. |
-| Theme / contrast / motion / assistive tech | Pending browser matrix | Dedicated automation will capture dark-theme token changes, forced-colors/reduced-motion media emulation and Chromium AX landmark names. Native Windows Contrast Themes, spoken screen-reader output and WCAG certification are separate and not claimed. |
-| WebAssembly live interactions | Pass, manual | Chrome click, Enter, URL link and RTL/viewport checks observed. No retained automated browser image/JSON artifact. |
-| InteractiveServer live circuit | Pending dedicated Windows matrix | The production host and route build successfully and prerender; automated live circuit click/Enter/URL interaction is pending the new #476 matrix. |
-| Documentation / demo / Skill / migration | Pass | Canonical v3 reference, demo, task Skill, M64 migration row, design/API contract and issue-specific evidence are present. |
-| Repository quality | Pass | Docs/Skill/link/public-inventory/Component-Lab and `git diff --check` quality commands passed at the recorded checkpoint. Shared Component Lab pilot count remains 18 (not 19). |
-| Solution build/tests | Pass | Release solution build 0 warnings/errors; full suite 623/623. |
+| Public API compatibility | Pass | All 18 direct parameters preserved; focused tests and source inspection. |
+| State ownership | Pass | Parent-owned `PageChanged`, unbound local state and URL mode are covered. |
+| URL behavior | Pass | Exact query key, repeated unrelated values and fragment preservation; native anchors and disabled buttons. |
+| Large/invalid ranges | Pass | Empty page count behavior, 1–100 clamp, wide arithmetic, end-window behavior and `int.MaxValue` coverage. |
+| Semantics / localization | Pass | Named native `nav`, single current-page marker, localized icon names, actual `en-US` / `fa-IR` resource resolution. |
+| Styling / responsive / RTL | Pass locally | Chrome evidence at 320/390/768/1440; Penpot Board 2 records responsive and maximum-button behavior. |
+| Theme / motion / AX | Pass with emulation limits | Dark-token change, browser forced-colors/reduced-motion emulation and Chromium AX navigation tree. No native Windows or spoken AT claim. |
+| WebAssembly live interactions | Pass locally and hosted partial matrix | Local Chrome 23/23; hosted Chrome/Edge WebAssembly cells passed on the previous synthetic merge run. Final-head CI pending. |
+| Production InteractiveServer live circuit | Pass locally; hosted rerun pending | Local Chrome 23/23. Previous hosted cells timed out at the old 15-second test threshold although the captured page state subsequently advanced; fixed to 60 seconds. |
+| Generic compatibility matrix | Rerun pending | Corrected `CHROME_PATH`/`BLUENT_BROWSER_PATH` workflow environment mismatch. |
+| Docs / demo / Skill / migration | Pass at the recorded checkpoint | Canonical reference, live demo, task Skill, M65 migration entry, design contract and evidence. |
+| Repository quality | Pass at the recorded checkpoint | Docs/Skill/link/inventory/Component Lab checks and `git diff --check`; rerun after final edits. |
 
-**Findings and dispositions:** (1) The URL-mode boundary contract was explicitly verified against the shared Button implementation and protected by an added render test. (2) The task-specific maximum of 100 is implemented and documented in Penpot Board 2. (3) The dedicated DataPager browser workflow and its exact-head runtime evidence remain pending and are not inferred from successful prerender/build results. No other blocking source/API regression was found in this review checkpoint.
-
-**Acceptance state:** implementation and local code verification complete; draft PR #631 is open. Overall issue remains In progress pending successful exact-head CI, final Penpot-to-implementation parity review, and actual InteractiveServer browser matrix evidence. No protected/released branch is modified.
+**Acceptance state:** implementation and local verification are complete; hosted final-head verification remains outstanding. Issue #476 is not Done and PR #631 is not yet merge-ready. No protected or released branch was modified.

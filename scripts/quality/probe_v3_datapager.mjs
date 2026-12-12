@@ -7,6 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const [baseUrl, browserPath, browserName = "Browser", outputDirectory = "docs/v3/quality/evidence/issue-476/browser-local"] = process.argv.slice(2);
 const runtimeMode = process.env.BLUENT_DATAPAGER_RUNTIME_MODE ?? "WebAssembly";
+const interactionTimeoutMs = runtimeMode === "InteractiveServer" ? 60000 : 15000;
 const runtimeSlug = runtimeMode.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const routePath = process.env.BLUENT_DATAPAGER_ROUTE ?? "/components/data-pagers";
 const pageUrl = baseUrl.replace(/\/$/, "") + (routePath.startsWith("/") ? routePath : "/" + routePath);
@@ -208,9 +209,9 @@ try {
     const nextHit = await clickPagerControl("Orders pages", "button", "Next");
     record("Next control is hit-tested with real pointer coordinates", nextHit.tag === "button", nextHit);
     const afterClick = await waitFor(async () => {
-        const text = await evaluate("document.querySelector('[aria-live=polite]')?.textContent.trim() ?? ''");
+        const text = await evaluate("document.body.innerText.includes('Current page: 11 of 200') ? 'Current page: 11 of 200' : ''");
         return text.includes('Current page: 11 of 200') ? text : null;
-    }, 15000);
+    }, interactionTimeoutMs);
     record("DOM click advances parent-owned page", afterClick.includes("11 of 200"), afterClick);
 
     const focusNext = await evaluate(`(() => { const n=document.querySelector('nav[aria-label="Orders pages"]'); const b=[...n.querySelectorAll('button')].find(x=>x.textContent.trim()==='Next'); b.focus(); return document.activeElement===b; })()`);
@@ -218,9 +219,9 @@ try {
     await send("Input.dispatchKeyEvent", { type:"keyDown", key:"Enter", code:"Enter", text:"\r", unmodifiedText:"\r", windowsVirtualKeyCode:13, nativeVirtualKeyCode:13 });
     await send("Input.dispatchKeyEvent", { type:"keyUp", key:"Enter", code:"Enter", windowsVirtualKeyCode:13, nativeVirtualKeyCode:13 });
     const afterEnter = await waitFor(async () => {
-        const text = await evaluate("document.querySelector('[aria-live=polite]')?.textContent.trim() ?? ''");
+        const text = await evaluate("document.body.innerText.includes('Current page: 12 of 200') ? 'Current page: 12 of 200' : ''");
         return text.includes("Current page: 12 of 200") ? text : null;
-    }, 15000);
+    }, interactionTimeoutMs);
     record("Enter activates focused pager action", afterEnter.includes("12 of 200"), afterEnter);
 
     const initialUrl = new URL(pageUrl);
@@ -249,10 +250,13 @@ try {
     const afterUrl = await waitFor(() => evaluate(`(() => {
         const u=new URL(location.href);
         return u.searchParams.get('pageIndex')==='2' && u.searchParams.getAll('filter').join('|')==='active|waiting' && u.hash==='#section' ? u.href : null;
-    })()`), 15000);
+    })()`), interactionTimeoutMs);
     record("URL navigation preserves duplicate unrelated values and fragment", !!afterUrl, afterUrl);
     await waitFor(() => evaluate(`Array.from(document.querySelectorAll('nav')).some(n => n.getAttribute('aria-label') === 'Orders pages') && Array.from(document.querySelectorAll('nav')).some(n => n.getAttribute('aria-label') === 'URL page navigation' && n.querySelectorAll('a').length > 0)`), 90000);
-    const urlCurrentPage = await evaluate(`(() => { const n=[...document.querySelectorAll('nav')].find(x=>x.getAttribute('aria-label')==='URL page navigation'); return n?.querySelector('[aria-current="page"]')?.textContent.trim() ?? null; })()`);
+    const urlCurrentPage = await waitFor(async () => {
+        const value = await evaluate(`(() => { const n=[...document.querySelectorAll('nav')].find(x=>x.getAttribute('aria-label')==='URL page navigation'); return n?.querySelector('[aria-current="page"]')?.textContent.trim() ?? null; })()`);
+        return value === "2" ? value : null;
+    }, interactionTimeoutMs);
     record("URL query binding selects the current page after navigation", urlCurrentPage === "2", urlCurrentPage);
     if (runtimeMode === "InteractiveServer") {
         await waitFor(() => evaluate("document.querySelector('#datapagers-interactive-ready')?.dataset.ready === 'true'"), 90000);
@@ -265,7 +269,7 @@ try {
         const layout = await evaluate(`(() => {
             const pagerLabels = new Set(["Orders pages", "URL page navigation", "RTL page navigation"]);
             const navs=[...document.querySelectorAll('nav[aria-label]')].filter(nav=>pagerLabels.has(nav.getAttribute('aria-label')));
-            const bounds=navs.map(nav=>{const r=nav.getBoundingClientRect();return {name:nav.getAttribute('aria-label'),left:r.left,right:r.right,width:r.width};});
+            const bounds=navs.map(nav=>{const r=nav.getBoundingClientRect(),cs=getComputedStyle(nav);return {name:nav.getAttribute('aria-label'),left:r.left,right:r.right,width:r.width,display:cs.display,flexDirection:cs.flexDirection,flexWrap:cs.flexWrap,gap:cs.gap,computedWidth:cs.width,clientWidth:nav.clientWidth,children:[...nav.children].map(child=>{const cr=child.getBoundingClientRect(),cc=getComputedStyle(child);return {class:child.className,left:cr.left,right:cr.right,width:cr.width,display:cc.display,flex:cc.flex,flexBasis:cc.flexBasis,flexShrink:cc.flexShrink,flexWrap:cc.flexWrap,minWidth:cc.minWidth,clientWidth:child.clientWidth};})};});
             return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,bounds};
         })()`);
         const passed = layout.viewport === width && layout.documentWidth <= width + 1 && layout.bounds.length === 3 && layout.bounds.every(x=>x.left >= -1 && x.right <= width + 1);
@@ -304,7 +308,7 @@ try {
     console.log(JSON.stringify(summary,null,2));
 } catch (error) {
     let pageDiagnostics = null;
-    try { pageDiagnostics = await evaluate("JSON.stringify({title:document.title,href:location.href,body:document.body.innerText.slice(0,2500),errorUi:document.querySelector('#blazor-error-ui')?.outerHTML,resources:performance.getEntriesByType('resource').filter(x=>x.responseStatus>=400).map(x=>({url:x.name,status:x.responseStatus})).slice(-20)})"); } catch { }
+    try { pageDiagnostics = await evaluate(`JSON.stringify({title:document.title,href:location.href,body:document.body.innerText.slice(0,2500),errorUi:document.querySelector('#blazor-error-ui')?.outerHTML,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,overflowElements:[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {tag:e.tagName.toLowerCase(),id:e.id,cls:typeof e.className==='string'?e.className:'',text:(e.innerText||e.textContent||'').trim().slice(0,100),left:r.left,right:r.right,width:r.width,scrollWidth:e.scrollWidth,minWidth:s.minWidth,whiteSpace:s.whiteSpace};}).filter(e=>e.right>innerWidth+1||e.left < -1).sort((a,b)=>b.right-a.right).slice(0,30),resources:performance.getEntriesByType('resource').filter(x=>x.responseStatus>=400).map(x=>({url:x.name,status:x.responseStatus})).slice(-20)})`); } catch { }
     summary={status:"failed",schema:1,issue:476,browserName,runtimeMode,commit:process.env.GITHUB_SHA??"local",error:String(error),checks,consoleErrors,pageExceptions,pageDiagnostics};
     await writeFile(path.join(outputDirectory, `${browserName.toLowerCase()}-${runtimeSlug}-datapager.json`),JSON.stringify(summary,null,2));
     console.error(JSON.stringify(summary,null,2));

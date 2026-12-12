@@ -56,3 +56,12 @@ Run the full Release solution build and tests, then local Chrome/Edge × WebAsse
 ## Acceptance rule
 
 The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) and library/demo builds are useful local evidence only. The task is not accepted until the full solution suite/build, real four-cell browser/runtime matrix, exact-head hosted CI, Penpot-to-code parity review, public API/docs/Skill/migration checks, AI technical/accessibility acceptance and an open PR with evidence are complete. Never count #476 as a 19th shared #421 representative pilot; keep `taskEvidence` separate from the shared 18-pilot/16-browser-specimen counters.
+
+
+## Browser evidence and CI remediation (2026-12-12)
+
+- Retained local Chrome `159.0.8154.58` CDP evidence: `docs/v3/quality/evidence/issue-476/browser-local/chrome-webassembly-datapager.json` and `chrome-interactiveserver-datapager.json`, each **23/23**. The paired PNGs retain initial, 320px, dark-token and browser forced-colors-emulation views. Both local modes recorded zero console errors, uncaught runtime exceptions and failed resources; 320/390/768/1440 CSS-pixel widths passed without overflow. Local artifacts intentionally record `commit: "local"`, not a hosted SHA.
+- Windows run #49016427186: Chrome and Edge WebAssembly passed. Both production InteractiveServer browser probes exceeded the old 15-second callback wait, but their failure diagnostics captured `Current page: 11 of 200` and no JS/runtime/resource errors. The DataPager probe now applies a 60-second wait for InteractiveServer event/query transitions and retains 15 seconds for WebAssembly. Rerun the exact-head 2×2 matrix before calling it green.
+- The generic compatibility matrix in the same workflow exposed that `probe_v3_compatibility_runtime.mjs` consumes `CHROME_PATH` while the workflow only set `BLUENT_BROWSER_PATH`; the general browser-selection step now sets both. The general compatibility 2×2 must also be green on the pushed head.
+- BundlerMinifier can skip an existing generated `bluent.ui.components.min.css` even when source CSS changed. Both task runners remove that generated output before build/publish; do not remove this freshness guard.
+- Browser forced-colors/reduced-motion media emulation and Chromium AX-tree names are not native Windows Contrast Themes or spoken screen-reader acceptance. Do not claim WCAG certification or a human designer approval.
