@@ -1,8 +1,11 @@
-﻿@inherits Overflow
+@inherits Overflow
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    @{
-        base.BuildRenderTree(__builder);
-    }
+<div @attributes=AdditionalAttributes
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@Style"
+     role="toolbar"
+     aria-orientation="@Orientation.ToString().ToLowerInvariant()">
+    @{ base.BuildRenderTree(__builder); }
 </div>

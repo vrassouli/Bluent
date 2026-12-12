@@ -8,6 +8,7 @@ import { OtpField } from './OtpField/OtpField';
 import { NavListKeyboard } from './NavList/NavListKeyboard';
 import { Overflow } from './Overflow/Overflow';
 import { TabListKeyboard } from './TabList/TabListKeyboard';
+import { ToolbarKeyboard } from './Toolbar/ToolbarKeyboard';
 import { Popover } from './Popover/Popover';
 import { ScrollSync } from './ScrollSync/ScrollSync';
 import { Theme } from './Theme/Theme';
@@ -15,5 +16,5 @@ import { Theme } from './Theme/Theme';
 // Import initialization (was side-effect); export explicitly
 import { initializeBluentUI } from './autoInit';
 
-export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, NavListKeyboard, Popover, ScrollSync, TabListKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard };
+export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, NavListKeyboard, Popover, ScrollSync, TabListKeyboard, ToolbarKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard };
 export { getTextSelection, setTextSelection, trackTextSelection, stopTrackingTextSelection } from './TextField/TextField';

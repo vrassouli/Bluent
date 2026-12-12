@@ -1,47 +1,47 @@
-﻿.toolbar-divider {
+.toolbar-divider {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase200);
+    font-weight: var(--fontWeightRegular);
+    line-height: var(--lineHeightBase200);
+    color: var(--colorNeutralForeground2);
+
     &.horizontal {
-        max-width: 1px;
-        min-height: 20px;
-        padding: 0 12px;
-        flex-grow: 1;
-        box-sizing: border-box;
+        max-inline-size: 1px;
+        min-block-size: 20px;
+        padding-block: 0;
+        padding-inline: 12px;
         flex-direction: column;
-        text-align: center;
-        font-size: var(--fontSizeBase200);
-        font-weight: var(--fontWeightRegular);
-        font-family: var(--fontFamilyBase);
-        color: var(--colorNeutralForeground2);
-        line-height: var(--lineHeightBase200);
-        align-items: center;
-        display: flex;
 
-        &:before {
-            min-height: 8px;
-            border-right-width: var(--strokeWidthThin);
-            border-color: var(--colorNeutralStroke2);
+        &::before,
+        &::after {
             content: "";
-            margin-right: 0px;
-            margin-bottom: 0px;
-            flex-grow: 1;
             display: flex;
-            border-right-style: solid;
-            box-sizing: border-box;
-        }
-
-        &:after {
-            min-height: 8px;
-            border-right-width: var(--strokeWidthThin);
-            border-right-style: solid;
-            border-color: var(--colorNeutralStroke2);
-            content: "";
-            margin-top: 0px;
-            margin-left: 0px;
             flex-grow: 1;
-            display: flex;
+            min-block-size: 8px;
             box-sizing: border-box;
+            border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
         }
     }
 
     &.vertical {
+        max-block-size: 1px;
+        min-inline-size: 20px;
+        padding-block: 12px;
+        padding-inline: 0;
+        flex-direction: row;
+
+        &::before,
+        &::after {
+            content: "";
+            display: flex;
+            flex-grow: 1;
+            min-inline-size: 8px;
+            box-sizing: border-box;
+            border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+        }
     }
 }

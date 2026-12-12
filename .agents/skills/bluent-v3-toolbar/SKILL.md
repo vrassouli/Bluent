@@ -1,0 +1,36 @@
+# Bluent v3 Toolbar — Issue #473 task Skill
+
+> In progress · unreleased · task branch only. Branch v3/issue-473-toolbar targets bluent-v3. Existing 2.x docs/Skill remain authoritative for released packages.
+
+## Sources
+- Issue: https://github.com/vrassouli/Bluent/issues/473
+- Canonical reference: ../../../docs/v3/components/toolbar.md
+- Design/API: ../../../docs/v3/design/TOOLBAR-DESIGN-AND-API-CONTRACT.md
+- API inventory: ../../../docs/v3/design/TOOLBAR-API-ASSET-INVENTORY.md
+- Migration M61: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md
+- Evidence: ../../../docs/v3/quality/evidence/issue-473/README.md
+- Figma file Bluent v3 Design System, page 0:1; boards 449:260, 449:301, 449:378. DRAFT only.
+- Source: src/Bluent.UI/Components/ToolbarComponent/, src/Bluent.UI/Components/OverflowComponent/, src/Bluent.UI.Scripts/src/Toolbar/, src/Bluent.UI/Interops/ToolbarKeyboardInterop.cs.
+- Demo: /components/toolbars.
+- Tests: ToolbarRenderSemanticsTests.cs.
+
+## Guardrails
+- Only PR to bluent-v3. Never merge/cherry-pick to Dev/main/stable/2.x.
+- #473 is a one-issue exception recorded in #473/#552; do not resume adjacent queue work.
+- Preserve Toolbar, ToolbarButton, ToolbarDivider and inherited Overflow public API.
+- Toolbar owns role/orientation and scoped roving focus. One Tab stop, horizontal L/R (reversed RTL), vertical U/D, Home/End, wrap; native Enter/Space and Tab exit.
+- Skip hidden, inert, disabled and overflowing items. Keep keyboard handling out of Popover/MenuList content.
+- Overflow owns measurement/observers; Popover owns dismissal/position/focus restore; MenuList owns menu navigation. Do not duplicate those owners.
+- MenuLabel remains overflow menu title and supplies icon-only primary aria-label only when caller has no explicit ARIA name.
+- ToolbarDivider is a semantic separator in primary row and MenuDivider in the overflow menu.
+- No new global theme tokens, public APIs, font/icon assets, packages or service registration.
+- Done requires exact-head CI and accepted merge into bluent-v3. Never publish stable NuGet.
+
+## Browser verification
+
+- Runner: scripts/quality/run_v3_toolbar.ps1 with Mode WebAssembly or Server.
+- Probe: scripts/quality/probe_v3_toolbar.mjs.
+- Set CHROME_PATH for Chrome or Edge. Server mode performs a Production publish before starting the host.
+- Final matrix: Chrome/Edge × WebAssembly/production InteractiveServer passed 94/94 assertions (23/23 per WASM cell, 24/24 per production Server cell). Four JSON reports are in docs/v3/quality/evidence/issue-473/.
+- The Toolbar remains keyboard-operable when nested inside an ancestor Popover: exclude only popup surfaces contained by this Toolbar, not an ancestor surface. Observe its ancestor visibility chain to restore exactly one roving Tab stop when the detached surface opens. Preserve the generic Popover natural DOM Tab order; it does not trap/reorder focus. Re-home focus to the next visible source-order command if the previous command becomes disabled or hidden. The Overflow MenuList keyboard sequence is calculated from visible navigable direct menu items, not every menu item retained in the portal DOM.
+- Always confirm each runner's QA-owned browser cleanup reports zero remaining Chromium processes.

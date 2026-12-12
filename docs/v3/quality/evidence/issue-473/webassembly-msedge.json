@@ -1,0 +1,270 @@
+{
+  "issue": 473,
+  "browser": "Edge",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:52064/components/toolbars",
+  "passed": 23,
+  "total": 23,
+  "checks": [
+    {
+      "name": "three accessible Toolbars expose horizontal, vertical and RTL orientations",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Document actions",
+          "orientation": "horizontal",
+          "direction": "ltr",
+          "controls": 14
+        },
+        {
+          "name": "Document tools",
+          "orientation": "vertical",
+          "direction": "ltr",
+          "controls": 8
+        },
+        {
+          "name": "اقدام‌های سند",
+          "orientation": "horizontal",
+          "direction": "rtl",
+          "controls": 5
+        }
+      ]
+    },
+    {
+      "name": "Toolbar can be rendered inside a parent Popover surface",
+      "pass": true,
+      "detail": {
+        "trigger": "<button type=\"button\" id=\"f1248905a\" class=\"bui-button \" aria-expanded=\"false\" aria-controls=\"f1248905a_surface\"><div class=\"text \" dir=\"auto\"><div>Open selection tools</div></div></button>",
+        "buttons": [
+          "Bold",
+          "Italic"
+        ]
+      }
+    },
+    {
+      "name": "opening an ancestor Popover restores exactly one Toolbar Tab stop",
+      "pass": true,
+      "detail": {
+        "buttons": 2,
+        "zero": 1,
+        "first": 0
+      }
+    },
+    {
+      "name": "ancestor Popover preserves native Tab order and the Toolbar keeps one roving entry point",
+      "pass": true,
+      "detail": {
+        "activeWithin": false,
+        "activeLabel": "Open selection tools",
+        "firstTabIndex": 0,
+        "zero": 1
+      }
+    },
+    {
+      "name": "Toolbar arrow navigation remains active inside an ancestor Popover",
+      "pass": true,
+      "detail": {
+        "nestedStart": {
+          "focused": true,
+          "count": 2
+        },
+        "nestedMove": {
+          "index": 1,
+          "zero": 1
+        }
+      }
+    },
+    {
+      "name": "icon-only primary actions use MenuLabel fallback as accessible names",
+      "pass": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "one roving Tab stop is assigned to an enabled visible command",
+      "pass": true,
+      "detail": {
+        "count": 11,
+        "focused": true,
+        "tabs": [
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "label": "Backward"
+      }
+    },
+    {
+      "name": "horizontal ArrowRight moves focus to the next visible command",
+      "pass": true,
+      "detail": {
+        "index": 1,
+        "zero": 1
+      }
+    },
+    {
+      "name": "End focuses the final enabled visible horizontal action",
+      "pass": true,
+      "detail": {
+        "last": 10,
+        "active": 10
+      }
+    },
+    {
+      "name": "Home focuses the first enabled visible horizontal action",
+      "pass": true,
+      "detail": {
+        "active": 0,
+        "first": 0
+      }
+    },
+    {
+      "name": "vertical ArrowDown moves to the next enabled command",
+      "pass": true,
+      "detail": {
+        "active": 1,
+        "zero": 1
+      }
+    },
+    {
+      "name": "RTL ArrowLeft moves to the next visual command",
+      "pass": true,
+      "detail": {
+        "rtlStart": {
+          "focused": true,
+          "direction": "rtl"
+        },
+        "rtl": {
+          "active": 1,
+          "zero": 1
+        }
+      }
+    },
+    {
+      "name": "focus repairs to the next command when the previously focused action becomes disabled",
+      "pass": true,
+      "detail": {
+        "label": "Save All",
+        "zero": 1
+      }
+    },
+    {
+      "name": "primary ToolbarButton invokes its real Blazor callback",
+      "pass": true,
+      "detail": "<button type=\"button\" id=\"f6283ffd3\" class=\"bui-toolbar-button primary\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f586876ca\" class=\"bui-icon icon-ic_fluent_folder_open_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f5e30bfa7\" class=\"bui-icon icon-ic_fluent_folder_open_20_regular icon\"></i><div class=\"text \" dir=\"auto\"><div>Open</div></div></button>"
+    },
+    {
+      "name": "ToolbarButton ToggledChanged updates parent state and aria-pressed",
+      "pass": true,
+      "detail": {
+        "toggleBefore": {
+          "found": true,
+          "pressed": "false"
+        },
+        "toggleAfter": {
+          "pressed": "true"
+        }
+      }
+    },
+    {
+      "name": "keyboard Enter opens the actual Dropdown Popover/MenuList",
+      "pass": true
+    },
+    {
+      "name": "Dropdown MenuList retains ArrowDown; Toolbar does not steal focus",
+      "pass": true,
+      "detail": {
+        "menuFocus": {
+          "surface": true,
+          "items": 3,
+          "focus": true
+        },
+        "menuAfter": {
+          "inside": true,
+          "role": "menuitem",
+          "inToolbar": false
+        }
+      }
+    },
+    {
+      "name": "narrow width triggers real Overflow reclassification and More commands button",
+      "pass": true,
+      "detail": {
+        "learn": {
+          "found": true,
+          "focused": true
+        },
+        "overflow": {
+          "count": 15,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "focus is repaired to a visible Toolbar control after its action overflows",
+      "pass": true,
+      "detail": {
+        "focus": "More commands"
+      }
+    },
+    {
+      "name": "More commands exposes actual overflow menu items",
+      "pass": true,
+      "detail": {
+        "role": "menu",
+        "items": [
+          "Backward",
+          "Forward",
+          "Open",
+          "Save",
+          "Save All",
+          "Undo",
+          "Redo",
+          "Format",
+          "Cut",
+          "Copy",
+          "Paste",
+          "Quick Actions",
+          "Learn"
+        ]
+      }
+    },
+    {
+      "name": "More commands transfers focus to its first menu item",
+      "pass": true,
+      "detail": {
+        "inside": true,
+        "index": 0,
+        "count": 11,
+        "label": "Open"
+      }
+    },
+    {
+      "name": "Overflow MenuList owns ArrowDown traversal among visible menu items",
+      "pass": true,
+      "detail": {
+        "inside": true,
+        "index": 1,
+        "label": "Save"
+      }
+    },
+    {
+      "name": "no unhandled JS exceptions, application HTTP failures or network errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "runtimeSignals": []
+}

@@ -1,0 +1,87 @@
+# Toolbar #473 — implementation and evidence log
+
+> In progress · unreleased · task branch v3/issue-473-toolbar → bluent-v3.
+
+## Design provenance
+
+Owned Figma file: [Bluent v3 Design System](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc), page 00 · Foundation research (#417) (0:1). Editable boards: anatomy/API 449:260; states/responsive 449:301; keyboard/accessibility 449:378. Saved version 2431966794608916811. All boards remain DRAFT; no independent designer sign-off or pixel-diff acceptance is claimed. Penpot was not connected to the correct Bluent v3 file, so the authorized Figma fallback was used. The Microsoft Fluent 2 Community file remains read-only and was not edited.
+
+## Implemented boundary
+
+- Preserve public Toolbar, ToolbarButton, ToolbarDivider, ToolbarButtonAppearance and inherited abstract Overflow API surface.
+- Add Toolbar host semantics (role=toolbar, aria-orientation) and root-scoped roving focus: one Tab stop, axis-based arrow keys, Home/End, wrap, RTL visual order and focus repair after responsive overflow.
+- Existing owners remain intact: Button/MenuItem, Popover, MenuList, and Overflow. Toolbar does not add a competing menu keyboard/focus engine or second overflow measurement observer.
+- Icon-only primary actions use MenuLabel as aria-label fallback only when no explicit consumer accessible name exists.
+- ToolbarDivider uses semantic separator role and orientation matching the visual axis; Overflow menu output remains MenuDivider.
+
+## Focused renderer and build checkpoint
+
+| Check | Result |
+|---|---:|
+| Toolbar HtmlRenderer/source contract tests | 6/6 passed |
+| Bluent.UI Release build | 0 warnings / 0 errors |
+| Demo.Pages Release build | 0 warnings / 0 errors |
+| WebAssembly demo host Release build | 0 warnings / 0 errors |
+| SSR demo host Release build | 0 warnings / 0 errors |
+| TypeScript ESM/global bundle build | passed |
+| Sass build | passed; existing Bootstrap Sass deprecation warnings only |
+| Docs contract / Skill contract / Markdown links | passed |
+| git diff --check | passed |
+
+Latest full Release validation also passed: Bluent.sln build 0 warnings / 0 errors; 574/574 tests; v3 docs contract 0 findings; Skills contract 0 errors; 382 Markdown files checked; compiled public inventory passes; Popover bundle 34/34 and foundation compatibility 8/8.
+
+## Real-browser runtime matrix
+
+Runner: scripts/quality/run_v3_toolbar.ps1; CDP probe: scripts/quality/probe_v3_toolbar.mjs. Each run used a fresh GUID-scoped browser profile. Cleanup verified zero remaining QA-owned Chromium processes in each cell.
+
+| Browser | Runtime | Assertions | Result report |
+|---|---|---:|---|
+| Chrome | WebAssembly | 23/23 | webassembly-chrome.json |
+| Chrome | Production-published InteractiveServer | 24/24 | server-chrome.json |
+| Edge | WebAssembly | 23/23 | webassembly-msedge.json |
+| Edge | Production-published InteractiveServer | 24/24 | server-msedge.json |
+| Total | 4 cells | 94/94 | Four JSON reports in this folder |
+
+Every cell also verifies composability: a Toolbar inside an ancestor Popover keeps its own arrow-key navigation, and when the focused command becomes disabled, focus moves to the next visible command. Every cell verifies the accessible horizontal, vertical and RTL Toolbar hosts; icon-only MenuLabel names; single roving Tab stop; horizontal/vertical/RTL key movement; Home/End; actual Blazor click callback and toggle state; opening a real Dropdown; MenuList keyboard ownership; actual measured responsive Overflow; focus repair when a previously focused command is moved into Overflow; More commands menu item handoff and ArrowDown traversal among visible menu items; and absence of unhandled JS exceptions, application HTTP errors or network failures.
+
+Both production-published InteractiveServer cells observed the /_blazor SignalR WebSocket handshake with HTTP 101. No browser runtime cell produced an unexpected JS exception, application HTTP failure or network error.
+
+The nested Popover probe verifies that opening a previously closed detached surface restores exactly one Toolbar roving Tab stop. The generic Popover retains its natural DOM Tab order and does not trap or reorder focus. Toolbar keyboard navigation remains active after focus enters its own commands. The menu probe explicitly filters the visible/focusable direct menu-item sequence. The Overflow surface retains non-overflowed items in its DOM but hides them; those hidden entries are not part of the keyboard traversal sequence. This is expected shared MenuList/Overflow behavior, not a Toolbar-specific exception.
+
+## Native accessibility evidence boundary
+
+Not claimed by this matrix: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, independent human visual design approval, pixel-diff certification or blanket WCAG certification. Chromium accessibility-tree inspection or browser-emulated forced-colors does not substitute for native OS and spoken assistive-technology testing. The design boards remain DRAFT.
+
+## Reproducible validation
+
+Run from the repository root:
+
+~~~powershell
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ToolbarRenderSemanticsTests
+dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+npm run build --prefix src/Bluent.UI.Scripts
+npm run build:scss --prefix src/Bluent.UI
+
+$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode Server
+
+$env:CHROME_PATH = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode WebAssembly
+pwsh -NoProfile -File scripts/quality/run_v3_toolbar.ps1 -Mode Server
+
+dotnet test Bluent.sln --configuration Release --no-restore
+dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
+python scripts/quality/check_v3_docs_contract.py
+python scripts/quality/check_v3_skill_contract.py
+python scripts/quality/check_markdown_links.py
+python scripts/quality/audit_v3_public_inventory.py --check
+git diff --check
+~~~
+
+## Remaining integration gates
+
+Full solution tests/build, docs/API inventory gates and the four-cell runtime matrix are complete. Remaining gates are exact-head hosted CI, a reviewable PR and final technical/design parity review. The Figma boards remain DRAFT; native Windows Contrast Themes, spoken assistive-technology output and pixel-diff acceptance are not claimed. The task must not move to Done before accepted merge into bluent-v3. No stable Dev/main/2.x code, NuGet package, release or deployment is changed.

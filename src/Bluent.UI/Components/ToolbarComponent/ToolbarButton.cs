@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Bluent.UI.Components;
@@ -36,11 +36,31 @@ public class ToolbarButton : OverflowItemComponentBase
         builder.AddAttribute(12, nameof(Button.Style), Style);
         builder.AddAttribute(13, nameof(Button.Toggled), Toggled);
         builder.AddAttribute(14, nameof(Button.ToggledChanged), ToggledChanged);
-        builder.AddMultipleAttributes(15, AdditionalAttributes);
+        builder.AddMultipleAttributes(15, GetPrimaryAdditionalAttributes());
 
         builder.CloseComponent();
     }
 
+    private IEnumerable<KeyValuePair<string, object>>? GetPrimaryAdditionalAttributes()
+    {
+        if (!string.IsNullOrWhiteSpace(Text) ||
+            string.IsNullOrWhiteSpace(MenuLabel) ||
+            AdditionalAttributes?.Keys.Any(key =>
+                string.Equals(key, "aria-label", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(key, "aria-labelledby", StringComparison.OrdinalIgnoreCase)) == true)
+        {
+            return AdditionalAttributes;
+        }
+
+        var attributes = AdditionalAttributes?.ToDictionary(
+            attribute => attribute.Key,
+            attribute => attribute.Value,
+            StringComparer.OrdinalIgnoreCase)
+            ?? new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+
+        attributes["aria-label"] = MenuLabel;
+        return attributes;
+    }
     protected override void RenderOverflowMenuItem(RenderTreeBuilder builder)
     {
         builder.OpenComponent<MenuItem>(0);

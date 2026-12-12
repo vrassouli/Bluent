@@ -87,3 +87,5 @@ The [Popover v3 implementation record](components/popover.md), [design/API contr
 - Overflow remains an abstract composition base; consumer examples use Toolbar / ToolbarButton and TabList / Tab, not a direct Overflow element.
 - See the [canonical v3 composition record](components/overflow.md), [design/API contract](design/OVERFLOW-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/OVERFLOW-API-ASSET-INVENTORY.md), and M60 migration entry.
 - Internal JS observer ownership and disposal are the scoped implementation change; validation is tracked in the [Issue #472 evidence log](quality/evidence/issue-472/README.md).
+
+- **Toolbar (#473, in progress; unreleased):** canonical v3 reference components/toolbar.md; design/API contract design/TOOLBAR-DESIGN-AND-API-CONTRACT.md; public inventory design/TOOLBAR-API-ASSET-INVENTORY.md; migration M61; evidence quality/evidence/issue-473/README.md; task Skill ../../.agents/skills/bluent-v3-toolbar/SKILL.md. Figma fallback boards remain DRAFT. No native OS or spoken AT acceptance is inferred from renderer/browser-emulation evidence.

@@ -2,64 +2,130 @@
 @namespace Bluent.UI.Demo.Pages.Components
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <h1>Toolbars</h1>
+        <p>
+            Toolbars group related commands into a compact action surface. Tab enters the toolbar at one
+            command; use the arrow keys to move between visible commands, and use Home / End to reach
+            the first / last command. Tab and Shift+Tab leave the toolbar normally.
+        </p>
 
-        <h3>Default</h3>
+        <h3>Horizontal · responsive overflow and command states</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Label Text="Toolbar width (px):" Class="me-4" />
-            <NumericField @bind-Value="_horizontalToolbarWidth" />
-            <Checkbox @bind-Value="_disabledItems" Label="Disabled Items"/>
-            <Toolbar Class="my-4 shadow-2" Style="@HorizontalToolbarWidth">
-                <ToolbarButton MenuLabel="Backward" Icon="@FluentIcons.ArrowCircleLeft" OnClick="@(()=>{SetMessage("Backward"); })">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div>
+                    <Label Text="Toolbar width (px):" Class="me-2" />
+                    <NumericField @bind-Value="_horizontalToolbarWidth" />
+                </div>
+                <Checkbox @bind-Value="_disabledItems" Label="Disable Undo and Redo" />
+            </div>
+
+            <Toolbar aria-label="Document actions"
+                     Class="my-4 shadow-2"
+                     Style="@HorizontalToolbarWidth">
+                <ToolbarButton MenuLabel="Backward"
+                               Icon="@FluentIcons.ArrowCircleLeft"
+                               ShowDropdownIndicator="true"
+                               DropdownPlacement="Placement.Bottom">
                     <Dropdown>
                         <MenuList>
-                            <MenuItem Title="Document 1" OnClick="@(()=>{SetMessage("Document 1"); })" />
-                            <MenuItem Title="Document 2" OnClick="@(()=>{SetMessage("Document 2"); })" />
-                            <MenuItem Title="Document 3" OnClick="@(()=>{SetMessage("Document 3"); })" />
+                            <MenuItem Title="Document 1" OnClick="@(() => SetMessage("Document 1"))" />
+                            <MenuItem Title="Document 2" OnClick="@(() => SetMessage("Document 2"))" />
+                            <MenuItem Title="Document 3" OnClick="@(() => SetMessage("Document 3"))" />
                         </MenuList>
                     </Dropdown>
                 </ToolbarButton>
-                <ToolbarButton MenuLabel="Forward" Icon="@FluentIcons.ArrowCircleRight">
+                <ToolbarButton MenuLabel="Forward"
+                               Icon="@FluentIcons.ArrowCircleRight"
+                               ShowDropdownIndicator="true">
                     <Dropdown>
                         <MenuList>
-                            <MenuItem Title="Document 5" OnClick="@(()=>{SetMessage("Document 5"); })" />
-                            <MenuItem Title="Document 6" OnClick="@(()=>{SetMessage("Document 6"); })" />
-                            <MenuItem Title="Document 7" OnClick="@(()=>{SetMessage("Document 7"); })" />
+                            <MenuItem Title="Document 5" OnClick="@(() => SetMessage("Document 5"))" />
+                            <MenuItem Title="Document 6" OnClick="@(() => SetMessage("Document 6"))" />
+                            <MenuItem Title="Document 7" OnClick="@(() => SetMessage("Document 7"))" />
                         </MenuList>
                     </Dropdown>
                 </ToolbarButton>
                 <ToolbarDivider />
-                <ToolbarButton Text="Open" Icon="@FluentIcons.FolderOpen" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(()=>{SetMessage("Open"); })" />
-                <ToolbarButton Text="Save" Icon="@FluentIcons.Save" OnClick="@(()=>{SetMessage("Save"); })" />
-                <ToolbarButton Text="Save All" Icon="@FluentIcons.SaveMultiple" OnClick="@(()=>{SetMessage("Save All"); })" />
+                <ToolbarButton Text="Open"
+                               Icon="@FluentIcons.FolderOpen"
+                               Appearance="ToolbarButtonAppearance.Primary"
+                               OnClick="@(() => SetMessage("Open"))" />
+                <ToolbarButton Text="Save"
+                               Icon="@FluentIcons.Save"
+                               OnClick="@(() => SetMessage("Save"))" />
+                <ToolbarButton Text="Save All"
+                               Icon="@FluentIcons.SaveMultiple"
+                               OnClick="@(() => SetMessage("Save All"))" />
                 <ToolbarDivider />
-                <ToolbarButton Text="Undo" Icon="@FluentIcons.ArrowUndo" disabled="@_disabledItems" OnClick="@(()=>{SetMessage("Undo"); })" />
-                <ToolbarButton Text="Redo" Icon="@FluentIcons.ArrowRedo" disabled="@_disabledItems" OnClick="@(()=>{SetMessage("Redo"); })" />
+                <ToolbarButton Text="Undo"
+                               Icon="@FluentIcons.ArrowUndo"
+                               disabled="@_disabledItems"
+                               OnClick="@(() => SetMessage("Undo"))" />
+                <ToolbarButton Text="Redo"
+                               Icon="@FluentIcons.ArrowRedo"
+                               disabled="@_disabledItems"
+                               OnClick="@(() => SetMessage("Redo"))" />
+                <ToolbarButton Text="Format"
+                               Icon="@FluentIcons.TextBold"
+                               Toggled="@_formatActive"
+                               ToggledChanged="OnFormatChanged" />
                 <ToolbarDivider />
-                <ToolbarButton MenuLabel="Cut" Icon="@FluentIcons.Cut" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(()=>{SetMessage("Cut"); })" Tooltip="Cut" />
-                <ToolbarButton MenuLabel="Copy" Icon="@FluentIcons.Copy" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(()=>{SetMessage("Copy"); })" Tooltip="Copy" />
-                <ToolbarButton MenuLabel="Paste" Icon="@FluentIcons.ClipboardPaste" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(()=>{SetMessage("Paste"); })" Tooltip="Paste" />
+                <ToolbarButton MenuLabel="Cut"
+                               Icon="@FluentIcons.Cut"
+                               Appearance="ToolbarButtonAppearance.Subtle"
+                               Tooltip="Cut"
+                               OnClick="@(() => SetMessage("Cut"))" />
+                <ToolbarButton MenuLabel="Copy"
+                               Icon="@FluentIcons.Copy"
+                               Appearance="ToolbarButtonAppearance.Subtle"
+                               Tooltip="Copy"
+                               OnClick="@(() => SetMessage("Copy"))" />
+                <ToolbarButton MenuLabel="Paste"
+                               Icon="@FluentIcons.ClipboardPaste"
+                               Appearance="ToolbarButtonAppearance.Subtle"
+                               Tooltip="Paste"
+                               OnClick="@(() => SetMessage("Paste"))" />
                 <ToolbarDivider />
-                <ToolbarButton Text="Quick Actions" OnClick="@(()=>{SetMessage("Quick Actions"); })" />
+                <ToolbarButton Text="Quick Actions"
+                               OnClick="@(() => SetMessage("Quick Actions"))" />
                 <ToolbarDivider />
-                <ToolbarButton Text="Learn" Icon="@FluentIcons.HatGraduation" Href="https://learn.microsoft.com/en-us/" target="_blank" />
+                <ToolbarButton Text="Learn"
+                               Icon="@FluentIcons.HatGraduation"
+                               Href="https://learn.microsoft.com/en-us/"
+                               target="_blank"
+                               rel="noopener noreferrer" />
             </Toolbar>
 
-            <div>
-                @_message
-            </div>
+            <p role="status" aria-live="polite">
+                @(_message ?? "Choose a command to see its action result.")
+            </p>
+            <p class="text-muted">
+                Try reducing the width to move trailing commands into the More commands menu.
+                Icon-only actions use MenuLabel as their accessible name unless an explicit
+                aria-label or aria-labelledby is supplied.
+            </p>
         </section>
 
         <h3>Vertical</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <Label Text="Toolbar height (px):" Class="me-4" />
+            <Label Text="Toolbar height (px):" Class="me-2" />
             <NumericField @bind-Value="_verticalToolbarHeight" />
 
-            <Toolbar Orientation="Orientation.Vertical" Class="my-4 shadow-2" Style="@VerticalToolbarHeight">
-                <ToolbarButton Text="Open" Icon="@FluentIcons.FolderOpen" Appearance="ToolbarButtonAppearance.Primary" />
-                <ToolbarButton Text="Save" Icon="@FluentIcons.Save" />
-                <ToolbarButton Text="Save All" Icon="@FluentIcons.SaveMultiple" />
+            <Toolbar aria-label="Document tools"
+                     Orientation="Orientation.Vertical"
+                     Class="my-4 shadow-2"
+                     Style="@VerticalToolbarHeight">
+                <ToolbarButton Text="Open"
+                               Icon="@FluentIcons.FolderOpen"
+                               Appearance="ToolbarButtonAppearance.Primary"
+                               OnClick="@(() => SetMessage("Open from vertical toolbar"))" />
+                <ToolbarButton Text="Save"
+                               Icon="@FluentIcons.Save"
+                               OnClick="@(() => SetMessage("Save from vertical toolbar"))" />
+                <ToolbarButton Text="Save All"
+                               Icon="@FluentIcons.SaveMultiple"
+                               OnClick="@(() => SetMessage("Save All from vertical toolbar"))" />
                 <ToolbarDivider />
                 <ToolbarButton MenuLabel="Cut" Icon="@FluentIcons.Cut" Tooltip="Cut" Appearance="ToolbarButtonAppearance.Subtle" />
                 <ToolbarButton MenuLabel="Copy" Icon="@FluentIcons.Copy" Tooltip="Copy" Appearance="ToolbarButtonAppearance.Subtle" />
@@ -67,21 +133,85 @@
                 <ToolbarDivider />
                 <ToolbarButton Text="Quick Actions" />
             </Toolbar>
+            <p class="text-muted">
+                In a vertical toolbar, Up / Down move between commands and the separator is horizontal.
+            </p>
         </section>
 
+        <h3>Right-to-left</h3>
+        <section class="p-7 rounded-5 shadow-3" dir="rtl">
+            <Toolbar aria-label="اقدام‌های سند"
+                     Class="my-4 shadow-2">
+                <ToolbarButton Text="باز کردن"
+                               Icon="@FluentIcons.FolderOpen"
+                               Appearance="ToolbarButtonAppearance.Primary"
+                               OnClick="@(() => SetMessage("باز کردن"))" />
+                <ToolbarButton Text="ذخیره"
+                               Icon="@FluentIcons.Save"
+                               OnClick="@(() => SetMessage("ذخیره"))" />
+                <ToolbarDivider />
+                <ToolbarButton MenuLabel="واگرد"
+                               Icon="@FluentIcons.ArrowUndo"
+                               Tooltip="واگرد"
+                               Appearance="ToolbarButtonAppearance.Subtle" />
+                <ToolbarButton MenuLabel="ازنو"
+                               Icon="@FluentIcons.ArrowRedo"
+                               Tooltip="ازنو"
+                               Appearance="ToolbarButtonAppearance.Subtle" />
+            </Toolbar>
+            <p class="text-muted">
+                Horizontal arrow-key movement follows the visual order of the RTL toolbar.
+            </p>
+        </section>
+
+        <h3>Toolbar inside a contextual surface</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <p>
+                A toolbar can be composed inside another component's Popover surface.
+                Its own arrow-key navigation remains active while the parent surface is open.
+            </p>
+            <Popover KeepSurface="true"
+                     AccessibleTriggerState="true"
+                     SurfaceRole="group"
+                     SurfaceAriaLabel="Selection tools">
+                <Trigger>
+                    <Button Text="Open selection tools" />
+                </Trigger>
+                <Surface>
+                    <div class="p-3">
+                        <Toolbar aria-label="Selection formatting">
+                            <ToolbarButton Text="Bold" OnClick="@(() => SetMessage("Bold"))" />
+                            <ToolbarButton Text="Italic" OnClick="@(() => SetMessage("Italic"))" />
+                            <ToolbarButton Text="Underline" OnClick="@(() => SetMessage("Underline"))" />
+                        </Toolbar>
+                    </div>
+                </Surface>
+            </Popover>
+        </section>
     </div>
 </div>
 
 @code {
-    bool _disabledItems = true;
-    int? _horizontalToolbarWidth;
-    int? _verticalToolbarHeight;
-    string? _message;
-    string? HorizontalToolbarWidth => _horizontalToolbarWidth == null ? "" : $"width: {_horizontalToolbarWidth}px";
-    string? VerticalToolbarHeight => _verticalToolbarHeight == null ? "" : $"height: {_verticalToolbarHeight}px";
+    private bool _disabledItems = true;
+    private bool _formatActive;
+    private int? _horizontalToolbarWidth;
+    private int? _verticalToolbarHeight;
+    private string? _message;
 
-    private void SetMessage(string button)
+    private string HorizontalToolbarWidth =>
+        _horizontalToolbarWidth is null ? string.Empty : $"width: {_horizontalToolbarWidth}px";
+
+    private string VerticalToolbarHeight =>
+        _verticalToolbarHeight is null ? string.Empty : $"height: {_verticalToolbarHeight}px";
+
+    private void SetMessage(string command)
     {
-        _message = $"{button} clicked.";
+        _message = $"{command} clicked.";
+    }
+
+    private void OnFormatChanged(bool active)
+    {
+        _formatActive = active;
+        SetMessage(active ? "Format enabled" : "Format disabled");
     }
 }

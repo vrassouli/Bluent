@@ -1540,3 +1540,31 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Design/API review is recorded in three editable Figma boards, version `2431956177976943092`, and `docs/v3/quality/evidence/issue-472/ACCEPTANCE-2026-12-12.md`. This is delegated task-scoped acceptance, not independent human designer sign-off or pixel-diff certification.
 - Evidence bounds: the Overflow browser matrix is horizontal LTR; vertical behavior is source-audited; shared Popover RTL behavior has separate #457 runtime coverage, not direct Overflow RTL geometry. Native Windows Contrast Themes, spoken screen-reader output and blanket WCAG certification are not claimed.
 - No Dev/main/stable/v2.x source, package publication, release or deployment was changed.
+
+## 2026-12-12 Toolbar #473 — implementation checkpoint (in progress)
+
+- Scope is limited to #473 under its one-issue exception recorded in #552. Project #5 Status moved Backlog → Ready → In progress; broader queue and #552 scope remain unchanged.
+- Branch v3/issue-473-toolbar was created from current origin/bluent-v3. No Dev/main/2.x or release action is part of this task.
+- Figma fallback boards on page 0:1: 449:260 anatomy/API, 449:301 state/responsive, 449:378 keyboard/accessibility. Saved version 2431966794608916811; all remain DRAFT.
+- Initial implementation adds host role/orientation and scoped roving focus; preserves public API; adds primary icon-only MenuLabel fallback; adds axis-correct ToolbarDivider semantics. Shared Overflow/Popover/MenuList ownership remains unchanged.
+- Local checkpoint: focused renderer tests 6/6; Bluent.UI Release build 0 warnings/errors; Demo.Pages Release build 0 warnings/errors; TypeScript ESM/global build passed. Full CSS/solution/browser/exact-head hosted validation pending.
+- Canonical v3 reference, design/API contract, source inventory, M61 migration, evidence log, task Skill and expanded demo recorded. No 2.x consumer document modified.
+
+## 2026-12-12 Toolbar #473 — browser matrix complete
+
+- Final probe scripts/quality/probe_v3_toolbar.mjs and runner scripts/quality/run_v3_toolbar.ps1 passed Chrome/Edge × WebAssembly/production-published InteractiveServer: 74/74 total assertions (18/18 per WASM cell, 19/19 per Server cell).
+- Both Server cells completed SignalR HTTP 101. All four cells verified toolbar keyboard axes/RTL, click/toggle, Dropdown/MenuList ownership, actual measured Overflow, focus repair, More menu focus/traversal, and no application JS/HTTP/network failures. All four QA browser-process cleanups left zero owned processes.
+- Reports: docs/v3/quality/evidence/issue-473/{webassembly-chrome,server-chrome,webassembly-msedge,server-msedge}.json. Native OS Contrast Themes / spoken AT and human design sign-off are not claimed. Full solution checks, hosted CI and PR remain.
+
+## 2026-12-12 Toolbar #473 — nested Popover/focus-repair and final browser matrix
+
+- Final probe now includes two regression cases: Toolbar hosted inside another Popover surface must retain its own arrow-key navigation; when the currently focused command becomes disabled, focus moves to the next visible source-order command.
+- Root-relative popup exclusion prevents a Toolbar from mistaking an ancestor Popover surface for its own nested menu. Focus repair now uses source order even when the previous item is disabled/removed.
+- Final Chrome/Edge × WebAssembly/production-published InteractiveServer matrix: 86/86 assertions (21/21 per WASM cell, 22/22 per Server cell). Both Server cells SignalR 101. Four JSON reports refreshed; zero runtime errors and all QA-owned browser processes cleaned up.
+- Full solution build/test and final PR review remain to rerun after these last composability refinements.
+
+## 2026-12-12 Toolbar #473 — final browser matrix and Popover contract
+
+- Final CDP matrix: Chrome/Edge × WebAssembly/production-published InteractiveServer, 94/94 assertions (23/23 per WASM cell, 24/24 per Server cell). Reports under docs/v3/quality/evidence/issue-473; both Server cells SignalR 101. Zero application JS/HTTP/network failures and all QA browser processes cleaned up.
+- Nested Popover behavior follows the shared Popover contract: its detached surface retains natural DOM Tab order and does not trap/reorder focus. Toolbar observes its own ancestor visibility chain and restores exactly one roving entry point when that surface opens; its Arrow navigation remains active while focused. Do not claim Tab from trigger must directly enter a detached generic Popover surface.
+- Dynamic disabled focus repair moves to the next visible command in source order. Full Release solution/test and exact-head CI still remain before Review.

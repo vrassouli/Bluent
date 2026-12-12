@@ -644,3 +644,14 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 - **Migration risk:** No direct public Overflow API migration is required. Existing Toolbar/TabList consumer APIs are unchanged. Static markup may render initial structure but cannot perform DOM-measured overflow reclassification without interactivity.
 - **Evidence checkpoint:** focused Python lifecycle contract 5/5; .NET interop disposal test 1/1; full Release solution build 0 warnings/errors; full Release suite 568/568; JS ESM/global build and shipped bundle parity pass; docs/Skills/Markdown/inventory checks pass. Four live browser/runtime runs total 96/96 assertions; each report has zero JS exceptions. Exact-head hosted CI and technical review remain gates before Review/Done.
 - **References:** [Overflow v3 record](../components/overflow.md), [design/API contract](OVERFLOW-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](OVERFLOW-API-ASSET-INVENTORY.md), [issue evidence](../quality/evidence/issue-472/README.md).
+
+## M61 — Toolbar semantics, keyboard and icon-only command naming (#473; In progress; unreleased)
+
+- Preserve Toolbar (no direct parameters; inherits ChildContent and Orientation from abstract Overflow), ToolbarButton direct parameters and ToolbarButtonAppearance values, and ToolbarDivider (no direct parameters). No new public parameter, enum member, callback, method, event or token is introduced.
+- v3 Toolbar exposes role="toolbar" and inherited orientation as aria-orientation. Consumers must name the toolbar with aria-label or aria-labelledby.
+- Add a single Tab stop with root-scoped roving tabindex; horizontal Left/Right follows visual order (reverse RTL), vertical Up/Down, Home/End, wrapping and exclusion of hidden/disabled/overflowed commands. Enter/Space and Tab/Shift+Tab retain native browser behavior.
+- Keep ownership: Overflow measurement/observer cleanup; Popover disclosure/position/dismiss/focus restore; MenuList menu traversal.
+- MenuLabel remains the Overflow MenuItem title and is also primary aria-label fallback when Text is blank and no caller aria-label/aria-labelledby exists.
+- Primary ToolbarDivider uses role="separator" with perpendicular aria-orientation; menu representation remains MenuDivider.
+- Existing markup/callbacks remain source-compatible. Static markup does not run DOM-measured Overflow or interactive arrow-key behavior.
+- Figma fallback boards are DRAFT pending source/runtime parity review. Evidence is docs/v3/quality/evidence/issue-473/README.md; do not accept this migration row until exact-head local/hosted evidence and review are complete.

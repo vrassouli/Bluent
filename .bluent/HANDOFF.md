@@ -291,3 +291,23 @@ Documentation typos, broken links, and skill-routing drift should be fixed direc
 - Internal fix: owned ResizeObserver and MutationObserver are disconnected during JS disposal; .NET invokes JS cleanup before releasing the JS proxy and module.
 - Validation: full Release solution build 0 warnings/errors; full Release tests 568/568; lifecycle Python 5/5; .NET interop 1/1; ESM/global build and shipped bundle parity; docs/Skills/Markdown/inventory checks pass. Four browser/runtime cells (Chrome/Edge × WASM/production InteractiveServer) each pass 24/24, with JSON/screenshots checked in. Draft PR #625 targets bluent-v3; exact-head hosted CI is running and technical review remains open.
 - Canonical records: docs/v3/components/overflow.md, design/API contract, API inventory, M60 migration entry, evidence README and .agents/skills/bluent-v3-overflow/SKILL.md.
+
+## 2026-12-12 — Toolbar #473 in progress
+
+Continue only on v3/issue-473-toolbar from bluent-v3. The one-issue exception is recorded in #473/#552; do not resume adjacent queue work. Project #5 Status is In progress.
+
+Read docs/v3/components/toolbar.md, docs/v3/design/TOOLBAR-DESIGN-AND-API-CONTRACT.md, docs/v3/design/TOOLBAR-API-ASSET-INVENTORY.md, .agents/skills/bluent-v3-toolbar/SKILL.md and docs/v3/quality/evidence/issue-473/README.md.
+
+Current code adds host semantics and Toolbar-root-scoped roving focus, preserves public API, adds MenuLabel accessible-name fallback for icon-only primary actions and axis-correct divider output. Continue with evidence-log validation commands, Chrome/Edge × WebAssembly/production InteractiveServer probes, inspect Overflow focus repair, exact-head hosted CI and technical/design parity review. Keep boards DRAFT until review is completed. All PRs target bluent-v3; never merge or publish to stable 2.x.
+
+### Toolbar #473 browser evidence update — 2026-12-12
+
+The final CDP runtime matrix now passes Chrome/Edge × WebAssembly/production-published InteractiveServer, 74/74 assertions across four report files under docs/v3/quality/evidence/issue-473/. Both Server cells include SignalR HTTP 101. Probe asserts the visible MenuList item order (hidden primary items remain in the portal DOM but are not keyboard navigable). All QA-owned browser processes were cleaned up. Continue with complete solution validation, docs/API inventory, diff review and exact-head hosted PR CI. Native Windows Contrast Themes, spoken AT, pixel-diff and independent human designer acceptance are not claimed; keep Figma boards DRAFT.
+
+### Toolbar #473 — final composability/browser update
+
+Toolbar inside a parent Popover is now a first-class regression scenario. Its own keyboard navigation remains active because popup exclusion is relative to the Toolbar root; only a popup contained inside this Toolbar blocks its handler. If a focused item becomes disabled/hidden, focus repairs to the next visible source-order item. The current final matrix passes 86/86: Chrome/Edge × WebAssembly/production InteractiveServer, 21 assertions per WASM cell and 22 per Server cell. All four JSON reports are current; both Server cells record SignalR 101. Re-run the complete Release solution build/test, docs/Skill/API inventory and final diff review before commit/PR.
+
+### Toolbar #473 — final 94/94 browser evidence
+
+Final matrix completed: Chrome/Edge × WebAssembly/production InteractiveServer passed 94/94 assertions (23 per WASM run, 24 per Server run). Both Server cells include SignalR 101. Nested Popover checks now align with its detached-surface contract: preserve native portal Tab order and do not imply a focus trap; verify ancestor visibility restores exactly one Toolbar roving tab stop and arrow navigation works after focusing inside. Disabled focus repair, overflow transfer/focus repair, nested menus and zero-error runtime are covered. All QA-owned browser processes cleaned up. Full solution build/test and exact-head PR CI remain.
