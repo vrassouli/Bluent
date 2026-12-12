@@ -1047,41 +1047,44 @@
           "fullSolutionReleaseTests": "616/616",
           "manualChromeWebAssembly": "callback_click_and_enter_url_pageindex_2_rtl_and_320_390_768_1440_viewports_passed",
           "productionInteractiveServer": "prerender_smoke_only_live_circuit_pending",
-          "automatedBrowserArtifacts": "not_retained_local_headless_harness_unstable"
+          "automatedBrowserArtifacts": "not_retained_local_headless_harness_unstable",
+          "dedicatedBrowserMatrix": "dedicated_windows_2x2_workflow_added_not_yet_run_on_current_head"
         },
         "designReview": {
-          "status": "ai_reviewed_proposal_implementation_reviewed_design_annotation_follow_up_pending",
-          "platform": "Figma",
-          "fileKey": "JfxkDgSbNr8W0ppUZPQPHc",
-          "pageId": "0:1",
+          "status": "ai_reviewed_penpot_primary_design_implemented_parity_review_recorded",
+          "platform": "Penpot",
+          "file": "Bluent v3 Design System",
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageName": "87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED",
+          "pageId": "f7ee29a8-1f36-8010-8009-162983595365",
           "boards": [
-            "491:204",
-            "491:312",
-            "491:447"
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629cfeca6f2",
+              "name": "#476 · DataPager anatomy & public API"
+            },
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629e623b8db",
+              "name": "#476 · DataPager states, themes & responsive behavior"
+            },
+            {
+              "id": "f7ee29a8-1f36-8010-8009-1629e90a594d",
+              "name": "#476 · DataPager accessibility, keyboard & lifecycle contract"
+            }
           ],
-          "penpotStatus": "unavailable_active_session_opened_login_page",
-          "approvalEvidence": "Three editable Figma boards were created and visually inspected. This is delegated AI design review of a proposal; no independent human designer signature or screenshot pixel-diff certification is claimed.",
-          "remaining": "Figma board 491:447 does not yet state MaxPageButtons normalization 1-100; no available design-tool calls remain in current workspace plan quota."
+          "verified": "Three editable Penpot boards were created, exported and visually inspected. Board 2 states: Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100). AI-authored/reviewed; no independent human designer signature, pixel-diff certification or native spoken AT result is claimed.",
+          "historicalFigmaFallback": {
+            "fileKey": "JfxkDgSbNr8W0ppUZPQPHc",
+            "boards": [
+              "491:204",
+              "491:312",
+              "491:447"
+            ],
+            "role": "historical_alternate_not_current_source_of_truth"
+          }
         },
         "hostedCi": {
-          "status": "running",
-          "head": "1f1910ed39b023fd03af04b7df626bc7d54dd085",
-          "runs": [
-            49009744917,
-            49009744969,
-            49009745068,
-            49009745216,
-            49009745091,
-            49009744937,
-            49009744910,
-            49009745054,
-            49009745061,
-            49009745087,
-            49009744981,
-            49009744911,
-            49009745150
-          ],
-          "note": "Draft PR #631 triggers the repository v3 baseline, docs, skills, component inventory, compatibility and browser workflows. No success conclusion is recorded while these runs are queued or in progress."
+          "status": "pending_new_commit",
+          "note": "The existing generic repository matrix passed on the previous head. A dedicated DataPager Chrome/Edge × WebAssembly/InteractiveServer workflow is being committed; first execution will be against the new pushed head."
         },
         "includedInRepresentativePilotCount": false,
         "countingNote": "Issue-specific DataPager implementation evidence is deliberately separate from the 18 representative Component Lab pilots. It does not change the shared 18/66/0 family acceptance counters or imply global #421 completion."

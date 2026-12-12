@@ -47,7 +47,7 @@ jobs:
           }
           $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
-          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Exercise real Blazor interactions and capture screenshot evidence
         shell: pwsh
         env:
@@ -61,6 +61,60 @@ jobs:
         with:
           name: v3-compat-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
           path: ${{ runner.temp }}/v3-compat-evidence
+          if-no-files-found: error
+          retention-days: 7
+
+
+  datapager-acceptance:
+    name: DataPager #476 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-476-datapager'
+    runs-on: windows-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, InteractiveServer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run DataPager WebAssembly acceptance
+        if: matrix.render_mode == 'WebAssembly'
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_datapager.ps1 -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run DataPager production InteractiveServer acceptance
+        if: matrix.render_mode == 'InteractiveServer'
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_datapager_server.ps1 -Browser "${{ matrix.browser }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve DataPager browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: datapager-476-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: docs/v3/quality/evidence/issue-476/browser-local
           if-no-files-found: error
           retention-days: 7
 
@@ -107,7 +161,7 @@ jobs:
           $culture = '${{ matrix.culture }}'
           $cultureSuffix = if ($culture -eq 'fa-IR') { '-FA-IR' } else { '' }
           $evidence = "docs/v3/quality/evidence/BLUENT-LABEL-$engineUpper$cultureSuffix.json"
-          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "engine=$engine" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "culture=$culture" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "evidence=$evidence" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
@@ -198,7 +252,7 @@ jobs:
           }
           $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
-          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "BLUENT_BROWSER_LABEL=${{ matrix.browser }}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Start host, run real-browser TextField matrix and clean up
         shell: pwsh
@@ -603,7 +657,7 @@ jobs:
           }
           $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
-          "CHROME_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BLUENT_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Start exact Dialog host, run the real-browser Dialog probe and clean up
         shell: pwsh
         env:

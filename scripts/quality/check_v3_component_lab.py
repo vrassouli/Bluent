@@ -93,12 +93,42 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
     assert task["taskBranch"] == "v3/issue-476-datapager"
     assert task["localEvidence"]["focusedDataPagerRenderSemantics"] == "20/20"
     assert task["localEvidence"]["realEmbeddedResourceManagerLocalization"] == "en-US_and_fa-IR_passed"
-    assert task["hostedCi"]["status"] == "running"
+    # DataPager's owned Penpot artifact is primary; an older Figma draft is historical only.
+    design = task["designReview"]
+    assert design["platform"] == "Penpot"
+    assert design["fileId"] == "b64f6665-c9ab-80b5-8008-c4ac99d9d000"
+    assert design["pageId"] == "f7ee29a8-1f36-8010-8009-162983595365"
+    assert len(design["boards"]) == 3
+    assert "Effective MaxPageButtons = clamp(MaxPageButtons, 1, 100)" in design["verified"]
+    assert task["hostedCi"]["status"] in {"running", "pending_new_commit"}
     assert task["pullRequest"] == 631 and task["pullRequestDraft"] is True
-    assert task["validatedHead"] == "1f1910ed39b023fd03af04b7df626bc7d54dd085"
+    assert len(task["validatedHead"]) == 40
     assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
     assert queue["familiesWithRepresentativeLabScenario"] == 18
     assert queue["familiesWithRealBrowserSpecimen"] == 16
+
+    # Issue #476 owns a separate, reproducible 2x2 browser/runtime acceptance matrix.
+    repo_root = Path(__file__).resolve().parents[2]
+    workflow = (repo_root / ".github/workflows/v3-compatibility-browsers.yml").read_text(encoding="utf-8")
+    probe = (repo_root / "scripts/quality/probe_v3_datapager.mjs").read_text(encoding="utf-8")
+    wasm_runner = (repo_root / "scripts/quality/run_v3_datapager.ps1").read_text(encoding="utf-8")
+    server_runner = (repo_root / "scripts/quality/run_v3_datapager_server.ps1").read_text(encoding="utf-8")
+    server_route = (repo_root / "src/Bluent.UI.Demo.SSR/Components/Pages/DataPagersInteractiveServerProbe.razor").read_text(encoding="utf-8")
+    assert "datapager-acceptance:" in workflow
+    assert "browser: [Chrome, Edge]" in workflow
+    assert "render_mode: [WebAssembly, InteractiveServer]" in workflow
+    assert "github.head_ref == 'v3/issue-476-datapager'" in workflow
+    assert "run_v3_datapager.ps1" in workflow and "run_v3_datapager_server.ps1" in workflow
+    assert "async function clickPagerControl" in probe and "Input.dispatchMouseEvent" in probe
+    assert "forced-colors" in probe and "Accessibility.getFullAXTree" in probe
+    assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "WebAssembly"' in wasm_runner
+    assert "probe_v3_datapager.mjs" in wasm_runner
+    assert 'BLUENT_DATAPAGER_RUNTIME_MODE = "InteractiveServer"' in server_runner
+    assert "probe_v3_datapager.mjs" in server_runner
+    assert '@page "/compatibility/data-pagers-server"' in server_route
+    assert 'data-ready="@(_interactiveReady ? "true" : "false")"' in server_route
+    assert '[SupplyParameterFromQuery(Name = "pageIndex")]' in server_route
+    assert 'PageChanged="@OnPageChangedAsync"' in server_route
 
     design = gate["designReview"]
     assert design["status"] == "pending"

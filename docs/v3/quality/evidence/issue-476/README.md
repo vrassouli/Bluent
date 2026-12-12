@@ -8,8 +8,11 @@
 - Base: `bluent-v3`; task branch: `v3/issue-476-datapager`
 - Canonical reference: [DataPager v3](../../../components/data-pager.md)
 - Design/API contract: [DataPager design/API](../../../design/DATAPAGER-DESIGN-AND-API-CONTRACT.md)
-- Editable Bluent v3 Figma fallback: [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-204), [states/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-312), [accessibility/ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-447); file `JfxkDgSbNr8W0ppUZPQPHc`, page `0:1`.
-- Penpot's supplied URL opened a login page in the active session, so the repository-authorized Figma fallback was used. Three editable boards were created and visually inspected. The design review is AI-performed and records a proposal, not an independent designer signature or screenshot pixel-diff certification.
+- **Primary editable design source:** Penpot — `Bluent v3 Design System` (`fileId=b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page `87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED` (`pageId=f7ee29a8-1f36-8010-8009-162983595365`).
+- Board 1 — `#476 · DataPager anatomy & public API` (`f7ee29a8-1f36-8010-8009-1629cfeca6f2`).
+- Board 2 — `#476 · DataPager states, themes & responsive behavior` (`f7ee29a8-1f36-8010-8009-1629e623b8db`).
+- Board 3 — `#476 · DataPager accessibility, keyboard & lifecycle contract` (`f7ee29a8-1f36-8010-8009-1629e90a594d`).
+- The three Penpot boards are editable, exported and visually inspected. Board 2 explicitly states `MaxPageButtons = clamp(..., 1, 100)`. The earlier Figma fallback boards remain a historical alternate, not the current source of truth. The design is AI-authored and AI-reviewed, not an independent human designer signature or pixel-diff certification.
 
 ## Implemented locally
 
@@ -38,8 +41,8 @@
 - The dedicated local headless/CDP probe was attempted but repeatedly stalled before its first DOM assertion due to the local isolated-browser harness; that experimental script and its failed run artifacts were removed. The failed harness is not counted as product evidence.
 - Full Release solution build and complete solution test suite are now passed: **0 warnings / 0 errors**, **616/616 tests**.
 - Embedded localization is verified by the real resource manager for English (`en-US`) and Persian (`fa-IR`) in the focused test suite (20/20).
-- **Still pending:** exact-head hosted GitHub Actions after the PR exists, including the existing Windows Chrome/Edge × Server/WASM generic compatibility workflow. No DataPager-specific four-cell automated browser artifact is currently claimed.
-- **Design follow-up:** Figma board `491:447` has a visible bounded-work statement (`Visible numbers ≤ MaxPageButtons`) but does not yet state the implementation normalization range `1–100`. Figma editing was blocked by the active workspace plan's tool quota on this pass, so this discrepancy is retained rather than represented as fixed.
+- A dedicated, repeatable DataPager acceptance runner now exists: `scripts/quality/probe_v3_datapager.mjs`, `run_v3_datapager.ps1` and `run_v3_datapager_server.ps1`. The #476-only GitHub Actions job adds an explicit Chrome/Edge × WebAssembly/InteractiveServer 2×2 matrix and stores JSON/screenshots as artifacts. It checks native hit-tested pointer activation, Enter, URL query/fragment preservation, real disabled buttons, RTL, 320/390/768/1440px bounds, dark theme, forced-colors/reduced-motion emulation, and Chromium accessibility navigation names. This new job has not run yet on a commit that includes the added workflow/probe, so no automated matrix pass is claimed.
+- **Design parity:** the Penpot primary board explicitly records the 1–100 `MaxPageButtons` bound. The earlier Figma fallback copy is historical and not the canonical source for this issue.
 - Browser forced-colors emulation and reduced-motion checks were not completed in a retained browser artifact. Browser emulation would not equal native Windows Contrast Themes; no spoken screen-reader/AT output or WCAG certification is claimed.
 - The final AI technical/design/accessibility review is documented below; it remains a delegated review, not independent human designer/maintainer approval.
 
@@ -61,14 +64,14 @@
 | URL behavior | Pass | Exact query key, unrelated duplicate query values and fragment preservation covered in renderer tests; native anchors and native disabled buttons checked. Manual Chrome confirms `pageIndex=2`. |
 | Large/invalid ranges | Pass | Positive count normalization, no markup at non-positive count, 1–100 cap, wide arithmetic, edge windows and `int.MaxValue` page count covered by focused renderer tests. |
 | Semantics and localization | Pass | Named native `nav`, caller naming overrides, single current-page marker, icon-only control labels; real embedded `en-US` and `fa-IR` resource resolution. |
-| Styling / responsive / RTL | Pass with residuals | CSS source uses wrapping and RTL direction mirroring; manual Chrome bounds checked at four widths, RTL direction observed. Figma numeric-bound annotation remains a follow-up due to design-tool quota. |
-| Theme / contrast / motion / assistive tech | Partial | Shared Button styles/focus behavior are reused. No retained forced-colors/reduced-motion browser emulation, native Windows Contrast Themes, screen-reader speech or WCAG certification. |
+| Styling / responsive / RTL | Pass (manual Chrome) | Wrapping and RTL direction mirroring are implemented; actual Chrome nav bounds were checked at 320/390/768/1440 CSS px. Penpot Board 2 records the exact 1–100 input bound. |
+| Theme / contrast / motion / assistive tech | Pending browser matrix | Dedicated automation will capture dark-theme token changes, forced-colors/reduced-motion media emulation and Chromium AX landmark names. Native Windows Contrast Themes, spoken screen-reader output and WCAG certification are separate and not claimed. |
 | WebAssembly live interactions | Pass, manual | Chrome click, Enter, URL link and RTL/viewport checks observed. No retained automated browser image/JSON artifact. |
-| InteractiveServer live circuit | Pending | Production route prerenders; interactive circuit/event dispatch was not established in the available local browser session. |
+| InteractiveServer live circuit | Pending dedicated Windows matrix | The production host and route build successfully and prerender; automated live circuit click/Enter/URL interaction is pending the new #476 matrix. |
 | Documentation / demo / Skill / migration | Pass | Canonical v3 reference, demo, task Skill, M64 migration row, design/API contract and issue-specific evidence are present. |
 | Repository quality | Pass | Docs/Skill/link/public-inventory/Component-Lab and `git diff --check` quality commands passed at the recorded checkpoint. Shared Component Lab pilot count remains 18 (not 19). |
 | Solution build/tests | Pass | Release solution build 0 warnings/errors; full suite 616/616. |
 
-**Findings and dispositions:** (1) The URL-mode boundary contract was explicitly verified against the shared Button implementation and protected by an added render test. (2) The task-specific maximum of 100 is implemented and documented, but the Figma board annotation remains incomplete. (3) Local InteractiveServer interaction and exact-head hosted CI remain external verification gates and are not inferred from successful prerender/build results. No other blocking source/API regression was found in this review checkpoint.
+**Findings and dispositions:** (1) The URL-mode boundary contract was explicitly verified against the shared Button implementation and protected by an added render test. (2) The task-specific maximum of 100 is implemented and documented in Penpot Board 2. (3) The dedicated DataPager browser workflow and its exact-head runtime evidence remain pending and are not inferred from successful prerender/build results. No other blocking source/API regression was found in this review checkpoint.
 
-**Acceptance state:** implementation and local code verification complete; draft PR #631 is open. Overall issue remains In progress pending successful exact-head CI, final Figma annotation reconciliation, and actual InteractiveServer browser matrix evidence. No protected/released branch is modified.
+**Acceptance state:** implementation and local code verification complete; draft PR #631 is open. Overall issue remains In progress pending successful exact-head CI, final Penpot-to-implementation parity review, and actual InteractiveServer browser matrix evidence. No protected/released branch is modified.

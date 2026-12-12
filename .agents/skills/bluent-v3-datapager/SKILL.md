@@ -5,10 +5,14 @@
 ## Source of truth
 
 1. [Canonical v3 DataPager reference](../../../docs/v3/components/data-pager.md) — exact public parameters, behavior, localization and ownership.
-2. [Design/API contract](../../../docs/v3/design/DATAPAGER-DESIGN-AND-API-CONTRACT.md) — editable Figma boards, decisions and parity criteria.
+2. [Design/API contract](../../../docs/v3/design/DATAPAGER-DESIGN-AND-API-CONTRACT.md) — editable Penpot boards, decisions and parity criteria.
 3. [Issue #476](https://github.com/vrassouli/Bluent/issues/476) — scope and acceptance.
 4. [Issue evidence](../../../docs/v3/quality/evidence/issue-476/README.md) — reviewed checkpoints and explicit evidence limits.
-5. Figma fallback file **Bluent v3 Design System**, file `JfxkDgSbNr8W0ppUZPQPHc`, page `0:1`; editable boards [anatomy/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-204), [states/responsive](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-312), and [accessibility/ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-447). Penpot's supplied workspace URL opened its login page; Figma is the documented fallback. These boards are AI-authored/reviewed proposals, not a human designer sign-off or pixel-diff certificate.
+- **Primary editable design source:** Penpot — `Bluent v3 Design System` (`fileId=b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page `87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED` (`pageId=f7ee29a8-1f36-8010-8009-162983595365`).
+- Board 1 — `#476 · DataPager anatomy & public API` (`f7ee29a8-1f36-8010-8009-1629cfeca6f2`).
+- Board 2 — `#476 · DataPager states, themes & responsive behavior` (`f7ee29a8-1f36-8010-8009-1629e623b8db`).
+- Board 3 — `#476 · DataPager accessibility, keyboard & lifecycle contract` (`f7ee29a8-1f36-8010-8009-1629e90a594d`).
+- The three Penpot boards are editable, exported and visually inspected. Board 2 explicitly states `MaxPageButtons = clamp(..., 1, 100)`. The earlier Figma fallback boards remain a historical alternate, not the current source of truth. The design is AI-authored and AI-reviewed, not an independent human designer signature or pixel-diff certification.
 
 ## Branch and ownership boundaries
 
@@ -42,10 +46,13 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 python scripts/quality/generate_v3_component_lab_queue.py --check
 python scripts/quality/check_v3_component_lab.py
+node --check scripts/quality/probe_v3_datapager.mjs
+pwsh -NoProfile -File scripts/quality/run_v3_datapager.ps1 -Browser Chrome
+pwsh -NoProfile -File scripts/quality/run_v3_datapager_server.ps1 -Browser Chrome
 ```
 
-Run the full Release solution build and tests, then local Chrome/Edge × WebAssembly/production-published InteractiveServer checks on the same source head. Record deep-link/history, keyboard, RTL/LTR, 320/390/768/1440px, theme, browser forced-colors emulation, JS/console diagnostics and cleanup. Browser media emulation is not native Windows Contrast Themes. Do not claim screen-reader speech, native OS high contrast, or WCAG certification without actually running those environments.
+Run the full Release solution build and tests, then local Chrome/Edge × WebAssembly/production-published InteractiveServer checks on the same source head. The #476-only job in `.github/workflows/v3-compatibility-browsers.yml` executes a Windows 2×2 matrix and stores per-cell JSON/screenshots. Record deep-link/history, keyboard, RTL/LTR, 320/390/768/1440px, theme, browser forced-colors emulation, JS/console diagnostics and cleanup. Browser media emulation is not native Windows Contrast Themes. Do not claim screen-reader speech, native OS high contrast, or WCAG certification without actually running those environments.
 
 ## Acceptance rule
 
-The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) and library/demo builds are useful local evidence only. The task is not accepted until the full solution suite/build, real four-cell browser/runtime matrix, exact-head hosted CI, Figma-to-code parity review, public API/docs/Skill/migration checks, AI technical/accessibility acceptance and an open PR with evidence are complete. Never count #476 as a 19th shared #421 representative pilot; keep `taskEvidence` separate from the shared 18-pilot/16-browser-specimen counters.
+The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) and library/demo builds are useful local evidence only. The task is not accepted until the full solution suite/build, real four-cell browser/runtime matrix, exact-head hosted CI, Penpot-to-code parity review, public API/docs/Skill/migration checks, AI technical/accessibility acceptance and an open PR with evidence are complete. Never count #476 as a 19th shared #421 representative pilot; keep `taskEvidence` separate from the shared 18-pilot/16-browser-specimen counters.

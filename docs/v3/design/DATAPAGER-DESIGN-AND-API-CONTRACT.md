@@ -2,12 +2,11 @@
 
 ## Design provenance
 
-- Working file: [Bluent v3 Design System — Figma fallback](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc)
-- Page: `0:1` — `00 · Foundation research (#417)`
-- Anatomy/API board: `491:204` — [open board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-204)
-- States/responsive board: `491:312` — [open board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-312)
-- Accessibility/ownership board: `491:447` — [open board](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=491-447)
-- Penpot was unavailable in the active session: the supplied URL opened the login page on Dev01. Figma is the repository-authorized fallback. These boards are AI-authored proposals and AI-reviewed; they are not an independent human designer signature or pixel-diff certification.
+- **Primary editable design source:** Penpot — `Bluent v3 Design System` (`fileId=b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page `87 · DataPager anatomy, states & accessibility · #476 · AI REVIEWED` (`pageId=f7ee29a8-1f36-8010-8009-162983595365`).
+- Board 1 — `#476 · DataPager anatomy & public API` (`f7ee29a8-1f36-8010-8009-1629cfeca6f2`).
+- Board 2 — `#476 · DataPager states, themes & responsive behavior` (`f7ee29a8-1f36-8010-8009-1629e623b8db`).
+- Board 3 — `#476 · DataPager accessibility, keyboard & lifecycle contract` (`f7ee29a8-1f36-8010-8009-1629e90a594d`).
+- The three Penpot boards are editable, exported and visually inspected. Board 2 explicitly states `MaxPageButtons = clamp(..., 1, 100)`. The earlier Figma fallback boards remain a historical alternate, not the current source of truth. The design is AI-authored and AI-reviewed, not an independent human designer signature or pixel-diff certification.
 
 ## Design decisions
 
