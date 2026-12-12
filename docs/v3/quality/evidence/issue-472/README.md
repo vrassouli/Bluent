@@ -5,27 +5,29 @@
 ## Scope and implementation checkpoint
 
 - Issue: [#472](https://github.com/vrassouli/Bluent/issues/472), sequence 45/66.
-- Branch: v3/issue-472-overflow, based on bluent-v3.
-- Project #5: In progress.
-- Public API: no direct API delta; Overflow remains an abstract base. No standalone Overflow markup is supported or added.
-- Related #411 audit: the historical gap inventory does not contain a specific Overflow finding. This task's observer ownership defect was verified directly in the current source.
-- Design: editable Figma fallback proposal in the [owned Bluent v3 working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc); see the three board links in the [design/API contract](../../../design/OVERFLOW-DESIGN-AND-API-CONTRACT.md). Not independent human sign-off or pixel-diff proof.
+- Branch: `v3/issue-472-overflow`, based on `bluent-v3`; PR [#625](https://github.com/vrassouli/Bluent/pull/625) targets `bluent-v3` only.
+- Project #5: **Review**; the issue remains open until the accepted PR is merged.
+- Public API: no direct API delta. `Bluent.UI.Components.Overflow` remains an abstract base, not a standalone consumer-facing Razor element; no ungrounded public variants or parameters were added.
+- Concrete consumer families: Toolbar (`ToolbarButton`, `ToolbarDivider`) and TabList (`Tab`). The shared `OverflowItemComponentBase` / `OverflowRenderContext` contract is retained.
+- Related #411 audit: the historical gap inventory does not contain a specific Overflow finding. The observer ownership defect was verified directly in current source.
+- Design: three editable boards in the owned [Bluent v3 Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc): [composition/API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=413-204), [measurement/lifecycle](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=413-236), [accessibility/ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=413-268). Delegated engineering/design review was recorded in Figma version `2431956177976943092`; this is not independent human sign-off or pixel-diff proof.
+- Delegated technical acceptance: [ACCEPTANCE-2026-12-12.md](ACCEPTANCE-2026-12-12.md).
 
-## Automated checks completed
+## Implementation and automated checks
 
 | Check | Command | Result |
 |---|---|---|
-| Source lifecycle contract | python scripts/quality/test_v3_overflow_lifecycle.py | **5/5 passed** |
-| .NET interop lifecycle | dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~OverflowInteropLifecycleTests | **1/1 passed** |
-| TypeScript / ESM / global bundle | npm run build --prefix src/Bluent.UI.Scripts | Passed |
-| UI library build | dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror | **0 warnings / 0 errors** |
-| Shipped JS asset parity | python scripts/quality/check_v3_popover_js_bundle.py | Passed; four ESM/global JS + map pairs match wwwroot |
+| Source lifecycle contract | `python scripts/quality/test_v3_overflow_lifecycle.py` | **5/5 passed** |
+| .NET interop lifecycle | `dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~OverflowInteropLifecycleTests` | **1/1 passed** |
+| TypeScript / ESM / global bundle | `npm run build --prefix src/Bluent.UI.Scripts` | Passed |
+| UI library build | `dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror` | **0 warnings / 0 errors** |
+| Shipped JS asset parity | `python scripts/quality/check_v3_popover_js_bundle.py` | Passed; four ESM/global JS + map pairs match `wwwroot` |
 
-The lifecycle test asserts that .NET invokes JS dispose() before disposing the JavaScript object reference, and releases the module afterwards. The Python suite checks observer ownership, disconnection, idempotency, callback guards, missing surface safety and cleanup order.
+The JavaScript instance retains its `ResizeObserver` and menu-surface `MutationObserver`, guards callbacks after disposal, disconnects both via idempotent `dispose()`, and clears retained DOM references. `OverflowInterop.DisposeAsync()` invokes JS cleanup before releasing the JS object proxy and module; disconnect teardown and Bluent base cleanup are preserved.
 
-## Browser / visual / accessibility evidence
+## Browser and consumer evidence
 
-The existing live MenuList consumer probe exercises a real TabList Overflow consumer: host resize, hidden trailing tabs, the More trigger, opening the popup, menu keyboard traversal, Escape dismissal, and focus behavior. It also exercises other concrete MenuList consumers. Record exact task-head runs below before moving the issue to Review.
+The existing live compatibility fixture exercises the real TabList Overflow consumer and real Toolbar consumer. It covers the live overflow state, hidden trailing items, More trigger, menu opening, menu keyboard traversal, Escape dismissal, and focus behavior in both WASM and production-published InteractiveServer.
 
 | Browser / renderer | Result |
 |---|---|
@@ -34,33 +36,38 @@ The existing live MenuList consumer probe exercises a real TabList Overflow cons
 | Edge / Debug WebAssembly | **24/24 passed** — [JSON](browser/edge-wasm/wasm-edge/menulist-consumers-wasm-edge.json), [Overflow capture](browser/edge-wasm/wasm-edge/overflow-consumer-wasm.png), [Toolbar capture](browser/edge-wasm/wasm-edge/toolbar-consumer-wasm.png) |
 | Edge / Production InteractiveServer | **24/24 passed** — [JSON](browser/edge-server/server-edge/menulist-consumers-server-edge.json), [Overflow capture](browser/edge-server/server-edge/overflow-consumer-server.png), [Toolbar capture](browser/edge-server/server-edge/toolbar-consumer-server.png) |
 
-Native Windows Contrast Themes, native OS UI Automation, spoken Narrator/NVDA/VoiceOver output and pixel-diff certification are separate gates and are not claimed here. Browser-emulated forced-colors, if run, must be labelled as emulation.
+These four reports total **96/96 passing assertions** and zero JavaScript exceptions. Production InteractiveServer reports also have zero console and network errors. Each standalone Debug WASM run records one expected optional `/_framework/dotnet-browser-tools/hot-reload-settings.json` 404; the probe classifies it as a tooling diagnostic not served by the standalone host, not an application failure.
 
-## Known boundaries
-
-- Size, appearance, shape, disabled, selected and checked are owned by the concrete consumers, not by abstract Overflow.
-- TabListKeyboardInterop owns panel-tab keyboard behavior; MenuList owns menu-item traversal; Popover owns popup dismissal and focus return.
-- RTL element measurement uses the computed direction and logical inline padding; popup placement mirroring needs runtime evidence.
-- Static markup does not run JS measurement/reclassification; responsive overflow behavior needs interactivity.
-
-## Finalization gates
-
-- Run and retain the four browser/renderer reports and screenshots on this exact branch head.
-- Run documentation, Skill, Markdown-link and public-inventory checks.
-- Build and run the focused plus full Release solution test suites.
-- Open a PR targeting bluent-v3, wait for exact-head hosted CI and technical review; only then move Project #5 to Review. Do not mark Done until the accepted PR is merged into bluent-v3.
-The four runs above total **96/96 passing assertions**. All four report zero browser JavaScript exceptions. The two production InteractiveServer runs also have zero console errors and zero network errors. The two standalone Debug WebAssembly runs each record one known 404 for /_framework/dotnet-browser-tools/hot-reload-settings.json; the probe explicitly classifies this optional Hot Reload endpoint as a known diagnostic not served by the standalone WASM host. It is not an application network failure and is excluded from the unexpected-console/application-network assertions. No other unexpected console or application network failures are reported.
-
-Additional runtime screenshots (menu, dock, drawing, plus the initial fixture capture) are retained beside each JSON report under browser/. The overflow-consumer screenshot shows the live TabList overflow state; toolbar-consumer captures the real Toolbar consumer.
-
-## Full-solution validation
+## Full-solution and repository validation
 
 | Check | Command | Result |
 |---|---|---|
-| Entire solution Release build | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | **Passed; 0 warnings / 0 errors** |
-| Entire solution Release tests | dotnet test Bluent.sln --configuration Release --no-build --no-restore | **568 passed; 0 failed; 0 skipped** |
-| Docs contract | python scripts/quality/check_v3_docs_contract.py | Passed |
-| Skill contract | python scripts/quality/check_v3_skill_contract.py | Passed |
-| Markdown links | python scripts/quality/check_markdown_links.py | Passed; 377 Markdown files checked |
-| Public inventory | python scripts/quality/audit_v3_public_inventory.py --check | Passed; 140 source candidates / 66 retrieval families |
-| Whitespace / patch hygiene | git diff --check | Passed |
+| Entire solution Release build | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror` | **Passed; 0 warnings / 0 errors** |
+| Entire solution Release tests | `dotnet test Bluent.sln --configuration Release --no-build --no-restore` | **568 passed; 0 failed; 0 skipped** |
+| Docs contract | `python scripts/quality/check_v3_docs_contract.py` | Passed |
+| Skill contract | `python scripts/quality/check_v3_skill_contract.py` | Passed |
+| Markdown links | `python scripts/quality/check_markdown_links.py` | Passed; 377 Markdown files checked at the implementation checkpoint |
+| Public inventory | `python scripts/quality/audit_v3_public_inventory.py --check` | Passed; 140 source candidates / 66 retrieval families |
+| Patch hygiene | `git diff --check` | Passed |
+
+The **10/10 hosted GitHub Actions workflows** all passed for the implementation/evidence head `2fcbfa4b9875965fd04af14294623d7920844726`: Component Lab, Local Package Boundary, Menu Runtime, Firefox, WebKit, Compatibility Browsers, Baseline Quality, Interaction Source, Documentation, and Skill Routing. The documentation-only acceptance closeout below must still pass exact-head CI after push.
+
+## Design and technical review
+
+The three editable Figma boards were reviewed against the source-backed CLR/API boundary, concrete consumer/item relationships, observer lifecycle, shared Popover/MenuList/TabList keyboard ownership, and accessibility naming. Delegated AI design/API acceptance was recorded in Figma version `2431956177976943092` and in the task acceptance record. No independent human designer signature or pixel-diff certification is claimed.
+
+## Known evidence boundaries
+
+- `Overflow` is an abstract composition base. Size, appearance, shape, disabled, selected and checked states belong to concrete consumers, not this base.
+- `TabListKeyboardInterop` owns panel-tab keyboard behavior; `MenuList` owns menu-item traversal; shared `Popover` owns dismissal, placement and focus return.
+- The Overflow-specific browser matrix above is **horizontal LTR**. Source inspection confirms vertical axis measurement and `RightStart` placement, but a direct Overflow vertical runtime matrix was not run in this issue.
+- The shared Popover RTL contract has separate real-browser evidence under [Issue #457](../issue-457/README.md), including detached-surface direction and logical placement. That inherited evidence is not represented as a direct RTL Overflow geometry test.
+- Native Windows Contrast Themes, native OS UI Automation, spoken Narrator/NVDA/VoiceOver output, independent human design sign-off, pixel-diff certification and blanket WCAG certification are not claimed here. Browser emulation is not native OS/AT testing.
+- Static markup does not run JS measurement/reclassification; responsive overflow behavior needs interactivity.
+
+## Final workflow
+
+- Delegated technical/design acceptance is recorded in [ACCEPTANCE-2026-12-12.md](ACCEPTANCE-2026-12-12.md) and Figma.
+- Project #5 is in **Review**. After this closeout is pushed, exact-head hosted CI must pass before merge.
+- Merge is limited to `bluent-v3`; do not merge to `Dev`, `main`, stable or v2.x, and do not publish packages or deploy.
+- Close Issue #472 and set Project #5 to Done only after the accepted PR is merged into `bluent-v3`.

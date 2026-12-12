@@ -34,4 +34,4 @@
 
 ## Verification
 
-Run the exact commands in the [Overflow evidence log](../../../docs/v3/quality/evidence/issue-472/README.md). A library build or source test is not runtime/browser evidence. Keep Project #5 In progress until the task PR and exact-head evidence are ready for Review; Done requires the accepted PR to be merged into bluent-v3.
+Run the exact commands in the [Overflow evidence log](../../../docs/v3/quality/evidence/issue-472/README.md). A library build or source test is not runtime/browser evidence. Keep Project #5 in Review after the reviewable PR, delegated technical acceptance and exact-head evidence are ready; move it to Done only after the accepted PR is merged into bluent-v3 and the issue is closed.

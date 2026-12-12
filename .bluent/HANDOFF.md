@@ -1,3 +1,11 @@
+## 2026-12-12 Overflow #472 — implementation and delegated acceptance checkpoint
+
+- Implementation is isolated on `v3/issue-472-overflow`; PR [#625](https://github.com/vrassouli/Bluent/pull/625) targets `bluent-v3` and is Ready for review. Project #5 is **Review**.
+- The scoped defect was JS observer ownership: both ResizeObserver and MutationObserver are retained and disconnected by idempotent JS dispose; .NET invokes JS cleanup before releasing its JS-object proxy and module. Public API remains unchanged; Overflow is an abstract base consumed by Toolbar and TabList.
+- Local verification: Release solution build 0 warnings/errors; 568/568 solution tests; focused lifecycle 5/5 + 1/1; Chrome/Edge × WASM/production InteractiveServer 96/96. The implementation head `2fcbfa4b9875965fd04af14294623d7920844726` passed 10/10 hosted workflows.
+- Delegated AI technical/design acceptance is recorded at `docs/v3/quality/evidence/issue-472/ACCEPTANCE-2026-12-12.md`; three editable Figma boards are marked accepted in version `2431956177976943092`. This is not an independent human designer signature or pixel-diff certification.
+- Evidence bounds are explicit: this issue's Overflow browser matrix is horizontal LTR; vertical is source-audited, and shared Popover RTL has separate Issue #457 real-browser evidence. Native Windows Contrast Themes and spoken screen-reader output are not claimed.
+- The documentation-only acceptance closeout commit must pass exact-head hosted CI. Then squash-merge only into `bluent-v3`, close #472 and set Project #5 to Done. Never merge into Dev/main/stable/2.x, publish packages or deploy as part of this issue.
 ## 2026-12-11 NavList #466 — implementation and delegated review checkpoint
 
 - Work is isolated in the PR task tree `v3/issue-466-navlist` → `bluent-v3`; the original MacBook3 checkout contains concurrent #468 work and must not be reset or cleaned as part of this task.
