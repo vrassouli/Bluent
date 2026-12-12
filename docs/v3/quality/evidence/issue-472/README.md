@@ -67,7 +67,7 @@ The three editable Figma boards were reviewed against the source-backed CLR/API 
 
 ## Final workflow
 
-- Delegated technical/design acceptance is recorded in [ACCEPTANCE-2026-12-12.md](ACCEPTANCE-2026-12-12.md) and Figma.
-- Project #5 is in **Review**. After this closeout is pushed, exact-head hosted CI must pass before merge.
-- Merge is limited to `bluent-v3`; do not merge to `Dev`, `main`, stable or v2.x, and do not publish packages or deploy.
-- Close Issue #472 and set Project #5 to Done only after the accepted PR is merged into `bluent-v3`.
+- PR [#625](https://github.com/vrassouli/Bluent/pull/625) was squash-merged into `bluent-v3` at `88dab1fbaa0549c7c54218d20d5b724766e0ba64`; exact merged head `b2a58e62f4d427f28531c5d70f681665975d9c0b` passed **10/10 workflows and 60/60 checks**.
+- Issue [#472](https://github.com/vrassouli/Bluent/issues/472) is **Closed** and the actual GitHub Project #5 Status is **Done**. Epic #416 has the completion note. GitHub automatically deleted the merged task branch.
+- Delegated technical/design acceptance is recorded in [ACCEPTANCE-2026-12-12.md](ACCEPTANCE-2026-12-12.md) and Figma version `2431956177976943092`.
+- Merge is limited to `bluent-v3`; no merge to `Dev`, `main`, stable or v2.x, and no package publication, release or deployment.
