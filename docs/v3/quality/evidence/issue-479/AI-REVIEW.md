@@ -4,6 +4,8 @@
 **Review type:** AI-performed delegated technical, source, accessibility and design review. This record is not a human designer signature, maintainer approval, native assistive-technology certification or pixel-diff certification.  
 **Task branch:** `v3/issue-479-wizard`  
 **Integration target:** `bluent-v3`  
+**Reviewed implementation/evidence commit:** `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5`
+
 **Review scope:** `Wizard`, `WizardStep`, generated styles/assets, demos, resources, docs, migration entry M67, task Skill, CLR inventory, renderer tests, real browser runtime and owned Penpot boards.
 
 ## Findings and remediation

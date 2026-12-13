@@ -5,7 +5,7 @@
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/479
-- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; source implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; follow-up API/evidence head `77bf8d104ee60998c70610a391293451e6f4b0ab`; current local review fixes are not yet pushed)
+- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; source implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; latest delegated review implementation commit `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5`; exact-head hosted CI pending)
 - Canonical reference: `docs/v3/components/wizard.md`
 - Design/API contract: `docs/v3/design/WIZARD-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/WIZARD-API-ASSET-INVENTORY.md`

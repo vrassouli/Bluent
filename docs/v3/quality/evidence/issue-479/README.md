@@ -1,6 +1,6 @@
 # Wizard #479 — quality evidence
 
-> Implementation in progress · `v3/issue-479-wizard` → `bluent-v3` · Draft PR [#638](https://github.com/vrassouli/Bluent/pull/638) · unreleased.
+> Implementation in progress · reviewed commit `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5` · `v3/issue-479-wizard` → `bluent-v3` · Draft PR [#638](https://github.com/vrassouli/Bluent/pull/638) · unreleased.
 
 ## Design
 
