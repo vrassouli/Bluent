@@ -47,7 +47,8 @@
     width: 100%;
 }
 
-.expanded ::deep .bui-tab-list > .header > .bui-overflow.vertical > .tab-item.vertical {
+/* SideMenu keeps vertical TabList navigation semantics, while expanded rows place icon and label inline. */
+.expanded ::deep .bui-tab-list > .header > .bui-overflow.vertical > .overflow-items > .tab-item.vertical {
     width: 100%;
     min-height: 36px;
     flex-direction: row;
