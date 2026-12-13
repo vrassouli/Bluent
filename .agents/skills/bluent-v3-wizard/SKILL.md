@@ -1,0 +1,48 @@
+# Bluent v3 Wizard — Issue #479 task Skill
+
+> Isolated implementation task · unreleased · In progress. Use only on `v3/issue-479-wizard` targeting `bluent-v3`; the 2.x consumer reference remains authoritative for released packages.
+
+## Sources of truth
+
+- Issue: https://github.com/vrassouli/Bluent/issues/479
+- Canonical reference: `docs/v3/components/wizard.md`
+- Design/API contract: `docs/v3/design/WIZARD-DESIGN-AND-API-CONTRACT.md`
+- API/asset inventory: `docs/v3/design/WIZARD-API-ASSET-INVENTORY.md`
+- Migration M67: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Evidence: `docs/v3/quality/evidence/issue-479/README.md`
+- Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 89 `051a1ecc-751a-80d6-8009-16cbed2a5118`, boards `051a1ecc-751a-80d6-8009-16cbed5883ca`, `051a1ecc-751a-80d6-8009-16cbef73fedf`, `051a1ecc-751a-80d6-8009-16cbf25a53ac`.
+- Source `src/Bluent.UI/Components/WizardComponent/`; styles `_wizard.scss`; shared demo `/components/wizards`; fixtures `/compatibility/wizards-server` and `/compatibility/wizards-wasm`; focused tests `WizardRenderSemanticsTests.cs`; browser runner `scripts/quality/probe_v3_wizard.mjs`.
+
+## Rules
+
+- Preserve the exact existing Wizard and WizardStep direct parameter surfaces. The inherited public surface includes `AdditionalAttributes`, `Class`, `Style`, `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`, computed `Id`, `GetClasses()`, `SetStateHasChanged()` and `DisposeAsync()`; the source inventory records declarations/defaults.
+- CurrentStep is zero-based. With CurrentStepChanged it is parent-owned and callback requests are awaited; otherwise the component tracks local navigation.
+- Await OnNext/OnPrevious before requesting transition. Exceptions prevent transition. OnDone runs only on final step with SubmitWhenDone=false; true changes final control to submit and does not call OnDone. Cancel calls OnCancel only.
+- AllowNext/AllowPrevious gate built-in buttons, not validation nor direct title navigation.
+- DeferredLoading keeps a stable panel shell but unmounts inactive child content; child-local state can be lost/recreated. Keep durable state in parent/model.
+- Progress is ordered list, not tabs/menu/tree. Only current item has aria-current=step. Optional native title buttons; stable hidden named group panels; focus panel after successful change. No arrow-key capture, roving tabindex or focus trap.
+- Dynamic step index updates and removal reindex siblings. Removing current chooses a valid surviving step and focuses replacement.
+- Orientation v3 visual meaning: horizontal progress above, vertical rail at inline-start; vertical reflows above panel at 640px. This is a documented visual migration change.
+- Use logical CSS, shared tokens, visible focus, RTL, responsive wrapping, reduced motion and forced-colors system values. No JS asset/global token. Visually hidden progress labels use a self-contained `.bui-wizard-visually-hidden` utility rather than depending on Bootstrap.
+
+## Verification
+
+```bash
+dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~WizardRenderSemanticsTests
+dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.Interactive.Client/Bluent.UI.Demo.Interactive.Client.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+npm run build --prefix src/Bluent.UI.Scripts
+npm run build:scss --prefix src/Bluent.UI
+python scripts/quality/check_v3_docs_contract.py
+python scripts/quality/check_v3_skill_contract.py
+python scripts/quality/check_markdown_links.py
+python scripts/quality/audit_v3_public_inventory.py --check
+node scripts/quality/probe_v3_wizard.mjs http://127.0.0.1:5197
+WIZARD_ROUTE=/compatibility/wizards-wasm WIZARD_RUNTIME_MODE='Production InteractiveWebAssembly' WIZARD_EVIDENCE_PREFIX=chrome-webassembly node scripts/quality/probe_v3_wizard.mjs http://127.0.0.1:5197
+dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
+dotnet test Bluent.sln --configuration Release --no-build
+```
+
+Retained local Production Chrome probes: `chrome-interactiveserver.json` (30/30, SignalR 101) and `chrome-webassembly.json` (30/30); both include full AX tree snapshots and desktop/mobile screenshots. `WizardsServerProbe.razor` uses the actual shared four-step demo; `WizardsWebAssemblyProbe.razor` uses the real component in a minimal client fixture because the client assembly does not reference the shared Demo.Pages assembly. Focused tests pass 15/15; full solution Release build has 0 warnings/errors and solution tests 647/647. HtmlRenderer / Chromium emulation is not native contrast or spoken screen-reader evidence. Edge is unavailable on this MacBook; native contrast and spoken AT remain separate. Never claim human design approval, native OS contrast or spoken AT without direct evidence. No merge to Dev/main/stable or 2.x package/release/deployment.

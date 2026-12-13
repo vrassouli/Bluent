@@ -1,0 +1,1028 @@
+{
+  "mode": "Production InteractiveServer · Chrome AX tree",
+  "progress": {
+    "nodeId": "154",
+    "parentId": "153",
+    "role": "list",
+    "name": "Progress",
+    "properties": []
+  },
+  "items": [
+    {
+      "nodeId": "129",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "130",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "131",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "132",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "progressText": [
+    "Account",
+    "Workspace",
+    "Members",
+    "Review"
+  ],
+  "activePanel": {
+    "nodeId": "133",
+    "parentId": "175",
+    "role": "group",
+    "name": "Account",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": true
+      },
+      {
+        "name": "labelledby",
+        "value": "nodeList"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "nodeId": "3",
+      "role": "RootWebArea",
+      "name": "Wizard WebAssembly probe",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "url",
+          "value": "http://127.0.0.1:5197/compatibility/wizards-wasm"
+        }
+      ]
+    },
+    {
+      "nodeId": "26",
+      "parentId": "3",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "27",
+      "parentId": "26",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "28",
+      "parentId": "27",
+      "role": "main",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "145",
+      "parentId": "28",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "146",
+      "parentId": "145",
+      "role": "heading",
+      "name": "Wizard WebAssembly probe",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "148",
+      "parentId": "145",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "150",
+      "parentId": "145",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "151",
+      "parentId": "150",
+      "role": "checkbox",
+      "name": "Allow navigation from step titles",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "checked",
+          "value": "false"
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "152",
+      "parentId": "150",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "122",
+      "parentId": "145",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "201",
+      "parentId": "145",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "123",
+      "parentId": "145",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "147",
+      "parentId": "146",
+      "role": "StaticText",
+      "name": "Wizard WebAssembly probe",
+      "properties": []
+    },
+    {
+      "nodeId": "149",
+      "parentId": "148",
+      "role": "StaticText",
+      "name": "Interactive WebAssembly runtime coverage for the Wizard component contract.",
+      "properties": []
+    },
+    {
+      "nodeId": "153",
+      "parentId": "122",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "154",
+      "parentId": "153",
+      "role": "list",
+      "name": "Progress",
+      "properties": []
+    },
+    {
+      "nodeId": "175",
+      "parentId": "153",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "133",
+      "parentId": "175",
+      "role": "group",
+      "name": "Account",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "191",
+      "parentId": "122",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "124",
+      "parentId": "191",
+      "role": "button",
+      "name": "Previous",
+      "properties": [
+        {
+          "name": "disabled",
+          "value": true
+        },
+        {
+          "name": "invalid",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "nodeId": "125",
+      "parentId": "191",
+      "role": "button",
+      "name": "Cancel",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "126",
+      "parentId": "191",
+      "role": "button",
+      "name": "Next",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "202",
+      "parentId": "201",
+      "role": "StaticText",
+      "name": "Ready.",
+      "properties": []
+    },
+    {
+      "nodeId": "203",
+      "parentId": "123",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "204",
+      "parentId": "203",
+      "role": "list",
+      "name": "Progress",
+      "properties": []
+    },
+    {
+      "nodeId": "220",
+      "parentId": "203",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "140",
+      "parentId": "220",
+      "role": "group",
+      "name": "Configure",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "229",
+      "parentId": "123",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "127",
+      "parentId": "229",
+      "role": "button",
+      "name": "Previous",
+      "properties": [
+        {
+          "name": "disabled",
+          "value": true
+        },
+        {
+          "name": "invalid",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "nodeId": "128",
+      "parentId": "229",
+      "role": "button",
+      "name": "Next",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "-1000000068",
+      "parentId": "147",
+      "role": "InlineTextBox",
+      "name": "Wizard WebAssembly probe",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000069",
+      "parentId": "149",
+      "role": "InlineTextBox",
+      "name": "Interactive WebAssembly runtime coverage for the Wizard component contract.",
+      "properties": []
+    },
+    {
+      "nodeId": "129",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "130",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "131",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "132",
+      "parentId": "154",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "143",
+      "parentId": "133",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "176",
+      "parentId": "143",
+      "role": "heading",
+      "name": "Account",
+      "properties": [
+        {
+          "name": "level",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "178",
+      "parentId": "143",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "192",
+      "parentId": "124",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "193",
+      "parentId": "192",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "195",
+      "parentId": "125",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "196",
+      "parentId": "195",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "198",
+      "parentId": "126",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "199",
+      "parentId": "198",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000079",
+      "parentId": "202",
+      "role": "InlineTextBox",
+      "name": "Ready.",
+      "properties": []
+    },
+    {
+      "nodeId": "137",
+      "parentId": "204",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "138",
+      "parentId": "204",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "139",
+      "parentId": "204",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "144",
+      "parentId": "140",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "221",
+      "parentId": "144",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "230",
+      "parentId": "127",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "231",
+      "parentId": "230",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "233",
+      "parentId": "128",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "234",
+      "parentId": "233",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "155",
+      "parentId": "129",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "160",
+      "parentId": "130",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "165",
+      "parentId": "131",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "170",
+      "parentId": "132",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "177",
+      "parentId": "176",
+      "role": "StaticText",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "179",
+      "parentId": "178",
+      "role": "StaticText",
+      "name": "Owner details",
+      "properties": []
+    },
+    {
+      "nodeId": "194",
+      "parentId": "193",
+      "role": "StaticText",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "197",
+      "parentId": "196",
+      "role": "StaticText",
+      "name": "Cancel",
+      "properties": []
+    },
+    {
+      "nodeId": "200",
+      "parentId": "199",
+      "role": "StaticText",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "205",
+      "parentId": "137",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "210",
+      "parentId": "138",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "215",
+      "parentId": "139",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "222",
+      "parentId": "221",
+      "role": "StaticText",
+      "name": "Configure.",
+      "properties": []
+    },
+    {
+      "nodeId": "232",
+      "parentId": "231",
+      "role": "StaticText",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "235",
+      "parentId": "234",
+      "role": "StaticText",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "156",
+      "parentId": "155",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "157",
+      "parentId": "156",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "158",
+      "parentId": "155",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "159",
+      "parentId": "158",
+      "role": "StaticText",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "161",
+      "parentId": "160",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "162",
+      "parentId": "161",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "163",
+      "parentId": "160",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "164",
+      "parentId": "163",
+      "role": "StaticText",
+      "name": "Workspace",
+      "properties": []
+    },
+    {
+      "nodeId": "166",
+      "parentId": "165",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "167",
+      "parentId": "166",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "168",
+      "parentId": "165",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "169",
+      "parentId": "168",
+      "role": "StaticText",
+      "name": "Members",
+      "properties": []
+    },
+    {
+      "nodeId": "171",
+      "parentId": "170",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "172",
+      "parentId": "171",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "173",
+      "parentId": "170",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "174",
+      "parentId": "173",
+      "role": "StaticText",
+      "name": "Review",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000074",
+      "parentId": "177",
+      "role": "InlineTextBox",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000075",
+      "parentId": "179",
+      "role": "InlineTextBox",
+      "name": "Owner details",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000076",
+      "parentId": "194",
+      "role": "InlineTextBox",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000077",
+      "parentId": "197",
+      "role": "InlineTextBox",
+      "name": "Cancel",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000078",
+      "parentId": "200",
+      "role": "InlineTextBox",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "206",
+      "parentId": "205",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "207",
+      "parentId": "206",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "208",
+      "parentId": "205",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "209",
+      "parentId": "208",
+      "role": "StaticText",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "211",
+      "parentId": "210",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "212",
+      "parentId": "211",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "213",
+      "parentId": "210",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "214",
+      "parentId": "213",
+      "role": "StaticText",
+      "name": "Verify",
+      "properties": []
+    },
+    {
+      "nodeId": "216",
+      "parentId": "215",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "217",
+      "parentId": "216",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "218",
+      "parentId": "215",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "219",
+      "parentId": "218",
+      "role": "StaticText",
+      "name": "Complete",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000083",
+      "parentId": "222",
+      "role": "InlineTextBox",
+      "name": "Configure.",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000084",
+      "parentId": "232",
+      "role": "InlineTextBox",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000085",
+      "parentId": "235",
+      "role": "InlineTextBox",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000070",
+      "parentId": "159",
+      "role": "InlineTextBox",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000071",
+      "parentId": "164",
+      "role": "InlineTextBox",
+      "name": "Workspace",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000072",
+      "parentId": "169",
+      "role": "InlineTextBox",
+      "name": "Members",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000073",
+      "parentId": "174",
+      "role": "InlineTextBox",
+      "name": "Review",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000080",
+      "parentId": "209",
+      "role": "InlineTextBox",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000081",
+      "parentId": "214",
+      "role": "InlineTextBox",
+      "name": "Verify",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000082",
+      "parentId": "219",
+      "role": "InlineTextBox",
+      "name": "Complete",
+      "properties": []
+    }
+  ]
+}

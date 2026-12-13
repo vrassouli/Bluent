@@ -1,228 +1,69 @@
 ﻿.bui-wizard {
-    --wizard-spacing: 7px;
-    --wizard-icon-size: 25px;
+    --wizard-step-size: 2rem;
+    --wizard-step-gap: 0.75rem;
     display: flex;
     flex-direction: column;
-    overflow: auto;
-
-    > .content {
-        display: flex;
-        flex: 1;
-        overflow: auto;
-        gap: var(--wizard-spacing);
-
-        > .steps {
-            display: flex;
-            flex-direction: column;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-
-            > li {
-                flex: 1;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: var(--wizard-spacing);
-                user-select: none;
-
-                > .layout {
-                    display: flex;
-                    align-self: start;
-                    align-items: center;
-                    gap: var(--wizard-spacing);
-
-                    > .icon {
-                        width: var(--wizard-icon-size);
-                        height: var(--wizard-icon-size);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        border-radius: var(--borderRadiusCircular);
-                        border: var(--strokeWidthThick) solid var(--colorBrandStroke1);
-                        transition-property: background-color;
-                        transition-duration: var(--durationFast);
-                        transition-timing-function: var(--curveEasyEase);
-                    }
-                }
-
-                &.current {
-                    > .layout {
-                        > .icon {
-                            background-color: var(--colorCompoundBrandBackground);
-                            color: var(--colorNeutralForegroundInverted);
-                        }
-
-                        > .title {
-                            font-weight: var(--fontWeightBold);
-                        }
-                    }
-                }
-
-                &.visited {
-                    > .layout {
-                        > .icon {
-                            background-color: var(--colorCompoundBrandBackground);
-                            color: var(--colorNeutralForegroundInverted);
-                        }
-                    }
-                }
-
-                &.active {
-                    cursor: pointer;
-                }
-
-                &::before {
-                    content: "";
-                    flex: 1;
-                    border-inline-start: 1px solid var(--colorNeutralStroke1);
-                    width: calc(100% - var(--wizard-icon-size));
-                }
-
-                &::after {
-                    content: "";
-                    flex: 1;
-                    border-inline-start: 1px solid var(--colorNeutralStroke1);
-                    width: calc(100% - var(--wizard-icon-size));
-                }
-
-                &:first-child {
-                    &::before {
-                        border-color: transparent;
-                    }
-                }
-
-                &:last-child {
-                    &::after {
-                        border-color: transparent;
-                    }
-                }
-            }
-        }
-
-        > .panels {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            overflow: auto;
-            padding: var(--wizard-spacing);
-
-            > .step {
-                display: none;
-
-                > .content {
-                    animation-fill-mode: both;
-                    animation-duration: var(--durationFast);
-                    animation-timing-function: var(--curveEasyEase);
-                }
-
-                &.current {
-                    display: block;
-                    animation-fill-mode: both;
-                    animation-duration: var(--durationFast);
-                    animation-timing-function: var(--curveEasyEase);
-                    animation-name: hide-scroll;
-                }
-            }
-
-            &.forward {
-                > .step {
-                    &.current {
-                        > .content {
-                            animation-name: slide-in-right, fade-in;
-                        }
-                    }
-                }
-            }
-
-            &.backward {
-                > .step {
-                    &.current {
-                        > .content {
-                            animation-name: slide-in-left, fade-in;
-                        }
-                    }
-                }
-            }
-        }
+    min-inline-size: 0;
+    color: var(--colorNeutralForeground1);
+    > .content { display: flex; flex: 1 1 auto; flex-direction: column; gap: 1.5rem; min-inline-size: 0; }
+    .steps { display: flex; flex-direction: row; gap: var(--wizard-step-gap); min-inline-size: 0; margin: 0; padding: 0.25rem 0 0.75rem; list-style: none; }
+    .bui-wizard-visually-hidden {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
 
-    > .nav {
-        display: flex;
-        flex-direction: row-reverse;
-        gap: var(--wizard-spacing);
-        padding: var(--wizard-spacing);
+    .step-item {
+        position: relative; display: flex; flex: 1 1 0; min-inline-size: 0; justify-content: center; text-align: center;
+        &:not(:last-child)::after { position: absolute; z-index: 0; inset-block-start: calc(var(--wizard-step-size) / 2); inset-inline-start: calc(50% + var(--wizard-step-size) / 2 + 0.25rem); inset-inline-end: calc(-50% + var(--wizard-step-size) / 2 + 0.25rem); border-block-start: 1px solid var(--colorNeutralStroke1); content: ""; }
+        .step-action, .step-static { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-inline-size: 0; max-inline-size: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; }
+        .step-action { cursor: pointer; border-radius: var(--borderRadiusMedium); &:hover .title { color: var(--colorNeutralForeground1Hover); text-decoration: underline; text-underline-offset: 0.2em; } &:focus-visible { outline: 2px solid var(--bui-button-focus-ring-color, var(--colorBrandBackground)); outline-offset: 3px; } }
+        .icon { display: inline-flex; flex: 0 0 var(--wizard-step-size); align-items: center; justify-content: center; inline-size: var(--wizard-step-size); block-size: var(--wizard-step-size); border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusCircular); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground2); font-weight: var(--fontWeightSemibold); transition: background-color var(--durationFast) var(--curveEasyEase), border-color var(--durationFast) var(--curveEasyEase), color var(--durationFast) var(--curveEasyEase); }
+        .title { display: block; max-inline-size: 100%; color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); overflow-wrap: anywhere; }
+        &.visited .icon, &.current .icon { border-color: var(--colorBrandBackground); background: var(--colorBrandBackground); color: var(--colorNeutralForegroundInverted); }
+        &.current .title { color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold); }
     }
-
+    .panels { flex: 1 1 auto; min-inline-size: 0; padding-block: 0.5rem; > .step { min-inline-size: 0; outline: none; &[hidden] { display: none !important; } &:not([hidden]) > .content { animation: wizard-panel-enter var(--durationFast) var(--curveEasyEase); } } }
+    > .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--colorNeutralStroke1); > :last-child { margin-inline-start: auto; } }
     &.vertical {
-        > .content {
+        > .content { display: grid; grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2fr); align-items: start; gap: 2rem; }
+        .steps { flex-direction: column; gap: 0.25rem; padding: 0; }
+        .step-item { justify-content: flex-start; text-align: start; &:not(:last-child)::after { inset-block-start: calc(var(--wizard-step-size) + 0.35rem); inset-block-end: -0.35rem; inset-inline-start: calc(var(--wizard-step-size) / 2 + 0.5rem); inset-inline-end: auto; border-block-start: 0; border-inline-start: 1px solid var(--colorNeutralStroke1); } .step-action, .step-static { flex-direction: row; align-items: flex-start; inline-size: 100%; padding: 0.5rem; text-align: start; } .title { padding-block-start: 0.4rem; } }
+    }
+}
+@keyframes wizard-panel-enter { from { opacity: 0.5; transform: translateY(0.25rem); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+    .bui-wizard.vertical > .content { display: flex; flex-direction: column; }
+    .bui-wizard.vertical .steps { flex-direction: row; flex-wrap: nowrap; gap: 0.25rem; }
+    .bui-wizard.vertical .step-item {
+        flex: 1 1 0;
+        justify-content: center;
+        text-align: center;
+        &:not(:last-child)::after {
+            inset-block-start: calc(var(--wizard-step-size) / 2);
+            inset-block-end: auto;
+            inset-inline-start: calc(50% + var(--wizard-step-size) / 2 + 0.125rem);
+            inset-inline-end: calc(-50% + var(--wizard-step-size) / 2 + 0.125rem);
+            border-block-start: 1px solid var(--colorNeutralStroke1);
+            border-inline-start: 0;
+        }
+        .step-action, .step-static {
             flex-direction: column;
-
-            > .steps {
-                flex-direction: row;
-
-                > li {
-                    flex-direction: row;
-
-                    > .layout {
-                        flex-direction: column;
-                    }
-
-                    &::before {
-                        width: unset;
-                        border-inline-start: unset;
-                        height: calc(100% - var(--wizard-icon-size));
-                        border-top: 1px solid var(--colorNeutralStroke1);
-                    }
-
-                    &::after {
-                        width: unset;
-                        border-inline-start: unset;
-                        height: calc(100% - var(--wizard-icon-size));
-                        border-top: 1px solid var(--colorNeutralStroke1);
-                    }
-
-                    &:first-child {
-                        &::before {
-                            border-color: transparent;
-                        }
-                    }
-
-                    &:last-child {
-                        &::after {
-                            border-color: transparent;
-                        }
-                    }
-                }
-            }
+            align-items: center;
+            inline-size: 100%;
+            padding: 0.25rem 0;
+            text-align: center;
         }
+        .title { padding-block-start: 0; }
     }
+    .bui-wizard .step-item .title { font-size: var(--fontSizeBase100); line-height: var(--lineHeightBase100); }
 }
-
-.rtl, [dir="rtl"] {
-    .bui-wizard {
-        > .content {
-            > .panels {
-                &.forward {
-                    > .step {
-                        &.current {
-                            > .content {
-                                animation-name: slide-in-left, fade-in;
-                            }
-                        }
-                    }
-                }
-
-                &.backward {
-                    > .step {
-                        &.current {
-                            > .content {
-                                animation-name: slide-in-right, fade-in;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
+@media (prefers-reduced-motion: reduce) { .bui-wizard .icon, .bui-wizard .panels > .step:not([hidden]) > .content { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { .bui-wizard .step-item .icon { border-color: ButtonText; background: Canvas; color: CanvasText; forced-color-adjust: auto; } .bui-wizard .step-item.visited .icon, .bui-wizard .step-item.current .icon { border-color: Highlight; background: Highlight; color: HighlightText; } .bui-wizard .step-action:focus-visible { outline-color: Highlight; } .bui-wizard .step-item:not(:last-child)::after { border-color: CanvasText; } }
