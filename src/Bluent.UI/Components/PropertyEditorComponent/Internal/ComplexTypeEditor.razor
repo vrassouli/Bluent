@@ -1,28 +1,9 @@
 @using Bluent.UI.Extensions
 @using Humanizer
-
-<div class="d-flex align-items-center mb-2 py-2 gap-2">
-    <Label Text="@Property.GetDisplayName().Humanize(LetterCasing.Sentence)"
-           Class="flex-fill"></Label>
-
-    @if (Value is null)
-    {
-        <i>No value!</i>
-    }
-    else
-    {
-        <Button Text="Clear"
-                Icon="@FluentIcons.Delete"
-                Color="Color.Danger"
-                Size="ButtonSize.Small"
-                OnClick="ClearValue"/>
-    }
+<div class="editor-row property-editor-complex-header">
+    <Bluent.UI.Components.Label Text="@Property.GetDisplayName().Humanize(LetterCasing.Sentence)" Class="flex-fill" />
+    @if (CanClear && Value is not null) { <Button Text="Clear" Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@ClearValue" /> }
+    @if (CanCreate && Value is null) { <Button Text="Create" Icon="@FluentIcons.Add" Size="ButtonSize.Small" OnClick="@CreateValue" /> }
 </div>
-@if (Value is not null)
-{
-    <PropertyEditor Categorize="false"
-                    Object="Value"
-                    PropertyUpdated="ValueUpdated"
-                    Class="bg-neutral-2"
-                    CommandManager="Editor.CommandManager"/>
-}
+@if (Value is null) { <div class="property-editor-empty" role="status">No value is set.</div> }
+else { <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly"><PropertyEditor Categorize="false" Object="@Value" PropertyUpdated="@ValueUpdated" Class="property-editor-nested" CommandManager="@Editor.CommandManager" /></CascadingValue> }

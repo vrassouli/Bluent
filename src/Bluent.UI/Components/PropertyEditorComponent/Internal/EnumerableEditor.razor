@@ -1,65 +1,34 @@
 @using Bluent.UI.Extensions
 @using Humanizer
-<div class="editor-row">
-    <Bluent.UI.Components.Label Text="@Property.GetDisplayName()"
-                                Class="flex-fill"/>
-
+<div class="editor-row property-editor-collection-header">
+    <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Class="flex-fill" />
     @if (CanAdd)
     {
-        <Button Text="Add"
-                Icon="@FluentIcons.Add"
-                ShowDropdownIndicator
-                Size="ButtonSize.Small">
-            <Dropdown>
-                <MenuList>
-                    @foreach (var type in ItemTypes)
-                    {
-                        <MenuItem Title="@type.Name.Humanize()"
-                                  OnClick="() => AddItem(type)"/>
-                    }
-                </MenuList>
-            </Dropdown>
-        </Button>
+        <Button Text="Add" Icon="@FluentIcons.Add" ShowDropdownIndicator Size="ButtonSize.Small"><Dropdown><MenuList>@foreach (var type in ItemTypes) { <MenuItem Title="@type.Name.Humanize()" OnClick="@(() => AddItem(type))" /> }</MenuList></Dropdown></Button>
     }
 </div>
-@if (Count <= 0)
-{
-    <div class="editor-row">
-        <i>No action is assigned.</i>
-    </div>
-}
+@if (Value is null) { <div class="property-editor-empty" role="status">Collection value is null.</div> }
+else if (Count == 0) { <div class="property-editor-empty" role="status">No items.</div> }
 else
 {
-    @foreach (var item in Value)
+    @foreach (var entry in Items)
     {
-        <div class="row-group" @key="item">
+        <div class="row-group property-editor-collection-item" @key="GetItemKey(entry.Item, entry.Index)">
             <div class="editor-row">
-                <Bluent.UI.Components.Label Text="@item.GetType().Name.Humanize()" Class="flex-fill"/>
-
-                @if (Count > 1)
+                <Bluent.UI.Components.Label Text="@(entry.Item?.GetType().Name.Humanize() ?? "Empty value")" Class="flex-fill" />
+                @if (CanMove && Count > 1)
                 {
                     <ButtonGroup>
-                        <Button Icon="@FluentIcons.ArrowUp"
-                                Size="ButtonSize.Small"
-                                OnClick="() => GoUp(item)"
-                                disabled="@(!CanGoUp(item))"/>
-
-                        <Button Icon="@FluentIcons.ArrowDown"
-                                Size="ButtonSize.Small"
-                                OnClick="() => GoDown(item)"
-                                disabled="@(!CanGoDown(item))"/>
+                        <Button Icon="@FluentIcons.ArrowUp" Size="ButtonSize.Small" OnClick="@(() => GoUp(entry.Item, entry.Index))" disabled="@(!CanGoUp(entry.Index))" aria-label="Move item up" Title="Move up" />
+                        <Button Icon="@FluentIcons.ArrowDown" Size="ButtonSize.Small" OnClick="@(() => GoDown(entry.Item, entry.Index))" disabled="@(!CanGoDown(entry.Index))" aria-label="Move item down" Title="Move down" />
                     </ButtonGroup>
                 }
-                <Button Icon="@FluentIcons.Delete"
-                        Size="ButtonSize.Small"
-                        OnClick="() => RemoveItem(item)"/>
+                @if (CanRemove)
+                { <Button Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@(() => RemoveItem(entry.Item, entry.Index))" aria-label="Remove item" Title="Remove" /> }
             </div>
-
-            <PropertyEditor Categorize="false"
-                            Object="item"
-                            PropertyUpdated="ValueUpdated"
-                            Class="bg-neutral-3 border-0"
-                            CommandManager="Editor.CommandManager"/>
+            @if (entry.Item is not null)
+            { <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly"><PropertyEditor Categorize="false" Object="@entry.Item" PropertyUpdated="@ValueUpdated" Class="property-editor-nested" CommandManager="@Editor.CommandManager" /></CascadingValue> }
+            else { <div class="property-editor-empty" role="status">Null item.</div> }
         </div>
     }
 }

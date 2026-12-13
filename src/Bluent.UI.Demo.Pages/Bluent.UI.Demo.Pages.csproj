@@ -60,6 +60,8 @@
       <AdditionalFiles Include="Pages\Components\Fields.razor" />
       <AdditionalFiles Include="Pages\Components\TextFields.razor" />
       <AdditionalFiles Include="Pages\Components\FileSelects.razor" />
+      <AdditionalFiles Include="Pages\Components\PropertyEditors.razor" />
+      <AdditionalFiles Include="Pages\Components\VirtualizedApproversEditor.razor" />
       <AdditionalFiles Include="Pages\Components\Icons.razor" />
       <AdditionalFiles Include="Pages\Components\Labels.razor" />
       <AdditionalFiles Include="Pages\Components\Links.razor" />

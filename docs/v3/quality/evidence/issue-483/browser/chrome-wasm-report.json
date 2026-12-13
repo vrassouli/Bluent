@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-13T17:34:07.173Z",
+  "browser": "Chrome/158.0.8127.108",
+  "protocol": "1.3",
+  "mode": "WebAssembly Debug",
+  "base": "http://127.0.0.1:50920",
+  "route": "/components/property-editors",
+  "viewport": "1440x1000 desktop; 390x844 mobile",
+  "checks": [
+    {
+      "name": "showcase and all public editor examples render",
+      "pass": true,
+      "detail": {
+        "h1": "PropertyEditor",
+        "editors": 7,
+        "labels": 22,
+        "allLabelsResolve": true,
+        "emptyStates": [
+          "No object is selected.",
+          "No editable properties are available."
+        ],
+        "rtl": "rtl",
+        "rawGenericText": false,
+        "custom": [
+          {
+            "rows": 0,
+            "header": "3 records"
+          },
+          {
+            "rows": 0,
+            "header": "3 records"
+          }
+        ],
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "scrollWidth": 1440
+        }
+      }
+    },
+    {
+      "name": "reflected numeric generic constraint stays out of visible markup",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "every rendered property label references a real input",
+      "pass": true,
+      "detail": {
+        "count": 22
+      }
+    },
+    {
+      "name": "null root and no-properties empty states are distinct",
+      "pass": true,
+      "detail": [
+        "No object is selected.",
+        "No editable properties are available."
+      ]
+    },
+    {
+      "name": "RTL editor inherits rtl writing direction",
+      "pass": true,
+      "detail": "rtl"
+    },
+    {
+      "name": "desktop layout has no horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "name": "light theme resolves the shared neutral background token",
+      "pass": true,
+      "detail": {
+        "mode": "light",
+        "background": "#fff"
+      }
+    },
+    {
+      "name": "dark theme switches the shared neutral background and persists",
+      "pass": true,
+      "detail": {
+        "mode": "dark",
+        "background": "#292929",
+        "persisted": "dark"
+      }
+    },
+    {
+      "name": "custom collection presents async virtualized records",
+      "pass": true,
+      "detail": "Approvers\n3 records\nAdd\nRefresh\nSimulate error"
+    },
+    {
+      "name": "Add inserts a new collection item and opens its detail editor",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores the collection rows and previous count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Redo reapplies the exact added collection item",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Edit opens a separate nested PropertyEditor for the selected object",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "async provider failure displays a role=alert message and retry action",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "retry restores the async collection view",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "80-item demo collection is virtualized with fixed-height visible rows",
+      "pass": true,
+      "detail": {
+        "rows": 9,
+        "total": "Approvers\n80 records\nAdd\nRefresh\nSimulate error",
+        "listHeight": 382,
+        "scrollHeight": 5120,
+        "rowHeight": 64
+      }
+    },
+    {
+      "name": "virtualizer loads final records when scrolled to the end",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "last virtualized record opens a separate nested detail editor",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard Tab moves focus to a focus-visible interactive element",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "",
+        "name": "Toggle demo navigation",
+        "focusVisible": true,
+        "outline": "solid",
+        "width": "2px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "390px mobile viewport reflows without horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390,
+        "rtl": "rtl"
+      }
+    },
+    {
+      "name": "forced-colors mode activates semantic system-color styling",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "bg": "rgb(0, 0, 0)",
+        "fg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "no uncaught runtime/console errors during tested interactions",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "result": "PASS"
+}

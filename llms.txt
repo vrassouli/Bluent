@@ -252,3 +252,12 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - Task Skill: https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-tilelayout/SKILL.md
 - Demo route: /components/tile-layouts
 - TileLayout is CSS-only content layout; do not assume data virtualization, grid semantics, or keyboard-grid behavior. The existing 2.x reference remains authoritative for released consumers.
+
+## Bluent v3 development references (unreleased)
+- [PropertyEditor v3 component reference](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/property-editor.md)
+- [PropertyEditor Fluent design and API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md)
+- [PropertyEditor API and asset inventory](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-API-ASSET-INVENTORY.md)
+- [PropertyEditor issue evidence and verification limits](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/evidence/issue-483/README.md)
+- PropertyEditor task Skill: `.agents/skills/bluent-v3-propertyeditor/SKILL.md`
+
+These are unreleased development references on the `bluent-v3` integration line; the legacy 2.x component reference above remains authoritative for released consumers.

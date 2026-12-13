@@ -5,6 +5,10 @@ All notable changes to Bluent will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as described in [RELEASING.md](RELEASING.md).
 
 ## [Unreleased]
+### PropertyEditor (#483) - reflected object editing and undoable collections
+
+- [Bluent.UI, v3 development] Preserve the six source-backed PropertyEditor parameters and command helper API; correct nested EditorRootObject propagation and keep one root-owned CommandManager.CommandExecuted subscription. Generic collection add/remove and ordered IList reorder commands preserve item identity/index for Undo/Redo, support null entries and fail fast on external mutation. Existing Bluent field controls remain the input owners; public provider/type-registry customization points remain explicit. Add a categorized/flat/nested/collection/RTL/80-item showcase, canonical v3 docs, Penpot/API contract, API inventory, M70 migration and task Skill. The component edits the caller-owned in-memory model only; it does not fetch, save or validate remotely, and has no built-in collection virtualization. The demo uses the public provider seam for a fixed-row virtualized summary. Collection command tests: 19/19; focused HtmlRenderer/API tests: 7/7; full Release solution: 702/702. Local Chrome/WebAssembly Debug interaction evidence: 22/22 across theme, RTL, responsive, collection, virtualization and keyboard checks. Production InteractiveServer and native OS/screen-reader acceptance are not claimed. This is unreleased isolated v3 work; released 2.x sources, docs and packages are unchanged. See [PropertyEditor v3 reference](docs/v3/components/property-editor.md) and [M70](docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
+
 
 ### MediaQuery (#484) — reactive viewport breakpoint observer
 
