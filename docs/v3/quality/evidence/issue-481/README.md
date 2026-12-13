@@ -20,6 +20,9 @@ Three editable boards were created and visually inspected from Penpot exports. D
 
 - CSS: `src/Bluent.UI/Styles/Components/_tile-layout.scss`
 - Demo: `/components/tile-layouts`
+- InteractiveServer probe: `/compatibility/tile-layouts-server`
+- InteractiveWebAssembly probe: `/compatibility/tile-layouts-wasm`
+- CI integration: `scripts/quality/probe_v3_compatibility_runtime.mjs` adds TileLayout-specific interaction, 320px overflow, RTL, native child Tab-order, AX-tree and desktop/mobile PNG checks to the four-cell Chrome/Edge × Server/WASM job.
 - Navigation: `src/Bluent.UI.Demo.Pages/Layout/Side.razor`
 - Focused renderer/API/CSS tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`
 - Canonical docs: `docs/v3/components/tile-layout.md`

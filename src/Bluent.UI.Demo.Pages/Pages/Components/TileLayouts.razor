@@ -10,6 +10,11 @@
             <h1>TileLayout</h1>
             <p class="text-neutral-foreground-2">A content-first CSS Grid primitive for responsive tile composition. Configure the minimum cell width and gap; child components keep their own data, semantics and interactions.</p>
         </header>
+        <span id="tile-layout-interactive-ready"
+              data-testid="tile-layout-interactive-ready"
+              data-ready="@(_interactiveReady ? "true" : "false")"
+              class="visually-hidden"
+              role="status">TileLayout showcase ready</span>
 
         <section class="mb-7" aria-labelledby="tile-layout-playground-title">
             <h2 id="tile-layout-playground-title">Interactive playground</h2>
@@ -73,7 +78,7 @@
                     }
                 </TileLayout>
             </div>
-            <p class="small text-neutral-foreground-3 mt-2" aria-live="polite">@(_selectedTile is null ? "Use a tile action to test native keyboard and pointer behavior." : $"Selected workspace {_selectedTile}.")</p>
+            <p class="small text-neutral-foreground-3 mt-2" data-testid="tile-layout-selection" aria-live="polite">@(_selectedTile is null ? "Use a tile action to test native keyboard and pointer behavior." : $"Selected workspace {_selectedTile}.")</p>
         </section>
 
         <section class="mb-7" aria-labelledby="tile-layout-narrow-title">
@@ -165,6 +170,18 @@
     private string _direction = "ltr";
     private int _tileCount = 18;
     private int? _selectedTile;
+    private bool _interactiveReady;
 
     private void SelectTile(int number) => _selectedTile = number;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
 }

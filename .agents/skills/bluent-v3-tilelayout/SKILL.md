@@ -16,6 +16,7 @@
 - Styles: `src/Bluent.UI/Styles/Components/_tile-layout.scss`.
 - Demo: `/components/tile-layouts`, `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor`.
 - InteractiveServer host: `/compatibility/tile-layouts-server`, `src/Bluent.UI.Demo.SSR/Components/Pages/TileLayoutsServerProbe.razor`.
+- InteractiveWebAssembly host: `/compatibility/tile-layouts-wasm`, `src/Bluent.UI.Demo.Interactive.Client/Pages/TileLayoutsWebAssemblyProbe.razor`.
 - Focused tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`.
 
 ## API boundaries

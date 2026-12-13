@@ -27,6 +27,8 @@ No public methods, events, callback parameters, enums, data-provider types or Ti
 | Shipped CSS | `src/Bluent.UI/wwwroot/bluent.ui.components.min.css` | Bundled/minified runtime asset. |
 | Demo page | `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor` | Showcase route `/components/tile-layouts`. |
 | SSR probe | `src/Bluent.UI.Demo.SSR/Components/Pages/TileLayoutsServerProbe.razor` | Reuses the exact shared showcase at `/compatibility/tile-layouts-server` under `InteractiveServer`. |
+| WebAssembly probe | `src/Bluent.UI.Demo.Interactive.Client/Pages/TileLayoutsWebAssemblyProbe.razor` | Component-specific `InteractiveWebAssembly` route `/compatibility/tile-layouts-wasm`, with live CSS values, RTL, child actions and narrow parent. |
+| WebAssembly probe styles | `src/Bluent.UI.Demo.Interactive.Client/Pages/TileLayoutsWebAssemblyProbe.razor.css` | Scoped QA fixture styles using existing theme/brand tokens. |
 | Demo scoped CSS | `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor.css` | Showcase-only styling, not a package asset. |
 | Renderer/API tests | `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs` | Source contract and HtmlRenderer assertions. |
 

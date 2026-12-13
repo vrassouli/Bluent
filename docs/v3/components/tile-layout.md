@@ -11,6 +11,7 @@
 - Styles: `src/Bluent.UI/Styles/Components/_tile-layout.scss`
 - Showcase: `/components/tile-layouts` — `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor`
 - Production InteractiveServer probe: `/compatibility/tile-layouts-server` — `src/Bluent.UI.Demo.SSR/Components/Pages/TileLayoutsServerProbe.razor`
+- Production InteractiveWebAssembly probe: `/compatibility/tile-layouts-wasm` — `src/Bluent.UI.Demo.Interactive.Client/Pages/TileLayoutsWebAssemblyProbe.razor`
 - Tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`
 - Design/API: [TileLayout design contract](../design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md)
 - Public API/assets: [TileLayout source and asset inventory](../design/TILELAYOUT-API-ASSET-INVENTORY.md)
