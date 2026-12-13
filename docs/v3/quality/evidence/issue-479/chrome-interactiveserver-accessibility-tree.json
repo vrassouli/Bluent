@@ -81,7 +81,7 @@
   },
   "nodes": [
     {
-      "nodeId": "7",
+      "nodeId": "4",
       "role": "RootWebArea",
       "name": "Wizards",
       "properties": [
@@ -96,8 +96,15 @@
       ]
     },
     {
+      "nodeId": "31",
+      "parentId": "4",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
       "nodeId": "32",
-      "parentId": "7",
+      "parentId": "31",
       "role": "none",
       "name": "",
       "properties": []
@@ -105,62 +112,55 @@
     {
       "nodeId": "33",
       "parentId": "32",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "34",
-      "parentId": "33",
       "role": "main",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "256",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "265",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "274",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "283",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "292",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "301",
-      "parentId": "34",
+      "parentId": "33",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "310",
-      "parentId": "34",
+      "parentId": "33",
       "role": "none",
       "name": "",
       "properties": []

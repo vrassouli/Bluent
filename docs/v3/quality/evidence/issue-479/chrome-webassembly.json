@@ -7,8 +7,8 @@
     "390x844",
     "320x760"
   ],
-  "total": 30,
-  "passed": 30,
+  "total": 32,
+  "passed": 32,
   "failed": 0,
   "results": [
     {
@@ -50,28 +50,16 @@
       "pass": true,
       "detail": {
         "progress": {
-          "nodeId": "154",
-          "parentId": "153",
+          "nodeId": "155",
+          "parentId": "154",
           "role": "list",
           "name": "Progress",
           "properties": []
         },
         "items": [
           {
-            "nodeId": "129",
-            "parentId": "154",
-            "role": "listitem",
-            "name": "",
-            "properties": [
-              {
-                "name": "level",
-                "value": 1
-              }
-            ]
-          },
-          {
             "nodeId": "130",
-            "parentId": "154",
+            "parentId": "155",
             "role": "listitem",
             "name": "",
             "properties": [
@@ -83,7 +71,7 @@
           },
           {
             "nodeId": "131",
-            "parentId": "154",
+            "parentId": "155",
             "role": "listitem",
             "name": "",
             "properties": [
@@ -95,7 +83,19 @@
           },
           {
             "nodeId": "132",
-            "parentId": "154",
+            "parentId": "155",
+            "role": "listitem",
+            "name": "",
+            "properties": [
+              {
+                "name": "level",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "nodeId": "133",
+            "parentId": "155",
             "role": "listitem",
             "name": "",
             "properties": [
@@ -113,8 +113,8 @@
           "Review"
         ],
         "activePanel": {
-          "nodeId": "133",
-          "parentId": "175",
+          "nodeId": "134",
+          "parentId": "176",
           "role": "group",
           "name": "Account",
           "properties": [
@@ -252,8 +252,54 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 485.84375,
-        "panelY": 593.84375,
-        "direction": "row"
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
       }
     },
     {
@@ -263,8 +309,54 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 485.84375,
-        "panelY": 593.84375,
-        "direction": "row"
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
       }
     },
     {
@@ -274,8 +366,104 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 485.84375,
-        "panelY": 593.84375,
-        "direction": "row"
+        "panelY": 579.84375,
+        "direction": "row",
+        "steps": {
+          "x": 33.59375,
+          "width": 322.8125,
+          "scrollWidth": 323,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 104.9375,
+              "actionWidth": 104.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "390px compact vertical progress keeps each title unbroken and fully visible",
+      "pass": true,
+      "detail": {
+        "x": 33.59375,
+        "width": 322.8125,
+        "scrollWidth": 323,
+        "items": [
+          {
+            "label": "Configure",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 49.6875,
+            "titleScrollWidth": 50,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Verify",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 28,
+            "titleScrollWidth": 28,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Complete",
+            "itemWidth": 104.9375,
+            "actionWidth": 104.9375,
+            "titleWidth": 46.328125,
+            "titleScrollWidth": 46,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          }
+        ]
       }
     },
     {
@@ -283,7 +471,63 @@
       "pass": true,
       "detail": {
         "width": 320,
-        "scroll": 320
+        "scroll": 320,
+        "stepsWidth": 258.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px compact vertical progress keeps every title on one readable line without clipping",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scroll": 320,
+        "stepsWidth": 258.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
       }
     },
     {

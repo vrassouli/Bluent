@@ -7,7 +7,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class Wizard
+public partial class Wizard : IAsyncDisposable
 {
     private readonly List<WizardStep> _steps = new();
     private string? _transitionDirection;
@@ -235,10 +235,12 @@ public partial class Wizard
     private static int NormalizeStep(int value, int count)
         => count == 0 ? Math.Max(0, value) : Math.Clamp(value, 0, count - 1);
 
-    public override ValueTask DisposeAsync()
+    // Re-map the inherited disposal contract explicitly so lifecycle cleanup
+    // does not add a new public declared CLR method to Wizard.
+    async ValueTask IAsyncDisposable.DisposeAsync()
     {
         _disposed = true;
         _pendingFocusStep = null;
-        return base.DisposeAsync();
+        await base.DisposeAsync();
     }
 }

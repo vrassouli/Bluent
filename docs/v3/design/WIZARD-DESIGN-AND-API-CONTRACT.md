@@ -1,10 +1,10 @@
 # Wizard — Fluent 2 design and API contract (#479)
 
-> **Engineering proposal · owned Penpot · DRAFT.** Not a released v3 consumer specification.
+> **AI-reviewed engineering proposal · owned Penpot · DRAFT.** Delegated source/design review is recorded; no human designer signature is implied. Not a released v3 consumer specification.
 
 ## Design provenance
 
-Owned file **Bluent v3 Design System**, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`. Page 89 `051a1ecc-751a-80d6-8009-16cbed2a5118` (`89 · Wizard anatomy, states & interaction · #479 · DRAFT`). Editable boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. Boards were source-reconciled and visually inspected; they are not human designer approval or pixel-diff certification.
+Owned file **Bluent v3 Design System**, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`. Page 89 `051a1ecc-751a-80d6-8009-16cbed2a5118` (`89 · Wizard · AI REVIEWED · DRAFT`). Editable boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. All three boards are marked `AI REVIEWED · SOURCE-ALIGNED · DELEGATED` and were visually inspected against source and behavior. The accessibility/responsive board contains editable RTL inline-start and 320px compact-progress specimens. This is delegated AI review, not a human designer signature or pixel-diff certification; the page and boards remain DRAFT.
 
 ## Intent and layout
 
@@ -36,7 +36,7 @@ Step registration follows display order; later `IndexChanged` callbacks are awai
 
 ## Theme, direction and responsive behavior
 
-Use existing shared Fluent-derived semantic tokens and logical properties. RTL vertical rail is at inline-start. Titles wrap. Visible focus uses the established Bluent button focus-ring variable. Reduced motion disables panel/icon transitions. Forced colors use system Canvas/CanvasText/Highlight values. Browser-emulated forced colors and accessibility-tree inspection are not native OS contrast or spoken AT evidence.
+Use existing shared Fluent-derived semantic tokens and logical properties. RTL vertical rail is at inline-start. Long titles wrap only at natural word boundaries. In the compact mobile layout, the progress row stretches across available inline space so common short titles remain on one line rather than breaking inside a word. Visible focus uses the established Bluent button focus-ring variable. Reduced motion disables panel/icon transitions. Forced colors use system Canvas/CanvasText/Highlight values. Browser-emulated forced colors and accessibility-tree inspection are not native OS contrast or spoken AT evidence.
 
 ## Public API
 
@@ -54,4 +54,4 @@ Preserve all current direct parameters exactly. Wizard: `ChildContent`, `Orienta
 
 ## Review record and open gates
 
-AI-performed source/API/design review covers anatomy, orientation, CurrentStep ownership, callbacks, step order, DeferredLoading, panel ID references, focus target, RTL, narrow layout, theme and motion. Still open: final implementation-to-board parity, browser matrix, native Windows Contrast Themes, spoken AT and exact-head hosted CI. No human design signature is claimed.
+AI-performed delegated review completed for source/API compatibility, lifecycle/disposal, anatomy, orientation, CurrentStep ownership, callback ordering/failure, step order, DeferredLoading, panel ID references, focus target, RTL, responsive layout at 390px and 320px, theme, reduced motion and browser-emulated forced colors. The editable Penpot specimens were reconciled against the implementation and reviewed; this is not a human designer sign-off or pixel-diff certification. Remaining evidence boundaries: hosted exact-head CI must pass; Edge is covered only by hosted browser CI, not the local Mac run; native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain untested.

@@ -224,6 +224,27 @@ public sealed class WizardRenderSemanticsTests
         Assert.Multiple(() => { Assert.That(GetDirectParameters(typeof(Wizard)), Is.EqualTo(new[] { "AllowNext", "AllowPrevious", "CanCancel", "ChildContent", "CurrentStep", "CurrentStepChanged", "DisplayNavigationButtons", "DisplayStepTitles", "LabelCancel", "LabelDone", "LabelNext", "LabelPrevious", "NavigateOnStepClick", "OnCancel", "OnDone", "OnNext", "OnPrevious", "Orientation", "StepTitleClass", "SubmitWhenDone" })); Assert.That(GetDirectParameters(typeof(WizardStep)), Is.EqualTo(new[] { "ChildContent", "DeferredLoading", "Index", "IndexChanged", "Title" })); });
     }
     [Test]
+    public void WizardKeepsDisposalInheritedWithoutAddingANewPublicDeclaredMethod()
+    {
+        var declaredMethods = typeof(Wizard)
+            .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)
+            .Where(method => !method.IsSpecialName)
+            .Select(method => method.Name)
+            .OrderBy(name => name, StringComparer.Ordinal)
+            .ToArray();
+        var disposalMethod = typeof(Wizard)
+            .GetInterfaceMap(typeof(IAsyncDisposable))
+            .TargetMethods
+            .Single(method => method.Name.Contains("DisposeAsync", StringComparison.Ordinal));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(declaredMethods, Is.EqualTo(new[] { "GetClasses" }));
+            Assert.That(disposalMethod.IsPublic, Is.False);
+        });
+    }
+
+    [Test]
     public void NavigationCallbacksKeepTheirExistingAwaitableEventCallbackTypes()
     {
         Assert.Multiple(() => { Assert.That(typeof(Wizard).GetProperty(nameof(Wizard.CurrentStepChanged))?.PropertyType, Is.EqualTo(typeof(EventCallback<int>))); Assert.That(typeof(Wizard).GetProperty(nameof(Wizard.OnNext))?.PropertyType, Is.EqualTo(typeof(EventCallback))); Assert.That(typeof(Wizard).GetProperty(nameof(Wizard.OnPrevious))?.PropertyType, Is.EqualTo(typeof(EventCallback))); Assert.That(typeof(Wizard).GetProperty(nameof(Wizard.OnDone))?.PropertyType, Is.EqualTo(typeof(EventCallback))); Assert.That(typeof(Wizard).GetProperty(nameof(Wizard.OnCancel))?.PropertyType, Is.EqualTo(typeof(EventCallback))); });

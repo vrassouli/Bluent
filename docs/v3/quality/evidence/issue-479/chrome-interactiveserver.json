@@ -7,8 +7,8 @@
     "390x844",
     "320x760"
   ],
-  "total": 30,
-  "passed": 30,
+  "total": 32,
+  "passed": 32,
   "failed": 0,
   "results": [
     {
@@ -22,7 +22,7 @@
       "detail": [
         {
           "type": "WebSocket",
-          "url": "ws://127.0.0.1:5197/_blazor?id=C2_5sek93AdpI3Vn9c172g",
+          "url": "ws://127.0.0.1:5197/_blazor?id=sIPQkIhBI9u2hxbAYecVcA",
           "status": 101
         }
       ]
@@ -258,8 +258,54 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 834.3125,
-        "panelY": 942.3125,
-        "direction": "row"
+        "panelY": 928.3125,
+        "direction": "row",
+        "steps": {
+          "x": 45.59375,
+          "width": 298.8125,
+          "scrollWidth": 299,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
       }
     },
     {
@@ -269,8 +315,54 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 834.3125,
-        "panelY": 942.3125,
-        "direction": "row"
+        "panelY": 928.3125,
+        "direction": "row",
+        "steps": {
+          "x": 45.59375,
+          "width": 298.8125,
+          "scrollWidth": 299,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
       }
     },
     {
@@ -280,8 +372,104 @@
         "width": 390,
         "scroll": 390,
         "stepsY": 834.3125,
-        "panelY": 942.3125,
-        "direction": "row"
+        "panelY": 928.3125,
+        "direction": "row",
+        "steps": {
+          "x": 45.59375,
+          "width": 298.8125,
+          "scrollWidth": 299,
+          "items": [
+            {
+              "label": "Configure",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 49.6875,
+              "titleScrollWidth": 50,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Verify",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 28,
+              "titleScrollWidth": 28,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            },
+            {
+              "label": "Complete",
+              "itemWidth": 96.9375,
+              "actionWidth": 96.9375,
+              "titleWidth": 46.328125,
+              "titleScrollWidth": 46,
+              "titleClientHeight": 14,
+              "titleScrollHeight": 14,
+              "lineHeight": 14,
+              "font": "10px",
+              "overflowWrap": "normal",
+              "wordBreak": "normal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "390px compact vertical progress keeps each title unbroken and fully visible",
+      "pass": true,
+      "detail": {
+        "x": 45.59375,
+        "width": 298.8125,
+        "scrollWidth": 299,
+        "items": [
+          {
+            "label": "Configure",
+            "itemWidth": 96.9375,
+            "actionWidth": 96.9375,
+            "titleWidth": 49.6875,
+            "titleScrollWidth": 50,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Verify",
+            "itemWidth": 96.9375,
+            "actionWidth": 96.9375,
+            "titleWidth": 28,
+            "titleScrollWidth": 28,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          },
+          {
+            "label": "Complete",
+            "itemWidth": 96.9375,
+            "actionWidth": 96.9375,
+            "titleWidth": 46.328125,
+            "titleScrollWidth": 46,
+            "titleClientHeight": 14,
+            "titleScrollHeight": 14,
+            "lineHeight": 14,
+            "font": "10px",
+            "overflowWrap": "normal",
+            "wordBreak": "normal"
+          }
+        ]
       }
     },
     {
@@ -289,7 +477,63 @@
       "pass": true,
       "detail": {
         "width": 320,
-        "scroll": 320
+        "scroll": 320,
+        "stepsWidth": 234.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px compact vertical progress keeps every title on one readable line without clipping",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scroll": 320,
+        "stepsWidth": 234.40625,
+        "labels": [
+          {
+            "label": "Configure",
+            "width": 49.6875,
+            "scrollWidth": 50,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Verify",
+            "width": 28,
+            "scrollWidth": 28,
+            "height": 14,
+            "lineHeight": 14
+          },
+          {
+            "label": "Complete",
+            "width": 46.328125,
+            "scrollWidth": 46,
+            "height": 14,
+            "lineHeight": 14
+          }
+        ]
       }
     },
     {
@@ -348,7 +592,7 @@
   "runtimeSignals": [
     {
       "type": "WebSocket",
-      "url": "ws://127.0.0.1:5197/_blazor?id=C2_5sek93AdpI3Vn9c172g",
+      "url": "ws://127.0.0.1:5197/_blazor?id=sIPQkIhBI9u2hxbAYecVcA",
       "status": 101
     }
   ]

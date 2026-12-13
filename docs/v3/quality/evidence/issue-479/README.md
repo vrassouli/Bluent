@@ -4,25 +4,27 @@
 
 ## Design
 
-Owned Penpot file Bluent v3 Design System (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 89 `051a1ecc-751a-80d6-8009-16cbed2a5118`. Editable draft boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. Source-reconciled and visually inspected; not a human designer sign-off or pixel-diff certification.
+Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 89 (`051a1ecc-751a-80d6-8009-16cbed2a5118`). Editable boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. All three boards are marked `AI REVIEWED · SOURCE-ALIGNED · DELEGATED` and were visually inspected against source and behavior. The accessibility/responsive board now includes editable RTL inline-start rail and 320px compact three-step specimens. This is not independent human designer approval or pixel-diff certification; retain the design proposal as DRAFT until any separate product/design approval is recorded.
 
-## Checkpoint
+## Review and validation checkpoint · 2026-12-13
 
-- [x] Project #5 Status advanced Backlog → Ready → In progress; transition recorded on Issue #479.
-- [x] Isolated task branch created from `origin/bluent-v3` after clean status check.
-- [x] Current Wizard/WizardStep source and public parameters audited.
-- [x] Penpot page and three editable boards created.
-- [x] Focused renderer suite: 15/15 passed (2026-12-13), including nonzero initial CurrentStep, fa-IR resource fallback, dynamic insert/remove and sibling IndexChanged, awaited async callbacks, callback rejection and final SubmitWhenDone behavior.
-- [x] Ordered progress list, single current item, panel ID references, hidden inactive panels, optional native title buttons and deferred child rendering checked.
-- [x] Shared four-step demo reviewed and built in Demo.Pages / Production InteractiveServer. A separate minimal Wizard fixture in the existing client project exercises InteractiveWebAssembly without adding a project dependency on the shared demo-pages assembly.
-- [x] SCSS compiled; Bluent.UI, Demo.Pages, Demo.Interactive.Client and Demo.SSR Release builds passed with zero warnings/errors; full solution Release build passed with zero warnings/errors; full solution tests 647/647 passed.
-- [x] Dynamic insertion/removal, async callback lifecycle, nonzero initial index, fa-IR localization and hidden-title accessibility regressions; inherited public API inventory recorded in `WIZARD-API-ASSET-INVENTORY.md`.
-- [x] Production Chrome InteractiveServer: `chrome-interactiveserver.json` — 30/30 assertions; real SignalR WebSocket 101; callback/navigation, focus, deferred mount/remount, Tab/Enter, RTL, 390/320px reflow, Light/Dark tokens, browser-emulated forced-colors/reduced motion; no unhandled JS errors.
-- [x] Production Chrome InteractiveWebAssembly: `chrome-webassembly.json` — 30/30 assertions against the same Wizard component contract; hydration, focus, keyboard, responsive/RTL, theme and motion/forced-colors checks.
-- [x] Full Chromium accessibility-tree snapshots retained for both render modes; named Progress list, all four step labels and active named panel resolved. Four viewport screenshots retained (desktop/mobile × Server/WASM).
-- [ ] Edge browser evidence; Edge is not installed on the MacBook runner. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver output are not available from this MacBook run.
-- [ ] Exact-head hosted CI and delegated review completion. Commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb` is pushed and opened as Draft PR #638 targeting `bluent-v3`; CI was still running when this checkpoint was written.
+- [x] Task branch isolated from `bluent-v3`; PR #638 targets `bluent-v3` only. No work was merged into `Dev`, `main`, stable or 2.x.
+- [x] Existing direct public parameter surfaces of `Wizard` and `WizardStep` reviewed. The inherited lifecycle contract is preserved without introducing a new public declared `DisposeAsync` method on `Wizard`.
+- [x] CLR public API contract checker passes: 140 public CLR component types / 8 shared base contracts, with no inventory drift. Focused reflection suite passes 16/16, including `WizardKeepsDisposalInheritedWithoutAddingANewPublicDeclaredMethod`.
+- [x] The focused renderer suite covers ordered progress/current marker, panel ID references and hidden state, title navigation, `DeferredLoading`, dynamic insertion/removal/index changes, awaited callbacks and failure, final submit behavior, nonzero initial step, fa-IR resource fallback, and the public-disposal invariant.
+- [x] SCSS compiled. The full `Bluent.sln` Release build completed with warnings as errors and zero warnings/errors.
+- [x] Production Chrome InteractiveServer: `chrome-interactiveserver.json` — 32/32 assertions; real SignalR WebSocket 101; named Progress list, panels/current item, callback/navigation, deferred mount/remount, focus, Tab/Enter, RTL, light/dark, reduced-motion and forced-colors emulation; no unhandled JS errors.
+- [x] Production Chrome InteractiveWebAssembly: `chrome-webassembly.json` — 32/32 assertions against the real Wizard component contract; hydration, focus, keyboard, responsive/RTL, theme and motion/forced-colors checks.
+- [x] Responsive regression found during visual review was fixed. The vertical layout's mobile flex column now stretches children to the available inline size; title wrapping no longer splits inside words. At both 390px and 320px, `Configure`, `Verify`, and `Complete` remain one-line and unclipped; document `scrollWidth` equals viewport width. This is covered by explicit browser assertions in both render modes.
+- [x] Full Chromium accessibility-tree snapshots retained for both render modes; named Progress list, all four step labels and active named panel resolved. Desktop/mobile screenshots retained.
+- [x] The added public disposal implementation is an explicit non-public `IAsyncDisposable` re-map, following the component lifecycle pattern already used in Bluent. Cleanup still marks Wizard disposed and clears pending focus before base disposal.
+- [x] Full Release solution test suite: 648/648 passed. V3 docs contract, Skill contract, public inventory audit, compiled CLR inventory and Markdown link checks passed.
+- [ ] Exact-head hosted CI: the earlier PR snapshot had a compiled CLR baseline failure (now corrected locally) and an Edge/Server browser failure in the shared Modal/Popover Escape test, unrelated to Wizard. Recheck after this follow-up commit is pushed; do not treat older-head CI as evidence for the new head.
+
+## Delegated AI review record
+
+An independent AI-performed source/API/design/accessibility review was completed for the criteria above. The initial findings were (1) a public `DisposeAsync` declaration that changed the compiled CLR inventory and (2) a mobile compact progress row that shrink-wrapped and split `Configure`/`Complete` mid-word. Both were corrected and covered by regression checks. The full review record is in `AI-REVIEW.md`.
 
 ## Limitations
 
-No per-step validator, completed-step collection, automatic persistence, provider, URL synchronization or virtualization exists in the current public API. `DeferredLoading` recreates child components when activated again. `Orientation` visual meaning changes in v3; migration M67 documents it. Native OS contrast and spoken AT have not been tested. Edge, native Windows contrast and spoken AT remain open. Both Chrome render modes have retained full AX trees and 30/30 local assertions. Browser forced-colors is emulated and is not native OS evidence. Local source/build/runtime reports are tied to commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; hosted check status is tracked on PR #638.
+Local browser runs used Chrome only; Edge is not installed on the MacBook. Chromium forced-colors emulation is not native Windows Contrast Themes. Spoken Narrator/NVDA/VoiceOver output was not tested. Penpot review was performed by the delegated AI agent; no independent designer signature or image-diff certification is claimed. `DeferredLoading` recreates inactive child components, so consumer-owned data must live above the step. The existing API does not add per-step validation, completed-step collection, persistence, provider, route synchronization or virtualization. Orientation's visual meaning is documented in migration entry M67.

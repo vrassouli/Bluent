@@ -1,28 +1,16 @@
 {
   "mode": "Production InteractiveServer · Chrome AX tree",
   "progress": {
-    "nodeId": "154",
-    "parentId": "153",
+    "nodeId": "155",
+    "parentId": "154",
     "role": "list",
     "name": "Progress",
     "properties": []
   },
   "items": [
     {
-      "nodeId": "129",
-      "parentId": "154",
-      "role": "listitem",
-      "name": "",
-      "properties": [
-        {
-          "name": "level",
-          "value": 1
-        }
-      ]
-    },
-    {
       "nodeId": "130",
-      "parentId": "154",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -34,7 +22,7 @@
     },
     {
       "nodeId": "131",
-      "parentId": "154",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -46,7 +34,19 @@
     },
     {
       "nodeId": "132",
-      "parentId": "154",
+      "parentId": "155",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "133",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -64,8 +64,8 @@
     "Review"
   ],
   "activePanel": {
-    "nodeId": "133",
-    "parentId": "175",
+    "nodeId": "134",
+    "parentId": "176",
     "role": "group",
     "name": "Account",
     "properties": [
@@ -81,7 +81,7 @@
   },
   "nodes": [
     {
-      "nodeId": "3",
+      "nodeId": "4",
       "role": "RootWebArea",
       "name": "Wizard WebAssembly probe",
       "properties": [
@@ -96,15 +96,8 @@
       ]
     },
     {
-      "nodeId": "26",
-      "parentId": "3",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
       "nodeId": "27",
-      "parentId": "26",
+      "parentId": "4",
       "role": "none",
       "name": "",
       "properties": []
@@ -112,20 +105,27 @@
     {
       "nodeId": "28",
       "parentId": "27",
-      "role": "main",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "145",
-      "parentId": "28",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
+      "nodeId": "29",
+      "parentId": "28",
+      "role": "main",
+      "name": "",
+      "properties": []
+    },
+    {
       "nodeId": "146",
-      "parentId": "145",
+      "parentId": "29",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "147",
+      "parentId": "146",
       "role": "heading",
       "name": "Wizard WebAssembly probe",
       "properties": [
@@ -136,22 +136,22 @@
       ]
     },
     {
-      "nodeId": "148",
-      "parentId": "145",
+      "nodeId": "149",
+      "parentId": "146",
       "role": "paragraph",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "150",
-      "parentId": "145",
+      "nodeId": "151",
+      "parentId": "146",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "151",
-      "parentId": "150",
+      "nodeId": "152",
+      "parentId": "151",
       "role": "checkbox",
       "name": "Allow navigation from step titles",
       "properties": [
@@ -174,22 +174,22 @@
       ]
     },
     {
-      "nodeId": "152",
-      "parentId": "150",
+      "nodeId": "153",
+      "parentId": "151",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "122",
-      "parentId": "145",
+      "nodeId": "123",
+      "parentId": "146",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "201",
-      "parentId": "145",
+      "nodeId": "202",
+      "parentId": "146",
       "role": "status",
       "name": "",
       "properties": [
@@ -208,50 +208,50 @@
       ]
     },
     {
-      "nodeId": "123",
-      "parentId": "145",
+      "nodeId": "124",
+      "parentId": "146",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "147",
-      "parentId": "146",
+      "nodeId": "148",
+      "parentId": "147",
       "role": "StaticText",
       "name": "Wizard WebAssembly probe",
       "properties": []
     },
     {
-      "nodeId": "149",
-      "parentId": "148",
+      "nodeId": "150",
+      "parentId": "149",
       "role": "StaticText",
       "name": "Interactive WebAssembly runtime coverage for the Wizard component contract.",
       "properties": []
     },
     {
-      "nodeId": "153",
-      "parentId": "122",
+      "nodeId": "154",
+      "parentId": "123",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "154",
-      "parentId": "153",
+      "nodeId": "155",
+      "parentId": "154",
       "role": "list",
       "name": "Progress",
       "properties": []
     },
     {
-      "nodeId": "175",
-      "parentId": "153",
+      "nodeId": "176",
+      "parentId": "154",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "133",
-      "parentId": "175",
+      "nodeId": "134",
+      "parentId": "176",
       "role": "group",
       "name": "Account",
       "properties": [
@@ -266,15 +266,15 @@
       ]
     },
     {
-      "nodeId": "191",
-      "parentId": "122",
+      "nodeId": "192",
+      "parentId": "123",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "124",
-      "parentId": "191",
+      "nodeId": "125",
+      "parentId": "192",
       "role": "button",
       "name": "Previous",
       "properties": [
@@ -289,8 +289,8 @@
       ]
     },
     {
-      "nodeId": "125",
-      "parentId": "191",
+      "nodeId": "126",
+      "parentId": "192",
       "role": "button",
       "name": "Cancel",
       "properties": [
@@ -305,8 +305,8 @@
       ]
     },
     {
-      "nodeId": "126",
-      "parentId": "191",
+      "nodeId": "127",
+      "parentId": "192",
       "role": "button",
       "name": "Next",
       "properties": [
@@ -321,36 +321,36 @@
       ]
     },
     {
-      "nodeId": "202",
-      "parentId": "201",
+      "nodeId": "203",
+      "parentId": "202",
       "role": "StaticText",
       "name": "Ready.",
       "properties": []
     },
     {
-      "nodeId": "203",
-      "parentId": "123",
+      "nodeId": "204",
+      "parentId": "124",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "204",
-      "parentId": "203",
+      "nodeId": "205",
+      "parentId": "204",
       "role": "list",
       "name": "Progress",
       "properties": []
     },
     {
-      "nodeId": "220",
-      "parentId": "203",
+      "nodeId": "221",
+      "parentId": "204",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "140",
-      "parentId": "220",
+      "nodeId": "141",
+      "parentId": "221",
       "role": "group",
       "name": "Configure",
       "properties": [
@@ -365,15 +365,15 @@
       ]
     },
     {
-      "nodeId": "229",
-      "parentId": "123",
+      "nodeId": "230",
+      "parentId": "124",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "127",
-      "parentId": "229",
+      "nodeId": "128",
+      "parentId": "230",
       "role": "button",
       "name": "Previous",
       "properties": [
@@ -388,8 +388,8 @@
       ]
     },
     {
-      "nodeId": "128",
-      "parentId": "229",
+      "nodeId": "129",
+      "parentId": "230",
       "role": "button",
       "name": "Next",
       "properties": [
@@ -404,34 +404,22 @@
       ]
     },
     {
-      "nodeId": "-1000000068",
-      "parentId": "147",
+      "nodeId": "-1000000078",
+      "parentId": "148",
       "role": "InlineTextBox",
       "name": "Wizard WebAssembly probe",
       "properties": []
     },
     {
-      "nodeId": "-1000000069",
-      "parentId": "149",
+      "nodeId": "-1000000079",
+      "parentId": "150",
       "role": "InlineTextBox",
       "name": "Interactive WebAssembly runtime coverage for the Wizard component contract.",
       "properties": []
     },
     {
-      "nodeId": "129",
-      "parentId": "154",
-      "role": "listitem",
-      "name": "",
-      "properties": [
-        {
-          "name": "level",
-          "value": 1
-        }
-      ]
-    },
-    {
       "nodeId": "130",
-      "parentId": "154",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -443,7 +431,7 @@
     },
     {
       "nodeId": "131",
-      "parentId": "154",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -455,7 +443,7 @@
     },
     {
       "nodeId": "132",
-      "parentId": "154",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -466,107 +454,8 @@
       ]
     },
     {
-      "nodeId": "143",
-      "parentId": "133",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "176",
-      "parentId": "143",
-      "role": "heading",
-      "name": "Account",
-      "properties": [
-        {
-          "name": "level",
-          "value": 3
-        }
-      ]
-    },
-    {
-      "nodeId": "178",
-      "parentId": "143",
-      "role": "paragraph",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "192",
-      "parentId": "124",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "193",
-      "parentId": "192",
-      "role": "generic",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "195",
-      "parentId": "125",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "196",
-      "parentId": "195",
-      "role": "generic",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "198",
-      "parentId": "126",
-      "role": "none",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "199",
-      "parentId": "198",
-      "role": "generic",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "-1000000079",
-      "parentId": "202",
-      "role": "InlineTextBox",
-      "name": "Ready.",
-      "properties": []
-    },
-    {
-      "nodeId": "137",
-      "parentId": "204",
-      "role": "listitem",
-      "name": "",
-      "properties": [
-        {
-          "name": "level",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "nodeId": "138",
-      "parentId": "204",
-      "role": "listitem",
-      "name": "",
-      "properties": [
-        {
-          "name": "level",
-          "value": 1
-        }
-      ]
-    },
-    {
-      "nodeId": "139",
-      "parentId": "204",
+      "nodeId": "133",
+      "parentId": "155",
       "role": "listitem",
       "name": "",
       "properties": [
@@ -578,156 +467,260 @@
     },
     {
       "nodeId": "144",
-      "parentId": "140",
+      "parentId": "134",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "221",
+      "nodeId": "177",
+      "parentId": "144",
+      "role": "heading",
+      "name": "Account",
+      "properties": [
+        {
+          "name": "level",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "179",
       "parentId": "144",
       "role": "paragraph",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "230",
+      "nodeId": "193",
+      "parentId": "125",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "194",
+      "parentId": "193",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "196",
+      "parentId": "126",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "197",
+      "parentId": "196",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "199",
       "parentId": "127",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "231",
-      "parentId": "230",
+      "nodeId": "200",
+      "parentId": "199",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "233",
+      "nodeId": "-1000000089",
+      "parentId": "203",
+      "role": "InlineTextBox",
+      "name": "Ready.",
+      "properties": []
+    },
+    {
+      "nodeId": "138",
+      "parentId": "205",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "139",
+      "parentId": "205",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "140",
+      "parentId": "205",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "145",
+      "parentId": "141",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "222",
+      "parentId": "145",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "231",
       "parentId": "128",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
+      "nodeId": "232",
+      "parentId": "231",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
       "nodeId": "234",
-      "parentId": "233",
-      "role": "generic",
-      "name": "",
-      "properties": []
-    },
-    {
-      "nodeId": "155",
       "parentId": "129",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "235",
+      "parentId": "234",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "160",
+      "nodeId": "156",
       "parentId": "130",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "165",
+      "nodeId": "161",
       "parentId": "131",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "170",
+      "nodeId": "166",
       "parentId": "132",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "177",
-      "parentId": "176",
-      "role": "StaticText",
-      "name": "Account",
-      "properties": []
-    },
-    {
-      "nodeId": "179",
-      "parentId": "178",
-      "role": "StaticText",
-      "name": "Owner details",
-      "properties": []
-    },
-    {
-      "nodeId": "194",
-      "parentId": "193",
-      "role": "StaticText",
-      "name": "Previous",
-      "properties": []
-    },
-    {
-      "nodeId": "197",
-      "parentId": "196",
-      "role": "StaticText",
-      "name": "Cancel",
-      "properties": []
-    },
-    {
-      "nodeId": "200",
-      "parentId": "199",
-      "role": "StaticText",
-      "name": "Next",
-      "properties": []
-    },
-    {
-      "nodeId": "205",
-      "parentId": "137",
+      "nodeId": "171",
+      "parentId": "133",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "210",
+      "nodeId": "178",
+      "parentId": "177",
+      "role": "StaticText",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "180",
+      "parentId": "179",
+      "role": "StaticText",
+      "name": "Owner details",
+      "properties": []
+    },
+    {
+      "nodeId": "195",
+      "parentId": "194",
+      "role": "StaticText",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "198",
+      "parentId": "197",
+      "role": "StaticText",
+      "name": "Cancel",
+      "properties": []
+    },
+    {
+      "nodeId": "201",
+      "parentId": "200",
+      "role": "StaticText",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "206",
       "parentId": "138",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "215",
+      "nodeId": "211",
       "parentId": "139",
       "role": "generic",
       "name": "",
       "properties": []
     },
     {
-      "nodeId": "222",
-      "parentId": "221",
+      "nodeId": "216",
+      "parentId": "140",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "223",
+      "parentId": "222",
       "role": "StaticText",
       "name": "Configure.",
       "properties": []
     },
     {
-      "nodeId": "232",
-      "parentId": "231",
+      "nodeId": "233",
+      "parentId": "232",
       "role": "StaticText",
       "name": "Previous",
       "properties": []
     },
     {
-      "nodeId": "235",
-      "parentId": "234",
+      "nodeId": "236",
+      "parentId": "235",
       "role": "StaticText",
       "name": "Next",
-      "properties": []
-    },
-    {
-      "nodeId": "156",
-      "parentId": "155",
-      "role": "none",
-      "name": "",
       "properties": []
     },
     {
@@ -739,23 +732,23 @@
     },
     {
       "nodeId": "158",
-      "parentId": "155",
+      "parentId": "157",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "159",
-      "parentId": "158",
-      "role": "StaticText",
-      "name": "Account",
+      "parentId": "156",
+      "role": "none",
+      "name": "",
       "properties": []
     },
     {
-      "nodeId": "161",
-      "parentId": "160",
-      "role": "none",
-      "name": "",
+      "nodeId": "160",
+      "parentId": "159",
+      "role": "StaticText",
+      "name": "Account",
       "properties": []
     },
     {
@@ -767,23 +760,23 @@
     },
     {
       "nodeId": "163",
-      "parentId": "160",
+      "parentId": "162",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "164",
-      "parentId": "163",
-      "role": "StaticText",
-      "name": "Workspace",
+      "parentId": "161",
+      "role": "none",
+      "name": "",
       "properties": []
     },
     {
-      "nodeId": "166",
-      "parentId": "165",
-      "role": "none",
-      "name": "",
+      "nodeId": "165",
+      "parentId": "164",
+      "role": "StaticText",
+      "name": "Workspace",
       "properties": []
     },
     {
@@ -795,23 +788,23 @@
     },
     {
       "nodeId": "168",
-      "parentId": "165",
+      "parentId": "167",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "169",
-      "parentId": "168",
-      "role": "StaticText",
-      "name": "Members",
+      "parentId": "166",
+      "role": "none",
+      "name": "",
       "properties": []
     },
     {
-      "nodeId": "171",
-      "parentId": "170",
-      "role": "none",
-      "name": "",
+      "nodeId": "170",
+      "parentId": "169",
+      "role": "StaticText",
+      "name": "Members",
       "properties": []
     },
     {
@@ -823,58 +816,58 @@
     },
     {
       "nodeId": "173",
-      "parentId": "170",
+      "parentId": "172",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "174",
-      "parentId": "173",
+      "parentId": "171",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "175",
+      "parentId": "174",
       "role": "StaticText",
       "name": "Review",
       "properties": []
     },
     {
-      "nodeId": "-1000000074",
-      "parentId": "177",
+      "nodeId": "-1000000084",
+      "parentId": "178",
       "role": "InlineTextBox",
       "name": "Account",
       "properties": []
     },
     {
-      "nodeId": "-1000000075",
-      "parentId": "179",
+      "nodeId": "-1000000085",
+      "parentId": "180",
       "role": "InlineTextBox",
       "name": "Owner details",
       "properties": []
     },
     {
-      "nodeId": "-1000000076",
-      "parentId": "194",
+      "nodeId": "-1000000086",
+      "parentId": "195",
       "role": "InlineTextBox",
       "name": "Previous",
       "properties": []
     },
     {
-      "nodeId": "-1000000077",
-      "parentId": "197",
+      "nodeId": "-1000000087",
+      "parentId": "198",
       "role": "InlineTextBox",
       "name": "Cancel",
       "properties": []
     },
     {
-      "nodeId": "-1000000078",
-      "parentId": "200",
+      "nodeId": "-1000000088",
+      "parentId": "201",
       "role": "InlineTextBox",
       "name": "Next",
-      "properties": []
-    },
-    {
-      "nodeId": "206",
-      "parentId": "205",
-      "role": "none",
-      "name": "",
       "properties": []
     },
     {
@@ -886,23 +879,23 @@
     },
     {
       "nodeId": "208",
-      "parentId": "205",
+      "parentId": "207",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "209",
-      "parentId": "208",
-      "role": "StaticText",
-      "name": "Configure",
+      "parentId": "206",
+      "role": "none",
+      "name": "",
       "properties": []
     },
     {
-      "nodeId": "211",
-      "parentId": "210",
-      "role": "none",
-      "name": "",
+      "nodeId": "210",
+      "parentId": "209",
+      "role": "StaticText",
+      "name": "Configure",
       "properties": []
     },
     {
@@ -914,23 +907,23 @@
     },
     {
       "nodeId": "213",
-      "parentId": "210",
+      "parentId": "212",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "214",
-      "parentId": "213",
-      "role": "StaticText",
-      "name": "Verify",
+      "parentId": "211",
+      "role": "none",
+      "name": "",
       "properties": []
     },
     {
-      "nodeId": "216",
-      "parentId": "215",
-      "role": "none",
-      "name": "",
+      "nodeId": "215",
+      "parentId": "214",
+      "role": "StaticText",
+      "name": "Verify",
       "properties": []
     },
     {
@@ -942,84 +935,91 @@
     },
     {
       "nodeId": "218",
-      "parentId": "215",
+      "parentId": "217",
       "role": "none",
       "name": "",
       "properties": []
     },
     {
       "nodeId": "219",
-      "parentId": "218",
+      "parentId": "216",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "220",
+      "parentId": "219",
       "role": "StaticText",
       "name": "Complete",
       "properties": []
     },
     {
-      "nodeId": "-1000000083",
-      "parentId": "222",
+      "nodeId": "-1000000093",
+      "parentId": "223",
       "role": "InlineTextBox",
       "name": "Configure.",
       "properties": []
     },
     {
-      "nodeId": "-1000000084",
-      "parentId": "232",
+      "nodeId": "-1000000094",
+      "parentId": "233",
       "role": "InlineTextBox",
       "name": "Previous",
       "properties": []
     },
     {
-      "nodeId": "-1000000085",
-      "parentId": "235",
+      "nodeId": "-1000000095",
+      "parentId": "236",
       "role": "InlineTextBox",
       "name": "Next",
       "properties": []
     },
     {
-      "nodeId": "-1000000070",
-      "parentId": "159",
+      "nodeId": "-1000000080",
+      "parentId": "160",
       "role": "InlineTextBox",
       "name": "Account",
       "properties": []
     },
     {
-      "nodeId": "-1000000071",
-      "parentId": "164",
+      "nodeId": "-1000000081",
+      "parentId": "165",
       "role": "InlineTextBox",
       "name": "Workspace",
       "properties": []
     },
     {
-      "nodeId": "-1000000072",
-      "parentId": "169",
+      "nodeId": "-1000000082",
+      "parentId": "170",
       "role": "InlineTextBox",
       "name": "Members",
       "properties": []
     },
     {
-      "nodeId": "-1000000073",
-      "parentId": "174",
+      "nodeId": "-1000000083",
+      "parentId": "175",
       "role": "InlineTextBox",
       "name": "Review",
       "properties": []
     },
     {
-      "nodeId": "-1000000080",
-      "parentId": "209",
+      "nodeId": "-1000000090",
+      "parentId": "210",
       "role": "InlineTextBox",
       "name": "Configure",
       "properties": []
     },
     {
-      "nodeId": "-1000000081",
-      "parentId": "214",
+      "nodeId": "-1000000091",
+      "parentId": "215",
       "role": "InlineTextBox",
       "name": "Verify",
       "properties": []
     },
     {
-      "nodeId": "-1000000082",
-      "parentId": "219",
+      "nodeId": "-1000000092",
+      "parentId": "220",
       "role": "InlineTextBox",
       "name": "Complete",
       "properties": []

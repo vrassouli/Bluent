@@ -26,7 +26,7 @@
         .step-action, .step-static { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-inline-size: 0; max-inline-size: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: center; }
         .step-action { cursor: pointer; border-radius: var(--borderRadiusMedium); &:hover .title { color: var(--colorNeutralForeground1Hover); text-decoration: underline; text-underline-offset: 0.2em; } &:focus-visible { outline: 2px solid var(--bui-button-focus-ring-color, var(--colorBrandBackground)); outline-offset: 3px; } }
         .icon { display: inline-flex; flex: 0 0 var(--wizard-step-size); align-items: center; justify-content: center; inline-size: var(--wizard-step-size); block-size: var(--wizard-step-size); border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusCircular); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground2); font-weight: var(--fontWeightSemibold); transition: background-color var(--durationFast) var(--curveEasyEase), border-color var(--durationFast) var(--curveEasyEase), color var(--durationFast) var(--curveEasyEase); }
-        .title { display: block; max-inline-size: 100%; color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); overflow-wrap: anywhere; }
+        .title { display: block; min-inline-size: 0; max-inline-size: 100%; color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase200); line-height: var(--lineHeightBase200); overflow-wrap: normal; word-break: normal; }
         &.visited .icon, &.current .icon { border-color: var(--colorBrandBackground); background: var(--colorBrandBackground); color: var(--colorNeutralForegroundInverted); }
         &.current .title { color: var(--colorNeutralForeground1); font-weight: var(--fontWeightSemibold); }
     }
@@ -40,7 +40,7 @@
 }
 @keyframes wizard-panel-enter { from { opacity: 0.5; transform: translateY(0.25rem); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 640px) {
-    .bui-wizard.vertical > .content { display: flex; flex-direction: column; }
+    .bui-wizard.vertical > .content { display: flex; flex-direction: column; align-items: stretch; }
     .bui-wizard.vertical .steps { flex-direction: row; flex-wrap: nowrap; gap: 0.25rem; }
     .bui-wizard.vertical .step-item {
         flex: 1 1 0;

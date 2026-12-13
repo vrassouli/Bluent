@@ -5,7 +5,7 @@
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/479
-- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; current implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; hosted CI pending)
+- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; source implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; follow-up API/evidence head `77bf8d104ee60998c70610a391293451e6f4b0ab`; current local review fixes are not yet pushed)
 - Canonical reference: `docs/v3/components/wizard.md`
 - Design/API contract: `docs/v3/design/WIZARD-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/WIZARD-API-ASSET-INVENTORY.md`
@@ -24,7 +24,7 @@
 - Progress is ordered list, not tabs/menu/tree. Only current item has aria-current=step. Optional native title buttons; stable hidden named group panels; focus panel after successful change. No arrow-key capture, roving tabindex or focus trap.
 - Dynamic step index updates and removal reindex siblings. Removing current chooses a valid surviving step and focuses replacement.
 - Orientation v3 visual meaning: horizontal progress above, vertical rail at inline-start; vertical reflows above panel at 640px. This is a documented visual migration change.
-- Use logical CSS, shared tokens, visible focus, RTL, responsive wrapping, reduced motion and forced-colors system values. No JS asset/global token. Visually hidden progress labels use a self-contained `.bui-wizard-visually-hidden` utility rather than depending on Bootstrap.
+- Use logical CSS, shared tokens, visible focus, RTL, responsive wrapping at natural word boundaries, stretched compact mobile progress layout, reduced motion and forced-colors system values. At 390px and 320px, the compact row must keep Configure/Verify/Complete one-line and unclipped; do not use `overflow-wrap:anywhere` to split words. No JS asset/global token. Visually hidden progress labels use a self-contained `.bui-wizard-visually-hidden` utility rather than depending on Bootstrap.
 
 ## Verification
 
@@ -46,4 +46,4 @@ dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build
 ```
 
-Retained local Production Chrome probes: `chrome-interactiveserver.json` (30/30, SignalR 101) and `chrome-webassembly.json` (30/30); both include full AX tree snapshots and desktop/mobile screenshots. `WizardsServerProbe.razor` uses the actual shared four-step demo; `WizardsWebAssemblyProbe.razor` uses the real component in a minimal client fixture because the client assembly does not reference the shared Demo.Pages assembly. Focused tests pass 15/15; full solution Release build has 0 warnings/errors and solution tests 647/647. HtmlRenderer / Chromium emulation is not native contrast or spoken screen-reader evidence. Edge is unavailable on this MacBook; native contrast and spoken AT remain separate. Never claim human design approval, native OS contrast or spoken AT without direct evidence. No merge to Dev/main/stable or 2.x package/release/deployment.
+Retained local Production Chrome probes: `chrome-interactiveserver.json` (32/32, SignalR 101) and `chrome-webassembly.json` (32/32); both include full AX tree snapshots and desktop/mobile screenshots. The added responsive assertions require one-line, non-clipped progress titles and no horizontal page overflow at both 390px and 320px. `WizardsServerProbe.razor` uses the actual shared four-step demo; `WizardsWebAssemblyProbe.razor` uses the real component in a minimal client fixture because the client assembly does not reference the shared Demo.Pages assembly. Focused tests pass 16/16, including an explicit public-disposal-surface regression assertion; full solution Release build passes with 0 warnings/errors and the full solution test suite passes 648/648. HtmlRenderer / Chromium emulation is not native contrast or spoken screen-reader evidence. Edge is unavailable on this MacBook; native contrast and spoken AT remain separate. Never claim human design approval, native OS contrast or spoken AT without direct evidence. No merge to Dev/main/stable or 2.x package/release/deployment.
