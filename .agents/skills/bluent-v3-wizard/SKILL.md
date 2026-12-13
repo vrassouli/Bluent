@@ -1,11 +1,11 @@
 # Bluent v3 Wizard — Issue #479 task Skill
 
-> Isolated implementation task · unreleased · In progress. Use only on `v3/issue-479-wizard` targeting `bluent-v3`; the 2.x consumer reference remains authoritative for released packages.
+> **Completed and merged into `bluent-v3` on 2026-12-13 via PR #638** (squash merge `84deafbd20095aa22c906c8b9f3ad176c7c85761`). Issue #479 is closed and Project #5 Status is Done. This is still an unreleased v3 API; the 2.x consumer reference remains authoritative for released packages.
 
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/479
-- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; source implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; latest delegated review implementation commit `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5`; exact-head hosted CI pending)
+- Merged PR: https://github.com/vrassouli/Bluent/pull/638 (target `bluent-v3`; source implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; reviewed code commit `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5`; final PR head `5e2fd39a8b6cd277f98d4d73a8edbb86ed05af61`; squash merge `84deafbd20095aa22c906c8b9f3ad176c7c85761`). Hosted exact-head matrix completed: 64/65 SUCCESS, 1 intentionally SKIPPED (DataPager), zero failures or unfinished checks.
 - Canonical reference: `docs/v3/components/wizard.md`
 - Design/API contract: `docs/v3/design/WIZARD-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/WIZARD-API-ASSET-INVENTORY.md`
@@ -47,3 +47,14 @@ dotnet test Bluent.sln --configuration Release --no-build
 ```
 
 Retained local Production Chrome probes: `chrome-interactiveserver.json` (32/32, SignalR 101) and `chrome-webassembly.json` (32/32); both include full AX tree snapshots and desktop/mobile screenshots. The added responsive assertions require one-line, non-clipped progress titles and no horizontal page overflow at both 390px and 320px. `WizardsServerProbe.razor` uses the actual shared four-step demo; `WizardsWebAssemblyProbe.razor` uses the real component in a minimal client fixture because the client assembly does not reference the shared Demo.Pages assembly. Focused tests pass 16/16, including an explicit public-disposal-surface regression assertion; full solution Release build passes with 0 warnings/errors and the full solution test suite passes 648/648. HtmlRenderer / Chromium emulation is not native contrast or spoken screen-reader evidence. Edge is unavailable on this MacBook; native contrast and spoken AT remain separate. Never claim human design approval, native OS contrast or spoken AT without direct evidence. No merge to Dev/main/stable or 2.x package/release/deployment.
+
+
+## Completion and acceptance record
+
+- Issue #479: CLOSED (completed) on 2026-12-13; GitHub Project #5 Status: Done.
+- PR #638: squash-merged into `bluent-v3` at `84deafbd20095aa22c906c8b9f3ad176c7c85761`; the task branch `v3/issue-479-wizard` was deleted after merge.
+- Local validation: focused Wizard renderer tests 16/16; full Release solution tests 648/648; full Release build 0 warnings/errors; compiled CLR inventory no drift (140 types / 8 shared bases); JS/SCSS, docs, Skill, public inventory, Markdown-link and whitespace checks passed.
+- Local Production Chrome: InteractiveServer 32/32 (SignalR WebSocket 101) and InteractiveWebAssembly 32/32. Hosted exact-head CI: 64/65 successful, 1 intentional DataPager skip, 0 failures, 0 unfinished.
+- Delegated AI review is recorded in PR #638 and `docs/v3/quality/evidence/issue-479/AI-REVIEW.md`; this is not a human designer signature or independent human approval.
+- Evidence limits: native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested; forced-colors was browser-emulated.
+- The implementation remains unreleased pending the separate Bluent v3 release decision. No stable/Dev/main/2.x change, package publication or deployment was made.

@@ -1,10 +1,10 @@
 # Wizard #479 — quality evidence
 
-> Implementation in progress · reviewed commit `a8a7af6b0b97aa9ee8ef2bff7ae8fbcef09b24b5` · `v3/issue-479-wizard` → `bluent-v3` · Draft PR [#638](https://github.com/vrassouli/Bluent/pull/638) · unreleased.
+> **Completed and merged into `bluent-v3` on 2026-12-13** · PR [#638](https://github.com/vrassouli/Bluent/pull/638) · merge commit `84deafbd20095aa22c906c8b9f3ad176c7c85761` · unreleased v3 component.
 
 ## Design
 
-Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 89 (`051a1ecc-751a-80d6-8009-16cbed2a5118`). Editable boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. All three boards are marked `AI REVIEWED · SOURCE-ALIGNED · DELEGATED` and were visually inspected against source and behavior. The accessibility/responsive board now includes editable RTL inline-start rail and 320px compact three-step specimens. This is not independent human designer approval or pixel-diff certification; retain the design proposal as DRAFT until any separate product/design approval is recorded.
+Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 89 (`051a1ecc-751a-80d6-8009-16cbed2a5118`). Editable boards: anatomy/API `051a1ecc-751a-80d6-8009-16cbed5883ca`; state/lifecycle `051a1ecc-751a-80d6-8009-16cbef73fedf`; accessibility/responsive `051a1ecc-751a-80d6-8009-16cbf25a53ac`. All three boards are marked `AI REVIEWED · SOURCE-ALIGNED · DELEGATED` and were visually inspected against source and behavior. The accessibility/responsive board now includes editable RTL inline-start rail and 320px compact three-step specimens. This is delegated AI review, not independent human designer approval or pixel-diff certification; the editable design boards remain DRAFT pending any separate product/design sign-off.
 
 ## Review and validation checkpoint · 2026-12-13
 
@@ -19,7 +19,11 @@ Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9
 - [x] Full Chromium accessibility-tree snapshots retained for both render modes; named Progress list, all four step labels and active named panel resolved. Desktop/mobile screenshots retained.
 - [x] The added public disposal implementation is an explicit non-public `IAsyncDisposable` re-map, following the component lifecycle pattern already used in Bluent. Cleanup still marks Wizard disposed and clears pending focus before base disposal.
 - [x] Full Release solution test suite: 648/648 passed. V3 docs contract, Skill contract, public inventory audit, compiled CLR inventory and Markdown link checks passed.
-- [ ] Exact-head hosted CI: the earlier PR snapshot had a compiled CLR baseline failure (now corrected locally) and an Edge/Server browser failure in the shared Modal/Popover Escape test, unrelated to Wizard. Recheck after this follow-up commit is pushed; do not treat older-head CI as evidence for the new head.
+- [x] Exact-head hosted CI on `5e2fd39a8b6cd277f98d4d73a8edbb86ed05af61`: 64/65 SUCCESS, 1 intentionally SKIPPED (`DataPager`), 0 failures and 0 unfinished checks. The evidence-policy whitespace finding on the intermediate head was fixed before this final CI run; the compiled CLR baseline and full Chrome/Edge Server/WASM, WebKit, Firefox, Release and contract gates passed.
+
+## Integration and issue disposition
+
+PR #638 was squash-merged into `bluent-v3` at `84deafbd20095aa22c906c8b9f3ad176c7c85761` on 2026-12-13. Issue #479 is CLOSED and Project #5 Status is Done. The task branch was deleted after merge. The component remains unreleased until the separate v3 release decision.
 
 ## Delegated AI review record
 
