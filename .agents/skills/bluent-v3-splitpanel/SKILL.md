@@ -1,6 +1,6 @@
 # Bluent v3 SplitPanel · Issue #480 task Skill
 
-Use this Skill only for the unreleased v3 SplitPanel task branch `v3/issue-480-splitpanel`, with PR target `bluent-v3`. Do not apply it as a claim about the released 2.x API.
+The SplitPanel implementation was merged into the unreleased `bluent-v3` branch by PR #640 (merge commit `ad5a88fe`). The large-data demo follow-up is on `v3/issue-480-virtualized-demo`, also targeting `bluent-v3`. Do not apply this Skill as a claim about the released 2.x API.
 
 ## Sources of truth
 
@@ -46,17 +46,18 @@ python scripts/quality/check_markdown_links.py
 python scripts/quality/audit_v3_public_inventory.py --check
 python scripts/quality/test_v3_compiled_contract.py -v
 python scripts/quality/test_v3_splitpanel_asset_contract.py -v
+python scripts/quality/test_v3_splitpanel_demo_contract.py -v
 dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
 ```
 
-After the Sass build and library Release build, verify `wwwroot/bluent.ui.components.min.css` with `python scripts/quality/test_v3_splitpanel_asset_contract.py -v`; this catches stale incremental BundlerMinifier output. Real browser checks should cover pointer drag and clamping, keyboard arrows and defaults, Home/End, RTL, 320/390 px reflow, Light/Dark and browser forced-colors. Distinguish emulated browser contrast from native OS contrast and do not claim spoken AT without an actual listening run.
+After the Sass build and library Release build, verify `wwwroot/bluent.ui.components.min.css` with `python scripts/quality/test_v3_splitpanel_asset_contract.py -v`; run `python scripts/quality/test_v3_splitpanel_demo_contract.py -v` to guard the 10,000-record region composition and production browser probe. These checks also catch stale incremental BundlerMinifier output. Real browser checks should cover pointer drag and clamping, keyboard arrows and defaults, Home/End, RTL, 320/390 px reflow, Light/Dark and browser forced-colors. Distinguish emulated browser contrast from native OS contrast and do not claim spoken AT without an actual listening run.
 
 This is a task retrieval aid. Do not treat AI design/review as an independent designer signature or maintainer approval.
 
 ## Retained issue #480 review and production browser evidence
 
 - AI-performed review record: `docs/v3/quality/reviews/issue-480.md`.
-- Production browser evidence and rerun instructions: `docs/v3/quality/evidence/issue-480/README.md`.
-- `scripts/quality/run_v3_splitpanel_server.ps1 -Browser Both` runs the isolated production-published `InteractiveServer` check in Chrome and Edge; the December 13, 2026 run passed 21/21 in each browser with zero runtime and HTTP errors.
+- Production browser evidence and rerun instructions: `docs/v3/quality/evidence/issue-480/README.md`. The same runner verifies the 10,000-record `Virtualize` composition in the Demo Center region (20 DOM rows initially and the final 20 after scrolling).
+- `scripts/quality/run_v3_splitpanel_server.ps1 -Browser Both` runs the isolated production-published `InteractiveServer` check in Chrome and Edge; the December 13, 2026 follow-up passed 23/23 in each browser with zero runtime and HTTP errors. The same run verifies the 10,000-record virtualized Center-region list stays at 20 DOM rows initially and advances to IDs 9,981–10,000 at the end of scrolling.
 - The probe verifies 320px and 390px layouts after restoring the RTL Start panel to its declared minimum, as well as reduced motion. Browser-emulated forced-colors is not native Windows Contrast Themes, and no spoken screen-reader output is claimed.

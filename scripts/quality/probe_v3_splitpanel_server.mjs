@@ -169,7 +169,35 @@ try {
     await screenshot(browserName.toLowerCase()+"-forced-colors.png");
     await send("Emulation.setEmulatedMedia",{features:[]});
 
-    const diagnostics={browser:browserName,version,route,base,initial,checks:checks.length,passed:checks.filter(x=>x.pass).length,failed:errors,runtimeErrors,httpFailures,limitations:["Forced-colors and dark color scheme are browser-emulated, not native Windows contrast theme.","No spoken Narrator/NVDA/VoiceOver output was captured in this probe."]};
+    await send("Page.navigate",{url:base+"/compatibility/split-panels-virtualized-server"});
+    await waitFor(() => evaluate("document.readyState !== 'loading' && !!document.querySelector('#splitpanel-virtualized-demo')"), 60000);
+    const virtualInitial = await waitFor(async () => {
+        const state = await evaluate(`(() => {
+            const host=document.querySelector('#splitpanel-virtualized-demo');
+            const scroller=document.querySelector('#splitpanel-virtualized-scroll');
+            const rows=[...document.querySelectorAll('#splitpanel-virtualized-scroll [data-record-id]')];
+            return {host:!!host,label:document.querySelector('#splitpanel-virtualized-count')?.textContent?.trim(),
+                viewportHeight:scroller?.clientHeight||0,scrollHeight:scroller?.scrollHeight||0,
+                rendered:rows.length,firstId:Number(rows[0]?.dataset.recordId),lastId:Number(rows.at(-1)?.dataset.recordId)};
+        })()`);
+        return state?.host && state.rendered>0 && state.viewportHeight>0 ? state : null;
+    }, 60000);
+    check("InteractiveServer demo renders a 10,000-record virtualized list inside a SplitPanel region",
+        virtualInitial.label==="10,000 records" && virtualInitial.rendered>0 && virtualInitial.rendered<100 &&
+        virtualInitial.viewportHeight>0 && virtualInitial.scrollHeight>virtualInitial.viewportHeight, virtualInitial);
+    await screenshot(browserName.toLowerCase()+"-virtualized-demo.png");
+    await evaluate("(() => {const e=document.querySelector('#splitpanel-virtualized-scroll');e.scrollTop=e.scrollHeight;e.dispatchEvent(new Event('scroll',{bubbles:true}));})()");
+    const virtualEnd = await waitFor(async () => {
+        const state=await evaluate(`(() => {const e=document.querySelector('#splitpanel-virtualized-scroll');
+            const rows=[...document.querySelectorAll('#splitpanel-virtualized-scroll [data-record-id]')];
+            return {scrollTop:e?.scrollTop||0,scrollHeight:e?.scrollHeight||0,rendered:rows.length,
+                firstId:Number(rows[0]?.dataset.recordId),lastId:Number(rows.at(-1)?.dataset.recordId)};})()`);
+        return state?.lastId>=9950 ? state : null;
+    }, 30000);
+    check("Virtualize advances its bounded DOM window to the final records on scroll",
+        virtualEnd.lastId>=9950 && virtualEnd.rendered>0 && virtualEnd.rendered<100 && virtualEnd.firstId>9800, virtualEnd);
+
+    const diagnostics={browser:browserName,version,route,base,initial,virtualInitial,virtualEnd,checks:checks.length,passed:checks.filter(x=>x.pass).length,failed:errors,runtimeErrors,httpFailures,limitations:["Forced-colors and dark color scheme are browser-emulated, not native Windows contrast theme.","No spoken Narrator/NVDA/VoiceOver output was captured in this probe."]};
     await writeFile(join(outputDirectory,browserName.toLowerCase()+"-report.json"),JSON.stringify({...diagnostics,checks},null,2));
     console.log(JSON.stringify(diagnostics,null,2));
     if(errors.length||runtimeErrors.length||httpFailures.length)process.exitCode=1;

@@ -90,6 +90,26 @@ The eight accessible resize names and pixel value text ship in English and `fa-I
 ## Content, performance and render modes
 
 SplitPanel does not own a data provider, virtualizer, loading state, empty-state contract or error state. Region content is rendered by Blazor as supplied. Large lists and expensive data views should use the relevant Bluent collection/virtualization component inside a region rather than adding a second data lifecycle to the layout container.
+For example, a consumer can place Blazor's `Virtualize` in a scrollable region while SplitPanel continues to own only the region geometry:
+
+```razor
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<SplitPanelContainer Style="height: 24rem;" StartMinSize="176" StartMaxSize="280">
+    <Start>
+        <ActivityFilters />
+    </Start>
+    <Center>
+        <div class="h-100 overflow-auto" style="min-height: 0;">
+            <Virtualize Items="_records" Context="record" ItemSize="40" OverscanCount="4">
+                <ActivityRow Record="record" />
+            </Virtualize>
+        </div>
+    </Center>
+</SplitPanelContainer>
+```
+
+The `/components/split-panels` demo includes a 10,000-record activity list in its Center region. Its production-published InteractiveServer probe verifies that only the visible window is rendered and that scrolling replaces it with the final records. This is content composition, not a SplitPanel virtualization API.
 
 Static SSR emits the initial layout and region constraints. Pointer and keyboard interaction require an interactive render mode with JS interop. The component registers and releases its DOM handlers in its lifecycle and tolerates a disconnected InteractiveServer circuit during teardown.
 

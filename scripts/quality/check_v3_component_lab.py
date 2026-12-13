@@ -1047,6 +1047,10 @@ def check() -> int:
         "dedicated Icon showcase has no horizontal overflow at 390px",
     ):
         assert required_gate in probe, "missing real browser Icon/Label contract: "+required_gate
+    icon_image_wait = probe.index("const iconImageSettled=await poll")
+    icon_source_snapshot = probe.index("const iconSourceRoots=await js")
+    assert icon_image_wait < icon_source_snapshot
+    assert "img.complete" in probe[icon_image_wait:icon_source_snapshot]
     # The prototype Color SVG and monochrome HCM alternate are both purely
     # decorative; the real Icon title is adjacent text, not duplicate icon names.
     assert 'Class="lab-color-preview-icon" aria-hidden="true"' in source

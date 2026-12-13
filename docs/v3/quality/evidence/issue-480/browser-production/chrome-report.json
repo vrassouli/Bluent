@@ -8,7 +8,7 @@
     "jsVersion": "15.8.62.84"
   },
   "route": "/compatibility/split-panels-server",
-  "base": "http://127.0.0.1:56832",
+  "base": "http://127.0.0.1:53522",
   "initial": {
     "ready": "true",
     "separators": [
@@ -140,6 +140,22 @@
       "height": 1200
     },
     "overflow": -15
+  },
+  "virtualInitial": {
+    "host": true,
+    "label": "10,000 records",
+    "viewportHeight": 349,
+    "scrollHeight": 400000,
+    "rendered": 20,
+    "firstId": 1,
+    "lastId": 20
+  },
+  "virtualEnd": {
+    "scrollTop": 399651,
+    "scrollHeight": 400000,
+    "rendered": 20,
+    "firstId": 9981,
+    "lastId": 10000
   },
   "checks": [
     {
@@ -700,9 +716,33 @@
         "active": true,
         "focusOutline": "rgb(26, 235, 255)"
       }
+    },
+    {
+      "name": "InteractiveServer demo renders a 10,000-record virtualized list inside a SplitPanel region",
+      "pass": true,
+      "detail": {
+        "host": true,
+        "label": "10,000 records",
+        "viewportHeight": 349,
+        "scrollHeight": 400000,
+        "rendered": 20,
+        "firstId": 1,
+        "lastId": 20
+      }
+    },
+    {
+      "name": "Virtualize advances its bounded DOM window to the final records on scroll",
+      "pass": true,
+      "detail": {
+        "scrollTop": 399651,
+        "scrollHeight": 400000,
+        "rendered": 20,
+        "firstId": 9981,
+        "lastId": 10000
+      }
     }
   ],
-  "passed": 21,
+  "passed": 23,
   "failed": [],
   "runtimeErrors": [],
   "httpFailures": [],
