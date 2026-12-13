@@ -5,6 +5,7 @@
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/479
+- Draft PR: https://github.com/vrassouli/Bluent/pull/638 (targets `bluent-v3`; current implementation commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; hosted CI pending)
 - Canonical reference: `docs/v3/components/wizard.md`
 - Design/API contract: `docs/v3/design/WIZARD-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/WIZARD-API-ASSET-INVENTORY.md`

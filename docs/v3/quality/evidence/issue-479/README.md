@@ -1,6 +1,6 @@
 # Wizard #479 — quality evidence
 
-> Implementation in progress · `v3/issue-479-wizard` → `bluent-v3` · unreleased.
+> Implementation in progress · `v3/issue-479-wizard` → `bluent-v3` · Draft PR [#638](https://github.com/vrassouli/Bluent/pull/638) · unreleased.
 
 ## Design
 
@@ -21,8 +21,8 @@ Owned Penpot file Bluent v3 Design System (`b64f6665-c9ab-80b5-8008-c4ac99d9d000
 - [x] Production Chrome InteractiveWebAssembly: `chrome-webassembly.json` — 30/30 assertions against the same Wizard component contract; hydration, focus, keyboard, responsive/RTL, theme and motion/forced-colors checks.
 - [x] Full Chromium accessibility-tree snapshots retained for both render modes; named Progress list, all four step labels and active named panel resolved. Four viewport screenshots retained (desktop/mobile × Server/WASM).
 - [ ] Edge browser evidence; Edge is not installed on the MacBook runner. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver output are not available from this MacBook run.
-- [ ] Exact-head hosted CI and PR review; task has not yet been committed/pushed or opened as a PR at this checkpoint.
+- [ ] Exact-head hosted CI and delegated review completion. Commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb` is pushed and opened as Draft PR #638 targeting `bluent-v3`; CI was still running when this checkpoint was written.
 
 ## Limitations
 
-No per-step validator, completed-step collection, automatic persistence, provider, URL synchronization or virtualization exists in the current public API. `DeferredLoading` recreates child components when activated again. `Orientation` visual meaning changes in v3; migration M67 documents it. Native OS contrast and spoken AT have not been tested. Edge, native Windows contrast and spoken AT remain open. Both Chrome render modes have retained full AX trees and 30/30 local assertions. Browser forced-colors is emulated and is not native OS evidence. Add exact final SHA/reports after acceptance checks.
+No per-step validator, completed-step collection, automatic persistence, provider, URL synchronization or virtualization exists in the current public API. `DeferredLoading` recreates child components when activated again. `Orientation` visual meaning changes in v3; migration M67 documents it. Native OS contrast and spoken AT have not been tested. Edge, native Windows contrast and spoken AT remain open. Both Chrome render modes have retained full AX trees and 30/30 local assertions. Browser forced-colors is emulated and is not native OS evidence. Local source/build/runtime reports are tied to commit `d4dfa834e468d1f12cadfe0ae32b0d3d3d2f1bfb`; hosted check status is tracked on PR #638.
