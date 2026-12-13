@@ -1,0 +1,41 @@
+@page "/compatibility/media-queries-server"
+@rendermode InteractiveServer
+@using Bluent.UI.Components
+
+<PageTitle>MediaQuery InteractiveServer probe</PageTitle>
+<main class="container-fluid p-4" data-testid="media-query-probe" data-renderer="Server" dir="@_direction">
+    <h1>MediaQuery InteractiveServer probe</h1>
+    <p>Production-published server fixture for viewport transition, duplicate and disposal verification.</p>
+    <MediaQuery OnChange="OnBreakpointChangedAsync" />
+    <output data-testid="media-query-breakpoint" data-breakpoint="@(_current?.ToString() ?? "pending")"
+            aria-live="polite">@(_current?.ToString() ?? "Waiting for browser viewport")</output>
+    <output data-testid="media-query-count">@_count</output>
+    <button type="button" data-testid="media-query-direction" @onclick="ToggleDirection">Toggle direction</button>
+    <table class="table mt-3">
+        <thead><tr><th>Breakpoint</th><th>Min width</th></tr></thead>
+        <tbody>
+            <tr><th>Xs</th><td>0</td></tr>
+            <tr><th>Sm</th><td>576</td></tr>
+            <tr><th>Md</th><td>768</td></tr>
+            <tr><th>Lg</th><td>992</td></tr>
+            <tr><th>Xl</th><td>1200</td></tr>
+            <tr><th>Xxl</th><td>1400</td></tr>
+        </tbody>
+    </table>
+    <span class="visually-hidden" data-testid="media-query-ready" role="status">Interactive Server ready</span>
+</main>
+
+@code {
+    private Breakpoints? _current;
+    private int _count;
+    private string _direction = "ltr";
+
+    private Task OnBreakpointChangedAsync(Breakpoints value)
+    {
+        _current = value;
+        _count++;
+        return Task.CompletedTask;
+    }
+
+    private void ToggleDirection() => _direction = _direction == "ltr" ? "rtl" : "ltr";
+}

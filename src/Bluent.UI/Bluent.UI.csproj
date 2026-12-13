@@ -55,7 +55,7 @@
         <Exec Command="dotnet tool restore" />
         <Exec Command="dotnet bundle" />
     </Target>
-    <Target Name="PreBuild" BeforeTargets="PreBuildEvent" Condition="'$(Configuration)' == 'Debug'">
+    <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.js" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.js.map" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
         <Copy SourceFiles="..\Bluent.UI.Scripts\dist\bluent.ui.global.js" DestinationFolder="$(ProjectDir)wwwroot\" SkipUnchangedFiles="true" />
