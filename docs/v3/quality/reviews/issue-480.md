@@ -1,0 +1,62 @@
+# Bluent v3 SplitPanel â€” AI-performed review (#480)
+
+**Review date:** 2026-12-13
+**Branch:** `v3/issue-480-splitpanel`
+**PR target:** `bluent-v3`
+**Reviewer:** AI-performed technical, design-parity and accessibility-source review. No human review or designer sign-off is represented here.
+
+## Scope and source of truth
+
+Issue [#480](https://github.com/vrassouli/Bluent/issues/480), parent Epic #416, SplitPanel public API and implementation under `src/Bluent.UI/Components/SplitPanelComponent/`, styles in `_split-panel.scss`, demo `/components/split-panels`, localized resources, migration M68, canonical docs, and task Skill.
+
+Editable design source: Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 90 **SplitPanel anatomy, constraints & accessibility Â· #480 Â· AI REVIEWED** (`051a1ecc-751a-80d6-8009-16d4003d00c8`), revision 1207 at review time. Boards inspected:
+
+- Anatomy and public contract: `051a1ecc-751a-80d6-8009-16d4006c138c`.
+- Bounds, responsive behavior and LTR/RTL: `051a1ecc-751a-80d6-8009-16d42f4a281b`.
+- States, keyboard, semantics and lifecycle: `051a1ecc-751a-80d6-8009-16d42f4f5f7c`.
+
+All three boards were exported and visually inspected. Implementation parity was checked against their region model, eight separators, flexible center, bound semantics, logical direction, focus treatment and keyboard states. This is an AI comparison, not an assertion of human design approval.
+
+## Review criteria and decisions
+
+| Area | Review | Result |
+|---|---|---|
+| Public API compatibility | Preserves the nine region fragments, eight `ResizeMode` parameters, eight existing nullable `*MaxSize` parameters, `SetSize(SplitArea, int)`, and enum identity; adds the eight nullable `*MinSize` parameters. | Pass |
+| Bounds and mutation | Validates negative/inverted bounds; drag, keyboard and programmatic `SetSize` share the clamp path; an omitted max does not freeze at the initial measurement. | Pass |
+| Semantics | Center has no separator; Fixed renders no separator; named interactive separators expose orientation and measured `aria-valuenow`/min/max with tab stops. | Pass |
+| Pointer | Pointer-id-scoped gestures; shared DomHelper registers document-level `pointerup` and `pointercancel` for the pointer-up callback and unregisters listeners. | Pass |
+| Keyboard | Axis-specific arrows, Shift+Arrow 10px step, Home/End clamping, RTL and bottom/footer direction; only navigation keys suppress browser defaults; Tab is not trapped. | Pass |
+| Styling | 24px hit target, 2px handle, logical CSS, visible focus, forced-colors styling and reduced-motion transition handling. | Pass |
+| Localization | English and `fa-IR` resize labels/value text are present. | Pass |
+| Lifecycle | Container and each PanelResizer record pointer-up, pointer-move and keyboard registration independently after each successful registration; cleanup attempts each registered handler independently and tolerates disconnected JS. | Pass |
+| Demo/docs/migration/Skill | Full region showcase, canonical reference, design/API contract, API/asset inventory, migration M68, changelog and issue Skill are included. | Pass |
+| Public inventory | Compiled public contract baseline updated with eight new minimum-size parameters; existing public pointer handler contract retained. | Pass |
+
+## Findings resolved during review
+
+1. **High â€” Blazor render-tree crash.** `ElementReferenceCapture` had been placed after the child span closed and conditional `++seq` values could shift later frame sequence numbers. Moved capture inside the separator root and assigned stable explicit sequence IDs to every frame. Production `InteractiveServer` now hydrates and updates without the previous `Unexpected frame type during RemoveOldFrame: ElementReferenceCapture` exception.
+2. **Medium â€” partial listener registration cleanup.** Pointer and keyboard setup previously shared an overly broad success flag/cleanup path. Registration state is now recorded independently immediately after each successful step; disposal attempts each corresponding unregister independently, with disconnected-circuit handling.
+3. **Medium â€” splitter hit target.** The resizer hit area is 24px while the visible handle remains 2px, matching the design intent without making the visible divider visually heavy.
+4. **Test isolation â€” responsive state.** The 320px probe originally inherited a max-sized RTL region from the preceding keyboard assertion. It now restores the region to its minimum before 390px/320px checks, so the responsive assertion measures the intended baseline state.
+
+No unresolved blocking product-code finding was observed in the reviewed scope.
+
+## Verification evidence
+
+- Focused `SplitPanelRenderSemanticsTests`: 21/21 passed.
+- Full Release solution suite: 653/653 passed.
+- Full Release solution build with warnings as errors: 0 warnings, 0 errors.
+- Compiled public-contract suite: 23/23 passed.
+- Public inventory audit, docs contract, Skill contract and Markdown links: passed.
+- TypeScript scripts and SCSS builds: passed.
+- SSR demo Release build: passed.
+- Production-published `InteractiveServer` browser probe: Chrome 21/21, Edge 21/21; zero runtime errors and zero HTTP failures. See [browser evidence](../evidence/issue-480/README.md).
+
+The exact final commit SHA and hosted PR checks are recorded in the PR after publishing this review.
+
+## Residual limitations
+
+- Native Windows Contrast Themes were not tested; forced-colors was browser-emulated.
+- Spoken Narrator/NVDA/VoiceOver output was not captured. ARIA/keyboard DOM behavior was tested, but this is not a native assistive-technology certification.
+- Penpot comparison is AI-performed; there is no human designer sign-off represented here.
+- This issue branch remains unreleased and is not merged into `bluent-v3` or any stable/v2 branch by this review.

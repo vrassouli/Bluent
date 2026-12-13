@@ -154,6 +154,17 @@ internal class DomHelper : IDomHelper, IAsyncDisposable
         return await module.InvokeAsync<DomRect?>("getBoundingClientRect", selector);
     }
 
+    public async Task RegisterSplitPanelSeparatorKeyboardHandlerAsync(ElementReference element)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync("registerSplitPanelSeparatorKeyboardHandler", element);
+    }
+
+    public async Task UnregisterSplitPanelSeparatorKeyboardHandlerAsync(ElementReference element)
+    {
+        var module = await GetModuleAsync();
+        await module.InvokeVoidAsync("unregisterSplitPanelSeparatorKeyboardHandler", element);
+    }
     public async Task RegisterPointerMoveHandler<THandler>(THandler handler)
         where THandler : IPointerMoveEventHandler, IBluentComponent
     {

@@ -18,6 +18,7 @@ export class DomHelper {
     private _pointerUpHandlers: Map<string, any> = new Map<string, any>();
     private _pointerMoveListener: any;
     private _pointerUpListener: any;
+    private _splitPanelSeparatorKeyboardHandlers = new WeakMap<HTMLElement, (event: KeyboardEvent) => void>();
 
     constructor() {
     }
@@ -143,6 +144,29 @@ export class DomHelper {
         return null;
     }
 
+    public registerSplitPanelSeparatorKeyboardHandler(element: HTMLElement) {
+        if (this._splitPanelSeparatorKeyboardHandlers.has(element))
+            return;
+
+        const handler = (event: KeyboardEvent) => {
+            if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)
+                && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing) {
+                event.preventDefault();
+            }
+        };
+
+        element.addEventListener("keydown", handler);
+        this._splitPanelSeparatorKeyboardHandlers.set(element, handler);
+    }
+
+    public unregisterSplitPanelSeparatorKeyboardHandler(element: HTMLElement) {
+        const handler = this._splitPanelSeparatorKeyboardHandlers.get(element);
+        if (!handler)
+            return;
+
+        element.removeEventListener("keydown", handler);
+        this._splitPanelSeparatorKeyboardHandlers.delete(element);
+    }
     public registerPointerMoveHandler(id: string, pointerMoveHandler: any) {
         this._pointerMoveHandlers.set(id, pointerMoveHandler);
 

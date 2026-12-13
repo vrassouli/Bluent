@@ -1,0 +1,713 @@
+{
+  "browser": "Edge",
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.55",
+    "revision": "@981554cd2b984e60274c04ab7a6cbaaa34d644c7",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.4"
+  },
+  "route": "/compatibility/split-panels-server",
+  "base": "http://127.0.0.1:56476",
+  "initial": {
+    "ready": "true",
+    "separators": [
+      {
+        "label": "Resize header panel",
+        "orientation": "horizontal",
+        "tabindex": 0,
+        "value": "40",
+        "min": "40",
+        "max": "90",
+        "width": 1129,
+        "height": 24,
+        "handleWidth": 32,
+        "handleHeight": 2,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize top panel",
+        "orientation": "horizontal",
+        "tabindex": 0,
+        "value": "30",
+        "min": "30",
+        "max": "80",
+        "width": 590.90625,
+        "height": 24,
+        "handleWidth": 32,
+        "handleHeight": 2,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize start panel",
+        "orientation": "vertical",
+        "tabindex": 0,
+        "value": "120",
+        "min": "120",
+        "max": "280",
+        "width": 24,
+        "height": 581,
+        "handleWidth": 2,
+        "handleHeight": 32,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize start-side panel",
+        "orientation": "vertical",
+        "tabindex": 0,
+        "value": "109",
+        "min": "70",
+        "max": "180",
+        "width": 24,
+        "height": 581,
+        "handleWidth": 2,
+        "handleHeight": 32,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize end panel",
+        "orientation": "vertical",
+        "tabindex": 0,
+        "value": "110",
+        "min": "110",
+        "max": "270",
+        "width": 24,
+        "height": 581,
+        "handleWidth": 2,
+        "handleHeight": 32,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize end-side panel",
+        "orientation": "vertical",
+        "tabindex": 0,
+        "value": "103",
+        "min": "60",
+        "max": "160",
+        "width": 24,
+        "height": 581,
+        "handleWidth": 2,
+        "handleHeight": 32,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize bottom panel",
+        "orientation": "horizontal",
+        "tabindex": 0,
+        "value": "30",
+        "min": "25",
+        "max": "75",
+        "width": 590.90625,
+        "height": 24,
+        "handleWidth": 32,
+        "handleHeight": 2,
+        "dir": "ltr"
+      },
+      {
+        "label": "Resize footer panel",
+        "orientation": "horizontal",
+        "tabindex": 0,
+        "value": "35",
+        "min": "35",
+        "max": "85",
+        "width": 1129,
+        "height": 24,
+        "handleWidth": 32,
+        "handleHeight": 2,
+        "dir": "ltr"
+      }
+    ],
+    "rtl": {
+      "start": {
+        "left": 1309,
+        "right": 1409,
+        "width": 100
+      },
+      "center": {
+        "left": 404,
+        "right": 1285,
+        "width": 881
+      },
+      "end": {
+        "left": 280,
+        "right": 380,
+        "width": 100
+      }
+    },
+    "fixedCount": 0,
+    "viewport": {
+      "width": 1440,
+      "height": 1200
+    },
+    "overflow": -15
+  },
+  "checks": [
+    {
+      "name": "InteractiveServer route hydrates",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "Eight non-center named separator controls render",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Resize header panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "40",
+          "min": "40",
+          "max": "90",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize top panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "30",
+          "min": "30",
+          "max": "80",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize start panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "120",
+          "min": "120",
+          "max": "280",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize start-side panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "109",
+          "min": "70",
+          "max": "180",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize end panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "110",
+          "min": "110",
+          "max": "270",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize end-side panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "103",
+          "min": "60",
+          "max": "160",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize bottom panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "30",
+          "min": "25",
+          "max": "75",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize footer panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "35",
+          "min": "35",
+          "max": "85",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        }
+      ]
+    },
+    {
+      "name": "Four block and four inline separators expose matching orientations",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Resize header panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "40",
+          "min": "40",
+          "max": "90",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize top panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "30",
+          "min": "30",
+          "max": "80",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize start panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "120",
+          "min": "120",
+          "max": "280",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize start-side panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "109",
+          "min": "70",
+          "max": "180",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize end panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "110",
+          "min": "110",
+          "max": "270",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize end-side panel",
+          "orientation": "vertical",
+          "tabindex": 0,
+          "value": "103",
+          "min": "60",
+          "max": "160",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize bottom panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "30",
+          "min": "25",
+          "max": "75",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        },
+        {
+          "label": "Resize footer panel",
+          "orientation": "horizontal",
+          "tabindex": 0,
+          "value": "35",
+          "min": "35",
+          "max": "85",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2,
+          "dir": "ltr"
+        }
+      ]
+    },
+    {
+      "name": "24px hit targets retain a 2px visual handle",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Resize header panel",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2
+        },
+        {
+          "label": "Resize top panel",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2
+        },
+        {
+          "label": "Resize start panel",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32
+        },
+        {
+          "label": "Resize start-side panel",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32
+        },
+        {
+          "label": "Resize end panel",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32
+        },
+        {
+          "label": "Resize end-side panel",
+          "width": 24,
+          "height": 581,
+          "handleWidth": 2,
+          "handleHeight": 32
+        },
+        {
+          "label": "Resize bottom panel",
+          "width": 590.90625,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2
+        },
+        {
+          "label": "Resize footer panel",
+          "width": 1129,
+          "height": 24,
+          "handleWidth": 32,
+          "handleHeight": 2
+        }
+      ]
+    },
+    {
+      "name": "Fixed mode renders no splitter controls",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "RTL mirrors logical Start and End around Center",
+      "pass": true,
+      "detail": {
+        "start": {
+          "left": 1309,
+          "right": 1409,
+          "width": 100
+        },
+        "center": {
+          "left": 404,
+          "right": 1285,
+          "width": 881
+        },
+        "end": {
+          "left": 280,
+          "right": 380,
+          "width": 100
+        }
+      }
+    },
+    {
+      "name": "Start separator begins within declared pixel bounds",
+      "pass": true,
+      "detail": {
+        "x": 532.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "120",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "none",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "Home clamps Start exactly to MinSize",
+      "pass": true,
+      "detail": {
+        "x": 532.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "120",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "ArrowRight grows an LTR Start region by one pixel",
+      "pass": true,
+      "detail": {
+        "x": 533.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "121",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "Splitter navigation key prevents browser default scroll",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "Shift+ArrowRight uses a ten-pixel step",
+      "pass": true,
+      "detail": {
+        "x": 543.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "131",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "End clamps Start exactly to MaxSize",
+      "pass": true,
+      "detail": {
+        "x": 692.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "280",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "Pointer drag keeps Start within min/max interval",
+      "pass": true,
+      "detail": {
+        "x": 692.65625,
+        "y": 286.34375,
+        "width": 24,
+        "height": 581,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "280",
+        "min": "120",
+        "max": "280",
+        "direction": "ltr",
+        "outline": "none",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "RTL ArrowLeft grows logical Start and respects MinSize",
+      "pass": true,
+      "detail": {
+        "x": 1284,
+        "y": 864.1875,
+        "width": 24,
+        "height": 336,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "101",
+        "min": "100",
+        "max": "240",
+        "direction": "rtl",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "RTL End clamps logical Start to MaxSize",
+      "pass": true,
+      "detail": {
+        "x": 1145,
+        "y": 864.1875,
+        "width": 24,
+        "height": 336,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "240",
+        "min": "100",
+        "max": "240",
+        "direction": "rtl",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "Responsive probe resets RTL Start to its MinSize before viewport measurement",
+      "pass": true,
+      "detail": {
+        "x": 1285,
+        "y": 864.1875,
+        "width": 24,
+        "height": 336,
+        "tabindex": 0,
+        "orientation": "vertical",
+        "label": "Resize start panel",
+        "value": "100",
+        "min": "100",
+        "max": "240",
+        "direction": "rtl",
+        "outline": "solid",
+        "handle": {
+          "width": 2,
+          "height": 32
+        }
+      }
+    },
+    {
+      "name": "390px viewport has no page-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 375,
+        "overflow": -15,
+        "center": 95
+      }
+    },
+    {
+      "name": "320px viewport preserves a visible center without page overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 305,
+        "overflow": -15,
+        "center": 25
+      }
+    },
+    {
+      "name": "Dark color-scheme emulation does not throw",
+      "pass": true,
+      "detail": {
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "name": "Reduced-motion preference disables splitter transition",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Browser-emulated forced-colors activates",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "focusOutline": "rgb(26, 235, 255)"
+      }
+    }
+  ],
+  "passed": 21,
+  "failed": [],
+  "runtimeErrors": [],
+  "httpFailures": [],
+  "limitations": [
+    "Forced-colors and dark color scheme are browser-emulated, not native Windows contrast theme.",
+    "No spoken Narrator/NVDA/VoiceOver output was captured in this probe."
+  ]
+}
