@@ -94,8 +94,8 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             avatar_properties["InitialsSeparator"],
             "String | get=True set=True | ParameterAttribute",
         )
-        # SplitPanel #480 adds eight nullable *MinSize parameters to the repo-wide public surface. The #418-specific Dialog/Popover contracts above remain unchanged.
-        self.assertEqual(property_count, 846)
+        # SplitPanel #480 and DockPanel #482 each add a scoped parameter to the repo-wide public surface. The #418-specific Dialog/Popover contracts above remain unchanged.
+        self.assertEqual(property_count, 847)
         # #463 adds DropdownList's explicit override of an inherited DisposeAsync lifecycle member.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 202)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
