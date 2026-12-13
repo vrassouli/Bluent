@@ -43,6 +43,7 @@ A consumer can expose `Commands.CanUndo` / `CanRedo` through its own buttons and
 | `CommandManager` | `Bluent.Core.CommandManager?` | `null` | Optional shared command history. Without it, commands execute directly and no undo history is retained. |
 
 Inherited members come from `Bluent.Core.BluentComponentBase`: `Id`, `Class`, `Style`, `AdditionalAttributes`, and `SetStateHasChanged()`. `PropertyEditor` does not inherit `BluentUiComponentBase` tooltip parameters. Its asynchronous disposal unsubscribes its root-owned `CommandManager.CommandExecuted` handler; it owns no JS module or DOM listener.
+The root component still exposes only the six direct parameters above. For CLR compatibility, the previously public `PropertyEditorItem.IsSimpleType(Type)` helper method remains present. Several Razor renderer types under the existing `.Internal` namespace are also CLR-public in the shipped assembly; their additive `IsReadOnly`, cascading owner and `InputId` parameters are recorded in the compiled contract, but they are implementation plumbing, not a new supported app-level PropertyEditor API.
 
 ### Public methods
 

@@ -32,6 +32,22 @@
 
 Inherited members: `Id`, `Class`, `Style`, `AdditionalAttributes`, `SetStateHasChanged()` from `Bluent.Core.BluentComponentBase`. No Tooltip member is inherited by this component. `PropertyEditorContext` and `PropertyEditorCategory` are `internal`; they are not public API.
 
+## Reviewed v3 CLR contract additions
+
+The root `PropertyEditor` retains exactly the six existing direct Blazor parameters (`Object`, `EditorRootObject`, `Categorize`, `LabelWidth`, `PropertyUpdated`, `CommandManager`). Its root-owned `IAsyncDisposable.DisposeAsync()` is now a declared public lifecycle member so the CommandManager subscription is detached deterministically. Existing consumers do not call this themselves; Blazor owns component disposal.
+
+The compiled v3 CLR inventory also tracks additive members on public Razor renderer types that already existed in the `Bluent.UI.Components.PropertyEditorComponent.Internal` namespace. They remain `internal-path-review` CLR exports, not independently supported top-level consumer components:
+
+| Existing renderer CLR type | Reviewed additive member(s) | Purpose |
+| --- | --- | --- |
+| `ComplexTypeEditor` | `[Parameter] IsReadOnly : bool` | Carry parent read-only state into nested object rendering. |
+| `EnumerableEditor` | `[Parameter] IsReadOnly : bool` | Prevent collection mutations when the parent editor is read-only. |
+| `PropertyEditorItem` | `[CascadingParameter] Editor : PropertyEditor`; `[CascadingParameter] ParentReadOnly : bool` | Use the owning root command/context and inherit the read-only cascade. |
+| `RegisteredPropertyTypeEditor` | `[Parameter] InputId : string`; `[Parameter] IsReadOnly : bool` | Stable accessible control association and consistent readonly rendering. |
+| `TextPropertyEditor` | `[Parameter] InputId : string` | Stable label/control association. |
+
+The previously public instance method `PropertyEditorItem.IsSimpleType(Type)` is retained with the same signature; the v3 implementation expands the recognised simple-type set to `DateOnly`, `TimeOnly` and `Uri` as well. These helper exports are recorded because CLR visibility is real API surface, but their namespace/classification does not promote them to the supported app composition API. The candidate metadata was generated to a temporary file and compared against the prior canonical snapshot before the one-family update: no CLR type, existing property, existing method, base, constructor or event is removed or altered; the only changes are one new root lifecycle method and seven additive helper properties. Component property/method totals move from **846/202** to **853/203**; 140 component types, 8 shared bases / 23 shared-base properties, 139 constructors and 13 events remain unchanged.
+
 ## Runtime editor types
 
 | Source type | Rendered editor |

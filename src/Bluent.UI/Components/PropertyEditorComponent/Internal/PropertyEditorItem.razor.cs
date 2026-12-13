@@ -22,6 +22,12 @@ public partial class PropertyEditorItem
     private Type PropertyType => Nullable.GetUnderlyingType(Property.PropertyType) ?? Property.PropertyType;
     private bool IsEnumerable => Property.PropertyType != typeof(string) && typeof(IEnumerable).IsAssignableFrom(Property.PropertyType);
     private bool IsComplexType => !IsSimpleType(PropertyType);
+
+    // Preserve the previously public helper signature for consumers that referenced this
+    // renderer type directly, while sharing the expanded v3 supported-simple-type rules.
+    public bool IsSimpleType(Type type) => IsSimpleTypeCore(type);
+
+    private static bool IsSimpleTypeCore(Type type) => type.IsPrimitive || type.IsEnum || type == typeof(string) || type == typeof(decimal) || type == typeof(DateTime) || type == typeof(DateOnly) || type == typeof(TimeOnly) || type == typeof(Guid) || type == typeof(TimeSpan) || type == typeof(Uri) || type == typeof(System.Xml.XmlQualifiedName);
     private string InputId => Editor.GetInputId(Property);
     private bool IsReadOnly => ParentReadOnly || !IsEditable();
     private bool IsNumeric => NumericTypes.Contains(PropertyType);
@@ -33,5 +39,4 @@ public partial class PropertyEditorItem
     private bool IsEditable() { if (Property.GetCustomAttribute<EditableAttribute>() is { AllowEdit: false }) return false; if (Property.GetCustomAttribute<ReadOnlyAttribute>() is { IsReadOnly: true }) return false; return Property.SetMethod?.IsPublic == true || IsEnumerable; }
     private IDictionary<string, object> GetDynamicEditorParameters() => new Dictionary<string, object> { ["Property"] = Property, ["Object"] = Object, ["LabelWidth"] = LabelWidth, ["ValueUpdated"] = ValueUpdated };
     private string DisplayValue { get { var value = Property.GetValue(Object); return value is IFormattable formattable ? formattable.ToString(null, CultureInfo.CurrentCulture) ?? string.Empty : value?.ToString() ?? string.Empty; } }
-    private static bool IsSimpleType(Type type) => type.IsPrimitive || type.IsEnum || type == typeof(string) || type == typeof(decimal) || type == typeof(DateTime) || type == typeof(DateOnly) || type == typeof(TimeOnly) || type == typeof(Guid) || type == typeof(TimeSpan) || type == typeof(Uri) || type == typeof(System.Xml.XmlQualifiedName);
 }

@@ -22,6 +22,13 @@ public sealed class PropertyEditorRenderSemanticsTests
         var parameters = typeof(PropertyEditor).GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly).Where(property => property.GetCustomAttribute<ParameterAttribute>() is not null).Select(property => property.Name).ToArray();
         Assert.That(parameters, Is.EquivalentTo(new[] { "LabelWidth", "EditorRootObject", "Object", "Categorize", "PropertyUpdated", "CommandManager" }));
     }
+    [Test] public void PreviouslyPublicSimpleTypeHelperRetainsItsInstanceSignature()
+    {
+        var method = typeof(Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem)
+            .GetMethod("IsSimpleType", BindingFlags.Instance | BindingFlags.Public, [typeof(Type)]);
+        Assert.That(method, Is.Not.Null);
+        Assert.That(method!.ReturnType, Is.EqualTo(typeof(bool)));
+    }
     [Test] public async Task NullRootAndObjectWithNoBrowsablePropertiesHaveDistinctEmptyStates()
     {
         var nullMarkup = await RenderAsync(null); var emptyMarkup = await RenderAsync(new EmptyModel());
