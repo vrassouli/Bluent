@@ -6,7 +6,9 @@ namespace Bluent.UI.Demo.Pages.Components;
 public sealed class PropertyEditorDemoProvider : IPropertyEditorProvider
 {
     public Type? GetEditorComponentType(PropertyInfo propertyInfo) =>
-        propertyInfo.PropertyType == typeof(List<PropertyEditorApprover>)
-            ? typeof(VirtualizedApproversEditor)
-            : null;
+        propertyInfo.Name == "RootContextHint"
+            ? typeof(PropertyEditorRootContextEditor)
+            : propertyInfo.PropertyType == typeof(List<PropertyEditorApprover>)
+                ? typeof(VirtualizedApproversEditor)
+                : null;
 }

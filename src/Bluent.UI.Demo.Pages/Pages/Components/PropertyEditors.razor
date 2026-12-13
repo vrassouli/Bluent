@@ -10,9 +10,9 @@
                         Purpose="Inspect and edit reflected object properties, nested objects and collections while keeping mutation and persistence ownership with the host."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="Object, EditorRootObject, Categorize, LabelWidth, PropertyUpdated, CommandManager, SetPropertyValue, collection commands and editor extension services."
+                        ApiSummary="All six parameters; both SetPropertyValue and command-factory overloads; Do; add/remove/reorder collection helpers; IPropertyEditorProvider and IPropertyEditorTypeRegistry."
                         SourcePath="src/Bluent.UI/Components/PropertyEditorComponent/"
-                        Notes="The demo uses a caller-owned model and CommandManager. PropertyEditor changes the in-memory object; saving and server validation remain the application's responsibility." />
+                        Notes="The demo uses a caller-owned model, explicit EditorRootObject and CommandManager. PropertyEditor changes the in-memory object; saving and server validation remain the application's responsibility." />
 
         <h2 class="h4 mt-5">Object inspection and editing</h2>
         <p class="text-secondary">Categories are discovered from reflection and DisplayName/Category metadata. Read-only properties remain visible, and complex values are edited recursively.</p>
@@ -23,7 +23,26 @@
                 <Button Text="Reset sample" OnClick="ResetSample" />
                 <span class="small text-secondary ms-auto" role="status">@_status · @_changeCount edits</span>
             </div>
-            <PropertyEditor id="property-editor-primary" Object="@_model" Categorize="true" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
+            <PropertyEditor @ref="_apiEditor" id="property-editor-primary" Object="@_model" EditorRootObject="@_demoRootContext" Categorize="true" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
+        </section>
+
+        <h2 class="h4 mt-5">Programmatic API and command helpers</h2>
+        <p class="text-secondary">The buttons exercise both overloads of SetPropertyValue and CreateSetPropertyValueCommand, direct and command-factory collection operations, ReorderCollection and Do. The same CommandManager drives the visible Undo/Redo history above.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <Button Text="SetPropertyValue generic" OnClick="ApiSetPropertyValueGeneric" />
+                <Button Text="SetPropertyValue PropertyInfo" OnClick="ApiSetPropertyValueByPropertyInfo" />
+                <Button Text="Create command generic + Do" OnClick="ApiCreateCommandGeneric" />
+                <Button Text="Create command PropertyInfo + Do" OnClick="ApiCreateCommandByPropertyInfo" />
+                <Button Text="AddToCollection" OnClick="ApiAddToCollection" />
+                <Button Text="GetAddToCollectionCommand + Do" OnClick="ApiAddCollectionCommand" />
+                <Button Text="RemoveFromCollection" OnClick="ApiRemoveFromCollection" />
+                <Button Text="GetRemoveFromCollectionCommand + Do" OnClick="ApiRemoveCollectionCommand" />
+                <Button Text="ReorderCollection" OnClick="ApiReorderCollection" />
+                <Button Text="Reset API sample" OnClick="ApiResetSample" />
+            </div>
+            <p class="small text-secondary" role="status">@_apiStatus</p>
+            <PropertyEditor Object="@_model" EditorRootObject="@_demoRootContext" Categorize="false" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
         </section>
 
         <h2 class="h4 mt-5">Nested values and collections</h2>
@@ -67,6 +86,9 @@
 @code {
     private readonly CommandManager _commands = new();
     private PropertyEditorSample _model = PropertyEditorSample.Create();
+    private readonly PropertyEditorRootContext _demoRootContext = new() { DisplayName = "Workflow root - PropertyEditor sample" };
+    private Bluent.UI.Components.PropertyEditor? _apiEditor;
+    private string _apiStatus = "Ready - use the buttons to exercise the public helper API.";
     private readonly object? _emptyModel = null;
     private readonly EmptyPropertyEditorSample _noProperties = new();
     private readonly PersianPropertyEditorSample _persianModel = new();
@@ -75,6 +97,89 @@
     private bool _showLarge;
     private int _changeCount;
     private string _status = "Ready";
+
+    private Task ApiSetPropertyValueGeneric()
+    {
+        _apiEditor!.SetPropertyValue(_model, "Updated through generic SetPropertyValue<T>", () => _model.Name);
+        _apiStatus = "SetPropertyValue<T> executed through the root editor and shared command history.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiSetPropertyValueByPropertyInfo()
+    {
+        _apiEditor!.SetPropertyValue(_model, "Updated through PropertyInfo", typeof(PropertyEditorSample).GetProperty(nameof(PropertyEditorSample.Name))!);
+        _apiStatus = "SetPropertyValue(object, object?, PropertyInfo[]) executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiCreateCommandGeneric()
+    {
+        if (_apiEditor!.CreateSetPropertyValueCommand(_model, "Created with the generic command factory", () => _model.Name) is { } command)
+            _apiEditor.Do(command);
+        _apiStatus = "CreateSetPropertyValueCommand<T> + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiCreateCommandByPropertyInfo()
+    {
+        var command = _apiEditor!.CreateSetPropertyValueCommand(_model, "Created with the PropertyInfo command factory", typeof(PropertyEditorSample).GetProperty(nameof(PropertyEditorSample.Name))!);
+        _apiEditor.Do(command);
+        _apiStatus = "CreateSetPropertyValueCommand(object, object?, PropertyInfo[]) + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiAddToCollection()
+    {
+        _apiEditor!.AddToCollection(_model.Approvers, CreateApiApprover("Direct add"));
+        _apiStatus = "AddToCollection(object, object) executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiAddCollectionCommand()
+    {
+        _apiEditor!.Do(_apiEditor.GetAddToCollectionCommand(_model.Approvers, CreateApiApprover("Command add")));
+        _apiStatus = "GetAddToCollectionCommand<T> + Do executed.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiRemoveFromCollection()
+    {
+        if (_model.Approvers.Count > 0)
+            _apiEditor!.RemoveFromCollection(_model.Approvers, _model.Approvers[^1]);
+        _apiStatus = "RemoveFromCollection(object, object?) executed when an item was available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiRemoveCollectionCommand()
+    {
+        if (_model.Approvers.Count > 0)
+            _apiEditor!.Do(_apiEditor.GetRemoveFromCollectionCommand(_model.Approvers, _model.Approvers[0]));
+        _apiStatus = "GetRemoveFromCollectionCommand<T> + Do executed when an item was available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiReorderCollection()
+    {
+        if (_model.Approvers.Count > 1)
+            _apiEditor!.ReorderCollection(_model.Approvers, _model.Approvers[0], _model.Approvers.Count - 1);
+        _apiStatus = "ReorderCollection(IEnumerable, object?, int) executed when at least two items were available.";
+        return Task.CompletedTask;
+    }
+
+    private Task ApiResetSample()
+    {
+        _model = PropertyEditorSample.Create();
+        _commands.Reset();
+        _apiStatus = "API sample reset.";
+        return Task.CompletedTask;
+    }
+
+    private static PropertyEditorApprover CreateApiApprover(string name) => new()
+    {
+        Name = $"{name} - {DateTime.Now:HH:mm:ss}",
+        Role = "Reviewer",
+        Active = true
+    };
 
     private Task HandlePropertyUpdated() { _changeCount++; _status = "Unsaved changes"; return Task.CompletedTask; }
     private Task Undo() { if (_commands.CanUndo) _commands.Undo(); _status = _commands.HasChanges ? "Unsaved changes" : "At save point"; return Task.CompletedTask; }
@@ -89,6 +194,10 @@
         public string Name { get; set; } = "Quarterly onboarding";
         [Category("General"), DisplayName("Description")]
         public string Description { get; set; } = "Prepare the workspace and confirm each reviewer.";
+        [Category("General"), DisplayName("Root context cascade")]
+        public string RootContextHint { get; set; } = "Resolved by the custom editor from EditorRootObject.";
+        [Category("Metadata"), DisplayName("Polymorphic contact")]
+        public PropertyEditorContact? Contact { get; set; } = new PropertyEditorPersonContact { Name = "Jordan Lee", Phone = "+1 555 0100", Notes = "Select a different registered contact type." };
         [Category("General"), DisplayName("Enabled")]
         public bool Enabled { get; set; } = true;
         [Category("General"), DisplayName("Priority")]

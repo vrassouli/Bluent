@@ -44,12 +44,14 @@ try {
   await waitFor("document.readyState === 'complete' && document.querySelector('h1')?.textContent?.trim() === 'PropertyEditor'", 45000, 'PropertyEditor initial render');
   await waitFor("document.querySelectorAll('.bui-property-editor').length >= 4", 10000, 'PropertyEditor instances');
   const version = await send('Browser.getVersion');
-  const initial = await evaluate(`(() => {const labels=[...document.querySelectorAll('.bui-property-editor label[for]')];const customs=[...document.querySelectorAll('.property-editor-virtualized-approvers')];return {h1:document.querySelector('h1')?.textContent?.trim(),editors:document.querySelectorAll('.bui-property-editor').length,labels:labels.length,allLabelsResolve:labels.length>0&&labels.every(l=>!!document.getElementById(l.htmlFor)),emptyStates:[...document.querySelectorAll('.bui-property-editor [role=status]')].map(x=>x.textContent.trim()),rtl:getComputedStyle(document.querySelector('[dir=rtl] .bui-property-editor')).direction,rawGenericText:document.body.innerText.includes('where TValue : struct'),custom:customs.map(x=>({rows:x.querySelectorAll('[role=listitem]').length,header:x.querySelector('.property-editor-collection-header')?.innerText.split('\\n')[1]?.trim()})),viewport:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth}};})()`);
+  const initial = await evaluate(`(() => {const labels=[...document.querySelectorAll('.bui-property-editor label[for]')];const customs=[...document.querySelectorAll('.property-editor-virtualized-approvers')];return {h1:document.querySelector('h1')?.textContent?.trim(),editors:document.querySelectorAll('.bui-property-editor').length,labels:labels.length,allLabelsResolve:labels.length>0&&labels.every(l=>!!document.getElementById(l.htmlFor)),emptyStates:[...document.querySelectorAll('.bui-property-editor [role=status]')].map(x=>x.textContent.trim()),rtl:getComputedStyle(document.querySelector('[dir=rtl] .bui-property-editor')).direction,rootContextValues:[...document.querySelectorAll('.property-editor-root-context-probe output')].map(x=>x.textContent.trim()),contactSelects:[...document.querySelectorAll('.bui-property-editor select')].map(x=>({id:x.id,value:x.value,options:[...x.options].map(o=>({value:o.value,text:o.textContent.trim()}))})),rawGenericText:document.body.innerText.includes('where TValue : struct'),custom:customs.map(x=>({rows:x.querySelectorAll('[role=listitem]').length,header:x.querySelector('.property-editor-collection-header')?.innerText.split('\\n')[1]?.trim()})),viewport:{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth}};})()`);
   check('showcase and all public editor examples render', initial.editors >= 4 && initial.h1 === 'PropertyEditor', initial);
   check('reflected numeric generic constraint stays out of visible markup', !initial.rawGenericText);
   check('every rendered property label references a real input', initial.allLabelsResolve, { count: initial.labels });
   check('null root and no-properties empty states are distinct', initial.emptyStates.includes('No object is selected.') && initial.emptyStates.includes('No editable properties are available.'), initial.emptyStates);
   check('RTL editor inherits rtl writing direction', initial.rtl === 'rtl', initial.rtl);
+  check('explicit EditorRootObject reaches a consumer custom editor', initial.rootContextValues.some(x => x.includes("PropertyEditor sample")), initial.rootContextValues);
+  check('IPropertyEditorTypeRegistry renders the configured polymorphic choices', initial.contactSelects.some(x => x.options.some(o => o.text === 'PropertyEditorServiceContact') && x.options.some(o => o.text === 'PropertyEditorPersonContact')), initial.contactSelects);
   check('desktop layout has no horizontal page overflow', initial.viewport.scrollWidth <= initial.viewport.width, initial.viewport);
   await snapshot('chrome-wasm-desktop-initial');
   const lightTheme = await evaluate(`({mode:document.documentElement.getAttribute('data-bui-theme'),background:getComputedStyle(document.documentElement).getPropertyValue('--colorNeutralBackground1').trim()})`);
@@ -63,11 +65,11 @@ try {
   await waitFor("document.documentElement.getAttribute('data-bui-theme') === 'light'", 12000, 'restore light theme');
 
   // Pick the visible collection editor (the categorized instance can be initially collapsed).
-  const collectionIndex = await evaluate(`(() => [...document.querySelectorAll('.property-editor-virtualized-approvers')].findIndex(x=>x.querySelector('[role=listitem]')))()`);
-  if (collectionIndex < 0) throw new Error('No visible custom collection list');
+  const collectionIndex = await evaluate(`(() => [...document.querySelectorAll('.property-editor-virtualized-approvers')].findIndex(x=>x.querySelector('.property-editor-collection-header')?.innerText.includes('3 records') && x.getBoundingClientRect().height > 0))()`);
+  if (collectionIndex < 0) throw new Error('No visible three-record custom collection component');
   const collectionRoot = `document.querySelectorAll('.property-editor-virtualized-approvers')[${collectionIndex}]`;
   await evaluate(`${collectionRoot}.scrollIntoView({block:'center'})`);
-  await waitFor(`${collectionRoot}.querySelectorAll('[role=listitem]').length > 0`, 10000, 'initial collection rows');
+  await waitFor(`${collectionRoot}.querySelectorAll('[role=listitem]').length > 0`, 10000, 'initial collection rows after bringing virtualizer into view');
   const collectionBefore = await evaluate(`${collectionRoot}.querySelector('.property-editor-collection-header').innerText`);
   check('custom collection presents async virtualized records', collectionBefore.includes('3 records') && await evaluate(`${collectionRoot}.querySelectorAll('[role=listitem]').length`) > 0, collectionBefore);
 
@@ -104,7 +106,7 @@ try {
   await evaluate(`${largeRoot}.scrollIntoView({block:'center'})`);
   await waitFor(`${largeRoot}.querySelector('.property-editor-collection-header').innerText.includes('80 records')`, 8000, '80 item collection header');
   await waitFor(`${largeRoot}.querySelectorAll('[role=listitem]').length > 0`, 10000, 'initial virtualized rows');
-  const largeBefore = await evaluate(`({rows:${largeRoot}.querySelectorAll('[role=listitem]').length,total:${largeRoot}.querySelector('.property-editor-collection-header').innerText,listHeight:${largeRoot}.querySelector('.property-editor-virtualized-list').clientHeight,scrollHeight:${largeRoot}.querySelector('.property-editor-virtualized-list').scrollHeight,rowHeight:${largeRoot}.querySelector('[role=listitem]')?.getBoundingClientRect().height})`);
+  const largeBefore = await evaluate(`({rows:${largeRoot}.querySelectorAll(\u0027[role=listitem]\u0027).length,total:${largeRoot}.querySelector(\u0027.property-editor-collection-header\u0027).innerText,listHeight:${largeRoot}.querySelector(\u0027.property-editor-virtualized-list\u0027).clientHeight,scrollHeight:${largeRoot}.querySelector(\u0027.property-editor-virtualized-list\u0027).scrollHeight,rowHeight:${largeRoot}.querySelector(\u0027[role=listitem]\u0027)?.getBoundingClientRect().height,listStyle:(()=>{const e=${largeRoot}.querySelector(\u0027.property-editor-virtualized-list\u0027);const s=getComputedStyle(e);return {maxBlockSize:s.maxBlockSize,maxHeight:s.maxHeight,blockSize:s.blockSize,overflowY:s.overflowY,display:s.display,css:e.getAttribute(\u0027style\u0027)}})(),rowStyle:(()=>{const e=${largeRoot}.querySelector(\u0027[role=listitem]\u0027);const s=getComputedStyle(e);return {blockSize:s.blockSize,height:s.height,boxSizing:s.boxSizing}})()})`);
   check('80-item demo collection is virtualized with fixed-height visible rows', largeBefore.rows > 0 && largeBefore.rows < 80 && largeBefore.rowHeight >= 60 && largeBefore.rowHeight <= 68 && largeBefore.scrollHeight > largeBefore.listHeight, largeBefore);
   await snapshot('chrome-wasm-virtualized-80-initial');
   await evaluate(`${largeRoot}.querySelector('.property-editor-virtualized-list').scrollTop=${largeRoot}.querySelector('.property-editor-virtualized-list').scrollHeight;${largeRoot}.querySelector('.property-editor-virtualized-list').dispatchEvent(new Event('scroll',{bubbles:true}));`);
@@ -133,6 +135,40 @@ try {
   await send('Emulation.setEmulatedMedia', { features: [] });
   await send('Emulation.clearDeviceMetricsOverride');
 
+  // Exercise the public imperative API through the live component ref and shared command history.
+  await click(`(() => {const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Reset API sample');if(!b)return false;b.click();return true;})()`, 'Reset API sample before imperative API checks');
+  await waitFor("document.body.innerText.includes('API sample reset.')", 8000, 'API sample reset');
+  const apiCases = [
+    {button:'SetPropertyValue generic', status:'SetPropertyValue<T> executed through the root editor', name:'Updated through generic SetPropertyValue<T>'},
+    {button:'SetPropertyValue PropertyInfo', status:'SetPropertyValue(object, object?, PropertyInfo[]) executed.', name:'Updated through PropertyInfo'},
+    {button:'Create command generic + Do', status:'CreateSetPropertyValueCommand<T> + Do executed.', name:'Created with the generic command factory'},
+    {button:'Create command PropertyInfo + Do', status:'CreateSetPropertyValueCommand(object, object?, PropertyInfo[]) + Do executed.', name:'Created with the PropertyInfo command factory'}
+  ];
+  for (const apiCase of apiCases) {
+    const expression = `(() => {const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===${JSON.stringify(apiCase.button)});if(!b)return false;b.click();return true;})()`;
+    await click(expression, apiCase.button);
+    await waitFor(`document.body.innerText.includes(${JSON.stringify(apiCase.status)})`, 8000, `${apiCase.button} status`);
+    const nameValue = await evaluate(`document.getElementById('property-editor-primary-Name')?.value`);
+    check(`${apiCase.button} updates the bound model`, nameValue === apiCase.name, {expected:apiCase.name,actual:nameValue});
+  }
+
+  const collectionApiCases = [
+    {button:'AddToCollection', status:'AddToCollection(object, object) executed.', count:'4 records'},
+    {button:'GetAddToCollectionCommand + Do', status:'GetAddToCollectionCommand<T> + Do executed.', count:'5 records'},
+    {button:'RemoveFromCollection', status:'RemoveFromCollection(object, object?) executed when an item was available.', count:'4 records'},
+    {button:'GetRemoveFromCollectionCommand + Do', status:'GetRemoveFromCollectionCommand<T> + Do executed when an item was available.', count:'3 records'},
+    {button:'ReorderCollection', status:'ReorderCollection(IEnumerable, object?, int) executed when at least two items were available.', count:'3 records'}
+  ];
+  for (const apiCase of collectionApiCases) {
+    const expression = `(() => {const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()===${JSON.stringify(apiCase.button)});if(!b)return false;b.click();return true;})()`;
+    await click(expression, apiCase.button);
+    await waitFor(`document.body.innerText.includes(${JSON.stringify(apiCase.status)})`, 8000, `${apiCase.button} status`);
+    await waitFor(`document.querySelectorAll('.property-editor-virtualized-approvers .property-editor-collection-header').length>0 && [...document.querySelectorAll('.property-editor-virtualized-approvers .property-editor-collection-header')].some(x=>x.innerText.includes(${JSON.stringify(apiCase.count)}))`, 10000, `${apiCase.button} reflected collection count`);
+    check(`${apiCase.button} mutates the live collection`, true, apiCase.count);
+  }
+  await click(`(() => {const b=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Reset API sample');if(!b)return false;b.click();return true;})()`, 'Reset imperative API sample');
+  await waitFor("document.body.innerText.includes('API sample reset.')", 8000, 'final API sample reset');
+  check('imperative API demo returns to its clean sample state', await evaluate(`[...document.querySelectorAll('.property-editor-virtualized-approvers .property-editor-collection-header')].some(x=>x.innerText.includes('3 records'))`));
   const filteredErrors = errors.filter(e => !String(e.message || '').includes('dotnet-browser-tools/hot-reload-settings.json'));
   check('no uncaught runtime/console errors during tested interactions', filteredErrors.length === 0, filteredErrors);
   const report = { generatedAt: new Date().toISOString(), browser: version.product, protocol: version.protocolVersion, mode: 'WebAssembly Debug', base, route, viewport: '1440x1000 desktop; 390x844 mobile', checks, errors: filteredErrors, result: checks.every(x => x.pass) ? 'PASS' : 'FAIL' };

@@ -15,6 +15,7 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
     .AddBlazoredLocalStorage()
     .AddBluentUI()
     .AddBluentUtilities()
-    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>();
+    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>()
+    .AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
 await builder.Build().RunAsync();

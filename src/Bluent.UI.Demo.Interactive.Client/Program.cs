@@ -7,5 +7,6 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
 builder.Services.AddBluentUI();
 builder.Services.AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>();
+builder.Services.AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
 await builder.Build().RunAsync();

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T17:34:07.173Z",
+  "generatedAt": "2026-12-13T19:30:34.871Z",
   "browser": "Chrome/158.0.8127.108",
   "protocol": "1.3",
   "mode": "WebAssembly Debug",
-  "base": "http://127.0.0.1:50920",
+  "base": "http://127.0.0.1:56700",
   "route": "/components/property-editors",
   "viewport": "1440x1000 desktop; 390x844 mobile",
   "checks": [
@@ -12,14 +12,144 @@
       "pass": true,
       "detail": {
         "h1": "PropertyEditor",
-        "editors": 7,
-        "labels": 22,
+        "editors": 12,
+        "labels": 43,
         "allLabelsResolve": true,
         "emptyStates": [
+          "Workflow root - PropertyEditor sample",
+          "Workflow root - PropertyEditor sample",
+          "No root context supplied",
           "No object is selected.",
           "No editable properties are available."
         ],
         "rtl": "rtl",
+        "rootContextValues": [
+          "Workflow root - PropertyEditor sample",
+          "Workflow root - PropertyEditor sample",
+          "No root context supplied"
+        ],
+        "contactSelects": [
+          {
+            "id": "property-editor-primary-Priority",
+            "value": "High",
+            "options": [
+              {
+                "value": "Low",
+                "text": "Low"
+              },
+              {
+                "value": "Normal",
+                "text": "Normal"
+              },
+              {
+                "value": "High",
+                "text": "High"
+              },
+              {
+                "value": "Urgent",
+                "text": "Urgent"
+              }
+            ]
+          },
+          {
+            "id": "property-editor-primary-Contact",
+            "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+            "options": [
+              {
+                "value": "",
+                "text": "Select..."
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+                "text": "PropertyEditorPersonContact"
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+                "text": "PropertyEditorServiceContact"
+              }
+            ]
+          },
+          {
+            "id": "f6bfe64fe-Contact",
+            "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+            "options": [
+              {
+                "value": "",
+                "text": "Select..."
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+                "text": "PropertyEditorPersonContact"
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+                "text": "PropertyEditorServiceContact"
+              }
+            ]
+          },
+          {
+            "id": "f6bfe64fe-Priority",
+            "value": "High",
+            "options": [
+              {
+                "value": "Low",
+                "text": "Low"
+              },
+              {
+                "value": "Normal",
+                "text": "Normal"
+              },
+              {
+                "value": "High",
+                "text": "High"
+              },
+              {
+                "value": "Urgent",
+                "text": "Urgent"
+              }
+            ]
+          },
+          {
+            "id": "f1b112415-Contact",
+            "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+            "options": [
+              {
+                "value": "",
+                "text": "Select..."
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+                "text": "PropertyEditorPersonContact"
+              },
+              {
+                "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+                "text": "PropertyEditorServiceContact"
+              }
+            ]
+          },
+          {
+            "id": "f1b112415-Priority",
+            "value": "High",
+            "options": [
+              {
+                "value": "Low",
+                "text": "Low"
+              },
+              {
+                "value": "Normal",
+                "text": "Normal"
+              },
+              {
+                "value": "High",
+                "text": "High"
+              },
+              {
+                "value": "Urgent",
+                "text": "Urgent"
+              }
+            ]
+          }
+        ],
         "rawGenericText": false,
         "custom": [
           {
@@ -28,6 +158,10 @@
           },
           {
             "rows": 0,
+            "header": "3 records"
+          },
+          {
+            "rows": 3,
             "header": "3 records"
           }
         ],
@@ -47,13 +181,16 @@
       "name": "every rendered property label references a real input",
       "pass": true,
       "detail": {
-        "count": 22
+        "count": 43
       }
     },
     {
       "name": "null root and no-properties empty states are distinct",
       "pass": true,
       "detail": [
+        "Workflow root - PropertyEditor sample",
+        "Workflow root - PropertyEditor sample",
+        "No root context supplied",
         "No object is selected.",
         "No editable properties are available."
       ]
@@ -62,6 +199,141 @@
       "name": "RTL editor inherits rtl writing direction",
       "pass": true,
       "detail": "rtl"
+    },
+    {
+      "name": "explicit EditorRootObject reaches a consumer custom editor",
+      "pass": true,
+      "detail": [
+        "Workflow root - PropertyEditor sample",
+        "Workflow root - PropertyEditor sample",
+        "No root context supplied"
+      ]
+    },
+    {
+      "name": "IPropertyEditorTypeRegistry renders the configured polymorphic choices",
+      "pass": true,
+      "detail": [
+        {
+          "id": "property-editor-primary-Priority",
+          "value": "High",
+          "options": [
+            {
+              "value": "Low",
+              "text": "Low"
+            },
+            {
+              "value": "Normal",
+              "text": "Normal"
+            },
+            {
+              "value": "High",
+              "text": "High"
+            },
+            {
+              "value": "Urgent",
+              "text": "Urgent"
+            }
+          ]
+        },
+        {
+          "id": "property-editor-primary-Contact",
+          "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+          "options": [
+            {
+              "value": "",
+              "text": "Select..."
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+              "text": "PropertyEditorPersonContact"
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+              "text": "PropertyEditorServiceContact"
+            }
+          ]
+        },
+        {
+          "id": "f6bfe64fe-Contact",
+          "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+          "options": [
+            {
+              "value": "",
+              "text": "Select..."
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+              "text": "PropertyEditorPersonContact"
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+              "text": "PropertyEditorServiceContact"
+            }
+          ]
+        },
+        {
+          "id": "f6bfe64fe-Priority",
+          "value": "High",
+          "options": [
+            {
+              "value": "Low",
+              "text": "Low"
+            },
+            {
+              "value": "Normal",
+              "text": "Normal"
+            },
+            {
+              "value": "High",
+              "text": "High"
+            },
+            {
+              "value": "Urgent",
+              "text": "Urgent"
+            }
+          ]
+        },
+        {
+          "id": "f1b112415-Contact",
+          "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+          "options": [
+            {
+              "value": "",
+              "text": "Select..."
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
+              "text": "PropertyEditorPersonContact"
+            },
+            {
+              "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorServiceContact",
+              "text": "PropertyEditorServiceContact"
+            }
+          ]
+        },
+        {
+          "id": "f1b112415-Priority",
+          "value": "High",
+          "options": [
+            {
+              "value": "Low",
+              "text": "Low"
+            },
+            {
+              "value": "Normal",
+              "text": "Normal"
+            },
+            {
+              "value": "High",
+              "text": "High"
+            },
+            {
+              "value": "Urgent",
+              "text": "Urgent"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "desktop layout has no horizontal page overflow",
@@ -132,7 +404,20 @@
         "total": "Approvers\n80 records\nAdd\nRefresh\nSimulate error",
         "listHeight": 382,
         "scrollHeight": 5120,
-        "rowHeight": 64
+        "rowHeight": 64,
+        "listStyle": {
+          "maxBlockSize": "384px",
+          "maxHeight": "384px",
+          "blockSize": "384px",
+          "overflowY": "auto",
+          "display": "block",
+          "css": "overflow-anchor: none;"
+        },
+        "rowStyle": {
+          "blockSize": "64px",
+          "height": "64px",
+          "boxSizing": "border-box"
+        }
       }
     },
     {
@@ -176,6 +461,68 @@
         "bg": "rgb(0, 0, 0)",
         "fg": "rgb(255, 255, 255)"
       }
+    },
+    {
+      "name": "SetPropertyValue generic updates the bound model",
+      "pass": true,
+      "detail": {
+        "expected": "Updated through generic SetPropertyValue<T>",
+        "actual": "Updated through generic SetPropertyValue<T>"
+      }
+    },
+    {
+      "name": "SetPropertyValue PropertyInfo updates the bound model",
+      "pass": true,
+      "detail": {
+        "expected": "Updated through PropertyInfo",
+        "actual": "Updated through PropertyInfo"
+      }
+    },
+    {
+      "name": "Create command generic + Do updates the bound model",
+      "pass": true,
+      "detail": {
+        "expected": "Created with the generic command factory",
+        "actual": "Created with the generic command factory"
+      }
+    },
+    {
+      "name": "Create command PropertyInfo + Do updates the bound model",
+      "pass": true,
+      "detail": {
+        "expected": "Created with the PropertyInfo command factory",
+        "actual": "Created with the PropertyInfo command factory"
+      }
+    },
+    {
+      "name": "AddToCollection mutates the live collection",
+      "pass": true,
+      "detail": "4 records"
+    },
+    {
+      "name": "GetAddToCollectionCommand + Do mutates the live collection",
+      "pass": true,
+      "detail": "5 records"
+    },
+    {
+      "name": "RemoveFromCollection mutates the live collection",
+      "pass": true,
+      "detail": "4 records"
+    },
+    {
+      "name": "GetRemoveFromCollectionCommand + Do mutates the live collection",
+      "pass": true,
+      "detail": "3 records"
+    },
+    {
+      "name": "ReorderCollection mutates the live collection",
+      "pass": true,
+      "detail": "3 records"
+    },
+    {
+      "name": "imperative API demo returns to its clean sample state",
+      "pass": true,
+      "detail": null
     },
     {
       "name": "no uncaught runtime/console errors during tested interactions",

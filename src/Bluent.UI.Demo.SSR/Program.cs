@@ -16,7 +16,8 @@ builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddBlazoredLocalStorage()
     .AddBluentUI()
-    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>();
+    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>()
+    .AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
 var app = builder.Build();
 

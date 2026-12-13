@@ -120,4 +120,4 @@ The demo route `/components/property-editors` includes categorized and flat mode
 
 ## Migration and evidence
 
-This is unreleased work isolated to `bluent-v3`. Existing 2.x source, reference pages, package assets and published NuGet packages are unchanged. See [design/API contract](../design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/PROPERTYEDITOR-API-ASSET-INVENTORY.md), [migration M70](../design/MIGRATION-IMPACT-LEDGER.md), [Issue #483 evidence](../quality/evidence/issue-483/README.md) and [task Skill](../../../.agents/skills/bluent-v3-propertyeditor/SKILL.md).
+This is unreleased work isolated to `bluent-v3`. Existing 2.x source, reference pages, package assets and published NuGet packages are unchanged. See [design/API contract](../design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/PROPERTYEDITOR-API-ASSET-INVENTORY.md), [migration M71](../design/MIGRATION-IMPACT-LEDGER.md), [Issue #483 evidence](../quality/evidence/issue-483/README.md) and [task Skill](../../../.agents/skills/bluent-v3-propertyeditor/SKILL.md).
