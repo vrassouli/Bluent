@@ -35,3 +35,18 @@ Re-run from the repository root with:
 ```powershell
 .\scripts\quality\run_v3_splitpanel_server.ps1 -Browser Both
 ```
+
+## Large-data composition acceptance
+
+The `/components/split-panels` page now demonstrates Blazor `Virtualize` inside the SplitPanel Center region with 10,000 consumer-owned records. The InteractiveServer verifier wraps the same page at `/compatibility/split-panels-virtualized-server` and checks actual browser DOM virtualization:
+
+| Browser | Checks | Result | Initial rows | Rows at end | Runtime errors | HTTP failures |
+|---|---:|---:|---:|---:|---:|---:|
+| Chrome 158.0.8127.108 | 23 | 23/23 passed | 20 (IDs 1–20) | 20 (IDs 9981–10000) | 0 | 0 |
+| Edge 159.0.4402.55 | 23 | 23/23 passed | 20 (IDs 1–20) | 20 (IDs 9981–10000) | 0 | 0 |
+
+The scroll region measured 349px high with a 400,000px logical content height. This demonstrates that the list is virtualized rather than materializing all 10,000 rows in the DOM. SplitPanel exposes no collection or virtualization API; the virtualizer and data remain owned by region content.
+
+Additional artifacts: `chrome-virtualized-demo.png`, `edge-virtualized-demo.png`; machine-readable `chrome-report.json` and `edge-report.json` now also contain `virtualInitial` and `virtualEnd` diagnostics.
+
+Re-run with `scripts/quality/run_v3_splitpanel_server.ps1 -Browser Both`.

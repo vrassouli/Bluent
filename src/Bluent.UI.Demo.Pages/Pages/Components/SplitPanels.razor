@@ -1,5 +1,6 @@
 ﻿@page "/components/split-panels"
 @namespace Bluent.UI.Demo.Pages.Components
+@using Microsoft.AspNetCore.Components.Web.Virtualization
 
 <PageTitle>SplitPanel</PageTitle>
 
@@ -90,6 +91,38 @@
             </SplitPanelContainer>
         </section>
 
+        <h2>Virtualized content in a region</h2>
+        <p>
+            SplitPanel owns the available region size while Blazor <code>Virtualize</code> owns the large collection.
+            This example contains 10,000 records and renders only the rows needed for the visible scroll window.
+        </p>
+        <section id="splitpanel-virtualized-demo" class="p-4 p-md-6 rounded-5 shadow-3 mb-8">
+            <SplitPanelContainer Style="height: 24rem;" StartMinSize="176" StartMaxSize="280">
+                <Start>
+                    <div class="h-100 p-3 border rounded-3 bg-body-tertiary">
+                        <strong>Activity filters</strong>
+                        <p class="small text-body-secondary mt-2 mb-0">The region remains resizable independently of its child list.</p>
+                    </div>
+                </Start>
+                <Center>
+                    <div class="h-100 border rounded-3 d-flex flex-column overflow-hidden">
+                        <div class="p-3 border-bottom d-flex align-items-center justify-content-between gap-2">
+                            <strong>Activity log</strong>
+                            <span id="splitpanel-virtualized-count" class="badge text-bg-primary">10,000 records</span>
+                        </div>
+                        <div id="splitpanel-virtualized-scroll" class="flex-fill overflow-auto" style="min-height: 0;">
+                            <Virtualize Items="_largeRecords" Context="record" ItemSize="40" OverscanCount="4">
+                                <div class="d-flex align-items-center gap-3 px-3 border-bottom" style="height: 40px;" data-record-id="@record.Id">
+                                    <span class="small text-body-secondary" style="width: 5rem;">@record.Id.ToString("D5")</span>
+                                    <span class="flex-fill small">@record.Title</span>
+                                    <span class="badge @(record.Status == "Complete" ? "text-bg-success" : record.Status == "In progress" ? "text-bg-primary" : "text-bg-secondary")">@record.Status</span>
+                                </div>
+                            </Virtualize>
+                        </div>
+                    </div>
+                </Center>
+            </SplitPanelContainer>
+        </section>
         <h2>Fixed regions</h2>
         <p>Fixed areas render without a resize separator. Use this mode when the layout must not be adjusted by the end user.</p>
         <section class="p-4 p-md-6 rounded-5 shadow-3 mb-8">
@@ -128,6 +161,14 @@
     private readonly string[] _navigationItems = ["Overview", "Activity", "Settings"];
     private string _selectedItem = "Overview";
     private string _contentState = "Content is ready.";
+    private readonly VirtualizedRecord[] _largeRecords = Enumerable.Range(1, 10_000)
+        .Select(index => new VirtualizedRecord(
+            index,
+            $"Activity record {index:D5}",
+            index % 7 == 0 ? "Complete" : index % 3 == 0 ? "In progress" : "Queued"))
+        .ToArray();
+
+    private sealed record VirtualizedRecord(int Id, string Title, string Status);
 
     private void SelectItem(string item) => _selectedItem = item;
     private void ShowContent() => _contentState = "Content loaded successfully.";

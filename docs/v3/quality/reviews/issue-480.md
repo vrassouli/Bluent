@@ -39,7 +39,11 @@ All three boards were exported and visually inspected. Implementation parity was
 2. **Medium â€” partial listener registration cleanup.** Pointer and keyboard setup previously shared an overly broad success flag/cleanup path. Registration state is now recorded independently immediately after each successful step; disposal attempts each corresponding unregister independently, with disconnected-circuit handling.
 3. **Medium â€” splitter hit target.** The resizer hit area is 24px while the visible handle remains 2px, matching the design intent without making the visible divider visually heavy.
 4. **Medium — stale production CSS bundle after base sync.** Rebase/checkout left the tracked minified CSS newer than the Sass source, so incremental BundlerMinifier skipped regeneration and Production initially served stale 8px splitter hit targets without the handle selector. Forced a fresh bundle generation, verified the shipped minified file contains the 24px target and 2px handle rules, and added `test_v3_splitpanel_asset_contract.py` so this artifact contract is checked directly. The final production browser run passes in both browsers.
+
+
 5. **Test isolation â€” responsive state.** The 320px probe originally inherited a max-sized RTL region from the preceding keyboard assertion. It now restores the region to its minimum before 390px/320px checks, so the responsive assertion measures the intended baseline state.
+
+6. **Acceptance gap — representative large dataset in the demo.** The initial showcase demonstrated nested regions and consumer-owned content states but did not include a real large-data example. Added a 10,000-record `Virtualize` composition inside the Center region, keeping virtualization owned by child content as required by the API contract. A production InteractiveServer wrapper runs the same showcase; Chrome and Edge each verified 20 rendered rows initially and rows 9,981–10,000 after scrolling, with zero runtime and HTTP failures. A source guard protects the demo and browser assertions.
 
 No unresolved blocking product-code finding was observed in the reviewed scope.
 
@@ -52,7 +56,7 @@ No unresolved blocking product-code finding was observed in the reviewed scope.
 - Public inventory audit, docs contract, Skill contract and Markdown links: passed.
 - TypeScript scripts and SCSS builds: passed; BundlerMinifier was explicitly re-run after the base sync and the resulting shipped `bluent.ui.components.min.css` was checked.
 - SSR demo Release build: passed.
-- Production-published `InteractiveServer` browser probe: Chrome 21/21, Edge 21/21; zero runtime errors and zero HTTP failures. See [browser evidence](../evidence/issue-480/README.md).
+- Production-published `InteractiveServer` browser probe: Chrome 23/23, Edge 23/23; zero runtime errors and zero HTTP failures. In addition to the eight-region splitter contract, it verifies a 10,000-row virtualized list stays at 20 DOM rows and advances to IDs 9,981–10,000 when scrolled to the end. See [browser evidence](../evidence/issue-480/README.md).
 
 The implementation baseline was reviewed at commit `9a6f36c2`. The post-rebase production CSS bundle refresh and its automated asset contract are retained in the follow-up task commit. Hosted PR checks are tracked on the final branch head separately.
 
@@ -61,4 +65,4 @@ The implementation baseline was reviewed at commit `9a6f36c2`. The post-rebase p
 - Native Windows Contrast Themes were not tested; forced-colors was browser-emulated.
 - Spoken Narrator/NVDA/VoiceOver output was not captured. ARIA/keyboard DOM behavior was tested, but this is not a native assistive-technology certification.
 - Penpot comparison is AI-performed; there is no human designer sign-off represented here.
-- This issue branch remains unreleased and is not merged into `bluent-v3` or any stable/v2 branch by this review.
+- The component is integrated into the unreleased `bluent-v3` branch via PR #640 (squash merge `ad5a88fe`). The 10,000-record demo/production verification is a follow-up task PR against `bluent-v3`; no stable/v2 branch or package was changed.
