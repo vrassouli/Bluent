@@ -94,8 +94,8 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             avatar_properties["InitialsSeparator"],
             "String | get=True set=True | ParameterAttribute",
         )
-        # Issue #447 added one Tag parameter; #460 adds eight Drawer/DrawerContent properties and two methods; #469 adds AccordionPanel.HeadingLevel. The #418-specific contracts above remain unchanged.
-        self.assertEqual(property_count, 838)
+        # SplitPanel #480 adds eight nullable *MinSize parameters to the repo-wide public surface. The #418-specific Dialog/Popover contracts above remain unchanged.
+        self.assertEqual(property_count, 846)
         # #463 adds DropdownList's explicit override of an inherited DisposeAsync lifecycle member.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 202)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
