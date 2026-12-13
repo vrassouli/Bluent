@@ -1,17 +1,22 @@
 @inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
+<div @attributes=AdditionalAttributes
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@Style"
+     role="group">
     @foreach (var panel in Panels)
     {
-        <Button Icon="@panel.Icon" 
-                Text="@(DisplayTitle ? panel.Title : null)" 
+        <Button Icon="@panel.Icon"
+                Text="@(DisplayTitle ? panel.Title : null)"
+                aria-label="@(DisplayTitle ? null : panel.Title)"
                 Tooltip="@(DisplayTitle ? null : panel.Title)"
                 TooltipPlacement="TooltipPlacement"
-                Appearance="ButtonAppearance.Subtle" 
-                OnClick="() => TogglePanel(panel)"
-                Toggled="IsActive(panel)"
-                Orientation="Orientation"
-                Rotated="@RotateItems"/>
+                Appearance="ButtonAppearance.Subtle"
+                OnClick="@(() => TogglePanel(panel))"
+                Toggled="@IsActive(panel)"
+                Orientation="@Orientation"
+                Rotated="@RotateItems" />
     }
 </div>

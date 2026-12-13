@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### DockPanel (#482) — named dock areas and synchronized Pinned/Floating surfaces
+
+- Correct registration moves, active-panel ownership and service cleanup; make DockBar and DockContainer event subscriptions renderer-dispatched and disposal-safe.
+- Synchronize Pinned/Floating mode across same-name containers while retaining the existing IDockService surface and original DockAreaUpdateEventArgs(string) CLR constructor. Add only the additive DockContainer.DockModeChanged binding callback and event mode payload overload.
+- Add named group/region semantics, icon-only toggle names, localized More/Close/mode labels, logical RTL positioning, reduced-motion and forced-colors styling.
+- Expand the workspace demo with independent navigation/inspector/diagnostics dock areas, nested docks, dynamic registration/disposal, host theme/RTL/density switches, and a Virtualize feed inside DockPanel content.
+- Four editable owned Penpot page 92 boards remain DRAFT. The focused renderer/service suite passes 6/6; Bluent.UI and Demo.Pages Release builds pass with 0 warnings/errors. Browser, full solution, native contrast, spoken AT and exact-head hosted CI are not yet claimed.
 ### Wizard (#479) — guided multi-step workflows
 
 - Preserve the existing Wizard/WizardStep direct public parameters. Improve progress to semantic ordered-list markup with a single current-step marker, native optional title buttons and stable named/focusable panels.

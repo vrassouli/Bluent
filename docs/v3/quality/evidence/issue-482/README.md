@@ -1,0 +1,57 @@
+# DockPanel #482 — delivery evidence
+
+**State:** implementation and local acceptance checks complete on `v3/issue-482-dockpanel`; unreleased. The PR to `bluent-v3` and exact-head hosted CI are still pending. No stable `Dev`/`main`/2.x code, NuGet package, tag, release or deployment is changed.
+
+## Design artifact
+
+Owned Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 92 (`051a1ecc-751a-80d6-8009-17261af01e17`), with four editable boards:
+
+- Anatomy/API ownership: `051a1ecc-751a-80d6-8009-172684171015`
+- Pinned/Floating/lifecycle: `051a1ecc-751a-80d6-8009-172687788750`
+- Keyboard/accessibility/RTL: `051a1ecc-751a-80d6-8009-17268a5fd287`
+- Themes/focus/tokens: `1af586cb-2d33-8029-8009-172e11d27dbf`
+
+All remain **DRAFT**. The artifact inventory is not maintainer sign-off, independent designer approval or pixel-diff certification. Implementation review used the documented component anatomy, states, semantics and token contract; there is no claim of approved screenshot parity.
+
+## Production browser verification
+
+Executed on Dev01 against the Release-published `Bluent.UI.Demo.SSR` host using real headless Chromium browsers and the InteractiveServer route `/compatibility/dock-panels-server`. Each probe awaited the DevToolsActivePort/CDP target and the route's interactive-ready marker before assertions.
+
+| Browser | Version | Assertions | Runtime errors | HTTP failures | Browser cleanup |
+|---|---|---:|---:|---:|---|
+| Chrome | `Chrome/159.0.8154.58` | **33/33 passed** | 0 | 0 | `remaining=0`, status 0 |
+| Edge | `Edg/159.0.4402.55` | **33/33 passed** | 0 | 0 | `remaining=0`, status 0 |
+
+Retained machine-readable reports and screenshots are in `browser-production/` (`chrome-report.json`, `edge-report.json`, and matching PNG captures). The assertions cover:
+
+- InteractiveServer hydration, named DockBar groups, icon-only accessible names, active named regions and native pressed state.
+- Dynamic registration, activation, DockContainer content update, removal and unregister-on-dispose.
+- A 10,000-record `Virtualize` inside a real DockPanel, bounded DOM size and progression to the final records via browser wheel input.
+- Two separate containers sharing a DockName; More actions, Pinned/Floating transitions and bidirectional state synchronisation.
+- Consumer-owned error/retry states, RTL, dark theme, host-owned compact density, 390px and 320px no-page-overflow layouts.
+- Reduced-motion and browser-emulated forced-colors behavior.
+
+Both browser runs completed with zero JavaScript runtime errors, zero HTTP 4xx/5xx responses and no QA-owned Chrome/Edge processes left behind. The browser-emulated forced-colors assertion is not a native Windows Contrast Themes test.
+
+## Release build and test verification
+
+| Check | Result | Scope |
+|---|---|---|
+| Focused DockPanel renderer/service tests | **7/7 passed** | Registration, active ownership, move/unregister, mode notification/payload and preservation, DockBar semantics/subscription disposal, DockContainer region/actions |
+| Full Release solution build | **Exit code 0** | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror -v:q` |
+| Full solution tests | **678 passed, 0 failed, 0 skipped** | `dotnet test Bluent.sln --configuration Release --no-build --no-restore` |
+| SCSS compilation | Passed | `npm run build:scss --prefix src/Bluent.UI` |
+| v3 docs contract | Passed, 0 findings | `scripts/quality/check_v3_docs_contract.py` |
+| v3 Skills contract | Passed, 7 files reviewed, 0 errors | `scripts/quality/check_v3_skill_contract.py` |
+| Markdown links | 422 files checked | `scripts/quality/check_markdown_links.py` |
+| Public API inventory | Passed | `scripts/quality/audit_v3_public_inventory.py --check` |
+| Probe syntax and Git whitespace | Passed | `node --check`; `git diff --check` |
+
+The focused tests use the actual Blazor HtmlRenderer for markup semantics and DockService for registration/lifecycle behavior. They complement rather than replace the production browser checks.
+
+## Explicit limitations and remaining workflow gates
+
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested.
+- No independent human designer sign-off or pixel-diff certification is claimed; the owned Penpot boards remain Draft.
+- Hosted CI for the new PR head has not yet run; this local matrix is not a substitute for GitHub's exact-head checks.
+- The PR must target `bluent-v3`. Keep the actual Project #5 status **In progress** until the PR checks/review are complete and the PR is accepted/merged through the prescribed issue workflow.

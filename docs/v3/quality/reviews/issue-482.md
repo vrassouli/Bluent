@@ -1,0 +1,45 @@
+# DockPanel — AI-performed review (#482)
+
+**Review type:** delegated AI technical, compatibility, design-contract and accessibility review. This is not a human code review, maintainer acceptance, independent designer sign-off or native assistive-technology certification.
+
+**Reviewed branch:** `v3/issue-482-dockpanel` (PR base: `bluent-v3`). This record must be stamped with the final commit SHA when the delivery commit is created.
+
+## Findings and dispositions
+
+| Severity | Finding | Disposition |
+|---|---|---|
+| High | DockBar disposal retained/re-added a `PanelDockModeChanged` subscription instead of removing it. | Fixed: all service subscriptions are removed; HtmlRenderer disposal test asserts zero subscribers. |
+| High | Unregister trusted the panel's current `DockName`, leaving stale registration after an area move. | Fixed: unregister locates the panel by component identity across registered areas and removes empty buckets. |
+| High | Deactivating a non-active panel cleared the active panel; changing Pinned to Floating could also lose the implicit first-panel selection. | Fixed: only the active panel can deactivate its slot; mode changes preserve the implicit selection while a deliberately empty area stays empty. Dedicated regression test added. |
+| High | Same-name DockContainers did not reliably observe shared DockMode changes. | Fixed: `PanelDockModeChanged` carries the new mode and all same-name containers synchronize; a production browser probe verifies two distinct containers in both directions. |
+| Medium | Service-driven UI updates were not consistently marshalled to the renderer dispatcher. | Fixed: DockBar and DockContainer use `InvokeAsync` and ignore queued work after disposal. |
+| Medium | Static SSR could attempt geometry measurement/pointer registration before interactivity. | Fixed: DOM measurement and pointer registration are interactive-only; the production InteractiveServer hydration path is covered. |
+| Medium | Floating placement and dimension styling used physical directions. | Fixed: Start/End positioning uses logical inset and inline/block sizing. RTL behavior is covered in Chrome/Edge. |
+| Medium | Header actions and icon-only DockBar controls lacked sufficient accessible names/region semantics. | Fixed: labelled `role=group`, native toggle buttons with `aria-pressed`, active labelled `role=region`, localized More/Close names. Chrome/Edge DOM-level assertions pass. |
+| Medium | Built-in mode and close labels were hard-coded English. | Fixed: English and `fa-IR` resources are aligned and consumed through `IStringLocalizer`. |
+| Medium | The showcase claimed a virtualized DockPanel example while rendering the 10,000-row list outside a DockPanel. | Fixed: the list is a registered `Activity feed` DockPanel child; browser verification confirms bounded virtualization and navigation to the final records. |
+| Medium | The mobile showcase and the two-container mode probe overflowed at narrow widths because SplitPanel retained measured inline sizes. | Fixed in the demo/probe responsive styles; real Chrome/Edge checks at 390px and 320px report no page-level horizontal overflow. Product-wide SplitPanel sizing semantics were not changed. |
+
+## Compatibility and architecture decisions
+
+- Keep the existing one-string `DockAreaUpdateEventArgs` CLR constructor and add a separate two-argument overload; do not use an optional argument that changes the original binary signature.
+- Keep existing `IDockService` methods and event signatures; the mode payload is additive on `DockAreaUpdateEventArgs` and only the mode-change event populates it.
+- Add only `DockContainer.DockModeChanged` as an additive standard binding callback.
+- Keep SplitPanel as the sole region sizing/resize owner. No separate dock resizing, keyboard or pointer model was introduced.
+- Keep DockBar as a labelled group of native toggle buttons, not a tablist; do not invent roving focus or arrow-key semantics.
+- Preserve stable docs/components/dock-panel.md and released 2.x assets/packages.
+
+## Verification evidence
+
+- Focused DockPanel tests: **7/7 passed**.
+- Full Release solution build with warnings as errors: **exit code 0**.
+- Full solution tests: **678 passed, 0 failed, 0 skipped**.
+- Production-published Chrome: **33/33 passed** (`Chrome/159.0.8154.58`).
+- Production-published Edge: **33/33 passed** (`Edg/159.0.4402.55`).
+- Both browser runs: zero runtime errors, zero HTTP failures and owned-browser cleanup `remaining=0`.
+- Docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 422 files; public API inventory check: passed; SCSS build and `git diff --check`: passed.
+- Retained reports/screenshots: `docs/v3/quality/evidence/issue-482/browser-production/`.
+
+## Residual limitations / acceptance gates
+
+Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer review and pixel-diff certification were not performed. Four owned Penpot boards remain Draft. Hosted CI on the newly created PR's exact head has not yet run. Those are explicitly not represented as completed evidence. Keep Project #5 status In progress until the PR to `bluent-v3`, exact-head CI and the repository acceptance workflow are satisfied.

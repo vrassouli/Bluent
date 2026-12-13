@@ -1,7 +1,12 @@
 @inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@GetComponentStyle()">
+<div @attributes=AdditionalAttributes
+     id="@Id"
+     class="@GetComponentClass()"
+     style="@GetComponentStyle()"
+     role="@(ActivePanel is null ? null : "region")"
+     aria-label="@ActivePanel?.Title">
     @if (ActivePanel is not null)
     {
         <div class="header">
@@ -11,15 +16,17 @@
             }
             else
             {
-                <Icon Value="@ActivePanel.Icon"/>
+                <Icon Value="@ActivePanel.Icon" aria-hidden="true" />
                 <div class="title">@ActivePanel.Title</div>
             }
+
             @if (ActivePanel.MoreActionsContent is not null)
             {
                 @ActivePanel.MoreActionsContent
             }
-            
-            <Button Tooltip="More"
+
+            <Button Tooltip="@MoreActionsLabel"
+                    aria-label="@MoreActionsLabel"
                     Appearance="ButtonAppearance.Subtle"
                     Icon="@FluentIcons.MoreVertical"
                     Size="ButtonSize.Small">
@@ -29,26 +36,32 @@
                         {
                             <MenuItem Title="@name"
                                       Checked="@(name == DockName)"
-                                      OnClick="() => ChangeDock(name)"/>
+                                      OnClick="@(() => ChangeDock(name))" />
                         }
                         <MenuDivider />
                         @foreach (var mode in Enum.GetValues<DockMode>())
                         {
-                            <MenuItem Title="@mode.ToString()"
+                            <MenuItem Title="@GetDockModeTitle(mode)"
                                       Checked="@(mode == DockMode)"
-                                      OnClick="() => ChangeMode(mode)"/>
+                                      OnClick="@(() => ChangeMode(mode))" />
                         }
                     </MenuList>
                 </Dropdown>
             </Button>
-            <Button Tooltip="Close"
+            <Button Tooltip="@ClosePanelLabel"
+                    aria-label="@ClosePanelLabel"
                     Appearance="ButtonAppearance.Subtle"
                     Icon="@FluentIcons.Dismiss"
                     Size="ButtonSize.Small"
-                    OnClick="Deactivate"/>
+                    OnClick="@Deactivate" />
         </div>
         <div class="content">
             @ActivePanel.ChildContent
         </div>
     }
 </div>
+
+@code {
+    private string GetDockModeTitle(DockMode mode)
+        => Localizer[mode == DockMode.Pinned ? "Pinned" : "Floating"].Value;
+}
