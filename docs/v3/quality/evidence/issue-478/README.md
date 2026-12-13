@@ -39,9 +39,9 @@ Reports and viewport screenshots are retained under runtime/:
 
 ## Renderer/build checkpoints
 
-The focused Calendar/DateField renderer test filter previously passed 9/9. The Bluent.UI Release build, Demo.SSR Release build and Demo WebAssembly Debug build passed at the earlier implementation checkpoint. SCSS compilation passed and generated both components.css and bluent.ui.components.min.css.
+The focused Calendar/DateField renderer test filter passed 9/9. After rebasing onto the advanced bluent-v3 base (including DataList #475 and Wizard #479), the complete Release solution build passed with 0 warnings/errors and the complete suite passed 649/649. Sass and the official BundleMinify build target were rerun from the merged source; both Wizard and Calendar styles are present in the generated CSS bundles.
 
-These checkpoints predate the final docs/cleanup changes. Re-run the focused test, all targeted builds, full Release solution build and complete test suite on the final source head before opening a non-draft PR. The exact commands are:
+The exact reviewed source commit is recorded in AI-REVIEW.md. The browser evidence below was rerun after the base rebase and generated CSS reconciliation. The exact commands are:
 
 ~~~powershell
 npm run build:scss --prefix src/Bluent.UI

@@ -4,6 +4,9 @@
 **Branch:** v3/issue-478-calendar
 **Intended integration:** bluent-v3
 **Current state:** implementation and locally available acceptance checks complete; Penpot page remains DRAFT pending maintainer sign-off; unreleased.
+**Reviewed source commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
+**Reviewed source commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
+
 **Human approval:** none claimed.
 
 ## Scope and compatibility
@@ -28,6 +31,11 @@
 
 No unresolved blocking source/API/keyboard finding remains in the reviewed implementation.
 
+## Base integration and regenerated assets
+
+The task branch was rebased onto the advanced origin/bluent-v3, preserving upstream DataList #475 and Wizard #479 commits in the base. The only conflicts were the shared v3 changelog and generated minified CSS. Both changelog entries were retained; the minified CSS was regenerated through the Bluent.UI BundleMinify build target from the merged components.css. The resulting base includes both Wizard and Calendar styles; no Wizard/DataList work was overwritten.
+
+
 ## Design and visual parity review
 
 - Verified the actual owned Penpot file **Bluent v3 Design System**, ID b64f6665-c9ab-80b5-8008-c4ac99d9d000, revision 1208.
@@ -44,7 +52,7 @@ No unresolved blocking source/API/keyboard finding remains in the reviewed imple
 | Check | Result |
 |---|---:|
 | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Passed; 0 warnings, 0 errors |
-| dotnet test Bluent.sln --configuration Release --no-build --no-restore | 633 passed, 0 failed, 0 skipped |
+| dotnet test Bluent.sln --configuration Release --no-build --no-restore | 649 passed, 0 failed, 0 skipped |
 | Focused DateFieldCalendarRenderSemanticsTests | 9/9 passed |
 | Chrome / WebAssembly adjacent-month + focus probe | 13/13 passed |
 | Edge / WebAssembly adjacent-month + focus probe | 13/13 passed |
@@ -56,7 +64,7 @@ No unresolved blocking source/API/keyboard finding remains in the reviewed imple
 | node --check scripts/quality/probe_v3_calendar_adjacent.mjs | Passed |
 | check_v3_docs_contract.py | 0 findings |
 | check_v3_skill_contract.py | 0 errors |
-| check_markdown_links.py | 406 Markdown files checked |
+| check_markdown_links.py | 407 Markdown files checked |
 
 Per-cell JSON and screenshot artifacts are retained in docs/v3/quality/evidence/issue-478/runtime/.
 
