@@ -4,7 +4,7 @@
   "browser": "Chrome",
   "mode": "Server",
   "route": "/compatibility/calendar-adjacent-selection-server",
-  "profile": "C:\\Users\\MateMCP\\AppData\\Local\\Temp\\bluent-v3-478-calendar-2d91b2d9dce7428fa2bb182f66fa5985-4k0RKp",
+  "profile": "C:\\Users\\MateMCP\\AppData\\Local\\Temp\\bluent-v3-478-calendar-4f8d9d9430ae4accab00dc4d6fced044-Q2IdPS",
   "checks": [
     {
       "name": "Interactive Calendar probe mounted",
@@ -15,7 +15,7 @@
       "name": "InteractiveServer SignalR circuit connected",
       "pass": true,
       "details": {
-        "url": "ws://127.0.0.1:55979/_blazor?id=TfM4RcxaZYRgwWgMfVpWbA",
+        "url": "ws://127.0.0.1:49613/_blazor?id=s0JnvHQJFX61rnxaggs91A",
         "status": 101
       }
     },
@@ -132,5 +132,5 @@
   ],
   "exceptions": [],
   "failures": [],
-  "capturedAt": "2026-12-13T10:15:35.053Z"
+  "capturedAt": "2026-12-13T11:52:11.849Z"
 }

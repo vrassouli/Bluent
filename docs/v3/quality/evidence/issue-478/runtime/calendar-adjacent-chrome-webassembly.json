@@ -4,7 +4,7 @@
   "browser": "Chrome",
   "mode": "WebAssembly",
   "route": "/components/calendar-adjacent-selection-probe",
-  "profile": "C:\\Users\\MateMCP\\AppData\\Local\\Temp\\bluent-v3-478-calendar-8f64ad9dbff54f6f9ff4150131f05109-lS6fRK",
+  "profile": "C:\\Users\\MateMCP\\AppData\\Local\\Temp\\bluent-v3-478-calendar-beb4a7b749ed46298f02f14728be9b05-8E8qaN",
   "checks": [
     {
       "name": "Interactive Calendar probe mounted",
@@ -124,5 +124,5 @@
   ],
   "exceptions": [],
   "failures": [],
-  "capturedAt": "2026-12-13T10:13:47.521Z"
+  "capturedAt": "2026-12-13T11:47:23.228Z"
 }
