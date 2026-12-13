@@ -59,6 +59,30 @@ public sealed class DateFieldCalendarRenderSemanticsTests
     }
 
     [Test]
+    public async Task CalendarRendersOnlyTheBoundedVisibleMonthGrid()
+    {
+        var cellCounts = new List<int>();
+        for (var month = 1; month <= 12; month++)
+        {
+            var markup = await RenderCalendarAsync<DateTime?>(new Dictionary<string, object?>
+            {
+                [nameof(Calendar<DateTime?>.SelectedDate)] = new DateTime(2026, month, 15),
+                [nameof(Calendar<DateTime?>.Culture)] = CultureInfo.GetCultureInfo("en-US")
+            });
+
+            cellCounts.Add(Regex.Matches(markup, "<td role=\"gridcell\"").Count);
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(cellCounts, Has.Count.EqualTo(12));
+            Assert.That(cellCounts.Max(), Is.EqualTo(42), "The sampled year must exercise the six-week upper bound.");
+            Assert.That(cellCounts.Min(), Is.GreaterThanOrEqualTo(28));
+            Assert.That(cellCounts.All(count => count % 7 == 0), Is.True, "Every visible grid is a whole number of seven-day rows.");
+        });
+    }
+
+    [Test]
     public async Task CalendarExposesTheCurrentViewAsItsAccessibleHeading()
     {
         var markup = await RenderCalendarAsync<DateTime?>(new Dictionary<string, object?>

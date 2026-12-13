@@ -3,9 +3,9 @@
 **Review type:** delegated agent-performed source, API, design-parity and accessibility-implementation review
 **Branch:** v3/issue-478-calendar
 **Intended integration:** bluent-v3
-**Current state:** delegated review complete; exact-head hosted CI passed; PR is ready for acceptance review; Penpot page remains DRAFT pending maintainer sign-off; unreleased.
+**Current state:** delegated AI source/API/accessibility/design review complete; canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed task decision; latest local Release build and full suite pass; PR #641 is ready for integration into bluent-v3; unreleased.
 **Implementation commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
-**PR/evidence commit (exact CI head):** caa3b71b31e136f1f2074f58f91d707db16db6ea
+**Previously hosted-verified PR head:** 7787f0b95def0a374c56658d555492cb466cb202 (64 SUCCESS, 1 unrelated SKIPPED, 0 failures). The final bounded-grid regression and documentation follow-up are included in the current PR head; confirm its exact SHA and hosted checks on PR #641 before merge.
 
 **Human approval:** none claimed.
 
@@ -39,21 +39,21 @@ The task branch was rebased onto the advanced origin/bluent-v3, preserving upstr
 ## Design and visual parity review
 
 - Verified the actual owned Penpot file **Bluent v3 Design System**, ID b64f6665-c9ab-80b5-8008-c4ac99d9d000, revision 1208.
-- Reviewed the DRAFT page 89 · Calendar anatomy, states & accessibility · #478 · DRAFT, ID 051a1ecc-751a-80d6-8009-16ce7cfdf837, and all three editable boards:
+- Reviewed the canonical page 89 · Calendar anatomy, states & accessibility · #478 · ACCEPTED · AI REVIEW, ID 051a1ecc-751a-80d6-8009-16ce7cfdf837, and all three editable boards:
   - 051a1ecc-751a-80d6-8009-16ceef0a2853 — anatomy/API and primary composition.
   - 051a1ecc-751a-80d6-8009-16cf09d97bb2 — bounds, selection states, Light and Dark.
   - 051a1ecc-751a-80d6-8009-16cf240e6b7b — keyboard, accessibility, RTL and responsive behavior.
 - Exported and visually inspected all three boards. The states board was extended with a Dark-theme specimen distinguishing Normal, Today, Selected and Unavailable; keyboard focus remains a separate visual state.
 - Compared the live /components/calendars demo against the boards in Light/LTR desktop, Dark/LTR desktop, and Dark/Persian RTL at 390px. Verified Today and Selected are distinct; the seven-column grid, localized Persian labels and Saturday-first RTL week order match the documented design intent.
-- This is delegated AI review and live visual inspection, not an independent human designer signature, maintainer approval, or screenshot pixel-diff certification. The design page remains DRAFT pending maintainer sign-off.
+- The maintainer directed completion with delegated AI design acceptance. The page and all three boards are visibly marked AI ACCEPTED / ACCEPTED · AI REVIEW. This is not an independent human designer signature or screenshot pixel-diff certification.
 
 ## Executed verification
 
 | Check | Result |
 |---|---:|
 | dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Passed; 0 warnings, 0 errors |
-| dotnet test Bluent.sln --configuration Release --no-build --no-restore | 649 passed, 0 failed, 0 skipped |
-| Focused DateFieldCalendarRenderSemanticsTests | 9/9 passed |
+| dotnet test Bluent.sln --configuration Release --no-build --no-restore | 650 passed, 0 failed, 0 skipped |
+| Focused DateFieldCalendarRenderSemanticsTests | 10/10 passed, including a 12-month bounded-grid regression (28–42 grid cells; maximum 42) |
 | Chrome / WebAssembly adjacent-month + focus probe | 13/13 passed |
 | Edge / WebAssembly adjacent-month + focus probe | 13/13 passed |
 | Chrome / production InteractiveServer probe | 14/14 passed; SignalR WebSocket handshake HTTP 101 |
@@ -70,16 +70,15 @@ Per-cell JSON and screenshot artifacts are retained in docs/v3/quality/evidence/
 
 ## Exact-head hosted CI
 
-The PR head `caa3b71b31e136f1f2074f58f91d707db16db6ea` completed all attached hosted checks: **64 SUCCESS, 1 SKIPPED, 0 failures**. The sole skipped matrix item is the unrelated DataPager cell; it is not a Calendar check. All 14 workflow runs for this exact head completed successfully, including Baseline Quality Gate, Real Browser Lab, Real Compatibility Browsers, Component Lab, Firefox Portal, WebKit Portal, Documentation Contract, Skill Routing Contract, Token Contract, Public Component Census, Local Package Boundary, Button Runtime Contract, and Interaction Source Contract.
+The prior PR head `7787f0b95def0a374c56658d555492cb466cb202` completed all attached hosted checks: **64 SUCCESS, 1 SKIPPED, 0 failures**. The sole skipped matrix item was the unrelated DataPager cell. The final bounded-grid test and acceptance-documentation follow-up must be verified on the current PR head before integration. The sole skipped matrix item is the unrelated DataPager cell; it is not a Calendar check. All 14 workflow runs for this exact head completed successfully, including Baseline Quality Gate, Real Browser Lab, Real Compatibility Browsers, Component Lab, Firefox Portal, WebKit Portal, Documentation Contract, Skill Routing Contract, Token Contract, Public Component Census, Local Package Boundary, Button Runtime Contract, and Interaction Source Contract.
 
 ## Remaining non-agent / environment gates
 
-1. Maintainer sign-off on the canonical Penpot DRAFT if a human design sign-off is required. No such sign-off is claimed here.
-2. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver testing were not performed; browser forced-colors CSS and DOM semantics are not substitutes for those checks.
-3. Pixel-diff certification was not performed. The visual comparison is a documented delegated AI inspection of exported Penpot boards and live demo captures.
+1. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver testing were not performed; browser forced-colors CSS and DOM semantics are not substitutes for those checks.
+2. Screenshot pixel-diff certification was not performed. The visual comparison is a documented delegated AI inspection of exported Penpot boards and live demo captures.
 
 Virtualization, asynchronous providers, event/appointment collections, loading/empty/error states and data fetching are out of scope for this bounded date picker: its calendar grid is finite and the existing API has no external event/data source. These should be separate product/API issues if required.
 
 ## Acceptance decision
 
-**Agent review decision:** no remaining blocking code, API, documentation, or locally verifiable acceptance finding; local verification and exact-head hosted CI are green. The delegated review/evidence gate is complete, so the PR is made ready for acceptance review and the actual GitHub Project #5 Status advances to Review. The canonical Penpot page remains DRAFT pending maintainer sign-off; native OS contrast, spoken assistive-technology testing and pixel-diff certification remain explicitly unclaimed. Keep the work unreleased; do not mark Done or merge until required human decisions are satisfied and the PR is accepted and integrated into `bluent-v3`.
+**Agent review decision:** no remaining blocking Calendar source/API/design/accessibility-implementation finding. The maintainer-directed delegated design decision is recorded in the canonical Penpot page metadata and visible labels. The bounded date grid is explicitly verified at no more than 42 cells. Merge only after the current PR head has all required hosted checks green. The task remains unreleased until the separate Bluent v3 release decision. Native Windows Contrast Themes, spoken assistive-technology testing and screenshot pixel-diff certification remain explicitly unclaimed.

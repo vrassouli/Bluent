@@ -1,20 +1,20 @@
 # Calendar — Fluent 2 design and API contract (#478)
 
-> Implementation, delegated AI design review and live visual parity checks complete; design page remains DRAFT pending maintainer sign-off; unreleased. This is not an independent human designer signature or pixel-diff certification.
+> Implementation and maintainer-directed delegated AI design acceptance complete; the canonical Penpot page and three boards are ACCEPTED · AI REVIEW. This is not an independent human designer signature or pixel-diff certification. The v3 component remains unreleased.
 
 ## Design provenance and gate
 
 - Canonical owned Penpot file: **Bluent v3 Design System**, file ID `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
 - Verified Penpot document revision at review: **1208**.
-- Page: `89 · Calendar anatomy, states & accessibility · #478 · DRAFT`, page ID `051a1ecc-751a-80d6-8009-16ce7cfdf837`.
-- Page plugin data records issue `478`, the canonical file ID, and status `DRAFT — AI REVIEWED; canonical Bluent v3 file verified; no maintainer sign-off`.
+- Page: `89 · Calendar anatomy, states & accessibility · #478 · ACCEPTED · AI REVIEW`, page ID `051a1ecc-751a-80d6-8009-16ce7cfdf837`.
+- Page plugin data records issue `478`, the canonical file ID, and status `DESIGN ACCEPTED — maintainer-directed delegated AI review on 2026-12-13`; the three visible board badges read `AI ACCEPTED`. This is not an independent human designer signature.
 - Editable boards:
   - Anatomy and primary composition: `051a1ecc-751a-80d6-8009-16ceef0a2853`.
   - States, bounds, Light and Dark themes: `051a1ecc-751a-80d6-8009-16cf09d97bb2`.
   - Keyboard, accessibility, RTL and responsive behavior: `051a1ecc-751a-80d6-8009-16cf240e6b7b`.
 - All three boards were exported and visually inspected from the canonical file. The states board was extended with a visible Dark theme specimen for Normal, Today, Selected and Unavailable; focus is explicitly separate from selection.
 - Delegated AI review compared the boards with component source and the live `/components/calendars` demo in Light/LTR desktop, Dark/LTR desktop, and Dark/Persian RTL at a 390px viewport. The selected day is visually distinct from Today; the calendar keeps its seven-column grid, Persian week order and localized date names. At narrow width, the demo shell navigation must be collapsed to expose the content area; the Calendar card and date grid then remain within the viewport.
-- The page and boards remain `DRAFT`; no maintainer sign-off, independent human designer approval, or screenshot pixel-diff certification is claimed.
+- The page and three boards are marked `ACCEPTED · AI REVIEW` under the maintainer-directed task decision. No independent human designer signature or screenshot pixel-diff certification is claimed.
 - The upstream Microsoft Fluent 2 Community file is read-only reference and was not edited.
 
 ## Design intent
@@ -75,9 +75,9 @@ CalendarMode has exactly DaySelect, MonthSelect, YearSelect. #478 adds no new pu
 
 ## Source parity and known limitations
 
-Implementation files are listed in the [canonical component reference](../components/calendar.md). A 2×2 local Chrome/Edge × WebAssembly/production InteractiveServer adjacent-month and keyboard-focus probe passes 54/54 assertions (13 per WebAssembly cell, 14 per Server cell including HTTP 101). The three canonical Penpot boards were also compared against live demo captures in Light/Dark, LTR/Persian RTL and desktop/390px viewports. This is delegated AI visual/behavioral review, not pixel-diff certification or maintainer sign-off.
+Implementation files are listed in the [canonical component reference](../components/calendar.md). A 2×2 local Chrome/Edge × WebAssembly/production InteractiveServer adjacent-month and keyboard-focus probe passes 54/54 assertions (13 per WebAssembly cell, 14 per Server cell including HTTP 101). The renderer test suite also verifies each of the 12 Gregorian months in 2026 produces a whole-number-of-seven grid between 28 and 42 cells; 42 is the enforced maximum. The three canonical Penpot boards were compared against live demo captures in Light/Dark, LTR/Persian RTL and desktop/390px viewports and accepted through the maintainer-directed delegated AI review. This is not pixel-diff certification or an independent human designer signature.
 
-The design page is in the correct canonical owned Penpot file and remains DRAFT pending maintainer sign-off. Delegated AI design/source parity review is complete for the observed desktop and mobile samples. Therefore:
+The design page is in the correct canonical owned Penpot file and is ACCEPTED · AI REVIEW following the maintainer-directed delegated review. Native Windows Contrast Themes, spoken assistive technology and screenshot pixel-diff remain explicitly unclaimed. Therefore:
 - no human or maintainer design approval is claimed;
 - no pixel-diff certification is claimed;
 - exact-head hosted GitHub CI has passed (64 successful checks, one unrelated DataPager matrix item skipped, zero failures); no human approval is inferred;

@@ -1,6 +1,6 @@
 # Bluent v3 Calendar — Issue #478 task Skill
 
-> Implementation, local browser matrix and delegated AI design/source parity review complete; Penpot draft awaits maintainer sign-off; unreleased. Use only for v3/issue-478-calendar, targeting bluent-v3. The existing 2.x Calendar reference remains authoritative for released consumers.
+> Implementation, local browser matrix, bounded-grid performance regression and maintainer-directed delegated AI design/source parity acceptance complete; canonical Penpot page and three boards are ACCEPTED · AI REVIEW; ready for integration into bluent-v3; unreleased. Use only for v3/issue-478-calendar. The existing 2.x Calendar reference remains authoritative for released consumers.
 
 ## Workflow and source of truth
 
@@ -60,8 +60,8 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 ~~~
 
-Current local browser evidence is 54/54 across Chrome/Edge × WebAssembly/production InteractiveServer: 13 assertions per WebAssembly cell and 14 per Server cell (including the SignalR HTTP 101 gate). The probe verifies post-callback selected-day focus, exactly one enabled day Tab stop and ArrowLeft movement without changing selection. Hosted exact-head CI, native OS contrast, spoken AT and full design parity remain separate gates. Do not infer hosted CI, native OS contrast, spoken AT or full design parity from those local results.
+Current local browser evidence is 54/54 across Chrome/Edge × WebAssembly/production InteractiveServer: 13 assertions per WebAssembly cell and 14 per Server cell (including the SignalR HTTP 101 gate). The probe verifies post-callback selected-day focus, exactly one enabled day Tab stop and ArrowLeft movement without changing selection. The focused renderer suite is 10/10 and includes all 12 Gregorian months of 2026; the month grid stays at 28–42 cells, in seven-cell rows, with a 42-cell maximum. Exact current-head hosted CI must be checked on PR #641 before merge. Native OS contrast, spoken AT and screenshot pixel-diff are not claimed.
 
 ## Design provenance and residual gates
 
-The canonical owned Penpot file **Bluent v3 Design System** is verified as `b64f6665-c9ab-80b5-8008-c4ac99d9d000` (revision 1208). Page `89 · Calendar anatomy, states & accessibility · #478 · DRAFT` is `051a1ecc-751a-80d6-8009-16ce7cfdf837`; its three editable boards are listed in `docs/v3/design/CALENDAR-DESIGN-AND-API-CONTRACT.md`. The boards were exported and compared with the live demo in Light/Dark, LTR/Persian RTL, desktop and 390px viewports. The page remains DRAFT pending maintainer sign-off; no independent human design approval or pixel-diff certification is claimed. Hosted exact-head CI, native OS contrast and spoken AT remain separate gates.
+The canonical owned Penpot file **Bluent v3 Design System** is verified as `b64f6665-c9ab-80b5-8008-c4ac99d9d000` (revision 1208). Page `89 · Calendar anatomy, states & accessibility · #478 · ACCEPTED · AI REVIEW` is `051a1ecc-751a-80d6-8009-16ce7cfdf837`; its three editable boards are listed in `docs/v3/design/CALENDAR-DESIGN-AND-API-CONTRACT.md` and visibly marked AI ACCEPTED. The boards were exported and compared with the live demo in Light/Dark, LTR/Persian RTL, desktop and 390px viewports. This is maintainer-directed delegated AI design acceptance, not an independent human designer signature or pixel-diff certification. Native OS contrast and spoken AT remain separate limits.

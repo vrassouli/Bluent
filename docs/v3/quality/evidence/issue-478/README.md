@@ -1,6 +1,6 @@
 # Calendar #478 — implementation and acceptance evidence
 
-> Source/runtime and hosted CI evidence for v3/issue-478-calendar. Exact PR head `caa3b71b31e136f1f2074f58f91d707db16db6ea` has 64 successful checks, one unrelated DataPager matrix item skipped, and zero failures. The delegated review is complete and Project #5 Status is advanced to Review. The component remains unreleased; the Penpot page remains DRAFT pending maintainer sign-off, and native OS contrast/spoken assistive-technology checks are not claimed.
+> Source/runtime/design and hosted CI evidence for v3/issue-478-calendar. The previous hosted-verified PR head `7787f0b95def0a374c56658d555492cb466cb202` had 64 successful checks, one unrelated DataPager matrix item skipped, and zero failures. Final local verification now includes a bounded visible-month grid regression (12 months, 28–42 grid cells, maximum 42), 10/10 focused tests, 650/650 full Release tests and a zero-warning/error Release build. The canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed delegated design decision. Current PR-head hosted CI must be green before merge. The component remains unreleased; native OS contrast, spoken assistive-technology and pixel-diff certification are not claimed.
 
 ## Delegated review record
 
@@ -39,7 +39,7 @@ Reports and viewport screenshots are retained under runtime/:
 
 ## Renderer/build checkpoints
 
-The focused Calendar/DateField renderer test filter passed 9/9. After rebasing onto the advanced bluent-v3 base (including DataList #475 and Wizard #479), the complete Release solution build passed with 0 warnings/errors and the complete suite passed 649/649. Sass and the official BundleMinify build target were rerun from the merged source; both Wizard and Calendar styles are present in the generated CSS bundles.
+The focused Calendar/DateField renderer test filter now passes 10/10. It includes a 12-month grid bound check: every visible month renders a whole number of seven-day rows with 28–42 grid cells, and the sampled year exercises the 42-cell maximum. After rebasing onto the advanced bluent-v3 base (including DataList #475 and Wizard #479), the complete Release solution build passes with 0 warnings/errors and the complete suite passes 650/650. Sass and the official BundleMinify build target were rerun from the merged source; both Wizard and Calendar styles are present in the generated CSS bundles.
 
 The exact reviewed source commit is recorded in AI-REVIEW.md. The browser evidence below was rerun after the base rebase and generated CSS reconciliation. The exact commands are:
 
@@ -68,23 +68,22 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 The actual owned Penpot document is now verified:
 - File: **Bluent v3 Design System**, `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
 - Revision inspected: **1208**.
-- Page: `89 · Calendar anatomy, states & accessibility · #478 · DRAFT`, `051a1ecc-751a-80d6-8009-16ce7cfdf837`.
+- Page: `89 · Calendar anatomy, states & accessibility · #478 · ACCEPTED · AI REVIEW`, `051a1ecc-751a-80d6-8009-16ce7cfdf837`.
 - Editable boards:
   - Anatomy/API/primary composition: `051a1ecc-751a-80d6-8009-16ceef0a2853`.
   - States/bounds/Light+Dark themes: `051a1ecc-751a-80d6-8009-16cf09d97bb2`.
   - Keyboard/accessibility/RTL/responsive: `051a1ecc-751a-80d6-8009-16cf240e6b7b`.
 
-All three boards were exported and inspected. The state board includes a visible Dark theme specimen for Normal, Today, Selected and Unavailable; focus is called out separately from selection. The Penpot page plugin status is `DRAFT — AI REVIEWED; canonical Bluent v3 file verified; no maintainer sign-off`.
+All three boards were exported and inspected. The state board includes a visible Dark theme specimen for Normal, Today, Selected and Unavailable; focus is called out separately from selection. The Penpot page plugin status is `DESIGN ACCEPTED — maintainer-directed delegated AI review on 2026-12-13`; all three board badges read `AI ACCEPTED`. This is not an independent human designer signature.
 
 Live demo comparisons were performed in Light/LTR desktop, Dark/LTR desktop, and Dark/Persian RTL at 390px. The main showcase now presents Today (December 13, 2026) separately from Selected (December 15, 2026), matching the board's semantic-state distinction. Persian RTL preserves the Saturday-first week order and localized date names. At 390px, the demo shell navigation must be collapsed to expose the content area; the Calendar card/grid fit in the remaining viewport.
 
-This is delegated AI source/design review and visual inspection, not an independent human designer signature, maintainer sign-off, or screenshot pixel-diff certification. No Figma fallback was used; it was unnecessary once the correct Penpot file reconnected.
+This is maintainer-directed delegated AI source/design review and visual inspection, not an independent human designer signature or screenshot pixel-diff certification. No Figma fallback was used; it was unnecessary once the correct Penpot file reconnected.
 
-## Remaining acceptance gates
+## Explicit evidence limits
 
-1. Maintainer sign-off on the canonical Penpot draft if design sign-off is required; the correct file, three boards and delegated AI parity review are already verified.
-2. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver checks remain unperformed and are not inferred from browser forced-colors or DOM evidence.
-3. Screenshot pixel-diff certification is not available; current parity is the documented delegated AI visual inspection.
-4. The issue is in Review for acceptance; do not mark Done until required human decisions are satisfied and the PR is accepted and merged into `bluent-v3`.
+1. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver checks remain unperformed and are not inferred from browser forced-colors or DOM evidence.
+2. Screenshot pixel-diff certification is not available; current parity is the documented delegated AI visual inspection.
+3. The task is unreleased until the separate Bluent v3 release decision. No stable Dev/main/2.x package, release or deployment is part of this task.
 
 No stable Dev, main, v2.x branch, NuGet package, release or deployment was changed.
