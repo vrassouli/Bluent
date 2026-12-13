@@ -147,14 +147,14 @@ try {
   await cdp.click('.overflow-button', 'document.querySelector("[data-testid=\\"consumer-overflow\\"]")');
   await assertMenuHasItemsAndKeyboard('Overflow consumer', x => x.items.some(item => item.text === 'Documents'), 'Documents');
 
-  await cdp.clickText('button', 'Toggle Dynamic Panels', 'document.querySelector("[data-testid=\\"consumer-dock\\"]")');
-  await poll(async () => cdp.evaluate(`!![...document.querySelectorAll('[data-testid="consumer-dock"] button')].find(x=>x.textContent.trim()==='Activate Panel 7')`), 'Dock dynamic panel button appears');
-  await cdp.clickText('button', 'Activate Panel 7', 'document.querySelector("[data-testid=\\"consumer-dock\\"]")');
-  await poll(async () => cdp.evaluate(`!!document.querySelector('[data-testid="consumer-dock"] .bui-dock-container.open')`), 'Dock panel activates');
+  await cdp.clickText('button', 'Add dynamic panel', 'document.querySelector("[data-testid=\\"consumer-dock\\"]")');
+  await poll(async () => cdp.evaluate(`!![...document.querySelectorAll('[data-testid="consumer-dock"] button')].find(x=>x.textContent.trim()==='Activate dynamic panel' && !x.disabled)`), 'Dock dynamic panel becomes activatable');
+  await cdp.clickText('button', 'Activate dynamic panel', 'document.querySelector("[data-testid=\\"consumer-dock\\"]")');
+  await poll(async () => cdp.evaluate(`!!document.querySelector('[data-testid="consumer-dock"] .bui-dock-container.open')`), 'Dock dynamic panel activates');
   const dockButtons = await cdp.evaluate(`(() => [...document.querySelectorAll('[data-testid="consumer-dock"] .bui-dock-container.open button')].map(x=>({text:x.textContent.trim(),aria:x.getAttribute('aria-label'),cls:x.className,describedBy:x.getAttribute('aria-describedby')})))()`);
   check('Dock activates a panel with a real action header', dockButtons.length >= 2, dockButtons);
   await cdp.click('button', 'document.querySelector("[data-testid=\\"consumer-dock\\"] .bui-dock-container.open")');
-  await assertMenuHasItemsAndKeyboard('Dock consumer', x => x.items.some(item => ['Top','Left','Right','Pinned','Floating'].includes(item.text)), 'Top');
+  await assertMenuHasItemsAndKeyboard('Dock consumer', x => x.items.some(item => ['Pinned','Floating'].includes(item.text)), 'Pinned');
 
   const drawingButtons = await cdp.evaluate(`(() => {const root=document.querySelector('[data-testid="consumer-drawing"]');return [...root.querySelectorAll('button')].map(x=>({text:x.textContent.trim(),id:x.id,cls:x.className,icons:[...x.querySelectorAll('[class]')].map(y=>y.className).filter(c=>String(c).toLowerCase().includes('line')||String(c).toLowerCase().includes('thickness')).slice(0,5)}));})()`);
   check('Drawing consumer exposes its LineThickness dropdown command', drawingButtons.some(x => x.icons.some(c => String(c).toLowerCase().includes('thickness'))), drawingButtons);

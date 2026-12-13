@@ -1517,6 +1517,7 @@
       "Properties": {
         "DefaultSize": "Int32 | get=True set=True | ParameterAttribute",
         "DockMode": "Bluent.UI.Components.DockMode | get=True set=True | ParameterAttribute",
+        "DockModeChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CBluent.UI.Components.DockMode\u003E | get=True set=True | ParameterAttribute",
         "DockName": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
         "SplitPanel": "Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel | get=True set=True | CascadingParameterAttribute"
       },
