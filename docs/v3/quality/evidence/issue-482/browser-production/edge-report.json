@@ -7,7 +7,7 @@
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
     "jsVersion": "15.9.17.4"
   },
-  "base": "http://127.0.0.1:57944",
+  "base": "http://127.0.0.1:60067",
   "route": "/compatibility/dock-panels-server",
   "initial": {
     "ready": "true",
@@ -449,7 +449,7 @@
         "offenders": [
           {
             "tag": "DIV",
-            "id": "f1ca42ea1",
+            "id": "f4b2ca0fb",
             "className": "bui-split-panel bui-split-panel dock-demo-split",
             "left": 39,
             "right": 336,
@@ -461,7 +461,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1ca42ea1-start-panel",
+            "id": "f4b2ca0fb-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 63,
             "right": 336,
@@ -473,7 +473,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1ca42ea1-bottom-panel",
+            "id": "f4b2ca0fb-bottom-panel",
             "className": "split-panel bottom-panel resizable",
             "left": 39,
             "right": 336,
@@ -497,7 +497,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f6bf4b4ab",
+            "id": "f2a196d92",
             "className": "bui-dock-bar border-bottom p-1",
             "left": 39,
             "right": 336,
@@ -509,7 +509,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f76a17e56-start-panel",
+            "id": "f1c7ad8c4-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 25,
             "right": 326,
@@ -521,7 +521,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f661ffae1-start-panel",
+            "id": "f196715d9-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 25,
             "right": 326,
@@ -652,7 +652,7 @@
         "offenders": [
           {
             "tag": "DIV",
-            "id": "f1ca42ea1",
+            "id": "f4b2ca0fb",
             "className": "bui-split-panel bui-split-panel dock-demo-split",
             "left": 36,
             "right": 269,
@@ -664,7 +664,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1ca42ea1-start-panel",
+            "id": "f4b2ca0fb-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 60,
             "right": 269,
@@ -676,7 +676,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1ca42ea1-bottom-panel",
+            "id": "f4b2ca0fb-bottom-panel",
             "className": "split-panel bottom-panel resizable",
             "left": 36,
             "right": 269,
@@ -700,7 +700,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f6bf4b4ab",
+            "id": "f2a196d92",
             "className": "bui-dock-bar border-bottom p-1",
             "left": 36,
             "right": 269,
@@ -712,7 +712,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f76a17e56-start-panel",
+            "id": "f1c7ad8c4-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 22,
             "right": 259,
@@ -724,7 +724,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f661ffae1-start-panel",
+            "id": "f196715d9-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 22,
             "right": 259,
@@ -736,7 +736,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1ca42ea1-end-panel",
+            "id": "f4b2ca0fb-end-panel",
             "className": "split-panel end-panel resizable",
             "left": 36,
             "right": 245,
@@ -760,7 +760,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f911ceb6",
+            "id": "f231660dd",
             "className": "bui-dock-bar border-bottom p-1",
             "left": 36,
             "right": 245,

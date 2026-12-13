@@ -4,7 +4,7 @@
 
 **Reviewed branch:** `v3/issue-482-dockpanel` (PR base: `bluent-v3`).
 
-**Implementation commit reviewed:** `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`. The current review record is a follow-up evidence commit; hosted PR checks remain pending.
+**Implementation commit reviewed:** `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`; the original evidence-complete PR head was `b77a846fcf7355bcde17a290e198b8db2973c544`. The task branch was then synced with `bluent-v3` at `22dd0743a90fbee339795233d8f4440fda8940de` using merge commit `ff9ddde027e6036ecba4324fd88e45303beda9b1`. The sole merge conflict was the generated minified component stylesheet; it was regenerated from the merged SCSS using the project bundler, not resolved by choosing one side. Post-sync Release solution build passed with 0 warnings/errors and all 683 solution tests passed. Exact-head hosted workflows are dispatched after the final task-branch update.
 
 ## Findings and dispositions
 
@@ -35,13 +35,13 @@
 
 - Focused DockPanel tests: **7/7 passed**.
 - Full Release solution build with warnings as errors: **exit code 0**.
-- Full solution tests: **678 passed, 0 failed, 0 skipped**.
+- Full solution tests before syncing the current base: **678 passed, 0 failed, 0 skipped**; post-sync solution tests: **683 passed, 0 failed, 0 skipped**.
 - Production-published Chrome: **33/33 passed** (`Chrome/159.0.8154.58`).
 - Production-published Edge: **33/33 passed** (`Edg/159.0.4402.55`).
 - Both browser runs: zero runtime errors, zero HTTP failures and owned-browser cleanup `remaining=0`.
-- Docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 422 files; public API inventory check: passed; SCSS build and `git diff --check`: passed.
+- Post-sync docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 426 files; public API inventory check: passed; SCSS build and `git diff --check`: passed. Production Chrome and Edge were rerun after the base sync at 33/33 each, zero runtime/HTTP errors and cleanup remaining=0.
 - Retained reports/screenshots: `docs/v3/quality/evidence/issue-482/browser-production/`.
 
 ## Residual limitations / acceptance gates
 
-Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer review and pixel-diff certification were not performed. Four owned Penpot boards remain Draft. Hosted CI on the newly created PR's exact head has not yet run. Those are explicitly not represented as completed evidence. Keep Project #5 status In progress until the PR to `bluent-v3`, exact-head CI and the repository acceptance workflow are satisfied.
+Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not performed. The four Penpot boards remain DRAFT in the design file; delegated AI review checked their content and source alignment, but no independent human designer sign-off or pixel-diff certification is claimed. Exact-head baseline-quality and compatibility-browser runs are executed after the final branch push and linked from PR #646. Project #5 remains Review while PR #646 is open; set Done only after the PR is merged into `bluent-v3` and Issue #482 is closed. No merge into `Dev`/`main`, package release, tag or deployment is part of this issue.

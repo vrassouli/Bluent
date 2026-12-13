@@ -55,4 +55,4 @@ A passing build/HtmlRenderer suite is not browser/AT acceptance. Record exact br
 
 ## Branch policy
 
-Create/open a PR targeting bluent-v3; never merge to Dev, main, stable or a released 2.x branch. Keep Project #5 status In progress until the PR, exact-head CI and delegated review are complete. Do not mark Done before accepted merge into bluent-v3.
+Create/open a PR targeting bluent-v3; never merge to Dev, main, stable or a released 2.x branch. Record delegated AI review and exact-head CI. Keep Project #5 in Review while the PR is open; mark Done only after the PR is merged into bluent-v3 and the issue is closed. This task does not authorize release, tag, deployment or integration into Dev/main.

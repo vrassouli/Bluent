@@ -1,6 +1,6 @@
 # DockPanel #482 — delivery evidence
 
-**State:** implementation and local acceptance checks complete on `v3/issue-482-dockpanel`; unreleased. Implementation commit: `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`. The PR to `bluent-v3` and exact-head hosted CI are still pending. No stable `Dev`/`main`/2.x code, NuGet package, tag, release or deployment is changed.
+**State:** implementation and delegated AI acceptance review complete on `v3/issue-482-dockpanel`; unreleased. Implementation commit: `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`. The task branch includes the current `bluent-v3` base through merge commit `ff9ddde027e6036ecba4324fd88e45303beda9b1`. Post-sync Release solution build: 0 warnings/errors; solution tests: 683 passed. After syncing the latest base, production Chrome and Edge were rerun and each passed 33/33 assertions, with zero runtime errors, zero HTTP failures and browser cleanup remaining=0. The exact-head hosted CI run links are recorded in PR #646 after final push. No stable `Dev`/`main`/2.x code, NuGet package, tag, release or deployment is changed.
 
 ## Design artifact
 
@@ -39,11 +39,11 @@ Both browser runs completed with zero JavaScript runtime errors, zero HTTP 4xx/5
 |---|---|---|
 | Focused DockPanel renderer/service tests | **7/7 passed** | Registration, active ownership, move/unregister, mode notification/payload and preservation, DockBar semantics/subscription disposal, DockContainer region/actions |
 | Full Release solution build | **Exit code 0** | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror -v:q` |
-| Full solution tests | **678 passed, 0 failed, 0 skipped** | `dotnet test Bluent.sln --configuration Release --no-build --no-restore` |
+| Full solution tests | **683 passed, 0 failed, 0 skipped** | `dotnet test Bluent.sln --configuration Release --no-build --no-restore` |
 | SCSS compilation | Passed | `npm run build:scss --prefix src/Bluent.UI` |
 | v3 docs contract | Passed, 0 findings | `scripts/quality/check_v3_docs_contract.py` |
 | v3 Skills contract | Passed, 7 files reviewed, 0 errors | `scripts/quality/check_v3_skill_contract.py` |
-| Markdown links | 422 files checked | `scripts/quality/check_markdown_links.py` |
+| Markdown links | 426 files checked | `scripts/quality/check_markdown_links.py` |
 | Public API inventory | Passed | `scripts/quality/audit_v3_public_inventory.py --check` |
 | Probe syntax and Git whitespace | Passed | `node --check`; `git diff --check` |
 
@@ -53,5 +53,5 @@ The focused tests use the actual Blazor HtmlRenderer for markup semantics and Do
 
 - Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested.
 - No independent human designer sign-off or pixel-diff certification is claimed; the owned Penpot boards remain Draft.
-- Hosted CI for the new PR head has not yet run; this local matrix is not a substitute for GitHub's exact-head checks.
-- The PR must target `bluent-v3`. Keep the actual Project #5 status **In progress** until the PR checks/review are complete and the PR is accepted/merged through the prescribed issue workflow.
+- Hosted baseline-quality and compatibility-browser workflows are manually dispatched for the final PR head because the repository does not automatically populate `pull_request` check rollups for these workflows. Their exact run URLs and head SHA are recorded in PR #646.
+- The PR targets `bluent-v3`. Keep Project #5 in **Review** while the PR is open; move to **Done** only after the accepted merge into `bluent-v3` and issue closure.
