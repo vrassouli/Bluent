@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+\n### Wizard (#479) — guided multi-step workflows
+
+- Preserve the existing Wizard/WizardStep direct public parameters. Improve progress to semantic ordered-list markup with a single current-step marker, native optional title buttons and stable named/focusable panels.
+- Await parent-owned CurrentStepChanged and Next/Previous callbacks before committing navigation; reconcile dynamic step insertion/removal and active-panel focus. Correct initialization when CurrentStep is non-zero before nested steps register.
+- Rework Horizontal/Vertical progress layouts using logical Fluent semantic tokens, responsive reflow, RTL, focus-visible, reduced-motion and forced-colors behavior. Add English/fa-IR progress labels and a dedicated demo.
+- Document the v3 Orientation visual migration and DeferredLoading child-subtree lifetime. No validator, completion-state, persistence, provider, routing or keyboard API is added; existing 2.x docs and packages remain untouched.
+- Focused `WizardRenderSemanticsTests`: 15/15; full Release solution: 647/647 tests and 0 warnings / 0 errors. Production Chrome InteractiveServer and InteractiveWebAssembly local browser probes: 30/30 assertions each, with full AX trees and desktop/mobile screenshots. Edge, native Windows contrast, spoken AT and hosted exact-head CI remain separate acceptance gates.
+
+
 ### DataPager (#476) — bounded navigation, callback ownership and URL semantics
 
 - Preserve the existing 18 direct parameters while correcting parent-owned asynchronous callback navigation, local uncontrolled state and exact configurable URL query-key behavior. Preserve repeated unrelated query pairs and fragments; keep native anchors and native disabled boundary buttons.

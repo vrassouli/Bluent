@@ -1,0 +1,1950 @@
+{
+  "mode": "Production InteractiveServer · Chrome AX tree",
+  "progress": {
+    "nodeId": "330",
+    "parentId": "329",
+    "role": "list",
+    "name": "Progress",
+    "properties": []
+  },
+  "items": [
+    {
+      "nodeId": "237",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "238",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "239",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "240",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "progressText": [
+    "Account",
+    "Workspace",
+    "Members",
+    "Review"
+  ],
+  "activePanel": {
+    "nodeId": "241",
+    "parentId": "351",
+    "role": "group",
+    "name": "Account",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": true
+      },
+      {
+        "name": "labelledby",
+        "value": "nodeList"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "nodeId": "4",
+      "role": "RootWebArea",
+      "name": "Wizards",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "url",
+          "value": "http://127.0.0.1:5197/compatibility/wizards-server"
+        }
+      ]
+    },
+    {
+      "nodeId": "31",
+      "parentId": "4",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "32",
+      "parentId": "31",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "33",
+      "parentId": "32",
+      "role": "main",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "256",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "265",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "274",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "283",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "292",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "301",
+      "parentId": "33",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "310",
+      "parentId": "33",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "311",
+      "parentId": "310",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "312",
+      "parentId": "311",
+      "role": "heading",
+      "name": "Wizard",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "314",
+      "parentId": "311",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "316",
+      "parentId": "311",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "405",
+      "parentId": "311",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "258",
+      "parentId": "256",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "260",
+      "parentId": "256",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "262",
+      "parentId": "256",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "264",
+      "parentId": "256",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "267",
+      "parentId": "265",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "269",
+      "parentId": "265",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "271",
+      "parentId": "265",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "273",
+      "parentId": "265",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "276",
+      "parentId": "274",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "278",
+      "parentId": "274",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "280",
+      "parentId": "274",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "282",
+      "parentId": "274",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "285",
+      "parentId": "283",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "287",
+      "parentId": "283",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "289",
+      "parentId": "283",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "291",
+      "parentId": "283",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "294",
+      "parentId": "292",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "296",
+      "parentId": "292",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "298",
+      "parentId": "292",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "300",
+      "parentId": "292",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "303",
+      "parentId": "301",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "305",
+      "parentId": "301",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "307",
+      "parentId": "301",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "309",
+      "parentId": "301",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "313",
+      "parentId": "312",
+      "role": "StaticText",
+      "name": "Wizard",
+      "properties": []
+    },
+    {
+      "nodeId": "315",
+      "parentId": "314",
+      "role": "StaticText",
+      "name": "A guided sequence of related tasks with parent-owned progress, optional title navigation, and a persistent action row.",
+      "properties": []
+    },
+    {
+      "nodeId": "317",
+      "parentId": "316",
+      "role": "heading",
+      "name": "Workspace setup",
+      "properties": [
+        {
+          "name": "level",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "nodeId": "319",
+      "parentId": "316",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "321",
+      "parentId": "316",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "322",
+      "parentId": "321",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "323",
+      "parentId": "322",
+      "role": "checkbox",
+      "name": "Allow navigation from step titles",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "checked",
+          "value": "false"
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "324",
+      "parentId": "322",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "325",
+      "parentId": "321",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "326",
+      "parentId": "325",
+      "role": "StaticText",
+      "name": "Current step: ",
+      "properties": []
+    },
+    {
+      "nodeId": "327",
+      "parentId": "325",
+      "role": "StaticText",
+      "name": "1",
+      "properties": []
+    },
+    {
+      "nodeId": "328",
+      "parentId": "325",
+      "role": "StaticText",
+      "name": " of 4",
+      "properties": []
+    },
+    {
+      "nodeId": "229",
+      "parentId": "316",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "400",
+      "parentId": "316",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "230",
+      "parentId": "316",
+      "role": "button",
+      "name": "Reset example",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "406",
+      "parentId": "405",
+      "role": "heading",
+      "name": "Vertical orientation",
+      "properties": [
+        {
+          "name": "level",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "nodeId": "408",
+      "parentId": "405",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "231",
+      "parentId": "405",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "449",
+      "parentId": "405",
+      "role": "status",
+      "name": "",
+      "properties": [
+        {
+          "name": "live",
+          "value": "polite"
+        },
+        {
+          "name": "atomic",
+          "value": true
+        },
+        {
+          "name": "relevant",
+          "value": "additions text"
+        }
+      ]
+    },
+    {
+      "nodeId": "-1000000093",
+      "parentId": "313",
+      "role": "InlineTextBox",
+      "name": "Wizard",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000094",
+      "parentId": "315",
+      "role": "InlineTextBox",
+      "name": "A guided sequence of related tasks with parent-owned progress, optional title navigation, and a persistent ",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000095",
+      "parentId": "315",
+      "role": "InlineTextBox",
+      "name": "action row.",
+      "properties": []
+    },
+    {
+      "nodeId": "318",
+      "parentId": "317",
+      "role": "StaticText",
+      "name": "Workspace setup",
+      "properties": []
+    },
+    {
+      "nodeId": "320",
+      "parentId": "319",
+      "role": "StaticText",
+      "name": "Try both orientations, move through the workflow, and revisit the deferred step.",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000098",
+      "parentId": "326",
+      "role": "InlineTextBox",
+      "name": "Current step: ",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000099",
+      "parentId": "327",
+      "role": "InlineTextBox",
+      "name": "1",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000100",
+      "parentId": "328",
+      "role": "InlineTextBox",
+      "name": " of 4",
+      "properties": []
+    },
+    {
+      "nodeId": "329",
+      "parentId": "229",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "330",
+      "parentId": "329",
+      "role": "list",
+      "name": "Progress",
+      "properties": []
+    },
+    {
+      "nodeId": "351",
+      "parentId": "329",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "241",
+      "parentId": "351",
+      "role": "group",
+      "name": "Account",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "366",
+      "parentId": "351",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "367",
+      "parentId": "366",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "368",
+      "parentId": "351",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "390",
+      "parentId": "229",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "232",
+      "parentId": "390",
+      "role": "button",
+      "name": "Previous",
+      "properties": [
+        {
+          "name": "disabled",
+          "value": true
+        },
+        {
+          "name": "invalid",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "nodeId": "233",
+      "parentId": "390",
+      "role": "button",
+      "name": "Cancel",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "234",
+      "parentId": "390",
+      "role": "button",
+      "name": "Next",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "401",
+      "parentId": "400",
+      "role": "StaticText",
+      "name": "Complete the account step to begin.",
+      "properties": []
+    },
+    {
+      "nodeId": "402",
+      "parentId": "230",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "403",
+      "parentId": "402",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "407",
+      "parentId": "406",
+      "role": "StaticText",
+      "name": "Vertical orientation",
+      "properties": []
+    },
+    {
+      "nodeId": "409",
+      "parentId": "408",
+      "role": "StaticText",
+      "name": "The progress rail sits at inline-start and reflows above the panel on narrow screens.",
+      "properties": []
+    },
+    {
+      "nodeId": "410",
+      "parentId": "231",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "411",
+      "parentId": "410",
+      "role": "list",
+      "name": "Progress",
+      "properties": []
+    },
+    {
+      "nodeId": "427",
+      "parentId": "410",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "251",
+      "parentId": "427",
+      "role": "group",
+      "name": "Configure",
+      "properties": [
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "442",
+      "parentId": "231",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "235",
+      "parentId": "442",
+      "role": "button",
+      "name": "Previous",
+      "properties": [
+        {
+          "name": "disabled",
+          "value": true
+        },
+        {
+          "name": "invalid",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "nodeId": "236",
+      "parentId": "442",
+      "role": "button",
+      "name": "Next",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        }
+      ]
+    },
+    {
+      "nodeId": "450",
+      "parentId": "449",
+      "role": "StaticText",
+      "name": "Ready.",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000096",
+      "parentId": "318",
+      "role": "InlineTextBox",
+      "name": "Workspace setup",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000097",
+      "parentId": "320",
+      "role": "InlineTextBox",
+      "name": "Try both orientations, move through the workflow, and revisit the deferred step.",
+      "properties": []
+    },
+    {
+      "nodeId": "237",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "238",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "239",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "240",
+      "parentId": "330",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "254",
+      "parentId": "241",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "352",
+      "parentId": "254",
+      "role": "heading",
+      "name": "Account details",
+      "properties": [
+        {
+          "name": "level",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "354",
+      "parentId": "254",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "356",
+      "parentId": "254",
+      "role": "LabelText",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "242",
+      "parentId": "254",
+      "role": "textbox",
+      "name": "Owner name",
+      "properties": [
+        {
+          "name": "invalid",
+          "value": "false"
+        },
+        {
+          "name": "focusable",
+          "value": true
+        },
+        {
+          "name": "editable",
+          "value": "plaintext"
+        },
+        {
+          "name": "settable",
+          "value": true
+        },
+        {
+          "name": "multiline",
+          "value": false
+        },
+        {
+          "name": "readonly",
+          "value": false
+        },
+        {
+          "name": "required",
+          "value": false
+        },
+        {
+          "name": "labelledby",
+          "value": "nodeList"
+        }
+      ]
+    },
+    {
+      "nodeId": "391",
+      "parentId": "232",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "392",
+      "parentId": "391",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "394",
+      "parentId": "233",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "395",
+      "parentId": "394",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "397",
+      "parentId": "234",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "398",
+      "parentId": "397",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000112",
+      "parentId": "401",
+      "role": "InlineTextBox",
+      "name": "Complete the account step to begin.",
+      "properties": []
+    },
+    {
+      "nodeId": "404",
+      "parentId": "403",
+      "role": "StaticText",
+      "name": "Reset example",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000114",
+      "parentId": "407",
+      "role": "InlineTextBox",
+      "name": "Vertical orientation",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000115",
+      "parentId": "409",
+      "role": "InlineTextBox",
+      "name": "The progress rail sits at inline-start and reflows above the panel on narrow screens.",
+      "properties": []
+    },
+    {
+      "nodeId": "248",
+      "parentId": "411",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "249",
+      "parentId": "411",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "250",
+      "parentId": "411",
+      "role": "listitem",
+      "name": "",
+      "properties": [
+        {
+          "name": "level",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "nodeId": "255",
+      "parentId": "251",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "428",
+      "parentId": "255",
+      "role": "heading",
+      "name": "Configure",
+      "properties": [
+        {
+          "name": "level",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "nodeId": "430",
+      "parentId": "255",
+      "role": "paragraph",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "443",
+      "parentId": "235",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "444",
+      "parentId": "443",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "446",
+      "parentId": "236",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "447",
+      "parentId": "446",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000123",
+      "parentId": "450",
+      "role": "InlineTextBox",
+      "name": "Ready.",
+      "properties": []
+    },
+    {
+      "nodeId": "331",
+      "parentId": "237",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "336",
+      "parentId": "238",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "341",
+      "parentId": "239",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "346",
+      "parentId": "240",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "353",
+      "parentId": "352",
+      "role": "StaticText",
+      "name": "Account details",
+      "properties": []
+    },
+    {
+      "nodeId": "355",
+      "parentId": "354",
+      "role": "StaticText",
+      "name": "Confirm the person responsible for this workspace.",
+      "properties": []
+    },
+    {
+      "nodeId": "357",
+      "parentId": "356",
+      "role": "StaticText",
+      "name": "Owner name",
+      "properties": []
+    },
+    {
+      "nodeId": "358",
+      "parentId": "242",
+      "role": "generic",
+      "name": "",
+      "properties": [
+        {
+          "name": "editable",
+          "value": "plaintext"
+        }
+      ]
+    },
+    {
+      "nodeId": "393",
+      "parentId": "392",
+      "role": "StaticText",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "396",
+      "parentId": "395",
+      "role": "StaticText",
+      "name": "Cancel",
+      "properties": []
+    },
+    {
+      "nodeId": "399",
+      "parentId": "398",
+      "role": "StaticText",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000113",
+      "parentId": "404",
+      "role": "InlineTextBox",
+      "name": "Reset example",
+      "properties": []
+    },
+    {
+      "nodeId": "412",
+      "parentId": "248",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "417",
+      "parentId": "249",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "422",
+      "parentId": "250",
+      "role": "generic",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "429",
+      "parentId": "428",
+      "role": "StaticText",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "431",
+      "parentId": "430",
+      "role": "StaticText",
+      "name": "Choose the options required by your application.",
+      "properties": []
+    },
+    {
+      "nodeId": "445",
+      "parentId": "444",
+      "role": "StaticText",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "448",
+      "parentId": "447",
+      "role": "StaticText",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "332",
+      "parentId": "331",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "333",
+      "parentId": "332",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "334",
+      "parentId": "331",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "335",
+      "parentId": "334",
+      "role": "StaticText",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "337",
+      "parentId": "336",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "338",
+      "parentId": "337",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "339",
+      "parentId": "336",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "340",
+      "parentId": "339",
+      "role": "StaticText",
+      "name": "Workspace",
+      "properties": []
+    },
+    {
+      "nodeId": "342",
+      "parentId": "341",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "343",
+      "parentId": "342",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "344",
+      "parentId": "341",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "345",
+      "parentId": "344",
+      "role": "StaticText",
+      "name": "Members",
+      "properties": []
+    },
+    {
+      "nodeId": "347",
+      "parentId": "346",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "348",
+      "parentId": "347",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "349",
+      "parentId": "346",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "350",
+      "parentId": "349",
+      "role": "StaticText",
+      "name": "Review",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000105",
+      "parentId": "353",
+      "role": "InlineTextBox",
+      "name": "Account details",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000106",
+      "parentId": "355",
+      "role": "InlineTextBox",
+      "name": "Confirm the person responsible for this workspace.",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000107",
+      "parentId": "357",
+      "role": "InlineTextBox",
+      "name": "Owner name",
+      "properties": []
+    },
+    {
+      "nodeId": "359",
+      "parentId": "358",
+      "role": "StaticText",
+      "name": "Alex Morgan",
+      "properties": [
+        {
+          "name": "editable",
+          "value": "plaintext"
+        }
+      ]
+    },
+    {
+      "nodeId": "-1000000109",
+      "parentId": "393",
+      "role": "InlineTextBox",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000110",
+      "parentId": "396",
+      "role": "InlineTextBox",
+      "name": "Cancel",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000111",
+      "parentId": "399",
+      "role": "InlineTextBox",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "413",
+      "parentId": "412",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "414",
+      "parentId": "413",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "415",
+      "parentId": "412",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "416",
+      "parentId": "415",
+      "role": "StaticText",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "418",
+      "parentId": "417",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "419",
+      "parentId": "418",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "420",
+      "parentId": "417",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "421",
+      "parentId": "420",
+      "role": "StaticText",
+      "name": "Verify",
+      "properties": []
+    },
+    {
+      "nodeId": "423",
+      "parentId": "422",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "424",
+      "parentId": "423",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "425",
+      "parentId": "422",
+      "role": "none",
+      "name": "",
+      "properties": []
+    },
+    {
+      "nodeId": "426",
+      "parentId": "425",
+      "role": "StaticText",
+      "name": "Complete",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000119",
+      "parentId": "429",
+      "role": "InlineTextBox",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000120",
+      "parentId": "431",
+      "role": "InlineTextBox",
+      "name": "Choose the options required by your application.",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000121",
+      "parentId": "445",
+      "role": "InlineTextBox",
+      "name": "Previous",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000122",
+      "parentId": "448",
+      "role": "InlineTextBox",
+      "name": "Next",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000101",
+      "parentId": "335",
+      "role": "InlineTextBox",
+      "name": "Account",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000102",
+      "parentId": "340",
+      "role": "InlineTextBox",
+      "name": "Workspace",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000103",
+      "parentId": "345",
+      "role": "InlineTextBox",
+      "name": "Members",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000104",
+      "parentId": "350",
+      "role": "InlineTextBox",
+      "name": "Review",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000108",
+      "parentId": "359",
+      "role": "InlineTextBox",
+      "name": "Alex Morgan",
+      "properties": [
+        {
+          "name": "editable",
+          "value": "plaintext"
+        }
+      ]
+    },
+    {
+      "nodeId": "-1000000116",
+      "parentId": "416",
+      "role": "InlineTextBox",
+      "name": "Configure",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000117",
+      "parentId": "421",
+      "role": "InlineTextBox",
+      "name": "Verify",
+      "properties": []
+    },
+    {
+      "nodeId": "-1000000118",
+      "parentId": "426",
+      "role": "InlineTextBox",
+      "name": "Complete",
+      "properties": []
+    }
+  ]
+}
