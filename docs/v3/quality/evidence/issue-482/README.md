@@ -33,6 +33,19 @@ Retained machine-readable reports and screenshots are in `browser-production/` (
 
 Both browser runs completed with zero JavaScript runtime errors, zero HTTP 4xx/5xx responses and no QA-owned Chrome/Edge processes left behind. The browser-emulated forced-colors assertion is not a native Windows Contrast Themes test.
 
+## Shared MenuList consumer verification (DockPanel host)
+
+The shared MenuList consumer probe originally carried retired demo labels (`Toggle Dynamic Panels` / `Activate Panel 7`) and expected unsupported positional options (`Top` / `Left` / `Right`). The current DockPanels demo exposes `Add dynamic panel` / `Activate dynamic panel`, while the approved DockPanel contract exposes only `Pinned` / `Floating`. The probe was corrected to assert the actual current lifecycle controls and the two supported mode options; it still exercises the real Popover/MenuList keyboard and focus path, and waits until the dynamic activation control is enabled before clicking it.
+
+| Renderer | Browser | Assertions | Failures | App/browser/profile cleanup |
+|---|---|---:|---:|---|
+| InteractiveServer | Chrome | **29/29 passed** | 0 | all true |
+| WebAssembly | Chrome | **29/29 passed** | 0 | all true |
+| InteractiveServer | Edge | **29/29 passed** | 0 | all true |
+| WebAssembly | Edge | **29/29 passed** | 0 | all true |
+
+**Total: 116/116 assertions passed.** Machine-readable JSON reports and five screenshots per cell are retained in `menu-consumer/{server-chrome,wasm-chrome,server-edge,wasm-edge}/`. This is a host-consumer compatibility probe: its assertions include DockPanel registration/activation, the More actions trigger, the real MenuList surface, and the `Pinned`/`Floating` entries. It is not a claim that unsupported positional docking modes exist.
+
 ## Release build and test verification
 
 | Check | Result | Scope |
