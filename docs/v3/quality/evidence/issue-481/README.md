@@ -1,85 +1,85 @@
-# TileLayout #481 — verification and review evidence
+# TileLayout #481 — final verification and acceptance evidence
 
-> **Unreleased v3 task branch.** This file distinguishes source/renderer/build evidence from browser/runtime, native OS and assistive-technology evidence. Do not treat the design-board review as independent human sign-off or pixel-diff certification.
+> **Status: merged into the unreleased `bluent-v3` integration branch.** This record separates source/build evidence, hosted browser evidence, local host diagnostics and evidence that was not performed. It does not claim independent human design approval, native OS/assistive-technology certification or pixel-diff sign-off.
 
-## Scope and ownership decision
+## Delivery and scope
 
-TileLayout remains a CSS-only content layout primitive. It retains the direct public parameters `ChildContent`, `CellMinWidth` and `CellGap` and the inherited common attributes. It does not add data/provider, loading/empty/error, selection, focus, keyboard-grid, item-span, drag/drop or virtualization APIs. Consumers and child components own their data, content states, semantics and interaction.
+- Issue: [#481](https://github.com/vrassouli/Bluent/issues/481)
+- Task PR: [#643](https://github.com/vrassouli/Bluent/pull/643), squash-merged on 2026-12-13.
+- Reviewed task head: `85a9a5e4265f9d4c2139f766c6faa92defde35ed`.
+- Squash merge commit on `bluent-v3`: `839357aab37f0dc64b9881ff72cdf05b27aaca37`.
+- Task branch `v3/issue-481-tile-layout` was deleted after merge.
+- The change remains unreleased v3 work. No `Dev`, `main`, stable 2.x source/assets, NuGet package, release or deployment was changed.
+
+TileLayout remains a CSS-only composition/layout primitive. Its direct public parameters remain `ChildContent`, `CellMinWidth` and `CellGap`, alongside the inherited Bluent base surface. It does not own data, loading/empty/error UI, selection, child semantics, focus, keyboard interaction, drag/reorder or virtualization. No new public API or JavaScript interop was added.
+
+The narrow-container fix uses CSS Grid `minmax(min(100%, var(--tile-cell-width)), 1fr)` with logical inline sizing and `min-inline-size: 0`, `max-inline-size: 100%` and `box-sizing: border-box`. The existing auto-fill behavior and custom properties are preserved.
 
 ## Design provenance
 
-Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 91 `051a1ecc-751a-80d6-8009-170ae376d857`:
+Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 91 (`051a1ecc-751a-80d6-8009-170ae376d857`):
 
-- Anatomy and public contract: `051a1ecc-751a-80d6-8009-170ae3c72dc9`
-- Responsive, RTL and token usage: `051a1ecc-751a-80d6-8009-170ae5f03f71`
+- Anatomy and API contract: `051a1ecc-751a-80d6-8009-170ae3c72dc9`
+- Responsive behavior, RTL and tokens: `051a1ecc-751a-80d6-8009-170ae5f03f71`
 - Content states and accessibility: `051a1ecc-751a-80d6-8009-170ae993531b`
 
-Three editable boards were created and visually inspected from Penpot exports. Design-to-source review and final design status are recorded after the implementation/runtime parity pass. No independent human designer signature or pixel-diff certification is claimed.
+The three editable boards were inspected as part of the delegated AI design/API parity review. This is not an independent human designer signature or pixel-diff certification.
 
 ## Implementation map
 
-- CSS: `src/Bluent.UI/Styles/Components/_tile-layout.scss`
-- Demo: `/components/tile-layouts`
+- Component source: `src/Bluent.UI/Components/TileLayoutComponent/TileLayout.razor(.cs)`
+- Styles: `src/Bluent.UI/Styles/Components/_tile-layout.scss`
+- Interactive showcase: `/components/tile-layouts`
 - InteractiveServer probe: `/compatibility/tile-layouts-server`
 - InteractiveWebAssembly probe: `/compatibility/tile-layouts-wasm`
-- CI integration: `scripts/quality/probe_v3_compatibility_runtime.mjs` adds TileLayout-specific interaction, 320px overflow, RTL, native child Tab-order, AX-tree and desktop/mobile PNG checks to the four-cell Chrome/Edge × Server/WASM job.
-- Navigation: `src/Bluent.UI.Demo.Pages/Layout/Side.razor`
-- Focused renderer/API/CSS tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`
-- Canonical docs: `docs/v3/components/tile-layout.md`
-- API inventory: `docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md`
-- Migration: M69 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Focused tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`
+- Canonical component reference: `docs/v3/components/tile-layout.md`
+- Design/API contract: `docs/v3/design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md`
+- Compiled API and asset inventory: `docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md`
+- Migration ledger: M69 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Task Skill: `.agents/skills/bluent-v3-tilelayout/SKILL.md`
+- Unreleased changelog and showcase navigation were updated with the component.
 
-## Completed checks
+## Local verification on the reviewed task head
 
-| Check | Result | Notes |
-|---|---|---|
-| Sass build | PASS | `npm --prefix src/Bluent.UI run build:scss`; upstream Sass/Bootstrap deprecation warnings only. |
-| Focused renderer/API/CSS tests | PASS 5/5 | `TileLayoutRenderSemanticsTests`; covers defaults/child order, custom CSS and inherited attributes, native child semantics, unchanged direct CLR parameters, and narrow-grid CSS contract. |
-| Demo.Pages Release build | PASS | `dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror`; 0 warnings, 0 errors. |
-| Full Release solution build | PASS | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror`; 0 warnings, 0 errors. |
-| Full Release solution test suite | PASS 676/676 | `dotnet test Bluent.sln --configuration Release --no-build --no-restore`; 0 failed, 0 skipped. The suite includes the two Calendar tests now present on the rebased `bluent-v3` baseline. |
-| v3 docs contract | PASS | `python3 scripts/quality/check_v3_docs_contract.py`; 0 findings. |
-| v3 Skills contract | PASS | `python3 scripts/quality/check_v3_skill_contract.py`; 7 files reviewed, 0 errors. |
-| Markdown links | PASS | `python3 scripts/quality/check_markdown_links.py`; 417 Markdown files. |
-| Diff whitespace check | PASS | `git diff --check`. |
+| Check | Result |
+|---|---|
+| Sass build | PASS |
+| Focused TileLayout renderer/API/CSS tests | PASS — 5/5 |
+| Release build, full solution (`-warnaserror`) | PASS — 0 warnings, 0 errors |
+| Full Release solution test suite | PASS — 676/676 |
+| Compiled v3 API contract | PASS — 23/23 |
+| SplitPanel production asset contract | PASS — 2/2 |
+| SplitPanel demo contract | PASS — 5/5 |
+| v3 docs, quality and Skills contracts | PASS; 7 Skill files reviewed, 0 errors |
+| Markdown links | PASS — 421 files checked |
+| Runtime probe JavaScript syntax and `git diff --check` | PASS |
 
-## Browser layout evidence (delegated AI review)
+## Hosted exact-head verification
 
-**Local environment:** macOS · Google Chrome Headless `159.0.8154.58` · Release-published `Bluent.UI.Demo.SSR` output. The SSR route rendered the expected TileLayout heading, 18 child cards, nested/narrow fixtures and consumer-owned content states; no Blazor error boundary was present.
+- [Compatibility Browsers run 49113223997](https://github.com/vrassouli/Bluent/actions/runs/49113223997) completed successfully. Its TileLayout-specific matrix passed in all four cells: Chrome/InteractiveServer, Chrome/WebAssembly, Edge/InteractiveServer and Edge/WebAssembly.
+- [Real Browser Lab run 49113224130](https://github.com/vrassouli/Bluent/actions/runs/49113224130) completed successfully.
+- Each TileLayout browser report had zero failed assertions and no TileLayout probe errors. The matrix covered desktop and 320px layouts, 18 to 48 rendered children, live `CellMinWidth` and `CellGap` changes, RTL and DOM source order, native descendant Tab order, consumer-owned child action/selection, accessibility-tree naming and absence of synthetic grid/list roles, and horizontal overflow.
+- The first hosted Chrome/Server attempt exposed document-level overflow from the demo's public-contract table wrapper, not from the TileLayout grid. A page-scoped `.table-responsive` rule was added to the demo host. The final four-cell matrix then passed the 320px document/root/frame overflow checks.
+- Other exact-head workflows passed, including Release/five-package baseline, Component Lab, Docs, Skills, token, quality/evidence policy, Interaction Source, Firefox, WebKit and component runtime checks. Final PR checks: **62 successful, 1 skipped, 0 failed, 0 pending**.
 
-The local SSR static-asset endpoint returned an empty scoped CSS asset in this test host. To avoid confusing a test-host asset-manifest issue with product CSS, the browser layout probe injected the three CSS files generated by that exact Release Publish output into the test document: Demo.Pages scoped bundle (78,190 bytes / 496 rules), Bluent components (192,565 bytes / 1,239 rules), and default theme (166,423 bytes / 833 rules). This is a CSS-layout diagnostic against the published CSS, **not** proof that the local SSR host delivered those files normally or that Blazor event handlers hydrated.
+## Local host diagnostics and interpretation
 
-| Scenario | Observed result | Interpretation |
-|---|---|---|
-| Desktop 1440px, default 300px minimum / 1rem gap | TileLayout root 998px; computed tracks `322px 322px 322px`; gap `16px`; 18 children; no root/frame horizontal overflow. | PASS — auto-fill produces three columns in the available content width. |
-| Desktop 1440px, CSS values changed to 360px minimum / 24px gap in the test DOM | Computed tracks `487px 487px`; no page-level horizontal overflow. | PASS — the same grid recomputes to two columns as the minimum/gap change. This was a DOM style override in the non-interactive SSR page, not a test of the Blazor `<select>` event binding. |
-| RTL at desktop | Root computed direction `rtl`; CSS grid layout remains valid and child DOM order is unchanged. | PASS — direction is inherited from the host `dir`, not a separate component behavior. |
-| 320px RTL | Document scroll width 320px; playground frame 284px; root 250px; constrained fixture parent 284px and root/track 258px with `CellMinWidth=360px`; each root's scrollWidth equals its client width. | PASS — configured minimum track contracts to available inline size; no TileLayout-owned horizontal overflow. |
-| Forced-colors / reduced-motion media emulation | Both media queries were enabled in CDP. The control was not focused during this diagnostic, so no focus-visible result is claimed. | Media emulation only; not native OS contrast evidence. |
+The local SSR test host returned an empty scoped CSS asset in one diagnostic run; the layout probe therefore injected the CSS generated by that exact Release Publish output. This measured the published CSS rules, but did not prove normal local SSR asset delivery. Local Chrome Headless also did not establish a SignalR connection or hydrate the InteractiveServer readiness marker; the existing Stack compatibility probe showed the same host behavior. These local-host limitations are not presented as passing local hydration checks. The hosted Windows production-published InteractiveServer and WebAssembly TileLayout routes are the acceptance evidence for those runtime modes.
 
-A Chrome screenshot was captured from the CSS-injected published document during this diagnostic and retained as `browser/Chrome-159-desktop-css-injected.png`. It is not an automated pixel-diff baseline or a human-approved parity comparison. AX tree inspection was sampled but not treated as full accessibility certification.
+The minified component CSS had to be regenerated after rebasing because BundlerMinifier can incrementally skip an existing generated file. The merged asset was rebuilt from the current SCSS/source and checked to contain the TileLayout sizing rule while retaining Calendar and SplitPanel styles.
 
-## InteractiveServer probe diagnostic
+## Evidence boundaries
 
-A dedicated wrapper was added at `/compatibility/tile-layouts-server` using the same `@rendermode InteractiveServer`, `CompatibilityLayout`, and `OnAfterRenderAsync` readiness-marker pattern as the existing Stack #455 probe. It prerenders the shared TileLayouts page and the full 18-child surface. The production-published script `/_framework/blazor.web.whefm3rrpu.js` and CSS assets returned HTTP 200 in the local SSR host. However, Chrome Headless did not establish a SignalR WebSocket or advance the `data-ready` marker beyond `false`. The same Chrome headless session also failed to advance the existing `/compatibility/stacks-server` readiness marker, so this is a limitation of the current local headless InteractiveServer test path, not evidence of a TileLayout-specific circuit failure. The new route is kept as a reusable QA target, but interactive select bindings and tile callbacks are **not** locally accepted on that basis.
+The delegated AI review inspected source/API compatibility, the owned Penpot boards, layout behavior, native child focus/keyboard flow, RTL, narrow widths, browser accessibility-tree output, docs, demo, Skill and migration records. The following were **not** performed and are not claimed:
 
-## Follow-up: SSR demo shell overflow
+- Native Windows Contrast Themes or native OS accessibility API testing.
+- Spoken Narrator, NVDA or VoiceOver acceptance.
+- Physical keyboard hardware testing.
+- Independent human designer sign-off or pixel-diff certification.
 
-The first hosted Chrome/Server TileLayout probe exposed a document-level `scrollWidth=357px` at a 320px viewport while the TileLayout root, playground frame and constrained root each had `scrollWidth === clientWidth`. The component grid itself was not the overflow source. Source inspection identified that the compatibility SSR host does not load Bootstrap CSS, so the demo's `.table-responsive` class on the public-contract table had no overflow containment in that host. The page-scoped demo stylesheet now supplies `min-inline-size:0`, `max-inline-size:100%` and `overflow-x:auto` for that wrapper. The browser evidence also records that wrapper's geometry and computed overflow mode. This is a demo-only correction; no TileLayout public API or core grid behavior changed.
+Browser-emulated forced-colors and browser accessibility-tree/DOM checks are not substitutes for those native tests. These evidence limits are recorded transparently and do not imply that unrun tests passed.
 
-## Rebase and merged-asset verification (2026-12-13)
+## Acceptance result
 
-The task branch was rebased onto the current `bluent-v3` head `a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed`, preserving the newly merged Calendar (#478) and SplitPanel (#480) work. The only rebase conflict was the generated `src/Bluent.UI/wwwroot/bluent.ui.components.min.css`. It was resolved by preserving the base's generated asset, then regenerating it from the merged SCSS/source: remove only the generated minified output and run `dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror`. BundlerMinifier otherwise incrementally skipped the existing minified file. The regenerated minified asset now contains the TileLayout `minmax(min(100%,var(--tile-cell-width)),1fr)` rule and retains Calendar and SplitPanel styles.
-
-On the rebased local head, the full Release solution build passed with **0 warnings / 0 errors**, and the full Release suite passed **676/676** (including the two Calendar tests now present on the updated baseline). Compiled API contract: 23/23; SplitPanel production-asset contract: 2/2; SplitPanel virtualized-demo contract: 5/5; v3 quality/docs/Skills contracts: pass; Markdown links: 421 files. These are local results, not a substitute for hosted exact-head CI.
-
-## Remaining acceptance gates
-
-- Re-run exact-head Chrome/Edge × Server/WASM after the scoped table-wrapper and merged minified-asset fixes. The previous Chrome/Server run failed on document-level 320px overflow while TileLayout itself had no overflow; the demo shell correction is now in the task branch but has not yet received a new hosted browser-matrix result.
-- Full normal-static-asset end-to-end browser parity of the route remains open because the local SSR static-asset endpoint did not serve the scoped bundle correctly during one local probe. CSS layout was separately measured using the exact published output as described above.
-- The page's Blazor select bindings and action callbacks have not been verified in a successfully hydrated local InteractiveServer render mode. The local headless host also failed to hydrate the existing Stack probe, so this remains a host limitation rather than a TileLayout-specific failure. The hosted Windows matrix is the acceptance source for the task-specific InteractiveServer and WASM routes.
-- Hosted exact-head GitHub Actions for the rebased head are pending; PR #643 must be rechecked after the force-with-lease push. Do not treat the earlier pre-rebase run as exact-head evidence.
-- Native Windows Contrast Themes, native OS accessibility APIs, spoken Narrator/NVDA/VoiceOver and physical keyboard tests have not been run.
-
-The task remains **In progress** while these acceptance gates are open. Design boards remain editable, AI-reviewed proposals, not independent human designer approval or pixel-diff certification.
+All seven Issue #481 acceptance criteria were verified. The delegated technical/design/accessibility review was recorded in [PR #643](https://github.com/vrassouli/Bluent/pull/643), which was squash-merged into `bluent-v3` as `839357aab37f0dc64b9881ff72cdf05b27aaca37`. This completes the individual v3 task; it does not mark the overall v3 program complete or authorize stable publication/release.
