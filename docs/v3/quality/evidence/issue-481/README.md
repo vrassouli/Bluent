@@ -64,6 +64,10 @@ A Chrome screenshot was captured from the CSS-injected published document during
 
 A dedicated wrapper was added at `/compatibility/tile-layouts-server` using the same `@rendermode InteractiveServer`, `CompatibilityLayout`, and `OnAfterRenderAsync` readiness-marker pattern as the existing Stack #455 probe. It prerenders the shared TileLayouts page and the full 18-child surface. The production-published script `/_framework/blazor.web.whefm3rrpu.js` and CSS assets returned HTTP 200 in the local SSR host. However, Chrome Headless did not establish a SignalR WebSocket or advance the `data-ready` marker beyond `false`. The same Chrome headless session also failed to advance the existing `/compatibility/stacks-server` readiness marker, so this is a limitation of the current local headless InteractiveServer test path, not evidence of a TileLayout-specific circuit failure. The new route is kept as a reusable QA target, but interactive select bindings and tile callbacks are **not** locally accepted on that basis.
 
+## Follow-up: SSR demo shell overflow
+
+The first hosted Chrome/Server TileLayout probe exposed a document-level `scrollWidth=357px` at a 320px viewport while the TileLayout root, playground frame and constrained root each had `scrollWidth === clientWidth`. The component grid itself was not the overflow source. Source inspection identified that the compatibility SSR host does not load Bootstrap CSS, so the demo's `.table-responsive` class on the public-contract table had no overflow containment in that host. The page-scoped demo stylesheet now supplies `min-inline-size:0`, `max-inline-size:100%` and `overflow-x:auto` for that wrapper. The browser evidence also records that wrapper's geometry and computed overflow mode. This is a demo-only correction; no TileLayout public API or core grid behavior changed.
+
 ## Remaining acceptance gates
 
 - Full normal-static-asset end-to-end browser parity of the route remains open because the local SSR static-asset endpoint did not serve the scoped bundle correctly during one local probe. CSS layout was separately measured using the exact published output as described above.
