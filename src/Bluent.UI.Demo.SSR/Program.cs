@@ -5,6 +5,8 @@ using Bluent.UI.Demo;
 using Bluent.UI.Demo.Interactive.Client.Pages;
 using Bluent.UI.Extensions;
 using Bluent.UI.Demo.SSR.Components;
+using Bluent.UI.Demo.Pages.Components;
+using Bluent.UI.Services.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,7 +15,9 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddBlazoredLocalStorage()
-    .AddBluentUI();
+    .AddBluentUI()
+    .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>()
+    .AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
 var app = builder.Build();
 

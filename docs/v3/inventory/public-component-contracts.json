@@ -2281,6 +2281,7 @@
         "AddToCollection(Object,Object):Void | generic=0",
         "CreateSetPropertyValueCommand(Object,!!0,System.Linq.Expressions.Expression\u00601\u003CSystem.Func\u00601\u003C!!0\u003E\u003E):Bluent.UI.Components.PropertyEditorComponent.SetPropertyCommand | generic=1",
         "CreateSetPropertyValueCommand(Object,Object,System.Reflection.PropertyInfo[]):Bluent.UI.Components.PropertyEditorComponent.SetPropertyCommand | generic=0",
+        "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
         "Do(Bluent.Core.ICommand):Void | generic=0",
         "GetAddToCollectionCommand(System.Collections.Generic.ICollection\u00601\u003C!!0\u003E,!!0):Bluent.UI.Components.PropertyEditorComponent.AddToCollectionCommand | generic=1",
         "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
@@ -2323,6 +2324,7 @@
       "IsAbstract": false,
       "Properties": {
         "Editor": "Bluent.UI.Components.PropertyEditor | get=True set=True | CascadingParameterAttribute",
+        "IsReadOnly": "Boolean | get=True set=True | ParameterAttribute",
         "Object": "Object | get=True set=True | ParameterAttribute",
         "Property": "System.Reflection.PropertyInfo | get=True set=True | ParameterAttribute",
         "ValueUpdated": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute"
@@ -2361,6 +2363,7 @@
       "IsAbstract": false,
       "Properties": {
         "Editor": "Bluent.UI.Components.PropertyEditor | get=True set=True | CascadingParameterAttribute",
+        "IsReadOnly": "Boolean | get=True set=True | ParameterAttribute",
         "Object": "Object | get=True set=True | ParameterAttribute",
         "Property": "System.Reflection.PropertyInfo | get=True set=True | ParameterAttribute",
         "ValueUpdated": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute"
@@ -2414,8 +2417,10 @@
       "BaseType": "Microsoft.AspNetCore.Components.ComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "Editor": "Bluent.UI.Components.PropertyEditor | get=True set=True | CascadingParameterAttribute",
         "LabelWidth": "Int32 | get=True set=True | ParameterAttribute",
         "Object": "Object | get=True set=True | ParameterAttribute",
+        "ParentReadOnly": "Boolean | get=True set=True | CascadingParameterAttribute",
         "Property": "System.Reflection.PropertyInfo | get=True set=True | ParameterAttribute",
         "ValueUpdated": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute"
       },
@@ -2436,6 +2441,8 @@
       "IsAbstract": false,
       "Properties": {
         "Editor": "Bluent.UI.Components.PropertyEditor | get=True set=True | CascadingParameterAttribute",
+        "InputId": "String | get=True set=True | ParameterAttribute",
+        "IsReadOnly": "Boolean | get=True set=True | ParameterAttribute",
         "LabelWidth": "Int32 | get=True set=True | ParameterAttribute",
         "Object": "Object | get=True set=True | ParameterAttribute",
         "Property": "System.Reflection.PropertyInfo | get=True set=True | ParameterAttribute",
@@ -2456,6 +2463,7 @@
       "IsAbstract": false,
       "Properties": {
         "Editor": "Bluent.UI.Components.PropertyEditor | get=True set=True | CascadingParameterAttribute",
+        "InputId": "String | get=True set=True | ParameterAttribute",
         "Object": "Object | get=True set=True | ParameterAttribute",
         "Property": "System.Reflection.PropertyInfo | get=True set=True | ParameterAttribute",
         "ValueUpdated": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute"

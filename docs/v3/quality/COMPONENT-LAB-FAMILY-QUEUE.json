@@ -1285,7 +1285,55 @@
       "completeDemoAcceptance": false,
       "componentDesignAccepted": false,
       "browserMatrixAccepted": false,
-      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests"
+      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests",
+      "taskEvidence": {
+        "issue": 483,
+        "family": "PropertyEditor",
+        "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+        "status": "implementation_complete_ready_for_exact_head_ci",
+        "pullRequest": 648,
+        "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/648",
+        "pullRequestDraft": false,
+        "baseBranch": "bluent-v3",
+        "taskBranch": "v3/issue-483-propertyeditor",
+        "localEvidence": {
+          "fullSolutionReleaseTests": "713/713",
+          "focusedPropertyEditorCollectionAndRenderTests": "27/27",
+          "compiledClrContractTests": "25/25",
+          "compiledClrInventory": "140 component types / 854 properties / 203 methods / 8 shared bases",
+          "aggregateApiLedgerTests": "8/8",
+          "componentLabAcceptanceBoundaryTests": "12/12",
+          "nugetBoundaryTests": "9/9",
+          "chromeWebAssembly": "34/34",
+          "chromeBrowser": "158.0.8127.108",
+          "browserRoute": "/components/property-editors",
+          "browserViewport": "1440x1000 desktop; 390x844 mobile",
+          "browserConsoleAndRuntimeErrors": 0,
+          "packagedComponentCss": "200228 bytes; HTTP 200; includes 24rem virtualizer viewport and 64px rows",
+          "demoBuilds": "WASM, SSR and Interactive Client Release builds succeeded; NU1900 feed metadata warning only on SSR/Interactive Client",
+          "documentationContract": "0 findings",
+          "skillContract": "0 errors",
+          "markdownLinkContract": "passed",
+          "ownedBrowserProcessesRemaining": 0
+        },
+        "designReview": {
+          "status": "ai_reviewed",
+          "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "051a1ecc-751a-80d6-8009-1726412a584a",
+          "boards": [
+            "051a1ecc-751a-80d6-8009-1726413f9dbb",
+            "051a1ecc-751a-80d6-8009-1726cb721c08",
+            "051a1ecc-751a-80d6-8009-1726cf62896d"
+          ],
+          "approvalEvidence": "Three editable anatomy, states and accessibility boards are AI-reviewed; this is not an independent human designer signature or pixel-diff certification."
+        },
+        "hostedCi": {
+          "status": "pending_exact_head_after_base_rebase",
+          "note": "Prior head CI passed, but branch was rebased onto the current bluent-v3 base and the demo/evidence were expanded. Exact-head hosted CI must pass on the final pushed SHA."
+        },
+        "includedInRepresentativePilotCount": false,
+        "countingNote": "This issue-specific evidence is deliberately outside the representative Lab families array. It does not add a 19th pilot or change the 18 representative pilots / 66 source families / 0 fully accepted family counters. The #421 maintainer decision accepted the shared Component Lab platform as an independent prerequisite; #421 remains In progress for the wider coverage ledger."
+      }
     },
     {
       "family": "MediaQuery",
