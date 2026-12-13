@@ -1,0 +1,170 @@
+@page "/components/tile-layouts"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>TileLayout</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 m-auto tile-layout-page">
+        <header class="mb-6">
+            <h1>TileLayout</h1>
+            <p class="text-neutral-foreground-2">A content-first CSS Grid primitive for responsive tile composition. Configure the minimum cell width and gap; child components keep their own data, semantics and interactions.</p>
+        </header>
+
+        <section class="mb-7" aria-labelledby="tile-layout-playground-title">
+            <h2 id="tile-layout-playground-title">Interactive playground</h2>
+            <p>Change the supported CSS length parameters and direction. The layout responds to its available inline size without a breakpoint API or JavaScript.</p>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label class="form-label" for="tile-min-width">Cell minimum width</label>
+                    <select id="tile-min-width" class="form-select" @bind="_cellMinWidth">
+                        <option value="200px">200px</option>
+                        <option value="240px">240px</option>
+                        <option value="300px">300px (default)</option>
+                        <option value="360px">360px</option>
+                        <option value="28rem">28rem</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label class="form-label" for="tile-gap">Cell gap</label>
+                    <select id="tile-gap" class="form-select" @bind="_cellGap">
+                        <option value="0">0</option>
+                        <option value="var(--spacingHorizontalS)">Small token</option>
+                        <option value="1rem">1rem (default)</option>
+                        <option value="var(--spacingHorizontalL)">Large token</option>
+                        <option value="24px">24px custom</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label class="form-label" for="tile-direction">Content direction</label>
+                    <select id="tile-direction" class="form-select" @bind="_direction">
+                        <option value="ltr">LTR</option>
+                        <option value="rtl">RTL</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label class="form-label" for="tile-count">Rendered children</label>
+                    <select id="tile-count" class="form-select" @bind="_tileCount">
+                        <option value="6">6</option>
+                        <option value="18">18</option>
+                        <option value="48">48 (large child set)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tile-layout-playground-frame" dir="@_direction">
+                <TileLayout CellMinWidth="@_cellMinWidth"
+                            CellGap="@_cellGap"
+                            Class="tile-layout-demo-grid"
+                            Style="inline-size: 100%;"
+                            data-testid="tile-layout-playground">
+                    @foreach (var number in Enumerable.Range(1, _tileCount))
+                    {
+                        <article class="tile-layout-demo-card" @key="number">
+                            <div class="tile-layout-demo-card__meta">
+                                <span class="tile-layout-demo-card__index">@number.ToString("D2")</span>
+                                <span class="tile-layout-demo-card__status">@(number % 3 == 0 ? "In review" : "Ready")</span>
+                            </div>
+                            <h3>Workspace @number</h3>
+                            <p>Responsive child content keeps its own semantics and can grow to fit longer descriptions.</p>
+                            <button type="button" class="tile-layout-demo-action" @onclick="() => SelectTile(number)">Open workspace @number</button>
+                        </article>
+                    }
+                </TileLayout>
+            </div>
+            <p class="small text-neutral-foreground-3 mt-2" aria-live="polite">@(_selectedTile is null ? "Use a tile action to test native keyboard and pointer behavior." : $"Selected workspace {_selectedTile}.")</p>
+        </section>
+
+        <section class="mb-7" aria-labelledby="tile-layout-narrow-title">
+            <h2 id="tile-layout-narrow-title">Narrow parent constraint</h2>
+            <p>The cell minimum remains 360px in this example. When the parent is narrower, the first track shrinks to the available inline size instead of forcing horizontal page overflow.</p>
+            <div class="tile-layout-narrow-frame" dir="@_direction">
+                <TileLayout CellMinWidth="360px" CellGap="16px" Class="tile-layout-demo-grid" data-testid="tile-layout-narrow">
+                    <article class="tile-layout-demo-card">
+                        <h3>Constrained tile</h3>
+                        <p>CellMinWidth 360px · parent max-width 320px.</p>
+                        <button type="button" class="tile-layout-demo-action">Native child button</button>
+                    </article>
+                    <article class="tile-layout-demo-card">
+                        <h3>Second tile</h3>
+                        <p>Wraps into the next row without changing content order.</p>
+                    </article>
+                </TileLayout>
+            </div>
+        </section>
+
+        <section class="mb-7" aria-labelledby="tile-layout-composition-title">
+            <h2 id="tile-layout-composition-title">Composed and nested content</h2>
+            <p>TileLayout is intentionally generic. Use child components and semantic HTML for each tile; a nested TileLayout can compose a smaller responsive region.</p>
+            <TileLayout CellMinWidth="280px" CellGap="var(--spacingHorizontalM)" Class="tile-layout-demo-grid" data-testid="tile-layout-nested">
+                <article class="tile-layout-demo-card">
+                    <h3>Mixed content</h3>
+                    <p>Headings, paragraphs, links and native controls belong to the child.</p>
+                    <a href="#tile-layout-playground-title">Return to playground</a>
+                </article>
+                <article class="tile-layout-demo-card">
+                    <h3>Nested group</h3>
+                    <TileLayout CellMinWidth="120px" CellGap="8px" Class="tile-layout-demo-nested-grid">
+                        <div class="tile-layout-demo-nested-cell">Summary</div>
+                        <div class="tile-layout-demo-nested-cell">Tasks</div>
+                        <div class="tile-layout-demo-nested-cell">Reports</div>
+                    </TileLayout>
+                </article>
+                <article class="tile-layout-demo-card">
+                    <h3>Keyboard order</h3>
+                    <p>Tab follows the authored child DOM order. TileLayout adds no arrow-key navigation or tab stop.</p>
+                    <button type="button" class="tile-layout-demo-action">First child action</button>
+                    <button type="button" class="tile-layout-demo-action">Second child action</button>
+                </article>
+            </TileLayout>
+        </section>
+
+        <section class="mb-7" aria-labelledby="tile-layout-states-title">
+            <h2 id="tile-layout-states-title">Consumer-owned content states</h2>
+            <p>Loading, empty and error states are ordinary child content. TileLayout does not synthesize status semantics or data-fetch lifecycle.</p>
+            <TileLayout CellMinWidth="220px" CellGap="var(--spacingHorizontalM)" Class="tile-layout-demo-grid">
+                <article class="tile-layout-demo-card">
+                    <h3>Loading</h3>
+                    <p role="status">Loading dashboard cards…</p>
+                    <div class="tile-layout-demo-skeleton" aria-hidden="true"></div>
+                </article>
+                <article class="tile-layout-demo-card">
+                    <h3>Empty</h3>
+                    <p>No recent activity is available for this workspace.</p>
+                </article>
+                <article class="tile-layout-demo-card">
+                    <h3>Error</h3>
+                    <p role="alert">The activity feed could not be loaded.</p>
+                </article>
+            </TileLayout>
+        </section>
+
+        <section class="mb-7" aria-labelledby="tile-layout-contract-title">
+            <h2 id="tile-layout-contract-title">Public contract</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">ChildContent</th><td>RenderFragment?</td><td>null</td><td>Caller-owned content to arrange.</td></tr>
+                        <tr><th scope="row">CellMinWidth</th><td>string</td><td>300px</td><td>Minimum preferred inline size for a tile track; valid CSS length.</td></tr>
+                        <tr><th scope="row">CellGap</th><td>string</td><td>1rem</td><td>CSS Grid gap between tiles and rows; valid CSS length or theme variable.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-neutral-foreground-3">The component inherits Id, Class, Style and unmatched HTML attributes from BluentUiComponentBase. It does not expose density, column count, breakpoints, per-item spans, selection, drag/reorder, virtualization or data-provider parameters.</p>
+        </section>
+    </div>
+</div>
+
+
+
+@code {
+    private string _cellMinWidth = "300px";
+    private string _cellGap = "1rem";
+    private string _direction = "ltr";
+    private int _tileCount = 18;
+    private int? _selectedTile;
+
+    private void SelectTile(int number) => _selectedTile = number;
+}
