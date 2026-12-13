@@ -27,18 +27,32 @@ public sealed class DateFieldCalendarRenderSemanticsTests
             [nameof(Calendar<DateTime?>.Class)] = "datefield-calendar"
         });
 
-        var selectedButton = Regex.Match(markup, @"<button\b[^>]*aria-pressed=""true""[^>]*>");
-        var dayButtons = Regex.Matches(markup, @"<button\b[^>]*aria-label=""[^""]+,\s*April\s+\d{1,2},\s+2026""[^>]*>");
+        var selectedCell = markup
+            .Split("<td role=\"gridcell\"", StringSplitOptions.RemoveEmptyEntries)
+            .Select(part => part.Split("</td>", 2)[0])
+            .First(part => part.Contains("aria-selected=\"true\"", StringComparison.Ordinal));
+        var selectedButton = selectedCell.Split("<button", 2)[1].Split('>')[0];
+        var otherDayButton = markup
+            .Split("<button", StringSplitOptions.RemoveEmptyEntries)
+            .Select(part => part.Split('>')[0])
+            .First(part => part.Contains("Friday, April 10, 2026", StringComparison.Ordinal));
+        var aprilDayButtonCount = markup
+            .Split("<button", StringSplitOptions.RemoveEmptyEntries)
+            .Count(part => part.Contains(", April ", StringComparison.Ordinal) &&
+                           part.Contains(", 2026", StringComparison.Ordinal));
 
         Assert.Multiple(() =>
         {
             Assert.That(markup, Does.Contain("dir=\"ltr\""));
             Assert.That(markup, Does.Contain("role=\"grid\""));
             Assert.That(markup, Does.Contain("aria-label=\"April 2026\""));
-            Assert.That(selectedButton.Success, Is.True);
-            Assert.That(selectedButton.Value, Does.Contain("tabindex=\"0\""));
-            Assert.That(GetButtonTagContaining(markup, "aria-label=\"Friday, April 10, 2026\""), Does.Contain("aria-pressed=\"false\""));
-            Assert.That(dayButtons.Count, Is.GreaterThanOrEqualTo(2));
+            Assert.That(markup, Does.Contain("abbr=\"Friday\""));
+            Assert.That(selectedButton, Does.Contain("tabindex=\"0\""));
+            Assert.That(selectedButton, Does.Contain("aria-label=\"Thursday, April 9, 2026\""));
+            Assert.That(selectedButton, Does.Not.Contain("aria-pressed="));
+            Assert.That(otherDayButton, Does.Not.Contain("aria-pressed="));
+            Assert.That(markup, Does.Not.Contain("aria-selected=\"false\""));
+            Assert.That(aprilDayButtonCount, Is.GreaterThanOrEqualTo(2));
             Assert.That(markup, Does.Contain(" disabled "));
             Assert.That(markup, Does.Not.Contain("aria-modal="));
         });
@@ -109,6 +123,24 @@ public sealed class DateFieldCalendarRenderSemanticsTests
             Assert.That(GetButtonTagContaining(markup, "aria-label=\"December\""), Does.Contain(" disabled "));
             Assert.That(markup, Does.Contain("tabindex=\"0\""));
         });
+    }
+
+    [Test]
+    public async Task CalendarYearChoicesHaveExplicitAccessibleNames()
+    {
+        var markup = await RenderCalendarAsync<DateTime?>(new Dictionary<string, object?>
+        {
+            [nameof(Calendar<DateTime?>.SelectedDate)] = new DateTime(2026, 4, 9),
+            [nameof(Calendar<DateTime?>.Culture)] = CultureInfo.GetCultureInfo("en-US"),
+            [nameof(Calendar<DateTime?>.Mode)] = CalendarMode.YearSelect
+        });
+
+        var selectedYearButton = markup
+            .Split("<button", StringSplitOptions.RemoveEmptyEntries)
+            .Select(part => part.Split('>')[0])
+            .First(part => part.Contains("aria-label=\"2026\"", StringComparison.Ordinal));
+
+        Assert.That(selectedYearButton, Does.Contain("aria-pressed=\"true\""));
     }
 
     [Test]

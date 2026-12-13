@@ -1,0 +1,92 @@
+# Calendar — Fluent 2 design and API contract (#478)
+
+> Implementation, delegated AI design review and live visual parity checks complete; design page remains DRAFT pending maintainer sign-off; unreleased. This is not an independent human designer signature or pixel-diff certification.
+
+## Design provenance and gate
+
+- Canonical owned Penpot file: **Bluent v3 Design System**, file ID `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
+- Verified Penpot document revision at review: **1208**.
+- Page: `89 · Calendar anatomy, states & accessibility · #478 · DRAFT`, page ID `051a1ecc-751a-80d6-8009-16ce7cfdf837`.
+- Page plugin data records issue `478`, the canonical file ID, and status `DRAFT — AI REVIEWED; canonical Bluent v3 file verified; no maintainer sign-off`.
+- Editable boards:
+  - Anatomy and primary composition: `051a1ecc-751a-80d6-8009-16ceef0a2853`.
+  - States, bounds, Light and Dark themes: `051a1ecc-751a-80d6-8009-16cf09d97bb2`.
+  - Keyboard, accessibility, RTL and responsive behavior: `051a1ecc-751a-80d6-8009-16cf240e6b7b`.
+- All three boards were exported and visually inspected from the canonical file. The states board was extended with a visible Dark theme specimen for Normal, Today, Selected and Unavailable; focus is explicitly separate from selection.
+- Delegated AI review compared the boards with component source and the live `/components/calendars` demo in Light/LTR desktop, Dark/LTR desktop, and Dark/Persian RTL at a 390px viewport. The selected day is visually distinct from Today; the calendar keeps its seven-column grid, Persian week order and localized date names. At narrow width, the demo shell navigation must be collapsed to expose the content area; the Calendar card and date grid then remain within the viewport.
+- The page and boards remain `DRAFT`; no maintainer sign-off, independent human designer approval, or screenshot pixel-diff certification is claimed.
+- The upstream Microsoft Fluent 2 Community file is read-only reference and was not edited.
+
+## Design intent
+
+Calendar is a compact, culture-aware date selection control, not an event scheduler. The visual direction is a restrained Fluent-style picker: clear month context, compact previous/next affordances, a seven-column date grid, quiet non-selected cells, clear selected/today distinction, and legible focus/disabled states. Month and year selection remain compact option grids. Keep date selection distinct from event or availability presentation.
+
+Use existing Bluent component tokens and shared Button/Popover primitives rather than adding a Calendar-only public density, size or theme-token API. The surrounding DateField/Popover composition owns popup placement and dismissal. Calendar owns view and date selection. Avoid adding an additional overlay, focus trap or competing close lifecycle.
+
+## Public source/API inventory
+
+Namespace: Bluent.UI.Components.
+
+| Type/member | Source-backed signature | Contract |
+|---|---|---|
+| Calendar<TValue> | public partial class Calendar<TValue> : IAsyncDisposable | Generic date-selection component. |
+| SelectedDate | TValue | Input value; supported value shapes are DateTime/DateTime?/DateOnly/DateOnly?. |
+| SelectedDateChanged | EventCallback<TValue> | Awaited after selection commits. |
+| MonthChanged | EventCallback<DateOnly> | Awaited on actual view-month changes and parent parameter month changes. The DateOnly identifies a date in the visible month and is not guaranteed to be day 1. |
+| Culture | CultureInfo | Defaults to CurrentUICulture; determines active calendar, visible names/order and direction. |
+| Mode | CalendarMode | DaySelect (default), MonthSelect or YearSelect. |
+| DateClass | Func<DateOnly, string>? | Optional class callback per date. |
+| Min, Max | DateTime? | Inclusive date bounds; time component is ignored. |
+| Cascading owner | Popover? | Optional existing popup owner, normally supplied by DateField. |
+| Shared base | BluentUiComponentBase | Common Id/Class/Style/AdditionalAttributes/Tooltip members are inherited. |
+| Lifecycle | Explicit IAsyncDisposable.DisposeAsync() | Existing internal interop cleanup; no new consumer method. |
+
+CalendarMode has exactly DaySelect, MonthSelect, YearSelect. #478 adds no new public parameter, enum value, method, callback, service, package or public asset. No loading/empty/error/provider/event collection or virtualization API is introduced.
+
+## Behavior and state contract
+
+- All view arithmetic uses Culture.DateTimeFormat.Calendar, not Gregorian month arithmetic hard-coded into the control. A calendar can expose 13 months in a leap year.
+- Min/Max are inclusive calendar-date boundaries. Min.Date > Max.Date throws ArgumentException. Month/year choices are enabled only when their period intersects at least one selectable date.
+- A selected adjacent-month date changes the view first; MonthChanged is awaited before selection is committed and SelectedDateChanged is invoked. For standalone Calendar, actual focus is restored only after the parent-controlled SelectedDateChanged callback completes, so interim parameter renders cannot consume the focus request.
+- Same-month view transitions are silent. Parent-driven SelectedDate changes that cross a month await one notification in OnParametersSetAsync.
+- MonthSelect/YearSelect preserve a current selectable date in the chosen period; otherwise they choose the first available date.
+- The public generic value shape is date-only. Time-of-day is not retained as a time selection model.
+- DateClass is invoked with DateOnly; its result is a consumer-owned CSS class hook, not an event or state callback.
+- DateField's three-column selection grid is a composition-specific variant. Standalone Calendar keeps four columns.
+- Popover owns outside dismissal, Escape/trigger focus restoration and popup placement. Calendar does not own those behaviors.
+
+## Fluent/accessibility review checklist
+
+| Concern | Contract / review decision |
+|---|---|
+| Day semantics | Native table/grid, row and columnheader semantics, gridcell selection state. |
+| Selection state | aria-selected=true on the selected gridcell only; no aria-selected=false; day buttons do not misuse aria-pressed. |
+| Today | Native date button is identified with aria-current=date. |
+| Names | Date buttons use full localized date names; weekday abbreviations expose full localized name; month/year options have explicit names. |
+| Keyboard | One roving Tab stop; Arrow/Home/End/Page navigation follows culture and RTL; Tab exits naturally. |
+| Focus | Popover owns popup lifecycle; DateField Calendar's focus-leave observer is disposed. |
+| Disabled/bounds | Native disabled state and non-selectable period semantics track inclusive bounds. |
+| Responsive | Compact component width; showcase wraps at narrow widths; verify 320/390 widths in the browser before claiming complete responsive parity. |
+| RTL | Logical CSS and Culture.TextInfo.IsRightToLeft affect date grid direction and horizontal movement. |
+| Themes | Existing Bluent Light/Dark roles; do not introduce a new global token. |
+| Forced colors | Uses system colors/forced-colors CSS; native OS High Contrast remains a separate test. |
+| Motion | Reduced-motion rules suppress non-essential transition movement. |
+| Localization | Culture-aware names and date/calendar arithmetic; demo includes English, Persian and Hebrew. |
+
+## Source parity and known limitations
+
+Implementation files are listed in the [canonical component reference](../components/calendar.md). A 2×2 local Chrome/Edge × WebAssembly/production InteractiveServer adjacent-month and keyboard-focus probe passes 54/54 assertions (13 per WebAssembly cell, 14 per Server cell including HTTP 101). The three canonical Penpot boards were also compared against live demo captures in Light/Dark, LTR/Persian RTL and desktop/390px viewports. This is delegated AI visual/behavioral review, not pixel-diff certification or maintainer sign-off.
+
+The design page is in the correct canonical owned Penpot file and remains DRAFT pending maintainer sign-off. Delegated AI design/source parity review is complete for the observed desktop and mobile samples. Therefore:
+- no human or maintainer design approval is claimed;
+- no pixel-diff certification is claimed;
+- no hosted exact-head CI, native OS contrast, or spoken AT approval is inferred;
+- visual acceptance is limited to the exported board and live demo comparisons documented above.
+
+## References
+
+- [Fluent 2 Date Picker / Calendar](https://fluent2.microsoft.design/components/web/react/core/datepicker/usage) — upstream behavioral/visual reference, not an API contract for Bluent.
+- [WAI-ARIA Authoring Practices: Grid Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) — interaction pattern reference; native screen-reader output must still be tested on supported platforms.
+- [Issue #478](https://github.com/vrassouli/Bluent/issues/478).
+- [Calendar v3 component reference](../components/calendar.md).
+- [Issue #478 evidence](../quality/evidence/issue-478/README.md).

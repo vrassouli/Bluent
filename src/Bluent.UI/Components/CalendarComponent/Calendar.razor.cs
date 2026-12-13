@@ -150,7 +150,7 @@ public partial class Calendar<TValue> : IAsyncDisposable
             ViewDate = _focusDate;
 
         if (selectedChanged || !_hasInitializedParameters)
-            _focusPending = AutoFocusSelectedDate;
+            _focusPending |= AutoFocusSelectedDate;
         _hasInitializedParameters = true;
 
         if (previousMonth != MonthStart)
@@ -172,8 +172,8 @@ public partial class Calendar<TValue> : IAsyncDisposable
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await base.OnAfterRenderAsync(firstRender);
-        if (firstRender && AutoFocusSelectedDate)
-            await AttachTabExitObserverAsync();
+        if (firstRender)
+            await InitializeCalendarInteropAsync();
         if (_focusPending && _focusModule is not null)
         {
             _focusPending = false;
@@ -181,10 +181,15 @@ public partial class Calendar<TValue> : IAsyncDisposable
         }
     }
 
-    private async Task AttachTabExitObserverAsync()
+    private async Task InitializeCalendarInteropAsync()
     {
+        // Standalone Calendar uses the module to move actual DOM focus with its roving-tabindex
+        // keyboard model. Only DateField's popup composition needs the Tab-exit observer.
         _focusModule = await JsRuntime.InvokeAsync<IJSObjectReference>(
             "import", "./_content/Bluent.UI/bluent.ui.calendar.js");
+
+        if (!AutoFocusSelectedDate)
+            return;
 
         _focusReference = DotNetObjectReference.Create(new CalendarTabExitCallback(() => Popover?.Close()));
         _focusListener = await _focusModule.InvokeAsync<IJSObjectReference>(
@@ -364,11 +369,23 @@ public partial class Calendar<TValue> : IAsyncDisposable
 
     private async Task OnSelectDate(DateTime? date)
     {
+        if (date is DateTime selectedDate &&
+            (ActiveCalendar.GetYear(selectedDate) != ActiveCalendar.GetYear(ViewDate) ||
+             ActiveCalendar.GetMonth(selectedDate) != ActiveCalendar.GetMonth(ViewDate)))
+        {
+            await ChangeViewDateAsync(selectedDate);
+        }
+
         if (!SetSelectedDate(date))
             return;
 
         _focusDate = date?.Date ?? _focusDate;
         await SelectedDateChanged.InvokeAsync(SelectedDate);
+        // Queue focus only after the parent has completed its controlled-value callback. A
+        // parent may re-render while that callback is pending; focusing before it completes
+        // would target an intermediate view/value and consume the focus request too early.
+        // DateField's Popover owns trigger restoration when its popup closes.
+        _focusPending = !AutoFocusSelectedDate;
         if (Popover is not null)
             await Popover.CloseAsync(restoreFocus: true);
     }

@@ -44,6 +44,17 @@ examples, implementation links and exact acceptance limits appear in
 | M16 - Popover child lifetime | Remove only destroyed child JS handles/observers/ARIA; sibling stays open | Fast unmount/remount and trigger reuse | Real sibling Escape/focus and resource cleanup |
 | M17 - Native acceptance | Forced-colors browser emulation and Chromium AX are measured, native Windows OS/AT not verified | Release evidence blocker, not breaking API | Windows Contrast Themes, UIA, Narrator/NVDA and accepted design |
 
+### Calendar implementation delta — Issue #478 (2026-12-13; unreleased)
+
+This adds evidence to the existing Calendar M13/M14 records above; it is not a new public API migration or a duplicate migration ID.
+
+- The Calendar<TValue> direct parameter surface and CalendarMode values remain unchanged. Supported date value shapes remain DateTime, DateTime?, DateOnly and DateOnly?.
+- Adjacent-month selection now awaits the month-view transition notification before committing SelectedDate and invoking SelectedDateChanged. This preserves the parent's async notification order while keeping the parent-owned value uncommitted until the preceding callback completes.
+- Day-grid selected semantics are expressed on the selected role=gridcell with aria-selected=true; non-selected gridcells omit the attribute. Date buttons no longer use aria-pressed; MonthSelect/YearSelect option buttons continue to expose aria-pressed. Weekday full names and year-choice accessible names are explicit.
+- The existing DateField-specific three-column month/year selector and its focus lifecycle are retained; standalone Calendar continues to use four columns. No Calendar provider, event collection, virtualization or global token is added.
+- Local browser evidence is recorded in [Issue #478 evidence](../quality/evidence/issue-478/README.md): Chrome/Edge × WebAssembly/production InteractiveServer, 54/54 assertions (13 per WebAssembly cell, 14 per Server cell). The new checks also verify post-callback selected-day focus, one enabled day Tab stop and ArrowLeft focus movement without selection change. Canonical Penpot source is verified (Bluent v3 Design System, revision 1208); delegated AI review compared its three DRAFT boards with the live demo in Light/Dark, LTR/Persian RTL and desktop/390px. The page awaits maintainer sign-off and has no pixel-diff certification; this row does not indicate human design approval or release.
+- 2.x source/docs/packages and stable branches remain unchanged. Work stays isolated to v3/issue-478-calendar, targeting bluent-v3.
+
 ## Non-breaking default proposal
 
 1. **No stable package change is approved by a Penpot design file.** Keep the existing `ButtonAppearance.Default` and `Danger`, all old enum values, parameter binding semantics, DOM behavior and source client layout until a later component issue proves a safe replacement.

@@ -129,3 +129,5 @@ Sprint 1 is tracked in [Issue #365](https://github.com/vrassouli/Bluent/issues/3
 - [Coding-agent instructions](../AGENTS.md)
 - [Bluent consumer skill](../.agents/skills/bluent/SKILL.md)
 - [Machine-readable documentation index](../llms.txt)
+
+- [Bluent v3 component work and unreleased references](v3/README.md) — version-aware status, source contracts and acceptance evidence.
