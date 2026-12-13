@@ -62,7 +62,7 @@
                 <tr role="row">
                     @foreach (var weekday in weekdays)
                     {
-                        <th role="columnheader" scope="col" class="cell" title="@Culture.DateTimeFormat.DayNames[(int)weekday]">
+                        <th role="columnheader" scope="col" class="cell" title="@Culture.DateTimeFormat.DayNames[(int)weekday]" abbr="@Culture.DateTimeFormat.DayNames[(int)weekday]">
                             <span>@Culture.DateTimeFormat.ShortestDayNames[(int)weekday]</span>
                         </th>
                     }
@@ -85,7 +85,7 @@
                                 var dayButtonId = GetDayButtonId(date);
 
                                 <td role="gridcell"
-                                    aria-selected="@(isSelected ? "true" : "false")"
+                                    aria-selected="@(isSelected ? "true" : null)"
                                     class="day-cell @(isFromPreviousMonth ? "prev" : string.Empty) @(isFromNextMonth ? "next" : string.Empty) @(isToday ? "today" : string.Empty) @(isSelected ? "selected" : string.Empty) @(isOutOfRange ? "disabled" : string.Empty) @customClass">
                                     <button
                                             id="@dayButtonId"
@@ -93,7 +93,7 @@
                                             disabled="@isOutOfRange"
                                             tabindex="@GetDayTabIndex(date)"
                                             aria-label="@date.ToString("D", Culture)"
-                                            aria-pressed="@(isSelected ? "true" : "false")"
+
                                             aria-current="@(isToday ? "date" : null)"
                                             @onclick="() => OnSelectDate(date)"
                                             @onkeydown="args => OnDateKeyDown(args, date)">
@@ -193,6 +193,7 @@
                                 disabled="@isDisabled"
                                 aria-pressed="@(isSelected ? "true" : "false")"
                                 tabindex="@(!isDisabled && isActive ? 0 : -1)"
+                                aria-label="@yearNumber"
                                 @onkeydown="args => OnYearGridKeyDown(args, yearDate)"
                                 @onclick="() => OnYearSelected(yearDate)">
                             @yearNumber

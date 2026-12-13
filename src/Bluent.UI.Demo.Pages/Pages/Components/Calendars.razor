@@ -1,44 +1,252 @@
-﻿@page "/components/calendars"
+@page "/components/calendars"
 @namespace Bluent.UI.Demo.Pages.Components
-@using Bluent.UI.Interops.Abstractions
-@using System.ComponentModel.DataAnnotations
+@using Bluent.UI.Components
 @using System.Globalization
 
-<div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
-        <h1>Calendar</h1>
+<div class="calendar-showcase">
+    <header class="calendar-showcase__header">
+        <div>
+            <p class="calendar-showcase__eyebrow">INPUTS & SELECTION</p>
+            <h1>Calendar</h1>
+            <p class="calendar-showcase__intro">
+                Choose a day, month or year with culture-aware navigation, constrained ranges and typed date values.
+            </p>
+        </div>
+        <div class="calendar-showcase__culture">
+            <label for="calendar-culture">Calendar culture</label>
+            <select id="calendar-culture" @bind="_cultureName">
+                <option value="en-US">English · Gregorian</option>
+                <option value="fa-IR">فارسی · Persian</option>
+                <option value="he-IL">Hebrew · Hebrew calendar</option>
+            </select>
+            <span>Culture controls month names, weekday order, calendar arithmetic and direction.</span>
+        </div>
+    </header>
 
-        <h3>Default</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Calendar @bind-SelectedDate="_nullableDateTime" />
-        </section>
-
-        <h3>Culture</h3>
-        <section class="p-7 rounded-5 shadow-3">
+    <section class="calendar-showcase__panel calendar-showcase__primary">
+        <div class="calendar-showcase__panel-heading">
             <div>
-                <Label ForExpression="()=>_culture" Class="d-block" />
-                <TextField @bind-Value="_culture">
-                    <StartAddon>
-                        <i class="icon-ic_fluent_local_language_20_regular"></i>
-                    </StartAddon>
-                </TextField>
+                <h2>Day selection</h2>
+                <p>Two-way selection, parent-driven updates and awaited month notifications.</p>
             </div>
-            <Calendar @bind-SelectedDate="_nullableDateTime" Culture="Culture" />
+            <span class="calendar-showcase__tag">DateTime?</span>
+        </div>
+
+        <div class="calendar-showcase__primary-layout">
+            <div class="calendar-showcase__calendar">
+                <Calendar TValue="DateTime?"
+                          Id="calendar-demo-primary"
+                          SelectedDate="@_selectedDate"
+                          SelectedDateChanged="OnSelectedDateChanged"
+                          MonthChanged="OnMonthChanged"
+                          Culture="@ActiveCulture" />
+            </div>
+            <div class="calendar-showcase__details">
+                <h3>Selected value</h3>
+                <output class="calendar-showcase__value" aria-live="polite">@FormatDate(_selectedDate)</output>
+                <div class="calendar-showcase__actions">
+                    <button type="button" class="calendar-showcase__button" @onclick="SelectToday">Today</button>
+                    <button type="button" class="calendar-showcase__button" @onclick="ClearSelectedDate">Clear value</button>
+                    <button type="button" class="calendar-showcase__button" @onclick="SelectNextMonth">Set next month</button>
+                </div>
+                <dl class="calendar-showcase__event-log">
+                    <div>
+                        <dt>SelectedDateChanged</dt>
+                        <dd>@_selectionStatus</dd>
+                    </div>
+                    <div>
+                        <dt>MonthChanged</dt>
+                        <dd>@_monthStatus</dd>
+                    </div>
+                    <div>
+                        <dt>Notifications</dt>
+                        <dd>@_monthChangedCount</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <div class="calendar-showcase__grid">
+        <section class="calendar-showcase__panel">
+            <div class="calendar-showcase__panel-heading">
+                <div>
+                    <h2>Month selection</h2>
+                    <p>Commit a date within the selected month.</p>
+                </div>
+                <span class="calendar-showcase__tag">CalendarMode.MonthSelect</span>
+            </div>
+            <Calendar TValue="DateTime?"
+                      Id="calendar-demo-month"
+                      Mode="CalendarMode.MonthSelect"
+                      SelectedDate="@_monthDate"
+                      SelectedDateChanged="OnMonthSelectionChanged"
+                      Culture="@ActiveCulture" />
+            <p class="calendar-showcase__result">Selected: @FormatDate(_monthDate)</p>
         </section>
 
-        <h3>Min/Max</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Calendar @bind-SelectedDate="_nullableDateTime" Min="DateTime.Today.AddDays(-6)" Max="DateTime.Today.AddDays(6)" />
+        <section class="calendar-showcase__panel">
+            <div class="calendar-showcase__panel-heading">
+                <div>
+                    <h2>Year selection</h2>
+                    <p>Navigate bounded twelve-year ranges.</p>
+                </div>
+                <span class="calendar-showcase__tag">CalendarMode.YearSelect</span>
+            </div>
+            <Calendar TValue="DateTime?"
+                      Id="calendar-demo-year"
+                      Mode="CalendarMode.YearSelect"
+                      SelectedDate="@_yearDate"
+                      SelectedDateChanged="OnYearSelectionChanged"
+                      Culture="@ActiveCulture" />
+            <p class="calendar-showcase__result">Selected: @FormatDate(_yearDate)</p>
         </section>
 
+        <section class="calendar-showcase__panel">
+            <div class="calendar-showcase__panel-heading">
+                <div>
+                    <h2>Inclusive Min / Max</h2>
+                    <p>Out-of-range dates and periods are unavailable.</p>
+                </div>
+                <span class="calendar-showcase__tag">DateTime?</span>
+            </div>
+            <Calendar TValue="DateTime?"
+                      Id="calendar-demo-bounded"
+                      SelectedDate="@_boundedDate"
+                      SelectedDateChanged="OnBoundedDateChanged"
+                      Culture="@ActiveCulture"
+                      Min="@RangeMinimum"
+                      Max="@RangeMaximum"
+                      DateClass="GetDateClass" />
+            <p class="calendar-showcase__result">Allowed: @FormatDate(RangeMinimum) — @FormatDate(RangeMaximum)</p>
+            <p class="calendar-showcase__hint">Fridays receive a custom class through DateClass.</p>
+        </section>
+
+        <section class="calendar-showcase__panel">
+            <div class="calendar-showcase__panel-heading">
+                <div>
+                    <h2>DateOnly binding</h2>
+                    <p>Use date-only values without a time component.</p>
+                </div>
+                <span class="calendar-showcase__tag">DateOnly?</span>
+            </div>
+            <Calendar TValue="DateOnly?"
+                      Id="calendar-demo-dateonly"
+                      SelectedDate="@_dateOnly"
+                      SelectedDateChanged="OnDateOnlyChanged"
+                      Culture="@ActiveCulture" />
+            <p class="calendar-showcase__result">Selected: @FormatDateOnly(_dateOnly)</p>
+            <button type="button" class="calendar-showcase__button" @onclick="ClearDateOnly">Clear DateOnly value</button>
+        </section>
     </div>
+
+    <section class="calendar-showcase__note">
+        <h2>Culture and rendering model</h2>
+        <p>
+            Calendar uses the active <code>Culture.Calendar</code> for month lengths, first-weekday offsets,
+            month counts and date arithmetic. Some calendar years contain thirteen months. The grid renders
+            only the visible calendar weeks (normally five or six); it has no remote event provider, appointment
+            collection or virtualized data source.
+        </p>
+        <p>
+            The Calendar owns date navigation and selection. When hosted by DateField, DateField owns the input,
+            trigger, non-modal Popover, dismissal and trigger-focus restoration.
+        </p>
+    </section>
 </div>
 
 @code {
-    private DateTime? _nullableDateTime;
+    private string _cultureName = "en-US";
+    // Keep the initial selection distinct from Today so both semantic states are visible in the showcase.
+    private DateTime? _selectedDate = DateTime.Today.AddDays(2);
+    private DateTime? _monthDate = DateTime.Today;
+    private DateTime? _yearDate = DateTime.Today;
+    private DateTime? _boundedDate = DateTime.Today;
+    private DateOnly? _dateOnly = DateOnly.FromDateTime(DateTime.Today);
 
-    [Display(Name = "Culture")]
-    private string? _culture = "fa-IR";
+    private int _monthChangedCount;
+    private string _selectionStatus = "Waiting for a selection.";
+    private string _monthStatus = "No month change reported yet.";
 
-    private CultureInfo Culture => new CultureInfo(string.IsNullOrEmpty(_culture) ? "en-US" : _culture);
+    private CultureInfo ActiveCulture => _cultureName switch
+    {
+        "fa-IR" => CreatePersianCulture(),
+        "he-IL" => CreateHebrewCulture(),
+        _ => CultureInfo.GetCultureInfo("en-US")
+    };
+
+    private DateTime RangeMinimum => DateTime.Today.AddDays(-7);
+    private DateTime RangeMaximum => DateTime.Today.AddDays(14);
+
+    private static CultureInfo CreatePersianCulture()
+    {
+        var culture = (CultureInfo)CultureInfo.GetCultureInfo("fa-IR").Clone();
+        if (culture.OptionalCalendars.Any(calendar => calendar is PersianCalendar))
+            culture.DateTimeFormat.Calendar = new PersianCalendar();
+        return culture;
+    }
+
+    private static CultureInfo CreateHebrewCulture()
+    {
+        var culture = (CultureInfo)CultureInfo.GetCultureInfo("he-IL").Clone();
+        if (culture.OptionalCalendars.Any(calendar => calendar is HebrewCalendar))
+            culture.DateTimeFormat.Calendar = new HebrewCalendar();
+        return culture;
+    }
+
+    private string FormatDate(DateTime? value) =>
+        value is DateTime date ? date.ToString("D", ActiveCulture) : "No date selected";
+
+    private string FormatDate(DateTime value) => value.ToString("D", ActiveCulture);
+
+    private string FormatDateOnly(DateOnly? value) =>
+        value is DateOnly date ? date.ToDateTime(TimeOnly.MinValue).ToString("D", ActiveCulture) : "No date selected";
+
+    private Task OnSelectedDateChanged(DateTime? value)
+    {
+        _selectedDate = value;
+        _selectionStatus = value is DateTime date
+            ? $"Committed {date.ToString("d", ActiveCulture)}."
+            : "Selection cleared.";
+        return Task.CompletedTask;
+    }
+
+    private Task OnMonthChanged(DateOnly value)
+    {
+        _monthChangedCount++;
+        _monthStatus = value.ToDateTime(TimeOnly.MinValue).ToString("Y", ActiveCulture);
+        return Task.CompletedTask;
+    }
+
+    private Task OnMonthSelectionChanged(DateTime? value)
+    {
+        _monthDate = value;
+        return Task.CompletedTask;
+    }
+
+    private Task OnYearSelectionChanged(DateTime? value)
+    {
+        _yearDate = value;
+        return Task.CompletedTask;
+    }
+
+    private Task OnBoundedDateChanged(DateTime? value)
+    {
+        _boundedDate = value;
+        return Task.CompletedTask;
+    }
+
+    private Task OnDateOnlyChanged(DateOnly? value)
+    {
+        _dateOnly = value;
+        return Task.CompletedTask;
+    }
+
+    private string? GetDateClass(DateOnly date) =>
+        date.DayOfWeek == DayOfWeek.Friday ? "calendar-demo-friday" : null;
+
+    private void SelectToday() => _selectedDate = DateTime.Today;
+    private void ClearSelectedDate() => _selectedDate = null;
+    private void SelectNextMonth() => _selectedDate = DateTime.Today.AddMonths(1);
+    private void ClearDateOnly() => _dateOnly = null;
 }

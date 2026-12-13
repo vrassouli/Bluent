@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-\n### Wizard (#479) — guided multi-step workflows
+### Wizard (#479) — guided multi-step workflows
 
 - Preserve the existing Wizard/WizardStep direct public parameters. Improve progress to semantic ordered-list markup with a single current-step marker, native optional title buttons and stable named/focusable panels.
 - Await parent-owned CurrentStepChanged and Next/Previous callbacks before committing navigation; reconcile dynamic step insertion/removal and active-panel focus. Correct initialization when CurrentStep is non-zero before nested steps register.
@@ -12,6 +12,13 @@
 - Document the v3 Orientation visual migration and DeferredLoading child-subtree lifetime. No validator, completion-state, persistence, provider, routing or keyboard API is added; existing 2.x docs and packages remain untouched.
 - Focused `WizardRenderSemanticsTests`: 15/15; full Release solution: 647/647 tests and 0 warnings / 0 errors. Production Chrome InteractiveServer and InteractiveWebAssembly local browser probes: 30/30 assertions each, with full AX trees and desktop/mobile screenshots. Edge, native Windows contrast, spoken AT and hosted exact-head CI remain separate acceptance gates.
 
+### Calendar (#478) — date grid semantics and awaited adjacent-month selection
+
+- Preserve the existing Calendar<TValue> direct parameter and CalendarMode surfaces. Add no provider, event collection, virtualization, loading/error or density API.
+- Await MonthChanged after switching the visible month and before committing a date selected from an adjacent-month cell; same-month updates remain silent. Restore standalone grid focus only after the parent-controlled SelectedDateChanged callback completes.
+- Place selected state on the date gridcell, keep native day buttons free of aria-pressed, and expose full weekday and year-choice names.
+- Expand the calendar showcase, source-backed v3 reference, design/API contract, migration note, task Skill and retained local evidence. Chrome/Edge × WebAssembly/production InteractiveServer adjacent-month and keyboard-focus tests pass 54/54 locally (13 per WebAssembly cell, 14 per Server cell including SignalR HTTP 101).
+- The canonical Penpot file is verified as Bluent v3 Design System (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`, revision 1208), with three editable DRAFT boards. Delegated AI parity review compared the boards with the live demo in Light/Dark, LTR/Persian RTL and desktop/390px. The page remains DRAFT pending maintainer sign-off; exact-head hosted CI, native OS contrast and spoken AT remain separate gates. This is unreleased task-branch work; stable 2.x files/packages remain unchanged.
 
 ### DataPager (#476) — bounded navigation, callback ownership and URL semantics
 

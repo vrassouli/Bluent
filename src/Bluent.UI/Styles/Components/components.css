@@ -1393,221 +1393,243 @@
   border: 0;
 }
 .bui-calendar {
-  width: 196px;
-  padding: 12px;
+  display: block;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: 100%;
   margin: 0;
-  overflow: hidden;
-  box-sizing: content-box;
+  padding: 16px;
+  overflow: visible;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusXLarge);
 }
 .bui-calendar > .header {
-  line-height: 44px;
-  height: 28px;
-  display: inline-flex;
+  display: flex;
+  align-items: center;
   width: 100%;
+  height: 44px;
+  min-height: 44px;
+  gap: 4px;
 }
 .bui-calendar > .header > .title {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  padding-inline: 10px 4px;
-  padding-bottom: 0px;
-  padding-top: 0px;
-  line-height: 28px;
-  display: inline-block;
-  border-radius: 2px;
-  font-family: inherit;
+  display: block;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 12px;
   overflow: hidden;
-  font-weight: var(--fontWeightSemibold);
-  font-size: var(--fontSizeBase300);
-  text-align: start;
   color: var(--colorNeutralForeground1);
-  background-color: var(--colorTransparentBackground);
-  flex-grow: 1;
+  background: var(--colorTransparentBackground);
+  border: 1px solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  font-family: inherit;
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: 42px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
-  border-style: none;
-  animation-fill-mode: both;
-  animation-name: fade-in;
-  animation-duration: var(--durationFast);
-  animation-timing-function: var(--curveEasyEase);
 }
 .bui-calendar > .header > .title:hover {
-  outline-color: var(--colorTransparentStroke);
-  outline-style: solid;
-  outline-width: 1px;
-  color: var(--colorBrandForegroundOnLightHover);
-  background-color: var(--colorBrandBackgroundInvertedHover);
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorBrandBackground2Hover);
+  border-color: var(--colorNeutralStroke1);
 }
-.bui-calendar > .header > .title:hover:active {
-  color: var(--colorBrandForegroundOnLightPressed);
-  background-color: var(--colorBrandBackgroundInvertedPressed);
-  outline-color: var(--colorTransparentStroke);
+.bui-calendar > .header > .title:active {
+  background-color: var(--colorBrandBackground2Pressed);
 }
 .bui-calendar > .header > .nav {
-  align-self: flex-end;
   display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
 }
 .bui-calendar > .header > .nav > button {
-  width: 28px;
-  height: 28px;
-  line-height: 28px;
-  border-radius: 2px;
-  text-align: center;
-  color: var(--colorNeutralForeground3);
-  display: block;
-  padding: 0px;
-  font-size: var(--fontSizeBase200);
-  background-color: var(--colorTransparentBackground);
-  border-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  color: var(--colorNeutralForeground2);
+  background-color: var(--colorNeutralBackground1);
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
   cursor: pointer;
 }
-.bui-calendar > .header > .nav > button:hover {
-  outline-color: var(--colorTransparentStroke);
-  outline-style: solid;
-  outline-width: 1px;
-  color: var(--colorBrandForegroundOnLightHover);
-  background-color: var(--colorBrandBackgroundInvertedHover);
+.bui-calendar > .header > .nav > button:hover:not(:disabled) {
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorBrandBackground2Hover);
 }
-.bui-calendar > .header > .nav > button:hover:active {
-  color: var(--colorBrandForegroundOnLightPressed);
-  background-color: var(--colorBrandBackgroundInvertedPressed);
-  outline-color: var(--colorTransparentStroke);
+.bui-calendar > .header > .nav > button:active:not(:disabled) {
+  background-color: var(--colorBrandBackground2Pressed);
+}
+.bui-calendar > .header > .nav > button:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  cursor: not-allowed;
+}
+.bui-calendar > .header > .nav > button > svg {
+  width: 16px;
+  height: 16px;
+}
+.bui-calendar > .header > .nav > button:first-child > svg,
+.bui-calendar > .header > .nav > button:last-child > svg {
+  transform: rotate(-90deg);
 }
 .bui-calendar.day-select {
   font-family: var(--fontFamilyBase);
 }
 .bui-calendar.day-select > table {
+  width: 100%;
+  margin-top: 8px;
+  padding: 0;
   table-layout: fixed;
-  margin-top: 4px;
-  border-spacing: 0px;
+  border-spacing: 0;
   border-collapse: collapse;
-  width: 196px;
-  padding-bottom: 10px;
   text-align: center;
   position: relative;
   font-size: inherit;
-  animation-fill-mode: both;
-  animation-duration: var(--durationFast);
-  animation-timing-function: var(--curveEasyEase);
 }
 .bui-calendar.day-select > table th {
-  user-select: none;
-  width: 28px;
-  height: 28px;
-  line-height: 28px;
-  animation-fill-mode: both;
-  margin: 0;
+  height: 36px;
   padding: 0;
-  cursor: pointer;
+  color: var(--colorNeutralForeground2);
   font-size: var(--fontSizeBase200);
-  font-weight: var(--fontWeightRegular);
-  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+  line-height: 36px;
+  text-align: center;
+  user-select: none;
 }
 .bui-calendar.day-select > table td.day-cell {
-  border-radius: 2px;
-  width: 28px;
-  height: 28px;
-  line-height: 28px;
+  width: auto;
+  height: 40px;
   margin: 0;
-  padding: 0;
-  cursor: pointer;
+  padding: 2px 0;
+  color: var(--colorNeutralForeground1);
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightRegular);
-  color: var(--colorNeutralForeground1);
+  line-height: normal;
+  text-align: center;
+  cursor: pointer;
 }
 .bui-calendar.day-select > table td.day-cell > button {
-  line-height: 24px;
-  font-weight: inherit;
-  border-radius: 2px;
-  padding: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
   color: inherit;
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-  font-size: var(--fontSizeBase200);
   background-color: var(--colorTransparentBackground);
-  border-style: none;
+  border: 1px solid transparent;
+  border-radius: var(--borderRadiusCircular);
+  font-family: inherit;
+  font-size: var(--fontSizeBase200);
+  font-weight: inherit;
+  line-height: 1;
+  cursor: pointer;
 }
-.bui-calendar.day-select > table td.day-cell.prev {
-  color: var(--colorNeutralForeground4);
+.bui-calendar.day-select > table td.day-cell.prev, .bui-calendar.day-select > table td.day-cell.next {
+  color: var(--colorNeutralForeground3);
 }
-.bui-calendar.day-select > table td.day-cell.next {
-  color: var(--colorNeutralForeground4);
-}
-.bui-calendar.day-select > table td.day-cell.selected {
-  color: var(--colorNeutralForeground1Static);
-  background-color: var(--colorBrandBackgroundInvertedSelected);
-}
-.bui-calendar.day-select > table td.day-cell.today > button {
-  border-radius: 100%;
+.bui-calendar.day-select > table td.day-cell.today:not(.selected) > button {
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border-color: var(--colorBrandForeground1);
   font-weight: var(--fontWeightSemibold);
+}
+.bui-calendar.day-select > table td.day-cell.selected > button {
   color: var(--colorNeutralForegroundOnBrand);
   background-color: var(--colorBrandBackground);
+  border-color: var(--colorBrandBackground);
+  font-weight: var(--fontWeightSemibold);
 }
 .bui-calendar.day-select > table td.day-cell.disabled {
   color: var(--colorNeutralForegroundDisabled);
-  pointer-events: none;
-  background-color: var(--colorTransparentBackground);
-  cursor: pointer;
+  cursor: not-allowed;
 }
-.bui-calendar.day-select > table td.day-cell:hover {
-  outline-color: var(--colorTransparentStroke);
-  outline-style: solid;
-  outline-width: 1px;
-  color: var(--colorBrandForegroundOnLightHover);
-  background-color: var(--colorBrandBackgroundInvertedHover);
+.bui-calendar.day-select > table td.day-cell.disabled > button {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
 }
-.bui-calendar.day-select > table td.day-cell:hover:active {
-  color: var(--colorBrandForegroundOnLightPressed);
-  background-color: var(--colorBrandBackgroundInvertedPressed);
-  outline-color: var(--colorTransparentStroke);
+.bui-calendar.day-select > table td.day-cell:hover:not(.disabled) > button {
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorBrandBackground2Hover);
+}
+.bui-calendar.day-select > table td.day-cell.selected:hover > button {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackgroundHover);
+  border-color: var(--colorBrandBackgroundHover);
 }
 .bui-calendar.month-select > div.grid, .bui-calendar.year-select > div.grid {
-  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.bui-calendar.month-select > div.grid > .row, .bui-calendar.year-select > div.grid > .row {
+  display: contents;
+  margin: 0;
+}
+.bui-calendar.month-select > div.grid > .row > button, .bui-calendar.year-select > div.grid > .row > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding-inline: 4px;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorTransparentBackground);
+  border: 1px solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  font-family: inherit;
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: 38px;
+  cursor: pointer;
+}
+.bui-calendar.month-select > div.grid > .row > button:hover:not(:disabled), .bui-calendar.year-select > div.grid > .row > button:hover:not(:disabled) {
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorBrandBackground2Hover);
+  border-color: var(--colorNeutralStroke1);
+}
+.bui-calendar.month-select > div.grid > .row > button:active:not(:disabled), .bui-calendar.year-select > div.grid > .row > button:active:not(:disabled) {
+  background-color: var(--colorBrandBackground2Pressed);
+}
+.bui-calendar.month-select > div.grid > .row > button[aria-pressed=true], .bui-calendar.year-select > div.grid > .row > button[aria-pressed=true] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  border-color: var(--colorBrandBackground);
+  font-weight: var(--fontWeightSemibold);
+}
+.bui-calendar.month-select > div.grid > .row > button:disabled, .bui-calendar.year-select > div.grid > .row > button:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorTransparentBackground);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.bui-calendar.transition-up.day-select > table, .bui-calendar.transition-up.month-select > div.grid, .bui-calendar.transition-up.year-select > div.grid {
+  animation-name: fade-in, slide-up;
+}
+.bui-calendar.transition-down.day-select > table, .bui-calendar.transition-down.month-select > div.grid, .bui-calendar.transition-down.year-select > div.grid {
+  animation-name: fade-in, slide-down;
+}
+.bui-calendar.day-select > table, .bui-calendar.month-select > div.grid, .bui-calendar.year-select > div.grid {
   animation-fill-mode: both;
   animation-duration: var(--durationFast);
   animation-timing-function: var(--curveEasyEase);
-}
-.bui-calendar.month-select > div.grid > .row:not(:last-child), .bui-calendar.year-select > div.grid > .row:not(:last-child) {
-  margin-bottom: 16px;
-}
-.bui-calendar.month-select > div.grid > .row > button, .bui-calendar.year-select > div.grid > .row > button {
-  width: 40px;
-  height: 40px;
-  min-height: 40px;
-  min-width: 40px;
-  line-height: 40px;
-  border-radius: 2px;
-  font-family: inherit;
-  color: var(--colorNeutralForeground3);
-  padding: 0px;
-  font-size: var(--fontSizeBase200);
-  background-color: var(--colorTransparentBackground);
-  border-style: none;
-  cursor: pointer;
-}
-.bui-calendar.month-select > div.grid > .row > button:not(:last-child), .bui-calendar.year-select > div.grid > .row > button:not(:last-child) {
-  margin-inline-end: 12px;
-}
-.bui-calendar.month-select > div.grid > .row > button:hover, .bui-calendar.year-select > div.grid > .row > button:hover {
-  color: var(--colorNeutralForeground1Static);
-  outline-color: var(--colorTransparentStroke);
-  outline-style: solid;
-  outline-width: 1px;
-  background-color: var(--colorBrandBackgroundInvertedHover);
-}
-.bui-calendar.month-select > div.grid > .row > button:hover:active, .bui-calendar.year-select > div.grid > .row > button:hover:active {
-  background-color: var(--colorBrandBackgroundInvertedPressed);
-}
-.bui-calendar.transition-up.day-select > table {
-  animation-name: fade-in, slide-up;
-}
-.bui-calendar.transition-up.month-select > div.grid, .bui-calendar.transition-up.year-select > div.grid {
-  animation-name: fade-in, slide-up;
-}
-.bui-calendar.transition-down.day-select > table {
-  animation-name: fade-in, slide-down;
-}
-.bui-calendar.transition-down.month-select > div.grid, .bui-calendar.transition-down.year-select > div.grid {
-  animation-name: fade-in, slide-down;
 }
 
 .bui-calendar button:focus-visible {
@@ -1625,10 +1647,29 @@
   outline: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .bui-calendar,
+  .bui-calendar * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 @media (forced-colors: active) {
   .bui-calendar button:focus-visible {
     outline-color: Highlight;
     box-shadow: none;
+  }
+  .bui-calendar .day-cell.today:not(.selected) > button {
+    border-color: LinkText;
+  }
+  .bui-calendar .day-cell.selected > button,
+  .bui-calendar .month-select button[aria-pressed=true],
+  .bui-calendar .year-select button[aria-pressed=true] {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
   }
 }
 .bui-button.datefield-calendar-trigger {

@@ -1,4 +1,3 @@
-
 .bui-calendar {
     > .sr-only {
         position: absolute;
@@ -13,88 +12,104 @@
         border: 0;
     }
 
-    width: 196px;
-    padding: 12px;
+    display: block;
+    box-sizing: border-box;
+    width: 320px;
+    max-width: 100%;
     margin: 0;
-    overflow: hidden;
-    box-sizing: content-box;
+    padding: 16px;
+    overflow: visible;
+    color: var(--colorNeutralForeground1);
+    background-color: var(--colorNeutralBackground1);
+    border-radius: var(--borderRadiusXLarge);
 
     > .header {
-        line-height: 44px;
-        height: 28px;
-        display: inline-flex;
+        display: flex;
+        align-items: center;
         width: 100%;
+        height: 44px;
+        min-height: 44px;
+        gap: 4px;
 
         > .title {
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            padding-inline: 10px 4px;
-            padding-bottom: 0px;
-            padding-top: 0px;
-            line-height: 28px;
-            display: inline-block;
-            border-radius: 2px;
-            font-family: inherit;
+            display: block;
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 44px;
+            padding-inline: 12px;
             overflow: hidden;
-            font-weight: var(--fontWeightSemibold);
-            font-size: var(--fontSizeBase300);
-            text-align: start;
             color: var(--colorNeutralForeground1);
-            background-color: var(--colorTransparentBackground);
-            flex-grow: 1;
+            background: var(--colorTransparentBackground);
+            border: 1px solid transparent;
+            border-radius: var(--borderRadiusMedium);
+            font-family: inherit;
+            font-size: var(--fontSizeBase400);
+            font-weight: var(--fontWeightSemibold);
+            line-height: 42px;
+            text-align: start;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             cursor: pointer;
-            border-style: none;
-            animation-fill-mode: both;
-            animation-name: fade-in;
-            animation-duration: var(--durationFast);
-            animation-timing-function: var(--curveEasyEase);
 
             &:hover {
-                outline-color: var(--colorTransparentStroke);
-                outline-style: solid;
-                outline-width: 1px;
-                color: var(--colorBrandForegroundOnLightHover);
-                background-color: var(--colorBrandBackgroundInvertedHover);
+                color: var(--colorBrandForeground1);
+                background-color: var(--colorBrandBackground2Hover);
+                border-color: var(--colorNeutralStroke1);
+            }
 
-                &:active {
-                    color: var(--colorBrandForegroundOnLightPressed);
-                    background-color: var(--colorBrandBackgroundInvertedPressed);
-                    outline-color: var(--colorTransparentStroke);
-                }
+            &:active {
+                background-color: var(--colorBrandBackground2Pressed);
             }
         }
 
         > .nav {
-            align-self: flex-end;
             display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 4px;
 
             > button {
-                width: 28px;
-                height: 28px;
-                line-height: 28px;
-                border-radius: 2px;
-                text-align: center;
-                color: var(--colorNeutralForeground3);
-                display: block;
-                padding: 0px;
-                font-size: var(--fontSizeBase200);
-                background-color: var(--colorTransparentBackground);
-                border-style: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                width: 36px;
+                min-width: 36px;
+                height: 36px;
+                min-height: 36px;
+                padding: 0;
+                color: var(--colorNeutralForeground2);
+                background-color: var(--colorNeutralBackground1);
+                border: 1px solid var(--colorNeutralStroke1);
+                border-radius: var(--borderRadiusMedium);
                 cursor: pointer;
 
-                &:hover {
-                    outline-color: var(--colorTransparentStroke);
-                    outline-style: solid;
-                    outline-width: 1px;
-                    color: var(--colorBrandForegroundOnLightHover);
-                    background-color: var(--colorBrandBackgroundInvertedHover);
-
-                    &:active {
-                        color: var(--colorBrandForegroundOnLightPressed);
-                        background-color: var(--colorBrandBackgroundInvertedPressed);
-                        outline-color: var(--colorTransparentStroke);
-                    }
+                &:hover:not(:disabled) {
+                    color: var(--colorBrandForeground1);
+                    background-color: var(--colorBrandBackground2Hover);
                 }
+
+                &:active:not(:disabled) {
+                    background-color: var(--colorBrandBackground2Pressed);
+                }
+
+                &:disabled {
+                    color: var(--colorNeutralForegroundDisabled);
+                    background-color: var(--colorNeutralBackgroundDisabled);
+                    border-color: var(--colorNeutralStrokeDisabled);
+                    cursor: not-allowed;
+                }
+
+                > svg {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+
+            > button:first-child > svg,
+            > button:last-child > svg {
+                transform: rotate(-90deg);
             }
         }
     }
@@ -102,148 +117,156 @@
     &.day-select {
         font-family: var(--fontFamilyBase);
 
-
         > table {
+            width: 100%;
+            margin-top: 8px;
+            padding: 0;
             table-layout: fixed;
-            margin-top: 4px;
-            border-spacing: 0px;
+            border-spacing: 0;
             border-collapse: collapse;
-            width: 196px;
-            padding-bottom: 10px;
             text-align: center;
             position: relative;
             font-size: inherit;
-            animation-fill-mode: both;
-            animation-duration: var(--durationFast);
-            animation-timing-function: var(--curveEasyEase);
 
             th {
-                user-select: none;
-                width: 28px;
-                height: 28px;
-                line-height: 28px;
-                animation-fill-mode: both;
-                margin: 0;
+                height: 36px;
                 padding: 0;
-                cursor: pointer;
+                color: var(--colorNeutralForeground2);
                 font-size: var(--fontSizeBase200);
-                font-weight: var(--fontWeightRegular);
-                color: var(--colorNeutralForeground1);
+                font-weight: var(--fontWeightSemibold);
+                line-height: 36px;
+                text-align: center;
+                user-select: none;
             }
 
             td.day-cell {
-                border-radius: 2px;
-                width: 28px;
-                height: 28px;
-                line-height: 28px;
+                width: auto;
+                height: 40px;
                 margin: 0;
-                padding: 0;
-                cursor: pointer;
+                padding: 2px 0;
+                color: var(--colorNeutralForeground1);
                 font-size: var(--fontSizeBase200);
                 font-weight: var(--fontWeightRegular);
-                color: var(--colorNeutralForeground1);
+                line-height: normal;
+                text-align: center;
+                cursor: pointer;
 
                 > button {
-                    line-height: 24px;
-                    font-weight: inherit;
-                    border-radius: 2px;
-                    padding: 0px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    box-sizing: border-box;
+                    width: 36px;
+                    min-width: 36px;
+                    height: 36px;
+                    min-height: 36px;
+                    padding: 0;
                     color: inherit;
-                    cursor: pointer;
-                    width: 24px;
-                    height: 24px;
-                    font-size: var(--fontSizeBase200);
                     background-color: var(--colorTransparentBackground);
-                    border-style: none;
+                    border: 1px solid transparent;
+                    border-radius: var(--borderRadiusCircular);
+                    font-family: inherit;
+                    font-size: var(--fontSizeBase200);
+                    font-weight: inherit;
+                    line-height: 1;
+                    cursor: pointer;
                 }
 
-                &.prev {
-                    color: var(--colorNeutralForeground4);
-                }
-
+                &.prev,
                 &.next {
-                    color: var(--colorNeutralForeground4);
+                    color: var(--colorNeutralForeground3);
                 }
 
-                &.selected {
-                    color: var(--colorNeutralForeground1Static);
-                    background-color: var(--colorBrandBackgroundInvertedSelected);
+                &.today:not(.selected) > button {
+                    color: var(--colorBrandForeground1);
+                    background-color: var(--colorNeutralBackground1);
+                    border-color: var(--colorBrandForeground1);
+                    font-weight: var(--fontWeightSemibold);
                 }
 
-                &.today {
-                    > button {
-                        border-radius: 100%;
-                        font-weight: var(--fontWeightSemibold);
-                        color: var(--colorNeutralForegroundOnBrand);
-                        background-color: var(--colorBrandBackground);
-                    }
+                &.selected > button {
+                    color: var(--colorNeutralForegroundOnBrand);
+                    background-color: var(--colorBrandBackground);
+                    border-color: var(--colorBrandBackground);
+                    font-weight: var(--fontWeightSemibold);
                 }
 
                 &.disabled {
                     color: var(--colorNeutralForegroundDisabled);
-                    pointer-events: none;
-                    background-color: var(--colorTransparentBackground);
-                    cursor: pointer;
+                    cursor: not-allowed;
+
+                    > button {
+                        color: var(--colorNeutralForegroundDisabled);
+                        cursor: not-allowed;
+                    }
                 }
 
-                &:hover {
-                    outline-color: var(--colorTransparentStroke);
-                    outline-style: solid;
-                    outline-width: 1px;
-                    color: var(--colorBrandForegroundOnLightHover);
-                    background-color: var(--colorBrandBackgroundInvertedHover);
+                &:hover:not(.disabled) > button {
+                    color: var(--colorBrandForeground1);
+                    background-color: var(--colorBrandBackground2Hover);
+                }
 
-                    &:active {
-                        color: var(--colorBrandForegroundOnLightPressed);
-                        background-color: var(--colorBrandBackgroundInvertedPressed);
-                        outline-color: var(--colorTransparentStroke);
-                    }
+                &.selected:hover > button {
+                    color: var(--colorNeutralForegroundOnBrand);
+                    background-color: var(--colorBrandBackgroundHover);
+                    border-color: var(--colorBrandBackgroundHover);
                 }
             }
         }
     }
 
-    &.month-select, &.year-select {
+    &.month-select,
+    &.year-select {
         > div.grid {
-            margin-top: 4px;
-            animation-fill-mode: both;
-            animation-duration: var(--durationFast);
-            animation-timing-function: var(--curveEasyEase);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px;
 
             > .row {
-                &:not(:last-child) {
-                    margin-bottom: 16px;
-                }
+                display: contents;
+                margin: 0;
 
                 > button {
-                    width: 40px;
+                    box-sizing: border-box;
+                    width: 100%;
+                    min-width: 0;
                     height: 40px;
                     min-height: 40px;
-                    min-width: 40px;
-                    line-height: 40px;
-                    border-radius: 2px;
-                    font-family: inherit;
-                    color: var(--colorNeutralForeground3);
-                    padding: 0px;
-                    font-size: var(--fontSizeBase200);
+                    margin: 0;
+                    padding-inline: 4px;
+                    color: var(--colorNeutralForeground1);
                     background-color: var(--colorTransparentBackground);
-                    border-style: none;
+                    border: 1px solid transparent;
+                    border-radius: var(--borderRadiusMedium);
+                    font-family: inherit;
+                    font-size: var(--fontSizeBase200);
+                    font-weight: var(--fontWeightRegular);
+                    line-height: 38px;
                     cursor: pointer;
 
-                    &:not(:last-child) {
-                        margin-inline-end: 12px;
+                    &:hover:not(:disabled) {
+                        color: var(--colorBrandForeground1);
+                        background-color: var(--colorBrandBackground2Hover);
+                        border-color: var(--colorNeutralStroke1);
                     }
 
-                    &:hover {
-                        color: var(--colorNeutralForeground1Static);
-                        outline-color: var(--colorTransparentStroke);
-                        outline-style: solid;
-                        outline-width: 1px;
-                        background-color: var(--colorBrandBackgroundInvertedHover);
+                    &:active:not(:disabled) {
+                        background-color: var(--colorBrandBackground2Pressed);
+                    }
 
-                        &:active {
-                            background-color: var(--colorBrandBackgroundInvertedPressed);
-                        }
+                    &[aria-pressed="true"] {
+                        color: var(--colorNeutralForegroundOnBrand);
+                        background-color: var(--colorBrandBackground);
+                        border-color: var(--colorBrandBackground);
+                        font-weight: var(--fontWeightSemibold);
+                    }
+
+                    &:disabled {
+                        color: var(--colorNeutralForegroundDisabled);
+                        background-color: var(--colorTransparentBackground);
+                        border-color: transparent;
+                        cursor: not-allowed;
                     }
                 }
             }
@@ -251,31 +274,27 @@
     }
 
     &.transition-up {
-        &.day-select {
-            > table {
-                animation-name: fade-in, slide-up;
-            }
-        }
-
-        &.month-select, &.year-select {
-            > div.grid {
-                animation-name: fade-in, slide-up;
-            }
+        &.day-select > table,
+        &.month-select > div.grid,
+        &.year-select > div.grid {
+            animation-name: fade-in, slide-up;
         }
     }
 
     &.transition-down {
-        &.day-select {
-            > table {
-                animation-name: fade-in, slide-down;
-            }
+        &.day-select > table,
+        &.month-select > div.grid,
+        &.year-select > div.grid {
+            animation-name: fade-in, slide-down;
         }
+    }
 
-        &.month-select, &.year-select {
-            > div.grid {
-                animation-name: fade-in, slide-down;
-            }
-        }
+    &.day-select > table,
+    &.month-select > div.grid,
+    &.year-select > div.grid {
+        animation-fill-mode: both;
+        animation-duration: var(--durationFast);
+        animation-timing-function: var(--curveEasyEase);
     }
 }
 
@@ -294,12 +313,35 @@
     outline: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .bui-calendar,
+    .bui-calendar * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 @media (forced-colors: active) {
     .bui-calendar button:focus-visible {
         outline-color: Highlight;
         box-shadow: none;
     }
+
+    .bui-calendar .day-cell.today:not(.selected) > button {
+        border-color: LinkText;
+    }
+
+    .bui-calendar .day-cell.selected > button,
+    .bui-calendar .month-select button[aria-pressed="true"],
+    .bui-calendar .year-select button[aria-pressed="true"] {
+        color: HighlightText;
+        background: Highlight;
+        border-color: Highlight;
+    }
 }
+
 // DateField-specific geometry follows the approved page 61 boards while leaving standalone Calendar unchanged.
 .bui-button.datefield-calendar-trigger {
     box-sizing: border-box;

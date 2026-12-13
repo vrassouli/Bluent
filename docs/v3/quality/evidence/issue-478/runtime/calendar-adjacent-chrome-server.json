@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "issue": 478,
+  "browser": "Chrome",
+  "mode": "Server",
+  "route": "/compatibility/calendar-adjacent-selection-server",
+  "profile": "C:\\Users\\MateMCP\\AppData\\Local\\Temp\\bluent-v3-478-calendar-4f8d9d9430ae4accab00dc4d6fced044-Q2IdPS",
+  "checks": [
+    {
+      "name": "Interactive Calendar probe mounted",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "InteractiveServer SignalR circuit connected",
+      "pass": true,
+      "details": {
+        "url": "ws://127.0.0.1:49613/_blazor?id=s0JnvHQJFX61rnxaggs91A",
+        "status": 101
+      }
+    },
+    {
+      "name": "Fixture starts on December 13, 2026",
+      "pass": true,
+      "details": {
+        "selected": "2026-12-13",
+        "month": "December 2026"
+      }
+    },
+    {
+      "name": "December calendar grid is visible",
+      "pass": true,
+      "details": {
+        "selected": "2026-12-13",
+        "month": "December 2026"
+      }
+    },
+    {
+      "name": "MonthChanged starts and is awaited before SelectedDateChanged",
+      "pass": true,
+      "details": {
+        "month": "pending",
+        "selection": "idle",
+        "selected": "2026-12-13",
+        "heading": "November 2026"
+      }
+    },
+    {
+      "name": "View moves to November before value commits",
+      "pass": true,
+      "details": {
+        "month": "pending",
+        "selection": "idle",
+        "selected": "2026-12-13",
+        "heading": "November 2026"
+      }
+    },
+    {
+      "name": "Selection remains uncommitted while MonthChanged is blocked",
+      "pass": true,
+      "details": {
+        "month": "pending",
+        "selection": "idle",
+        "selected": "2026-12-13"
+      }
+    },
+    {
+      "name": "SelectedDateChanged begins only after MonthChanged completes",
+      "pass": true,
+      "details": {
+        "month": "completed",
+        "selection": "pending",
+        "selected": "2026-12-13"
+      }
+    },
+    {
+      "name": "Adjacent day commits November 29 after both callbacks",
+      "pass": true,
+      "details": {
+        "month": "completed",
+        "selection": "completed",
+        "selected": "2026-11-29",
+        "heading": "November 2026",
+        "cell": "29"
+      }
+    },
+    {
+      "name": "Selected gridcell remains in November view",
+      "pass": true,
+      "details": {
+        "month": "completed",
+        "selection": "completed",
+        "selected": "2026-11-29",
+        "heading": "November 2026",
+        "cell": "29"
+      }
+    },
+    {
+      "name": "Selected date receives actual keyboard focus",
+      "pass": true,
+      "details": {
+        "activeLabel": "Sunday, November 29, 2026",
+        "activeId": "calendar-adjacent-probe_day_2026_11_29",
+        "tabStops": 1,
+        "selected": "2026-11-29"
+      }
+    },
+    {
+      "name": "Day grid exposes exactly one enabled Tab stop",
+      "pass": true,
+      "details": {
+        "activeLabel": "Sunday, November 29, 2026",
+        "activeId": "calendar-adjacent-probe_day_2026_11_29",
+        "tabStops": 1,
+        "selected": "2026-11-29"
+      }
+    },
+    {
+      "name": "ArrowLeft moves actual focus one day without changing selection",
+      "pass": true,
+      "details": {
+        "active": "Saturday, November 28, 2026",
+        "selected": "2026-11-29",
+        "tabStops": 1
+      }
+    },
+    {
+      "name": "No uncaught browser JavaScript exceptions",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "exceptions": [],
+  "failures": [],
+  "capturedAt": "2026-12-13T11:52:11.849Z"
+}

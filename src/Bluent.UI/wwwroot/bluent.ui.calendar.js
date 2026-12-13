@@ -54,7 +54,7 @@ export function observeCalendarTabExit(root, dotnetReference) {
 
 export function focusActiveCalendarItem(root) {
     const activeDay = root.querySelector('button[tabindex="0"]:not(:disabled)');
-    const selectedItem = root.querySelector('button[aria-pressed="true"]:not(:disabled)');
+    const selectedItem = root.querySelector('td[aria-selected="true"] > button:not(:disabled)');
     const firstAvailable = root.querySelector('button:not(:disabled)');
     (activeDay || selectedItem || firstAvailable)?.focus();
 }

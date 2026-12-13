@@ -1,0 +1,52 @@
+@page "/components/calendar-adjacent-selection-probe"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using System.Globalization
+
+<h1>Calendar adjacent-month selection probe</h1>
+<output data-calendar-probe-ready="true">Ready</output>
+
+<section data-calendar-kind="adjacent-date">
+    <h2>Awaited adjacent-month date selection</h2>
+    <div class="calendar-probe-actions">
+        <button id="release-adjacent-month" type="button" @onclick="ReleaseMonth">Release MonthChanged</button>
+        <button id="release-adjacent-selection" type="button" @onclick="ReleaseSelection">Release selection</button>
+    </div>
+    <Calendar TValue="DateTime?"
+              Id="calendar-adjacent-probe"
+              SelectedDate="@_selected"
+              SelectedDateChanged="OnSelectedDateChanged"
+              MonthChanged="OnMonthChanged"
+              Culture="@CultureInfo.GetCultureInfo("en-US")" />
+    <output data-calendar-status="month">@_monthStatus</output>
+    <output data-calendar-status="selection">@_selectionStatus</output>
+    <output data-calendar-selected-date>@_selected?.ToString("yyyy-MM-dd")</output>
+</section>
+
+@code {
+    private DateTime? _selected = new(2026, 12, 13);
+    private string _monthStatus = "idle";
+    private string _selectionStatus = "idle";
+    private DateOnly? _reportedMonth;
+    private readonly TaskCompletionSource _monthGate = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource _selectionGate = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    private async Task OnMonthChanged(DateOnly month)
+    {
+        _reportedMonth = month;
+        _monthStatus = "pending";
+        await _monthGate.Task;
+        _monthStatus = "completed";
+    }
+
+    private async Task OnSelectedDateChanged(DateTime? selected)
+    {
+        _selectionStatus = "pending";
+        await _selectionGate.Task;
+        _selected = selected;
+        _selectionStatus = "completed";
+    }
+
+    private void ReleaseMonth() => _monthGate.TrySetResult();
+    private void ReleaseSelection() => _selectionGate.TrySetResult();
+}
