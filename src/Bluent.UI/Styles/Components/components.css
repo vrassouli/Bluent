@@ -5916,13 +5916,15 @@
   }
 }
 .bui-split-panel {
-  --resizer-size: 0.5rem;
+  --resizer-size: 1.5rem;
   display: grid;
-  grid-template-columns: auto auto 1fr auto auto;
-  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
 }
 .bui-split-panel > .split-panel {
   position: relative;
+  min-width: 0;
+  min-height: 0;
 }
 .bui-split-panel > .split-panel.header-panel {
   grid-row: 1;
@@ -5969,6 +5971,8 @@
 .bui-split-panel > .split-panel.center-panel {
   grid-row: 3;
   grid-column: 3;
+  min-inline-size: 0;
+  min-block-size: 0;
 }
 .bui-split-panel > .split-panel.end-panel {
   grid-row: 2/span 3;
@@ -5988,68 +5992,86 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: var(--resizer-size);
-  border-radius: 10px !important;
   position: absolute;
   z-index: var(--zIndexSplitPanelResizer);
+  border-radius: 4px;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
 }
-.bui-split-panel > .split-panel > .panel-resizer:hover {
-  background-color: var(--colorNeutralBackground2);
+.bui-split-panel > .split-panel > .panel-resizer > .panel-resizer-handle {
+  display: block;
+  inline-size: 2px;
+  block-size: 2rem;
+  border-radius: 999px;
+  background-color: var(--colorNeutralStroke2);
+  transition: background-color 120ms ease;
+}
+.bui-split-panel > .split-panel > .panel-resizer.header-resizer > .panel-resizer-handle, .bui-split-panel > .split-panel > .panel-resizer.top-resizer > .panel-resizer-handle, .bui-split-panel > .split-panel > .panel-resizer.bottom-resizer > .panel-resizer-handle, .bui-split-panel > .split-panel > .panel-resizer.footer-resizer > .panel-resizer-handle {
+  inline-size: 2rem;
+  block-size: 2px;
+}
+.bui-split-panel > .split-panel > .panel-resizer:hover > .panel-resizer-handle {
+  background-color: var(--colorNeutralStroke1Hover);
+}
+.bui-split-panel > .split-panel > .panel-resizer:active > .panel-resizer-handle {
+  background-color: var(--colorNeutralStroke1Pressed);
+}
+.bui-split-panel > .split-panel > .panel-resizer:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2, #1267B4);
+  outline-offset: 2px;
+  z-index: calc(var(--zIndexSplitPanelResizer) + 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-split-panel > .split-panel > .panel-resizer > .panel-resizer-handle {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .bui-split-panel > .split-panel > .panel-resizer > .panel-resizer-handle {
+    background-color: CanvasText;
+  }
+  .bui-split-panel > .split-panel > .panel-resizer:focus-visible {
+    outline-color: Highlight;
+  }
+  .bui-split-panel > .split-panel > .panel-resizer:focus-visible > .panel-resizer-handle {
+    background-color: Highlight;
+  }
 }
 .bui-split-panel > .split-panel > .panel-resizer.header-resizer {
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: var(--resizer-size);
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: var(--resizer-size);
   cursor: ns-resize;
 }
 .bui-split-panel > .split-panel > .panel-resizer.top-resizer {
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: var(--resizer-size);
+  inset-block-start: 100%;
+  inset-inline: 0;
+  block-size: var(--resizer-size);
   cursor: ns-resize;
 }
 .bui-split-panel > .split-panel > .panel-resizer.bottom-resizer {
-  bottom: 100%;
-  left: 0;
-  right: 0;
-  height: var(--resizer-size);
+  inset-block-end: 100%;
+  inset-inline: 0;
+  block-size: var(--resizer-size);
   cursor: ns-resize;
 }
 .bui-split-panel > .split-panel > .panel-resizer.footer-resizer {
-  bottom: 100%;
-  left: 0;
-  right: 0;
-  height: var(--resizer-size);
+  inset-block-end: 100%;
+  inset-inline: 0;
+  block-size: var(--resizer-size);
   cursor: ns-resize;
 }
-.bui-split-panel > .split-panel > .panel-resizer.startside-resizer {
-  left: 100%;
-  top: 0;
-  bottom: 0;
-  width: var(--resizer-size);
+.bui-split-panel > .split-panel > .panel-resizer.startside-resizer, .bui-split-panel > .split-panel > .panel-resizer.start-resizer {
+  inset-inline-start: 100%;
+  inset-block: 0;
+  inline-size: var(--resizer-size);
   cursor: ew-resize;
 }
-.bui-split-panel > .split-panel > .panel-resizer.start-resizer {
-  left: 100%;
-  top: 0;
-  bottom: 0;
-  width: var(--resizer-size);
-  cursor: ew-resize;
-}
-.bui-split-panel > .split-panel > .panel-resizer.end-resizer {
-  right: 100%;
-  top: 0;
-  bottom: 0;
-  width: var(--resizer-size);
-  cursor: ew-resize;
-}
-.bui-split-panel > .split-panel > .panel-resizer.endside-resizer {
-  right: 100%;
-  top: 0;
-  bottom: 0;
-  width: var(--resizer-size);
+.bui-split-panel > .split-panel > .panel-resizer.end-resizer, .bui-split-panel > .split-panel > .panel-resizer.endside-resizer {
+  inset-inline-end: 100%;
+  inset-block: 0;
+  inline-size: var(--resizer-size);
   cursor: ew-resize;
 }
 

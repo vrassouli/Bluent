@@ -1,0 +1,79 @@
+﻿@page "/compatibility/split-panels-server"
+@rendermode InteractiveServer
+@using Bluent.UI.Components.SplitPanelComponent.Internal
+
+<PageTitle>SplitPanel InteractiveServer verification</PageTitle>
+
+<div class="container-fluid p-4">
+    <h1>SplitPanel InteractiveServer verification</h1>
+    <p>Task-scoped browser fixture for the complete SplitPanel public region and resize behavior.</p>
+    <output id="splitpanel-interactive-ready" data-ready="@(_ready ? "true" : "false")">@(_ready ? "Interactive" : "Prerendering")</output>
+
+    <section id="splitpanel-main-host" class="my-4">
+        <h2>Main LTR workspace</h2>
+        <SplitPanelContainer id="splitpanel-main" Style="height: 44rem; width: 100%;"
+                             HeaderMinSize="40" HeaderMaxSize="90"
+                             TopMinSize="30" TopMaxSize="80"
+                             BottomMinSize="25" BottomMaxSize="75"
+                             FooterMinSize="35" FooterMaxSize="85"
+                             StartMinSize="120" StartMaxSize="280"
+                             StartSideMinSize="70" StartSideMaxSize="180"
+                             EndMinSize="110" EndMaxSize="270"
+                             EndSideMinSize="60" EndSideMaxSize="160">
+            <Header><div class="border rounded-3 p-3">Header region</div></Header>
+            <Top><div class="border rounded-3 p-2">Top region</div></Top>
+            <StartSide><div class="h-100 border rounded-3 p-2">StartSide region</div></StartSide>
+            <Start><div class="h-100 border rounded-3 p-3">Start region</div></Start>
+            <Center><div class="h-100 border rounded-3 p-3"><h3>Flexible center</h3><p>Center has no splitter.</p></div></Center>
+            <End><div class="h-100 border rounded-3 p-3">End region</div></End>
+            <EndSide><div class="h-100 border rounded-3 p-2">EndSide region</div></EndSide>
+            <Bottom><div class="border rounded-3 p-2">Bottom region</div></Bottom>
+            <Footer><div class="border rounded-3 p-2">Footer region</div></Footer>
+        </SplitPanelContainer>
+    </section>
+
+    <section id="splitpanel-rtl-host" class="my-4" dir="rtl" lang="fa">
+        <h2>ناحیهٔ راست‌به‌چپ</h2>
+        <SplitPanelContainer id="splitpanel-rtl" Style="height: 28rem; width: 100%;"
+                             StartMinSize="100" StartMaxSize="240"
+                             EndMinSize="100" EndMaxSize="240"
+                             TopMinSize="44" TopMaxSize="92">
+            <Header><div class="border rounded-3 p-3">سرصفحه</div></Header>
+            <Top><div class="border rounded-3 p-2">نوار ابزار</div></Top>
+            <Start><div class="h-100 border rounded-3 p-3">ناوبری · Start</div></Start>
+            <Center><div class="h-100 border rounded-3 p-3">محتوای اصلی · Center</div></Center>
+            <End><div class="h-100 border rounded-3 p-3">بازرس · End</div></End>
+            <Footer><div class="border rounded-3 p-2">پاورقی</div></Footer>
+        </SplitPanelContainer>
+    </section>
+
+    <section id="splitpanel-fixed-host" class="my-4">
+        <h2>Fixed regions</h2>
+        <SplitPanelContainer id="splitpanel-fixed" Style="height: 20rem; width: 100%;"
+                             HeaderResizeMode="ResizeMode.Fixed"
+                             StartResizeMode="ResizeMode.Fixed"
+                             EndResizeMode="ResizeMode.Fixed"
+                             FooterResizeMode="ResizeMode.Fixed">
+            <Header><div class="border rounded-3 p-2">Fixed header</div></Header>
+            <Start><div class="h-100 border rounded-3 p-2">Fixed start</div></Start>
+            <Center><div class="h-100 border rounded-3 p-2">Flexible center</div></Center>
+            <End><div class="h-100 border rounded-3 p-2">Fixed end</div></End>
+            <Footer><div class="border rounded-3 p-2">Fixed footer</div></Footer>
+        </SplitPanelContainer>
+    </section>
+</div>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
