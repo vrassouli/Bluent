@@ -10,7 +10,7 @@
 - Canonical component: `docs/v3/components/property-editor.md`
 - Design/API contract: `docs/v3/design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/PROPERTYEDITOR-API-ASSET-INVENTORY.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M71
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M72
 - Penpot file: `b64f6665-c9ab-80b5-8008-c4ac99d9d000`
 - Penpot page: `051a1ecc-751a-80d6-8009-1726412a584a`
 - Boards: `051a1ecc-751a-80d6-8009-1726413f9dbb`, `051a1ecc-751a-80d6-8009-1726cb721c08`, `051a1ecc-751a-80d6-8009-1726cf62896d`
@@ -52,13 +52,13 @@ npm run build:scss --prefix src/Bluent.UI
 
 - Collection command tests: **19/19 passed** on the latest focused run.
 - PropertyEditor HtmlRenderer/API tests: **8/8 passed**, including Razor generic-constraint regression and `fr-FR` decimal formatting for read-only values.
-- Compiled public CLR contract: **25/25 regression tests passed**; canonical snapshot now records 140 component types, 854 component properties / 203 methods and 8 shared bases. PropertyEditor adds seven renderer-helper properties and one root lifecycle method; combined DockPanel M70 plus PropertyEditor M71 totals are 854/203. The candidate was structurally compared before adoption; six reviewed existing types changed only by one lifecycle member and seven additive renderer properties. No type/member removal, existing signature mutation, base/constructor/event change.
+- Compiled public CLR contract: **25/25 regression tests passed**; canonical snapshot now records 140 component types, 854 component properties / 203 methods and 8 shared bases. PropertyEditor adds seven renderer-helper properties and one root lifecycle method; combined DockPanel M70, MediaQuery M71 plus PropertyEditor M72 totals are 854/203. The candidate was structurally compared before adoption; six reviewed existing types changed only by one lifecycle member and seven additive renderer properties. No type/member removal, existing signature mutation, base/constructor/event change.
 - Shared aggregate API ledger (Issue #418) regression: **8/8 passed** after updating its cumulative total expectation to the reviewed 854-property / 203-method snapshot; its Dialog/Popover contracts remain unchanged.
 - `Bluent.UI` Release build: **0 warnings / 0 errors** on the final source state.
 - `Bluent.UI.Demo.Pages` Release build: **0 warnings / 0 errors** on the final source state.
 - WASM Debug and Release demo builds: **0 warnings / 0 errors**. SSR and Interactive Client Release builds succeed with only the environment-only `NU1900` vulnerability feed warning because `api.nuget.org` is unreachable from the build host.
 - Sass build: **passed**. Sass/Bootstrap deprecation warnings remain upstream and pre-existing; compilation completes and output assets are produced.
-- Full solution Release suite after rebasing onto DockPanel #482: **710/710 passed**, 0 failed, 0 skipped.
+- Full solution Release suite after rebasing onto DockPanel #482: **713/713 passed**, 0 failed, 0 skipped.
 
 ## Browser and accessibility evidence
 

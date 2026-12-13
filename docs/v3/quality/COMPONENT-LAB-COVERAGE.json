@@ -1149,7 +1149,7 @@
       "baseBranch": "bluent-v3",
       "taskBranch": "v3/issue-483-propertyeditor",
       "localEvidence": {
-        "fullSolutionReleaseTests": "710/710",
+        "fullSolutionReleaseTests": "713/713",
         "focusedPropertyEditorCollectionAndRenderTests": "27/27",
         "compiledClrContractTests": "25/25",
         "compiledClrInventory": "140 component types / 854 properties / 203 methods / 8 shared bases",

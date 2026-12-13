@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T19:30:34.871Z",
+  "generatedAt": "2026-12-13T19:37:58.525Z",
   "browser": "Chrome/158.0.8127.108",
   "protocol": "1.3",
   "mode": "WebAssembly Debug",
-  "base": "http://127.0.0.1:56700",
+  "base": "http://127.0.0.1:52675",
   "route": "/components/property-editors",
   "viewport": "1440x1000 desktop; 390x844 mobile",
   "checks": [
@@ -70,7 +70,7 @@
             ]
           },
           {
-            "id": "f6bfe64fe-Contact",
+            "id": "f4898d5ac-Contact",
             "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
             "options": [
               {
@@ -88,7 +88,7 @@
             ]
           },
           {
-            "id": "f6bfe64fe-Priority",
+            "id": "f4898d5ac-Priority",
             "value": "High",
             "options": [
               {
@@ -110,7 +110,7 @@
             ]
           },
           {
-            "id": "f1b112415-Contact",
+            "id": "f7b8c8b0d-Contact",
             "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
             "options": [
               {
@@ -128,7 +128,7 @@
             ]
           },
           {
-            "id": "f1b112415-Priority",
+            "id": "f7b8c8b0d-Priority",
             "value": "High",
             "options": [
               {
@@ -157,7 +157,7 @@
             "header": "3 records"
           },
           {
-            "rows": 0,
+            "rows": 3,
             "header": "3 records"
           },
           {
@@ -254,7 +254,7 @@
           ]
         },
         {
-          "id": "f6bfe64fe-Contact",
+          "id": "f4898d5ac-Contact",
           "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
           "options": [
             {
@@ -272,7 +272,7 @@
           ]
         },
         {
-          "id": "f6bfe64fe-Priority",
+          "id": "f4898d5ac-Priority",
           "value": "High",
           "options": [
             {
@@ -294,7 +294,7 @@
           ]
         },
         {
-          "id": "f1b112415-Contact",
+          "id": "f7b8c8b0d-Contact",
           "value": "Bluent.UI.Demo.Pages.Components.PropertyEditorPersonContact",
           "options": [
             {
@@ -312,7 +312,7 @@
           ]
         },
         {
-          "id": "f1b112415-Priority",
+          "id": "f7b8c8b0d-Priority",
           "value": "High",
           "options": [
             {
