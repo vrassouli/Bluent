@@ -1,21 +1,75 @@
-﻿@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Microsoft.AspNetCore.Components.Web.Virtualization
 @namespace Bluent.UI.Components
 @typeparam TItem
 @inherits ItemsList
 
-<div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
-    <CascadingValue Value="this" IsFixed>
-        <Virtualize @ref=_virtualizer 
-                    Items="Items"
-                    ItemsProvider="ItemsProvider"
-                    ItemSize="ItemsSize"
-                    Placeholder="PlaceHolder"
-                    EmptyContent="EmptyContent">
-            <ItemContent>
-                <ListItem Data="context" @key=ItemKey?.Invoke(context) Selected="IsSelected(context)">
-                    @ItemTemplate?.Invoke(context)
-                </ListItem>
-            </ItemContent>
-        </Virtualize>
-    </CascadingValue>
-</div> 
+<div class="data-list-container" data-bui-data-list-container>
+    @if (HasLoadError)
+    {
+        <div class="data-list-error" role="alert">
+            @Localizer["UnableToLoadRecords"]
+        </div>
+    }
+    else if (TotalItemCount == 0)
+    {
+        <div class="data-list-empty" role="status">
+            @if (EmptyContent is not null)
+            {
+                @EmptyContent
+            }
+            else
+            {
+                @Localizer["NoRecordsToDisplay"]
+            }
+        </div>
+    }
+
+    @if (TotalItemCount != 0 || HasLoadError)
+    {
+        <div @ref="ListElement"
+             @attributes="AdditionalAttributes"
+             id="@Id"
+             class="@GetComponentClass()"
+             style="@Style"
+             role="@(IsSelectionList ? "listbox" : "list")"
+             aria-multiselectable="@(IsSelectionList && SelectionMode == Bluent.Core.SelectionMode.Multiple ? "true" : null)"
+             aria-busy="@(IsLoading ? "true" : "false")"
+             tabindex="-1"
+             data-bui-data-list
+             @onkeydown="HandleKeyDownAsync">
+            <CascadingValue Value="this" IsFixed>
+                <Virtualize @ref="_virtualizer"
+                            ItemsProvider="LoadItemsAsync"
+                            ItemSize="ItemsSize">
+                    <ItemContent Context="item">
+                        <ListItem Data="item"
+                                  Selected="IsSelected(item)"
+                                  AdditionalAttributes="GetItemAttributes(item)"
+                                  @key="ItemKey(item)">
+                            @ItemTemplate?.Invoke(item)
+                        </ListItem>
+                    </ItemContent>
+                    <Placeholder Context="placeholder">
+                        <div class="data-list-placeholder" aria-hidden="true">
+                            @if (PlaceHolder is not null)
+                            {
+                                @PlaceHolder(placeholder)
+                            }
+                            else
+                            {
+                                <span class="data-list-placeholder-line"></span>
+                                <span class="data-list-placeholder-line"></span>
+                            }
+                        </div>
+                    </Placeholder>
+                    <EmptyContent>
+                        @if (!HasLoadError && EmptyContent is not null)
+                        {
+                            <div class="data-list-empty" role="status">@EmptyContent</div>
+                        }
+                    </EmptyContent>
+                </Virtualize>
+            </CascadingValue>
+        </div>
+    }
+</div>

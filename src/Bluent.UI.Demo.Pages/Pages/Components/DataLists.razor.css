@@ -1,0 +1,60 @@
+.data-list-demo-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+.data-list-demo-avatar {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 50%;
+    background: var(--colorNeutralBackground5);
+    color: var(--colorNeutralForeground2);
+    font-weight: 600;
+}
+
+.data-list-demo-person-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--colorNeutralForeground1);
+}
+
+.data-list-demo-person-copy > span {
+    color: var(--colorNeutralForeground3);
+    overflow-wrap: anywhere;
+}
+
+.data-list-demo-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.data-list-demo-selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-block: 12px 0;
+    padding-inline-start: 20px;
+}
+
+@media (max-width: 480px) {
+    .data-list-demo-person {
+        gap: 8px;
+    }
+
+    .data-list-demo-avatar {
+        flex-basis: 32px;
+        inline-size: 32px;
+        block-size: 32px;
+    }
+}
