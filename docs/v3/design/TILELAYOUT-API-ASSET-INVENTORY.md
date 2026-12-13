@@ -25,7 +25,8 @@ No public methods, events, callback parameters, enums, data-provider types or Ti
 | Sass import | `src/Bluent.UI/Styles/Components/components.scss` | Existing TileLayout stylesheet bundle entry. |
 | Generated CSS | `src/Bluent.UI/Styles/Components/components.css` | Source-generated stylesheet. |
 | Shipped CSS | `src/Bluent.UI/wwwroot/bluent.ui.components.min.css` | Bundled/minified runtime asset. |
-| Demo page | `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor` | Interactive showcase route `/components/tile-layouts`. |
+| Demo page | `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor` | Showcase route `/components/tile-layouts`. |
+| SSR probe | `src/Bluent.UI.Demo.SSR/Components/Pages/TileLayoutsServerProbe.razor` | Reuses the exact shared showcase at `/compatibility/tile-layouts-server` under `InteractiveServer`. |
 | Demo scoped CSS | `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor.css` | Showcase-only styling, not a package asset. |
 | Renderer/API tests | `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs` | Source contract and HtmlRenderer assertions. |
 

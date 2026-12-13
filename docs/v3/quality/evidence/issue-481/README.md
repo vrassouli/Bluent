@@ -57,10 +57,14 @@ The local SSR static-asset endpoint returned an empty scoped CSS asset in this t
 
 A Chrome screenshot was captured from the CSS-injected published document during this diagnostic and retained as `browser/Chrome-159-desktop-css-injected.png`. It is not an automated pixel-diff baseline or a human-approved parity comparison. AX tree inspection was sampled but not treated as full accessibility certification.
 
+## InteractiveServer probe diagnostic
+
+A dedicated wrapper was added at `/compatibility/tile-layouts-server` using the same `@rendermode InteractiveServer`, `CompatibilityLayout`, and `OnAfterRenderAsync` readiness-marker pattern as the existing Stack #455 probe. It prerenders the shared TileLayouts page and the full 18-child surface. The production-published script `/_framework/blazor.web.whefm3rrpu.js` and CSS assets returned HTTP 200 in the local SSR host. However, Chrome Headless did not establish a SignalR WebSocket or advance the `data-ready` marker beyond `false`. The same Chrome headless session also failed to advance the existing `/compatibility/stacks-server` readiness marker, so this is a limitation of the current local headless InteractiveServer test path, not evidence of a TileLayout-specific circuit failure. The new route is kept as a reusable QA target, but interactive select bindings and tile callbacks are **not** locally accepted on that basis.
+
 ## Remaining acceptance gates
 
-- Full native, normal-static-asset end-to-end browser parity of the route remains open because the local SSR static-asset endpoint did not serve the scoped bundle correctly during the probe. The CSS layout itself was measured using the exact published output as described above.
-- The page's Blazor select bindings and action callbacks have not been tested in a hydrated interactive render mode. Edge-specific TileLayout page behavior is not separately exercised; global Edge CI jobs cover shared compatibility but are not TileLayout-specific.
+- Full normal-static-asset end-to-end browser parity of the route remains open because the local SSR static-asset endpoint did not serve the scoped bundle correctly during one local probe. CSS layout was separately measured using the exact published output as described above.
+- The page's Blazor select bindings and action callbacks have not been verified in a successfully hydrated local InteractiveServer render mode. Edge-specific TileLayout page behavior is not separately exercised; global Edge CI jobs cover shared compatibility but are not TileLayout-specific.
 - Hosted exact-head GitHub Actions are still running. At the last poll the Release build/tests, five-package validation, docs, Skills, Chrome Server/WASM, WebKit, Firefox and several compatibility jobs had passed; several unrelated Edge/RadioGroup/SelectField/TextField compatibility jobs remained queued/in progress. Recheck `gh pr checks 643` before changing PR/Issue status.
 - Native Windows Contrast Themes, native OS accessibility APIs, spoken Narrator/NVDA/VoiceOver and physical keyboard tests have not been run.
 

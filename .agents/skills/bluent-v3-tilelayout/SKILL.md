@@ -15,6 +15,7 @@
 - Source: `src/Bluent.UI/Components/TileLayoutComponent/TileLayout.razor(.cs)`.
 - Styles: `src/Bluent.UI/Styles/Components/_tile-layout.scss`.
 - Demo: `/components/tile-layouts`, `src/Bluent.UI.Demo.Pages/Pages/Components/TileLayouts.razor`.
+- InteractiveServer host: `/compatibility/tile-layouts-server`, `src/Bluent.UI.Demo.SSR/Components/Pages/TileLayoutsServerProbe.razor`.
 - Focused tests: `tests/RegexSampleGeneratorTest/TileLayoutRenderSemanticsTests.cs`.
 
 ## API boundaries
@@ -44,6 +45,7 @@ npm --prefix src/Bluent.UI run build:scss
 dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~TileLayoutRenderSemanticsTests
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
 dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
 python scripts/quality/check_v3_docs_contract.py
