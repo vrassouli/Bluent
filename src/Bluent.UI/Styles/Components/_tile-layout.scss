@@ -2,6 +2,9 @@
   --tile-cell-width: 300px;
   --tile-cell-gap: 1rem;
   display: grid;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   gap: var(--tile-cell-gap);
-  grid-template-columns: repeat(auto-fill, minmax(var(--tile-cell-width), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-cell-width)), 1fr));
 }

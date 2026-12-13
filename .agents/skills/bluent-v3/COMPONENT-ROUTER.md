@@ -68,6 +68,10 @@ Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 on
 
 **Stack example:** #455 is complete and closed; [PR #595](https://github.com/vrassouli/Bluent/pull/595) merged `v3/issue-455-stack` into `bluent-v3` at `7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7`. The task branch was deleted after merge; this remains unreleased v3 development work. Use the [Stack task Skill](../bluent-v3-stack/SKILL.md), [canonical v3 component record](../../../docs/v3/components/stack.md) and [design/API contract](../../../docs/v3/design/STACK-DESIGN-AND-API-CONTRACT.md). It preserves the existing horizontal/vertical flex API and adds nullable `HorizontalGap` / `VerticalGap` CSS values; null gaps leave consumer CSS in control. The three owned Penpot page 75 boards are DESIGN APPROVED · AI REVIEW under delegated task-level review; focused HtmlRenderer tests pass 11/11, including culture-invariant CSS values and conditional Tooltip focusability. The existing [2.x Stack reference](../../../docs/components/stack.md) remains authoritative for released packages. Do not imply stable v3 availability; the v3 integration merge is not a stable NuGet release.
 
+## TileLayout example: #481
+
+TileLayout is a CSS-only responsive content-layout primitive, not an interactive grid or data control. Preserve `ChildContent`, `CellMinWidth` and `CellGap` plus the inherited common attributes. It adds no grid/list ARIA role, keyboard handler, JS lifecycle, data provider, state API or virtualization. Use the [TileLayout task Skill](../bluent-v3-tilelayout/SKILL.md), [canonical v3 reference](../../../docs/v3/components/tile-layout.md), [design/API contract](../../../docs/v3/design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md). The dedicated showcase is `/components/tile-layouts`; migration M69 records the narrow-parent CSS sizing correction. This v3 work is unreleased; the existing 2.x reference remains authoritative for released consumers.
+
 ## Tooltip — Bluent v3
 
 - v3 task Skill: [Tooltip #456](../bluent-v3-tooltip/SKILL.md)

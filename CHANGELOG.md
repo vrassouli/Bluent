@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### TileLayout (#481) — narrow-parent responsive sizing
+
+- Keep the existing `ChildContent`, `CellMinWidth` and `CellGap` public contract and inherited Bluent component attributes. Correct the CSS Grid minimum track so a tile minimum larger than a narrow parent shrinks to the available inline size instead of overflowing that container. Preserve auto-fill wrapping, CSS-only rendering, native child semantics and host-owned loading/empty/error behavior.
+- Add the dedicated `/components/tile-layouts` showcase, canonical v3 component/design/API/asset docs, task Skill and M69 migration record. No new component API, JavaScript, dependencies or virtualization is added.
+- Unreleased v3 task-branch work only; released 2.x source/docs/packages and stable deployment are unchanged.
+
+
 ### SplitPanel (#480) — bounded regions, accessible splitters and RTL
 
 - Add nullable pixel `*MinSize` bounds for all eight non-center regions, validate min/max configuration, and share one clamp contract across pointer drag, keyboard resizing and programmatic `SetSize`; an omitted maximum no longer caps a pane at its initial measured size.

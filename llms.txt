@@ -242,3 +242,13 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - Local runtime evidence/limits: docs/v3/quality/evidence/issue-462/README.md
 - Task Skill: .agents/skills/bluent-v3-menulist/SKILL.md
 - Task branch: v3/issue-462-menulist → bluent-v3. The existing 2.x Menu/MenuList reference remains authoritative for released consumers.
+
+
+## Bluent v3 TileLayout (#481; unreleased development)
+
+- Canonical v3 reference: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/tile-layout.md
+- Design/API contract: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md
+- API/asset inventory: https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md
+- Task Skill: https://github.com/vrassouli/Bluent/blob/bluent-v3/.agents/skills/bluent-v3-tilelayout/SKILL.md
+- Demo route: /components/tile-layouts
+- TileLayout is CSS-only content layout; do not assume data virtualization, grid semantics, or keyboard-grid behavior. The existing 2.x reference remains authoritative for released consumers.

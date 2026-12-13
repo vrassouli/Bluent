@@ -1,0 +1,23 @@
+@page "/compatibility/tile-layouts-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+@* #481: exercise the shared TileLayouts showcase with real InteractiveServer events. *@
+<TileLayouts />
+<span id="tile-layout-server-ready" data-testid="tile-layout-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" role="status" class="visually-hidden">InteractiveServer ready</span>
+
+@code {
+    private bool _interactiveReady;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
