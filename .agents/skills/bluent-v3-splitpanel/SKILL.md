@@ -45,11 +45,12 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 python scripts/quality/audit_v3_public_inventory.py --check
 python scripts/quality/test_v3_compiled_contract.py -v
+python scripts/quality/test_v3_splitpanel_asset_contract.py -v
 dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
 ```
 
-Real browser checks should cover pointer drag and clamping, keyboard arrows and defaults, Home/End, RTL, 320/390 px reflow, Light/Dark and browser forced-colors. Distinguish emulated browser contrast from native OS contrast and do not claim spoken AT without an actual listening run.
+After the Sass build and library Release build, verify `wwwroot/bluent.ui.components.min.css` with `python scripts/quality/test_v3_splitpanel_asset_contract.py -v`; this catches stale incremental BundlerMinifier output. Real browser checks should cover pointer drag and clamping, keyboard arrows and defaults, Home/End, RTL, 320/390 px reflow, Light/Dark and browser forced-colors. Distinguish emulated browser contrast from native OS contrast and do not claim spoken AT without an actual listening run.
 
 This is a task retrieval aid. Do not treat AI design/review as an independent designer signature or maintainer approval.
 

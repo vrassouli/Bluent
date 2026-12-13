@@ -38,22 +38,23 @@ All three boards were exported and visually inspected. Implementation parity was
 1. **High â€” Blazor render-tree crash.** `ElementReferenceCapture` had been placed after the child span closed and conditional `++seq` values could shift later frame sequence numbers. Moved capture inside the separator root and assigned stable explicit sequence IDs to every frame. Production `InteractiveServer` now hydrates and updates without the previous `Unexpected frame type during RemoveOldFrame: ElementReferenceCapture` exception.
 2. **Medium â€” partial listener registration cleanup.** Pointer and keyboard setup previously shared an overly broad success flag/cleanup path. Registration state is now recorded independently immediately after each successful step; disposal attempts each corresponding unregister independently, with disconnected-circuit handling.
 3. **Medium â€” splitter hit target.** The resizer hit area is 24px while the visible handle remains 2px, matching the design intent without making the visible divider visually heavy.
-4. **Test isolation â€” responsive state.** The 320px probe originally inherited a max-sized RTL region from the preceding keyboard assertion. It now restores the region to its minimum before 390px/320px checks, so the responsive assertion measures the intended baseline state.
+4. **Medium — stale production CSS bundle after base sync.** Rebase/checkout left the tracked minified CSS newer than the Sass source, so incremental BundlerMinifier skipped regeneration and Production initially served stale 8px splitter hit targets without the handle selector. Forced a fresh bundle generation, verified the shipped minified file contains the 24px target and 2px handle rules, and added `test_v3_splitpanel_asset_contract.py` so this artifact contract is checked directly. The final production browser run passes in both browsers.
+5. **Test isolation â€” responsive state.** The 320px probe originally inherited a max-sized RTL region from the preceding keyboard assertion. It now restores the region to its minimum before 390px/320px checks, so the responsive assertion measures the intended baseline state.
 
 No unresolved blocking product-code finding was observed in the reviewed scope.
 
 ## Verification evidence
 
 - Focused `SplitPanelRenderSemanticsTests`: 21/21 passed.
-- Full Release solution suite: 653/653 passed.
+- Full Release solution suite on rebased Wizard + SplitPanel base: 669/669 passed.
 - Full Release solution build with warnings as errors: 0 warnings, 0 errors.
-- Compiled public-contract suite: 23/23 passed.
+- Compiled public-contract suite: 23/23 passed; production CSS asset contract: 2/2 passed.
 - Public inventory audit, docs contract, Skill contract and Markdown links: passed.
-- TypeScript scripts and SCSS builds: passed.
+- TypeScript scripts and SCSS builds: passed; BundlerMinifier was explicitly re-run after the base sync and the resulting shipped `bluent.ui.components.min.css` was checked.
 - SSR demo Release build: passed.
 - Production-published `InteractiveServer` browser probe: Chrome 21/21, Edge 21/21; zero runtime errors and zero HTTP failures. See [browser evidence](../evidence/issue-480/README.md).
 
-The implementation and evidence above were reviewed at commit `9a6f36c2`. Hosted PR checks are tracked on the final branch head separately.
+The implementation baseline was reviewed at commit `9a6f36c2`. The post-rebase production CSS bundle refresh and its automated asset contract are retained in the follow-up task commit. Hosted PR checks are tracked on the final branch head separately.
 
 ## Residual limitations
 

@@ -8,7 +8,7 @@
     "jsVersion": "15.8.62.84"
   },
   "route": "/compatibility/split-panels-server",
-  "base": "http://127.0.0.1:56476",
+  "base": "http://127.0.0.1:56832",
   "initial": {
     "ready": "true",
     "separators": [
