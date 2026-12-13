@@ -53,5 +53,5 @@ The focused tests use the actual Blazor HtmlRenderer for markup semantics and Do
 
 - Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested.
 - No independent human designer sign-off or pixel-diff certification is claimed; the owned Penpot boards remain Draft.
-- Hosted baseline-quality and compatibility-browser workflows are manually dispatched for the final PR head because the repository does not automatically populate `pull_request` check rollups for these workflows. Their exact run URLs and head SHA are recorded in PR #646.
+- The final baseline-quality, compatibility-browser and additional source/runtime workflows were triggered by the PR `pull_request` event for the PR head. Run URLs and exact head SHA are recorded in PR #646. Earlier `workflow_dispatch` runs were against the pre-sync head and are historical only.
 - The PR targets `bluent-v3`. Keep Project #5 in **Review** while the PR is open; move to **Done** only after the accepted merge into `bluent-v3` and issue closure.

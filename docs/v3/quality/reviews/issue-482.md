@@ -39,7 +39,7 @@
 - Production-published Chrome: **33/33 passed** (`Chrome/159.0.8154.58`).
 - Production-published Edge: **33/33 passed** (`Edg/159.0.4402.55`).
 - Both browser runs: zero runtime errors, zero HTTP failures and owned-browser cleanup `remaining=0`.
-- Post-sync docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 426 files; public API inventory check: passed; SCSS build and `git diff --check`: passed. Production Chrome and Edge were rerun after the base sync at 33/33 each, zero runtime/HTTP errors and cleanup remaining=0.
+- Post-sync docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 426 files; public API inventory check: passed; SCSS build and `git diff --check`: passed. Production Chrome and Edge were rerun after the base sync at 33/33 each, zero runtime/HTTP errors and cleanup remaining=0. The exact compiled CLR API delta was also reviewed via a temporary candidate: only DockContainer.DockModeChanged : EventCallback<DockMode> was added; the other 139 component entries, all 8 shared-base contracts, Scope, all prior DockContainer members, methods, constructors and events were identical. The canonical snapshot and regression suite now pin this single intentional addition (846 → 847 properties; methods stay 202).
 - Retained reports/screenshots: `docs/v3/quality/evidence/issue-482/browser-production/`.
 
 ## Residual limitations / acceptance gates
