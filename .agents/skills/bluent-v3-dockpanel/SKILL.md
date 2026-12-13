@@ -1,5 +1,7 @@
 # Bluent v3 DockPanel — Issue #482 task Skill
 
+> **Implementation, delegated AI review, local browser acceptance and exact-head hosted CI complete. PR #646 targets `bluent-v3`; this v3 work remains unreleased.**
+
 This Skill applies only to the isolated v3 task branch v3/issue-482-dockpanel targeting bluent-v3. It is not the released 2.x consumer API. Keep stable 2.x docs/assets/packages untouched.
 
 ## Sources of truth
