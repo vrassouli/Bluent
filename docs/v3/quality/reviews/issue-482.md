@@ -2,7 +2,9 @@
 
 **Review type:** delegated AI technical, compatibility, design-contract and accessibility review. This is not a human code review, maintainer acceptance, independent designer sign-off or native assistive-technology certification.
 
-**Reviewed branch:** `v3/issue-482-dockpanel` (PR base: `bluent-v3`). This record must be stamped with the final commit SHA when the delivery commit is created.
+**Reviewed branch:** `v3/issue-482-dockpanel` (PR base: `bluent-v3`).
+
+**Implementation commit reviewed:** `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`. The current review record is a follow-up evidence commit; hosted PR checks remain pending.
 
 ## Findings and dispositions
 

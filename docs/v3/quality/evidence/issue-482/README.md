@@ -1,6 +1,6 @@
 # DockPanel #482 — delivery evidence
 
-**State:** implementation and local acceptance checks complete on `v3/issue-482-dockpanel`; unreleased. The PR to `bluent-v3` and exact-head hosted CI are still pending. No stable `Dev`/`main`/2.x code, NuGet package, tag, release or deployment is changed.
+**State:** implementation and local acceptance checks complete on `v3/issue-482-dockpanel`; unreleased. Implementation commit: `e5f176a095c9828b4a0b035ce4ee45c08cfd5ed3`. The PR to `bluent-v3` and exact-head hosted CI are still pending. No stable `Dev`/`main`/2.x code, NuGet package, tag, release or deployment is changed.
 
 ## Design artifact
 
