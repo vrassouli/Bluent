@@ -38,7 +38,7 @@ Three editable boards were created and visually inspected from Penpot exports. D
 | Focused renderer/API/CSS tests | PASS 5/5 | `TileLayoutRenderSemanticsTests`; covers defaults/child order, custom CSS and inherited attributes, native child semantics, unchanged direct CLR parameters, and narrow-grid CSS contract. |
 | Demo.Pages Release build | PASS | `dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror`; 0 warnings, 0 errors. |
 | Full Release solution build | PASS | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror`; 0 warnings, 0 errors. |
-| Full Release solution test suite | PASS 674/674 | `dotnet test Bluent.sln --configuration Release --no-build --no-restore`; 0 failed, 0 skipped. |
+| Full Release solution test suite | PASS 676/676 | `dotnet test Bluent.sln --configuration Release --no-build --no-restore`; 0 failed, 0 skipped. The suite includes the two Calendar tests now present on the rebased `bluent-v3` baseline. |
 | v3 docs contract | PASS | `python3 scripts/quality/check_v3_docs_contract.py`; 0 findings. |
 | v3 Skills contract | PASS | `python3 scripts/quality/check_v3_skill_contract.py`; 7 files reviewed, 0 errors. |
 | Markdown links | PASS | `python3 scripts/quality/check_markdown_links.py`; 417 Markdown files. |
@@ -68,11 +68,18 @@ A dedicated wrapper was added at `/compatibility/tile-layouts-server` using the 
 
 The first hosted Chrome/Server TileLayout probe exposed a document-level `scrollWidth=357px` at a 320px viewport while the TileLayout root, playground frame and constrained root each had `scrollWidth === clientWidth`. The component grid itself was not the overflow source. Source inspection identified that the compatibility SSR host does not load Bootstrap CSS, so the demo's `.table-responsive` class on the public-contract table had no overflow containment in that host. The page-scoped demo stylesheet now supplies `min-inline-size:0`, `max-inline-size:100%` and `overflow-x:auto` for that wrapper. The browser evidence also records that wrapper's geometry and computed overflow mode. This is a demo-only correction; no TileLayout public API or core grid behavior changed.
 
+## Rebase and merged-asset verification (2026-12-13)
+
+The task branch was rebased onto the current `bluent-v3` head `a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed`, preserving the newly merged Calendar (#478) and SplitPanel (#480) work. The only rebase conflict was the generated `src/Bluent.UI/wwwroot/bluent.ui.components.min.css`. It was resolved by preserving the base's generated asset, then regenerating it from the merged SCSS/source: remove only the generated minified output and run `dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror`. BundlerMinifier otherwise incrementally skipped the existing minified file. The regenerated minified asset now contains the TileLayout `minmax(min(100%,var(--tile-cell-width)),1fr)` rule and retains Calendar and SplitPanel styles.
+
+On the rebased local head, the full Release solution build passed with **0 warnings / 0 errors**, and the full Release suite passed **676/676** (including the two Calendar tests now present on the updated baseline). Compiled API contract: 23/23; SplitPanel production-asset contract: 2/2; SplitPanel virtualized-demo contract: 5/5; v3 quality/docs/Skills contracts: pass; Markdown links: 421 files. These are local results, not a substitute for hosted exact-head CI.
+
 ## Remaining acceptance gates
 
+- Re-run exact-head Chrome/Edge × Server/WASM after the scoped table-wrapper and merged minified-asset fixes. The previous Chrome/Server run failed on document-level 320px overflow while TileLayout itself had no overflow; the demo shell correction is now in the task branch but has not yet received a new hosted browser-matrix result.
 - Full normal-static-asset end-to-end browser parity of the route remains open because the local SSR static-asset endpoint did not serve the scoped bundle correctly during one local probe. CSS layout was separately measured using the exact published output as described above.
-- The page's Blazor select bindings and action callbacks have not been verified in a successfully hydrated local InteractiveServer render mode. Edge-specific TileLayout page behavior is not separately exercised; global Edge CI jobs cover shared compatibility but are not TileLayout-specific.
-- Hosted exact-head GitHub Actions are still running. At the last poll the Release build/tests, five-package validation, docs, Skills, Chrome Server/WASM, WebKit, Firefox and several compatibility jobs had passed; several unrelated Edge/RadioGroup/SelectField/TextField compatibility jobs remained queued/in progress. Recheck `gh pr checks 643` before changing PR/Issue status.
+- The page's Blazor select bindings and action callbacks have not been verified in a successfully hydrated local InteractiveServer render mode. The local headless host also failed to hydrate the existing Stack probe, so this remains a host limitation rather than a TileLayout-specific failure. The hosted Windows matrix is the acceptance source for the task-specific InteractiveServer and WASM routes.
+- Hosted exact-head GitHub Actions for the rebased head are pending; PR #643 must be rechecked after the force-with-lease push. Do not treat the earlier pre-rebase run as exact-head evidence.
 - Native Windows Contrast Themes, native OS accessibility APIs, spoken Narrator/NVDA/VoiceOver and physical keyboard tests have not been run.
 
 The task remains **In progress** while these acceptance gates are open. Design boards remain editable, AI-reviewed proposals, not independent human designer approval or pixel-diff certification.

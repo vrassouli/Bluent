@@ -38,6 +38,7 @@ The component inherits common `Id`, `Class`, `Style` and `AdditionalAttributes` 
 - Consumer owns remote data, loading/empty/error, selection and state. A large ChildContent set is not virtualization.
 - RTL follows the host `dir`; use logical sizing and do not mirror DOM or source order.
 - No component-owned color, focus decoration or motion; child controls own their interactive states and theme/forced-colors semantics.
+- **Generated CSS asset:** `BuildBundlerMinifier2022` may incremental-skip `wwwroot/bluent.ui.components.min.css` even after `components.css` changes. Before the final Release build/browser publish, remove only that generated minified file and rebuild `Bluent.UI`; verify the resulting minified asset contains the current `.bui-tile-layout` rule. Keep the merged output with all styles from the current `bluent-v3` base (do not resolve the whole minified asset by keeping a stale task/base version).
 
 ## Verification
 
