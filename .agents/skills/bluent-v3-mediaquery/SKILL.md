@@ -8,7 +8,7 @@
 - Canonical v3 reference: `docs/v3/components/media-query.md`
 - Design/API contract: `docs/v3/design/MEDIAQUERY-DESIGN-AND-API-CONTRACT.md`
 - API/assets: `docs/v3/design/MEDIAQUERY-API-ASSET-INVENTORY.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` (M70)
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` (M71)
 - Owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`; page `1af586cb-2d33-8029-8009-173384a712ae`; board `1af586cb-2d33-8029-8009-173384d852bc` (AI REVIEWED · DESIGN ACCEPTED (DELEGATED); not human sign-off).
 - Component: `src/Bluent.UI/Components/MediaQueryComponent/MediaQuery.cs`
 - Interop: `src/Bluent.UI/Interops/MediaQueryInterop.cs`

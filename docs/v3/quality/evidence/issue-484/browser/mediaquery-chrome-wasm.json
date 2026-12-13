@@ -4,8 +4,8 @@
   "browser": "Dedicated Chrome DevTools session",
   "cdpPort": 52255,
   "route": "/compatibility/media-queries-webassembly",
-  "origin": "http://127.0.0.1:62153",
-  "generatedAt": "2026-12-13T16:11:28.580Z",
+  "origin": "http://127.0.0.1:52695",
+  "generatedAt": "2026-12-13T19:02:11.343Z",
   "checksPassed": 31,
   "checksFailed": 0,
   "checks": [
@@ -467,7 +467,7 @@
   },
   "webSocketHandshakeStatuses": [],
   "finalState": {
-    "url": "http://127.0.0.1:62153/"
+    "url": "http://127.0.0.1:52695/"
   },
   "consoleErrors": [],
   "pageErrors": [],

@@ -62,7 +62,7 @@
 | Compiled CLR contract regression tests | Passed, 23/23 |
 | v3 docs contract | Passed, 0 findings |
 | v3 Skill contract | Passed, 0 errors |
-| Markdown link check | Passed, 426 files |
+| Markdown link check | Passed, 431 files after syncing current v3 integration |
 | Public source-family inventory | Passed, no drift |
 | Production Chrome / InteractiveServer | Passed, 32/32; includes SignalR WebSocket status 101, all breakpoint transitions, listener disposal, no page/console errors |
 | Production Chrome / InteractiveWebAssembly | Passed, 31/31; same component/browser checks except SignalR-specific assertion |
@@ -72,13 +72,15 @@ Browser JSON and 1280×900 PNG captures are stored alongside this file in `brows
 
 ## Hosted exact-head acceptance addendum
 
-- **Reviewed head:** `bcca98548d6b23321729e4bf6e312f29e98371a3` on PR #647, targeting `bluent-v3`.
-- **Hosted GitHub CI:** 67 checks succeeded, zero failed; one unrelated DataPager check was skipped. The initially failing shared Edge / Server job was rerun after inspection of its logs and completed successfully. Its transient failure was an existing MenuItem submenu-viewport probe timeout, not a MediaQuery failure. The rerun produced a green result; no product-code change was needed.
-- **Hosted browser matrix:** Chrome and Edge / InteractiveServer and WebAssembly jobs all passed on the exact reviewed PR head.
-- **Disposition:** delegated AI technical, design and accessibility-applicability review accepted. The PR is ready for review in the repository workflow. This is not a human approval or merge authorization.
+- **Reviewed implementation:** `bcca98548d6b23321729e4bf6e312f29e98371a3`; the latest pre-sync exact PR head `93132bee711b1e66ca9374a9262d8ca010438675` passed hosted GitHub CI with **67 successful checks, zero failures and one unrelated DataPager check skipped**.
+- Hosted Chrome/Edge × InteractiveServer/WebAssembly compatibility checks, plus Firefox and WebKit portal checks, passed. The initially failing shared Edge / Server job was rerun after log inspection; its transient failure was an unrelated MenuItem submenu-viewport probe timeout, not a MediaQuery failure. The rerun passed without product-code changes.
+- The latest `bluent-v3` integration head `48699e9d` (DockPanel #482) was merged into the isolated task branch using merge commit `96b36bdc90ada8cfbad0b63650ec1bc5e5dc25ed`. The sole merge conflict was the shared migration ledger: the already-merged DockPanel entry remains M70 and the MediaQuery entry is now M71. No MediaQuery source/API files conflicted or were changed by this sync.
+- **Post-sync local verification:** Release solution build passed with 0 warnings / 0 errors; full solution tests passed **686/686**; compiled CLR regression tests **24/24**; v3 docs contract **0 findings**; v3 Skills contract **0 errors**; Markdown links checked in **431 files**; public inventory check reported **66/66 families with no drift**. The MediaQuery JS probe passed all boundary/order/deduplication/disposal checks; production Chrome InteractiveServer passed **32/32** and WebAssembly **31/31** again after the sync.
+- Hosted exact-head CI for the synced branch is rerun before merge; the pre-sync green CI result above is retained as historical evidence, not represented as a pass on the new head.
+- **Disposition:** delegated AI technical, design and accessibility-applicability review accepted. This is not a human approval or independent human designer sign-off.
 
 ## Remaining limitations / external gates
 
 - Native OS contrast themes and spoken Narrator/NVDA/VoiceOver are not tested and are not claimed. The non-visual component itself has no interactive accessibility surface; this does not certify every consumer layout.
 - No independent human design review or pixel-diff certification is claimed. Penpot status reflects delegated AI design review only.
-- The PR targets `bluent-v3` only. No merge to `Dev`/`main`, 2.x package changes, NuGet publication or deployment is authorized.
+- The only integration target for this task is `bluent-v3`. No changes to `Dev`/`main`, 2.x packages, NuGet publication or deployments are included.
