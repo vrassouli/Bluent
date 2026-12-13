@@ -99,15 +99,15 @@ Default empty/error text is localized for English and Persian (fa-IR). DataList 
 - Interactive showcase: /components/data-lists
 - Source: src/Bluent.UI.Demo.Pages/Pages/Components/DataLists.razor
 - Focused tests: tests/RegexSampleGeneratorTest/DataListRenderSemanticsTests.cs
-- Task design boards in the owned Bluent v3 Figma working file (Penpot unavailable for this session):
-  - [Anatomy and API](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=483-204)
-  - [States and responsive behavior](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=483-297)
-  - [Keyboard, ARIA, and ownership](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=483-339)
+- **Accepted delegated AI design review:** [Bluent v3 Design System — Penpot page 88](https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=b1a7d3e0-32bb-800d-8008-16b55622b804), file ID `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
+  - Anatomy, selection semantics and public API — board `b1a7d3e0-32bb-800d-8008-16b5565bb798`.
+  - States, themes and responsive behavior — board `b1a7d3e0-32bb-800d-8008-16b55cc8139a`.
+  - Accessibility, keyboard and lifecycle contract — board `b1a7d3e0-32bb-800d-8008-16b5652e3271`.
 
-These are editable engineering design proposals. They are not independent human designer approval or pixel-diff certification.
+The three native editable Penpot boards were reviewed against the merged implementation and retained browser evidence. Production-published InteractiveServer/SignalR checks pass 18/18 on Chrome 158 and 18/18 on Edge 159 (36/36 total). A separate headed Edge 159 run under actual Windows High Contrast Black passes 19/19, including native forced-colors:active / prefers-contrast:more; the harness restores original OS settings exactly. See JSON and PNG evidence in `docs/v3/quality/evidence/issue-475/browser-production/` and `docs/v3/quality/evidence/issue-475/native-windows-high-contrast/`. This is an AI-performed design/engineering acceptance, not an independent human designer signature or pixel-diff certification.
 
 ## Verification limits
 
 The local DataList demo has been runtime-verified in Chrome 158 and Edge 159 using headless browser sessions with visible document state. Both engines exercised collection single-selection, 1,000-record provider multi-selection, 56px fixed row geometry, End to record 999, Home to record 0, ArrowUp/Down movement and non-wrapping boundaries, provider error/retry with selection retention, and keyboard focus. Responsive checks covered 1280x960 and 390x844; no horizontal overflow was observed. LTR and RTL logical placement, listbox naming/roles, multi-select ARIA, and the absence of nested interactive descendants in options were inspected. Screenshots and the test record are in [issue #475 runtime evidence](../quality/evidence/issue-475/README.md).
 
-This evidence does not establish the production InteractiveServer browser matrix, exact-head hosted PR CI, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver acceptance, independent human design approval, or pixel-diff parity. Edge Debug made one development-only request for `/_framework/dotnet-browser-tools/hot-reload-settings.json` that returned 404; app routes and required CSS/JS assets loaded. Do not describe browser-emulated forced-colors or a DOM accessibility tree as native OS/screen-reader certification.
+Production InteractiveServer behavior and native Windows High Contrast Black are separately verified and documented above. Windows Narrator Speech Recap partially verifies the Single/Multiple list names, option labels/positions, multiselectable/selected state and live selected-count summary; see docs/v3/quality/evidence/issue-475/native-windows-high-contrast/narrator-speech-recap.txt. NVDA/VoiceOver and exhaustive spoken keyboard-navigation acceptance, independent human design approval and raster pixel-diff parity remain unverified. Edge Debug made one development-only request for `/_framework/dotnet-browser-tools/hot-reload-settings.json` that returned 404; production-published browser runs recorded no application HTTP errors. Browser-emulated forced-colors or a DOM accessibility tree are not spoken screen-reader evidence.

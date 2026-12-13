@@ -1,0 +1,492 @@
+{
+  "status": "passed",
+  "browserName": "Edge",
+  "browserVersion": "Edg/159.0.4402.55",
+  "renderMode": "Production-published InteractiveServer",
+  "url": "http://127.0.0.1:52900/compatibility/data-lists-server",
+  "checks": [
+    {
+      "name": "Production-published InteractiveServer circuit hydrates DataList showcase",
+      "pass": true,
+      "detail": {
+        "title": "Data Lists â€” Bluent",
+        "ready": "true",
+        "single": {
+          "role": "listbox",
+          "name": "Featured people",
+          "options": 8
+        },
+        "multiple": {
+          "role": "listbox",
+          "name": "All people, multiple selection",
+          "multi": "true",
+          "busy": "false",
+          "options": 14,
+          "first": "N\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+          "indices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        "empty": "No people match the current filter.",
+        "emptyText": "No people match the current filter.",
+        "emptyHtml": "<!--!--><span b-8ysvknq7wj=\"\">No people match the current filter.</span>",
+        "allStatuses": [
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "",
+            "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+          },
+          {
+            "text": "No people match the current filter.",
+            "html": "<div class=\"data-list-empty\" role=\"status\"><!--!--><span b-8ysvknq7wj=\"\">No people match the current filter.</span></div>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "collection-backed Single list renders named listbox with eight options",
+      "pass": true,
+      "detail": {
+        "role": "listbox",
+        "name": "Featured people",
+        "options": 8
+      }
+    },
+    {
+      "name": "provider-backed Multiple list renders named multiselect listbox",
+      "pass": true,
+      "detail": {
+        "role": "listbox",
+        "name": "All people, multiple selection",
+        "multi": "true",
+        "busy": "false",
+        "options": 14,
+        "first": "N\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+        "indices": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "name": "Virtualize renders partial window from 1,000-record provider",
+      "pass": true,
+      "detail": {
+        "role": "listbox",
+        "name": "All people, multiple selection",
+        "multi": "true",
+        "busy": "false",
+        "options": 14,
+        "first": "N\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+        "indices": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    {
+      "name": "empty collection renders supplied role=status content",
+      "pass": true,
+      "detail": "No people match the current filter."
+    },
+    {
+      "name": "Blazor InteractiveServer SignalR WebSocket handshake succeeds",
+      "pass": true,
+      "detail": [
+        {
+          "url": "ws://127.0.0.1:52900/_blazor?id=6LOb7F8sEnEksLndTbj1-w",
+          "status": 101
+        }
+      ]
+    },
+    {
+      "name": "Single pointer selection updates aria-selected and parent binding",
+      "pass": true,
+      "detail": {
+        "selected": "N\nName 0 Last name 0\nNationality 0 Â· 12/13/2026",
+        "status": "Selected: Name 0 Last name 0"
+      }
+    },
+    {
+      "name": "provider selection updates aria-selected and bound selection snapshot",
+      "pass": true,
+      "detail": {
+        "selected": "✓\nN\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+        "status": "Selected records: 1"
+      }
+    },
+    {
+      "name": "End navigates to and focuses absolute provider record 999",
+      "pass": true,
+      "detail": {
+        "index": "999",
+        "text": "N\nName 999 Last name 999\nRecord #999 Â· Nationality 999",
+        "focused": true
+      }
+    },
+    {
+      "name": "Home returns to and focuses absolute provider record 0",
+      "pass": true,
+      "detail": {
+        "index": "0",
+        "text": "✓\nN\nName 0 Last name 0\nRecord #0 Â· Nationality 0"
+      }
+    },
+    {
+      "name": "ArrowDown advances to absolute provider record 1",
+      "pass": true,
+      "detail": {
+        "index": "1",
+        "text": "N\nName 1 Last name 1\nRecord #1 Â· Nationality 1"
+      }
+    },
+    {
+      "name": "Multiple keyboard focus movement preserves selection of record 0",
+      "pass": true,
+      "detail": {
+        "selected": "✓\nN\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+        "status": "Selected records: 1"
+      }
+    },
+    {
+      "name": "provider exception renders accessible role=alert",
+      "pass": true,
+      "detail": "Unable to load records."
+    },
+    {
+      "name": "Retry recovers provider rows and preserves user selection",
+      "pass": true,
+      "detail": {
+        "options": 14,
+        "status": "Selected records: 1",
+        "selected": "0"
+      }
+    },
+    {
+      "name": "390px viewport avoids document-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 390,
+        "documentWidth": 375,
+        "bodyWidth": 359
+      }
+    },
+    {
+      "name": "DataList inherits RTL direction through logical layout",
+      "pass": true,
+      "detail": {
+        "dir": "rtl",
+        "listDirection": "rtl"
+      }
+    },
+    {
+      "name": "Dark theme can be applied without runtime failure",
+      "pass": true,
+      "detail": {
+        "theme": "dark",
+        "listColor": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "forced-colors browser emulation activates (not native Windows acceptance)",
+      "pass": true,
+      "detail": {
+        "active": true
+      }
+    }
+  ],
+  "initial": {
+    "title": "Data Lists â€” Bluent",
+    "ready": "true",
+    "single": {
+      "role": "listbox",
+      "name": "Featured people",
+      "options": 8
+    },
+    "multiple": {
+      "role": "listbox",
+      "name": "All people, multiple selection",
+      "multi": "true",
+      "busy": "false",
+      "options": 14,
+      "first": "N\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+      "indices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "empty": "No people match the current filter.",
+    "emptyText": "No people match the current filter.",
+    "emptyHtml": "<!--!--><span b-8ysvknq7wj=\"\">No people match the current filter.</span>",
+    "allStatuses": [
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "",
+        "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+      },
+      {
+        "text": "No people match the current filter.",
+        "html": "<div class=\"data-list-empty\" role=\"status\"><!--!--><span b-8ysvknq7wj=\"\">No people match the current filter.</span></div>"
+      }
+    ]
+  },
+  "singleAfter": {
+    "selected": "N\nName 0 Last name 0\nNationality 0 Â· 12/13/2026",
+    "status": "Selected: Name 0 Last name 0"
+  },
+  "selectedBeforeKeyboard": {
+    "selected": "✓\nN\nName 0 Last name 0\nRecord #0 Â· Nationality 0",
+    "status": "Selected records: 1"
+  },
+  "keyboard": {
+    "end": {
+      "index": "999",
+      "text": "N\nName 999 Last name 999\nRecord #999 Â· Nationality 999",
+      "focused": true
+    },
+    "home": {
+      "index": "0",
+      "text": "✓\nN\nName 0 Last name 0\nRecord #0 Â· Nationality 0"
+    },
+    "down": {
+      "index": "1",
+      "text": "N\nName 1 Last name 1\nRecord #1 Â· Nationality 1"
+    }
+  },
+  "providerFailure": "Unable to load records.",
+  "retry": {
+    "options": 14,
+    "status": "Selected records: 1",
+    "selected": "0"
+  },
+  "responsive": {
+    "viewport": 390,
+    "documentWidth": 375,
+    "bodyWidth": 359
+  },
+  "rtl": {
+    "dir": "rtl",
+    "listDirection": "rtl"
+  },
+  "dark": {
+    "theme": "dark",
+    "listColor": "rgb(255, 255, 255)"
+  },
+  "forcedColorsEmulated": true,
+  "signalRHandshakes": [
+    {
+      "url": "ws://127.0.0.1:52900/_blazor?id=6LOb7F8sEnEksLndTbj1-w",
+      "status": 101
+    }
+  ],
+  "consoleErrors": [],
+  "httpFailures": [],
+  "evidenceDirectory": "D:\\projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-475\\browser-production"
+}
