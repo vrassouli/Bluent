@@ -1,0 +1,486 @@
+{
+  "issue": 484,
+  "mode": "Server",
+  "browser": "Dedicated Chrome DevTools session",
+  "cdpPort": 52255,
+  "route": "/compatibility/media-queries-server",
+  "origin": "http://127.0.0.1:52674",
+  "generatedAt": "2026-12-13T19:02:06.212Z",
+  "checksPassed": 32,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "interactive renderer initialized",
+      "pass": true,
+      "details": {
+        "renderer": "Server",
+        "breakpoint": "Xl",
+        "count": 1,
+        "width": 1280
+      }
+    },
+    {
+      "name": "initial largest matching breakpoint",
+      "pass": true,
+      "details": {
+        "renderer": "Server",
+        "breakpoint": "Xl",
+        "count": 1,
+        "width": 1280
+      }
+    },
+    {
+      "name": "initial callback delivered once",
+      "pass": true,
+      "details": {
+        "renderer": "Server",
+        "breakpoint": "Xl",
+        "count": 1,
+        "width": 1280
+      }
+    },
+    {
+      "name": "six unique breakpoint queries installed",
+      "pass": true,
+      "details": {
+        "queries": [
+          "(min-width: 0px)",
+          "(min-width: 576px)",
+          "(min-width: 768px)",
+          "(min-width: 992px)",
+          "(min-width: 1200px)",
+          "(min-width: 1400px)"
+        ],
+        "adds": 6,
+        "removes": 0,
+        "active": 6
+      }
+    },
+    {
+      "name": "six listeners registered",
+      "pass": true,
+      "details": {
+        "queries": [
+          "(min-width: 0px)",
+          "(min-width: 576px)",
+          "(min-width: 768px)",
+          "(min-width: 992px)",
+          "(min-width: 1200px)",
+          "(min-width: 1400px)"
+        ],
+        "adds": 6,
+        "removes": 0,
+        "active": 6
+      }
+    },
+    {
+      "name": "viewport 320px reports Xs exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "breakpoint": "Xs",
+        "count": 2,
+        "previous": {
+          "breakpoint": "Xl",
+          "count": 1
+        }
+      }
+    },
+    {
+      "name": "viewport 575px reports Xs exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 575,
+        "breakpoint": "Xs",
+        "count": 2,
+        "previous": {
+          "breakpoint": "Xs",
+          "count": 2
+        }
+      }
+    },
+    {
+      "name": "viewport 576px reports Sm exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 576,
+        "breakpoint": "Sm",
+        "count": 3,
+        "previous": {
+          "breakpoint": "Xs",
+          "count": 2
+        }
+      }
+    },
+    {
+      "name": "viewport 577px reports Sm exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 577,
+        "breakpoint": "Sm",
+        "count": 3,
+        "previous": {
+          "breakpoint": "Sm",
+          "count": 3
+        }
+      }
+    },
+    {
+      "name": "viewport 767px reports Sm exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 767,
+        "breakpoint": "Sm",
+        "count": 3,
+        "previous": {
+          "breakpoint": "Sm",
+          "count": 3
+        }
+      }
+    },
+    {
+      "name": "viewport 768px reports Md exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 768,
+        "breakpoint": "Md",
+        "count": 4,
+        "previous": {
+          "breakpoint": "Sm",
+          "count": 3
+        }
+      }
+    },
+    {
+      "name": "viewport 769px reports Md exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 769,
+        "breakpoint": "Md",
+        "count": 4,
+        "previous": {
+          "breakpoint": "Md",
+          "count": 4
+        }
+      }
+    },
+    {
+      "name": "viewport 991px reports Md exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 991,
+        "breakpoint": "Md",
+        "count": 4,
+        "previous": {
+          "breakpoint": "Md",
+          "count": 4
+        }
+      }
+    },
+    {
+      "name": "viewport 992px reports Lg exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 992,
+        "breakpoint": "Lg",
+        "count": 5,
+        "previous": {
+          "breakpoint": "Md",
+          "count": 4
+        }
+      }
+    },
+    {
+      "name": "viewport 993px reports Lg exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 993,
+        "breakpoint": "Lg",
+        "count": 5,
+        "previous": {
+          "breakpoint": "Lg",
+          "count": 5
+        }
+      }
+    },
+    {
+      "name": "viewport 1199px reports Lg exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1199,
+        "breakpoint": "Lg",
+        "count": 5,
+        "previous": {
+          "breakpoint": "Lg",
+          "count": 5
+        }
+      }
+    },
+    {
+      "name": "viewport 1200px reports Xl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1200,
+        "breakpoint": "Xl",
+        "count": 6,
+        "previous": {
+          "breakpoint": "Lg",
+          "count": 5
+        }
+      }
+    },
+    {
+      "name": "viewport 1201px reports Xl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1201,
+        "breakpoint": "Xl",
+        "count": 6,
+        "previous": {
+          "breakpoint": "Xl",
+          "count": 6
+        }
+      }
+    },
+    {
+      "name": "viewport 1399px reports Xl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1399,
+        "breakpoint": "Xl",
+        "count": 6,
+        "previous": {
+          "breakpoint": "Xl",
+          "count": 6
+        }
+      }
+    },
+    {
+      "name": "viewport 1400px reports Xxl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1400,
+        "breakpoint": "Xxl",
+        "count": 7,
+        "previous": {
+          "breakpoint": "Xl",
+          "count": 6
+        }
+      }
+    },
+    {
+      "name": "viewport 1440px reports Xxl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1440,
+        "breakpoint": "Xxl",
+        "count": 7,
+        "previous": {
+          "breakpoint": "Xxl",
+          "count": 7
+        }
+      }
+    },
+    {
+      "name": "viewport 1400px reports Xxl exactly once per transition",
+      "pass": true,
+      "details": {
+        "width": 1400,
+        "breakpoint": "Xxl",
+        "count": 7,
+        "previous": {
+          "breakpoint": "Xxl",
+          "count": 7
+        }
+      }
+    },
+    {
+      "name": "stable viewport resize produces no duplicate callback",
+      "pass": true,
+      "details": {
+        "duplicate": 7,
+        "count": 7
+      }
+    },
+    {
+      "name": "consumer RTL toggle works",
+      "pass": true,
+      "details": {
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "RTL does not invert viewport thresholds",
+      "pass": true,
+      "details": {
+        "direction": "rtl",
+        "count": 7
+      }
+    },
+    {
+      "name": "browser media preference emulation applied",
+      "pass": true,
+      "details": {
+        "dark": true,
+        "forcedColors": true,
+        "reduced": true,
+        "count": 7
+      }
+    },
+    {
+      "name": "non-breakpoint media preferences do not invoke callback",
+      "pass": true,
+      "details": {
+        "dark": true,
+        "forcedColors": true,
+        "reduced": true,
+        "count": 7
+      }
+    },
+    {
+      "name": "consumer probe has no horizontal overflow at 320px",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304
+      }
+    },
+    {
+      "name": "navigation releases all six matchMedia listeners",
+      "pass": true,
+      "details": {
+        "routeGone": true,
+        "active": 0,
+        "adds": 6,
+        "removes": 6
+      }
+    },
+    {
+      "name": "InteractiveServer circuit WebSocket established",
+      "pass": true,
+      "details": {
+        "sockets": [
+          101
+        ]
+      }
+    },
+    {
+      "name": "no browser page exceptions",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "no browser console errors",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "transitions": [
+    {
+      "width": 1280,
+      "breakpoint": "Xl",
+      "callbackCount": 1
+    },
+    {
+      "width": 320,
+      "breakpoint": "Xs",
+      "callbackCount": 2
+    },
+    {
+      "width": 575,
+      "breakpoint": "Xs",
+      "callbackCount": 2
+    },
+    {
+      "width": 576,
+      "breakpoint": "Sm",
+      "callbackCount": 3
+    },
+    {
+      "width": 577,
+      "breakpoint": "Sm",
+      "callbackCount": 3
+    },
+    {
+      "width": 767,
+      "breakpoint": "Sm",
+      "callbackCount": 3
+    },
+    {
+      "width": 768,
+      "breakpoint": "Md",
+      "callbackCount": 4
+    },
+    {
+      "width": 769,
+      "breakpoint": "Md",
+      "callbackCount": 4
+    },
+    {
+      "width": 991,
+      "breakpoint": "Md",
+      "callbackCount": 4
+    },
+    {
+      "width": 992,
+      "breakpoint": "Lg",
+      "callbackCount": 5
+    },
+    {
+      "width": 993,
+      "breakpoint": "Lg",
+      "callbackCount": 5
+    },
+    {
+      "width": 1199,
+      "breakpoint": "Lg",
+      "callbackCount": 5
+    },
+    {
+      "width": 1200,
+      "breakpoint": "Xl",
+      "callbackCount": 6
+    },
+    {
+      "width": 1201,
+      "breakpoint": "Xl",
+      "callbackCount": 6
+    },
+    {
+      "width": 1399,
+      "breakpoint": "Xl",
+      "callbackCount": 6
+    },
+    {
+      "width": 1400,
+      "breakpoint": "Xxl",
+      "callbackCount": 7
+    },
+    {
+      "width": 1440,
+      "breakpoint": "Xxl",
+      "callbackCount": 7
+    },
+    {
+      "width": 1400,
+      "breakpoint": "Xxl",
+      "callbackCount": 7
+    }
+  ],
+  "disposal": {
+    "routeGone": true,
+    "active": 0,
+    "adds": 6,
+    "removes": 6
+  },
+  "webSocketHandshakeStatuses": [
+    101
+  ],
+  "finalState": {
+    "url": "http://127.0.0.1:52674/"
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshot": "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-484/browser/mediaquery-chrome-server.png"
+}

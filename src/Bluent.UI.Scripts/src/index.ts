@@ -12,10 +12,11 @@ import { ToolbarKeyboard } from './Toolbar/ToolbarKeyboard';
 import { Popover } from './Popover/Popover';
 import { ScrollSync } from './ScrollSync/ScrollSync';
 import { Theme } from './Theme/Theme';
+import { MediaQueryObserver } from './MediaQuery/MediaQuery';
 
 // Import initialization (was side-effect); export explicitly
 import { initializeBluentUI } from './autoInit';
 
-export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, NavListKeyboard, Popover, ScrollSync, TabListKeyboard, ToolbarKeyboard, Theme, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard, scrollToVirtualListItem };
+export { AudioCapture, DataGrid, DomHelper, Overflow, OtpField, NavListKeyboard, Popover, ScrollSync, TabListKeyboard, ToolbarKeyboard, Theme, MediaQueryObserver, initializeBluentUI, initializeCardKeyboard, attachDropdownListKeyboard, detachDropdownListKeyboard, attachDropdownListTriggerKeyboard, detachDropdownListTriggerKeyboard, scrollVirtualizedItem, attachListKeyboard, detachListKeyboard, scrollToVirtualListItem };
 export { getTextSelection, setTextSelection, trackTextSelection, stopTrackingTextSelection } from './TextField/TextField';
 export { attachTreeKeyboard, detachTreeKeyboard, isTreeRtl, activateTreeItem } from "./Tree/TreeKeyboard";

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### MediaQuery (#484) — reactive viewport breakpoint observer
+
+- Preserve the existing `OnChange` and injected `DomHelper` public contract and all six breakpoint values while extending `OnChange` from an initial-only sample to distinct viewport breakpoint transitions. Browser listeners and JS/.NET references are disposed with the component; interop begins after interactive rendering so static prerender remains browser-independent.
+- Keep MediaQuery non-visual: consumer content, semantics, keyboard/focus, data and loading/error/empty states remain consumer-owned. Add the `/components/media-queries` showcase, v3 reference/design/API inventory, task Skill and migration M70. Existing 2.x docs/packages are unchanged.
+- Unreleased and isolated to the v3 task branch; real Chrome/Edge × WebAssembly/production InteractiveServer and exact-head CI remain verification gates.
+
 ### TileLayout (#481) — narrow-parent responsive sizing
 
 - Keep the existing `ChildContent`, `CellMinWidth` and `CellGap` public contract and inherited Bluent component attributes. Correct the CSS Grid minimum track so a tile minimum larger than a narrow parent shrinks to the available inline size instead of overflowing that container. Preserve auto-fill wrapping, CSS-only rendering, native child semantics and host-owned loading/empty/error behavior.
