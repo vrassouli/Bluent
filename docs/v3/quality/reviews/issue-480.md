@@ -1,7 +1,7 @@
 # Bluent v3 SplitPanel â€” AI-performed review (#480)
 
 **Review date:** 2026-12-13
-**Reviewed implementation commit:** `58a718a01fa205387bd61318d67742e8f912cbc0`
+**Reviewed implementation commit:** `9a6f36c2`
 **Branch:** `v3/issue-480-splitpanel`
 **PR target:** `bluent-v3`
 **Reviewer:** AI-performed technical, design-parity and accessibility-source review. No human review or designer sign-off is represented here.
@@ -53,7 +53,7 @@ No unresolved blocking product-code finding was observed in the reviewed scope.
 - SSR demo Release build: passed.
 - Production-published `InteractiveServer` browser probe: Chrome 21/21, Edge 21/21; zero runtime errors and zero HTTP failures. See [browser evidence](../evidence/issue-480/README.md).
 
-The implementation and evidence above were reviewed at commit `58a718a01fa205387bd61318d67742e8f912cbc0`. Hosted PR checks are tracked on the final branch head separately.
+The implementation and evidence above were reviewed at commit `9a6f36c2`. Hosted PR checks are tracked on the final branch head separately.
 
 ## Residual limitations
 
