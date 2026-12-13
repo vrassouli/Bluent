@@ -1,0 +1,107 @@
+@page "/compatibility/tile-layouts-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+@using Bluent.UI.Components
+
+<PageTitle>TileLayout WebAssembly probe</PageTitle>
+
+<div class="p-5 tile-layout-wasm-probe">
+    <h1>TileLayout WebAssembly probe</h1>
+    <p>Issue #481 live WebAssembly interaction and responsive layout fixture.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label for="tile-min-width">Cell minimum width</label>
+            <select id="tile-min-width" class="form-select" @bind="_cellMinWidth">
+                <option value="200px">200px</option>
+                <option value="240px">240px</option>
+                <option value="300px">300px</option>
+                <option value="360px">360px</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label for="tile-gap">Cell gap</label>
+            <select id="tile-gap" class="form-select" @bind="_cellGap">
+                <option value="0">0</option>
+                <option value="1rem">1rem</option>
+                <option value="24px">24px</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label for="tile-direction">Direction</label>
+            <select id="tile-direction" class="form-select" @bind="_direction">
+                <option value="ltr">LTR</option>
+                <option value="rtl">RTL</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label for="tile-count">Rendered children</label>
+            <select id="tile-count" class="form-select" @bind="_tileCount">
+                <option value="6">6</option>
+                <option value="18">18</option>
+                <option value="48">48</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="tile-layout-wasm-frame" dir="@_direction">
+        <TileLayout CellMinWidth="@_cellMinWidth"
+                    CellGap="@_cellGap"
+                    Class="tile-layout-wasm-grid"
+                    Style="inline-size: 100%; min-inline-size: 0;"
+                    data-testid="tile-layout-playground">
+            @foreach (var number in Enumerable.Range(1, _tileCount))
+            {
+                <article class="tile-layout-wasm-card" @key="number">
+                    <span class="tile-layout-wasm-index">@number.ToString("D2")</span>
+                    <h2>Workspace @number</h2>
+                    <p>Native child content stays in source order as the grid wraps.</p>
+                    <button type="button"
+                            class="tile-layout-wasm-action"
+                            @onclick="() => SelectTile(number)">Open workspace @number</button>
+                </article>
+            }
+        </TileLayout>
+    </div>
+
+    <p data-testid="tile-layout-selection" aria-live="polite">@(_selectedTile is null ? "No workspace selected." : $"Selected workspace {_selectedTile}.")</p>
+
+    <section class="tile-layout-wasm-narrow" aria-labelledby="tile-layout-wasm-narrow-title">
+        <h2 id="tile-layout-wasm-narrow-title">Constrained parent</h2>
+        <TileLayout CellMinWidth="360px"
+                    CellGap="16px"
+                    Class="tile-layout-wasm-grid"
+                    data-testid="tile-layout-narrow">
+            <article class="tile-layout-wasm-card"><h3>Constrained tile</h3><p>360px requested minimum inside a 320px parent.</p></article>
+            <article class="tile-layout-wasm-card"><h3>Second tile</h3><p>Wraps in the next row.</p></article>
+        </TileLayout>
+    </section>
+
+    <span id="tile-layout-interactive-ready"
+          data-testid="tile-layout-interactive-ready"
+          data-ready="@(_ready ? "true" : "false")"
+          class="visually-hidden"
+          role="status">TileLayout WebAssembly ready</span>
+</div>
+
+@code {
+    private string _cellMinWidth = "300px";
+    private string _cellGap = "1rem";
+    private string _direction = "ltr";
+    private int _tileCount = 18;
+    private int? _selectedTile;
+    private bool _ready;
+
+    private void SelectTile(int number) => _selectedTile = number;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

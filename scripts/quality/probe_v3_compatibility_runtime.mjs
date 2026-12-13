@@ -31,6 +31,7 @@ async function allocateHostOrigin(){
 let host,url;
 
 let app,browser,cdp;const checks=[],errors=[],browserStartupAttempts=[],cleanupAttempts=[],imageEvidence=[];
+let tileLayoutEvidence=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // CSS-computed text vs opaque host surface, narrow scoped test of contrast
 // in THIS sample host; not universal WCAG or native OS/AT certification.
@@ -333,6 +334,114 @@ try {
  assert("7 distinct screenshots captured for intended scenarios",
    imageEvidence.length===7&&new Set(imageEvidence.map(x=>x.sha256)).size===7,
    {count:imageEvidence.length,unique:new Set(imageEvidence.map(x=>x.sha256)).size});
+
+ // Issue #481 component-specific smoke. The shared public showcase is exercised
+ // in InteractiveServer; a lightweight fixture using the same TileLayout
+ // component/API is exercised in InteractiveWebAssembly. This is deliberately
+ // separate from the generic Button/TextField compatibility smoke above.
+ try{
+  const tileRoute=host+(mode==="Server"
+   ? "/compatibility/tile-layouts-server"
+   : "/compatibility/tile-layouts-wasm");
+  await cdp.send("Page.navigate",{url:tileRoute});
+  const ready=await until(async()=>await cdp.js(
+   "document.querySelector('[data-testid=\\\"tile-layout-interactive-ready\\\"]')?.dataset.ready==='true'"),
+   "TileLayout "+mode+" page hydrated",110000);
+  assert("TileLayout interactive readiness marker",ready===true,{route:tileRoute,ready});
+
+  const tileSelect=async(id,value)=>{
+   const changed=await cdp.js("(()=>{const e=document.getElementById("+JSON.stringify(id)+");if(!e)return false;"+
+    "const setter=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;"+
+    "setter.call(e,"+JSON.stringify(value)+");e.dispatchEvent(new Event('change',{bubbles:true}));return true;})()");
+   assert("TileLayout control exists: "+id,changed===true,{id,value});
+  };
+  const initial=await cdp.js("(()=>{const r=document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]');"+
+   "const f=document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame');"+
+   "return {count:r?.children.length,min:document.getElementById('tile-min-width')?.value,"+
+   "gap:document.getElementById('tile-gap')?.value,direction:document.getElementById('tile-direction')?.value,"+
+   "frameDirection:f?.dir,rootClass:r?.className,rootRole:r?.getAttribute('role'),tabIndex:r?.getAttribute('tabindex')};})()");
+  assert("TileLayout starts with 18 caller-owned children",initial.count===18,initial);
+  assert("TileLayout default min width and gap",initial.min==="300px"&&initial.gap==="1rem",initial);
+  assert("TileLayout remains a non-interactive generic layout wrapper",initial.rootRole===null&&initial.tabIndex===null,initial);
+
+  await tileSelect("tile-count","48");
+  await until(async()=>await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')?.children.length===48"),
+    "TileLayout 48 live children",25000);
+  assert("TileLayout selection re-renders 48 children",await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')?.children.length===48"),
+    {expected:48});
+
+  await tileSelect("tile-min-width","360px");
+  await until(async()=>await cdp.js("getComputedStyle(document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')).getPropertyValue('--tile-cell-width').trim()==='360px'"),
+    "TileLayout min-width callback",25000);
+  await tileSelect("tile-gap","24px");
+  await until(async()=>await cdp.js("getComputedStyle(document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')).gap==='24px'"),
+    "TileLayout gap callback",25000);
+  const configured=await cdp.js("(()=>{const r=document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]');"+
+   "return {width:getComputedStyle(r).getPropertyValue('--tile-cell-width').trim(),gap:getComputedStyle(r).gap,"+
+   "columns:getComputedStyle(r).gridTemplateColumns,children:r.children.length};})()");
+  assert("TileLayout live CSS length parameters update the grid",configured.width==="360px"&&configured.gap==="24px"&&configured.children===48,configured);
+
+  await tileSelect("tile-direction","rtl");
+  await until(async()=>await cdp.js("document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame')?.dir==='rtl'"),
+    "TileLayout RTL host direction",25000);
+  const rtl=await cdp.js("(()=>{const r=document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]'),f=document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame');"+
+   "const title=e=>e.querySelector('h2,h3')?.textContent.trim();return {dir:f?.dir,computed:getComputedStyle(r).direction,"+
+   "first:[...r.children].slice(0,2).map(title),count:r.children.length};})()");
+  assert("TileLayout RTL follows the host without reordering children",rtl.dir==="rtl"&&rtl.computed==="rtl"&&rtl.first[0]==="Workspace 1"&&rtl.first[1]==="Workspace 2",rtl);
+
+  const firstTileFocus=await cdp.js("(()=>{const b=[...document.querySelectorAll('.tile-layout-demo-action,.tile-layout-wasm-action')];if(b.length<2)return false;b[0].focus();return document.activeElement===b[0];})()");
+  assert("TileLayout first native child action receives focus",firstTileFocus===true,{firstTileFocus});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  const nextTileFocus=await cdp.js("(()=>{const b=[...document.querySelectorAll('.tile-layout-demo-action,.tile-layout-wasm-action')];return b.length>1&&document.activeElement===b[1];})()");
+  assert("TileLayout native Tab order follows child DOM order",nextTileFocus===true,{nextTileFocus});
+
+  const actionClick=await cdp.js("(()=>{const b=[...document.querySelectorAll('.tile-layout-demo-action,.tile-layout-wasm-action')].find(x=>x.textContent.trim()==='Open workspace 12');"+
+   "if(!b)return false;b.scrollIntoView({block:'center',inline:'center'});b.click();return true;})()");
+  assert("TileLayout child action exists",actionClick===true,{workspace:12});
+  const selection=await until(async()=>await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-selection\\\"]')?.textContent.trim()==='Selected workspace 12.'"),
+    "TileLayout child click callback",20000);
+  assert("TileLayout child event reaches its consumer callback",selection===true,{selected:await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-selection\\\"]')?.textContent.trim()")});
+
+  const desktop=await cdp.js("(()=>{const r=document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]'),f=document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame');return {viewport:innerWidth,documentScroll:document.documentElement.scrollWidth,frame:{width:f.getBoundingClientRect().width,scroll:f.scrollWidth,client:f.clientWidth},root:{width:r.getBoundingClientRect().width,scroll:r.scrollWidth,client:r.clientWidth,count:r.children.length,columns:getComputedStyle(r).gridTemplateColumns,gap:getComputedStyle(r).gap}};})()");
+  assert("TileLayout desktop has no own horizontal overflow",desktop.documentScroll<=desktop.viewport+1&&desktop.frame.scroll<=desktop.frame.client+1&&desktop.root.scroll<=desktop.root.client+1,desktop);
+
+  await cdp.send("Emulation.setDeviceMetricsOverride",{width:320,height:820,deviceScaleFactor:1,mobile:false});
+  await wait(180);
+  const mobile=await cdp.js("(()=>{const r=document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]'),n=document.querySelector('[data-testid=\\\"tile-layout-narrow\\\"]'),f=document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame');const b=e=>({width:e.getBoundingClientRect().width,client:e.clientWidth,scroll:e.scrollWidth,columns:getComputedStyle(e).gridTemplateColumns});return {viewport:innerWidth,documentScroll:document.documentElement.scrollWidth,frame:b(f),root:b(r),narrowParent:b(n.parentElement),narrow:b(n),count:r.children.length,direction:f.dir,tableResponsive:(()=>{const e=document.querySelector('.tile-layout-page .table-responsive');if(!e)return null;const rect=e.getBoundingClientRect();return {x:Math.round(rect.x*10)/10,right:Math.round(rect.right*10)/10,width:Math.round(rect.width*10)/10,client:e.clientWidth,scroll:e.scrollWidth,overflowX:getComputedStyle(e).overflowX};})(),selection:document.querySelector('[data-testid=\\\"tile-layout-selection\\\"]')?.textContent.trim()};})()");
+  assert("TileLayout 320px layout does not create document or container overflow",mobile.documentScroll<=321&&mobile.frame.scroll<=mobile.frame.client+1&&mobile.root.scroll<=mobile.root.client+1&&mobile.narrow.scroll<=mobile.narrow.client+1,mobile);
+  assert("TileLayout configured 360px minimum clamps within narrow parent",parseFloat(mobile.narrow.columns)<=mobile.narrow.client+1&&mobile.narrow.width<=mobile.narrowParent.client+1,mobile);
+  assert("TileLayout RTL child order remains source order on mobile",mobile.direction==="rtl"&&mobile.count===48,mobile);
+
+  const ax=await cdp.send("Accessibility.getFullAXTree");
+  const namedAction=ax.nodes.filter(n=>!n.ignored&&n.role?.value==="button"&&n.name?.value==="Open workspace 12");
+  const hasGridRole=ax.nodes.some(n=>!n.ignored&&["grid","listbox"].includes(n.role?.value));
+  assert("TileLayout exposes native child button name in AX tree",namedAction.length>0,{count:namedAction.length});
+  assert("TileLayout does not invent an interactive grid/listbox AX role",!hasGridRole,{hasGridRole});
+
+  await tileSelect("tile-direction","ltr");
+  await until(async()=>await cdp.js("document.querySelector('.tile-layout-playground-frame,.tile-layout-wasm-frame')?.dir==='ltr'"),"TileLayout LTR host direction",25000);
+  await tileSelect("tile-count","18");
+  await until(async()=>await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')?.children.length===18"),"TileLayout reset child count",25000);
+  await tileSelect("tile-min-width","300px");
+  await tileSelect("tile-gap","1rem");
+  await until(async()=>await cdp.js("getComputedStyle(document.querySelector('[data-testid=\\\"tile-layout-playground\\\"]')).gap==='16px'"),"TileLayout reset CSS dimensions",25000);
+  const tileLayoutImages=[];
+  for(const item of [{width:1280,height:820,name:"desktop"},{width:320,height:820,name:"mobile"}]){
+   await cdp.send("Emulation.setDeviceMetricsOverride",{width:item.width,height:item.height,deviceScaleFactor:1,mobile:false});
+   await wait(120);
+   const screenshot=await cdp.send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
+   const bytes=Buffer.from(screenshot.data,"base64");
+   const filename="tile-layout-"+mode.toLowerCase()+"-"+browserName.toLowerCase()+"-"+item.name+".png";
+   writeFileSync(join(dest,filename),bytes);
+   const inspection=inspectV3Png(bytes,{width:item.width,height:item.height});
+   tileLayoutImages.push({filename,...inspection});
+   assert("TileLayout "+item.name+" PNG integrity",inspection.uniqueSampleColors>=4,inspection);
+  }
+  assert("TileLayout desktop/mobile screenshots are distinct",new Set(tileLayoutImages.map(x=>x.sha256)).size===2,tileLayoutImages);
+  tileLayoutEvidence={route:tileRoute,mode,browser:browserName,initial,configured,rtl,selection:await cdp.js("document.querySelector('[data-testid=\\\"tile-layout-selection\\\"]')?.textContent.trim()"),desktop,mobile,accessibility:{namedActionCount:namedAction.length,hasGridRole},screenshots:tileLayoutImages};
+  writeFileSync(join(dest,"tile-layout-"+mode.toLowerCase()+"-"+browserName.toLowerCase()+".json"),JSON.stringify({schema:1,...tileLayoutEvidence},null,2));
+ }catch(e){errors.push("TileLayout component browser probe failed: "+String(e.stack||e).slice(-5000));}
  // #425 NATIVE browser site zoom, not CSS root font scaling or CDP emulated
  // viewport. Launch two dedicated Chromium profiles with persisted per-host
  // zoom preferences and run the same actual published Blazor component page.
@@ -363,7 +472,7 @@ try {
 } catch(e){errors.push(String(e.stack||e));}
 finally{
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
-  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors},null,2));
+  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  cdp?.close();
  for(const p of [browser,app])if(p&&p.exitCode===null)p.kill();
  cleanupAttempts.push({phase:"final",...cleanupOwnedBrowserProcesses(work)});
@@ -372,7 +481,7 @@ finally{
  // Write again to preserve actual cleanup evidence, not just test assertions.
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
   JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",
-   browserStartupAttempts,cleanupAttempts,imageEvidence,checks,errors},null,2));
+   browserStartupAttempts,cleanupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  try{rmSync(work,{recursive:true,force:true,maxRetries:4,retryDelay:300});}catch{}
  console.log("Blazor "+mode+" "+browserName+": "+checks.filter(x=>x.pass).length+"/"+checks.length+" checks, "+errors.length+" errors");
  for(const error of errors)console.error("FAIL",error);
