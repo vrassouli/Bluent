@@ -51,4 +51,4 @@ The browser probe now asserts the actual title geometry/scroll width and no page
 
 ## Release isolation
 
-No merge, cherry-pick, package publication or deployment to `Dev`, `main`, stable/release branches or Bluent 2.x was performed. The task remains unreleased and the integration target remains `bluent-v3`.
+The work was merged only into `bluent-v3` through PR #638. No merge, cherry-pick, package publication or deployment to `Dev`, `main`, stable/release branches or Bluent 2.x was performed. The component remains unreleased pending the separate Bluent v3 release decision.
