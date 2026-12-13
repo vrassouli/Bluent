@@ -10,7 +10,7 @@
     .tile-layout-demo-card__status { color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase100); }
     .tile-layout-demo-action { align-self: flex-start; max-inline-size: 100%; padding: 0.4rem 0.65rem; border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font: inherit; cursor: pointer; }
     .tile-layout-demo-action:hover { background: var(--colorNeutralBackground1Hover); }
-    .tile-layout-demo-action:focus-visible { outline: 2px solid var(--colorStrokeFocus2, Highlight); outline-offset: 2px; }
+    .tile-layout-demo-action:focus-visible { outline: 2px solid var(--colorBrandBackground); outline-offset: 2px; }
     .tile-layout-demo-nested-grid { min-inline-size: 0; }
     .tile-layout-demo-nested-cell { min-inline-size: 0; padding: 0.5rem; border-radius: var(--borderRadiusSmall); background: var(--colorNeutralBackground2); overflow-wrap: anywhere; }
     .tile-layout-demo-skeleton { block-size: 2rem; border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground3); }

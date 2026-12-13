@@ -120,6 +120,11 @@ public sealed class TileLayoutRenderSemanticsTests
             "..", "..", "..", "..", "..",
             "src", "Bluent.UI", "Styles", "Components", "_tile-layout.scss");
         var stylesheet = File.ReadAllText(Path.GetFullPath(stylesheetPath));
+        var demoStylesheetPath = Path.GetFullPath(Path.Combine(
+            TestContext.CurrentContext.TestDirectory,
+            "..", "..", "..", "..", "..",
+            "src", "Bluent.UI.Demo.Pages", "Pages", "Components", "TileLayouts.razor.css"));
+        var demoStylesheet = File.ReadAllText(demoStylesheetPath);
 
         Assert.Multiple(() =>
         {
@@ -129,6 +134,9 @@ public sealed class TileLayoutRenderSemanticsTests
             Assert.That(stylesheet, Does.Contain("box-sizing: border-box"));
             Assert.That(stylesheet, Does.Not.Contain("overflow: hidden"));
             Assert.That(stylesheet, Does.Not.Contain("overflow-x: auto"));
+            Assert.That(demoStylesheet, Does.Contain("outline: 2px solid var(--colorBrandBackground)"));
+            Assert.That(demoStylesheet, Does.Contain("outline-color: Highlight"));
+            Assert.That(demoStylesheet, Does.Not.Contain("--colorStrokeFocus2"));
         });
     }
 
