@@ -62,7 +62,7 @@
 | Compiled CLR contract regression tests | Passed, 23/23 |
 | v3 docs contract | Passed, 0 findings |
 | v3 Skill contract | Passed, 0 errors |
-| Markdown link check | Passed, 425 files |
+| Markdown link check | Passed, 426 files |
 | Public source-family inventory | Passed, no drift |
 | Production Chrome / InteractiveServer | Passed, 32/32; includes SignalR WebSocket status 101, all breakpoint transitions, listener disposal, no page/console errors |
 | Production Chrome / InteractiveWebAssembly | Passed, 31/31; same component/browser checks except SignalR-specific assertion |
@@ -70,9 +70,15 @@
 
 Browser JSON and 1280×900 PNG captures are stored alongside this file in `browser/`. Both browser runs use a separately published Production host and the current hashed JS asset. The run evidence includes 17 viewport widths around every threshold, same-breakpoint resize, RTL, dark/forced-colors/reduced-motion emulation, 320px overflow, navigation disposal and JS/page error collection.
 
+## Hosted exact-head acceptance addendum
+
+- **Reviewed head:** `bcca98548d6b23321729e4bf6e312f29e98371a3` on PR #647, targeting `bluent-v3`.
+- **Hosted GitHub CI:** 67 checks succeeded, zero failed; one unrelated DataPager check was skipped. The initially failing shared Edge / Server job was rerun after inspection of its logs and completed successfully. Its transient failure was an existing MenuItem submenu-viewport probe timeout, not a MediaQuery failure. The rerun produced a green result; no product-code change was needed.
+- **Hosted browser matrix:** Chrome and Edge / InteractiveServer and WebAssembly jobs all passed on the exact reviewed PR head.
+- **Disposition:** delegated AI technical, design and accessibility-applicability review accepted. The PR is ready for review in the repository workflow. This is not a human approval or merge authorization.
+
 ## Remaining limitations / external gates
 
-- The local macOS session verified Chrome only. The Edge × WebAssembly/InteractiveServer matrix and exact-head hosted GitHub CI must be checked after the task PR is opened; no Edge-local pass is claimed.
 - Native OS contrast themes and spoken Narrator/NVDA/VoiceOver are not tested and are not claimed. The non-visual component itself has no interactive accessibility surface; this does not certify every consumer layout.
-- No independent human design review or pixel-diff certification is claimed.
-- The issue PR targets `bluent-v3`. No merge to `Dev`/`main`, 2.x package changes, NuGet publication or deployment is authorized.
+- No independent human design review or pixel-diff certification is claimed. Penpot status reflects delegated AI design review only.
+- The PR targets `bluent-v3` only. No merge to `Dev`/`main`, 2.x package changes, NuGet publication or deployment is authorized.
