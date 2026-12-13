@@ -3,9 +3,9 @@
 **Review type:** delegated agent-performed source, API, design-parity and accessibility-implementation review
 **Branch:** v3/issue-478-calendar
 **Intended integration:** bluent-v3
-**Current state:** implementation and locally available acceptance checks complete; Penpot page remains DRAFT pending maintainer sign-off; unreleased.
-**Reviewed source commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
-**Reviewed source commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
+**Current state:** delegated review complete; exact-head hosted CI passed; PR is ready for acceptance review; Penpot page remains DRAFT pending maintainer sign-off; unreleased.
+**Implementation commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
+**PR/evidence commit (exact CI head):** caa3b71b31e136f1f2074f58f91d707db16db6ea
 
 **Human approval:** none claimed.
 
@@ -64,19 +64,22 @@ The task branch was rebased onto the advanced origin/bluent-v3, preserving upstr
 | node --check scripts/quality/probe_v3_calendar_adjacent.mjs | Passed |
 | check_v3_docs_contract.py | 0 findings |
 | check_v3_skill_contract.py | 0 errors |
-| check_markdown_links.py | 407 Markdown files checked |
+| check_markdown_links.py | 412 Markdown files checked |
 
 Per-cell JSON and screenshot artifacts are retained in docs/v3/quality/evidence/issue-478/runtime/.
+
+## Exact-head hosted CI
+
+The PR head `caa3b71b31e136f1f2074f58f91d707db16db6ea` completed all attached hosted checks: **64 SUCCESS, 1 SKIPPED, 0 failures**. The sole skipped matrix item is the unrelated DataPager cell; it is not a Calendar check. All 14 workflow runs for this exact head completed successfully, including Baseline Quality Gate, Real Browser Lab, Real Compatibility Browsers, Component Lab, Firefox Portal, WebKit Portal, Documentation Contract, Skill Routing Contract, Token Contract, Public Component Census, Local Package Boundary, Button Runtime Contract, and Interaction Source Contract.
 
 ## Remaining non-agent / environment gates
 
 1. Maintainer sign-off on the canonical Penpot DRAFT if a human design sign-off is required. No such sign-off is claimed here.
-2. Exact-head hosted GitHub CI after the task branch is pushed and the Draft PR is opened.
-3. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver testing were not performed; browser forced-colors CSS and DOM semantics are not substitutes for those checks.
-4. Pixel-diff certification was not performed.
+2. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver testing were not performed; browser forced-colors CSS and DOM semantics are not substitutes for those checks.
+3. Pixel-diff certification was not performed. The visual comparison is a documented delegated AI inspection of exported Penpot boards and live demo captures.
 
 Virtualization, asynchronous providers, event/appointment collections, loading/empty/error states and data fetching are out of scope for this bounded date picker: its calendar grid is finite and the existing API has no external event/data source. These should be separate product/API issues if required.
 
 ## Acceptance decision
 
-**Agent review decision:** no remaining blocking code or API finding; evidence is locally green. Keep the task unreleased and the GitHub Project #5 Status at In progress while the Penpot page awaits maintainer sign-off and hosted exact-head CI is pending. Do not mark Review/Done or merge until the repository workflow's real gates are met.
+**Agent review decision:** no remaining blocking code, API, documentation, or locally verifiable acceptance finding; local verification and exact-head hosted CI are green. The delegated review/evidence gate is complete, so the PR is made ready for acceptance review and the actual GitHub Project #5 Status advances to Review. The canonical Penpot page remains DRAFT pending maintainer sign-off; native OS contrast, spoken assistive-technology testing and pixel-diff certification remain explicitly unclaimed. Keep the work unreleased; do not mark Done or merge until required human decisions are satisfied and the PR is accepted and integrated into `bluent-v3`.

@@ -126,6 +126,6 @@ Culture drives calendar arithmetic and RTL direction; the surrounding host remai
 
 ## Acceptance boundaries
 
-Local browser tests cover Chrome and Edge on WebAssembly and production-published InteractiveServer for the adjacent-month async callback sequence. They do not establish native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, full WCAG conformance, full responsive RTL/theme coverage, hosted exact-head CI, or visual parity with an approved design. See the evidence README for exact results and remaining gates.
+Local browser tests cover Chrome and Edge on WebAssembly and production-published InteractiveServer for the adjacent-month async callback sequence. Exact PR head `caa3b71b31e136f1f2074f58f91d707db16db6ea` also passed hosted CI (64 successful checks, one unrelated DataPager matrix item skipped, zero failures). These results do not establish native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, full WCAG conformance, full responsive RTL/theme coverage, or maintainer approval of the DRAFT design. See the evidence README for exact results and remaining gates.
 
 The current 2.x documentation and released package remain authoritative until a v3 PR is accepted and merged into bluent-v3, followed by an approved v3 release.

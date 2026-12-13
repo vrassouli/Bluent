@@ -80,7 +80,8 @@ Implementation files are listed in the [canonical component reference](../compon
 The design page is in the correct canonical owned Penpot file and remains DRAFT pending maintainer sign-off. Delegated AI design/source parity review is complete for the observed desktop and mobile samples. Therefore:
 - no human or maintainer design approval is claimed;
 - no pixel-diff certification is claimed;
-- no hosted exact-head CI, native OS contrast, or spoken AT approval is inferred;
+- exact-head hosted GitHub CI has passed (64 successful checks, one unrelated DataPager matrix item skipped, zero failures); no human approval is inferred;
+- native OS contrast, spoken AT approval and screenshot pixel-diff certification are not claimed;
 - visual acceptance is limited to the exported board and live demo comparisons documented above.
 
 ## References

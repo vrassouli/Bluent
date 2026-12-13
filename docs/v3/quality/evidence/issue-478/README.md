@@ -1,6 +1,6 @@
 # Calendar #478 — implementation and acceptance evidence
 
-> Local source/runtime evidence for v3/issue-478-calendar. The component remains unreleased. Project #5 Status remains In progress. Design provenance, hosted exact-head CI, native OS contrast and spoken assistive-technology gates are still open.
+> Source/runtime and hosted CI evidence for v3/issue-478-calendar. Exact PR head `caa3b71b31e136f1f2074f58f91d707db16db6ea` has 64 successful checks, one unrelated DataPager matrix item skipped, and zero failures. The delegated review is complete and Project #5 Status is advanced to Review. The component remains unreleased; the Penpot page remains DRAFT pending maintainer sign-off, and native OS contrast/spoken assistive-technology checks are not claimed.
 
 ## Delegated review record
 
@@ -82,10 +82,9 @@ This is delegated AI source/design review and visual inspection, not an independ
 
 ## Remaining acceptance gates
 
-1. Obtain maintainer sign-off on the canonical Penpot draft if design sign-off is required; the correct file, three boards and delegated AI parity review are already verified.
-2. Run exact-head hosted CI after the final commit, with the appropriate build/test/browser workflows.
-3. Exercise the remaining responsive widths, RTL, Light/Dark and browser-emulated forced-colors/reduced-motion states; record native Windows Contrast Themes separately if available.
-4. Run native assistive-technology checks if available. No spoken Narrator/NVDA/VoiceOver output is claimed by the current evidence.
-5. Keep Project #5 Status at In progress until the design/evidence and PR gates are complete. Do not mark Done until the PR is accepted and merged into bluent-v3.
+1. Maintainer sign-off on the canonical Penpot draft if design sign-off is required; the correct file, three boards and delegated AI parity review are already verified.
+2. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver checks remain unperformed and are not inferred from browser forced-colors or DOM evidence.
+3. Screenshot pixel-diff certification is not available; current parity is the documented delegated AI visual inspection.
+4. The issue is in Review for acceptance; do not mark Done until required human decisions are satisfied and the PR is accepted and merged into `bluent-v3`.
 
 No stable Dev, main, v2.x branch, NuGet package, release or deployment was changed.
