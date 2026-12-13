@@ -53,6 +53,7 @@ npm run build:scss --prefix src/Bluent.UI
 - Collection command tests: **19/19 passed** on the latest focused run.
 - PropertyEditor HtmlRenderer/API tests: **8/8 passed**, including Razor generic-constraint regression and `fr-FR` decimal formatting for read-only values.
 - Compiled public CLR contract: **24/24 regression tests passed**; canonical snapshot now records 853 component properties / 203 methods. The candidate was structurally compared before adoption; six reviewed existing types changed only by one lifecycle member and seven additive renderer properties. No type/member removal, existing signature mutation, base/constructor/event change.
+- Shared aggregate API ledger (Issue #418) regression: **8/8 passed** after updating its cumulative total expectation to the reviewed 853-property / 203-method snapshot; its Dialog/Popover contracts remain unchanged.
 - `Bluent.UI` Release build: **0 warnings / 0 errors** on the final source state.
 - `Bluent.UI.Demo.Pages` Release build: **0 warnings / 0 errors** on the final source state.
 - WASM Debug and Release demo builds: **0 warnings / 0 errors**. SSR and Interactive Client Release builds succeed with only the environment-only `NU1900` vulnerability feed warning because `api.nuget.org` is unreachable from the build host.
