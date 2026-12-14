@@ -1,6 +1,6 @@
 # Issue #492 — MdiTab / MdiTabList quality evidence
 
-**Status:** implementation and delegated AI engineering review in progress · unreleased. Update this record with exact tested commit IDs and retained runtime artifacts before requesting Review.
+**Status:** implementation and delegated AI engineering review in progress · unreleased. Draft PR [#659](https://github.com/vrassouli/Bluent/pull/659) targets `bluent-v3`. Source and full local verification were run on commit `1669074412681a5a6ee8695803137f32a1c7b73b`; the PR currently points to that commit. Hosted PR checks were still queued/in progress at the time of this evidence snapshot; only `Evidence policy / source and docs`, `v3-skills`, and `Source and family snapshot` had completed successfully. Do not treat this snapshot as CI acceptance.
 
 ## Scope and source changes
 
