@@ -1,4 +1,4 @@
-﻿//#define LOG_POINTER_EVENTS
+//#define LOG_POINTER_EVENTS
 //#define LOG_POINTER_EVENT_DETAILS
 //#define LOG_KEYBOARD_EVENTS
 //#define LOG_KEYBOARD_EVENT_DETAILS
@@ -13,11 +13,13 @@ using System.ComponentModel;
 
 namespace Bluent.UI.Diagrams.Components;
 
-public partial class DrawingCanvas
+public partial class DrawingCanvas : IDisposable
 {
     private const double _zoomStep = 0.02;
 
     private bool _shouldRender = true;
+    private bool _disposed;
+    private bool _allowDrag;
     private bool _allowPan;
     private bool _allowScale;
     private bool _allowDelete;
@@ -78,24 +80,16 @@ public partial class DrawingCanvas
             }
         }
 
-        //if (_allowDrag != AllowDrag)
-        //{
-        //    _allowDrag = AllowDrag;
-
-        //    if (_allowDrag)
-        //        ActivateDragTool();
-        //    else
-        //        DeactivateDragTool();
-        //}
-
-        if (_allowPan != AllowPan)
+        if (_allowDrag != AllowDrag || _allowPan != AllowPan)
         {
+            _allowDrag = AllowDrag;
             _allowPan = AllowPan;
 
-            if (_allowPan)
+            // Drag and pan share one pointer dispatcher. Recreate it when either
+            // capability changes so each tool owns exactly one event subscription.
+            DeactivatePanTool();
+            if (_allowDrag || _allowPan)
                 ActivatePanTool();
-            else
-                DeactivatePanTool();
         }
 
         if (_allowScale != AllowScale)
@@ -151,8 +145,6 @@ public partial class DrawingCanvas
     protected virtual void ActivatePanTool()
     {
         var tool = new DragTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 
@@ -161,8 +153,6 @@ public partial class DrawingCanvas
     protected virtual void ActivateDeleteTool()
     {
         var tool = new DeleteElementsTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 
@@ -214,26 +204,54 @@ public partial class DrawingCanvas
 
     protected void ActivateTool(ITool tool)
     {
+        if (_disposed || _internalTools.Any(existing => existing.GetType() == tool.GetType()))
+            return;
+
+        tool.Register(this);
         _internalTools.Add(tool);
     }
 
     protected void DeactivateTool<T>()
     {
-        _internalTools.RemoveAll(t => t.GetType() == typeof(T));
+        var tools = _internalTools.Where(tool => tool.GetType() == typeof(T)).ToArray();
+        foreach (var tool in tools)
+        {
+            tool.Unregister();
+            _internalTools.Remove(tool);
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        UnregisterTool();
+
+        foreach (var tool in _internalTools.ToArray())
+            tool.Unregister();
+
+        _internalTools.Clear();
     }
 
     internal void AddElement(IDrawingShape element)
     {
+        if (_disposed)
+            return;
+
         _elements.Add(element);
         StateHasChanged();
     }
 
     internal void RemoveElement(IDrawingShape element)
     {
-        _elements.Remove(element);
-        element.IsSelected = false;
-
-        StateHasChanged();
+        if (_elements.Remove(element))
+        {
+            element.IsSelected = false;
+            if (!_disposed)
+                StateHasChanged();
+        }
     }
 
     // internal void ToggleElementSelection(IDrawingElement element, bool addToSelections)
@@ -261,7 +279,15 @@ public partial class DrawingCanvas
     {
         SetPan(_pan.Dx + _activePan.Dx, _pan.Dy + _activePan.Dy);
 
-        StateHasChanged();
+        if (!_disposed)
+            StateHasChanged();
+    }
+
+    internal void CancelPan()
+    {
+        _activePan = new();
+        if (!_disposed)
+            StateHasChanged();
     }
 
     internal void SetPan(double x, double y)
@@ -583,8 +609,6 @@ public partial class DrawingCanvas
     private void ActivateScaleTool()
     {
         var tool = new ScaleTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 

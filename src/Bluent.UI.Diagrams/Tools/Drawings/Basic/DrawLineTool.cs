@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Basic;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Basic;
 using Bluent.UI.Diagrams.Extensions;
@@ -70,6 +70,8 @@ public class DrawLineTool : ElementDrawingToolBase
     {
         Cancel();
     }
+
+    protected override void OnUnregister() => Cancel();
 
     private void Cancel()
     {

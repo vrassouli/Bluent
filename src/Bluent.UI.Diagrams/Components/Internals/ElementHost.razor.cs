@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Extensions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -17,7 +17,14 @@ public partial class ElementHost : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        Canvas.PointerMove -= OnPointerMove;
+        if (Canvas is not null)
+            Canvas.PointerMove -= OnPointerMove;
+
+        if (_element is not null)
+        {
+            _element.PropertyChanged -= OnElementPropertyChanged;
+            _element = null;
+        }
     }
 
     protected override void OnInitialized()

@@ -1,6 +1,8 @@
-﻿.bui-drawing-canvas {
+.bui-drawing-canvas {
     touch-action: none;
     position: relative;
+    min-inline-size: 0;
+    min-block-size: 0;
 
     > svg {
         position: absolute;
@@ -10,6 +12,11 @@
         bottom: 0;
         width: 100%;
         height: 100%;
+
+        &:focus-visible {
+            outline: 2px solid var(--colorStrokeFocus2, Highlight);
+            outline-offset: -2px;
+        }
     }
 
     > .selection-options {
@@ -30,5 +37,11 @@
                 pointer-events: all;
             }
         }
+    }
+}
+
+@media (forced-colors: active) {
+    .bui-drawing-canvas > svg:focus-visible {
+        outline-color: Highlight;
     }
 }

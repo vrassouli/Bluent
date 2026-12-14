@@ -1,0 +1,174 @@
+﻿# Diagram / DrawingCanvas
+
+> **Bluent v3 task-branch reference. Unreleased.** This describes issue #488 on the isolated v3/issue-488-diagram branch. Existing 2.x consumers must continue to use [Diagram](../../components/diagram.md) and [Diagram Shapes](../../components/diagram-shapes.md).
+
+## Identity
+
+| Field | Value |
+| --- | --- |
+| Family | Diagram / DrawingCanvas (Epic #416, sequence 61/66) |
+| Issue | [#488](https://github.com/vrassouli/Bluent/issues/488) |
+| Package | Bluent.UI.Diagrams |
+| Component namespace | Bluent.UI.Diagrams.Components |
+| Source | src/Bluent.UI.Diagrams/ |
+| Demo routes | /components/diagrams and /components/drawing-canvases |
+| Design | [Bluent v3 Design System, Penpot Page 97](https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=1af586cb-2d33-8029-8009-1788371578b7) |
+| Release | Unreleased; task PR target bluent-v3 |
+
+The owned Penpot page contains four editable engineering-proposal boards. They are AI-reviewed design artifacts, not independent human design sign-off or pixel-diff certification.
+
+## Architecture and composition
+
+The package is a Blazor-native SVG drawing and diagram system. It does not use a bitmap canvas renderer or a separate JavaScript drawing engine.
+
+- DrawingCanvas owns the SVG surface, model collection, transforms, selection and internal tool lifecycle.
+- Diagram specializes DrawingCanvas with nested containers, nodes, connectors and Diagram-specific APIs.
+- Circle, Line and Rect are declarative primitive wrappers over model objects.
+- CursorLocation is a helper that subscribes to canvas pointer movement/out.
+- Consumers own toolbars, command buttons, data persistence, application-level inspectors and domain semantics. The canvas does not render a toolbar.
+- Components.Internals contains renderer implementation components. Its CLR types are not supported consumer composition APIs.
+
+## DrawingCanvas parameters
+
+All entries below are direct component parameters. Inherited Id, Class, Style and AdditionalAttributes are supplied by BluentComponentBase.
+
+| Parameter | Type | Default | Contract |
+| --- | --- | --- | --- |
+| CommandManager | CommandManager? | null | Optional undo/redo manager; without one commands execute directly. |
+| ChildContent | RenderFragment? | null | Consumer-owned SVG child content. |
+| Defs | RenderFragment? | null | SVG definitions rendered in defs. |
+| Tool | ITool? | null | Consumer-selected interaction tool; replacement unregisters the previous tool. |
+| Selection | SelectionMode | SelectionMode.None | Selection mode. |
+| OnToolOperationCompleted | EventCallback | default | Tool completion callback. |
+| AllowDrag | bool | false | Move selected shapes. |
+| AllowPan | bool | false | Move viewport when not dragging a selected shape. |
+| AllowScale | bool | false | Enable built-in viewport scale tool. |
+| AllowDelete | bool | false | Enable built-in delete tool. |
+| AllowOptions | bool | false | Render selected-element options host. |
+| SnapSize | int | 0 | Snap value passed to the ScreenToDiagram overload that accepts a size. |
+| SelectionPadding | double | 0 | Extra selection boundary padding. |
+| OnSelectionChanged | EventCallback<IEnumerable<IDrawingShape>> | default | Current selected-shape collection callback. |
+
+AllowDrag and AllowPan are independent capabilities. They share one internal pointer dispatcher; Drag-only must activate without Pan and must not register duplicate handlers.
+
+## Diagram API
+
+Diagram adds ConnectorMarkerEnd of type RenderFragment?; when omitted it renders its built-in arrow marker. A supplied Tool must implement IDiagramTool. Diagram also exposes DiagramElements, DiagramElementAdded, DiagramElementRemoved, AddDiagramElement, RemoveDiagramElement, CanContain<T>(), CanContain(Type), GetElementsAt(DiagramPoint) and GetElementContainer(IDiagramElement).
+
+## Primitive API
+
+| Component | Required parameters | Optional parameters |
+| --- | --- | --- |
+| Circle | Cx, Cy, R (double) | StrokeWidth (double?), Fill (string?), Stroke (string?) |
+| Line | X1, X2, Y1, Y2 (double) | StrokeWidth (double?), Fill (string?), Stroke (string?) |
+| Rect | Width, Height (double) | X, Y, Rx, Ry, StrokeWidth (double?), Fill (string?), Stroke (string?) |
+
+Names and types are preserved. Later parameter changes now synchronize into the owned SVG model and trigger rerendering.
+
+## Public runtime surface
+
+DrawingCanvas exposes Elements, SelectedElements and Scale; pointer events PointerCancel, PointerDown, PointerEnter, PointerLeave, PointerMove, PointerOut, PointerOver and PointerUp; MouseWheel, KeyDown and KeyUp; and methods ExecuteCommand, SelectElement, DeselectElement, ClearSelection, ResetScale, ResetPan, ScreenToDiagram (two overloads), DiagramToScreen and Dispose.
+
+The public model surface includes IDrawingShape, IDrawingElement, DrawingElementBase, IHasUpdatablePoints, Boundary, DiagramPoint, ScreenPoint, Distance2D, UpdatablePoint, CircleElement, LineElement, RectElement, DiamondElement, PathElement, IDiagramElement, IDiagramNode, IDiagramConnector, IDiagramContainer, IDiagramElementContainer, IDiagramBoundaryContainer, IDiagramBoundaryNode, IHasIncomingConnector, IHasOutgoingConnector, DiagramNodeBase, DiagramConnectorBase, DiagramContainerBase, DiagramCompositeContainerBase, DiagramBoundaryContainerBase, CircleNode, BoundaryCircleNode, RectangleNode, RectangleContainerNode and Edges.
+
+Tool contracts/types include ITool, IElementDrawingTool, IDiagramTool, PointerToolBase, SinglePointerToolBase, DiagramPointerToolBase, DiagramSinglePointerToolBase, ElementDrawingToolBase, AreaSelectTool, DiagramAreaSelectTool, DrawCircleTool, DrawLineTool, DrawRectTool<TOptions>, DrawDiamondTool, DrawCircleNodeTool, DrawBoundaryCircleNodeTool, DrawRectangleNodeTool, DrawRectangleContainerNodeTool, DrawDiagramNodeTool<TNode>, DrawDiagramConnectorTool, InkToShapeTool and ScaleTool. Built-in DragTool, DiagramDragTool and delete tools are internal.
+
+Public commands include AddElementCommand, DeleteElementsCommand, DragElementsCommand, AddDiagramElementCommand, AddDiagramConnectorCommand, DeleteDiagramElementsCommand and PointUpdateCommand. Public utilities include ShapeDetector, ShapeDetectionResult, CommonShapes and ConnectorRouter.
+
+## Anatomy and states
+
+The host contains a focusable SVG root. The SVG contains consumer-supplied definitions/content and a transformed group for diagram models. When AllowOptions is enabled and exactly one element is selected, selection options render in a separate overlay host.
+
+| State/action | Behavior |
+| --- | --- |
+| Idle | SVG remains focusable; no toolbar is rendered automatically. |
+| Draw | Consumer-selected ITool receives pointer events and reports completion. |
+| Select | Model IsSelected state drives selection rendering. |
+| Drag | AllowDrag and a selected model route movement through the shared drag tool. |
+| Pan | AllowPan routes movement on empty canvas to the viewport transform. |
+| Zoom | AllowScale registers the scale tool. |
+| Delete | AllowDelete registers the built-in delete tool. |
+| Options | AllowOptions renders the options fragment for one selected model. |
+| Undo/redo | Consumer supplies CommandManager and renders its own controls. |
+
+The package has no built-in BPMN palette, persistence service or application inspector.
+
+## Interaction, accessibility and RTL
+
+- Canvas host exposes role=group and accepts a consumer-provided accessible name through AdditionalAttributes (aria-label or aria-labelledby).
+- SVG root has tabindex=0 and owns pointer, wheel and key event dispatch. A visible focus-visible outline is defined; forced-colors uses system Highlight.
+- Drawing models are SVG graphics, not individually focusable controls. This package does not provide a complete keyboard-only graph editor, node roving-focus model, semantic connector editing model or screen-reader announcement model.
+- PointerUp is the gesture commit boundary. PointerLeave, PointerCancel, active-tool replacement and unregistration cancel/rollback in-progress gestures.
+- Cancelled drag resets transient element displacement and viewport pan. Cancelled marquee selection does not select elements. Cancelled ink/connector/node previews are removed and not recorded as undo commands.
+- Resize cancellation restores the pre-gesture point.
+- Circle/Line/Rect remove their owned shape on disposal. DrawingCanvas unregisters its active and internal tools; ElementHost, CursorLocation and selection helpers detach subscriptions.
+- Graph x/y coordinates, connector endpoints and node order do not mirror under RTL. Consumer toolbars/property panels use logical layout.
+- The canvas host uses min-inline-size and min-block-size constraints; applications provide a bounded block size.
+
+A complete keyboard-only graph editor is not claimed. A limited local Chrome smoke on the Release-built demo loaded both `/components/drawing-canvases` and `/components/diagrams`, confirmed the named canvas group and accessible toolbar controls, selected Rectangle/Circle via semantic browser actions, and found no horizontal overflow at 390×844. This is not a full browser matrix or a pointer/touch drawing test. 320px layout, RTL runtime, native OS contrast, spoken assistive technology and pixel-diff visual parity remain unverified. Renderer/build checks are not equivalent to those tests or to WCAG certification.
+
+## Verified consumer usage
+
+The current task-branch showcase pages compile in Bluent.UI.Demo.Pages and are the canonical consumer examples. The Diagram page composes toolbar actions outside the component:
+
+~~~razor
+<Diagram Class="flex-fill"
+         Style="height: 500px"
+         Tool="Tool"
+         CommandManager="_commandManager"
+         Selection="Core.SelectionMode.Multiple"
+         AllowDrag
+         AllowPan
+         AllowScale
+         AllowDelete>
+    <Defs>
+        <!-- Consumer-owned SVG definitions -->
+    </Defs>
+</Diagram>
+~~~
+
+The DrawingCanvas page follows the same ownership model:
+
+~~~razor
+<DrawingCanvas @ref="_canvas"
+               Tool="Tool"
+               Selection="Core.SelectionMode.Multiple"
+               CommandManager="_commandManager"
+               SnapSize="10"
+               aria-label="Freeform drawing canvas"
+               AllowDrag
+               AllowPan
+               AllowScale>
+    <ChildContent>
+        <!-- Consumer-owned SVG background content -->
+    </ChildContent>
+</DrawingCanvas>
+~~~
+
+## Validation ledger
+
+| Claim | Evidence | Result |
+| --- | --- | --- |
+| DrawingCanvas/Circle/Line/Rect parameter names retained | DiagramRenderSemanticsTests API snapshot | Pass |
+| Drag-only activates exactly one DragTool | DragOnlyRegistersOnceAndDisablingItDetachesThePointerHandler | Pass |
+| Drawing visual properties notify element host | DrawingElementVisualPropertiesNotifyTheElementHost | Pass |
+| Primitive geometry and boundaries update | Circle, Line and Rect model tests | Pass |
+| Pointer commit/cancel contract | PointerCancellationAndToolLifecycle; PointerUpCommitsWhileLeaveAndCancelRollback | Pass |
+| Canvas host semantics/focus and demo labels | CanvasAccessibilityAndCancellationCleanup; DrawingDemosUseUniqueLabelTargets | Pass |
+| Drawing-tool preview rollback and fixed node origin | DrawingToolUnregisterRollsBackPreviewsAndSelectionLeaveDoesNotCommit | Requires latest rerun |
+| Release package build | Bluent.UI.Diagrams Release build | Pass, 0 warnings / 0 errors |
+| Demo Pages build | Bluent.UI.Demo.Pages Release build | Pass, 0 warnings / 0 errors |
+| Limited local Chrome smoke | Both demo routes load; named controls/canvas group; Rectangle/Circle semantic selection; no horizontal overflow at 390×844 | Pass, limited scope |
+| Pointer/touch gesture, full browser matrix, 320px, RTL, native OS contrast and spoken AT | Not run | Open |
+
+## 2.x to v3 compatibility
+
+No component parameter name or type is intentionally changed. The behavioral changes are corrective/additive: AllowDrag is activated independently of AllowPan; tool registration and unregistration have one owner; cancellation rolls back previews and temporary transforms; Circle/Line/Rect apply later parameters to their SVG models; and the canvas host has explicit group semantics and a visible focus indicator.
+
+The package remains unreleased. Existing 2.x docs and binaries are unchanged. Existing consumers must not adopt v3 behavior from this branch.
+
+## Acceptance and change log
+
+- 2026-12-13: Maintainer-directed one-issue exception for #488 recorded in #552.
+- 2026-12-14: Source/API audit, editable Penpot proposal, lifecycle/pointer fixes, primitive update notifications, Canvas accessibility semantics, demo fixes, and limited local Chrome/mobile smoke evidence recorded on v3/issue-488-diagram.
+- Current status: implementation in progress. Full-solution verification is green; PR, complete browser/gesture/RTL/contrast/AT acceptance and final integration remain outstanding.
