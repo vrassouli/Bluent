@@ -16,15 +16,16 @@ This is an AI-performed engineering/design/accessibility review, not a human cod
 | Scope and branch isolation | Pass | Only `HierarchyTreeBrowser` and its recursive renderer are changed for #491; `HierarchyItemBrowser` remains #539. Branch is based on `bluent-v3`; no `Dev`, `main`, or 2.x edits. |
 | Public API and compatibility | Pass | Five direct parameter names, five declared public methods, and `HierarchyTreeItem` exported type are preserved. Reflection regression test pins the browser parameters/methods. |
 | Accessible root name | Pass | `AdditionalAttributes` is forwarded to the composed Tree. HtmlRenderer tests cover both `aria-label` and `aria-labelledby`, and verify Tree's structural `role`/`tabindex` ownership. |
-| Tree semantics and keyboard ownership | Pass | Hierarchy adds no second keyboard/ARIA implementation. Tree continues to own tree/treeitem/group roles, positional metadata, focus and direction-aware keyboard handling. Chrome assertions cover role, root name, one Tab stop, ArrowUp/Down/Right and nested expansion. |
+| Tree semantics and keyboard ownership | Pass | Hierarchy adds no second keyboard/ARIA implementation. Tree continues to own tree/treeitem/group roles, positional metadata, focus and direction-aware keyboard handling. Chrome assertions cover role, root name, one Tab stop, ArrowUp/Down/Right, RootOnly filtering, branch/leaf callback payloads, native CDP pointer hit-tests, deselection and nested expansion. |
 | Selection and consumer slot | Pass | Leaf and branch payloads are exercised; selected/deselected callbacks are checked. `ItemOptions` is documented and tested as presentational-only. |
 | Async lifecycle | Pass | Latest-request-wins versioning; collapse/disposal invalidates stale requests; recursive refresh enumerates snapshots; public refresh marshals onto the Blazor dispatcher. Production InteractiveServer runtime calls refresh from a worker thread. |
 | Design and Fluent alignment | Pass with boundary | Three editable boards exist in the owned Bluent v3 Penpot file: anatomy/API, RTL/theme/responsive, keyboard/accessibility/lifecycle. Implementation reuses shared Tree tokens/semantics and introduces no competing focus model. The boards are AI-authored drafts; no human designer sign-off or pixel-diff certification is claimed. |
-| RTL and responsive | Pass in local Chrome | WASM and production InteractiveServer both exercise RTL inheritance and a 320px viewport. Browser forced-colors and reduced-motion are emulated. |
+| RTL and responsive | Pass in local Chrome | WASM and production InteractiveServer both exercise RTL inheritance and a 320px viewport. Browser forced-colors and reduced-motion are emulated. Local CDP pointer clicks use elementFromPoint hit-tests before native mousePressed/mouseReleased dispatch. |
 | Themes / forced colors / motion | Partial | Local probe verified the emulation switches are active, and Tree owns its existing theme/forced-colors/reduced-motion behavior. Native Windows Contrast Themes were not run. |
 | Documentation / demo / migration / Skill | Pass | Canonical v3 docs, WASM showcase, production InteractiveServer fixture, M75 migration entry, inventory, task Skill, evidence and issue handoff are present. Legacy 2.x hierarchy docs are unchanged. |
-| Build and tests | Pass | Release solution build: 0 warnings / 0 errors. Full Release tests: 731/731. Focused Hierarchy renderer tests: 5/5. Component Lab acceptance tests: 15/15; public inventory tests: 20/20. Docs, Skills, Markdown links (447 files), inventory and queue checks pass. |
-| Real browser | Pass for tested matrix | Chrome WASM: 17/17; production-published InteractiveServer: 17/17, including SignalR WebSocket 101. Neither run had browser console errors, page exceptions, or failed application responses. |
+| Build and tests | Pass | Release solution build: 0 warnings / 0 errors. Full Release tests: 731/731. Focused Hierarchy renderer tests: 5/5. Component Lab acceptance tests: 15/15; public inventory tests: 20/20. Docs, Skills, Markdown links (448 files), inventory and queue checks pass. |
+| Real browser | Pass for tested matrix | Chrome WASM: 27/27; production-published InteractiveServer: 24/24, including SignalR WebSocket 101 and worker-thread RefreshAsync. Neither run had browser console errors, page exceptions, or failed application responses. |
+| Hosted Hierarchy matrix | Added; pending | The PR-scoped workflow now runs Chrome/Edge × WebAssembly/Server on Windows and uploads per-cell JSON/screenshots. Its four cells are not counted as passed until the updated exact PR head finishes. |
 
 ## Findings and remediation
 
@@ -41,11 +42,11 @@ No new public consumer API, dependency, JavaScript module, CSS bundle, global to
 
 ## Residual limitations
 
-1. Local browser matrix is Chrome only; Edge must be covered by hosted CI.
+1. Local browser matrix is Chrome only. A dedicated exact-head hosted PR job now runs Chrome/Edge × WebAssembly/Server for Hierarchy; that new four-cell matrix is pending on the updated PR head.
 2. Forced-colors and reduced-motion were browser-emulated. Native Windows Contrast Themes were not run.
 3. Narrator, NVDA and VoiceOver spoken output were not run. DOM/ARIA inspection is not equivalent to spoken AT acceptance.
 4. Penpot boards are AI-authored engineering drafts and were inspected/exported; independent human designer approval and pixel-diff certification are not claimed.
-5. The branch has not yet passed hosted exact-head PR CI. Project #5 remains **In progress** until that gate and reviewable PR readiness are verified.
+5. The generic Component Lab Pilot run #592 initially failed one Chrome/WebAssembly Split Button focus assertion (job `151686386237`). The exact job was retried on the same SHA as `151689809774` and passed; all four Component Lab cells then passed. The first attempt remains visible in CI history and is not hidden. The new Hierarchy-specific hosted matrix is pending. Project #5 remains **In progress** until all exact-head checks and PR review are verified.
 
 ## Review conclusion
 

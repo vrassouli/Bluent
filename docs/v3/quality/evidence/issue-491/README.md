@@ -26,32 +26,33 @@ The boards were exported and visually inspected. They are AI-authored engineerin
 
 - `HierarchyTreeBrowserRenderSemanticsTests`: **5/5 passed**. Covers `aria-label` and `aria-labelledby` forwarding, Tree-owned structural attribute protection, branch/leaf semantics, one roving Tab stop, presentational `ItemOptions`, and the existing direct public parameter / declared-method contract.
 - Release solution build (`dotnet build Bluent.sln --configuration Release --no-restore -warnaserror`): **0 warnings / 0 errors**.
-- Full Release solution tests (`dotnet test Bluent.sln --configuration Release --no-build --no-restore`): **730/730 passed** at the full-suite checkpoint before the final additional labelled-by regression was added. The targeted 5/5 suite is green after that addition; full suite is rerun before commit.
+- Full Release solution tests (`dotnet test Bluent.sln --configuration Release --no-build --no-restore`): **731/731 passed** on the final implementation tree.
 - `Bluent.UI.Utilities`, `Bluent.UI.Demo.Pages` and `Bluent.UI.Demo.SSR` Release builds: **0 warnings / 0 errors**.
-- Component Lab contract, docs contract, Skill contract, 447-file Markdown link validation, inventory generator/check, inventory tests and queue generator/check passed at the full quality-gate checkpoint; these are rerun before commit.
+- Component Lab contract and acceptance tests: **15/15**; public inventory tests: **20/20**. Docs, Skill, 448-file Markdown link validation, inventory generator/check and queue generator/check all passed.
 
 ## Real-browser acceptance — macOS 27.2.1 / Google Chrome 159.0.8154.58
 
-The repeatable CDP runner is `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`. Each mode ran **17/17 assertions** with zero browser console errors, zero page exceptions and zero failed application responses:
+The repeatable CDP runner is `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`. It uses real CDP pointer hit-testing for every click and runs the shared Tree keyboard navigation. Both modes completed with zero browser console errors, zero page exceptions and zero failed application responses:
 
 | Mode | Host / route | Assertions | Additional evidence |
 | --- | --- | ---: | --- |
-| Blazor WebAssembly | Development host, `/components/hierarchy-tree-browsers` | **17/17** | Accessible root name, ARIA structure, roving focus, ArrowUp/Down/Right, nested branch loading, selection/deselection callbacks, path payload, dynamic refresh, 320px layout, RTL, emulated forced-colors and reduced motion. |
-| InteractiveServer | Production-published SSR host, `/compatibility/hierarchy-tree-browsers-server` | **17/17** | Same interaction matrix plus real SignalR WebSocket upgrade **101** and server-side provider/callback round-trip. |
+| Blazor WebAssembly | Development host, `/components/hierarchy-tree-browsers` | **27/27** | Accessible root name, ARIA structure, roving focus, ArrowUp/Down/Right, `RootOnly`, nested branch loading, real pointer hit-tests, OnPathSelected/OnItemSelected/deselection callbacks, dynamic refresh, 320px layout, RTL, emulated forced-colors and reduced motion. |
+| InteractiveServer | Production-published SSR host, `/compatibility/hierarchy-tree-browsers-server` | **24/24** | Same pointer, keyboard, ARIA, selection, layout and RTL matrix plus real SignalR WebSocket upgrade **101**, server-side provider/callback round-trip and worker-thread `RefreshAsync()`. |
 
 Evidence files (JSON report and paired screenshots):
 
 - WASM: `runtime/hierarchy-wasm-chrome.json`, `hierarchy-wasm-chrome-initial.png`, `hierarchy-wasm-chrome-expanded-selection.png`, `hierarchy-wasm-chrome-refreshed.png`, `hierarchy-wasm-chrome-rtl-narrow-forced-colors.png`.
 - InteractiveServer: `runtime/hierarchy-server-chrome.json`, `hierarchy-server-chrome-initial.png`, `hierarchy-server-chrome-expanded-selection.png`, `hierarchy-server-chrome-refreshed.png`, `hierarchy-server-chrome-rtl-narrow-forced-colors.png`.
 
-The WASM development host makes one expected request for the optional `/_framework/dotnet-browser-tools/hot-reload-settings.json` endpoint; its 404 is separately recorded as ignored DevServer noise, not an application failure. The production InteractiveServer run records the successful 101 handshake. The published SSR host was launched from its publish output directory so framework static assets are served from the correct content root.
+The WASM development host makes one expected request for the optional `/_framework/dotnet-browser-tools/hot-reload-settings.json` endpoint; its 404 is separately recorded as ignored DevServer noise, not an application failure. The production InteractiveServer run records the successful 101 handshake. The published SSR host was launched from its publish output directory so framework static assets are served from the correct content root. The JSON reports include the exact Chrome user-agent and browser executable. The screenshots and reports were regenerated with the final pointer/RootOnly probe.
 
 ## Remaining evidence boundaries
 
-- This local browser matrix used Chrome, not Edge. The hosted PR CI compatibility matrix is still required.
+- The local browser matrix used Chrome on macOS 27.2.1 / HeadlessChrome 159. A dedicated hosted job `HierarchyTreeBrowser #491 / Chrome|Edge / WebAssembly|Server` has now been added to `.github/workflows/v3-compatibility-browsers.yml`; its four exact-head Windows cells are pending the updated PR SHA.
 - Forced-colors and reduced-motion were browser-emulated; native Windows Contrast Themes were not run.
 - Narrator, NVDA and VoiceOver spoken output were not run. Chromium DOM/ARIA inspection is not equivalent to native assistive-technology acceptance.
 - The Penpot boards are AI-authored engineering design drafts and were exported/visually inspected. No independent human designer approval or pixel-diff certification is claimed.
+- Generic Component Lab Pilot run #592 (`49299122502`) initially had one Chrome/WebAssembly Split Button focus assertion failure in job `151686386237`. The exact failed job was retried on the same SHA as `151689809774` and passed; all four Component Lab cells passed. The first attempt remains visible in GitHub history and is not hidden. The new Hierarchy-specific hosted matrix is still pending.
 - Exact-head hosted GitHub Actions and PR integration into `bluent-v3` are still pending.
 
 No stable `Dev`/`main`/2.x source, package, release or deployment is changed.

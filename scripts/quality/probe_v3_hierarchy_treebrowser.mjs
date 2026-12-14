@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -13,10 +12,13 @@ const mode = args.mode ?? 'wasm';
 const url = args.url;
 const output = path.resolve(args.output ?? `docs/v3/quality/evidence/issue-491/runtime/hierarchy-${mode}-chrome`);
 const chromePath = process.env.CHROME_BIN ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const browserName = process.env.BLUENT_V3_HIERARCHY_BROWSER ?? (chromePath.toLowerCase().includes('msedge') ? 'Edge' : 'Chrome');
+const profilePrefix = process.env.BLUENT_V3_HIERARCHY_PROFILE_PREFIX ?? 'bluent-v3-491-hierarchy-';
+if (!/^bluent-v3-491-hierarchy-(?:[a-f0-9]{32}-)?$/.test(profilePrefix)) throw new Error('Unsafe QA-owned Chromium profile prefix');
 if (!url || !['wasm', 'server'].includes(mode)) throw new Error('Usage: node probe_v3_hierarchy_treebrowser.mjs --mode=wasm|server --url=http://... --output=path-without-extension');
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const report = { mode, url, browser: 'Chrome headless via DevTools Protocol', startedAt: new Date().toISOString(), assertions: [], consoleErrors: [], pageExceptions: [], failedResponses: [], ignoredResponses: [], loadingFailures: [], requests: [], signalRHandshakes: [], screenshots: [] };
+const report = { issue:491, mode, url, browser:browserName, browserExecutable:chromePath, profilePrefix, startedAt: new Date().toISOString(), assertions: [], consoleErrors: [], pageExceptions: [], failedResponses: [], ignoredResponses: [], loadingFailures: [], requests: [], signalRHandshakes: [], screenshots: [] };
 let chrome;
 let socket;
 let profile;
@@ -78,10 +80,32 @@ async function key(keyName, code, windowsVirtualKeyCode) {
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: keyName, code, windowsVirtualKeyCode });
   await delay(180);
 }
-async function click(expression) {
-  await evaluate(`(() => { const element = ${expression}; if (!element) throw new Error('click target not found'); element.click(); return true; })()`);
+async function click(expression, label = 'Hierarchy interaction') {
+  const target = await evaluate(`(() => {
+    const element = ${expression};
+    if (!element) return null;
+    element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    const rect = element.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    return {
+      x, y, width: rect.width, height: rect.height,
+      insideBounds: rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom,
+      hitTarget: !!hit && (hit === element || element.contains(hit)),
+      hitTag: hit?.tagName?.toLowerCase() ?? null,
+      hitClass: typeof hit?.className === 'string' ? hit.className : null,
+      disabled: element.matches(':disabled')
+    };
+  })()`);
+  check(`native CDP pointer hit-tests ${label}`, !!target?.insideBounds && target.hitTarget && !target.disabled, target);
+  if (!target?.insideBounds || !target.hitTarget || target.disabled) throw new Error(`Unsafe or disabled pointer target: ${label}`);
+  await cdp('Input.dispatchMouseEvent', { type:'mouseMoved', x:target.x, y:target.y, button:'none' });
+  await cdp('Input.dispatchMouseEvent', { type:'mousePressed', x:target.x, y:target.y, button:'left', clickCount:1 });
+  await cdp('Input.dispatchMouseEvent', { type:'mouseReleased', x:target.x, y:target.y, button:'left', clickCount:1 });
   await delay(250);
 }
+
 async function treeSnapshot(selector) {
   return await evaluate(`(() => {
     const root = document.querySelector(${JSON.stringify(selector)});
@@ -105,7 +129,7 @@ async function treeSnapshot(selector) {
 }
 
 try {
-  profile = await mkdtemp(path.join(os.tmpdir(), 'bluent-v3-491-chrome-'));
+  profile = await mkdtemp(path.join(os.tmpdir(), profilePrefix));
   chrome = spawn(chromePath, ['--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-background-networking','--remote-debugging-port=0','--remote-allow-origins=*',`--user-data-dir=${profile}`,'about:blank'], { stdio: 'ignore' });
   const activePortPath = path.join(profile, 'DevToolsActivePort');
   let devtoolsPort;
@@ -150,6 +174,7 @@ try {
   const accessibleName = mode === 'wasm' ? 'Engineering workspace hierarchy' : 'Server hierarchy browser';
   const statusSelector = mode === 'wasm' ? '.mt-4 p' : '#server-last-action';
   await waitFor(`(() => { const r=document.querySelector(${JSON.stringify(selector)}); return r && r.querySelectorAll('li[role="treeitem"]').length >= 3; })()`, 'hydrated hierarchy root with three initial rows', 45000);
+  report.userAgent = await evaluate('navigator.userAgent');
   if (mode === 'server') {
     await delay(5000);
     report.serverDebug = await evaluate(`({ ready:document.readyState, blazor:typeof window.Blazor, scripts:[...document.scripts].map(x=>({src:x.src,type:x.type,async:x.async,defer:x.defer})), resources:performance.getEntriesByType('resource').map(x=>x.name).filter(x=>/blazor|_content|negotiate|_blazor/i.test(x)), markers:[...document.querySelectorAll('[id*=ready]')].map(x=>({id:x.id,ready:x.dataset.ready})), serverComments:document.documentElement.innerHTML.match(/<!--Blazor:[^>]+-->/g)?.slice(0,4) ?? [], protocol:location.protocol, online:navigator.onLine })`);
@@ -167,6 +192,15 @@ try {
   check('ItemOptions contributes no interactive descendant beyond Tree disclosure controls', snapshot?.interactiveDescendants.every((item) => item.tag==='button' && item.className.includes('expander') && item.tabIndex===-1 && item.ariaHidden==='true'), snapshot?.interactiveDescendants);
   await screenshot('initial');
 
+  if (mode === 'wasm') {
+    await click("[...document.querySelectorAll('label')].find(label => label.innerText.includes('Show root containers only'))?.querySelector('input[type=\"checkbox\"]')", 'RootOnly toggle on');
+    const rootOnly = await waitFor(`(() => { const r=document.querySelector(${JSON.stringify(selector)}); return r && !r.innerText.includes('Shared runbook') && r.querySelectorAll(':scope > ul.item-group > li[role=\"treeitem\"]').length === 2; })()`, 'RootOnly filtering');
+    check('RootOnly filters leaf records while preserving expandable branches', rootOnly);
+    await click("[...document.querySelectorAll('label')].find(label => label.innerText.includes('Show root containers only'))?.querySelector('input[type=\"checkbox\"]')", 'RootOnly toggle off');
+    await waitFor(`document.querySelector(${JSON.stringify(selector)})?.innerText?.includes('Shared runbook')`, 'RootOnly restoration');
+    check('disabling RootOnly restores leaf records', true);
+  }
+
   await evaluate(`document.querySelector(${JSON.stringify(selector)}).querySelector('li[role="treeitem"]').focus()`);
   await key('ArrowDown','ArrowDown',40);
   let activeText = await evaluate(`document.activeElement?.querySelector('.item-content')?.innerText?.trim() ?? ''`);
@@ -180,25 +214,32 @@ try {
   await waitFor(`[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].some(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Platform'))`, 'Platform branch after Engineering expansion', 10000);
   snapshot = await treeSnapshot(selector);
   check('LTR ArrowRight expands Engineering and exposes Platform', snapshot?.allTreeItems >= 5, snapshot?.allTreeItems);
+  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role=\"treeitem\"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Engineering')); return item?.querySelector(':scope > .layout .item-content'); })()`, 'Engineering branch selection');
+  const expectedPathStatus = mode === 'wasm' ? 'Opened path: Engineering' : 'Opened Engineering';
+  await waitFor(`document.querySelector(${JSON.stringify(statusSelector)})?.innerText?.trim() === ${JSON.stringify(expectedPathStatus)}`, 'pointer branch selection callback', 10000);
+  check('pointer selection of Engineering invokes OnPathSelected', (await evaluate(`document.querySelector(${JSON.stringify(statusSelector)}).innerText`)).trim() === expectedPathStatus);
+  await evaluate(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role=\"treeitem\"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Engineering')); item?.focus(); return !!item; })()`);
+  await key('ArrowRight','ArrowRight',39);
+  await waitFor(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role=\"treeitem\"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Platform')); return !!item; })()`, 'Platform reappears after reopening Engineering', 10000);
 
-  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Platform')); return item?.querySelector(':scope > .layout button.expander'); })()`);
+  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('Platform')); return item?.querySelector(':scope > .layout button.expander'); })()`, 'Platform disclosure button');
   await waitFor(`[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].some(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway'))`, 'API gateway after Platform expansion', 10000);
 
-  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway')); return item?.querySelector(':scope > .layout .item-content'); })()`);
-  await waitFor(`document.querySelector(${JSON.stringify(statusSelector)})?.innerText?.includes('Engineering/Platform/API gateway')`, 'leaf selection callback with the complete path', 10000);
-  check('leaf callback receives Engineering/Platform/API gateway', (await evaluate(`document.querySelector(${JSON.stringify(statusSelector)}).innerText`)).includes('Engineering/Platform/API gateway'));
+  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role=\"treeitem\"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway')); return item?.querySelector(':scope > .layout .item-content'); })()`, 'API gateway leaf selection');
+  await waitFor(`document.querySelector(${JSON.stringify(statusSelector)})?.innerText?.includes('Engineering/Platform/API gateway')`, 'pointer leaf selection callback with the complete path', 10000);
+  check('pointer selection of API gateway invokes OnItemSelected with its full path', (await evaluate(`document.querySelector(${JSON.stringify(statusSelector)}).innerText`)).includes('Engineering/Platform/API gateway'));
   const selectionClass = await evaluate(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway')); return item?.querySelector('.item-content > div')?.className ?? ''; })()`);
   check('leaf selection is visibly represented', selectionClass.includes('bg-3') || selectionClass.includes('selected'), selectionClass);
-  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway')); return item?.querySelector(':scope > .layout .item-content'); })()`);
+  await click(`(() => { const item=[...document.querySelectorAll(${JSON.stringify(selector)}+' li[role="treeitem"]')].find(x=>x.querySelector('.item-content')?.innerText?.trim().startsWith('API gateway')); return item?.querySelector(':scope > .layout .item-content'); })()`, 'API gateway pointer deselection');
   await waitFor(`document.querySelector(${JSON.stringify(statusSelector)})?.innerText?.includes('Selection cleared')`, 'deselect callback when reactivating selected leaf', 10000);
   check('second activation clears the selection', (await evaluate(`document.querySelector(${JSON.stringify(statusSelector)}).innerText`)).includes('Selection cleared'));
   await screenshot('expanded-selection');
 
   const readSelector = mode === 'wasm' ? '.mt-4 small' : '#server-provider-reads';
   const beforeReads = Number(await evaluate(`Number(document.querySelector(${JSON.stringify(readSelector)})?.innerText.match(/\\d+/)?.[0] ?? 0)`));
-  await click(mode === 'wasm' ? "[...document.querySelectorAll('button')].find(button => button.innerText.trim().includes('Add sample document'))" : "document.querySelector('#server-add-document')");
+  await click(mode === 'wasm' ? "[...document.querySelectorAll('button')].find(button => button.innerText.trim().includes('Add sample document'))" : "document.querySelector('#server-add-document')", 'add document action');
   if (mode === 'server')
-    await click("document.querySelector('#server-refresh')");
+    await click("document.querySelector('#server-refresh')", 'worker-thread refresh action');
   const dynamicVisible = await waitFor(`document.querySelector(${JSON.stringify(selector)})?.innerText?.includes('Architecture decision record')`, 'new provider item after RefreshAsync', 12000).catch(() => false);
   const afterReads = Number(await evaluate(`Number(document.querySelector(${JSON.stringify(readSelector)})?.innerText.match(/\\d+/)?.[0] ?? 0)`));
   check('RefreshAsync reloads changed child provider data', dynamicVisible && afterReads > beforeReads, { beforeReads, afterReads, visible: dynamicVisible });

@@ -1,8 +1,11 @@
 {
+  "issue": 491,
   "mode": "wasm",
   "url": "http://127.0.0.1:5187/components/hierarchy-tree-browsers",
-  "browser": "Chrome headless via DevTools Protocol",
-  "startedAt": "2026-12-14T13:20:04.172Z",
+  "browser": "Chrome",
+  "browserExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profilePrefix": "bluent-v3-491-hierarchy-44444444444444444444444444444444-",
+  "startedAt": "2026-12-14T13:55:24.742Z",
   "assertions": [
     {
       "name": "tree root role is tree",
@@ -167,6 +170,44 @@
       ]
     },
     {
+      "name": "native CDP pointer hit-tests RootOnly toggle on",
+      "passed": true,
+      "details": {
+        "x": 465.5,
+        "y": 470.3125,
+        "width": 13,
+        "height": 13,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "input",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "RootOnly filters leaf records while preserving expandable branches",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests RootOnly toggle off",
+      "passed": true,
+      "details": {
+        "x": 465.5,
+        "y": 470.3125,
+        "width": 13,
+        "height": 13,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "input",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "disabling RootOnly restores leaf records",
+      "passed": true
+    },
+    {
       "name": "ArrowDown moves focus to the next visible root item",
       "passed": true,
       "details": "Operations\nService operations"
@@ -182,7 +223,56 @@
       "details": 6
     },
     {
-      "name": "leaf callback receives Engineering/Platform/API gateway",
+      "name": "native CDP pointer hit-tests Engineering branch selection",
+      "passed": true,
+      "details": {
+        "x": 796,
+        "y": 470.3125,
+        "width": 586,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of Engineering invokes OnPathSelected",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests Platform disclosure button",
+      "passed": true,
+      "details": {
+        "x": 491,
+        "y": 470.3125,
+        "width": 24,
+        "height": 32,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "i",
+        "hitClass": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+        "disabled": false
+      }
+    },
+    {
+      "name": "native CDP pointer hit-tests API gateway leaf selection",
+      "passed": true,
+      "details": {
+        "x": 820,
+        "y": 470.3125,
+        "width": 538,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of API gateway invokes OnItemSelected with its full path",
       "passed": true
     },
     {
@@ -191,15 +281,45 @@
       "details": "p-2 rounded-5 d-flex align-items-center text-truncate bg-3"
     },
     {
+      "name": "native CDP pointer hit-tests API gateway pointer deselection",
+      "passed": true,
+      "details": {
+        "x": 820,
+        "y": 470.3125,
+        "width": 538,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
       "name": "second activation clears the selection",
       "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests add document action",
+      "passed": true,
+      "details": {
+        "x": 739.3125,
+        "y": 470.3125,
+        "width": 181.9375,
+        "height": 32,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "",
+        "disabled": false
+      }
     },
     {
       "name": "RefreshAsync reloads changed child provider data",
       "passed": true,
       "details": {
-        "beforeReads": 3,
-        "afterReads": 6,
+        "beforeReads": 4,
+        "afterReads": 7,
         "visible": true
       }
     },
@@ -244,7 +364,7 @@
           },
           {
             "tag": "input",
-            "id": "f3480fc6f",
+            "id": "f53364a1a",
             "cls": "",
             "left": 278.98,
             "right": 334.98,
@@ -1659,10 +1779,11 @@
     "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-refreshed.png",
     "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-rtl-narrow-forced-colors.png"
   ],
-  "finishedAt": "2026-12-14T13:20:08.938Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "finishedAt": "2026-12-14T13:55:30.338Z",
   "summary": {
-    "passed": 17,
+    "passed": 27,
     "failed": 0,
-    "total": 17
+    "total": 27
   }
 }

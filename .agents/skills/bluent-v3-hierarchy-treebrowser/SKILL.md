@@ -17,7 +17,7 @@
 - Showcase: `/components/hierarchy-tree-browsers`, `src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor`.
 - Renderer tests: `tests/RegexSampleGeneratorTest/HierarchyTreeBrowserRenderSemanticsTests.cs`.
 - Production InteractiveServer fixture: `/compatibility/hierarchy-tree-browsers-server`, `src/Bluent.UI.Demo.SSR/Components/Pages/HierarchyTreeBrowsersServerProbe.razor`.
-- Repeatable local Chrome/CDP runtime probe: `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`; JSON/PNG evidence under `docs/v3/quality/evidence/issue-491/runtime/`.
+- Repeatable local/hosted Chrome or Edge CDP runtime probe: `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`; Windows runner: `scripts/quality/run_v3_hierarchy_treebrowser_acceptance.ps1`; dedicated four-cell job: `hierarchy-treebrowser-491` in `.github/workflows/v3-compatibility-browsers.yml`; local JSON/PNG evidence under `docs/v3/quality/evidence/issue-491/runtime/`.
 
 ## API and ownership rules
 
@@ -48,7 +48,7 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 git diff --check
 ```
 
-Real Chrome/Edge × WebAssembly/production InteractiveServer browser behavior, hosted exact-head CI and native OS/AT remain separate evidence gates. Browser forced-colors emulation and Chromium AX are not native Windows Contrast Themes or spoken screen-reader acceptance. Never claim unrun tests.
+The dedicated GitHub Actions four-cell matrix runs only for PR head `v3/issue-491-hierarchy`. Browser forced-colors emulation and Chromium AX are not native Windows Contrast Themes or spoken screen-reader acceptance. Never claim unrun tests.
 
 ## Branch/release guardrail
 

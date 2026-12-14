@@ -1,8 +1,11 @@
 {
+  "issue": 491,
   "mode": "server",
   "url": "http://127.0.0.1:5188/compatibility/hierarchy-tree-browsers-server",
-  "browser": "Chrome headless via DevTools Protocol",
-  "startedAt": "2026-12-14T13:20:09.302Z",
+  "browser": "Chrome",
+  "browserExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profilePrefix": "bluent-v3-491-hierarchy-55555555555555555555555555555555-",
+  "startedAt": "2026-12-14T13:55:30.692Z",
   "assertions": [
     {
       "name": "tree root role is tree",
@@ -182,7 +185,56 @@
       "details": 6
     },
     {
-      "name": "leaf callback receives Engineering/Platform/API gateway",
+      "name": "native CDP pointer hit-tests Engineering branch selection",
+      "passed": true,
+      "details": {
+        "x": 536,
+        "y": 173.5,
+        "width": 736,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of Engineering invokes OnPathSelected",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests Platform disclosure button",
+      "passed": true,
+      "details": {
+        "x": 156,
+        "y": 209.5,
+        "width": 24,
+        "height": 32,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "i",
+        "hitClass": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+        "disabled": false
+      }
+    },
+    {
+      "name": "native CDP pointer hit-tests API gateway leaf selection",
+      "passed": true,
+      "details": {
+        "x": 560,
+        "y": 245.5,
+        "width": 688,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of API gateway invokes OnItemSelected with its full path",
       "passed": true
     },
     {
@@ -191,15 +243,60 @@
       "details": "p-2 rounded-5 d-flex align-items-center text-truncate bg-3"
     },
     {
+      "name": "native CDP pointer hit-tests API gateway pointer deselection",
+      "passed": true,
+      "details": {
+        "x": 560,
+        "y": 245.5,
+        "width": 688,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
       "name": "second activation clears the selection",
       "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests add document action",
+      "passed": true,
+      "details": {
+        "x": 170.984375,
+        "y": 454,
+        "width": 101.96875,
+        "height": 21,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "button",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "native CDP pointer hit-tests worker-thread refresh action",
+      "passed": true,
+      "details": {
+        "x": 286.5703125,
+        "y": 454,
+        "width": 121.203125,
+        "height": 21,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "button",
+        "hitClass": "",
+        "disabled": false
+      }
     },
     {
       "name": "RefreshAsync reloads changed child provider data",
       "passed": true,
       "details": {
-        "beforeReads": 3,
-        "afterReads": 6,
+        "beforeReads": 4,
+        "afterReads": 7,
         "visible": true
       }
     },
@@ -481,19 +578,19 @@
       "method": "POST"
     },
     {
-      "url": "http://127.0.0.1:5188/favicon.png",
-      "type": "Other",
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.hi45ju5l8m.js",
+      "type": "Script",
       "method": "GET"
     },
     {
-      "url": "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.hi45ju5l8m.js",
-      "type": "Script",
+      "url": "http://127.0.0.1:5188/favicon.png",
+      "type": "Other",
       "method": "GET"
     }
   ],
   "signalRHandshakes": [
     {
-      "requestId": "89441.21",
+      "requestId": "2913.21",
       "status": 101
     }
   ],
@@ -503,6 +600,7 @@
     "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-refreshed.png",
     "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-rtl-narrow-forced-colors.png"
   ],
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
   "serverDebug": {
     "ready": "complete",
     "blazor": "object",
@@ -525,8 +623,8 @@
       "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.components.min.css",
       "http://127.0.0.1:5188/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
       "http://127.0.0.1:5188/_framework/blazor.web.whefm3rrpu.js",
-      "http://127.0.0.1:5188/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.mwdjwsd6dt.bundle.scp.css",
       "http://127.0.0.1:5188/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.p35xkmfxta.bundle.scp.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.mwdjwsd6dt.bundle.scp.css",
       "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
       "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2?b76a51f286c7828ad6685ee61f569012",
       "http://127.0.0.1:5188/_blazor/initializers",
@@ -543,10 +641,10 @@
     "protocol": "http:",
     "online": true
   },
-  "finishedAt": "2026-12-14T13:20:18.171Z",
+  "finishedAt": "2026-12-14T13:55:40.145Z",
   "summary": {
-    "passed": 17,
+    "passed": 24,
     "failed": 0,
-    "total": 17
+    "total": 24
   }
 }

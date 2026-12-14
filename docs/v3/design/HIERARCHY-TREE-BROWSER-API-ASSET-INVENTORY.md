@@ -37,7 +37,7 @@
 - Demo: `src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor`, route `/components/hierarchy-tree-browsers`.
 - Production InteractiveServer fixture: `src/Bluent.UI.Demo.SSR/Components/Pages/HierarchyTreeBrowsersServerProbe.razor`, route `/compatibility/hierarchy-tree-browsers-server`.
 - Tests: `tests/RegexSampleGeneratorTest/HierarchyTreeBrowserRenderSemanticsTests.cs` plus the shared Tree tests from #477.
-- Runtime probe: `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`; evidence JSON/PNGs under `docs/v3/quality/evidence/issue-491/runtime/`.
+- Runtime probe: `scripts/quality/probe_v3_hierarchy_treebrowser.mjs`; Windows runner: `scripts/quality/run_v3_hierarchy_treebrowser_acceptance.ps1`; dedicated Chrome/Edge × WebAssembly/Server matrix in `.github/workflows/v3-compatibility-browsers.yml`; local evidence JSON/PNGs under `docs/v3/quality/evidence/issue-491/runtime/`.
 - Penpot: Page 99, three boards; see `HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md`.
 
 ## Deliberate non-assets / non-features
