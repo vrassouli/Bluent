@@ -75,7 +75,7 @@ Gauge is a separate SVG visualization, not a Chart.js chart and not a child of C
 
 ## Verification
 
-Use the exact command results and limitations in the Issue #486 evidence record. The refreshed local Edge WebAssembly showcase probe passes 34/34, including the three-series keyboard path, sortable four-column companion table, live trend summary and update-data recalculation. Published CSS compatibility probes pass in Edge/WASM and Chrome/WASM at 100/100 each. The complete Chrome/Edge × Server/WASM CI matrix passed on the preceding pushed task head; the next task commit reruns that matrix. These checks are not native OS/assistive-technology acceptance. A successful build is necessary evidence, not by itself complete visual, responsive, native OS or accessibility acceptance.
+Use the exact command results and limitations in the Issue #486 evidence record. The refreshed local Edge WebAssembly showcase probe passes 34/34, including the three-series keyboard path, sortable four-column companion table, live trend summary and update-data recalculation. Published CSS compatibility probes pass in Edge/WASM and Chrome/WASM at 100/100 each. The complete Chrome/Edge × Server/WASM CI matrix passed on the preceding pushed task head. After the subsequent `bluent-v3` base refresh (including AppBusyIndicator #490), the new merge commit must pass its own exact-head hosted matrix before PR #651 can be considered integration-ready. These checks are not native OS/assistive-technology acceptance. A successful build is necessary evidence, not by itself complete visual, responsive, native OS or accessibility acceptance.
 
 ## Responsive canvas sizing
 

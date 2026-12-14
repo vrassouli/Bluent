@@ -47,7 +47,7 @@ This record covers the isolated v3/issue-486-chart-composition branch targeting 
 | npm audit | 0 vulnerabilities. |
 | Focused Chart composition renderer/contract tests | 12/12 passed, including sortable companion data and trend-summary contract coverage. |
 | Full Release solution build (warnaserror) | Passed; 0 warnings / 0 errors. |
-| Full solution test suite | 730/730 passed; 0 failed / 0 skipped. |
+| Full solution test suite | 738/738 passed; 0 failed / 0 skipped, after integrating the latest `bluent-v3` base commit `a6e726513df9f2d9801c3b73aa4b3d4e0d47c32a`. |
 | v3 docs contract | Passed; 0 findings. |
 | v3 Skills contract | Passed; 7 reviewed / 0 errors. |
 | Markdown links | 442 Markdown files checked; no broken local links. |
@@ -72,6 +72,14 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - Dataset API has no unique stable key, so duplicate or unnamed labels use positional reconciliation.
 - Browser-emulated Forced Colors/Reduced Motion and computed theme checks are not native OS/AT certification.
 
+## Shared v3 base integration (2026-12-14)
+
+- Integrated base commit `a6e726513df9f2d9801c3b73aa4b3d4e0d47c32a` (AppBusyIndicator #490) into the Issue #486 task branch so PR #651 remains based on the latest `bluent-v3` history.
+- Resolved the shared test-project reference overlap by retaining both `Bluent.UI.Charts` and `Bluent.UI.Utilities` project references. The full suite now builds and passes with 738 tests, including the new AppBusyIndicator tests and Chart contracts.
+- Regenerated shared Bluent UI CSS from the merged Sass entrypoint. The resulting source and minified bundles retain the responsive `.bui-chart-container`/canvas rules from #486 and the indeterminate ProgressBar Forced Colors rules from #490; both selectors were verified in the generated outputs.
+- Post-integration local validation: Release solution build 0 warnings / 0 errors; focused Chart + AppBusyIndicator tests 20/20; full solution tests 738/738; Debug WebAssembly Demo build 0 warnings / 0 errors; local Edge Chart runtime 34/34; docs contract 0 findings; Skills contract 7 reviewed / 0 errors; Markdown links 446 files, no broken links.
+- Hosted GitHub CI for the resulting merge commit is the remaining exact-head integration gate. No PR merge, issue closure, Project #5 Done transition, stable release or deployment is claimed.
+
 ## Responsive canvas sizing remediation (2026-12-14)
 
 - Chart renders its canvas inside a dedicated `bui-chart-container` with a constrained inline width and `min-width: 0`. The canvas receives `bui-chart-canvas` and `max-inline-size: 100%` through the package stylesheet.
@@ -80,6 +88,6 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - The generic production CompatibilityProbe measures actual canvas bounds against its parent width during 200% and 400% CSS root-font scaling at a 320px viewport, in addition to checking document overflow.
 - Published Production Compatibility: Edge/WebAssembly **100/100** and Chrome/WebAssembly **100/100**. Both cases include 200%/400% CSS text scaling and explicit canvas-within-parent assertions. Native browser site-zoom checks also pass at 200%/400% (10/10 per zoom level).
 - The normal local Edge/Server and Chrome/Server compatibility runs are not fully green: the existing generic fixture's live TextField binding assertion fails. To isolate Chart layout without hiding that limitation, an additional Edge/Server diagnostic explicitly left that one unrelated binding assertion unresolved and continued the remaining checks (**99/100**, with the sole failure being the TextField binding assertion). Both Chart-specific 200% and 400% CSS text-scaling assertions passed; the measured Canvas was 262px wide inside its 263.4px parent at a 320px viewport, with document scrollWidth 305px. Its JSON and screenshots are retained under `runtime/compatibility/edge-server-diagnostic/`. This is diagnostic evidence, not a fully green Server compatibility matrix; the hosted exact-head CI matrix remains the Server acceptance gate.
-- Release solution build: **0 warnings / 0 errors**. Full Release tests: **730/730**. Focused Chart composition HtmlRenderer/contract tests: **12/12**. `npm audit` for the chart script package: **0 vulnerabilities**. v3 docs contract: **0 findings**; Skills contract: **7 reviewed / 0 errors**; Markdown links: **442 files**, no broken local links.
+- Release solution build after the `bluent-v3` base refresh: **0 warnings / 0 errors**. Full Release tests: **738/738**. Focused Chart composition renderer/contract tests: **12/12**; combined Chart + AppBusyIndicator focused run: **20/20**. `npm audit` for the chart script package: **0 vulnerabilities**. v3 docs contract: **0 findings**; Skills contract: **7 reviewed / 0 errors**; Markdown links: **442 files**, no broken local links.
 - Retained JSON reports, native zoom screenshots, viewport/theme screenshots and associated audit files are stored under `runtime/compatibility/` for the Edge/WASM and Chrome/WASM runs. The JSON reports include the per-check canvas and parent geometry from the 200%/400% text-scaling assertions.
 - This browser evidence establishes Chromium CSS sizing/reflow and DOM geometry only. It is not native Windows Contrast Themes, spoken screen-reader output, designer sign-off, visual pixel-diff acceptance or blanket WCAG certification.

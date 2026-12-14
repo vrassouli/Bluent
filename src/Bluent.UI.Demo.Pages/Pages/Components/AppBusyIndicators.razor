@@ -1,0 +1,156 @@
+@page "/components/app-busy-indicators"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Utilities
+@using Bluent.UI.Utilities.Abstractions
+@inject IBusyIndicator BusyIndicator
+
+<PageTitle>App Busy Indicator | Bluent UI</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <header class="mb-8">
+            <h1>App Busy Indicator</h1>
+            <p class="text-muted">A lightweight application-level progress signal. It composes the existing indeterminate ProgressBar, tracks overlapping operations, and never blocks the page or takes keyboard focus.</p>
+        </header>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Interactive application shell</h2>
+            <p class="text-muted">Start one or more operations. The indicator stays visible until every operation has completed.</p>
+            <div class="position-relative rounded-3 border p-5 pt-8 mb-4" aria-busy="@(_isBusy ? "true" : "false")">
+                <AppBusyIndicator AriaLabel="Refreshing application workspace" />
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <h3 class="h5 mb-1">Workspace overview</h3>
+                        <p class="text-muted small mb-0">The content remains visible and interactive while work is pending.</p>
+                    </div>
+                    <span class="badge rounded-pill text-bg-secondary">@(_isBusy ? "Busy" : "Idle")</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12 col-md-4"><div class="rounded-3 p-4 bg-body-tertiary"><strong>Projects</strong><div class="fs-3">12</div></div></div>
+                    <div class="col-12 col-md-4"><div class="rounded-3 p-4 bg-body-tertiary"><strong>Tasks</strong><div class="fs-3">38</div></div></div>
+                    <div class="col-12 col-md-4"><div class="rounded-3 p-4 bg-body-tertiary"><strong>Reports</strong><div class="fs-3">7</div></div></div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+                <button class="btn btn-primary" @onclick="() => RunOperationAsync(1800)">Run one operation</button>
+                <button class="btn btn-outline-primary" @onclick="RunOverlappingOperationsAsync">Run overlapping operations</button>
+                <button class="btn btn-outline-secondary" @onclick="RunBackgroundOperationAsync">Run from background thread</button>
+            </div>
+            <p class="small text-muted mt-4 mb-0" role="status" aria-live="polite">Active operations: @_activeOperations · Completed in this demo: @_completedOperations</p>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Custom placement and accessible naming</h2>
+            <p class="text-muted">Use the existing Style parameter to place the indicator within a positioned host. AriaLabel overrides its localized default.</p>
+            <div class="position-relative rounded-3 border p-5 pt-8" aria-busy="@(_localBusy ? "true" : "false")">
+                @if (_localBusy)
+                {
+                    <AppBusyIndicator AriaLabel="Loading the local preview" Style="position: absolute; inset-block-start: 0; inset-inline: 0;" />
+                }
+                <h3 class="h5">Local preview region</h3>
+                <p class="mb-4">This host shares the application busy service. During an operation, the same progress signal is composed at both the shell and this local positioned region.</p>
+                <button class="btn btn-outline-primary" @onclick="RunLocalOperationAsync" disabled="@_localBusy">Load preview</button>
+            </div>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2 mb-8">
+            <h2>Right-to-left composition</h2>
+            <div dir="rtl" lang="fa" class="position-relative rounded-3 border p-5 pt-8" aria-busy="@(_rtlBusy ? "true" : "false")">
+                @if (_rtlBusy)
+                {
+                    <AppBusyIndicator AriaLabel="بارگذاری اطلاعات" Style="position: absolute; inset-block-start: 0; inset-inline: 0;" />
+                }
+                <h3 class="h5">نمای کلی فضای کاری</h3>
+                <p>نشانگر با ویژگی‌های منطقی CSS در ابتدای ناحیه قرار می‌گیرد و به چپ و راست فیزیکی وابسته نیست.</p>
+                <button class="btn btn-outline-primary" @onclick="RunRtlOperationAsync" disabled="@_rtlBusy">بارگذاری اطلاعات</button>
+            </div>
+        </section>
+
+        <section class="p-6 rounded-4 shadow-2">
+            <h2>Usage and accessibility contract</h2>
+            <ul class="mb-0">
+                <li>Register the service once with <code>AddBluentUtilities()</code> and inject <code>IBusyIndicator</code>.</li>
+                <li>Call <code>SetBusy()</code> before an operation and <code>SetIdeal()</code> in <code>finally</code>.</li>
+                <li>The service is reference-counted; overlapping operations keep the indicator visible until the last release.</li>
+                <li>Provide a meaningful <code>AriaLabel</code> when the default localized name does not describe the operation.</li>
+                <li>Set <code>aria-busy</code> on the content region being updated. The host owns live announcements, completion and errors.</li>
+                <li>Use a positioned ancestor when relying on the default absolute top-edge placement. For other placement, set <code>Style</code>.</li>
+                <li>The indicator is informational, has no focus stop, and does not disable unrelated controls.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private int _activeOperations;
+    private int _completedOperations;
+    private bool _isBusy => _activeOperations > 0;
+    private bool _localBusy;
+    private bool _rtlBusy;
+
+    private async Task RunOperationAsync(int durationMilliseconds)
+    {
+        _activeOperations++;
+        BusyIndicator.SetBusy();
+        StateHasChanged();
+        try
+        {
+            await Task.Delay(durationMilliseconds);
+            _completedOperations++;
+        }
+        finally
+        {
+            BusyIndicator.SetIdeal();
+            _activeOperations--;
+        }
+    }
+
+    private Task RunOverlappingOperationsAsync()
+        => Task.WhenAll(RunOperationAsync(1400), RunOperationAsync(2800));
+
+    private async Task RunBackgroundOperationAsync()
+    {
+        _activeOperations++;
+        StateHasChanged();
+        try
+        {
+            await Task.Run(async () =>
+            {
+                BusyIndicator.SetBusy();
+                try { await Task.Delay(2000); }
+                finally { BusyIndicator.SetIdeal(); }
+            });
+            _completedOperations++;
+        }
+        finally
+        {
+            _activeOperations--;
+        }
+    }
+
+    private async Task RunLocalOperationAsync()
+    {
+        _localBusy = true;
+        BusyIndicator.SetBusy();
+        StateHasChanged();
+        try { await Task.Delay(1800); }
+        finally
+        {
+            BusyIndicator.SetIdeal();
+            _localBusy = false;
+        }
+    }
+
+    private async Task RunRtlOperationAsync()
+    {
+        _rtlBusy = true;
+        BusyIndicator.SetBusy();
+        StateHasChanged();
+        try { await Task.Delay(1800); }
+        finally
+        {
+            BusyIndicator.SetIdeal();
+            _rtlBusy = false;
+        }
+    }
+}
