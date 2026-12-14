@@ -60,7 +60,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # the #442 Slider v3 API migration (+7 properties), and the #443
         # RangeSlider extension (+10 parameters and one lifecycle override).
         # RangeSlider's additive task delta is also guarded independently below.
-        # Avatar adds InitialsSeparator in #446; #450 adds Skeleton.Animation; #455 adds Stack.HorizontalGap and Stack.VerticalGap; #471 adds MessageBar.DismissButtonLabel.
+        # Avatar adds InitialsSeparator in #446; #450 adds Skeleton.Animation; #455 adds Stack.HorizontalGap and Stack.VerticalGap; #471 adds MessageBar.DismissButtonLabel; #490 adds AppBusyIndicator.AriaLabel.
         label_properties = types["Bluent.UI::Bluent.UI.Components.Label"]["Properties"]
         base_label_signature = "String | get=True set=True | ParameterAttribute"
         self.assertEqual(label_properties["InfoButtonAriaLabel"], base_label_signature)
@@ -95,7 +95,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "String | get=True set=True | ParameterAttribute",
         )
         # SplitPanel #480 adds eight nullable MinSize parameters; DockPanel #482 adds DockModeChanged; PropertyEditor #483 adds seven renderer helper properties. The #418-specific Dialog/Popover contracts above remain unchanged.
-        self.assertEqual(property_count, 854)
+        self.assertEqual(property_count, 855)
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 203)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)

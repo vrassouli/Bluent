@@ -1,7 +1,7 @@
 # Issue #490 — AppBusyIndicator verification evidence
 
-Issue: https://github.com/vrassouli/Bluent/issues/490  
-Task branch: `v3/issue-490-appbusyindicator` → `bluent-v3`  
+Issue: https://github.com/vrassouli/Bluent/issues/490
+Task branch: `v3/issue-490-appbusyindicator` → `bluent-v3`
 Status: implementation in progress; unreleased.
 
 ## Design provenance

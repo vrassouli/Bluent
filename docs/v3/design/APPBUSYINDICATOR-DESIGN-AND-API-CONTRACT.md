@@ -1,8 +1,8 @@
 # AppBusyIndicator — v3 design and API contract
 
-Issue: [#490](https://github.com/vrassouli/Bluent/issues/490)  
-Task branch: `v3/issue-490-appbusyindicator` → `bluent-v3`  
-Status: implementation in progress; editable Penpot design is DRAFT.  
+Issue: [#490](https://github.com/vrassouli/Bluent/issues/490)
+Task branch: `v3/issue-490-appbusyindicator` → `bluent-v3`
+Status: implementation in progress; editable Penpot design is DRAFT.
 Release status: unreleased v3 work only.
 
 ## Design source
