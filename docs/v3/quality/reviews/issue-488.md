@@ -1,0 +1,45 @@
+# Issue #488 — delegated AI acceptance review
+
+- Implementation/hosted-CI baseline commit: `03446e84bf47c0896cecbf97c3e792a578a9c688`; this review also covers the follow-up demo/docs commit recorded by the PR head (`fix(v3): contain demo header at narrow widths (#488)`).
+- Branch / PR: `v3/issue-488-diagram` → `bluent-v3`; [PR #650](https://github.com/vrassouli/Bluent/pull/650).
+- Project #5 Status: **Review**. PR is open, non-draft and mergeable (`mergeStateStatus=CLEAN`); no formal GitHub review approval or merge is recorded.
+- Reviewer: delegated AI technical, design and accessibility review. This is not a human code review, designer sign-off, spoken assistive-technology certification or WCAG conformance claim.
+- Design source: owned Penpot file **Bluent v3 Design System**, page 97 (`1af586cb-2d33-8029-8009-1788371578b7`): Anatomy/API (`1af586cb-2d33-8029-8009-178837448051`), Interaction (`1af586cb-2d33-8029-8009-178839c8568a`), Model/connectors (`1af586cb-2d33-8029-8009-17883c6cd89b`), Responsive/accessibility (`1af586cb-2d33-8029-8009-17883ecf7cb2`). All four editable boards were exported and visually reviewed against source and runtime.
+
+## Review result
+
+No blocking source/API regression was found in the task diff. The existing public parameter names/types and the SVG/Blazor model are preserved; DrawingCanvas gains deterministic `IDisposable` cleanup without adding/renaming a component parameter. The source audit includes all public type declarations under `src/Bluent.UI.Diagrams`; a source scan found no nested public type declarations. `Components.Internals` public CLR declarations are explicitly identified as implementation-only, not consumer composition points. The empty `ISelectionOptionsComponent` helper contract is noted separately.
+
+The review confirmed:
+
+- `AllowDrag` and `AllowPan` independently activate one shared pointer dispatcher; drag-only no longer depends on pan being enabled.
+- Tool ownership is centralized; replacement, disablement, cancellation, leave and disposal release subscriptions and provisional state.
+- Pointer-up is the commit boundary; pointer cancellation/leave rolls back temporary drag, pan, marquee, ink, connector and node previews.
+- Diagram node geometry derives from the immutable start point and only completed creation enters command history.
+- Circle/Line/Rect synchronize subsequent parameters into their owned elements; visual model properties notify their hosts.
+- Canvas host exposes `role="group"`; consumers supply `aria-label`/`aria-labelledby` through inherited `AdditionalAttributes`. SVG is focusable and has a visible focus treatment, including the native Windows High Contrast check.
+- Graph coordinates remain invariant under RTL; surrounding application chrome uses logical layout. The narrow Demo Header fix was checked on both routes at 320/360/375/390/440/768 CSS px in LTR and RTL, after the Overflow ResizeObserver settled.
+- The DrawingCanvases demo now includes `<CursorLocation />` within the cascading DrawingCanvas content. A dedicated headless Chrome/CDP probe dispatched a real `mouseMoved` event inside the named canvas and observed SVG text `80.0,90.0`; moving outside cleared it. PointerMove and PointerOut assertions both passed. The Release Demo application build completed with zero warnings/errors.
+- Reduced-motion emulation resolves shape animation and transition durations to zero. Undo/Redo, menu keyboard dismissal/focus return, and Delete after pointer selection were exercised in a live browser/native Windows session.
+
+## Verification on the reviewed branch
+
+- Focused Diagram renderer/source tests: **12/12 passed**.
+- Full `RegexSampleGeneratorTest` Release suite: **738/738 passed**, zero failures/skips.
+- Full solution, Demo.Interactive.Client, `Bluent.UI.Diagrams`, and `Bluent.UI.Demo.Pages` Release builds: **0 warnings / 0 errors** (serial MSBuild where required).
+- v3 docs contract: **0 findings**; Skills contract: **7 reviewed files / 0 errors**; Markdown links: **448 files checked** after the demo and review-record follow-up; `git diff --check` clean.
+- Hosted checks on the implementation/CI baseline HEAD `03446e84`: **55 total — 53 success, 2 conditional skips, 0 failures**. The follow-up documentation/demo commit is verified locally below and requires its own hosted CI run. The two skips are DataPager and AppBusyIndicator conditional matrix cells, not failures. Chrome, Edge, Firefox, WebKit and the applicable Server/WASM/component matrix cells passed on that baseline.
+- WebKit rerun on the same baseline SHA passed: [job 151779324995](https://github.com/vrassouli/Bluent/actions/runs/49312402651/job/151779324995), `WebKit / macOS / InteractiveServer / D2-D5`, completed 2026-12-14 15:51:14 UTC. The first queued attempt had been cancelled before any steps started; it is superseded by this successful rerun.
+
+Local NU1900 was suppressed only because the NuGet vulnerability metadata endpoint was unavailable. No package/dependency version changed.
+
+## Residual acceptance limits — keep Issue #488 in Review
+
+1. **Keyboard graph interaction:** nodes do not have a complete roving-focus, keyboard discovery/selection/traversal/editing model. The actual Windows Delete key was tested only after pointer-selecting a Rectangle. Arrow-based discovery or movement is not claimed.
+2. **Spoken assistive technology:** Narrator was installed/launched, but no Speech Viewer/audio capture path was available. Spoken output was not verified.
+3. **Physical touch / full gesture matrix:** touch checks use Chromium touch emulation, not a physical device. PointerCancel, PointerLeave, TouchCancel and TouchEnd were exercised, but every pan/drag-selected-node/pointer combination is not exhaustive.
+4. **Visual acceptance:** no screenshot pixel-diff or external designer sign-off is claimed. The Penpot boards remain visibly labelled `ENGINEERING PROPOSAL`; the delegated review is recorded as AI-performed.
+5. **Penpot annotation freshness:** the Interaction board still contains an old note saying `AllowDrag` activation is commented out, and the Responsive/accessibility board still says the built-in host role/name is absent. Those annotations are stale against the reviewed source (`AllowDrag` is fixed; the wrapper has `role="group"`, with consumer naming via `AdditionalAttributes`). The board images exported after an attempted text update still showed the old copy, so no successful design-file update is claimed here. The design decision and current source truth are captured in the API contract and this review record.
+6. **Static-resource diagnostics:** prior local DrawingCanvas smoke sessions recorded generic 404 responses without exposing resource URLs. No associated JavaScript page exception was reported; the resources remain unattributed rather than declared fixed.
+
+The source/build/hosted-CI path has no blocking failure. The remaining items are genuine feature/evidence limits and are not silently waived. Keep Project #5 at **Review** and do not mark the issue Done while the explicit keyboard/accessibility/demo acceptance remains incomplete. The PR remains open; no merge to `Dev`, `main` or stable 2.x, NuGet publication or deployment was performed.

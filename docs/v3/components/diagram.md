@@ -24,7 +24,7 @@ The package is a Blazor-native SVG drawing and diagram system. It does not use a
 - DrawingCanvas owns the SVG surface, model collection, transforms, selection and internal tool lifecycle.
 - Diagram specializes DrawingCanvas with nested containers, nodes, connectors and Diagram-specific APIs.
 - Circle, Line and Rect are declarative primitive wrappers over model objects.
-- CursorLocation is a helper that subscribes to canvas pointer movement/out.
+- `CursorLocation` is a public helper with no direct parameters; it requires the cascading `DrawingCanvas`, subscribes to PointerMove/PointerOut, renders diagram-space coordinates and detaches both subscriptions on disposal.
 - Consumers own toolbars, command buttons, data persistence, application-level inspectors and domain semantics. The canvas does not render a toolbar.
 - Components.Internals contains renderer implementation components. Its CLR types are not supported consumer composition APIs.
 
@@ -69,11 +69,16 @@ Names and types are preserved. Later parameter changes now synchronize into the 
 
 DrawingCanvas exposes Elements, SelectedElements and Scale; pointer events PointerCancel, PointerDown, PointerEnter, PointerLeave, PointerMove, PointerOut, PointerOver and PointerUp; MouseWheel, KeyDown and KeyUp; and methods ExecuteCommand, SelectElement, DeselectElement, ClearSelection, ResetScale, ResetPan, ScreenToDiagram (two overloads) and DiagramToScreen. The component implements IDisposable explicitly; disposal is performed by Blazor and does not add a public callable Dispose method to the consumer API.
 
+### CursorLocation and utility contracts
+
+`CursorLocation` has no direct component parameters. It requires the cascading `DrawingCanvas`, subscribes to `PointerMove` and `PointerOut`, converts pointer offsets with `EventArgsExtensions.ToOffsetPoint`, and displays the resulting diagram-space coordinate. It detaches both event subscriptions on disposal. The DrawingCanvases demo composes this helper inside the canvas content.
+
+`ISelectionOptionsComponent` is an empty public marker interface used as a generic constraint by `DrawRectTool<TOptions>` together with `IComponent`; it does not define members. `EventArgsExtensions` exposes `ToClientPoint` and `ToOffsetPoint` overloads for both `PointerEventArgs` and `WheelEventArgs`, each returning a `ScreenPoint`.
 The public model surface includes IDrawingShape, IDrawingElement, DrawingElementBase, IHasUpdatablePoints, Boundary, DiagramPoint, ScreenPoint, Distance2D, UpdatablePoint, CircleElement, LineElement, RectElement, DiamondElement, PathElement, IDiagramElement, IDiagramNode, IDiagramConnector, IDiagramContainer, IDiagramElementContainer, IDiagramBoundaryContainer, IDiagramBoundaryNode, IHasIncomingConnector, IHasOutgoingConnector, DiagramNodeBase, DiagramConnectorBase, DiagramContainerBase, DiagramCompositeContainerBase, DiagramBoundaryContainerBase, CircleNode, BoundaryCircleNode, RectangleNode, RectangleContainerNode and Edges.
 
 Tool contracts/types include ITool, IElementDrawingTool, IDiagramTool, PointerToolBase, SinglePointerToolBase, DiagramPointerToolBase, DiagramSinglePointerToolBase, ElementDrawingToolBase, AreaSelectTool, DiagramAreaSelectTool, DrawCircleTool, DrawLineTool, DrawRectTool<TOptions>, DrawDiamondTool, DrawCircleNodeTool, DrawBoundaryCircleNodeTool, DrawRectangleNodeTool, DrawRectangleContainerNodeTool, DrawDiagramNodeTool<TNode>, DrawDiagramConnectorTool, InkToShapeTool and ScaleTool. Built-in DragTool, DiagramDragTool and delete tools are internal.
 
-Public commands include AddElementCommand, DeleteElementsCommand, DragElementsCommand, AddDiagramElementCommand, AddDiagramConnectorCommand, DeleteDiagramElementsCommand and PointUpdateCommand. Public utilities include ShapeDetector, ShapeDetectionResult, CommonShapes and ConnectorRouter.
+Public commands include AddElementCommand, DeleteElementsCommand, DragElementsCommand, AddDiagramElementCommand, AddDiagramConnectorCommand, DeleteDiagramElementsCommand and PointUpdateCommand. Public utilities include ShapeDetector, ShapeDetectionResult, CommonShapes, ConnectorRouter and EventArgsExtensions.
 
 ## Anatomy and states
 
@@ -167,6 +172,11 @@ The DrawingCanvas page follows the same ownership model:
 No component parameter name or type is intentionally changed. The behavioral changes are corrective/additive: AllowDrag is activated independently of AllowPan; tool registration and unregistration have one owner; cancellation rolls back previews and temporary transforms; Circle/Line/Rect apply later parameters to their SVG models; and the canvas host has explicit group semantics and a visible focus indicator.
 
 The package remains unreleased. Existing 2.x docs and binaries are unchanged. Existing consumers must not adopt v3 behavior from this branch.
+
+
+## Delegated review
+
+See the [delegated AI review record](../quality/reviews/issue-488.md) for the exact-head source/API, Penpot, accessibility and verification disposition.
 
 ## Acceptance and change log
 

@@ -76,7 +76,14 @@ Diagram inherits every DrawingCanvas parameter. A non-null Tool must implement I
 - ResetScale(), ResetPan()
 - ScreenToDiagram(ScreenPoint), ScreenToDiagram(ScreenPoint, int? snapSize)
 - DiagramToScreen(DiagramPoint)
-- Dispose()
+
+`DrawingCanvas` implements `IDisposable` explicitly (`void IDisposable.Dispose()`); Blazor invokes it during component teardown. There is no public callable `DrawingCanvas.Dispose()` member in the consumer API.
+
+### CursorLocation and helper contracts
+
+- `CursorLocation` is a public component in `Bluent.UI.Diagrams.Components`. It declares no direct `[Parameter]`; it requires the cascading `DrawingCanvas` host. It subscribes to `PointerMove` and `PointerOut`, renders the current pointer coordinate in diagram space, and detaches both subscriptions from `IDisposable.Dispose()`.
+- `ISelectionOptionsComponent` is a public, empty marker interface in `Bluent.UI.Diagrams.Components`. `DrawRectTool<TOptions>` constrains a custom selection-options component to this interface and `IComponent`; the interface currently exposes no members.
+- `EventArgsExtensions` is a public static class in `Bluent.UI.Diagrams.Extensions` with four extension overloads: `ToClientPoint(PointerEventArgs)`, `ToClientPoint(WheelEventArgs)`, `ToOffsetPoint(PointerEventArgs)` and `ToOffsetPoint(WheelEventArgs)`. Each returns a `ScreenPoint` derived from the corresponding client/offset coordinates.
 
 ### Diagram members
 
