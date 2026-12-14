@@ -90,6 +90,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Charts', 'YScale'): (536, 'docs/components/chart.md', 'markup'),
     ('Bluent.UI.Diagrams', 'Line'): (537, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Diagrams', 'Rect'): (538, 'docs/components/diagram-shapes.md', 'markup'),
+    ('Bluent.UI.Utilities', 'AppBusyIndicator'): (490, 'src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor', 'markup'),
     ('Bluent.UI.Utilities', 'HierarchyItemBrowser'): (539, 'docs/components/hierarchy-utilities.md', 'documented-type'),
     ('Bluent.UI.Utilities', 'MdiTabList'): (540, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/Index.razor', 'markup'),
     ('Bluent.UI.Utilities', 'MdiTabToolbarItem'): (541, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/Index.razor', 'markup'),

@@ -485,6 +485,7 @@
       "BaseType": "Microsoft.AspNetCore.Components.ComponentBase",
       "IsAbstract": false,
       "Properties": {
+        "AriaLabel": "String | get=True set=True | ParameterAttribute",
         "Style": "String | get=True set=True | ParameterAttribute"
       },
       "Methods": [

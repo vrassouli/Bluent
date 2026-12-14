@@ -1618,3 +1618,12 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Re-ran the independent MenuList consumer probe: Chrome/Edge × WebAssembly/production InteractiveServer, 24/24 assertions per cell (96/96 total).
 - Re-ran Toolbar browser matrix: Chrome/Edge × WebAssembly/production InteractiveServer, 23/23 per WASM and 24/24 per Server (94/94 total). All reports are current; both Server cells SignalR 101.
 - No MenuList component implementation was changed; the issue was demo fixture compatibility.
+
+
+## 2026-12-14 AppBusyIndicator #490 — delegated review complete; Review checkpoint
+
+- Task branch `v3/issue-490-appbusyindicator` remains isolated from stable `Dev`/`main` and 2.x. PR [#652](https://github.com/vrassouli/Bluent/pull/652) targets `bluent-v3`; no merge, package publish, release or deployment occurred.
+- Exact pre-review head `c1173caa508ae0c62cdd9c10941451f18cbf1a90` is clean on MacBook and passed hosted compatibility run [#49250702331](https://github.com/vrassouli/Bluent/actions/runs/49250702331): 30/30 jobs successful; the AppBusyIndicator Chrome/Edge × WebAssembly/InteractiveServer matrix is 88/88 (22 each). Four raw JSON artifacts were downloaded and independently inspected.
+- Delegated AI source/API/lifecycle/accessibility/design review complete. Penpot Page 98 has three boards marked AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED); progress track/active/highlight shapes were corrected to the existing Large ProgressBar 4px height. The shell board was visually exported; two other boards were validated by structured Penpot readback because their export endpoint returned blank canvases. No pixel-diff or independent human design sign-off is claimed.
+- No unresolved source-level high-severity finding remains. Browser forced-colors/reduced-motion are emulated, CDP pointer coordinates are not physical mouse input, Safari WebDriver minimum viewport is 336px, and native OS Contrast Themes/spoken screen-reader acceptance are not claimed.
+- The reusable #421 Component Lab platform prerequisite was accepted and integrated through PR #551/#557; its wider 66-family coverage ledger remains independently In Progress and is **not a blocker** to #490 Review. Do not change #421 metrics or mark it Done. #490 moves to Review with PR #652 Ready for Review; it is not Done until accepted and merged into `bluent-v3`.
