@@ -3,7 +3,7 @@
   "browser": "Microsoft Edge (headless CDP)",
   "route": "/components/charts",
   "base": "http://127.0.0.1:5089",
-  "capturedAt": "2026-12-14T11:45:39.792Z",
+  "capturedAt": "2026-12-14T11:58:33.402Z",
   "checks": [
     {
       "name": "Charts route and showcase title render",
@@ -31,7 +31,7 @@
           "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
           "tabIndex": 0,
           "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-          "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
+          "describedBy": "f145e5219-chart-keyboard-help f145e5219-chart-keyboard-status"
         },
         "tableRows": [
           [
@@ -109,7 +109,7 @@
         "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
+        "describedBy": "f145e5219-chart-keyboard-help f145e5219-chart-keyboard-status"
       }
     },
     {
@@ -124,7 +124,7 @@
         "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
+        "describedBy": "f145e5219-chart-keyboard-help f145e5219-chart-keyboard-status"
       }
     },
     {
@@ -138,22 +138,22 @@
         "focusSnapshot": {
           "active": true,
           "ids": [
-            "f550ba90c-chart-keyboard-help",
-            "f550ba90c-chart-keyboard-status"
+            "f145e5219-chart-keyboard-help",
+            "f145e5219-chart-keyboard-status"
           ],
           "regions": [
             {
-              "id": "f550ba90c-chart-keyboard-help",
+              "id": "f145e5219-chart-keyboard-help",
               "role": null,
               "text": "Use Left and Right to move between data points. Up and Down change the series. Home and End move to the first and last points. Escape clears the selection."
             },
             {
-              "id": "f550ba90c-chart-keyboard-status",
+              "id": "f145e5219-chart-keyboard-status",
               "role": "status",
               "text": "Actual, Jan: 8.2."
             }
           ],
-          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual, forecast and target values in thousands of dollars.\" id=\"f550ba90c\" class=\"  bui-chart-canvas\" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status\"></canvas>"
+          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual, forecast and target values in thousands of dollars.\" id=\"f145e5219\" class=\"  bui-chart-canvas\" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f145e5219-chart-keyboard-help f145e5219-chart-keyboard-status\"></canvas>"
         },
         "focusAnnouncement": "Actual, Jan: 8.2."
       }
@@ -315,46 +315,46 @@
       "detail": [
         [
           "Jan",
-          "9.3",
           "6.2",
-          "15.8"
+          "14.9",
+          "6.7"
         ],
         [
           "Feb",
-          "8.9",
-          "15.8",
-          "7.7"
+          "5.5",
+          "6.9",
+          "9.7"
         ],
         [
           "Mar",
-          "6.3",
-          "15.6",
-          "7.5"
+          "13.7",
+          "9.5",
+          "7.3"
         ],
         [
           "Apr",
-          "14.0",
-          "8.0",
-          "4.1"
+          "9.9",
+          "7.2",
+          "13.9"
         ],
         [
           "May",
-          "6.8",
-          "9.9",
-          "7.2"
+          "9.6",
+          "4.1",
+          "7.0"
         ],
         [
           "Jun",
-          "6.9",
-          "14.2",
-          "9.7"
+          "14.6",
+          "9.1",
+          "4.3"
         ]
       ]
     },
     {
       "name": "trend summary remains populated and is recalculated after data changes",
       "passed": true,
-      "detail": "Actual revenue decreased by 25.8% from Jan to Jun, finishing 7.3 thousand USD below forecast."
+      "detail": "Actual revenue increased by 135.5% from Jan to Jun, finishing 5.5 thousand USD above forecast."
     },
     {
       "name": "series-order control updates its state",
