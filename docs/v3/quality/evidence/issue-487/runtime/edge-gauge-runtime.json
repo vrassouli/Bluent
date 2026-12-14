@@ -7,7 +7,7 @@
       "name": "named meter host",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "role": "meter",
         "label": "Service availability",
         "min": "0",
@@ -18,15 +18,18 @@
         "hidden": "true",
         "focusable": "false",
         "paths": 2,
+        "trackWidth": "9",
+        "valueWidth": "9",
+        "valueCap": "round",
         "inputs": [
           {
-            "id": "f7425ed19",
+            "id": "f14118318",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f7d2bef61",
+            "id": "f19436ef1",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -80,325 +83,325 @@
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BackgroundColor",
+            "id": "f2aa12ff0-BackgroundColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderColor",
+            "id": "f2aa12ff0-BorderColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderRadius",
+            "id": "f2aa12ff0-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderWidth",
+            "id": "f2aa12ff0-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f192988c2-Category",
+            "id": "fac428c5-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f192988c2-Value",
+            "id": "fac428c5-Value",
             "type": "text",
             "value": "8.2",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Category",
+            "id": "f11ce968a-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Value",
+            "id": "f11ce968a-Value",
             "type": "text",
             "value": "9.5",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Category",
+            "id": "f370670cd-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Value",
+            "id": "f370670cd-Value",
             "type": "text",
             "value": "7.8",
             "checked": false
           },
           {
-            "id": "f10dfa532-Category",
+            "id": "f2228d399-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f10dfa532-Value",
+            "id": "f2228d399-Value",
             "type": "text",
             "value": "11.2",
             "checked": false
           },
           {
-            "id": "f595f39e3-Category",
+            "id": "f4910e8fb-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f595f39e3-Value",
+            "id": "f4910e8fb-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f27c46c64-Category",
+            "id": "f1322e00b-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f27c46c64-Value",
+            "id": "f1322e00b-Value",
             "type": "text",
             "value": "12.6",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Name",
+            "id": "f2aa12ff0-Name",
             "type": "text",
             "value": "Actual",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Smooth",
+            "id": "f2aa12ff0-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f3360dad9-BackgroundColor",
+            "id": "f4fbecc57-BackgroundColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderColor",
+            "id": "f4fbecc57-BorderColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderRadius",
+            "id": "f4fbecc57-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderWidth",
+            "id": "f4fbecc57-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f45a65529-Category",
+            "id": "f258502b6-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f45a65529-Value",
+            "id": "f258502b6-Value",
             "type": "text",
             "value": "7.9",
             "checked": false
           },
           {
-            "id": "f69b8a12-Category",
+            "id": "f230d9463-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f69b8a12-Value",
+            "id": "f230d9463-Value",
             "type": "text",
             "value": "8.8",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Category",
+            "id": "f66dfce7c-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Value",
+            "id": "f66dfce7c-Value",
             "type": "text",
             "value": "8.7",
             "checked": false
           },
           {
-            "id": "f4a10938d-Category",
+            "id": "f70f9347f-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f4a10938d-Value",
+            "id": "f70f9347f-Value",
             "type": "text",
             "value": "9.6",
             "checked": false
           },
           {
-            "id": "fd06a06a-Category",
+            "id": "f4ed0be29-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "fd06a06a-Value",
+            "id": "f4ed0be29-Value",
             "type": "text",
             "value": "11.1",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Category",
+            "id": "f7ff9dac-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Value",
+            "id": "f7ff9dac-Value",
             "type": "text",
             "value": "11.8",
             "checked": false
           },
           {
-            "id": "f3360dad9-Name",
+            "id": "f4fbecc57-Name",
             "type": "text",
             "value": "Forecast",
             "checked": false
           },
           {
-            "id": "f3360dad9-Smooth",
+            "id": "f4fbecc57-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f67df3e32-BackgroundColor",
+            "id": "f3beecd54-BackgroundColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderColor",
+            "id": "f3beecd54-BorderColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderRadius",
+            "id": "f3beecd54-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderWidth",
+            "id": "f3beecd54-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f48753300-Category",
+            "id": "f54813a8a-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f48753300-Value",
+            "id": "f54813a8a-Value",
             "type": "text",
             "value": "8",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Category",
+            "id": "fddd1cb9-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Value",
+            "id": "fddd1cb9-Value",
             "type": "text",
             "value": "9.2",
             "checked": false
           },
           {
-            "id": "f1f274475-Category",
+            "id": "f1c166491-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f1f274475-Value",
+            "id": "f1c166491-Value",
             "type": "text",
             "value": "9",
             "checked": false
           },
           {
-            "id": "fe5e0521-Category",
+            "id": "f74b29db8-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "fe5e0521-Value",
+            "id": "f74b29db8-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f169f993c-Category",
+            "id": "f34cd62c4-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f169f993c-Value",
+            "id": "f34cd62c4-Value",
             "type": "text",
             "value": "11",
             "checked": false
           },
           {
-            "id": "f4295c5e-Category",
+            "id": "f4bf9eb50-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f4295c5e-Value",
+            "id": "f4bf9eb50-Value",
             "type": "text",
             "value": "12",
             "checked": false
           },
           {
-            "id": "f67df3e32-Name",
+            "id": "f3beecd54-Name",
             "type": "text",
             "value": "Target",
             "checked": false
           },
           {
-            "id": "f67df3e32-Smooth",
+            "id": "f3beecd54-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -506,7 +509,7 @@
       "name": "finite range and initial value",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "role": "meter",
         "label": "Service availability",
         "min": "0",
@@ -517,15 +520,18 @@
         "hidden": "true",
         "focusable": "false",
         "paths": 2,
+        "trackWidth": "9",
+        "valueWidth": "9",
+        "valueCap": "round",
         "inputs": [
           {
-            "id": "f7425ed19",
+            "id": "f14118318",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f7d2bef61",
+            "id": "f19436ef1",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -579,325 +585,325 @@
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BackgroundColor",
+            "id": "f2aa12ff0-BackgroundColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderColor",
+            "id": "f2aa12ff0-BorderColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderRadius",
+            "id": "f2aa12ff0-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderWidth",
+            "id": "f2aa12ff0-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f192988c2-Category",
+            "id": "fac428c5-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f192988c2-Value",
+            "id": "fac428c5-Value",
             "type": "text",
             "value": "8.2",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Category",
+            "id": "f11ce968a-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Value",
+            "id": "f11ce968a-Value",
             "type": "text",
             "value": "9.5",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Category",
+            "id": "f370670cd-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Value",
+            "id": "f370670cd-Value",
             "type": "text",
             "value": "7.8",
             "checked": false
           },
           {
-            "id": "f10dfa532-Category",
+            "id": "f2228d399-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f10dfa532-Value",
+            "id": "f2228d399-Value",
             "type": "text",
             "value": "11.2",
             "checked": false
           },
           {
-            "id": "f595f39e3-Category",
+            "id": "f4910e8fb-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f595f39e3-Value",
+            "id": "f4910e8fb-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f27c46c64-Category",
+            "id": "f1322e00b-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f27c46c64-Value",
+            "id": "f1322e00b-Value",
             "type": "text",
             "value": "12.6",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Name",
+            "id": "f2aa12ff0-Name",
             "type": "text",
             "value": "Actual",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Smooth",
+            "id": "f2aa12ff0-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f3360dad9-BackgroundColor",
+            "id": "f4fbecc57-BackgroundColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderColor",
+            "id": "f4fbecc57-BorderColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderRadius",
+            "id": "f4fbecc57-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderWidth",
+            "id": "f4fbecc57-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f45a65529-Category",
+            "id": "f258502b6-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f45a65529-Value",
+            "id": "f258502b6-Value",
             "type": "text",
             "value": "7.9",
             "checked": false
           },
           {
-            "id": "f69b8a12-Category",
+            "id": "f230d9463-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f69b8a12-Value",
+            "id": "f230d9463-Value",
             "type": "text",
             "value": "8.8",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Category",
+            "id": "f66dfce7c-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Value",
+            "id": "f66dfce7c-Value",
             "type": "text",
             "value": "8.7",
             "checked": false
           },
           {
-            "id": "f4a10938d-Category",
+            "id": "f70f9347f-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f4a10938d-Value",
+            "id": "f70f9347f-Value",
             "type": "text",
             "value": "9.6",
             "checked": false
           },
           {
-            "id": "fd06a06a-Category",
+            "id": "f4ed0be29-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "fd06a06a-Value",
+            "id": "f4ed0be29-Value",
             "type": "text",
             "value": "11.1",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Category",
+            "id": "f7ff9dac-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Value",
+            "id": "f7ff9dac-Value",
             "type": "text",
             "value": "11.8",
             "checked": false
           },
           {
-            "id": "f3360dad9-Name",
+            "id": "f4fbecc57-Name",
             "type": "text",
             "value": "Forecast",
             "checked": false
           },
           {
-            "id": "f3360dad9-Smooth",
+            "id": "f4fbecc57-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f67df3e32-BackgroundColor",
+            "id": "f3beecd54-BackgroundColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderColor",
+            "id": "f3beecd54-BorderColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderRadius",
+            "id": "f3beecd54-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderWidth",
+            "id": "f3beecd54-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f48753300-Category",
+            "id": "f54813a8a-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f48753300-Value",
+            "id": "f54813a8a-Value",
             "type": "text",
             "value": "8",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Category",
+            "id": "fddd1cb9-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Value",
+            "id": "fddd1cb9-Value",
             "type": "text",
             "value": "9.2",
             "checked": false
           },
           {
-            "id": "f1f274475-Category",
+            "id": "f1c166491-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f1f274475-Value",
+            "id": "f1c166491-Value",
             "type": "text",
             "value": "9",
             "checked": false
           },
           {
-            "id": "fe5e0521-Category",
+            "id": "f74b29db8-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "fe5e0521-Value",
+            "id": "f74b29db8-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f169f993c-Category",
+            "id": "f34cd62c4-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f169f993c-Value",
+            "id": "f34cd62c4-Value",
             "type": "text",
             "value": "11",
             "checked": false
           },
           {
-            "id": "f4295c5e-Category",
+            "id": "f4bf9eb50-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f4295c5e-Value",
+            "id": "f4bf9eb50-Value",
             "type": "text",
             "value": "12",
             "checked": false
           },
           {
-            "id": "f67df3e32-Name",
+            "id": "f3beecd54-Name",
             "type": "text",
             "value": "Target",
             "checked": false
           },
           {
-            "id": "f67df3e32-Smooth",
+            "id": "f3beecd54-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -1005,7 +1011,7 @@
       "name": "decorative, non-focusable SVG",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "role": "meter",
         "label": "Service availability",
         "min": "0",
@@ -1016,15 +1022,18 @@
         "hidden": "true",
         "focusable": "false",
         "paths": 2,
+        "trackWidth": "9",
+        "valueWidth": "9",
+        "valueCap": "round",
         "inputs": [
           {
-            "id": "f7425ed19",
+            "id": "f14118318",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f7d2bef61",
+            "id": "f19436ef1",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -1078,325 +1087,325 @@
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BackgroundColor",
+            "id": "f2aa12ff0-BackgroundColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderColor",
+            "id": "f2aa12ff0-BorderColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderRadius",
+            "id": "f2aa12ff0-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderWidth",
+            "id": "f2aa12ff0-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f192988c2-Category",
+            "id": "fac428c5-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f192988c2-Value",
+            "id": "fac428c5-Value",
             "type": "text",
             "value": "8.2",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Category",
+            "id": "f11ce968a-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Value",
+            "id": "f11ce968a-Value",
             "type": "text",
             "value": "9.5",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Category",
+            "id": "f370670cd-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Value",
+            "id": "f370670cd-Value",
             "type": "text",
             "value": "7.8",
             "checked": false
           },
           {
-            "id": "f10dfa532-Category",
+            "id": "f2228d399-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f10dfa532-Value",
+            "id": "f2228d399-Value",
             "type": "text",
             "value": "11.2",
             "checked": false
           },
           {
-            "id": "f595f39e3-Category",
+            "id": "f4910e8fb-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f595f39e3-Value",
+            "id": "f4910e8fb-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f27c46c64-Category",
+            "id": "f1322e00b-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f27c46c64-Value",
+            "id": "f1322e00b-Value",
             "type": "text",
             "value": "12.6",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Name",
+            "id": "f2aa12ff0-Name",
             "type": "text",
             "value": "Actual",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Smooth",
+            "id": "f2aa12ff0-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f3360dad9-BackgroundColor",
+            "id": "f4fbecc57-BackgroundColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderColor",
+            "id": "f4fbecc57-BorderColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderRadius",
+            "id": "f4fbecc57-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderWidth",
+            "id": "f4fbecc57-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f45a65529-Category",
+            "id": "f258502b6-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f45a65529-Value",
+            "id": "f258502b6-Value",
             "type": "text",
             "value": "7.9",
             "checked": false
           },
           {
-            "id": "f69b8a12-Category",
+            "id": "f230d9463-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f69b8a12-Value",
+            "id": "f230d9463-Value",
             "type": "text",
             "value": "8.8",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Category",
+            "id": "f66dfce7c-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Value",
+            "id": "f66dfce7c-Value",
             "type": "text",
             "value": "8.7",
             "checked": false
           },
           {
-            "id": "f4a10938d-Category",
+            "id": "f70f9347f-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f4a10938d-Value",
+            "id": "f70f9347f-Value",
             "type": "text",
             "value": "9.6",
             "checked": false
           },
           {
-            "id": "fd06a06a-Category",
+            "id": "f4ed0be29-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "fd06a06a-Value",
+            "id": "f4ed0be29-Value",
             "type": "text",
             "value": "11.1",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Category",
+            "id": "f7ff9dac-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Value",
+            "id": "f7ff9dac-Value",
             "type": "text",
             "value": "11.8",
             "checked": false
           },
           {
-            "id": "f3360dad9-Name",
+            "id": "f4fbecc57-Name",
             "type": "text",
             "value": "Forecast",
             "checked": false
           },
           {
-            "id": "f3360dad9-Smooth",
+            "id": "f4fbecc57-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f67df3e32-BackgroundColor",
+            "id": "f3beecd54-BackgroundColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderColor",
+            "id": "f3beecd54-BorderColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderRadius",
+            "id": "f3beecd54-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderWidth",
+            "id": "f3beecd54-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f48753300-Category",
+            "id": "f54813a8a-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f48753300-Value",
+            "id": "f54813a8a-Value",
             "type": "text",
             "value": "8",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Category",
+            "id": "fddd1cb9-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Value",
+            "id": "fddd1cb9-Value",
             "type": "text",
             "value": "9.2",
             "checked": false
           },
           {
-            "id": "f1f274475-Category",
+            "id": "f1c166491-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f1f274475-Value",
+            "id": "f1c166491-Value",
             "type": "text",
             "value": "9",
             "checked": false
           },
           {
-            "id": "fe5e0521-Category",
+            "id": "f74b29db8-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "fe5e0521-Value",
+            "id": "f74b29db8-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f169f993c-Category",
+            "id": "f34cd62c4-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f169f993c-Value",
+            "id": "f34cd62c4-Value",
             "type": "text",
             "value": "11",
             "checked": false
           },
           {
-            "id": "f4295c5e-Category",
+            "id": "f4bf9eb50-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f4295c5e-Value",
+            "id": "f4bf9eb50-Value",
             "type": "text",
             "value": "12",
             "checked": false
           },
           {
-            "id": "f67df3e32-Name",
+            "id": "f3beecd54-Name",
             "type": "text",
             "value": "Target",
             "checked": false
           },
           {
-            "id": "f67df3e32-Smooth",
+            "id": "f3beecd54-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -1504,7 +1513,7 @@
       "name": "SVG geometry exists",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "role": "meter",
         "label": "Service availability",
         "min": "0",
@@ -1515,15 +1524,18 @@
         "hidden": "true",
         "focusable": "false",
         "paths": 2,
+        "trackWidth": "9",
+        "valueWidth": "9",
+        "valueCap": "round",
         "inputs": [
           {
-            "id": "f7425ed19",
+            "id": "f14118318",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f7d2bef61",
+            "id": "f19436ef1",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -1577,325 +1589,827 @@
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BackgroundColor",
+            "id": "f2aa12ff0-BackgroundColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderColor",
+            "id": "f2aa12ff0-BorderColor",
             "type": "text",
             "value": "#0078D4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderRadius",
+            "id": "f2aa12ff0-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-BorderWidth",
+            "id": "f2aa12ff0-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f192988c2-Category",
+            "id": "fac428c5-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f192988c2-Value",
+            "id": "fac428c5-Value",
             "type": "text",
             "value": "8.2",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Category",
+            "id": "f11ce968a-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f34e8ec38-Value",
+            "id": "f11ce968a-Value",
             "type": "text",
             "value": "9.5",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Category",
+            "id": "f370670cd-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f337fbc4a-Value",
+            "id": "f370670cd-Value",
             "type": "text",
             "value": "7.8",
             "checked": false
           },
           {
-            "id": "f10dfa532-Category",
+            "id": "f2228d399-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f10dfa532-Value",
+            "id": "f2228d399-Value",
             "type": "text",
             "value": "11.2",
             "checked": false
           },
           {
-            "id": "f595f39e3-Category",
+            "id": "f4910e8fb-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f595f39e3-Value",
+            "id": "f4910e8fb-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f27c46c64-Category",
+            "id": "f1322e00b-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f27c46c64-Value",
+            "id": "f1322e00b-Value",
             "type": "text",
             "value": "12.6",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Name",
+            "id": "f2aa12ff0-Name",
             "type": "text",
             "value": "Actual",
             "checked": false
           },
           {
-            "id": "f3ed2a0bc-Smooth",
+            "id": "f2aa12ff0-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f3360dad9-BackgroundColor",
+            "id": "f4fbecc57-BackgroundColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderColor",
+            "id": "f4fbecc57-BorderColor",
             "type": "text",
             "value": "#8764B8",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderRadius",
+            "id": "f4fbecc57-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f3360dad9-BorderWidth",
+            "id": "f4fbecc57-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f45a65529-Category",
+            "id": "f258502b6-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f45a65529-Value",
+            "id": "f258502b6-Value",
             "type": "text",
             "value": "7.9",
             "checked": false
           },
           {
-            "id": "f69b8a12-Category",
+            "id": "f230d9463-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f69b8a12-Value",
+            "id": "f230d9463-Value",
             "type": "text",
             "value": "8.8",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Category",
+            "id": "f66dfce7c-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f7dd7747e-Value",
+            "id": "f66dfce7c-Value",
             "type": "text",
             "value": "8.7",
             "checked": false
           },
           {
-            "id": "f4a10938d-Category",
+            "id": "f70f9347f-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "f4a10938d-Value",
+            "id": "f70f9347f-Value",
             "type": "text",
             "value": "9.6",
             "checked": false
           },
           {
-            "id": "fd06a06a-Category",
+            "id": "f4ed0be29-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "fd06a06a-Value",
+            "id": "f4ed0be29-Value",
             "type": "text",
             "value": "11.1",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Category",
+            "id": "f7ff9dac-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f1bfbe12c-Value",
+            "id": "f7ff9dac-Value",
             "type": "text",
             "value": "11.8",
             "checked": false
           },
           {
-            "id": "f3360dad9-Name",
+            "id": "f4fbecc57-Name",
             "type": "text",
             "value": "Forecast",
             "checked": false
           },
           {
-            "id": "f3360dad9-Smooth",
+            "id": "f4fbecc57-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
           },
           {
-            "id": "f67df3e32-BackgroundColor",
+            "id": "f3beecd54-BackgroundColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderColor",
+            "id": "f3beecd54-BorderColor",
             "type": "text",
             "value": "#107C10",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderRadius",
+            "id": "f3beecd54-BorderRadius",
             "type": "text",
             "value": "4",
             "checked": false
           },
           {
-            "id": "f67df3e32-BorderWidth",
+            "id": "f3beecd54-BorderWidth",
             "type": "text",
             "value": "2",
             "checked": false
           },
           {
-            "id": "f48753300-Category",
+            "id": "f54813a8a-Category",
             "type": "text",
             "value": "Jan",
             "checked": false
           },
           {
-            "id": "f48753300-Value",
+            "id": "f54813a8a-Value",
             "type": "text",
             "value": "8",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Category",
+            "id": "fddd1cb9-Category",
             "type": "text",
             "value": "Feb",
             "checked": false
           },
           {
-            "id": "f5a53eb3e-Value",
+            "id": "fddd1cb9-Value",
             "type": "text",
             "value": "9.2",
             "checked": false
           },
           {
-            "id": "f1f274475-Category",
+            "id": "f1c166491-Category",
             "type": "text",
             "value": "Mar",
             "checked": false
           },
           {
-            "id": "f1f274475-Value",
+            "id": "f1c166491-Value",
             "type": "text",
             "value": "9",
             "checked": false
           },
           {
-            "id": "fe5e0521-Category",
+            "id": "f74b29db8-Category",
             "type": "text",
             "value": "Apr",
             "checked": false
           },
           {
-            "id": "fe5e0521-Value",
+            "id": "f74b29db8-Value",
             "type": "text",
             "value": "10.4",
             "checked": false
           },
           {
-            "id": "f169f993c-Category",
+            "id": "f34cd62c4-Category",
             "type": "text",
             "value": "May",
             "checked": false
           },
           {
-            "id": "f169f993c-Value",
+            "id": "f34cd62c4-Value",
             "type": "text",
             "value": "11",
             "checked": false
           },
           {
-            "id": "f4295c5e-Category",
+            "id": "f4bf9eb50-Category",
             "type": "text",
             "value": "Jun",
             "checked": false
           },
           {
-            "id": "f4295c5e-Value",
+            "id": "f4bf9eb50-Value",
             "type": "text",
             "value": "12",
             "checked": false
           },
           {
-            "id": "f67df3e32-Name",
+            "id": "f3beecd54-Name",
             "type": "text",
             "value": "Target",
             "checked": false
           },
           {
-            "id": "f67df3e32-Smooth",
+            "id": "f3beecd54-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "_chartTitle",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "_lineSubTitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "_xAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "_yAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "gauge-value",
+            "type": "text",
+            "value": "64",
+            "checked": false
+          },
+          {
+            "id": "gauge-min",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-max",
+            "type": "text",
+            "value": "100",
+            "checked": false
+          },
+          {
+            "id": "gauge-start-angle",
+            "type": "text",
+            "value": "180",
+            "checked": false
+          },
+          {
+            "id": "gauge-end-angle",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-radius",
+            "type": "text",
+            "value": "40",
+            "checked": false
+          },
+          {
+            "id": "gauge-disable-animation",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "gauge-svg-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-view-box",
+            "type": "text",
+            "value": "",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fluent arc weight and round value cap",
+      "passed": true,
+      "detail": {
+        "id": "f7153467d",
+        "role": "meter",
+        "label": "Service availability",
+        "min": "0",
+        "max": "100",
+        "now": "64",
+        "valuetext": "64 %",
+        "svg": true,
+        "hidden": "true",
+        "focusable": "false",
+        "paths": 2,
+        "trackWidth": "9",
+        "valueWidth": "9",
+        "valueCap": "round",
+        "inputs": [
+          {
+            "id": "f14118318",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f19436ef1",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowXAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowYAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-XAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-YAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowLegend",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowTooltip",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-Subtitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-Title",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-BackgroundColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-BorderColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "fac428c5-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "fac428c5-Value",
+            "type": "text",
+            "value": "8.2",
+            "checked": false
+          },
+          {
+            "id": "f11ce968a-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f11ce968a-Value",
+            "type": "text",
+            "value": "9.5",
+            "checked": false
+          },
+          {
+            "id": "f370670cd-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f370670cd-Value",
+            "type": "text",
+            "value": "7.8",
+            "checked": false
+          },
+          {
+            "id": "f2228d399-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f2228d399-Value",
+            "type": "text",
+            "value": "11.2",
+            "checked": false
+          },
+          {
+            "id": "f4910e8fb-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f4910e8fb-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f1322e00b-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f1322e00b-Value",
+            "type": "text",
+            "value": "12.6",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-Name",
+            "type": "text",
+            "value": "Actual",
+            "checked": false
+          },
+          {
+            "id": "f2aa12ff0-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-BackgroundColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-BorderColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f258502b6-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f258502b6-Value",
+            "type": "text",
+            "value": "7.9",
+            "checked": false
+          },
+          {
+            "id": "f230d9463-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f230d9463-Value",
+            "type": "text",
+            "value": "8.8",
+            "checked": false
+          },
+          {
+            "id": "f66dfce7c-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f66dfce7c-Value",
+            "type": "text",
+            "value": "8.7",
+            "checked": false
+          },
+          {
+            "id": "f70f9347f-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f70f9347f-Value",
+            "type": "text",
+            "value": "9.6",
+            "checked": false
+          },
+          {
+            "id": "f4ed0be29-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f4ed0be29-Value",
+            "type": "text",
+            "value": "11.1",
+            "checked": false
+          },
+          {
+            "id": "f7ff9dac-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f7ff9dac-Value",
+            "type": "text",
+            "value": "11.8",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-Name",
+            "type": "text",
+            "value": "Forecast",
+            "checked": false
+          },
+          {
+            "id": "f4fbecc57-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-BackgroundColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-BorderColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f54813a8a-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f54813a8a-Value",
+            "type": "text",
+            "value": "8",
+            "checked": false
+          },
+          {
+            "id": "fddd1cb9-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "fddd1cb9-Value",
+            "type": "text",
+            "value": "9.2",
+            "checked": false
+          },
+          {
+            "id": "f1c166491-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f1c166491-Value",
+            "type": "text",
+            "value": "9",
+            "checked": false
+          },
+          {
+            "id": "f74b29db8-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f74b29db8-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f34cd62c4-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f34cd62c4-Value",
+            "type": "text",
+            "value": "11",
+            "checked": false
+          },
+          {
+            "id": "f4bf9eb50-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f4bf9eb50-Value",
+            "type": "text",
+            "value": "12",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-Name",
+            "type": "text",
+            "value": "Target",
+            "checked": false
+          },
+          {
+            "id": "f3beecd54-Smooth",
             "type": "checkbox",
             "value": "True",
             "checked": false
@@ -2003,7 +2517,7 @@
       "name": "Value update preserves host and updates ARIA",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "now": "83",
         "text": "83 %"
       }
@@ -2012,7 +2526,7 @@
       "name": "async formatter supplies aria-valuetext",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "now": "83",
         "text": "83 %"
       }
@@ -2026,7 +2540,7 @@
       "name": "configuration update rebuilds SVG, preserves host",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "max": "120",
         "now": "83",
         "d": "M 10 50 A 40 40 0 0 1 72.656 17.035"
@@ -2036,7 +2550,7 @@
       "name": "new range keeps aria value in bounds",
       "passed": true,
       "detail": {
-        "id": "f4a0dd2ff",
+        "id": "f7153467d",
         "max": "120",
         "now": "83",
         "d": "M 10 50 A 40 40 0 0 1 72.656 17.035"
@@ -2165,9 +2679,9 @@
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-narrow-320.png",
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-forced-colors-reduced-motion.png"
   ],
-  "startedAt": "2026-12-14T19:48:50.633Z",
+  "startedAt": "2026-12-14T22:18:58.957Z",
   "initial": {
-    "id": "f4a0dd2ff",
+    "id": "f7153467d",
     "role": "meter",
     "label": "Service availability",
     "min": "0",
@@ -2178,15 +2692,18 @@
     "hidden": "true",
     "focusable": "false",
     "paths": 2,
+    "trackWidth": "9",
+    "valueWidth": "9",
+    "valueCap": "round",
     "inputs": [
       {
-        "id": "f7425ed19",
+        "id": "f14118318",
         "type": "checkbox",
         "value": "True",
         "checked": false
       },
       {
-        "id": "f7d2bef61",
+        "id": "f19436ef1",
         "type": "checkbox",
         "value": "True",
         "checked": false
@@ -2240,325 +2757,325 @@
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-BackgroundColor",
+        "id": "f2aa12ff0-BackgroundColor",
         "type": "text",
         "value": "#0078D4",
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-BorderColor",
+        "id": "f2aa12ff0-BorderColor",
         "type": "text",
         "value": "#0078D4",
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-BorderRadius",
+        "id": "f2aa12ff0-BorderRadius",
         "type": "text",
         "value": "4",
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-BorderWidth",
+        "id": "f2aa12ff0-BorderWidth",
         "type": "text",
         "value": "2",
         "checked": false
       },
       {
-        "id": "f192988c2-Category",
+        "id": "fac428c5-Category",
         "type": "text",
         "value": "Jan",
         "checked": false
       },
       {
-        "id": "f192988c2-Value",
+        "id": "fac428c5-Value",
         "type": "text",
         "value": "8.2",
         "checked": false
       },
       {
-        "id": "f34e8ec38-Category",
+        "id": "f11ce968a-Category",
         "type": "text",
         "value": "Feb",
         "checked": false
       },
       {
-        "id": "f34e8ec38-Value",
+        "id": "f11ce968a-Value",
         "type": "text",
         "value": "9.5",
         "checked": false
       },
       {
-        "id": "f337fbc4a-Category",
+        "id": "f370670cd-Category",
         "type": "text",
         "value": "Mar",
         "checked": false
       },
       {
-        "id": "f337fbc4a-Value",
+        "id": "f370670cd-Value",
         "type": "text",
         "value": "7.8",
         "checked": false
       },
       {
-        "id": "f10dfa532-Category",
+        "id": "f2228d399-Category",
         "type": "text",
         "value": "Apr",
         "checked": false
       },
       {
-        "id": "f10dfa532-Value",
+        "id": "f2228d399-Value",
         "type": "text",
         "value": "11.2",
         "checked": false
       },
       {
-        "id": "f595f39e3-Category",
+        "id": "f4910e8fb-Category",
         "type": "text",
         "value": "May",
         "checked": false
       },
       {
-        "id": "f595f39e3-Value",
+        "id": "f4910e8fb-Value",
         "type": "text",
         "value": "10.4",
         "checked": false
       },
       {
-        "id": "f27c46c64-Category",
+        "id": "f1322e00b-Category",
         "type": "text",
         "value": "Jun",
         "checked": false
       },
       {
-        "id": "f27c46c64-Value",
+        "id": "f1322e00b-Value",
         "type": "text",
         "value": "12.6",
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-Name",
+        "id": "f2aa12ff0-Name",
         "type": "text",
         "value": "Actual",
         "checked": false
       },
       {
-        "id": "f3ed2a0bc-Smooth",
+        "id": "f2aa12ff0-Smooth",
         "type": "checkbox",
         "value": "True",
         "checked": false
       },
       {
-        "id": "f3360dad9-BackgroundColor",
+        "id": "f4fbecc57-BackgroundColor",
         "type": "text",
         "value": "#8764B8",
         "checked": false
       },
       {
-        "id": "f3360dad9-BorderColor",
+        "id": "f4fbecc57-BorderColor",
         "type": "text",
         "value": "#8764B8",
         "checked": false
       },
       {
-        "id": "f3360dad9-BorderRadius",
+        "id": "f4fbecc57-BorderRadius",
         "type": "text",
         "value": "4",
         "checked": false
       },
       {
-        "id": "f3360dad9-BorderWidth",
+        "id": "f4fbecc57-BorderWidth",
         "type": "text",
         "value": "2",
         "checked": false
       },
       {
-        "id": "f45a65529-Category",
+        "id": "f258502b6-Category",
         "type": "text",
         "value": "Jan",
         "checked": false
       },
       {
-        "id": "f45a65529-Value",
+        "id": "f258502b6-Value",
         "type": "text",
         "value": "7.9",
         "checked": false
       },
       {
-        "id": "f69b8a12-Category",
+        "id": "f230d9463-Category",
         "type": "text",
         "value": "Feb",
         "checked": false
       },
       {
-        "id": "f69b8a12-Value",
+        "id": "f230d9463-Value",
         "type": "text",
         "value": "8.8",
         "checked": false
       },
       {
-        "id": "f7dd7747e-Category",
+        "id": "f66dfce7c-Category",
         "type": "text",
         "value": "Mar",
         "checked": false
       },
       {
-        "id": "f7dd7747e-Value",
+        "id": "f66dfce7c-Value",
         "type": "text",
         "value": "8.7",
         "checked": false
       },
       {
-        "id": "f4a10938d-Category",
+        "id": "f70f9347f-Category",
         "type": "text",
         "value": "Apr",
         "checked": false
       },
       {
-        "id": "f4a10938d-Value",
+        "id": "f70f9347f-Value",
         "type": "text",
         "value": "9.6",
         "checked": false
       },
       {
-        "id": "fd06a06a-Category",
+        "id": "f4ed0be29-Category",
         "type": "text",
         "value": "May",
         "checked": false
       },
       {
-        "id": "fd06a06a-Value",
+        "id": "f4ed0be29-Value",
         "type": "text",
         "value": "11.1",
         "checked": false
       },
       {
-        "id": "f1bfbe12c-Category",
+        "id": "f7ff9dac-Category",
         "type": "text",
         "value": "Jun",
         "checked": false
       },
       {
-        "id": "f1bfbe12c-Value",
+        "id": "f7ff9dac-Value",
         "type": "text",
         "value": "11.8",
         "checked": false
       },
       {
-        "id": "f3360dad9-Name",
+        "id": "f4fbecc57-Name",
         "type": "text",
         "value": "Forecast",
         "checked": false
       },
       {
-        "id": "f3360dad9-Smooth",
+        "id": "f4fbecc57-Smooth",
         "type": "checkbox",
         "value": "True",
         "checked": false
       },
       {
-        "id": "f67df3e32-BackgroundColor",
+        "id": "f3beecd54-BackgroundColor",
         "type": "text",
         "value": "#107C10",
         "checked": false
       },
       {
-        "id": "f67df3e32-BorderColor",
+        "id": "f3beecd54-BorderColor",
         "type": "text",
         "value": "#107C10",
         "checked": false
       },
       {
-        "id": "f67df3e32-BorderRadius",
+        "id": "f3beecd54-BorderRadius",
         "type": "text",
         "value": "4",
         "checked": false
       },
       {
-        "id": "f67df3e32-BorderWidth",
+        "id": "f3beecd54-BorderWidth",
         "type": "text",
         "value": "2",
         "checked": false
       },
       {
-        "id": "f48753300-Category",
+        "id": "f54813a8a-Category",
         "type": "text",
         "value": "Jan",
         "checked": false
       },
       {
-        "id": "f48753300-Value",
+        "id": "f54813a8a-Value",
         "type": "text",
         "value": "8",
         "checked": false
       },
       {
-        "id": "f5a53eb3e-Category",
+        "id": "fddd1cb9-Category",
         "type": "text",
         "value": "Feb",
         "checked": false
       },
       {
-        "id": "f5a53eb3e-Value",
+        "id": "fddd1cb9-Value",
         "type": "text",
         "value": "9.2",
         "checked": false
       },
       {
-        "id": "f1f274475-Category",
+        "id": "f1c166491-Category",
         "type": "text",
         "value": "Mar",
         "checked": false
       },
       {
-        "id": "f1f274475-Value",
+        "id": "f1c166491-Value",
         "type": "text",
         "value": "9",
         "checked": false
       },
       {
-        "id": "fe5e0521-Category",
+        "id": "f74b29db8-Category",
         "type": "text",
         "value": "Apr",
         "checked": false
       },
       {
-        "id": "fe5e0521-Value",
+        "id": "f74b29db8-Value",
         "type": "text",
         "value": "10.4",
         "checked": false
       },
       {
-        "id": "f169f993c-Category",
+        "id": "f34cd62c4-Category",
         "type": "text",
         "value": "May",
         "checked": false
       },
       {
-        "id": "f169f993c-Value",
+        "id": "f34cd62c4-Value",
         "type": "text",
         "value": "11",
         "checked": false
       },
       {
-        "id": "f4295c5e-Category",
+        "id": "f4bf9eb50-Category",
         "type": "text",
         "value": "Jun",
         "checked": false
       },
       {
-        "id": "f4295c5e-Value",
+        "id": "f4bf9eb50-Value",
         "type": "text",
         "value": "12",
         "checked": false
       },
       {
-        "id": "f67df3e32-Name",
+        "id": "f3beecd54-Name",
         "type": "text",
         "value": "Target",
         "checked": false
       },
       {
-        "id": "f67df3e32-Smooth",
+        "id": "f3beecd54-Smooth",
         "type": "checkbox",
         "value": "True",
         "checked": false
@@ -2668,7 +3185,7 @@
     "now": "86",
     "valuetext": "86.0 / 120.0"
   },
-  "finishedAt": "2026-12-14T19:49:02.972Z",
-  "passed": 23,
+  "finishedAt": "2026-12-14T22:19:10.471Z",
+  "passed": 24,
   "failed": 0
 }

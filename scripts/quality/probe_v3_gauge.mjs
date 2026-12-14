@@ -29,12 +29,13 @@ try{
  await call("Page.navigate",{url:base+"/components/charts"});
  await poll(()=>ev("document.readyState==='complete'"));
   await poll(()=>ev("!!document.querySelector('h1')&&!!document.querySelector('[aria-label=\"Service availability\"] svg')"),90000);
- const initial=await ev("(()=>{const g=document.querySelector('[aria-label=\"Service availability\"]'),s=g?.querySelector('svg');return {id:g?.id,role:g?.getAttribute('role'),label:g?.getAttribute('aria-label'),min:g?.getAttribute('aria-valuemin'),max:g?.getAttribute('aria-valuemax'),now:g?.getAttribute('aria-valuenow'),valuetext:g?.getAttribute('aria-valuetext'),svg:!!s,hidden:s?.getAttribute('aria-hidden'),focusable:s?.getAttribute('focusable'),paths:s?.querySelectorAll('path').length,inputs:[...document.querySelectorAll('input')].map(e=>({id:e.id,type:e.type,value:e.value,checked:e.checked}))}})()");
+ const initial=await ev("(()=>{const g=document.querySelector('[aria-label=\"Service availability\"]'),s=g?.querySelector('svg');return {id:g?.id,role:g?.getAttribute('role'),label:g?.getAttribute('aria-label'),min:g?.getAttribute('aria-valuemin'),max:g?.getAttribute('aria-valuemax'),now:g?.getAttribute('aria-valuenow'),valuetext:g?.getAttribute('aria-valuetext'),svg:!!s,hidden:s?.getAttribute('aria-hidden'),focusable:s?.getAttribute('focusable'),paths:s?.querySelectorAll('path').length,trackWidth:s?.querySelectorAll('path')[0]?.getAttribute('stroke-width'),valueWidth:s?.querySelectorAll('path')[1]?.getAttribute('stroke-width'),valueCap:s?.querySelectorAll('path')[1]?.getAttribute('stroke-linecap'),inputs:[...document.querySelectorAll('input')].map(e=>({id:e.id,type:e.type,value:e.value,checked:e.checked}))}})()");
  report.initial=initial;
  check("named meter host",initial.role==="meter"&&initial.label==="Service availability",initial);
  check("finite range and initial value",initial.min==="0"&&initial.max==="100"&&initial.now==="64",initial);
  check("decorative, non-focusable SVG",initial.svg&&initial.hidden==="true"&&initial.focusable==="false",initial);
  check("SVG geometry exists",initial.paths>=2,initial);
+ check("Fluent arc weight and round value cap",initial.trackWidth==="9"&&initial.valueWidth==="9"&&initial.valueCap==="round",initial);
  report.screenshots.push(await snap("initial"));
  const id=initial.id;
  const setVal=await setValue("gauge-value",83);

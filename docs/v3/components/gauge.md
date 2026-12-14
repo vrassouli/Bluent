@@ -73,7 +73,7 @@ The host owns its meter attributes. The SVG dependency requires `StartAngle > En
 
 ## Theme, direction, and responsive behavior
 
-- SVG geometry scales to the host inline width and keeps its aspect ratio.
+- SVG geometry scales to the host inline width and keeps its aspect ratio. The default 135°–45° dial is a 270° arc; the value arc length is proportional to the normalized Min–Max value (72% = 194.4°). Both track and value arc use a 9-unit SVG stroke, with a round cap on the value arc.
 - The host inherits direction; RTL does not reverse numeric range semantics.
 - Theme ancestor class/style and Bluent theme data-attribute changes refresh the neutral track/text presentation.
 - Forced Colors uses system `CanvasText` for the neutral track and text, and system `Highlight` for the value arc. The caller threshold map remains untouched; exiting Forced Colors re-applies the current threshold color to the value arc.

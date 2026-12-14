@@ -211,6 +211,8 @@ public sealed class GaugeRenderSemanticsTests
             Assert.That(script, Does.Contain("this._container?.replaceChildren();"));
             Assert.That(script, Does.Contain("container?.setAttribute(\"aria-valuetext\", label)"));
             Assert.That(script, Does.Contain("svg.setAttribute(\"aria-hidden\", \"true\")"));
+            Assert.That(script, Does.Contain(@"track?.setAttribute(""stroke-width"", ""9"")"));
+            Assert.That(script, Does.Contain(@"valueDial?.setAttribute(""stroke-linecap"", ""round"")"));
             Assert.That(script, Does.Contain("this._themeObserver?.disconnect();"));
             Assert.That(script, Does.Contain("mediaQuery.removeEventListener(\"change\", this.refreshTheme)"));
             Assert.That(script, Does.Contain("--colorNeutralStroke2"));

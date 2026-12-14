@@ -1,6 +1,6 @@
 # AI-performed review — Bluent Gauge #487
 
-**Review status:** implementation and automated acceptance review complete; pull request/hosted CI pending. This is an AI-performed engineering/design/accessibility review, not a human designer signature, maintainer approval, or release approval.
+**Review status:** implementation and local automated acceptance review complete; PR #660 is open and exact-head hosted CI is being refreshed after the visual parity refinement. This is an AI-performed engineering/design/accessibility review, not a human designer signature, maintainer approval, or release approval.
 
 ## Scope and baseline
 
@@ -27,7 +27,7 @@
 | Demo completeness | Pass | Dynamic builder exposes the existing configuration, formatter modes, threshold presets, value updates and advanced SVG styling without adding demo-only component API. A separate SSR-only compatibility fixture verifies InteractiveServer. |
 | Documentation, migration and Skills | Pass | Canonical v3 reference, design/API contract, API/asset inventory, M76 migration, changelog, v3 index, evidence and task Skill are present; 0 v3 docs findings, 7 Skills reviewed/0 errors, 456 Markdown files with valid local links. |
 | Design artifact | Partial / DRAFT | Three editable boards exist on the owned Bluent v3 Design System, Page 95. PNG exports were inspected and clipping corrected. Boards remain DRAFT; no pixel-diff, independent human designer signature, or maintainer sign-off is claimed. |
-| Browser runtime | Pass for tested modes | Edge WebAssembly 23/23 assertions and production-published InteractiveServer 4/4 assertions; zero JS exceptions, console errors or application/network errors. |
+| Browser runtime | Pass for tested modes | Edge WebAssembly 24/24 assertions and production-published InteractiveServer 4/4 assertions; zero JS exceptions, console errors or application/network errors. |
 
 ## Findings and remediation
 
@@ -51,8 +51,8 @@ No unresolved blocking source/runtime finding remains in the tested Edge WebAsse
 - Full solution Release build: passed, 0 warnings/errors.
 - Full solution tests: 754/754 passed, 0 failed, 0 skipped.
 - Focused Gauge tests: 11/11 passed.
-- v3 docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 455 files; `git diff --check`: passed.
-- WASM Edge browser probe: `docs/v3/quality/evidence/issue-487/runtime/edge-gauge-runtime.json`, 23/23.
+- v3 docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 456 files; `git diff --check`: passed.
+- WASM Edge browser probe: `docs/v3/quality/evidence/issue-487/runtime/edge-gauge-runtime.json`, 24/24.
 - Published InteractiveServer Edge browser probe: `docs/v3/quality/evidence/issue-487/runtime/edge-gauge-interactive-server.json`, 4/4.
 - Screenshots and probe source are retained under `docs/v3/quality/evidence/issue-487/runtime/` and `scripts/quality/`.
 
@@ -60,10 +60,10 @@ No unresolved blocking source/runtime finding remains in the tested Edge WebAsse
 
 1. Browser-emulated Forced Colors is not native Windows Contrast Themes; native OS testing remains outstanding.
 2. No spoken Narrator/NVDA/VoiceOver output was tested. Browser DOM/ARIA behavior is not a spoken-AT result.
-3. Penpot boards remain DRAFT. The exported boards were visually inspected, but a full live browser-to-board pixel comparison and human designer/maintainer decision remain outstanding.
+3. Penpot boards remain DRAFT. The exported boards were visually inspected and the arc geometry/stroke/cap in the anatomy, Light/Dark/Forced Colors and responsive specimens were corrected to match the live component. Full live browser-to-board pixel comparison and human designer/maintainer decision remain outstanding.
 4. No quantitative performance benchmark or cross-browser Firefox/Safari matrix was run; Edge headless Chromium is the executed runtime evidence.
-5. Hosted PR CI is pending PR creation and must be checked before moving Project #5 to Review. The issue must not be marked Done until the PR is accepted/merged into `bluent-v3`.
+5. PR #660 is open against `bluent-v3`; after the visual-parity refinement is pushed, recheck all exact-head hosted Actions (including WebKit) before moving Project #5 to Review. Keep Project #5 In progress until that gate is green. The issue must not be marked Done until the PR is accepted/merged into `bluent-v3`.
 
 ## Review decision
 
-**AI engineering/source/API/accessibility/runtime review: Pass for the tested scope.** No source-level blocker remains. Create a PR targeting `bluent-v3`, record its exact implementation SHA, wait for hosted CI, and move the actual Project #5 Status to Review only after CI/evidence are ready. Keep residual native/human-only design evidence visible; do not claim those gates are passed.
+**AI engineering/source/API/accessibility/runtime review: Pass for the tested scope.** No source-level blocker remains. PR #660 already targets `bluent-v3`. Push the final reviewed commit, recheck exact-head hosted CI, and move the actual Project #5 Status to Review only after CI/evidence are ready. Keep residual native/human-only design evidence visible; do not claim those gates are passed.

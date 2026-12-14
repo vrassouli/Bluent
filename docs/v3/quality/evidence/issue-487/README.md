@@ -31,7 +31,7 @@ The adapter now rebuilds only its owned SVG subtree when configuration changes, 
 | `check_v3_docs_contract.py` | Passed, 0 findings | v3 docs structure/API contract |
 | `check_v3_skill_contract.py` | Passed, 7 Skills reviewed, 0 errors | repository skill contract |
 | `check_markdown_links.py` | Passed, 456 files | local Markdown links |
-| Edge WASM browser probe | **23/23 passed**, 0 console/network/runtime errors | Edge headless Chromium / live Blazor WebAssembly |
+| Edge WASM browser probe | **24/24 passed**, 0 console/network/runtime errors | Edge headless Chromium / live Blazor WebAssembly |
 | Edge production InteractiveServer probe | **4/4 passed**, 0 console/network/runtime errors | Edge headless Chromium / published SSR circuit |
 
 The focused renderer tests assert named meter semantics, numeric range/current-value output, clamping of `aria-valuenow`, structural attribute ownership, preservation of the existing 15 direct public parameters, absence of consumer events/public nested types, JSInvokable callback inventory, pathological Min/Max/Value/Radius/Colors/angle validation, SVG decoration, theme/lifecycle subscriptions and configuration reinitialization wiring.
@@ -40,8 +40,8 @@ The focused renderer tests assert named meter semantics, numeric range/current-v
 
 The repeatable Edge CDP probe is `scripts/quality/probe_v3_gauge.mjs`. It ran against the Debug Blazor WebAssembly Charts demo at `http://localhost:5016/components/charts` using Microsoft Edge headless Chromium.
 
-- **23/23 assertions passed; 0 failed; 0 JavaScript exceptions, console errors, or application/network errors.**
-- Verified named `role=meter` host and finite range/current value; decorative/non-focusable SVG; actual SVG paths; live Value update preserving the host node; async `aria-valuetext`; formatter mode changes; configuration rebuild with host identity retained; dynamic Min/Max; clamping on a lowered Max (including SVG, `aria-valuetext`, and visible formatter text); angle/radius rebuild; all SVG classes and ViewBox; threshold-color preset; HideValue; Dark/RTL; 320px no-overflow; Reduced Motion zero-duration transition; Forced Colors system track/value/text; Highlight persistence during value updates and restoration of the caller threshold color after exiting Forced Colors.
+- **24/24 assertions passed; 0 failed; 0 JavaScript exceptions, console errors, or application/network errors.**
+- Verified named `role=meter` host and finite range/current value; decorative/non-focusable SVG; actual SVG paths; 9-unit track/value stroke and round value-arc cap matching the editable Penpot specimens; live Value update preserving the host node; async `aria-valuetext`; formatter mode changes; configuration rebuild with host identity retained; dynamic Min/Max; clamping on a lowered Max (including SVG, `aria-valuetext`, and visible formatter text); angle/radius rebuild; all SVG classes and ViewBox; threshold-color preset; HideValue; Dark/RTL; 320px no-overflow; Reduced Motion zero-duration transition; Forced Colors system track/value/text; Highlight persistence during value updates and restoration of the caller threshold color after exiting Forced Colors.
 - Screenshots: `runtime/edge-initial.png`, `runtime/edge-narrow-320.png`, `runtime/edge-forced-colors-reduced-motion.png`.
 - Machine report: `runtime/edge-gauge-runtime.json` (exact timestamps, per-assertion detail and diagnostics).
 

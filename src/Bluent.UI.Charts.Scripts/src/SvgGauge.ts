@@ -189,6 +189,16 @@ export class Gauge {
             return;
         }
 
+        const paths = svg.querySelectorAll<SVGPathElement>("path");
+        const track = paths.item(0);
+        const valueDial = paths.item(1);
+
+        // Use the Bluent meter weight in viewBox units; consumers can still
+        // override the presentation attributes through the public SVG classes.
+        track?.setAttribute("stroke-width", "9");
+        valueDial?.setAttribute("stroke-width", "9");
+        valueDial?.setAttribute("stroke-linecap", "round");
+
         svg.setAttribute("aria-hidden", "true");
         svg.setAttribute("focusable", "false");
         svg.style.display = "block";

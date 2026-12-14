@@ -55,7 +55,7 @@
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-server-initial.png",
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-server-updated.png"
   ],
-  "startedAt": "2026-12-14T20:00:56.862Z",
+  "startedAt": "2026-12-14T22:25:57.634Z",
   "initial": {
     "id": "gauge-server-meter",
     "role": "meter",
@@ -71,7 +71,7 @@
     "path": "/",
     "errors": 0
   },
-  "finishedAt": "2026-12-14T20:01:01.079Z",
+  "finishedAt": "2026-12-14T22:26:01.767Z",
   "passed": 4,
   "failed": 0
 }

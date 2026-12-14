@@ -1,6 +1,6 @@
 # Gauge — design and API contract (#487)
 
-> **Status: engineering design proposal / DRAFT.** This is an editable source-owned design artifact and a documented contract proposal. It is not a maintainer sign-off, human designer signature, pixel-diff result, or final implementation-parity acceptance.
+> **Status: AI-reviewed and implementation-aligned design proposal / DRAFT.** The three editable source-owned boards have undergone AI visual/source review against the current Gauge behavior. This is not a maintainer sign-off, independent human designer signature, pixel-diff result, or release approval.
 
 ## Ownership and provenance
 
@@ -33,7 +33,7 @@ No `ValueChanged` or two-way binding is added. `Value` is display input. Inherit
 
 ## Visual contract
 
-- The SVG is contained by a host-width responsive frame. Preserve intrinsic aspect ratio and do not overflow the host at 320px.
+- The default dial spans 270° from 135° to 45°. A 72% value occupies 194.4° of that arc, not 72% of a full circle. The SVG track/value strokes use 9 viewBox units; the value arc uses a round cap. The geometry scales with the SVG viewBox and host while preserving the designed stroke ratio.
 - The neutral track and value text use `--colorNeutralStroke2`, `--colorNeutralForeground1`, and `--fontFamilyBase`.
 - Default threshold colors use the existing Fluent palette variables for Green, Marigold, DarkOrange and Red. Consumer `Colors` remain authoritative when supplied.
 - Do not invent a Gauge-specific global token namespace.
@@ -61,4 +61,4 @@ The JS adapter must own and deterministically release its MutationObserver, medi
 
 ## Source and design review status
 
-Three editable boards were created on the correct Page 95 in the owned Bluent v3 Penpot file. They cover anatomy and the existing API, parameter synchronization, Light/Dark/Forced Colors, threshold colors, responsive sizing, host meter semantics, the read-only interaction boundary, asynchronous formatting and deterministic disposal. PNG exports of all three boards were inspected and text-overflow/clipping issues in the API, threshold note, semantics specimen and lifecycle copy were corrected. The boards remain DRAFT: this is not an independent human designer signature, pixel-diff certification or maintainer sign-off; full live browser-to-board pixel parity and a human designer/maintainer decision remain outstanding.
+Three editable boards were created on the correct Page 95 in the owned Bluent v3 Penpot file. AI-performed visual review re-exported all three boards and aligned each meter specimen to the same 270° SVG geometry, 72% arc extent, 9-unit stroke and round value cap; the Light, Dark, Forced Colors and three responsive specimens now use real editable SVG paths. The Forced Colors note explicitly maps CanvasText to track/text and Highlight to the value arc. The Dispose card copy was resized so it no longer clips. The boards remain DRAFT: this is not an independent human designer signature, pixel-diff certification or maintainer sign-off; full live browser-to-board pixel parity and a human maintainer decision remain outstanding.
