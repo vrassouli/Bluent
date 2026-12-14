@@ -43,3 +43,11 @@ Local NU1900 was suppressed only because the NuGet vulnerability metadata endpoi
 6. **Static-resource diagnostics:** prior local DrawingCanvas smoke sessions recorded generic 404 responses without exposing resource URLs. No associated JavaScript page exception was reported; the resources remain unattributed rather than declared fixed.
 
 The source/build/hosted-CI path has no blocking failure. The remaining items are genuine feature/evidence limits and are not silently waived. Keep Project #5 at **Review** and do not mark the issue Done while the explicit keyboard/accessibility/demo acceptance remains incomplete. The PR remains open; no merge to `Dev`, `main` or stable 2.x, NuGet publication or deployment was performed.
+
+## Compatibility harness correction (2026-12-14)
+
+The initial follow-up hosted run on `ebe28c260d622311a9408472bd6b30b4bf7c1691` reported Edge / Server failure only in the generic live-bound-field assertion. Artifact evidence showed that the workflow had set the DOM input value and dispatched a synthetic `InputEvent`; that is not equivalent to native browser typing, and the focused TextField / Edge / InteractiveServer job passed on the same head. The product TextField implementation was not changed.
+
+The generic probe now focuses/selects the field and uses CDP `Input.insertText`, then observes the DOM input and Blazor-bound model independently. Local full real-browser compatibility probes on the VHD-PC4 host after this harness correction passed **101/101** for Chrome / Server, Edge / Server, Chrome / WASM, and Edge / WASM (404 total assertions; zero recorded errors). `node --check`, docs contract, Skills contract, Markdown links (448 files), and `git diff --check` also pass.
+
+The original Edge / Server hosted failure is retained as a harness defect on `ebe28c2`; the updated probe needs a fresh hosted run on the next commit before the hosted gate can be called green. WebKit on `ebe28c2` passed after rerun (job 151841286520); its first attempt was cancelled before starting any steps due macOS runner queue starvation.

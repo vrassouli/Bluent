@@ -87,3 +87,8 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 - `DrawingCanvas` implements `IDisposable` explicitly (`void IDisposable.Dispose()`); this is framework lifecycle cleanup, not a public callable `Dispose()` consumer method. Avoid listing `Dispose()` under the direct public methods.
 - Full acceptance detail and exact residual limitations: [delegated review record](../../../docs/v3/quality/reviews/issue-488.md). Keep keyboard-only graph discovery/selection/traversal/editing and spoken AT as unverified. Penpot page-97 boards remain `ENGINEERING PROPOSAL` and two annotations are stale; no successful Penpot edit, pixel-diff or human design approval is claimed.
 - Exact prior hosted check state on `03446e84`: 55 total, 53 success, 2 conditional skips, zero failures; successful macOS WebKit rerun: [job 151779324995](https://github.com/vrassouli/Bluent/actions/runs/49312402651/job/151779324995). A docs/demo follow-up commit changes HEAD and requires fresh exact-head CI before finalizing.
+
+## Compatibility workflow note (2026-12-14)
+
+- The generic real compatibility probe must use CDP `Input.insertText` for native TextField input, then assert both DOM value and the Blazor-bound model. Do not set `HTMLInputElement.value` and dispatch a synthetic `InputEvent` as a substitute: this failed on Edge / Server in the generic harness while the dedicated TextField / Edge / InteractiveServer test passed.
+- After correcting the harness, local Chrome/Edge × Server/WASM compatibility probes each pass 101/101. Fresh hosted exact-head verification is still required for the pushed fix.

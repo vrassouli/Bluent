@@ -192,9 +192,17 @@ try {
   return await cdp.js("document.querySelector('[data-testid=event-count]')?.textContent.includes('1')");
  },"real Blazor button callback",30000);
  assert("click changed real component state",clicked);
- const value=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'v3-qa');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'v3-qa'}));return x.value;})()");
- const bound=await until(()=>cdp.js("document.querySelector('[data-testid=bound-value]')?.textContent.includes('v3-qa')"),"live bound field",17000);
- assert("two-way TextField binding",initial.hasLabel&&value==="v3-qa"&&bound);
+ // Use native browser input rather than dispatching a synthetic InputEvent.
+ // This is the same real CDP text-entry path used by the focused TextField probe
+ // and exercises the browser's actual input event pipeline in Server and WASM.
+ const inputReady=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');if(!x)return false;x.focus();x.setSelectionRange(0,x.value.length);return document.activeElement===x;})()");
+ assert("TextField focused and selected before native text entry",inputReady);
+ await cdp.send("Input.insertText",{text:"v3-qa"});
+ const boundState=await until(async()=>{
+  const state=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');return {value:x?.value,bound:document.querySelector('[data-testid=bound-value]')?.textContent?.trim(),active:document.activeElement===x};})()");
+  return state.value==="v3-qa"&&state.bound?.includes("v3-qa")?state:null;
+ },"live TextField model after native CDP input",30000);
+ assert("two-way TextField binding",initial.hasLabel&&boundState.value==="v3-qa"&&boundState.bound.includes("v3-qa"),boundState);
  const focus=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();return document.activeElement===x&&x.getBoundingClientRect().width>0;})()");
  assert("native input focus",focus);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
