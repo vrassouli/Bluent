@@ -1,0 +1,552 @@
+{
+  "mode": "server",
+  "url": "http://127.0.0.1:5188/compatibility/hierarchy-tree-browsers-server",
+  "browser": "Chrome headless via DevTools Protocol",
+  "startedAt": "2026-12-14T13:20:09.302Z",
+  "assertions": [
+    {
+      "name": "tree root role is tree",
+      "passed": true,
+      "details": {
+        "role": "tree",
+        "label": "Server hierarchy browser",
+        "labelledBy": null,
+        "direction": "ltr",
+        "treeItems": [
+          {
+            "text": "Engineering\nProduct engineering",
+            "expanded": "false",
+            "level": "1",
+            "position": "1",
+            "setSize": "3",
+            "tabIndex": "0",
+            "children": []
+          },
+          {
+            "text": "Operations\nService operations",
+            "expanded": "false",
+            "level": "1",
+            "position": "2",
+            "setSize": "3",
+            "tabIndex": "-1",
+            "children": []
+          },
+          {
+            "text": "Shared runbook\nDocument · shared",
+            "expanded": null,
+            "level": "1",
+            "position": "3",
+            "setSize": "3",
+            "tabIndex": "-1",
+            "children": []
+          }
+        ],
+        "allTreeItems": 3,
+        "interactiveDescendants": [
+          {
+            "tag": "button",
+            "className": "expander",
+            "tabIndex": -1,
+            "ariaHidden": "true"
+          },
+          {
+            "tag": "button",
+            "className": "expander",
+            "tabIndex": -1,
+            "ariaHidden": "true"
+          }
+        ],
+        "tabStops": 1
+      }
+    },
+    {
+      "name": "caller accessible name reaches composed Tree root",
+      "passed": true,
+      "details": "Server hierarchy browser"
+    },
+    {
+      "name": "three root rows render",
+      "passed": true,
+      "details": [
+        {
+          "text": "Engineering\nProduct engineering",
+          "expanded": "false",
+          "level": "1",
+          "position": "1",
+          "setSize": "3",
+          "tabIndex": "0",
+          "children": []
+        },
+        {
+          "text": "Operations\nService operations",
+          "expanded": "false",
+          "level": "1",
+          "position": "2",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        },
+        {
+          "text": "Shared runbook\nDocument · shared",
+          "expanded": null,
+          "level": "1",
+          "position": "3",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "root set metadata is positional and one-based",
+      "passed": true,
+      "details": [
+        {
+          "text": "Engineering\nProduct engineering",
+          "expanded": "false",
+          "level": "1",
+          "position": "1",
+          "setSize": "3",
+          "tabIndex": "0",
+          "children": []
+        },
+        {
+          "text": "Operations\nService operations",
+          "expanded": "false",
+          "level": "1",
+          "position": "2",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        },
+        {
+          "text": "Shared runbook\nDocument · shared",
+          "expanded": null,
+          "level": "1",
+          "position": "3",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "exactly one treeitem participates in the Tab order",
+      "passed": true,
+      "details": 1
+    },
+    {
+      "name": "leaf row omits branch expansion state",
+      "passed": true,
+      "details": {
+        "text": "Shared runbook\nDocument · shared",
+        "expanded": null,
+        "level": "1",
+        "position": "3",
+        "setSize": "3",
+        "tabIndex": "-1",
+        "children": []
+      }
+    },
+    {
+      "name": "ItemOptions contributes no interactive descendant beyond Tree disclosure controls",
+      "passed": true,
+      "details": [
+        {
+          "tag": "button",
+          "className": "expander",
+          "tabIndex": -1,
+          "ariaHidden": "true"
+        },
+        {
+          "tag": "button",
+          "className": "expander",
+          "tabIndex": -1,
+          "ariaHidden": "true"
+        }
+      ]
+    },
+    {
+      "name": "ArrowDown moves focus to the next visible root item",
+      "passed": true,
+      "details": "Operations\nService operations"
+    },
+    {
+      "name": "ArrowUp returns focus to the first root item",
+      "passed": true,
+      "details": "Engineering\nProduct engineering"
+    },
+    {
+      "name": "LTR ArrowRight expands Engineering and exposes Platform",
+      "passed": true,
+      "details": 6
+    },
+    {
+      "name": "leaf callback receives Engineering/Platform/API gateway",
+      "passed": true
+    },
+    {
+      "name": "leaf selection is visibly represented",
+      "passed": true,
+      "details": "p-2 rounded-5 d-flex align-items-center text-truncate bg-3"
+    },
+    {
+      "name": "second activation clears the selection",
+      "passed": true
+    },
+    {
+      "name": "RefreshAsync reloads changed child provider data",
+      "passed": true,
+      "details": {
+        "beforeReads": 3,
+        "afterReads": 6,
+        "visible": true
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "tree": 230.40625,
+        "offenders": [
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 96.8,
+            "right": 159.63,
+            "width": 62.83,
+            "scrollWidth": 77,
+            "clientWidth": 63
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 163.63,
+            "right": 271.2,
+            "width": 107.58,
+            "scrollWidth": 131,
+            "clientWidth": 108
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 120.8,
+            "right": 156.05,
+            "width": 35.25,
+            "scrollWidth": 55,
+            "clientWidth": 35
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 160.05,
+            "right": 271.2,
+            "width": 111.16,
+            "scrollWidth": 173,
+            "clientWidth": 111
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 144.8,
+            "right": 191.2,
+            "width": 46.41,
+            "scrollWidth": 79,
+            "clientWidth": 46
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 195.2,
+            "right": 271.2,
+            "width": 76,
+            "scrollWidth": 130,
+            "clientWidth": 76
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 144.8,
+            "right": 197.7,
+            "width": 52.91,
+            "scrollWidth": 99,
+            "clientWidth": 53
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 201.7,
+            "right": 271.2,
+            "width": 69.5,
+            "scrollWidth": 130,
+            "clientWidth": 70
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 144.8,
+            "right": 205.13,
+            "width": 60.33,
+            "scrollWidth": 183,
+            "clientWidth": 60
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 209.13,
+            "right": 271.2,
+            "width": 62.08,
+            "scrollWidth": 188,
+            "clientWidth": 62
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 120.8,
+            "right": 177.77,
+            "width": 56.97,
+            "scrollWidth": 72,
+            "clientWidth": 57
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 181.77,
+            "right": 271.2,
+            "width": 89.44,
+            "scrollWidth": 112,
+            "clientWidth": 89
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 120.8,
+            "right": 198.34,
+            "width": 77.55,
+            "scrollWidth": 141,
+            "clientWidth": 78
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 202.34,
+            "right": 271.2,
+            "width": 68.86,
+            "scrollWidth": 125,
+            "clientWidth": 69
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 96.8,
+            "right": 160.06,
+            "width": 63.27,
+            "scrollWidth": 71,
+            "clientWidth": 63
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 164.06,
+            "right": 271.2,
+            "width": 107.14,
+            "scrollWidth": 121,
+            "clientWidth": 107
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 96.8,
+            "right": 174.63,
+            "width": 77.83,
+            "scrollWidth": 103,
+            "clientWidth": 78
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 178.63,
+            "right": 271.2,
+            "width": 92.58,
+            "scrollWidth": 122,
+            "clientWidth": 93
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tree inherits RTL direction from host document",
+      "passed": true,
+      "details": "rtl"
+    },
+    {
+      "name": "browser forced-colors and reduced-motion emulation are active",
+      "passed": true,
+      "details": {
+        "forced": true,
+        "reduced": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedResponses": [],
+  "ignoredResponses": [],
+  "loadingFailures": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5188/compatibility/hierarchy-tree-browsers-server",
+      "type": "Document",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/Bluent.UI.Demo.SSR.v40e381wu1.styles.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.components.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_framework/blazor.web.whefm3rrpu.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/Bluent.UI.Demo.Interactive.Client.vylze88p6v.bundle.scp.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.mwdjwsd6dt.bundle.scp.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.p35xkmfxta.bundle.scp.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2?b76a51f286c7828ad6685ee61f569012",
+      "type": "Font",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_blazor/initializers",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_blazor/negotiate?negotiateVersion=1",
+      "type": "Fetch",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:5188/favicon.png",
+      "type": "Other",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.hi45ju5l8m.js",
+      "type": "Script",
+      "method": "GET"
+    }
+  ],
+  "signalRHandshakes": [
+    {
+      "requestId": "89441.21",
+      "status": 101
+    }
+  ],
+  "screenshots": [
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-initial.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-expanded-selection.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-refreshed.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-server-chrome-rtl-narrow-forced-colors.png"
+  ],
+  "serverDebug": {
+    "ready": "complete",
+    "blazor": "object",
+    "scripts": [
+      {
+        "src": "",
+        "type": "importmap",
+        "async": false,
+        "defer": false
+      },
+      {
+        "src": "http://127.0.0.1:5188/_framework/blazor.web.whefm3rrpu.js",
+        "type": "",
+        "async": false,
+        "defer": false
+      }
+    ],
+    "resources": [
+      "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.components.min.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+      "http://127.0.0.1:5188/_framework/blazor.web.whefm3rrpu.js",
+      "http://127.0.0.1:5188/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.mwdjwsd6dt.bundle.scp.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.p35xkmfxta.bundle.scp.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+      "http://127.0.0.1:5188/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2?b76a51f286c7828ad6685ee61f569012",
+      "http://127.0.0.1:5188/_blazor/initializers",
+      "http://127.0.0.1:5188/_blazor/negotiate?negotiateVersion=1",
+      "http://127.0.0.1:5188/_content/Bluent.UI/bluent.ui.hi45ju5l8m.js"
+    ],
+    "markers": [
+      {
+        "id": "server-ready",
+        "ready": "true"
+      }
+    ],
+    "serverComments": [],
+    "protocol": "http:",
+    "online": true
+  },
+  "finishedAt": "2026-12-14T13:20:18.171Z",
+  "summary": {
+    "passed": 17,
+    "failed": 0,
+    "total": 17
+  }
+}

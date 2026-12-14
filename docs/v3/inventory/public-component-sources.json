@@ -2804,14 +2804,14 @@
       "family": "Hierarchy",
       "componentIssue": 491,
       "verification": "source-candidate",
-      "consumerExample": null,
-      "evidenceKind": null,
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+      "evidenceKind": "markup",
       "reviewOwnerIssue": null,
-      "routing": "family-primary-provisional",
-      "documentationRoute": "docs/components/hierarchy-utilities.md",
-      "demoRoute": "pending-per-component-demo",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "routing": "dedicated-source-routed",
+      "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+      "skillRoute": ".agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md",
+      "designRoute": "docs/v3/design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI.Utilities",
@@ -2829,10 +2829,10 @@
       "evidenceKind": null,
       "reviewOwnerIssue": 491,
       "routing": "review-or-split-required",
-      "documentationRoute": "docs/components/hierarchy-utilities.md",
-      "demoRoute": "pending-per-component-demo",
-      "skillRoute": ".agents/skills/bluent-v3-inventory/SKILL.md",
-      "designRoute": "Penpot #494 source ownership decision"
+      "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+      "skillRoute": ".agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md",
+      "designRoute": "docs/v3/design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI.Utilities",

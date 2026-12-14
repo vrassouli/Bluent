@@ -92,6 +92,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Diagrams', 'Rect'): (538, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Utilities', 'AppBusyIndicator'): (490, 'src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor', 'markup'),
     ('Bluent.UI.Utilities', 'HierarchyItemBrowser'): (539, 'docs/components/hierarchy-utilities.md', 'documented-type'),
+    ('Bluent.UI.Utilities', 'HierarchyTreeBrowser'): (491, 'src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor', 'markup'),
     ('Bluent.UI.Utilities', 'MdiTabList'): (540, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/Index.razor', 'markup'),
     ('Bluent.UI.Utilities', 'MdiTabToolbarItem'): (541, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/Index.razor', 'markup'),
     ('Bluent.UI.Utilities', 'RedoToolbarButton'): (542, 'docs/components/toolbar-buttons.md', 'markup'),
@@ -105,6 +106,20 @@ EXPLICIT_COMPONENT_ROUTES = {
 NON_CONSUMER_COMPONENTS = {
     "TabListTabItem": "Renderer instantiated from public Tab via RenderTreeBuilder; no consumer tag examples",
     "HierarchyTreeItem": "Recursive renderer instantiated by HierarchyTreeBrowser; consumers use browser",
+}
+V3_ROUTE_OVERRIDES = {
+    ("Bluent.UI.Utilities", "HierarchyTreeBrowser"): {
+        "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+        "skillRoute": ".agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md",
+        "designRoute": "docs/v3/design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md",
+    },
+    ("Bluent.UI.Utilities", "HierarchyTreeItem"): {
+        "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",
+        "skillRoute": ".agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md",
+        "designRoute": "docs/v3/design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md",
+    },
 }
 
 FAMILY_PRIMARY_COMPONENTS = {
@@ -127,7 +142,6 @@ FAMILY_PRIMARY_COMPONENTS = {
     'Chart': 'Chart',
     'Shapes': 'Circle',
     'Diagram': 'Diagram',
-    'Hierarchy': 'HierarchyTreeBrowser',
     'MdiTab': 'MdiTab',
     'ToolbarButtons': 'SaveToolbarButton',
 }
@@ -292,6 +306,7 @@ def census():
         item["demoRoute"] = item["consumerExample"] if item["evidenceKind"] == "markup" else "pending-per-component-demo"
         item["skillRoute"] = "pending-per-component-skill" if item["classification"] == "public-candidate" else ".agents/skills/bluent-v3-inventory/SKILL.md"
         item["designRoute"] = "penpot-component-design-pending" if item["classification"] == "public-candidate" else "Penpot #494 source ownership decision"
+        item.update(V3_ROUTE_OVERRIDES.get((item["package"], item["markupName"]), {}))
     items.sort(key=lambda x: (x["package"], x["source"], x["markupName"]))
     return items
 

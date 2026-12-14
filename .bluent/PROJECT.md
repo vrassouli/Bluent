@@ -1,3 +1,11 @@
+## 2026-12-14 Bluent v3 HierarchyTreeBrowser #491 — implementation in progress
+
+- GitHub Project #5 Status is **In progress**. Task branch `v3/issue-491-hierarchy` is based on `bluent-v3`; all PR work targets `bluent-v3` only. Stable `Dev`/`main` and v2.x source/packages/releases/deployments remain unchanged.
+- Scope is `HierarchyTreeBrowser` and its recursive `HierarchyTreeItem` renderer. `HierarchyItemBrowser` belongs to child issue #539. The #421 Component Lab platform prerequisite was previously accepted through PR #557; the broader 66-family ledger remains independent and open.
+- Added the owned Penpot page 99 design proposal (three editable boards) and implementation fix for safe unmatched-attribute forwarding to Tree, with request-version/disposal guards for asynchronous child loads and stable recursive refresh snapshots.
+- Added the canonical v3 reference, API/design contract, API/asset inventory, demo route `/components/hierarchy-tree-browsers`, M75 migration, task Skill and retained evidence. No public consumer API was added; the compiled public contract should remain unchanged.
+- Focused HtmlRenderer suite passes 5/5; Demo.Pages Release build passes 0 warnings / 0 errors. Full solution build and local validation are green; macOS Chrome WebAssembly/production InteractiveServer matrix is 17/17 in each mode. Exact-head hosted CI and final AI acceptance remain pending. Native OS contrast and spoken AT are not claimed.
+
 ## 2026-12-12 Toast #470 — merged completion checkpoint
 
 - **Done:** Issue #470 is closed as completed; GitHub Project #5 is **Done**. [PR #623](https://github.com/vrassouli/Bluent/pull/623) was squash-merged into `bluent-v3` on 2026-12-12. Merge commit: `691304109420bb5f9d0c57c3e0be05bfc1f8dc08` (verified as the current `bluent-v3` head). The task branch and its worktree were removed after merge.

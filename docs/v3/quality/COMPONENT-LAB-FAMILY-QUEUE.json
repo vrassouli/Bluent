@@ -1573,10 +1573,12 @@
         "src/Bluent.UI.Utilities/Hierarchy/HierarchyTreeBrowser.razor"
       ],
       "existingDocumentationFiles": [
-        "docs/components/hierarchy-utilities.md"
+        "docs/components/hierarchy-utilities.md",
+        "docs/v3/components/hierarchy-tree-browser.md"
       ],
       "existingConsumerExampleFiles": [
-        "docs/components/hierarchy-utilities.md"
+        "docs/components/hierarchy-utilities.md",
+        "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor"
       ],
       "scenarioId": null,
       "scenarioEvidence": "no_component_lab_scenario",
@@ -1584,7 +1586,7 @@
       "completeDemoAcceptance": false,
       "componentDesignAccepted": false,
       "browserMatrixAccepted": false,
-      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests"
+      "outstanding": "Full API/property/event/state mapping for both browser issues (#491 and #539), design-to-runtime parity, Chrome/Edge WebAssembly/InteractiveServer matrix, keyboard/focus/RTL/theme/responsive/forced-colors/reduced-motion acceptance, and complete issue-specific accessibility evidence. The new showcase is not a representative Component Lab scenario; keep scenarioId null and acceptance flags false."
     },
     {
       "family": "MdiTab",
