@@ -67,7 +67,7 @@ Names and types are preserved. Later parameter changes now synchronize into the 
 
 ## Public runtime surface
 
-DrawingCanvas exposes Elements, SelectedElements and Scale; pointer events PointerCancel, PointerDown, PointerEnter, PointerLeave, PointerMove, PointerOut, PointerOver and PointerUp; MouseWheel, KeyDown and KeyUp; and methods ExecuteCommand, SelectElement, DeselectElement, ClearSelection, ResetScale, ResetPan, ScreenToDiagram (two overloads), DiagramToScreen and Dispose.
+DrawingCanvas exposes Elements, SelectedElements and Scale; pointer events PointerCancel, PointerDown, PointerEnter, PointerLeave, PointerMove, PointerOut, PointerOver and PointerUp; MouseWheel, KeyDown and KeyUp; and methods ExecuteCommand, SelectElement, DeselectElement, ClearSelection, ResetScale, ResetPan, ScreenToDiagram (two overloads) and DiagramToScreen. The component implements IDisposable explicitly; disposal is performed by Blazor and does not add a public callable Dispose method to the consumer API.
 
 The public model surface includes IDrawingShape, IDrawingElement, DrawingElementBase, IHasUpdatablePoints, Boundary, DiagramPoint, ScreenPoint, Distance2D, UpdatablePoint, CircleElement, LineElement, RectElement, DiamondElement, PathElement, IDiagramElement, IDiagramNode, IDiagramConnector, IDiagramContainer, IDiagramElementContainer, IDiagramBoundaryContainer, IDiagramBoundaryNode, IHasIncomingConnector, IHasOutgoingConnector, DiagramNodeBase, DiagramConnectorBase, DiagramContainerBase, DiagramCompositeContainerBase, DiagramBoundaryContainerBase, CircleNode, BoundaryCircleNode, RectangleNode, RectangleContainerNode and Edges.
 
@@ -105,7 +105,7 @@ The package has no built-in BPMN palette, persistence service or application ins
 - Graph x/y coordinates, connector endpoints and node order do not mirror under RTL. Consumer toolbars/property panels use logical layout.
 - The canvas host uses min-inline-size and min-block-size constraints; applications provide a bounded block size.
 
-A complete keyboard-only graph editor is not claimed. A limited local Chrome smoke on the Release-built demo loaded both `/components/drawing-canvases` and `/components/diagrams`, confirmed the named canvas group and accessible toolbar controls, selected Rectangle/Circle via semantic browser actions, and found no horizontal overflow at 390×844. This is not a full browser matrix or a pointer/touch drawing test. 320px layout, RTL runtime, native OS contrast, spoken assistive technology and pixel-diff visual parity remain unverified. Renderer/build checks are not equivalent to those tests or to WCAG certification.
+A complete keyboard-only graph editor is not claimed. Local Chrome runtime checks loaded both demo routes, verified named canvas groups and toolbar controls, exercised actual desktop mouse-drag creation plus Undo/Redo on both canvases, and checked responsive toolbar overflow and RTL mirroring. At 375/360/320 CSS px, secondary Diagram commands move behind More commands; the Connector command was opened and selected at 320px. The Diagram and DrawingCanvas component surfaces/toolbars remained within the viewport, although the surrounding demo app-shell RTL switch/label extends beyond the viewport at those widths. Native Windows 11 High Contrast Black was enabled on the VHD-PC4 host for both routes; the SVG focus outline remained visible, and native Tab/UI Automation reached the DrawingCanvas SVG host. The Delete key was tested on a pointer-selected Diagram node and Undo restored it. These checks do not prove keyboard-only graph navigation, spoken screen-reader output, exhaustive touch/pointercancel/pointerleave/pan coverage or screenshot pixel-diff parity. They are not WCAG certification.
 
 ## Verified consumer usage
 
@@ -155,11 +155,12 @@ The DrawingCanvas page follows the same ownership model:
 | Primitive geometry and boundaries update | Circle, Line and Rect model tests | Pass |
 | Pointer commit/cancel contract | PointerCancellationAndToolLifecycle; PointerUpCommitsWhileLeaveAndCancelRollback | Pass |
 | Canvas host semantics/focus and demo labels | CanvasAccessibilityAndCancellationCleanup; DrawingDemosUseUniqueLabelTargets | Pass |
-| Drawing-tool preview rollback and fixed node origin | DrawingToolUnregisterRollsBackPreviewsAndSelectionLeaveDoesNotCommit | Requires latest rerun |
+| Drawing-tool preview rollback and fixed node origin | DrawingToolUnregisterRollsBackPreviewsAndSelectionLeaveDoesNotCommit | Pass, focused Diagram suite 12/12 |
 | Release package build | Bluent.UI.Diagrams Release build | Pass, 0 warnings / 0 errors |
 | Demo Pages build | Bluent.UI.Demo.Pages Release build | Pass, 0 warnings / 0 errors |
 | Limited local Chrome smoke | Both demo routes load; named controls/canvas group; Rectangle/Circle semantic selection; no horizontal overflow at 390×844 | Pass, limited scope |
-| Pointer/touch gesture, full browser matrix, 320px, RTL, native OS contrast and spoken AT | Not run | Open |
+| Browser interactions / responsive / RTL / native OS contrast | Chrome desktop drag + Undo/Redo; 320px toolbar overflow; RTL mirroring; Windows 11 High Contrast Black | Pass, bounded scope; see evidence log |
+| Spoken AT, keyboard-only graph navigation, exhaustive touch/cancel/pan gestures, visual pixel diff | Not verified | Open |
 
 ## 2.x to v3 compatibility
 
@@ -171,4 +172,6 @@ The package remains unreleased. Existing 2.x docs and binaries are unchanged. Ex
 
 - 2026-12-13: Maintainer-directed one-issue exception for #488 recorded in #552.
 - 2026-12-14: Source/API audit, editable Penpot proposal, lifecycle/pointer fixes, primitive update notifications, Canvas accessibility semantics, demo fixes, and limited local Chrome/mobile smoke evidence recorded on v3/issue-488-diagram.
-- Current status: implementation in progress. Full-solution verification is green; PR, complete browser/gesture/RTL/contrast/AT acceptance and final integration remain outstanding.
+- 2026-12-14: Delegated AI review performed on exact task HEAD `aecde755ea3252df884edcfa2aadd0fb7ec2911a`. Current local verification: focused Diagram tests 12/12; full test project 738/738; Diagram and Demo.Pages Release builds 0 warnings / 0 errors; docs contract 0 findings; Skills contract 7 reviewed files / 0 errors; Markdown links 447 checked; `git diff --check` clean. Exact-head hosted CI: 55 checks, 53 succeeded, two conditional skips, zero failures (Real Compatibility Browsers 38 jobs: 36 success / 2 skipped; Menu Runtime 4/4).
+- Full solution Release build currently fails outside the #488 diff in `Bluent.UI.Demo.Interactive.Client` during `FilterStaticWebAssetEndpoints`: duplicate key for `Bluent.UI.Utilities.bundle.scp.css`. Reproduced with serial `-m:1`; no .csproj changes are part of this PR. Treat this as an outstanding repository build blocker, not as a Diagram package failure. Local NU1900 was suppressed only because the external vulnerability metadata endpoint was unavailable; no package version changed.
+- Current status: Project #5 **Review**; [PR #650](https://github.com/vrassouli/Bluent/pull/650) is open and targets `bluent-v3`. No merge, NuGet publication or deployment has been performed. Spoken AT, complete keyboard-only graph navigation, exhaustive touch/cancel/pan coverage, screenshot pixel-diff approval and independent human designer sign-off remain unverified; the demo app-shell RTL switch/label overflow at narrow widths is outside the component surface.
