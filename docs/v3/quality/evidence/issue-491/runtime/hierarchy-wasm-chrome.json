@@ -1,0 +1,1789 @@
+{
+  "issue": 491,
+  "mode": "wasm",
+  "url": "http://127.0.0.1:5187/components/hierarchy-tree-browsers",
+  "browser": "Chrome",
+  "browserExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "profilePrefix": "bluent-v3-491-hierarchy-44444444444444444444444444444444-",
+  "startedAt": "2026-12-14T13:55:24.742Z",
+  "assertions": [
+    {
+      "name": "tree root role is tree",
+      "passed": true,
+      "details": {
+        "role": "tree",
+        "label": "Engineering workspace hierarchy",
+        "labelledBy": null,
+        "direction": "ltr",
+        "treeItems": [
+          {
+            "text": "Engineering\nProduct engineering",
+            "expanded": "false",
+            "level": "1",
+            "position": "1",
+            "setSize": "3",
+            "tabIndex": "0",
+            "children": []
+          },
+          {
+            "text": "Operations\nService operations",
+            "expanded": "false",
+            "level": "1",
+            "position": "2",
+            "setSize": "3",
+            "tabIndex": "-1",
+            "children": []
+          },
+          {
+            "text": "Shared runbook\nAvailable to all teams",
+            "expanded": null,
+            "level": "1",
+            "position": "3",
+            "setSize": "3",
+            "tabIndex": "-1",
+            "children": []
+          }
+        ],
+        "allTreeItems": 3,
+        "interactiveDescendants": [
+          {
+            "tag": "button",
+            "className": "expander",
+            "tabIndex": -1,
+            "ariaHidden": "true"
+          },
+          {
+            "tag": "button",
+            "className": "expander",
+            "tabIndex": -1,
+            "ariaHidden": "true"
+          }
+        ],
+        "tabStops": 1
+      }
+    },
+    {
+      "name": "caller accessible name reaches composed Tree root",
+      "passed": true,
+      "details": "Engineering workspace hierarchy"
+    },
+    {
+      "name": "three root rows render",
+      "passed": true,
+      "details": [
+        {
+          "text": "Engineering\nProduct engineering",
+          "expanded": "false",
+          "level": "1",
+          "position": "1",
+          "setSize": "3",
+          "tabIndex": "0",
+          "children": []
+        },
+        {
+          "text": "Operations\nService operations",
+          "expanded": "false",
+          "level": "1",
+          "position": "2",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        },
+        {
+          "text": "Shared runbook\nAvailable to all teams",
+          "expanded": null,
+          "level": "1",
+          "position": "3",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "root set metadata is positional and one-based",
+      "passed": true,
+      "details": [
+        {
+          "text": "Engineering\nProduct engineering",
+          "expanded": "false",
+          "level": "1",
+          "position": "1",
+          "setSize": "3",
+          "tabIndex": "0",
+          "children": []
+        },
+        {
+          "text": "Operations\nService operations",
+          "expanded": "false",
+          "level": "1",
+          "position": "2",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        },
+        {
+          "text": "Shared runbook\nAvailable to all teams",
+          "expanded": null,
+          "level": "1",
+          "position": "3",
+          "setSize": "3",
+          "tabIndex": "-1",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "exactly one treeitem participates in the Tab order",
+      "passed": true,
+      "details": 1
+    },
+    {
+      "name": "leaf row omits branch expansion state",
+      "passed": true,
+      "details": {
+        "text": "Shared runbook\nAvailable to all teams",
+        "expanded": null,
+        "level": "1",
+        "position": "3",
+        "setSize": "3",
+        "tabIndex": "-1",
+        "children": []
+      }
+    },
+    {
+      "name": "ItemOptions contributes no interactive descendant beyond Tree disclosure controls",
+      "passed": true,
+      "details": [
+        {
+          "tag": "button",
+          "className": "expander",
+          "tabIndex": -1,
+          "ariaHidden": "true"
+        },
+        {
+          "tag": "button",
+          "className": "expander",
+          "tabIndex": -1,
+          "ariaHidden": "true"
+        }
+      ]
+    },
+    {
+      "name": "native CDP pointer hit-tests RootOnly toggle on",
+      "passed": true,
+      "details": {
+        "x": 465.5,
+        "y": 470.3125,
+        "width": 13,
+        "height": 13,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "input",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "RootOnly filters leaf records while preserving expandable branches",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests RootOnly toggle off",
+      "passed": true,
+      "details": {
+        "x": 465.5,
+        "y": 470.3125,
+        "width": 13,
+        "height": 13,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "input",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "disabling RootOnly restores leaf records",
+      "passed": true
+    },
+    {
+      "name": "ArrowDown moves focus to the next visible root item",
+      "passed": true,
+      "details": "Operations\nService operations"
+    },
+    {
+      "name": "ArrowUp returns focus to the first root item",
+      "passed": true,
+      "details": "Engineering\nProduct engineering"
+    },
+    {
+      "name": "LTR ArrowRight expands Engineering and exposes Platform",
+      "passed": true,
+      "details": 6
+    },
+    {
+      "name": "native CDP pointer hit-tests Engineering branch selection",
+      "passed": true,
+      "details": {
+        "x": 796,
+        "y": 470.3125,
+        "width": 586,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of Engineering invokes OnPathSelected",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests Platform disclosure button",
+      "passed": true,
+      "details": {
+        "x": 491,
+        "y": 470.3125,
+        "width": 24,
+        "height": 32,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "i",
+        "hitClass": "bui-icon icon-ic_fluent_chevron_right_20_regular icon",
+        "disabled": false
+      }
+    },
+    {
+      "name": "native CDP pointer hit-tests API gateway leaf selection",
+      "passed": true,
+      "details": {
+        "x": 820,
+        "y": 470.3125,
+        "width": 538,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "pointer selection of API gateway invokes OnItemSelected with its full path",
+      "passed": true
+    },
+    {
+      "name": "leaf selection is visibly represented",
+      "passed": true,
+      "details": "p-2 rounded-5 d-flex align-items-center text-truncate bg-3"
+    },
+    {
+      "name": "native CDP pointer hit-tests API gateway pointer deselection",
+      "passed": true,
+      "details": {
+        "x": 820,
+        "y": 470.3125,
+        "width": 538,
+        "height": 36,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "flex-fill text-truncate",
+        "disabled": false
+      }
+    },
+    {
+      "name": "second activation clears the selection",
+      "passed": true
+    },
+    {
+      "name": "native CDP pointer hit-tests add document action",
+      "passed": true,
+      "details": {
+        "x": 739.3125,
+        "y": 470.3125,
+        "width": 181.9375,
+        "height": 32,
+        "insideBounds": true,
+        "hitTarget": true,
+        "hitTag": "div",
+        "hitClass": "",
+        "disabled": false
+      }
+    },
+    {
+      "name": "RefreshAsync reloads changed child provider data",
+      "passed": true,
+      "details": {
+        "beforeReads": 4,
+        "afterReads": 7,
+        "visible": true
+      }
+    },
+    {
+      "name": "320px viewport does not create document-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320,
+        "tree": 268,
+        "offenders": [
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "page",
+            "left": 0,
+            "right": 320,
+            "width": 320,
+            "scrollWidth": 380,
+            "clientWidth": 320
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "header",
+            "left": 0,
+            "right": 320,
+            "width": 320,
+            "scrollWidth": 380,
+            "clientWidth": 320
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "bui-switch label-after unchecked  ",
+            "left": 278.98,
+            "right": 380.39,
+            "width": 101.41,
+            "scrollWidth": 101,
+            "clientWidth": 101
+          },
+          {
+            "tag": "input",
+            "id": "f53364a1a",
+            "cls": "",
+            "left": 278.98,
+            "right": 334.98,
+            "width": 56,
+            "scrollWidth": 56,
+            "clientWidth": 56
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "indicator",
+            "left": 286.98,
+            "right": 326.98,
+            "width": 40,
+            "scrollWidth": 38,
+            "clientWidth": 38
+          },
+          {
+            "tag": "label",
+            "id": "",
+            "cls": "",
+            "left": 334.98,
+            "right": 380.39,
+            "width": 45.41,
+            "scrollWidth": 45,
+            "clientWidth": 45
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 162,
+            "right": 290,
+            "width": 128,
+            "scrollWidth": 166,
+            "clientWidth": 128
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 126,
+            "right": 187.59,
+            "width": 61.59,
+            "scrollWidth": 77,
+            "clientWidth": 62
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 191.59,
+            "right": 290,
+            "width": 98.41,
+            "scrollWidth": 124,
+            "clientWidth": 98
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 126,
+            "right": 195.33,
+            "width": 69.33,
+            "scrollWidth": 94,
+            "clientWidth": 69
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 199.33,
+            "right": 290,
+            "width": 90.67,
+            "scrollWidth": 124,
+            "clientWidth": 91
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 126,
+            "right": 205.02,
+            "width": 79.02,
+            "scrollWidth": 131,
+            "clientWidth": 79
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 209.02,
+            "right": 290,
+            "width": 80.98,
+            "scrollWidth": 134,
+            "clientWidth": 81
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 126,
+            "right": 203.44,
+            "width": 77.44,
+            "scrollWidth": 172,
+            "clientWidth": 77
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 207.44,
+            "right": 290,
+            "width": 82.56,
+            "scrollWidth": 183,
+            "clientWidth": 83
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 102,
+            "right": 177.91,
+            "width": 75.91,
+            "scrollWidth": 133,
+            "clientWidth": 76
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 181.91,
+            "right": 290,
+            "width": 108.09,
+            "scrollWidth": 190,
+            "clientWidth": 108
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "cls": "flex-fill text-truncate",
+            "left": 78,
+            "right": 167.03,
+            "width": 89.03,
+            "scrollWidth": 98,
+            "clientWidth": 89
+          },
+          {
+            "tag": "span",
+            "id": "",
+            "cls": "text-muted small ms-2",
+            "left": 171.03,
+            "right": 290,
+            "width": 118.97,
+            "scrollWidth": 131,
+            "clientWidth": 119
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tree inherits RTL direction from host document",
+      "passed": true,
+      "details": "rtl"
+    },
+    {
+      "name": "browser forced-colors and reduced-motion emulation are active",
+      "passed": true,
+      "details": {
+        "forced": true,
+        "reduced": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedResponses": [],
+  "ignoredResponses": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:5187/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "reason": "Optional Blazor DevServer hot-reload settings endpoint."
+    }
+  ],
+  "loadingFailures": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5187/components/hierarchy-tree-browsers",
+      "type": "Document",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI/bluent.ui.theme.default.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI/bluent.ui.components.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/css/app.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/Bluent.UI.Demo.styles.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI.Demo.Pages/demo.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/blazor.webassembly.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/manifest.webmanifest",
+      "type": "Manifest",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.mwdjwsd6dt.bundle.scp.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI.Utilities/Bluent.UI.Utilities.p35xkmfxta.bundle.scp.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+      "type": "Stylesheet",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/dotnet.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/favicon.png",
+      "type": "Other",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/icon-192.png",
+      "type": "Other",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.NET.Sdk.WebAssembly.HotReload.lgs1za6zun.lib.module.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/dotnet-browser-tools/hot-reload-settings.json",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/dotnet.runtime.v2rwe8u38b.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/dotnet.native.6ilbvndvcf.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/dotnet.native.3bptkeu1pi.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.InteropServices.JavaScript.ihwonp6bwv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Private.CoreLib.qs84b5aymh.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Demo.Pages.z53y0j96d8.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.d5wifhobi5.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Charts.1nua5q6v75.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.Core.9z371e2kt2.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Diagrams.qrkfnycw93.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Utilities.chbclxitcl.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Demo.odms0zyw1a.pdb",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Blazored.LocalStorage.12n6dz54qr.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Humanizer.x1mh1oc2va.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Authorization.aqqdpogw6l.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Components.8teqa7a4j7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Components.Forms.nkx2ay76zo.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Components.Web.rpb61njaac.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Components.WebAssembly.y31xlfmjod.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.Metadata.aqo3lm3vwy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.AspNetCore.WebUtilities.3g773qrome.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Configuration.sp4txptjad.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Configuration.Abstractions.nxv92i8ofn.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Configuration.Binder.i5ag55nbfj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Configuration.FileExtensions.s01dy7zjbh.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Configuration.Json.qvyxk9nchd.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.DependencyInjection.pboxrv2pr7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.DependencyInjection.Abstractions.62620namph.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Diagnostics.m5vv5oziwe.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Diagnostics.Abstractions.hb6smt4ke0.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.FileProviders.Abstractions.2xweuwkooz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.FileProviders.Physical.t75y4fj9es.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.FileSystemGlobbing.1mkz2igt85.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Localization.loa72iimmp.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Localization.Abstractions.4kz4mncr7j.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Logging.woqrvmp6da.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Logging.Abstractions.85oweeg839.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Options.zsggs531v9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Options.ConfigurationExtensions.3f6elg7lep.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Primitives.gn5a0ph5cf.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Extensions.Validation.pbjxjen5q1.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.JSInterop.lsn8g5hmnz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.JSInterop.WebAssembly.146875849r.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Net.Http.Headers.p24kgo126z.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Newtonsoft.Json.qkbufwhni2.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/NUglify.obl0s3n6hg.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.CSharp.1zdxgb4i6c.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.VisualBasic.Core.oa0ivpxjss.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.VisualBasic.8p7acm0ol9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Win32.Primitives.73ed8hphgj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.Win32.Registry.22ncz2iyf9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.AppContext.2dp0f0ejq7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Buffers.8vidsi8mmx.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Collections.Concurrent.tabgwox5m0.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Collections.Immutable.to6qdoyt18.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Collections.NonGeneric.p70gjjw8w1.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Collections.Specialized.vnnt3ky8uo.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Collections.74zlx30b7i.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.Annotations.zhcplxg4oy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.DataAnnotations.788hkt1ewv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.EventBasedAsync.lbc2n1ye5z.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.Primitives.pex3ixe3ao.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.TypeConverter.hhn7an7dkt.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ComponentModel.aawix4lw4j.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Configuration.tmaxdexzhp.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Console.yqhk4diokz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Core.23snkn3dp4.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Data.Common.dwkc8wjaae.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Data.DataSetExtensions.97w5uv4ky2.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Data.zfmtg4q89z.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.Contracts.sc8wbz44vv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.Debug.ssebekbvl8.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.DiagnosticSource.avg0tantl3.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.FileVersionInfo.5rdbnjxo9x.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.Process.71tldatimy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.StackTrace.eel6t5sjam.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.TextWriterTraceListener.2lpqdrbyvj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.Tools.8r0w546mgb.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.TraceSource.evg5srbq7x.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Diagnostics.Tracing.c4nj3jgy8w.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Drawing.Primitives.dsyadcp7bc.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Drawing.r8ctzqfz3s.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Dynamic.Runtime.2jg3ea504o.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Formats.Asn1.tj27qbtyne.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Formats.Tar.jrl9x1kdrb.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Globalization.Calendars.432uu2gifj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Globalization.Extensions.os94lb91vi.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Globalization.8ol83agd9k.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Compression.Brotli.j05vktvklp.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Compression.FileSystem.7zrgwijmmi.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Compression.ZipFile.emark595wb.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Compression.4j0xorrkai.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.FileSystem.AccessControl.rewhgl76z1.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.FileSystem.DriveInfo.dmvxxorjba.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.FileSystem.Primitives.5t9eqnsoiz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.FileSystem.Watcher.2pss0nqamx.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.FileSystem.cty81b1k5j.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.IsolatedStorage.c9c0rheycm.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.MemoryMappedFiles.sv95d7u6qw.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Pipelines.65ffzjinb2.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Pipes.AccessControl.kbihw8uqqq.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.Pipes.cihgde06uy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.UnmanagedMemoryStream.88ect3m4l0.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.IO.a9sbv9nbp4.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Linq.AsyncEnumerable.pyln97q6bg.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Linq.Expressions.womfyvgnun.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Linq.Parallel.zr7hr3g4io.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Linq.Queryable.ns0hmyg188.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Linq.ppcgmf9c7o.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Memory.vb0yeapaz9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Http.Json.alujhet4mx.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Http.xmvh7bridh.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.HttpListener.i7i9ejbld8.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Mail.v3rf5dawse.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.NameResolution.mx92xvj4oh.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.NetworkInformation.7k7slt7v8s.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Ping.mirbj3r46e.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Primitives.345a7xrlba.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Quic.cazmxplxyh.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Requests.npv5tzyfx8.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Security.lmkjqh58aa.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.ServerSentEvents.8f8940kwv2.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.ServicePoint.8yy2rp8t01.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.Sockets.tiddtar9xc.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.WebClient.spdi7a3o7b.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.WebHeaderCollection.qzik1b5uyx.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.WebProxy.g7xor81jet.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.WebSockets.Client.rvgdbgb40f.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.WebSockets.perfrb39i1.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Net.vg2l3oaa6h.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Numerics.Vectors.5owqmorqwv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Numerics.k1ch8jsbnr.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ObjectModel.m28eg6rhv7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Private.DataContractSerialization.j63mailp75.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Private.Uri.kf2guqg0jf.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Private.Xml.Linq.ltl4x0v9fz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Private.Xml.3kom3rm40g.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.DispatchProxy.hipc1t5afe.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Emit.ILGeneration.wwath7io1s.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Emit.Lightweight.7aaw1pg58s.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Emit.k0pqccqwaz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Extensions.722avyn84q.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Metadata.id4kv16n5e.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.Primitives.f9mnznjcse.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.TypeExtensions.5suhx0vvch.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Reflection.whj3ck3k4k.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Resources.Reader.ga6bbtgeda.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Resources.ResourceManager.phcxz1g8t7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Resources.Writer.h7pzlmlqa2.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.CompilerServices.Unsafe.v0xu6afmuv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.CompilerServices.VisualC.c0vk7qfuq7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Extensions.7gffmsy02e.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Handles.b3j4lhbvsp.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.InteropServices.RuntimeInformation.k6or61xhbq.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.InteropServices.1wbzjt3ynj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Intrinsics.1yjlvvm3iq.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Loader.p0qgw5hq7k.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Numerics.s1noleq393.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Serialization.Formatters.gd2a081w1j.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Serialization.Json.yi5ad2zufu.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Serialization.Primitives.p1sm98x571.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Serialization.Xml.zmzxax7gye.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.Serialization.ctyzgyrihi.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Runtime.e0y1myuey7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.AccessControl.pkgtz5qfy7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Claims.rnvmznsmir.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.Algorithms.rgzswqy8le.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.Cng.4nz59bj525.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.Csp.jut03xkfhr.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.Encoding.x6tsax21dj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.OpenSsl.8cwnuqry2l.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.Primitives.wz8g0roqk9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.X509Certificates.cm5h86j3m5.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Cryptography.8o6pmvyg53.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Principal.Windows.etrnujb4wy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.Principal.xu056u1ch5.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.SecureString.0k442d6jgp.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Security.u84awx1pgv.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ServiceModel.Web.f93tj7eoea.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ServiceProcess.3r2kdm8pcz.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.Encoding.CodePages.nnghcjkvki.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.Encoding.Extensions.48qnmwjov9.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.Encoding.5vojv66xcx.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.Encodings.Web.zl3zqgk0vk.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.Json.vo1qjih7nn.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Text.RegularExpressions.u8qsrbg2k7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.AccessControl.skdizhbtk3.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Channels.ewt62bdcpm.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Overlapped.mx25iycsmc.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Tasks.Dataflow.1ik1l1b41h.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Tasks.Extensions.sfgggatu9l.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Tasks.Parallel.tw2k3kmfbm.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Tasks.jyaf0nnrau.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Thread.bmd799jukj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.ThreadPool.mx60t041r4.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.Timer.h77bpk4usf.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Threading.m84ea5kjix.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Transactions.Local.vjy1w7nhuq.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Transactions.lm95w86y0x.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ValueTuple.37yuez73dj.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Web.HttpUtility.uo8hwcfq94.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Web.6pm7jhgcbu.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Windows.f7q1laww5j.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.Linq.oywnbte638.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.ReaderWriter.io8dfhiylc.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.Serialization.23tmlr7zbu.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.XDocument.52qckfyt8d.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.XPath.XDocument.odpp5i46n6.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.XPath.kq6o8cuziq.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.XmlDocument.4t4sexnyaw.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.XmlSerializer.za5mns16iy.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.Xml.420qqu8b94.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/System.ucdpr4j4v7.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/WindowsBase.6306p4b7y4.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/mscorlib.k1plxbe0uu.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/netstandard.hsgbwlytoc.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.Core.edm1flyro0.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Charts.trt8k00li4.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Demo.Pages.uxhqieax4u.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Diagrams.6bzz6bt9qo.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.0qp9ivwrhl.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Utilities.i7a2o9sueb.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.eii5xxelms.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/Bluent.UI.Demo.utwemrg1ry.wasm",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_framework/icudt_EFIGS.tptq2av103.dat",
+      "type": "Fetch",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI/bluent.ui.js",
+      "type": "Script",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:5187/_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2?b76a51f286c7828ad6685ee61f569012",
+      "type": "Font",
+      "method": "GET"
+    }
+  ],
+  "signalRHandshakes": [],
+  "screenshots": [
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-initial.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-expanded-selection.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-refreshed.png",
+    "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-491/runtime/hierarchy-wasm-chrome-rtl-narrow-forced-colors.png"
+  ],
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "finishedAt": "2026-12-14T13:55:30.338Z",
+  "summary": {
+    "passed": 27,
+    "failed": 0,
+    "total": 27
+  }
+}

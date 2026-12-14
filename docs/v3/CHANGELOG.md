@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### HierarchyTreeBrowser (#491) — named Tree root and refresh lifecycle
+
+- Forward safe unmatched attributes to the shared Tree root so consumers can provide the required accessible name while Tree retains ownership of structural roles and focus behavior.
+- Prevent stale asynchronous child-provider results from replacing newer data after overlapping loads, collapse or disposal; snapshot recursive refresh registrations while awaiting child providers.
+- Add a dedicated v3 hierarchy-tree showcase, canonical reference, Penpot-backed design/API contract, API/asset inventory, migration entry, task Skill and retained evidence. `HierarchyItemBrowser` remains separately routed to #539; legacy 2.x docs and packages are unchanged.
+- This is unreleased v3 development; browser/render-mode and hosted exact-head acceptance are still tracked separately.
+
 ### AudioCapture (#485) — microphone lifecycle and MIME correctness
 
 - Preserve the existing public AudioCapture parameter and callback surface while making `Format` a preferred MediaRecorder MIME type, falling back safely when unavailable and reporting the actual encoder MIME on recorded audio.

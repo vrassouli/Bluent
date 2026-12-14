@@ -22,7 +22,8 @@
             foreach (var hierarchyItem in _items.Where(x => !TreeBrowser.RootOnly || x is HierarchyRootItem))
             {
                 <CascadingValue Value="this" IsFixed>
-                    <HierarchyTreeItem Item="hierarchyItem"
+                    <HierarchyTreeItem @key="hierarchyItem.Name"
+                                       Item="hierarchyItem"
                                        Options="Options"/>
                 </CascadingValue>
             }

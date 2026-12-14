@@ -74,6 +74,12 @@ def payload():
             "componentDesignAccepted": False,
             "browserMatrixAccepted": False,
             "outstanding": (
+                "Full API/property/event/state mapping for both browser issues (#491 and #539), "
+                "design-to-runtime parity, Chrome/Edge WebAssembly/InteractiveServer matrix, "
+                "keyboard/focus/RTL/theme/responsive/forced-colors/reduced-motion acceptance, "
+                "and complete issue-specific accessibility evidence. The new showcase is not a "
+                "representative Component Lab scenario; keep scenarioId null and acceptance flags false."
+                if family == "Hierarchy" else
                 "Full public API/property/event/state mapping, design parity, "
                 "theme/RTL/keyboard/accessibility and all render-mode tests"
             ),

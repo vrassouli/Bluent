@@ -56,8 +56,8 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(matches[0]["routing"], "dedicated-source-routed")
             self.assertEqual(matches[0]["consumerExample"], example)
             self.assertEqual(matches[0]["evidenceKind"], kind)
-        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 43)
-        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 43)
+        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 44)
+        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 44)
     def test_one_component_owns_each_multitag_family_parent(self):
         for family, name in audit.FAMILY_PRIMARY_COMPONENTS.items():
             matching = [r for r in self.rows if r["family"] == family and r["markupName"] == name]
@@ -65,7 +65,7 @@ class InventoryTests(unittest.TestCase):
             owner = matching[0]
             self.assertEqual(owner["componentIssue"], audit.ISSUES[family])
             self.assertEqual(owner["routing"], "family-primary-provisional")
-        self.assertEqual(len(audit.FAMILY_PRIMARY_COMPONENTS), 22)
+        self.assertEqual(len(audit.FAMILY_PRIMARY_COMPONENTS), 21)
 
     def test_infrastructure_base_never_becomes_public_tag(self):
         matches = [row for row in self.rows if row["markupName"] == "PopoverContainerBase"]
@@ -179,8 +179,14 @@ class InventoryTests(unittest.TestCase):
             self.assertTrue(row["skillRoute"], row["markupName"])
             self.assertTrue(row["designRoute"], row["markupName"])
             # A planned route does not pass runtime/design parity; keep it explicit.
-            self.assertEqual(row["skillRoute"], "pending-per-component-skill")
-            self.assertEqual(row["designRoute"], "penpot-component-design-pending")
+            route_key = (row["package"], row["markupName"])
+            if route_key in audit.V3_ROUTE_OVERRIDES:
+                for field, expected in audit.V3_ROUTE_OVERRIDES[route_key].items():
+                    self.assertEqual(row[field], expected, row["markupName"])
+                    self.assertTrue((ROOT / expected).is_file(), (row["markupName"], field))
+            else:
+                self.assertEqual(row["skillRoute"], "pending-per-component-skill")
+                self.assertEqual(row["designRoute"], "penpot-component-design-pending")
 
     def test_snapshot_drift(self):
         self.assertEqual(json.loads(audit.OUT.read_text(encoding="utf-8")), self.payload)

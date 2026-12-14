@@ -66,6 +66,42 @@ jobs:
           retention-days: 7
 
 
+  hierarchy-treebrowser-491:
+    name: HierarchyTreeBrowser #491 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-491-hierarchy'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [Chrome, Edge]
+        render_mode: [WebAssembly, Server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Restore Bluent solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Run dedicated HierarchyTreeBrowser real-browser acceptance
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_hierarchy_treebrowser_acceptance.ps1 -Mode "${{ matrix.render_mode }}" -Browser "${{ matrix.browser }}" -EvidenceDirectory "${{ runner.temp }}/hierarchy-${{ matrix.browser }}-${{ matrix.render_mode }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve HierarchyTreeBrowser JSON and screenshots regardless of success
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hierarchy-treebrowser-491-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
+          path: ${{ runner.temp }}/hierarchy-${{ matrix.browser }}-${{ matrix.render_mode }}
+          if-no-files-found: warn
+          retention-days: 7
+
+
   datapager-acceptance:
     name: DataPager #476 / ${{ matrix.browser }} / ${{ matrix.render_mode }}
     if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-476-datapager'
