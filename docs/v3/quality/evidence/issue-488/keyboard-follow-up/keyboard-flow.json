@@ -1,7 +1,6 @@
 {
   "capturedAt": "2026-12-14T18:50:11.545Z",
   "branch": "v3/issue-488-diagram",
-  "baseHead": "dce515eb499c13ed8d4f556452edf8756975049d",
   "environment": "VHD-PC4 Debug demo, Chrome CDP, viewport 768x780 CSS px",
   "sequence": [
     "Pointer toolbar button focus",
@@ -26,5 +25,7 @@
     "focused": true,
     "shapeCount": 1
   },
-  "followUpDeletionUndo": "Verified in same post-rebuild session: Escape cleared selection; Enter then Delete removed node and disposed focused group (activeElement became BODY); Undo restored the node."
+  "followUpDeletionUndo": "Verified in same post-rebuild session: Escape cleared selection; Enter then Delete removed node and disposed focused group (activeElement became BODY); Undo restored the node.",
+  "testedWorkingTreeBaseCommit": "dce515eb499c13ed8d4f556452edf8756975049d",
+  "committedSourceCommit": "d018806db8abeff0f0bbeed87d09e98851034a07"
 }
