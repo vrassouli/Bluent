@@ -4,6 +4,8 @@
 
 ## Design provenance
 
+- AI-performed technical/design/accessibility review and severity/remediation ledger: `AI-REVIEW.md` (reviewed implementation commit `070029d30ee62623e9a8d7bd4d9f1d625eb3283b`).
+
 Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `99 · HierarchyTreeBrowser · #491` (`cc9c0965-9d7a-8047-8009-186647e86c5e`). Three editable boards:
 
 - Anatomy/API: `cc9c0965-9d7a-8047-8009-18674436d54f`.
