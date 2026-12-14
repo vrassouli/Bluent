@@ -1,3 +1,4 @@
+using Bluent.UI.Utilities.Extensions;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
 using Blazored.LocalStorage;
@@ -16,6 +17,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddBlazoredLocalStorage()
     .AddBluentUI()
+    .AddBluentUtilities()
     .AddSingleton<IPropertyEditorProvider, PropertyEditorDemoProvider>()
     .AddSingleton<IPropertyEditorTypeRegistry, PropertyEditorDemoTypeRegistry>();
 
