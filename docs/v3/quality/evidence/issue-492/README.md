@@ -1,6 +1,6 @@
 # Issue #492 — MdiTab / MdiTabList quality evidence
 
-**Status:** implementation and delegated AI engineering review in progress · unreleased. Draft PR [#659](https://github.com/vrassouli/Bluent/pull/659) targets `bluent-v3`. Source and full local verification were run on commit `1669074412681a5a6ee8695803137f32a1c7b73b`; the PR currently points to that commit. Hosted PR checks were still queued/in progress at the time of this evidence snapshot; only `Evidence policy / source and docs`, `v3-skills`, and `Source and family snapshot` had completed successfully. Do not treat this snapshot as CI acceptance.
+**Status:** implementation and delegated AI engineering review in progress · unreleased. Draft PR [#659](https://github.com/vrassouli/Bluent/pull/659) targets `bluent-v3`. The latest source follow-up is `ade2bbba7513ee002377db6f6ad198be94d0d928`; the Production-published Chrome InteractiveServer probe passed **13/13** on this exact SHA. Hosted GitHub Actions on this head exposed a stale Component Lab 66-family queue snapshot (four Chrome/Edge × Server/WASM validation jobs failed before browser launch). The generated queue was refreshed from the authoritative source inventory, and `check_v3_component_lab.py` plus its 15 contract tests now pass locally; CI must rerun on the next head before Review. Chrome WebAssembly/Edge task-specific MDI probes, formal performance soak, native OS contrast/spoken AT and maintainer PR acceptance remain separate gates.
 
 ## Scope and source changes
 
@@ -10,6 +10,7 @@
 - Correlate open document event args and rendered tabs by `TabId`, not list-index coincidence; preserve selection when an inactive document is closed and select a valid neighbor when the active one closes.
 - Marshal service and command event renders through the Blazor dispatcher and ignore late notifications after disposal.
 - Keep service notifications behind an internal-only `IMdiServiceEvents` contract; the public `IMdiService` surface is unchanged.
+- Recalculate shared TabList Overflow after runtime tab add/remove and when layout-affecting tab text, icon or action parameters change. ResizeObserver alone is insufficient when children change but the host width stays constant.
 - Give each MDI Tab a family-scoped internal identity record derived from `TabId` through the existing `Data` parameter so duplicate Overflow menu render trees select the corresponding primary tab rather than trusting their local render index.
 - Add English and Persian localized names for document opening and close buttons.
 - Render `Tab.Actions` outside the native tab button as a sibling control. Preserve the existing direct-child structure for tabs without Actions and keep wrapper/action as one Overflow item.
@@ -29,7 +30,9 @@ These are AI-authored engineering design boards for implementation review. They 
 | Check | Result | Notes |
 |---|---|---|
 | `Bluent.UI.Utilities` Release build | Pass | 0 warnings / 0 errors on the recorded local build. |
-| `Bluent.UI.Demo.Pages` Release build | Pass | 0 warnings / 0 errors on the recorded local build. |
+| `Bluent.UI` Release build after dynamic Overflow remeasurement fix | Pass | 0 warnings / 0 errors. |
+| `Bluent.UI.Demo.Pages` Release build | Pass | 0 warnings / 0 errors, including the shared `MdiWorkspace` demo. |
+| `Bluent.UI.Demo.SSR` Release build | Pass | 0 warnings / 0 errors, including the production InteractiveServer acceptance route. |
 | `TabListRenderSemanticsTests` + `MdiTabRenderSemanticsTests` | Pass | 13/13 focused tests; includes a toolbar-item regression for manager replacement on the same document and event unsubscription on disposal. |
 | Full Release solution test suite | Pass | 749/749 tests. |
 | Full Release solution build | Pass | 0 warnings / 0 errors with `-warnaserror`. |
@@ -38,12 +41,12 @@ These are AI-authored engineering design boards for implementation review. They 
 | TypeScript bundle | Pass | `npm run build --prefix src/Bluent.UI.Scripts`. |
 | Sass component styles | Pass | `npm run build:scss --prefix src/Bluent.UI`; existing Dart Sass deprecation warnings are emitted by the legacy Sass pipeline. |
 | Chrome / InteractiveServer browser probe | Pass | Local SSR host launched with `dotnet run --configuration Release` under the Development launch profile; viewport 320×800 and 390×844; 8 open documents, no visible item crosses viewport bounds, overflow menu selection activates the matching primary document for repeated component types. This is not a production-published host. |
-| Keyboard / overflow interaction | Pass | ArrowRight moves focus without activation; Enter activates; Home/End + Enter select first/last; Escape closes More; close removes active/inactive/final documents and selects a valid remaining document. The browser snapshot API used here does not expose `document.activeElement`, so post-close focus restoration is not independently claimed. |
+| Keyboard / overflow interaction | Pass | ArrowRight moves focus without activation; Enter activates; Home/End + Enter select first/last; Escape closes More; close removes active/inactive/final documents and selects a valid remaining document. The Production CDP probe below directly reads `document.activeElement` and confirms post-close focus restoration. |
 | Document command / dirty state | Pass | Document-specific Increase action updates its own counter and marks only its tab dirty. |
 | Dynamic document parameters | Pass | After opening `parameterized-doc`, mutate `DocumentName` in the supplied dictionary and call `TabItemStateHasChanged()`; tab title and document heading update without closing/reopening. |
 | Dynamic command-manager replacement | Pass | Replace the manager in the supplied dictionary and call `TabItemStateHasChanged()`; tab dirty marker clears on the new manager while document counter state remains; a subsequent command marks it dirty again. A focused regression also asserts the toolbar item detaches both handlers from the old manager, subscribes both to the new one on the same document, and releases them on disposal. |
 | Light/dark and LTR/RTL | Pass | Chrome InteractiveServer at 390×844; dark theme uses the existing theme surface/foreground roles, and RTL mirrors the tab strip plus More trigger without clipping. Native OS forced-colors acceptance remains separate and pending. |
-| Production-published InteractiveServer | Pending | Current probe used the local Development launch profile with Release-configuration binaries. |
+| Production-published InteractiveServer | Pass | Release `dotnet publish`, `ASPNETCORE_ENVIRONMENT=Production`, Chrome CDP, `/compatibility/mdi-server`; **13/13 assertions**. See `chrome-production-interactive-server-report.json` and the three `chrome-production-mdi-*.png` captures. Covers the readiness marker after circuit render, fixed/duplicate IDs, independent documents, dynamic parameters, manager replacement/state preservation, 320px overflow and More menu, Escape, close-focus restoration and zero runtime/console/HTTP errors. |
 | Chrome WebAssembly / Edge | Pending | WebAssembly and Edge exact-head probes remain to be run. |
 | Performance / open-close soak | Pending | Functional multi-document probes passed; no formal load-time, memory-retention or repeated open/close performance benchmark was run. |
 | Native OS high-contrast and spoken assistive technology | Not claimed | Distinct acceptance evidence; browser emulation or HtmlRenderer is not a substitute. |
@@ -60,9 +63,9 @@ These are AI-authored engineering design boards for implementation review. They 
 
 ## Remaining acceptance work
 
-- Re-run final focused/full tests and compiled API contracts on the exact commit before requesting Review.
-- Release builds for Utilities, Demo.Pages and Demo.SSR and the full solution build/test results are recorded above.
-- Exercise `/mdi` in a real browser: fixed and unique IDs, tab switching, dirty state, per-document toolbar, closing active/inactive through tab and service, final-document close, overflow movement/menu selection, ArrowRight/Home/End/Enter/Escape, focus after close, and 390px composition.
-- Verify exact browser/renderer/source SHA, console diagnostics, AX structure and screenshots in both WebAssembly and production InteractiveServer where available.
+- Re-run final focused/full tests and compiled API contracts after the latest shared Overflow remeasurement change and record the exact tested source SHA.
+- Release builds for Utilities, UI, Demo.Pages and Demo.SSR and the full solution build/test results are recorded above.
+- Production InteractiveServer now covers fixed/unique IDs, multiple documents, dynamic parameters, manager replacement, document commands, 320px overflow/menu/Escape, active-tab close and actual focus restoration. Earlier Development-profile browser probes cover broader 390px, RTL, theme and keyboard behavior.
+- Chrome WebAssembly and Edge remain to be tested on the final source SHA. Formal performance/open-close soak, native OS contrast and spoken AT remain separate acceptance gates.
 - Inspect Penpot board implementation parity and retain the actual page/board mapping; no human designer sign-off, native OS contrast or spoken AT should be claimed unless directly observed.
 - Run public compiled API/inventory, documentation/Skill link and source contracts; confirm released 2.x docs/source/packages remain unchanged.

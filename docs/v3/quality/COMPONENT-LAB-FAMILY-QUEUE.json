@@ -1601,7 +1601,7 @@
         "docs/components/mdi-tabs.md"
       ],
       "existingConsumerExampleFiles": [
-        "src/Bluent.UI.Demo.Pages/Pages/Mdi/Index.razor"
+        "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiWorkspace.razor"
       ],
       "scenarioId": null,
       "scenarioEvidence": "no_component_lab_scenario",

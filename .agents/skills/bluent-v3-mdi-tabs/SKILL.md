@@ -13,7 +13,8 @@
 - Owned Penpot: Bluent v3 Design System, page 100 `cc9c0965-9d7a-8047-8009-18b34d4237d0`; boards `cc9c0965-9d7a-8047-8009-18b3f7b6db51`, `cc9c0965-9d7a-8047-8009-18b3fb69ec7e`, `cc9c0965-9d7a-8047-8009-18b401c0f33e`.
 - MDI source: `src/Bluent.UI.Utilities/MdiTab/`, `src/Bluent.UI.Utilities/Abstractions/`, `src/Bluent.UI.Utilities/Services/`.
 - Shared tab source: `src/Bluent.UI/Components/TabListComponent/`, `src/Bluent.UI/Styles/Components/_tab-list.scss`, `src/Bluent.UI.Scripts/src/TabList/TabListKeyboard.ts`.
-- Demo: `/mdi`, `src/Bluent.UI.Demo.Pages/Pages/Mdi/`.
+- Demo: `/mdi`, `src/Bluent.UI.Demo.Pages/Pages/Mdi/` (`Index.razor` + shared `MdiWorkspace.razor/.cs`); production acceptance host: `/compatibility/mdi-server`, `src/Bluent.UI.Demo.SSR/Components/Pages/MdiInteractiveServerProbe.razor`.
+- Production browser probe: `scripts/quality/probe_v3_mditab.mjs`; report and screenshots: `docs/v3/quality/evidence/issue-492/`.
 - Tests: `tests/RegexSampleGeneratorTest/MdiTabRenderSemanticsTests.cs`, `TabListRenderSemanticsTests.cs`.
 
 ## Public API boundaries
@@ -25,7 +26,7 @@ Preserve the current public component parameters, public methods, interfaces, to
 ## Interaction and accessibility ownership
 
 - `MdiTabList` composes the existing `TabList`; shared TabList owns role=tablist/tab/tabpanel, selected state, roving focus and keyboard behavior.
-- Shared `Overflow` owns measurement and moving items to More; Popover/MenuList own popup, menu keyboard behavior and focus return.
+- Shared `Overflow` owns measurement and moving items to More; Popover/MenuList own popup, menu keyboard behavior and focus return. Shared `TabList` explicitly recalculates after child add/remove and layout-affecting tab text/icon/actions changes; a `ResizeObserver` on the host alone cannot detect child changes when the host width stays constant.
 - `Tab.Actions` must render as a sibling of the native tab button; never nest interactive controls. The wrapper and actions are one direct overflow item. Tabs with no Actions retain the direct-child source structure.
 - Supply a family-scoped internal identity record derived from `TabId` as `Data` for MDI tabs so the duplicate More-menu render selects the exact primary tab; do not rely on its independent render-context index.
 - The close action has a localized accessible name. On removal while focused, restore focus to the active tab; ordinary Tab/Shift+Tab must not be trapped.
@@ -57,7 +58,7 @@ python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py
 ~~~
 
-A Release build or HtmlRenderer test is not browser acceptance. Record exact-head Chrome/Edge, WebAssembly/production InteractiveServer, keyboard, overflow, responsive, RTL, theme and AX results. Browser-emulated forced colors are not native OS high contrast; AX snapshots are not spoken Narrator/NVDA/VoiceOver acceptance.
+A Release build or HtmlRenderer test is not browser acceptance. A Chrome Production-published InteractiveServer CDP probe now passes 13/13 assertions for fixed/duplicate IDs, multiple documents, parameter propagation, manager replacement, 320px Overflow/More menu, Escape, close-focus restoration and runtime errors. Exact-head Chrome WebAssembly and Edge remain open. The earlier Chrome Development-profile probe covers RTL, theme, and keyboard navigation. Browser-emulated forced colors are not native OS high contrast; AX snapshots are not spoken Narrator/NVDA/VoiceOver acceptance. Native contrast and spoken AT remain open.
 
 ## Release isolation
 
