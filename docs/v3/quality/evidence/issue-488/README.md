@@ -81,3 +81,8 @@ No existing 2.x docs, packages, stable branches, NuGet assets or deployments wer
 - On the same SHA, Baseline Quality Gate #49250337782, Public Component Census #49250337861, Local Package Boundary #49250337981, Documentation Contract #49250337776, Skill Routing #49250337734, Menu Runtime #49250337820, Firefox Portal Lab #49250337923, WebKit Portal Lab #49250337809, and Component Lab Pilot #49250337967 all succeeded.
 
 The remaining non-CI limits are spoken AT, independent human design approval/pixel-diff parity, exhaustive touch/cancel/pan gestures, and the separately noted three generic DrawingCanvas-route 404 diagnostics. This PR is ready for review, not a claim that those evidence classes have been completed.
+## Native keyboard Delete action probe (2026-12-14)
+
+- On the Diagram demo, created a Rectangle with a real mouse drag, switched to Pointer, and clicked the node to select it. Pressed the actual Windows `Delete` key while focus was on the selected node; the node disappeared. Invoked the demo's Undo command and confirmed the Rectangle returned. This verifies the existing `AllowDelete` / `DiagramDeleteElementsTool` keyboard action and its command history path.
+- This is intentionally a **pointer-selected node + keyboard Delete** test. It does not show that nodes can be discovered, selected, traversed or moved solely with Tab/Arrow keys. There is no complete roving-focus or non-visual graph-navigation model, and no spoken screen-reader announcement was tested.
+- The Debug host used for this probe was stopped; localhost port 6235 was confirmed closed. Working tree and remote task branch were clean at the start of this evidence-only update.
