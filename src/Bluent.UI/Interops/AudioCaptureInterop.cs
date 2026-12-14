@@ -3,66 +3,67 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Interops;
 
+internal sealed class AudioCaptureStartResult
+{
+    public bool Started { get; set; }
+    public string? Reason { get; set; }
+}
+
 internal class AudioCaptureInterop : IAsyncDisposable
 {
     private readonly Lazy<Task<IJSObjectReference>> _moduleTask;
-    private readonly IAudioCaptureEventHandler _handler;
+    private readonly AudioCaptureEventHandler _handler;
     private readonly string _id;
     private readonly string _format;
     private IJSObjectReference? _module;
     private IJSObjectReference? _audioCaptureReference;
-    private DotNetObjectReference<IAudioCaptureEventHandler>? _handlerReference;
+    private DotNetObjectReference<AudioCaptureEventHandler>? _handlerReference;
+    private bool _disposed;
 
-    private DotNetObjectReference<IAudioCaptureEventHandler> HandlerReference
+    private DotNetObjectReference<AudioCaptureEventHandler> HandlerReference
     {
         get
         {
             if (_handlerReference == null)
                 _handlerReference = DotNetObjectReference.Create(_handler);
-
             return _handlerReference;
         }
     }
 
-    public AudioCaptureInterop(IAudioCaptureEventHandler handler, IJSRuntime jsRuntime, string id, string format)
+    public AudioCaptureInterop(AudioCaptureEventHandler handler, IJSRuntime jsRuntime, string id, string format)
     {
         _handler = handler;
         _id = id;
         _format = format;
-        _moduleTask = new(() =>
-            jsRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/Bluent.UI/bluent.ui.js").AsTask());
+        _moduleTask = new(() => jsRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/Bluent.UI/bluent.ui.js").AsTask());
     }
 
     public async ValueTask DisposeAsync()
     {
-        // Each resource must be attempted independently. Even if the JS proxy
-        // disconnects or throws, the managed DotNetObjectReference is released.
+        if (_disposed) return;
+        _disposed = true;
         try
         {
-            try
+            if (_audioCaptureReference is not null)
             {
-                if (_audioCaptureReference is not null)
-                    await _audioCaptureReference.DisposeAsync();
-            }
-            catch (JSDisconnectedException)
-            {
-                // Circuit shutdown is expected; do not mask unrelated JS errors.
+                try { await _audioCaptureReference.InvokeVoidAsync("dispose"); }
+                catch (JSDisconnectedException) { }
+                catch (TaskCanceledException) { }
+                catch (ObjectDisposedException) { }
+                catch (JSException) { }
+                try { await _audioCaptureReference.DisposeAsync(); }
+                catch (JSDisconnectedException) { }
+                catch (ObjectDisposedException) { }
             }
         }
         finally
         {
             try
             {
-                try
-                {
-                    if (_module is not null)
-                        await _module.DisposeAsync();
-                }
-                catch (JSDisconnectedException)
-                {
-                    // The remote module may already be disconnected.
-                }
+                if (_module is not null) await _module.DisposeAsync();
             }
+            catch (JSDisconnectedException) { }
+            catch (ObjectDisposedException) { }
             finally
             {
                 _handlerReference?.Dispose();
@@ -75,31 +76,54 @@ internal class AudioCaptureInterop : IAsyncDisposable
 
     public async Task<bool> IsSupportedAsync()
     {
-        var module = await GetModuleAsync();
-        return await module.InvokeAsync<bool>("isSupported");
+        var instance = await GetAudioCaptureAsync();
+        return await instance.InvokeAsync<bool>("isSupported");
     }
 
     public async Task StopAsync()
     {
-        var module = await GetModuleAsync();
-        await module.InvokeVoidAsync("stop");
+        if (!_disposed && _audioCaptureReference is not null)
+            await _audioCaptureReference.InvokeVoidAsync("stop");
     }
 
-    public async Task<bool> RecordAsync()
+    public async Task<AudioCaptureStartResult> RecordAsync()
+    {
+        var instance = await GetAudioCaptureAsync();
+        return await instance.InvokeAsync<AudioCaptureStartResult>("record");
+    }
+
+    private async Task<IJSObjectReference> GetAudioCaptureAsync()
     {
         var module = await GetModuleAsync();
-        return await module.InvokeAsync<bool>("record");
+        if (_audioCaptureReference is null)
+        {
+            var instance = await module.InvokeAsync<IJSObjectReference>("AudioCapture.create", HandlerReference, _id, _format);
+            if (_disposed)
+            {
+                try { await instance.InvokeVoidAsync("dispose"); }
+                catch (JSException) { }
+                await instance.DisposeAsync();
+                throw new ObjectDisposedException(nameof(AudioCaptureInterop));
+            }
+            _audioCaptureReference = instance;
+        }
+        return _audioCaptureReference;
     }
 
     private async Task<IJSObjectReference> GetModuleAsync()
     {
-        if (_module == null)
-            _module = await _moduleTask.Value;
-
-        if (_audioCaptureReference == null)
-            _audioCaptureReference =
-                await _module.InvokeAsync<IJSObjectReference>("AudioCapture.create", HandlerReference, _id, _format);
-
-        return _audioCaptureReference;
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (_module is null)
+        {
+            var module = await _moduleTask.Value;
+            if (_disposed)
+            {
+                await module.DisposeAsync();
+                throw new ObjectDisposedException(nameof(AudioCaptureInterop));
+            }
+            _module = module;
+        }
+        ObjectDisposedException.ThrowIf(_disposed, this);
+        return _module;
     }
 }

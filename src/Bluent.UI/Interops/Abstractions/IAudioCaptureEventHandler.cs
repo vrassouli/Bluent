@@ -1,6 +1,7 @@
-﻿namespace Bluent.UI.Interops.Abstractions;
+namespace Bluent.UI.Interops.Abstractions;
 
 internal interface IAudioCaptureEventHandler
 {
-    void OnAudioCaptured(byte[] buffer);
+    Task OnAudioCaptured(byte[] buffer);
+    Task OnAudioCaptureError(string reason);
 }

@@ -1,14 +1,16 @@
+using Bluent.UI.Components.AudioCaptureComponent.Resources;
 using Bluent.UI.Interops;
-using Bluent.UI.Interops.Abstractions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Bluent.UI.Components;
 
-public partial class AudioCapture : IAudioCaptureEventHandler, IAsyncDisposable
+public partial class AudioCapture : IAsyncDisposable
 {
-    bool _recording = false;
-    bool _isSupported = true;
+    private bool _recording;
+    private bool _isSupported = true;
+    private bool _disposed;
+    private string _statusMessage = string.Empty;
     private AudioCaptureInterop _interop = default!;
 
     [Parameter] public string? Text { get; set; }
@@ -22,10 +24,14 @@ public partial class AudioCapture : IAudioCaptureEventHandler, IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    public override IEnumerable<string> GetClasses()
+    {
+        yield return "bui-audio-capture";
+    }
+
     protected override void OnInitialized()
     {
-        _interop = new AudioCaptureInterop(this, JsRuntime, Id, Format);
-
+        _interop = new AudioCaptureInterop(new AudioCaptureEventHandler(OnAudioCaptured, OnAudioCaptureErrorAsync), JsRuntime, Id, Format);
         base.OnInitialized();
     }
 
@@ -34,48 +40,94 @@ public partial class AudioCapture : IAudioCaptureEventHandler, IAsyncDisposable
         if (firstRender)
         {
             var isSupported = await _interop.IsSupportedAsync();
+            if (_disposed) return;
             if (!isSupported)
             {
-                _isSupported = isSupported;
+                _isSupported = false;
+                _statusMessage = AudioCaptureResources.Get("NotSupported");
                 await NotSupported.InvokeAsync();
                 StateHasChanged();
             }
         }
-
         await base.OnAfterRenderAsync(firstRender);
     }
 
     [JSInvokable]
-    public void OnAudioCaptured(byte[] buffer)
+    public Task OnAudioCaptured(byte[] buffer)
     {
-        InvokeAsync(() => CaptureEnded.InvokeAsync(buffer));
+        if (_disposed) return Task.CompletedTask;
+        return InvokeAsync(async () =>
+        {
+            _recording = false;
+            _statusMessage = buffer.Length > 0
+                ? AudioCaptureResources.Get("RecordingComplete")
+                : AudioCaptureResources.Get("NoAudioData");
+            StateHasChanged();
+            await CaptureEnded.InvokeAsync(buffer);
+        });
+    }
+
+    private Task OnAudioCaptureErrorAsync(string reason)
+    {
+        if (_disposed) return Task.CompletedTask;
+        return InvokeAsync(async () =>
+        {
+            _recording = false;
+            _statusMessage = GetFailureMessage(reason);
+            StateHasChanged();
+            await NotAvailable.InvokeAsync();
+        });
     }
 
     public override async ValueTask DisposeAsync()
     {
+        _disposed = true;
         await _interop.DisposeAsync();
         await base.DisposeAsync();
     }
 
     private async Task HandleOnClickAsync()
     {
+        if (_disposed || !_isSupported) return;
         if (_recording)
         {
             await _interop.StopAsync();
             _recording = false;
+            _statusMessage = AudioCaptureResources.Get("Finalizing");
+            return;
         }
-        else
+
+        var result = await _interop.RecordAsync();
+        if (_disposed) return;
+        if (result.Started)
         {
-            var started = await _interop.RecordAsync();
-            if (started)
-            {
-                _recording = true;
-                await CaptureStarted.InvokeAsync();
-            }
-            else
-            {
-                await NotAvailable.InvokeAsync();
-            }
+            _recording = true;
+            _statusMessage = AudioCaptureResources.Get("RecordingStarted");
+            await CaptureStarted.InvokeAsync();
+            return;
+        }
+
+        if (result.Reason == "not-supported" || result.Reason == "recorder-unavailable")
+        {
+            _isSupported = false;
+            _statusMessage = GetFailureMessage(result.Reason);
+            await NotSupported.InvokeAsync();
+        }
+        else if (result.Reason != "disposed")
+        {
+            _statusMessage = GetFailureMessage(result.Reason);
+            await NotAvailable.InvokeAsync();
         }
     }
+
+    private static string GetFailureMessage(string? reason) => reason switch
+    {
+        "permission-denied" => AudioCaptureResources.Get("PermissionDenied"),
+        "no-device" => AudioCaptureResources.Get("NoDevice"),
+        "device-unavailable" => AudioCaptureResources.Get("DeviceUnavailable"),
+        "security-error" => AudioCaptureResources.Get("SecurityError"),
+        "recorder-unavailable" or "not-supported" => AudioCaptureResources.Get("NotSupported"),
+        "already-recording" => AudioCaptureResources.Get("AlreadyRecording"),
+        _ => AudioCaptureResources.Get("CaptureFailed")
+    };
 }
