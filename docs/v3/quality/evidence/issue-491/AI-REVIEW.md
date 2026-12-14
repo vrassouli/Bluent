@@ -25,7 +25,7 @@ This is an AI-performed engineering/design/accessibility review, not a human cod
 | Documentation / demo / migration / Skill | Pass | Canonical v3 docs, WASM showcase, production InteractiveServer fixture, M75 migration entry, inventory, task Skill, evidence and issue handoff are present. Legacy 2.x hierarchy docs are unchanged. |
 | Build and tests | Pass | Release solution build: 0 warnings / 0 errors. Full Release tests: 731/731. Focused Hierarchy renderer tests: 5/5. Component Lab acceptance tests: 15/15; public inventory tests: 20/20. Docs, Skills, Markdown links (448 files), inventory and queue checks pass. |
 | Real browser | Pass for tested matrix | Chrome WASM: 27/27; production-published InteractiveServer: 24/24, including SignalR WebSocket 101 and worker-thread RefreshAsync. Neither run had browser console errors, page exceptions, or failed application responses. |
-| Hosted Hierarchy matrix | Added; pending | The PR-scoped workflow now runs Chrome/Edge × WebAssembly/Server on Windows and uploads per-cell JSON/screenshots. Its four cells are not counted as passed until the updated exact PR head finishes. |
+| Hosted Hierarchy matrix | Pass | Exact PR head `c60bbad1c460033169ade3e5b858dfebb0fcc8fa`: Chrome/WASM 27/27, Chrome/InteractiveServer 24/24, Edge/WASM 27/27, Edge/InteractiveServer 24/24. All four Windows jobs completed cleanup and per-cell JSON/PNG artifact upload. Real Compatibility Browsers run #567 completed 30/30 jobs successfully. |
 
 ## Findings and remediation
 
@@ -42,7 +42,7 @@ No new public consumer API, dependency, JavaScript module, CSS bundle, global to
 
 ## Residual limitations
 
-1. Local browser matrix is Chrome only. A dedicated exact-head hosted PR job now runs Chrome/Edge × WebAssembly/Server for Hierarchy; that new four-cell matrix is pending on the updated PR head.
+1. Local browser evidence was captured on Chrome/macOS; the hosted exact-head Windows matrix additionally passed on Chrome and Edge in both WebAssembly and production InteractiveServer modes.
 2. Forced-colors and reduced-motion were browser-emulated. Native Windows Contrast Themes were not run.
 3. Narrator, NVDA and VoiceOver spoken output were not run. DOM/ARIA inspection is not equivalent to spoken AT acceptance.
 4. Penpot boards are AI-authored engineering drafts and were inspected/exported; independent human designer approval and pixel-diff certification are not claimed.
@@ -50,4 +50,4 @@ No new public consumer API, dependency, JavaScript module, CSS bundle, global to
 
 ## Review conclusion
 
-The implementation is locally complete for the scoped `HierarchyTreeBrowser` work and the identified blocking source/lifecycle findings are fixed. Proceed to PR review against `bluent-v3`; do not mark #491 Done until the exact PR head passes hosted CI and is accepted/merged into `bluent-v3`.
+The implementation is locally complete for the scoped `HierarchyTreeBrowser` work and the identified blocking source/lifecycle findings are fixed. Proceed to maintainer PR review against `bluent-v3`. Exact-head hosted CI is green; do not mark #491 Done until the PR is accepted and merged into `bluent-v3`.

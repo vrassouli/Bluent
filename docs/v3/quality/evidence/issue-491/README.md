@@ -46,13 +46,34 @@ Evidence files (JSON report and paired screenshots):
 
 The WASM development host makes one expected request for the optional `/_framework/dotnet-browser-tools/hot-reload-settings.json` endpoint; its 404 is separately recorded as ignored DevServer noise, not an application failure. The production InteractiveServer run records the successful 101 handshake. The published SSR host was launched from its publish output directory so framework static assets are served from the correct content root. The JSON reports include the exact Chrome user-agent and browser executable. The screenshots and reports were regenerated with the final pointer/RootOnly probe.
 
+## Dedicated hosted Hierarchy matrix — Windows / Chrome and Edge
+
+The PR-scoped workflow `Bluent v3 Real Compatibility Browsers` run #567 (`49303650053`) completed with **30/30 jobs successful**, zero failures and no queued/running jobs. The four dedicated Hierarchy cells all passed on exact PR head `c60bbad1c460033169ade3e5b858dfebb0fcc8fa`:
+
+| Browser | Render mode | Assertions | Hosted job |
+| --- | --- | ---: | --- |
+| Chrome | WebAssembly | **27/27** | `151702245294` |
+| Chrome | Production InteractiveServer | **24/24** | `151702245427` |
+| Edge | WebAssembly | **27/27** | `151702245651` |
+| Edge | Production InteractiveServer | **24/24** | `151702245578` |
+
+All four jobs completed every runner step successfully, including browser process cleanup and JSON/PNG artifact upload. The probes cover accessible root name, ARIA and tree structure, roving focus, arrow-key navigation, RootOnly filtering, branch and leaf callbacks, real CDP pointer hit-testing, nested expansion, selection/deselection, dynamic provider refresh, RTL and 320px layout. The Server cells additionally exercise the production-published host, SignalR and worker-thread `RefreshAsync()`.
+
+Hosted artifacts (JSON reports and screenshots, retained for 7 days):
+
+- `hierarchy-treebrowser-491-Chrome-WebAssembly` — artifact `16761970731`.
+- `hierarchy-treebrowser-491-Chrome-Server` — artifact `16760501909`.
+- `hierarchy-treebrowser-491-Edge-WebAssembly` — artifact `16762221417`.
+- `hierarchy-treebrowser-491-Edge-Server` — artifact `16760842576`.
+
+The other nine PR workflows also completed successfully on the same head: Documentation Contract, Local Package Boundary, Baseline Quality Gate, Public Component Census, Component Lab Pilot, Button Runtime Contract, Real Browser Lab, Firefox Portal Lab and WebKit Portal Lab. Together with Real Compatibility Browsers, **10/10 workflows are green**.
+
 ## Remaining evidence boundaries
 
-- The local browser matrix used Chrome on macOS 27.2.1 / HeadlessChrome 159. A dedicated hosted job `HierarchyTreeBrowser #491 / Chrome|Edge / WebAssembly|Server` has now been added to `.github/workflows/v3-compatibility-browsers.yml`; its four exact-head Windows cells are pending the updated PR SHA.
 - Forced-colors and reduced-motion were browser-emulated; native Windows Contrast Themes were not run.
-- Narrator, NVDA and VoiceOver spoken output were not run. Chromium DOM/ARIA inspection is not equivalent to native assistive-technology acceptance.
+- Narrator, NVDA and VoiceOver spoken output were not run. Chromium DOM/ARIA inspection is not equivalent to spoken assistive-technology acceptance.
 - The Penpot boards are AI-authored engineering design drafts and were exported/visually inspected. No independent human designer approval or pixel-diff certification is claimed.
-- Generic Component Lab Pilot run #592 (`49299122502`) initially had one Chrome/WebAssembly Split Button focus assertion failure in job `151686386237`. The exact failed job was retried on the same SHA as `151689809774` and passed; all four Component Lab cells passed. The first attempt remains visible in GitHub history and is not hidden. The new Hierarchy-specific hosted matrix is still pending.
-- Exact-head hosted GitHub Actions and PR integration into `bluent-v3` are still pending.
+- Generic Component Lab Pilot run #592 (`49299122502`) initially had one Chrome/WebAssembly Split Button focus assertion failure in job `151686386237`. The exact failed job was retried on the same SHA as `151689809774` and passed; all four Component Lab cells passed. The first attempt remains visible in GitHub history and is not hidden.
 
+No stable `Dev`/`main`/2.x source, package, release or deployment is changed.
 No stable `Dev`/`main`/2.x source, package, release or deployment is changed.
