@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-14T18:50:11.545Z",
+  "branch": "v3/issue-488-diagram",
+  "baseHead": "dce515eb499c13ed8d4f556452edf8756975049d",
+  "environment": "VHD-PC4 Debug demo, Chrome CDP, viewport 768x780 CSS px",
+  "sequence": [
+    "Pointer toolbar button focus",
+    "Tab -> Drawing surface",
+    "Tab -> Rectangle node group",
+    "Enter -> select",
+    "ArrowRight -> nudge by one diagram unit"
+  ],
+  "surface": {
+    "tag": "svg",
+    "role": "group",
+    "label": "Drawing surface"
+  },
+  "target": {
+    "tag": "g",
+    "role": "group",
+    "label": "Rectangle node, x 70.3, y 69.66, width 85, height 65",
+    "outline": "auto"
+  },
+  "selected": {
+    "label": "Rectangle node, x 71.3, y 69.66, width 85, height 65, selected",
+    "focused": true,
+    "shapeCount": 1
+  },
+  "followUpDeletionUndo": "Verified in same post-rebuild session: Escape cleared selection; Enter then Delete removed node and disposed focused group (activeElement became BODY); Undo restored the node."
+}

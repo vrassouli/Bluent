@@ -102,7 +102,7 @@ The package has no built-in BPMN palette, persistence service or application ins
 
 - Canvas host exposes role=group and accepts a consumer-provided accessible name through AdditionalAttributes (aria-label or aria-labelledby).
 - SVG root has tabindex=0 and owns pointer, wheel and key event dispatch. A visible focus-visible outline is defined; forced-colors uses system Highlight.
-- Drawing models are SVG graphics, not individually focusable controls. This package does not provide a complete keyboard-only graph editor, node roving-focus model, semantic connector editing model or screen-reader announcement model.
+- Each rendered drawing element is a separately focusable SVG group with an accessible label (shape/node name, diagram-space bounds and selected state) and capability-based `aria-keyshortcuts`. Native Tab order visits the named SVG drawing surface and then each rendered element; the elements use sequential tab stops, not a roving-focus model.
 - PointerUp is the gesture commit boundary. PointerLeave, PointerCancel, active-tool replacement and unregistration cancel/rollback in-progress gestures.
 - Cancelled drag resets transient element displacement and viewport pan. Cancelled marquee selection does not select elements. Cancelled ink/connector/node previews are removed and not recorded as undo commands.
 - Resize cancellation restores the pre-gesture point.
@@ -110,7 +110,7 @@ The package has no built-in BPMN palette, persistence service or application ins
 - Graph x/y coordinates, connector endpoints and node order do not mirror under RTL. Consumer toolbars/property panels use logical layout.
 - The canvas host uses min-inline-size and min-block-size constraints; applications provide a bounded block size.
 
-A complete keyboard-only graph editor is not claimed. Local Chrome runtime checks loaded both demo routes, verified named canvas groups and toolbar controls, exercised actual desktop mouse-drag creation plus Undo/Redo on both canvases, and checked responsive toolbar overflow and RTL mirroring. At 375/360/320 CSS px, secondary Diagram commands move behind More commands; the Connector command was opened and selected at 320px. The Diagram and DrawingCanvas component surfaces/toolbars remained within the viewport. The earlier surrounding demo app-shell RTL switch/label overflow at narrow widths is now resolved by a scoped responsive Header stylesheet; the updated runtime matrix has zero visible overflow at 320/360/375/390/440/768px in both LTR and RTL. Native Windows 11 High Contrast Black was enabled on the VHD-PC4 host for both routes; the SVG focus outline remained visible, and native Tab/UI Automation reached the DrawingCanvas SVG host. The Delete key was tested on a pointer-selected Diagram node and Undo restored it. These checks do not prove keyboard-only graph navigation, spoken screen-reader output, exhaustive touch/pointercancel/pointerleave/pan coverage or screenshot pixel-diff parity. They are not WCAG certification.
+Bounded keyboard editing is now available when selection is enabled and no consumer drawing tool is active: Tab moves from the named SVG surface through each named element; Enter selects/toggles the focused element; Escape clears selection; arrow keys nudge selected movable elements (Shift applies a 10× step, using SnapSize or 1); and Delete removes selected elements when AllowDelete is enabled. These nudges use the normal DragElementsCommand history path. Live Chrome/CDP on the Debug demo verified the complete native Tab → Enter → ArrowRight → Escape → Enter → Delete → Undo sequence; a fresh draw also confirmed OnToolOperationCompleted returns the demo to Pointer and enables Undo. This is not a full graph editor: directional traversal between graph nodes, connector-specific keyboard editing, a roving-focus model and spoken screen-reader announcements are not implemented or claimed. Local Chrome runtime checks also loaded both demo routes, exercised actual desktop mouse-drag creation plus Undo/Redo on both canvases, and checked responsive toolbar overflow and RTL mirroring. At 375/360/320 CSS px, secondary Diagram commands move behind More commands; the Connector command was opened and selected at 320px. The Diagram and DrawingCanvas component surfaces/toolbars remained within the viewport. The earlier surrounding demo app-shell RTL switch/label overflow at narrow widths is resolved by a scoped responsive Header stylesheet; the updated runtime matrix has zero visible overflow at 320/360/375/390/440/768px in both LTR and RTL. Native Windows 11 High Contrast Black was enabled on the VHD-PC4 host for both routes; the SVG focus outline remained visible. Spoken screen-reader output, physical-device touch, exhaustive pointercancel/pointerleave/pan combinations and screenshot pixel-diff parity remain unverified. These checks are not WCAG certification.
 
 ## Verified consumer usage
 
@@ -121,6 +121,7 @@ The current task-branch showcase pages compile in Bluent.UI.Demo.Pages and are t
          Style="height: 500px"
          Tool="Tool"
          CommandManager="_commandManager"
+         OnToolOperationCompleted="ToolOperationCompleted"
          Selection="Core.SelectionMode.Multiple"
          AllowDrag
          AllowPan
@@ -159,13 +160,13 @@ The DrawingCanvas page follows the same ownership model:
 | Drawing visual properties notify element host | DrawingElementVisualPropertiesNotifyTheElementHost | Pass |
 | Primitive geometry and boundaries update | Circle, Line and Rect model tests | Pass |
 | Pointer commit/cancel contract | PointerCancellationAndToolLifecycle; PointerUpCommitsWhileLeaveAndCancelRollback | Pass |
-| Canvas host semantics/focus and demo labels | CanvasAccessibilityAndCancellationCleanup; DrawingDemosUseUniqueLabelTargets | Pass |
-| Drawing-tool preview rollback and fixed node origin | DrawingToolUnregisterRollsBackPreviewsAndSelectionLeaveDoesNotCommit | Pass, focused Diagram suite 12/12 |
+| Canvas/element semantics, focus and demo labels | CanvasAccessibilityAndCancellationCleanup; DrawingDemosUseUniqueLabelTargets; DrawingElementsExposeKeyboardTargetsAndAccessibleInstructions | Pass, focused Diagram suite 13/13 |
+| Drawing-tool preview rollback and fixed node origin | DrawingToolUnregisterRollsBackPreviewsAndSelectionLeaveDoesNotCommit | Pass |
 | Release package build | Bluent.UI.Diagrams Release build | Pass, 0 warnings / 0 errors |
 | Demo Pages build | Bluent.UI.Demo.Pages Release build | Pass, 0 warnings / 0 errors |
 | Limited local Chrome smoke | Both demo routes load; named controls/canvas group; Rectangle/Circle semantic selection; no horizontal overflow at 390×844 | Pass, limited scope |
 | Browser interactions / responsive / RTL / native OS contrast | Chrome desktop drag + Undo/Redo; 320px toolbar overflow; RTL mirroring; Windows 11 High Contrast Black | Pass, bounded scope; see evidence log |
-| Spoken AT, keyboard-only graph navigation, exhaustive touch/cancel/pan gestures, visual pixel diff | Not verified | Open |
+| Directional graph traversal, connector keyboard editing, spoken AT, physical touch, exhaustive gesture matrix, visual pixel diff | Not verified | Open |
 
 ## 2.x to v3 compatibility
 
@@ -181,10 +182,10 @@ See the [delegated AI review record](../quality/reviews/issue-488.md) for the ex
 ## Acceptance and change log
 
 - 2026-12-13: Maintainer-directed one-issue exception for #488 recorded in #552.
-- 2026-12-14: Source/API audit, editable Penpot proposal, lifecycle/pointer fixes, primitive update notifications, Canvas accessibility semantics, demo fixes, and limited local Chrome/mobile smoke evidence recorded on v3/issue-488-diagram.
+- 2026-12-14: Source/API audit, editable Penpot proposal, lifecycle/pointer fixes, primitive update notifications, Canvas and per-element accessibility semantics, sequential keyboard editing, demo fixes, and local Chrome runtime evidence recorded on v3/issue-488-diagram.
 - 2026-12-14: Delegated AI review performed on exact task HEAD `aecde755ea3252df884edcfa2aadd0fb7ec2911a`. Current local verification: focused Diagram tests 12/12; full test project 738/738; Diagram and Demo.Pages Release builds 0 warnings / 0 errors; docs contract 0 findings; Skills contract 7 reviewed files / 0 errors; Markdown links 447 checked; `git diff --check` clean. Exact-head hosted CI: 55 checks, 53 succeeded, two conditional skips, zero failures (Real Compatibility Browsers 38 jobs: 36 success / 2 skipped; Menu Runtime 4/4).
 - Full solution Release build initially exposed a duplicate `Bluent.UI.Utilities.bundle.scp.css` asset in `Bluent.UI.Demo.Interactive.Client`: the Client referenced Utilities directly and also received it transitively through `Bluent.UI.Demo.Pages`. Removed the redundant direct ProjectReference (the Program.cs Utilities extension still compiles through the transitive reference). The Client and full solution now build Release with **0 warnings / 0 errors** using serial `-m:1`; this is a build-graph correction, not a Diagram API change. Local NU1900 was suppressed only because the external vulnerability metadata endpoint was unavailable; no package version changed.
-- Current status: Project #5 **Review**; [PR #650](https://github.com/vrassouli/Bluent/pull/650) is open and targets `bluent-v3`. Full test project: **738/738 passed**; focused Diagram tests: **12/12 passed**; full Solution, Client, Diagram package and Demo.Pages Release builds: **0 warnings / 0 errors**. No merge, NuGet publication or deployment has been performed. Spoken AT, complete keyboard-only graph navigation, exhaustive touch/cancel/pan coverage, screenshot pixel-diff approval and independent human designer sign-off remain unverified; the former demo app-shell RTL switch/label overflow at narrow widths was fixed by the scoped Demo Header layout and rechecked in both LTR and RTL.
+- Current status: Project #5 **Review**; [PR #650](https://github.com/vrassouli/Bluent/pull/650) is open and targets `bluent-v3`. Full test project: **738/738 passed**; focused Diagram tests: **12/12 passed**; full Solution, Client, Diagram package and Demo.Pages Release builds: **0 warnings / 0 errors**. No merge, NuGet publication or deployment has been performed. Spoken AT, directional graph traversal/connector editing, exhaustive touch/cancel/pan coverage, screenshot pixel-diff approval and independent human designer sign-off remain unverified; the former demo app-shell RTL switch/label overflow at narrow widths was fixed by the scoped Demo Header layout and rechecked in both LTR and RTL.
 
 
 ## Additional exact-head runtime review (2026-12-14)

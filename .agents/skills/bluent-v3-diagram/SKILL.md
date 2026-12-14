@@ -40,15 +40,16 @@
 - Cancelled drawing previews, ink strokes, connectors and node previews must not become command-history entries.
 - Node size is computed from its original pointer-down origin, so drawing to the left/up does not accumulate geometry drift.
 - Consumers provide CommandManager when they need undo/redo; the package does not render command buttons.
-- Do not describe the SVG surface as a complete keyboard graph editor. The current implementation exposes a focusable SVG and tool event hooks, but node roving focus, non-visual graph navigation and spoken announcements are not implemented as a complete model.
+- Do not describe the SVG surface as a complete keyboard graph editor. The named SVG surface and each rendered element are sequential Tab stops (not roving focus). When Selection is enabled and no consumer tool is active, Enter selects/toggles the focused element, Escape clears selection, arrow keys nudge selected movable elements through DragElementsCommand (Shift = 10×; SnapSize or 1), and Delete removes selected Diagram elements when AllowDelete is enabled. This provides basic keyboard discovery/selection/editing, not directional graph traversal, connector-specific keyboard editing or a complete non-visual graph model.
 
 ## Styling, accessibility and RTL
 
-- Canvas host has group semantics; supply a readable aria-label or aria-labelledby through inherited AdditionalAttributes.
-- The SVG is focusable and has a focus-visible outline. Forced-colors uses the system Highlight color.
+- Canvas host has group semantics; supply a readable aria-label or aria-labelledby through inherited AdditionalAttributes. The SVG surface has the name `Drawing surface` and an `aria-description` with its active keyboard instructions.
+- Each rendered SVG element is a named `role=group` Tab target with a label that includes its shape/node identity, bounds and selected state; `aria-keyshortcuts` is limited to enabled operations. The visible element focus ring and SVG focus treatment use the system Highlight color in forced-colors.
 - Graph x/y coordinates and connector endpoints remain invariant under RTL. Surrounding consumer chrome should use logical CSS.
 - Use existing theme/focus roles; do not add a global token or promote draft #418 token names.
-- A local Chrome smoke verified both component routes, named toolbar controls, the named canvas groups, semantic tool selection, responsive toolbar overflow and RTL mirroring. On the exact-head Debug host, a real desktop mouse drag created a Rectangle in both Diagram and DrawingCanvas; Undo removed and Redo restored each shape. Native Windows High Contrast Black was also enabled on the actual Windows 11 host for both routes: the SVG host focus outline remained visible under the OS palette, and DrawingCanvas UI Automation/Tab traversal reached its SVG host. The Diagram native Delete key action was tested on a pointer-selected Rectangle: Delete removed it and Undo restored it. This is limited native focus and keyboard-action evidence, not exhaustive touch, pointercancel/pointerleave, pan, keyboard-based node discovery/selection/traversal or keyboard-only graph editing. Spoken screen-reader behavior remains unverified.
+- Live Chrome/CDP on the exact-head Debug host verified native Tab from the Pointer tool to the SVG surface and then a shape group; the full Tab → Enter → ArrowRight → Escape → Enter → Delete → Undo sequence selected, nudged, cleared, deleted and restored a node. A separate fresh draw confirmed the Diagram demo's `OnToolOperationCompleted` callback returns the consumer toolbar to Pointer and enables Undo. This is bounded sequential keyboard editing; directional graph traversal, connector-specific keyboard editing and spoken screen-reader output remain unverified.
+- A local Chrome smoke also verified both component routes, named toolbar controls, semantic tool selection, responsive toolbar overflow and RTL mirroring. On the actual Windows 11 host, native High Contrast Black kept the SVG focus outline visible; DrawingCanvas UI Automation/Tab traversal reached its SVG host. Desktop mouse creation/Undo/Redo passed on both routes. Touch emulation is not a physical-device test, and exhaustive pointercancel/pointerleave/pan combinations remain open.
 
 ## Verified consumer examples
 
@@ -99,7 +100,7 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 - Task branch rebased onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, retaining Chart composition #486 and HierarchyTreeBrowser #491. Diagram is M76 in the migration ledger; HierarchyTreeBrowser owns M75.
 - Local post-rebase verification: Diagram tests 12/12; full test suite 755/755; full Solution Release build 0 warnings/errors; docs contract 0 findings; Skills contract 7/7; local links 456 files. Fresh hosted CI on the rebased SHA is still required.
 - Compatibility probe fix remains: native CDP `Input.insertText` rather than a synthetic DOM `InputEvent`; the four local browser/renderer cells passed 101/101 before the base rebase.
-- Keep Project #5 at Review until explicit graph keyboard discovery/editing, spoken AT, physical touch/gesture breadth, design evidence and remaining diagnostic items are resolved.
+- Keep Project #5 at Review while directional graph traversal/connector editing, spoken AT, physical touch/gesture breadth, design evidence and remaining diagnostic items are unresolved.
 
 
 - Post-rebase compatibility proof: all four Chrome/Edge × Server/WASM cells ran after base `631803aa` and passed 101/101 each. See the retained manifest at `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`.

@@ -167,6 +167,40 @@ public sealed class DiagramRenderSemanticsTests
     }
 
     [Test]
+    public void DrawingElementsExposeKeyboardTargetsAndAccessibleInstructions()
+    {
+        var root = RepositoryRoot();
+        var canvas = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Diagrams", "Components", "DrawingCanvas.razor.cs"));
+        var canvasMarkup = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Diagrams", "Components", "DrawingCanvas.razor"));
+        var elementHost = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Diagrams", "Components", "Internals", "ElementHost.razor"));
+        var elementHostCode = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Diagrams", "Components", "Internals", "ElementHost.razor.cs"));
+        var demoMarkup = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Demo.Pages", "Pages", "Components", "Diagrams.razor"));
+        var styles = File.ReadAllText(Path.Combine(root, "src", "Bluent.UI.Diagrams", "Styles", "_canvas.scss"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(canvasMarkup, Does.Contain("aria-label=\"Drawing surface\""));
+            Assert.That(canvasMarkup, Does.Contain("aria-description=\"@GetKeyboardInstructions()\""));
+            Assert.That(elementHost, Does.Contain("role=\"group\""));
+            Assert.That(elementHost, Does.Contain("tabindex=\"0\""));
+            Assert.That(elementHost, Does.Contain("aria-label=\"@Canvas.GetAccessibleElementLabel(Element)\""));
+            Assert.That(elementHost, Does.Contain("aria-keyshortcuts=\"@Canvas.GetElementKeyboardShortcuts()\""));
+            Assert.That(elementHostCode, Does.Contain("Canvas.FocusElement(Element);"));
+            Assert.That(elementHostCode, Does.Contain("Canvas.BlurElement(Element);"));
+            Assert.That(elementHostCode, Does.Contain("Canvas?.BlurElement(_element);"));
+            Assert.That(demoMarkup, Does.Contain("OnToolOperationCompleted=\"ToolOperationCompleted\""));
+            Assert.That(canvas, Does.Contain("case \"Enter\":"));
+            Assert.That(canvas, Does.Contain("case \"Escape\":"));
+            Assert.That(canvas, Does.Contain("case \"ArrowUp\":"));
+            Assert.That(canvas, Does.Contain("case \"ArrowRight\":"));
+            Assert.That(canvas, Does.Contain("new DragElementsCommand(movable, new Distance2D(dx, dy))"));
+            Assert.That(canvas, Does.Contain("Selection == SelectionMode.None"));
+            Assert.That(styles, Does.Contain(".bui-drawing-element:focus-visible .bui-drawing-element-focus-ring"));
+            Assert.That(styles, Does.Contain("stroke: Highlight"));
+        });
+    }
+
+    [Test]
     public void DrawingDemosUseUniqueLabelTargetsAndNamedCanvasGroups()
     {
         var root = RepositoryRoot();

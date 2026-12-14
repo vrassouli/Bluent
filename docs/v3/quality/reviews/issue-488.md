@@ -17,10 +17,10 @@ The review confirmed:
 - Pointer-up is the commit boundary; pointer cancellation/leave rolls back temporary drag, pan, marquee, ink, connector and node previews.
 - Diagram node geometry derives from the immutable start point and only completed creation enters command history.
 - Circle/Line/Rect synchronize subsequent parameters into their owned elements; visual model properties notify their hosts.
-- Canvas host exposes `role="group"`; consumers supply `aria-label`/`aria-labelledby` through inherited `AdditionalAttributes`. SVG is focusable and has a visible focus treatment, including the native Windows High Contrast check.
+- Canvas host exposes `role="group"`; consumers supply `aria-label`/`aria-labelledby` through inherited `AdditionalAttributes`. The SVG surface now exposes a name and active keyboard instructions; each rendered element is a sequentially focusable named SVG group with a selected-state label and enabled-operation `aria-keyshortcuts`. Focused-element state is cleared on ElementHost disposal.
 - Graph coordinates remain invariant under RTL; surrounding application chrome uses logical layout. The narrow Demo Header fix was checked on both routes at 320/360/375/390/440/768 CSS px in LTR and RTL, after the Overflow ResizeObserver settled.
 - The DrawingCanvases demo now includes `<CursorLocation />` within the cascading DrawingCanvas content. A dedicated headless Chrome/CDP probe dispatched a real `mouseMoved` event inside the named canvas and observed SVG text `80.0,90.0`; moving outside cleared it. PointerMove and PointerOut assertions both passed. The Release Demo application build completed with zero warnings/errors.
-- Reduced-motion emulation resolves shape animation and transition durations to zero. Undo/Redo, menu keyboard dismissal/focus return, and Delete after pointer selection were exercised in a live browser/native Windows session.
+- Reduced-motion emulation resolves shape animation and transition durations to zero. Undo/Redo and menu keyboard dismissal/focus return were exercised. A follow-up live Chrome/CDP session verified native Tab to a Diagram element and the complete Enter → ArrowRight → Escape → Enter → Delete → Undo editing sequence.
 
 ## Verification on the reviewed branch
 
@@ -35,14 +35,14 @@ Local NU1900 was suppressed only because the NuGet vulnerability metadata endpoi
 
 ## Residual acceptance limits — keep Issue #488 in Review
 
-1. **Keyboard graph interaction:** nodes do not have a complete roving-focus, keyboard discovery/selection/traversal/editing model. The actual Windows Delete key was tested only after pointer-selecting a Rectangle. Arrow-based discovery or movement is not claimed.
+1. **Keyboard graph interaction:** sequential Tab focus, Enter selection, Escape clear, arrow-key nudging via the normal command-history path, and Delete/Undo are now implemented and verified in live Chrome/CDP. The surface does not provide roving focus, directional traversal between graph nodes, connector-specific keyboard editing or a complete non-visual graph model. Spoken announcements are not claimed.
 2. **Spoken assistive technology:** Narrator was installed/launched, but no Speech Viewer/audio capture path was available. Spoken output was not verified.
 3. **Physical touch / full gesture matrix:** touch checks use Chromium touch emulation, not a physical device. PointerCancel, PointerLeave, TouchCancel and TouchEnd were exercised, but every pan/drag-selected-node/pointer combination is not exhaustive.
 4. **Visual acceptance:** no screenshot pixel-diff or external designer sign-off is claimed. The Penpot boards remain visibly labelled `ENGINEERING PROPOSAL`; the delegated review is recorded as AI-performed.
 5. **Penpot annotation freshness:** the Interaction board still contains an old note saying `AllowDrag` activation is commented out, and the Responsive/accessibility board still says the built-in host role/name is absent. Those annotations are stale against the reviewed source (`AllowDrag` is fixed; the wrapper has `role="group"`, with consumer naming via `AdditionalAttributes`). The board images exported after an attempted text update still showed the old copy, so no successful design-file update is claimed here. The design decision and current source truth are captured in the API contract and this review record.
 6. **Static-resource diagnostics:** prior local DrawingCanvas smoke sessions recorded generic 404 responses without exposing resource URLs. No associated JavaScript page exception was reported; the resources remain unattributed rather than declared fixed.
 
-The source/build/hosted-CI path has no blocking failure. The remaining items are genuine feature/evidence limits and are not silently waived. Keep Project #5 at **Review** and do not mark the issue Done while the explicit keyboard/accessibility/demo acceptance remains incomplete. The PR remains open; no merge to `Dev`, `main` or stable 2.x, NuGet publication or deployment was performed.
+The source/build/hosted-CI path has no blocking failure on the previously reviewed SHA; the new keyboard follow-up is still local and requires its own final build/test/evidence and exact-head hosted CI run. The remaining items are genuine feature/evidence limits and are not silently waived. Keep Project #5 at **Review**; do not mark the issue Done while spoken AT, physical-device touch/gesture breadth, design evidence and diagnostic items remain open. The PR remains open; no merge to `Dev`, `main` or stable 2.x, NuGet publication or deployment was performed.
 
 ## Compatibility harness correction (2026-12-14)
 
@@ -65,3 +65,11 @@ The remaining acceptance limits remain keyboard-only graph navigation/editing, s
 ## Post-rebase real-browser matrix (2026-12-14)
 
 After rebasing onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, re-ran all four compatibility cells on implementation source HEAD `13652b0da274b4c388fd362f2a509224c9ab6176`: Chrome / Server **101/101**, Edge / Server **101/101**, Chrome / WASM **101/101**, Edge / WASM **101/101**. This confirms the native CDP `Input.insertText` fix across both renderers and browsers on the updated base; the Blazor-bound TextField model was observed in every cell. **404/404 assertions, zero errors.** JSON and PNG artifacts plus SHA-256 manifest are retained under `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`. These checks include responsive/theme/RTL, 200%/400% site zoom, AX tree and cleanup, but do not replace physical-device touch, spoken AT or human visual parity review.
+
+
+## Per-element keyboard follow-up review (2026-12-14, local uncommitted state)
+
+- Added focusable named SVG groups for each rendered element, `aria-keyshortcuts`, canvas-level keyboard instructions, and a visible element focus ring with forced-colors `Highlight`. The demo's existing `ToolOperationCompleted` callback is now wired to the Diagram instance so completed draw tools return to Pointer. Disposal clears the focused-element reference.
+- Live Chrome/CDP on the rebuilt VHD-PC4 Debug demo proved sequential Tab from Pointer → Drawing surface → Rectangle node. Enter selected; ArrowRight moved the node by one unit through `DragElementsCommand`; Escape cleared selection; Enter plus Delete removed the node; Undo restored it. A separate fresh-draw verification confirmed the completion callback resets the active tool and enables Undo. Focused source/renderer regression coverage was extended.
+- Scope is intentionally bounded: Tab provides sequential discovery, not roving focus or geometric/directional graph traversal. Connector-specific keyboard editing and spoken assistive-technology output remain unverified. Physical-device touch, exhaustive gesture combinations, stale Penpot annotations/pixel-diff and independent human designer sign-off remain open.
+- This note records local behavior only. Current branch head is still the previously pushed SHA until this follow-up is committed; the 53-success/3-skip CI snapshot cited elsewhere is not evidence for the uncommitted changes.

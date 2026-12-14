@@ -58,7 +58,7 @@ The direct parameter contracts of Circle, Line and Rect remain unchanged. After 
 
 ### Anatomy
 
-The canvas is a bounded host containing a focusable SVG surface. The SVG contains consumer-owned defs and child content, followed by the transformed group for shape models. AllowOptions may add an absolutely positioned selection-options layer outside the SVG.
+The canvas is a bounded host containing a named, focusable SVG `role=group` surface with a concise keyboard description. The SVG contains consumer-owned defs and child content, followed by the transformed group for shape models. Each rendered shape/node/connector group is separately named and keyboard focusable in native sequential Tab order (SVG surface first, then rendered elements); this is not a roving-focus model. AllowOptions may add an absolutely positioned selection-options layer outside the SVG.
 
 ### Selection and feedback
 
@@ -82,13 +82,13 @@ The canvas is a bounded host containing a focusable SVG surface. The SVG contain
 
 ## 4. Accessibility contract and boundaries
 
-The host exposes role=group and consumer-provided accessible naming through AdditionalAttributes; the SVG root is focusable. The package exposes keyboard event dispatch to tools, but does not implement a full keyboard-only node graph editing model, roving focus for nodes, semantic graph navigation or spoken announcements.
+The host exposes role=group and consumer-provided accessible naming through AdditionalAttributes. The SVG surface is a named group with an aria-description of the active keyboard instructions; each rendered element is a separately focusable role=group with an accessible label (element identity, bounds and selected state) and capability-based aria-keyshortcuts. With selection enabled and no consumer drawing tool active, Enter selects/toggles the focused element, Escape clears selection, arrow keys nudge selected movable elements (Shift uses a 10× step, based on SnapSize or 1), and Delete removes selected elements when AllowDelete is enabled. Movement uses the existing DragElementsCommand history path. Native sequential Tab order is used; there is no roving-focus model or directional graph traversal between nodes.
 
 Consumers are responsible for:
 - accessible names for their tool buttons and property controls;
 - logical focus order and visible focus on toolbar controls;
 - meaningful descriptions of the graph and an alternate non-visual workflow where required;
-- keyboard-accessible alternatives to pointer-only node drawing/editing when needed by their application.
+- an alternate non-visual workflow and keyboard alternatives for operations not covered by the bounded sequential selection/nudge/delete model (for example node creation and connector-specific editing).
 
 Source and renderer evidence do not certify browser accessibility, native OS contrast, screen-reader output or WCAG conformance.
 
@@ -125,12 +125,12 @@ The Components.Internals namespace contains implementation helpers and is not a 
 
 ## 7. Verification status
 
-- Focused renderer/source regression suite: 12/12 passed, including the drawing-tool unregister rollback and marquee leave-cancellation case.
+- Focused renderer/source regression suite: 13/13 passed, including keyboard focus targets/instructions, key bindings, focus lifecycle cleanup, and demo tool-completion wiring.
 - Bluent.UI.Diagrams Release build: 0 warnings / 0 errors.
 - Bluent.UI.Demo.Pages Release build: 0 warnings / 0 errors.
 - NuGet vulnerability feed could not be contacted from the local host (NU1900); this is an environment warning and does not indicate a code/build failure.
-- Limited local Chrome smoke on the Release-built demo: both component routes loaded; DrawingCanvases toolbar controls and the canvas group exposed accessible names; Rectangle/Circle were selected via semantic browser actions; both routes showed no horizontal overflow at 390×844. This is not a full Chrome/Edge matrix or a pointer/touch drawing-gesture test.
-- Keyboard-only graph editing, 320px layout, RTL runtime, native OS forced colors, spoken assistive technology, and pixel-diff review remain unverified.
+- Local Chrome smoke on the Debug demo after the keyboard follow-up: a Rectangle was drawn with the real desktop pointer; the Diagram demo returned to Pointer and enabled Undo. Native CDP keyboard input verified Tab from Pointer → SVG surface → Rectangle group → Enter selection → ArrowRight one-unit nudge → Escape clear → Enter → Delete (the focused group was disposed and focus left it) → Undo restore. The full Release test project passed 756/756; the full Release solution and Debug demo builds passed with 0 warnings / 0 errors; docs contract passed with 0 findings, Skill contract passed (7 files / 0 errors), and 457 Markdown files were link-checked. The earlier Chrome/Edge × Server/WASM compatibility matrix remains 404/404 on its recorded pre-keyboard source SHA. This is not directional graph traversal, spoken screen-reader verification, a full browser matrix for the keyboard changes, physical touch testing or WCAG certification.
+- Directional graph traversal, connector-specific keyboard editing, spoken assistive technology, physical touch, and pixel-diff review remain unverified. Earlier responsive/RTL and native Windows High Contrast evidence remains recorded separately; this follow-up does not claim WCAG certification.
 
 ## 8. Compatibility and release isolation
 

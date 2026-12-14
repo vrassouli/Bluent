@@ -9,6 +9,9 @@
          class="@GetComponentClass()"
          style="@Style">
         <svg cursor="@Cursor"
+             role="group"
+             aria-label="Drawing surface"
+             aria-description="@GetKeyboardInstructions()"
              tabindex="0"
              @onpointerdown="HandlePointerDown"
              @onpointerup="HandlePointerUp"

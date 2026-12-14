@@ -1,4 +1,19 @@
 .bui-drawing-canvas {
+
+    .bui-drawing-element {
+        outline: none;
+    }
+
+    .bui-drawing-element-focus-ring {
+        opacity: 0;
+        stroke: var(--colorStrokeFocus2, Highlight);
+        stroke-width: 2;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .bui-drawing-element:focus-visible .bui-drawing-element-focus-ring {
+        opacity: 1;
+    }
     touch-action: none;
     position: relative;
     min-inline-size: 0;
@@ -43,5 +58,9 @@
 @media (forced-colors: active) {
     .bui-drawing-canvas > svg:focus-visible {
         outline-color: Highlight;
+    }
+
+    .bui-drawing-canvas .bui-drawing-element:focus-visible .bui-drawing-element-focus-ring {
+        stroke: Highlight;
     }
 }

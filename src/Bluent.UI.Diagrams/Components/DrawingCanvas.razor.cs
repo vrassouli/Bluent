@@ -4,12 +4,16 @@
 //#define LOG_KEYBOARD_EVENT_DETAILS
 
 using Bluent.Core;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements.Basic;
+using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Extensions;
 using Bluent.UI.Diagrams.Tools;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.ComponentModel;
+using System.Globalization;
 
 namespace Bluent.UI.Diagrams.Components;
 
@@ -29,6 +33,7 @@ public partial class DrawingCanvas : IDisposable
     private ITool? _tool;
     private List<IDrawingShape> _elements = new();
     private List<ITool> _internalTools = new();
+    private IDrawingShape? _focusedElement;
 
     [Parameter] public CommandManager? CommandManager { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -265,6 +270,126 @@ public partial class DrawingCanvas : IDisposable
     internal bool IsSelected(IDrawingShape element)
     {
         return SelectedElements.Contains(element);
+    }
+
+    internal void FocusElement(IDrawingShape element)
+    {
+        _focusedElement = element;
+    }
+
+    internal void BlurElement(IDrawingShape element)
+    {
+        if (ReferenceEquals(_focusedElement, element))
+            _focusedElement = null;
+    }
+
+    internal string GetAccessibleElementLabel(IDrawingShape element)
+    {
+        var name = element switch
+        {
+            RectElement => "Rectangle",
+            CircleElement => "Circle",
+            LineElement => "Line",
+            DiamondElement => "Diamond",
+            IDiagramConnector => "Diagram connector",
+            DiagramNodeBase node when !string.IsNullOrWhiteSpace(node.Text) => $"{node.Text} node",
+            IDiagramNode => "Diagram node",
+            _ => element.GetType().Name.Replace("Element", string.Empty, StringComparison.Ordinal)
+        };
+        var boundary = element.Boundary;
+        static string Number(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+        var selected = element.IsSelected ? ", selected" : string.Empty;
+        return $"{name}, x {Number(boundary.X)}, y {Number(boundary.Y)}, width {Number(boundary.Width)}, height {Number(boundary.Height)}{selected}";
+    }
+
+    internal string GetElementKeyboardShortcuts()
+    {
+        if (Selection == SelectionMode.None)
+            return string.Empty;
+
+        var shortcuts = new List<string> { "Enter", "Escape" };
+        if (AllowDrag)
+            shortcuts.AddRange(new[] { "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight" });
+        if (AllowDelete)
+            shortcuts.Add("Delete");
+        return string.Join(' ', shortcuts);
+    }
+
+    internal string GetKeyboardInstructions()
+    {
+        if (Selection == SelectionMode.None)
+            return "Use Tab to move between drawing elements.";
+
+        var instructions = new List<string>
+        {
+            "Use Tab to move between drawing elements.",
+            "Press Enter to select the focused element.",
+            "Press Escape to clear the selection."
+        };
+        if (AllowDrag)
+            instructions.Add("Use the arrow keys to move selected movable elements; hold Shift to move by a larger step.");
+        if (AllowDelete)
+            instructions.Add("Press Delete to remove selected elements.");
+        return string.Join(' ', instructions);
+    }
+
+    private void HandleFocusedElementKeyDown(KeyboardEventArgs args)
+    {
+        if (_disposed || Tool is not null || _focusedElement is null || Selection == SelectionMode.None)
+            return;
+
+        switch (args.Key)
+        {
+            case "Enter":
+                if (IsSelected(_focusedElement))
+                {
+                    if (Selection == SelectionMode.Multiple)
+                        DeselectElement(_focusedElement);
+                }
+                else
+                {
+                    SelectElement(_focusedElement, Selection == SelectionMode.Multiple);
+                }
+                break;
+
+            case "Escape":
+                ClearSelection();
+                break;
+
+            case "ArrowUp":
+                MoveFocusedSelection(0, -GetKeyboardMoveStep(args));
+                break;
+
+            case "ArrowDown":
+                MoveFocusedSelection(0, GetKeyboardMoveStep(args));
+                break;
+
+            case "ArrowLeft":
+                MoveFocusedSelection(-GetKeyboardMoveStep(args), 0);
+                break;
+
+            case "ArrowRight":
+                MoveFocusedSelection(GetKeyboardMoveStep(args), 0);
+                break;
+        }
+    }
+
+    private double GetKeyboardMoveStep(KeyboardEventArgs args)
+    {
+        var step = SnapSize > 0 ? SnapSize : 1;
+        return args.ShiftKey ? step * 10 : step;
+    }
+
+    private void MoveFocusedSelection(double dx, double dy)
+    {
+        if (!AllowDrag || _focusedElement is null || !IsSelected(_focusedElement))
+            return;
+
+        var movable = SelectedElements.OfType<IDrawingElement>().ToList();
+        if (movable.Count == 0)
+            return;
+
+        ExecuteCommand(new DragElementsCommand(movable, new Distance2D(dx, dy)));
     }
 
     internal void Pan(double x, double y)
@@ -528,6 +653,7 @@ public partial class DrawingCanvas : IDisposable
     private void HandleKeyDown(KeyboardEventArgs args)
     {
         _shouldRender = false;
+        HandleFocusedElementKeyDown(args);
         KeyDown?.Invoke(this, args);
 
 #if DEBUG && LOG_KEYBOARD_EVENTS
