@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Bluent.UI.Diagrams.Components;
 using Bluent.UI.Extensions;
 using Bluent.UI.Diagrams.Elements;
@@ -114,7 +114,7 @@ public sealed class DiagramRenderSemanticsTests
             Assert.That(canvas, Does.Contain("tool.Register(this);"));
             Assert.That(canvas, Does.Contain("tool.Register(this);"+Environment.NewLine+"        _internalTools.Add(tool);"));
             Assert.That(canvas, Does.Contain("tool.Unregister();"));
-            Assert.That(canvas, Does.Contain("public void Dispose()"));
+            Assert.That(canvas, Does.Contain("void IDisposable.Dispose()"));
             Assert.That(pointer, Does.Contain("Canvas.PointerCancel += Canvas_OnPointerCancel;"));
             Assert.That(pointer, Does.Contain("protected virtual void OnPointerCancel(PointerEventArgs e)"));
             Assert.That(diagramPointer, Does.Contain("Canvas.PointerCancel += Canvas_OnPointerCancel;"));

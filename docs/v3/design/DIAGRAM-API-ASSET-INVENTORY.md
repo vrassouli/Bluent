@@ -1,4 +1,4 @@
-# Diagram / DrawingCanvas - public API and asset inventory (#488)
+﻿# Diagram / DrawingCanvas - public API and asset inventory (#488)
 
 > Source-audited inventory for the unreleased v3/issue-488-diagram task branch. The current 2.x package and its documentation remain authoritative for released users.
 

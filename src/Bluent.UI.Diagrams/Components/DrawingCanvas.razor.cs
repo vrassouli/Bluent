@@ -1,4 +1,4 @@
-//#define LOG_POINTER_EVENTS
+﻿//#define LOG_POINTER_EVENTS
 //#define LOG_POINTER_EVENT_DETAILS
 //#define LOG_KEYBOARD_EVENTS
 //#define LOG_KEYBOARD_EVENT_DETAILS
@@ -221,7 +221,7 @@ public partial class DrawingCanvas : IDisposable
         }
     }
 
-    public void Dispose()
+    void IDisposable.Dispose()
     {
         if (_disposed)
             return;
