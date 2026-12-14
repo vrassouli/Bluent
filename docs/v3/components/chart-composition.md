@@ -71,3 +71,13 @@ Gauge is a separate SVG visualization, not a Chart.js chart and not a child of C
 ## Verification
 
 Use the exact command results and limitations in the Issue #486 evidence record. The retained local Edge run is 29/29 on the WebAssembly showcase; it is not a production InteractiveServer matrix or native OS/assistive-technology acceptance. A successful build is necessary evidence, not by itself complete visual, responsive, native OS or accessibility acceptance.
+
+## Responsive canvas sizing
+
+Chart renders its canvas in a dedicated `bui-chart-container` with `position: relative`, a full available inline width, `max-width: 100%` and `min-width: 0`. The canvas receives `bui-chart-canvas` and a logical `max-inline-size: 100%` constraint from the Bluent stylesheet. This prevents a stale intrinsic pixel width written by Chart.js from widening a narrow consumer layout.
+
+The stylesheet preserves Chart.js' default aspect ratio by using `block-size: auto` while the canvas is constrained. Consumers who explicitly set `height` or `block-size` in the inherited Chart `Style` retain control: the component marks that canvas with `data-bui-chart-custom-height="true"`, excluding it from the default aspect-ratio rule. Keep caller IDs, classes, styles, ARIA and other unmatched attributes on the canvas itself.
+
+The theme observer ignores style mutations that change only Chart.js-owned layout properties (`width`, `height`, `display`, `box-sizing`) while continuing to observe meaningful style/theme/class changes. This avoids turning a responsive resize into a redundant theme update animation.
+
+The 2026-12-14 published Production browser run passes Edge/WebAssembly and Chrome/WebAssembly at 100/100 each, including 200%/400% CSS text scaling at a 320px viewport and assertions that the actual canvas bounds fit within their parent. The generic local Server fixture still fails its independent live TextField binding assertion. A separate Edge/Server diagnostic left that single assertion unresolved and continued; both chart-specific 200%/400% canvas-within-parent checks passed, but this is not a fully green Server compatibility matrix. See the evidence record for exact limits.

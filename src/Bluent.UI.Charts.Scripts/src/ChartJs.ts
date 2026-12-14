@@ -242,13 +242,22 @@ export class ChartJs {
 
     private observeThemeChanges(canvas: HTMLCanvasElement): void {
         if (typeof MutationObserver !== "undefined") {
-            this._themeObserver = new MutationObserver(() => this.refreshTheme());
+            this._themeObserver = new MutationObserver(records => {
+                if (records.some(record => this.affectsChartTheme(record))) {
+                    this.refreshTheme();
+                }
+            });
             let current: Element | null = canvas;
 
             // Theme classes and custom properties can be set on any ancestor.
+            // Chart.js also writes canvas width/height (and initial display /
+            // box-sizing) while it resizes. Those layout-only mutations must
+            // not trigger refreshTheme -> chart.update -> another animation,
+            // otherwise the responsive ResizeObserver can be starved.
             while (current) {
                 this._themeObserver.observe(current, {
                     attributes: true,
+                    attributeOldValue: true,
                     attributeFilter: ["class", "style", "data-theme", "data-bui-theme"]
                 });
                 current = current.parentElement;
@@ -264,6 +273,36 @@ export class ChartJs {
             media.addEventListener("change", this.refreshTheme);
             this._mediaQueries.push(media);
         }
+    }
+
+    private affectsChartTheme(record: MutationRecord): boolean {
+        if (record.attributeName !== "style" || !(record.target instanceof Element)) {
+            return true;
+        }
+
+        const previous = document.createElement("div");
+        previous.style.cssText = record.oldValue ?? "";
+        const current = document.createElement("div");
+        current.style.cssText = record.target.getAttribute("style") ?? "";
+        const layoutOnly = new Set(["width", "height", "display", "box-sizing"]);
+        const properties = new Set<string>();
+
+        for (let index = 0; index < previous.style.length; index++) {
+            properties.add(previous.style.item(index));
+        }
+        for (let index = 0; index < current.style.length; index++) {
+            properties.add(current.style.item(index));
+        }
+
+        for (const property of properties) {
+            if (layoutOnly.has(property)) continue;
+            if (previous.style.getPropertyValue(property) !== current.style.getPropertyValue(property)
+                || previous.style.getPropertyPriority(property) !== current.style.getPropertyPriority(property)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private readonly refreshTheme = (): void => {

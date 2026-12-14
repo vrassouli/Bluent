@@ -3,7 +3,7 @@
   "browser": "Microsoft Edge (headless CDP)",
   "route": "/components/charts",
   "base": "http://127.0.0.1:5089",
-  "capturedAt": "2026-12-14T05:49:17.685Z",
+  "capturedAt": "2026-12-14T08:53:35.956Z",
   "checks": [
     {
       "name": "Charts route and showcase title render",
@@ -31,7 +31,7 @@
           "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
           "tabIndex": 0,
           "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-          "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+          "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
         },
         "tableRows": [
           [
@@ -98,7 +98,7 @@
         "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+        "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
       }
     },
     {
@@ -113,7 +113,7 @@
         "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+        "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
       }
     },
     {
@@ -127,22 +127,22 @@
         "focusSnapshot": {
           "active": true,
           "ids": [
-            "f39ffb594-chart-keyboard-help",
-            "f39ffb594-chart-keyboard-status"
+            "f3b70d148-chart-keyboard-help",
+            "f3b70d148-chart-keyboard-status"
           ],
           "regions": [
             {
-              "id": "f39ffb594-chart-keyboard-help",
+              "id": "f3b70d148-chart-keyboard-help",
               "role": null,
               "text": "Use Left and Right to move between data points. Up and Down change the series. Home and End move to the first and last points. Escape clears the selection."
             },
             {
-              "id": "f39ffb594-chart-keyboard-status",
+              "id": "f3b70d148-chart-keyboard-status",
               "role": "status",
               "text": "Actual, Jan: 8.2."
             }
           ],
-          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual and forecast values in thousands of dollars.\" id=\"f39ffb594\" class=\" \" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status\"></canvas>"
+          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual and forecast values in thousands of dollars.\" id=\"f3b70d148\" class=\" \" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status\"></canvas>"
         },
         "focusAnnouncement": "Actual, Jan: 8.2."
       }
@@ -264,33 +264,33 @@
       "detail": [
         [
           "Jan",
-          "6.6",
-          "7.5"
+          "15.0",
+          "10.9"
         ],
         [
           "Feb",
-          "12.3",
-          "4.8"
+          "12.7",
+          "11.1"
         ],
         [
           "Mar",
-          "9.9",
-          "8.3"
+          "12.9",
+          "10.1"
         ],
         [
           "Apr",
-          "15.9",
-          "10.2"
+          "7.6",
+          "5.5"
         ],
         [
           "May",
-          "11.0",
-          "15.6"
+          "7.9",
+          "14.9"
         ],
         [
           "Jun",
-          "8.5",
-          "10.9"
+          "5.3",
+          "15.3"
         ]
       ]
     },

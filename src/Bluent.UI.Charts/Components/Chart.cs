@@ -60,12 +60,39 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
         builder.AddComponentParameter(++seq, nameof(CascadingValue<>.ChildContent), ChildContent);
         builder.CloseComponent();
 
+        // Chart.js measures the canvas parent for responsive sizing. Keep a
+        // dedicated, shrinkable positioning context between the canvas and
+        // arbitrary consumer layout so CSS text scaling cannot leave a stale
+        // intrinsic canvas width outside the available inline size.
+        builder.OpenElement(++seq, "div");
+        builder.AddAttribute(++seq, "class", "bui-chart-container");
+        builder.AddAttribute(++seq, "style", "position: relative; width: 100%; max-width: 100%; min-width: 0;");
+
         builder.OpenElement(++seq, "canvas");
         builder.AddMultipleAttributes(++seq, AdditionalAttributes);
         builder.AddAttribute(++seq, "id", Id);
-        builder.AddAttribute(++seq, "class", GetComponentClass());
+        builder.AddAttribute(++seq, "class", $"{GetComponentClass()} bui-chart-canvas");
+        if (HasExplicitCanvasHeight())
+        {
+            builder.AddAttribute(++seq, "data-bui-chart-custom-height", "true");
+        }
         builder.AddAttribute(++seq, "style", Style);
         builder.CloseElement();
+
+        builder.CloseElement();
+    }
+
+    private bool HasExplicitCanvasHeight()
+    {
+        return Style?.Split(';').Any(declaration =>
+        {
+            var separator = declaration.IndexOf(':');
+            if (separator <= 0) return false;
+
+            var property = declaration[..separator].Trim();
+            return property.Equals("height", StringComparison.OrdinalIgnoreCase)
+                || property.Equals("block-size", StringComparison.OrdinalIgnoreCase);
+        }) == true;
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

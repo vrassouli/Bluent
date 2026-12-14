@@ -64,3 +64,10 @@ Run the local Edge CDP probe against the exact built bundle and a Debug Demo hos
 ## Branch and status
 
 All code, docs, Skills, generated JS and tests remain on v3/issue-486-chart-composition or a task branch based on bluent-v3. Do not merge to Dev/main, publish stable NuGet packages or deploy. Project #5 advances to Review only after PR and evidence are ready, and to Done only after acceptance and merge into bluent-v3.
+
+## Responsive canvas sizing
+
+- `Chart` renders a dedicated shrinkable `bui-chart-container`; the canvas retains its consumer attributes and gains `bui-chart-canvas`.
+- Keep canvas `max-inline-size: 100%`. Preserve the default aspect ratio with `block-size: auto` when consumer `Style` does not specify `height` or `block-size`. An explicit consumer height is marked with `data-bui-chart-custom-height="true"` and remains authoritative.
+- Theme MutationObserver must ignore style changes limited to Chart.js layout properties (`width`, `height`, `display`, `box-sizing`), but continue to observe genuine style/class/theme changes. Chart.js itself owns its responsive ResizeObserver; avoid adding duplicate global resize listeners.
+- The compatibility browser probe checks actual canvas bounds against the parent at 200% and 400% root-font scaling, not just document scroll width.

@@ -309,10 +309,14 @@ try {
      "'a','[data-testid=popover-trigger]','[data-testid=tooltip-trigger]'];"+
      "const elements=sel.map(name=>{const e=document.querySelector(name),r=e?.getBoundingClientRect();"+
      "return {name,exists:!!e,x:r?.x,right:r?.right,width:r?.width};});"+
+     "const canvases=[...document.querySelectorAll('canvas')].map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement,pr=p?.getBoundingClientRect();return {x:r.x,right:r.right,width:r.width,parentWidth:pr?.width};});"+
      "return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,"+
-     "rootFontSize:getComputedStyle(document.documentElement).fontSize,elements};})()");
+     "rootFontSize:getComputedStyle(document.documentElement).fontSize,elements,canvases};})()");
+   const chartFits=result.canvases.length>0&&result.canvases.every(canvas=>
+     canvas.width>0&&canvas.parentWidth>0&&canvas.width<=canvas.parentWidth+1&&
+     canvas.x>=-1&&canvas.right<=321);
    const reflow=result.viewport===320&&result.scrollWidth<=321&&
-     result.elements.every(e=>e.exists&&e.width>0&&e.x>=-1&&e.right<=321);
+     result.elements.every(e=>e.exists&&e.width>0&&e.x>=-1&&e.right<=321)&&chartFits;
    assert("CSS 200/400 percent text scaling no horizontal clipping "+percent,reflow,result);
   }
  }finally{

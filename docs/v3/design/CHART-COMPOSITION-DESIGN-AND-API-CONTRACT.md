@@ -59,3 +59,11 @@ The current API has no stable dataset key. JavaScript therefore preserves a labe
 ## Evidence and decisions
 
 The exact build/test/browser evidence and remaining limitations are tracked in the Issue #486 evidence record. Engineering review is an AI-performed review and must not be described as a human designer sign-off.
+
+## Responsive host and canvas sizing decision (2026-12-14)
+
+The Chart host provides a shrinkable positioning context (`position: relative`, full available inline size, `max-width: 100%`, `min-width: 0`). The canvas itself is constrained with `max-inline-size: 100%`; the component retains caller canvas attributes and marks an explicit inherited `Style` height/block-size so that it remains authoritative. Otherwise the default chart aspect ratio is preserved when a stale Chart.js intrinsic width is larger than its responsive host.
+
+Chart.js inline layout mutations are excluded from theme refresh when the changed declarations are limited to width, height, display and box-sizing. Theme classes, data-theme/data-bui-theme and meaningful style changes continue to refresh theme-derived colours and typography. This separates responsive layout from visual-theme mutation without adding a public component API or global token.
+
+Published Edge/WASM and Chrome/WASM CSS text-scaling probes now check actual canvas bounds against the responsive parent and pass at 200% and 400%. The generic local InteractiveServer fixture has an independent live TextField binding failure. A separate Edge/Server diagnostic isolated that assertion and confirmed the two Chart canvas geometry checks at 200%/400%; it is not a full Server pass. Hosted exact-head CI remains required before Review.

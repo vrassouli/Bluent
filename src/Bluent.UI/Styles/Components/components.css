@@ -2133,6 +2133,20 @@
     color: GrayText;
   }
 }
+.bui-chart-container {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.bui-chart-container > .bui-chart-canvas {
+  max-inline-size: 100%;
+}
+.bui-chart-container > .bui-chart-canvas:not([data-bui-chart-custom-height=true]) {
+  block-size: auto !important;
+}
+
 .bui-checkbox {
   --bui-checkbox-indicator-size: 16px;
   align-items: flex-start;
