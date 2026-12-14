@@ -51,3 +51,17 @@ The initial follow-up hosted run on `ebe28c260d622311a9408472bd6b30b4bf7c1691` r
 The generic probe now focuses/selects the field and uses CDP `Input.insertText`, then observes the DOM input and Blazor-bound model independently. Local full real-browser compatibility probes on the VHD-PC4 host after this harness correction passed **101/101** for Chrome / Server, Edge / Server, Chrome / WASM, and Edge / WASM (404 total assertions; zero recorded errors). `node --check`, docs contract, Skills contract, Markdown links (448 files), and `git diff --check` also pass.
 
 The original Edge / Server hosted failure is retained as a harness defect on `ebe28c2`; the updated probe needs a fresh hosted run on the next commit before the hosted gate can be called green. WebKit on `ebe28c2` passed after rerun (job 151841286520); its first attempt was cancelled before starting any steps due macOS runner queue starvation.
+
+
+## Rebased integration checkpoint (2026-12-14)
+
+The branch was rebased onto `bluent-v3` base `631803aaa669af50a8a12dba6029aff38fc36cbd`, which includes Chart composition #486 and HierarchyTreeBrowser #491. Both are retained. The migration ledger has been reconciled as Chart M73, AudioCapture/AppBusyIndicator M74 (the existing base numbering), HierarchyTreeBrowser M75 and Diagram/DrawingCanvas M76.
+
+Local verification on the rebased tree: focused Diagram tests **12/12**; full test suite **755/755**, zero failures/skips; full Solution Release build **0 warnings / 0 errors**; docs contract **0 findings**; Skills contract **7 reviewed files / 0 errors**; Markdown links **456 files**; Node compatibility-probe syntax and `git diff --check` passed. The full compatibility probe matrix (Chrome/Edge × Server/WASM) was previously run locally after replacing synthetic `InputEvent` dispatch with native CDP `Input.insertText`: **101/101 per cell**, 404 total assertions. Hosted CI must be re-triggered for the final rebased commit; earlier green/failure results remain tied to their specific historical SHAs.
+
+The remaining acceptance limits remain keyboard-only graph navigation/editing, spoken AT, physical-device touch/exhaustive gesture combinations, Penpot annotation freshness and visual sign-off, and attribution of generic static 404s. Project #5 remains Review.
+
+
+## Post-rebase real-browser matrix (2026-12-14)
+
+After rebasing onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, re-ran all four compatibility cells on implementation source HEAD `13652b0da274b4c388fd362f2a509224c9ab6176`: Chrome / Server **101/101**, Edge / Server **101/101**, Chrome / WASM **101/101**, Edge / WASM **101/101**. This confirms the native CDP `Input.insertText` fix across both renderers and browsers on the updated base; the Blazor-bound TextField model was observed in every cell. **404/404 assertions, zero errors.** JSON and PNG artifacts plus SHA-256 manifest are retained under `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`. These checks include responsive/theme/RTL, 200%/400% site zoom, AX tree and cleanup, but do not replace physical-device touch, spoken AT or human visual parity review.

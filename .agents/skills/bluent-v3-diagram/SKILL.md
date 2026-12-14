@@ -91,4 +91,15 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 ## Compatibility workflow note (2026-12-14)
 
 - The generic real compatibility probe must use CDP `Input.insertText` for native TextField input, then assert both DOM value and the Blazor-bound model. Do not set `HTMLInputElement.value` and dispatch a synthetic `InputEvent` as a substitute: this failed on Edge / Server in the generic harness while the dedicated TextField / Edge / InteractiveServer test passed.
-- After correcting the harness, local Chrome/Edge × Server/WASM compatibility probes each pass 101/101. Fresh hosted exact-head verification is still required for the pushed fix.
+- After correcting the harness and rebasing onto `bluent-v3` `631803aa`, the local Chrome/Edge × Server/WASM compatibility matrix was rerun on source HEAD `13652b0d`: **101/101 per cell, 404/404 overall**, zero errors. JSON/PNG and SHA-256 manifest are retained in `docs/v3/quality/evidence/issue-488/compatibility-rebased/`. Fresh hosted exact-head verification is still required after pushing the rebased branch.
+
+
+## Latest base synchronization (2026-12-14)
+
+- Task branch rebased onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, retaining Chart composition #486 and HierarchyTreeBrowser #491. Diagram is M76 in the migration ledger; HierarchyTreeBrowser owns M75.
+- Local post-rebase verification: Diagram tests 12/12; full test suite 755/755; full Solution Release build 0 warnings/errors; docs contract 0 findings; Skills contract 7/7; local links 456 files. Fresh hosted CI on the rebased SHA is still required.
+- Compatibility probe fix remains: native CDP `Input.insertText` rather than a synthetic DOM `InputEvent`; the four local browser/renderer cells passed 101/101 before the base rebase.
+- Keep Project #5 at Review until explicit graph keyboard discovery/editing, spoken AT, physical touch/gesture breadth, design evidence and remaining diagnostic items are resolved.
+
+
+- Post-rebase compatibility proof: all four Chrome/Edge × Server/WASM cells ran after base `631803aa` and passed 101/101 each. See the retained manifest at `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`.
