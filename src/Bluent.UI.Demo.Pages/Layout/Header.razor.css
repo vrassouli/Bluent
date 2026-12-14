@@ -1,0 +1,33 @@
+.demo-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex-wrap: wrap;
+}
+
+.demo-header__identity {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-inline-size: 0;
+}
+
+.demo-header__controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 440px) {
+    .demo-header__controls {
+        flex: 1 0 100%;
+        margin-inline-start: 0;
+    }
+}
