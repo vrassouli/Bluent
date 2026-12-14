@@ -59,7 +59,7 @@ python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 ~~~
 
-Run `node scripts/quality/probe_v3_chart_composition.mjs http://127.0.0.1:5089` against the exact built bundle and a refreshed Debug Demo host before Review. It checks keyboard Tab entry/exit, Arrow/Home/End/Escape navigation and live announcements (including the Target series), the 4-column sortable companion data table, live trend-summary recalculation, the Gauge SVG separately from Chart.js, LTR/RTL and dark/light themes, interaction controls, 320px reflow, browser-emulated Forced Colors and Reduced Motion. The 2026-12-14 refreshed local run is 34/34. Keep this local WebAssembly run distinct from a production InteractiveServer matrix and native OS tests. Never claim spoken AT, native Contrast Themes, pixel-diff certification or designer sign-off unless actually performed.
+Run `node scripts/quality/probe_v3_chart_composition.mjs http://127.0.0.1:5089` against the exact built bundle and a refreshed Debug Demo host before Review. It checks keyboard Tab entry/exit, Arrow/Home/End/Escape navigation and live announcements (including the Target series), the 4-column sortable companion data table, live trend-summary recalculation, the Gauge SVG separately from Chart.js, LTR/RTL and dark/light themes, interaction controls, 320px reflow, browser-emulated Forced Colors and Reduced Motion. The 2026-12-14 refreshed local run is 43/43, including Dynamic PropertyEditor builder interactions. Keep this local WebAssembly run distinct from a production InteractiveServer matrix and native OS tests. Never claim spoken AT, native Contrast Themes, pixel-diff certification or designer sign-off unless actually performed.
 
 ## Branch and status
 
@@ -71,8 +71,9 @@ All code, docs, Skills, generated JS and tests remain on v3/issue-486-chart-comp
 - The Revenue mixed-chart demo composes exactly three ordered series: Actual, Forecast and Target. Each series-order branch must include one Target Dataset, never zero or two.
 - The separate HTML alternative has Month, Actual, Forecast and Target columns. Each heading is a native sort button and the owning header exposes `aria-sort`; values sort ascending/descending without changing Chart.js data order.
 - A concise polite live summary is calculated from the same Actual/Forecast data and recalculated when Update data replaces all three series.
-- The local Edge CDP chart-gallery probe checks the 4-column table, both sort directions, summary updates and Target keyboard navigation. Current demo/probe result: **34/34**.
+- The local Edge CDP chart-gallery probe checks the 4-column table, both sort directions, summary updates and Target keyboard navigation. Current demo/probe result: **43/43**.
 - This is demo composition. Do not add a public Chart parameter/API for table sorting or trend-summary behavior.
+- `DynamicChartBuilder.razor` is a demo-only `PropertyEditor` composition. The chart preview and semantic table derive from one editable settings model; chart-level properties, series, and category/value points update immediately. Series collection Add/Remove/Reorder remains within the existing PropertyEditor/CommandManager behavior, with shared Undo/Redo and Reset controls. The local Edge probe verifies title edits, data-point edits, chart-type selection, Add and Undo/Redo. Do not promote this sample model into a public Chart editing API.
 
 ## Responsive canvas sizing
 

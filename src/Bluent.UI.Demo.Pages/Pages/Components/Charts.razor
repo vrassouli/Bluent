@@ -4,7 +4,7 @@
 @using Bluent.UI.Charts.Components
 
 <div class="p-5 py-md-10 px-md-12 anim-slide-in-end anim-fade-in">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <ShowcaseHeader Title="Charts"
                         Purpose="Compose operational trends, comparisons, distributions and mixed business metrics with live-updating Chart.js configuration."
                         Package="Bluent.UI.Charts"
@@ -12,6 +12,8 @@
                         ApiSummary="Chart, Dataset<TKey,TValue>, ChartType, Legend, Title, Subtitle, Tooltip, XScale, YScale, Colors, fill and smoothing."
                         SourcePath="Charts.razor"
                         Notes="Charts render on an HTML canvas. Give every chart an accessible name and provide an equivalent data table or summary for its values." />
+
+<DynamicChartBuilder />
 
         <h3>Live composition</h3>
         <section class="p-7 rounded-5 shadow-3">

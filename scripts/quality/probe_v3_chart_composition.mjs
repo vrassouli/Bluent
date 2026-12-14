@@ -121,8 +121,55 @@ try {
     check("chart gallery renders multiple non-zero canvas surfaces", initial.canvasCount >= 13 && initial.firstCanvas?.width > 0 && initial.firstCanvas?.height > 0 && initial.firstCanvas?.clientWidth > 0 && initial.firstCanvas?.clientHeight > 0, initial);
     check("primary canvas exposes a consumer-provided accessible name", initial.firstCanvas?.role === "img" && !!initial.firstCanvas?.label, initial.firstCanvas);
     check("chart canvas is keyboard focusable and documents its shortcuts", initial.firstCanvas?.tabIndex === 0 && initial.firstCanvas?.shortcuts?.includes("ArrowRight") && !!initial.firstCanvas?.describedBy, initial.firstCanvas);
+    const dynamicInitial = await evaluate("(() => { const root=document.getElementById('dynamic-chart-property-editor'); const canvas=[...document.querySelectorAll('canvas')].find(x=>x.getAttribute('aria-label')?.includes('Dynamic chart preview')); const table=document.querySelector('table[aria-label=\"Dynamic chart data\"]'); const inputs=[...(root?.querySelectorAll('input')||[])]; const header=[...(root?.querySelectorAll('.property-editor-collection-header')||[])].find(x=>x.innerText.includes('Data series')); return {root:!!root,canvas:canvas?{label:canvas.getAttribute('aria-label'),width:canvas.width,height:canvas.height}:null,table:table?{rows:table.querySelectorAll('tbody tr').length,headers:[...table.querySelectorAll('thead th')].map(x=>x.textContent.trim())}:null,titleInput:!!root?.querySelector('#dynamic-chart-property-editor-Title'),firstValueInput:inputs.find(x=>x.id.endsWith('-Value'))?.id??null,chartTypeSelect:root?.querySelector('select[id$=\"-ChartType\"]')?{id:root.querySelector('select[id$=\"-ChartType\"]').id,value:root.querySelector('select[id$=\"-ChartType\"]').value,options:[...root.querySelector('select[id$=\"-ChartType\"]').options].map(x=>x.value)}:null,seriesCollection:header?{text:header.innerText.trim(),addButton:header.querySelector('button')?.outerHTML??null,after:header.nextElementSibling?.className??null}:null}; })()");
 
-    const keyboardCanvas = "document.querySelectorAll('canvas')[0]";
+    check("PropertyEditor dynamic sample renders its initial chart and semantic data table",
+        dynamicInitial.root &&
+        dynamicInitial.canvas?.width > 0 &&
+        dynamicInitial.table?.rows === 6 &&
+        JSON.stringify(dynamicInitial.table?.headers) === JSON.stringify(["Category", "Actual", "Forecast", "Target"]),
+        dynamicInitial);
+    check("PropertyEditor exposes editable chart title, series value and series collection",
+        dynamicInitial.titleInput && !!dynamicInitial.firstValueInput && !!dynamicInitial.seriesCollection?.addButton,
+        dynamicInitial);
+
+    const changePropertyInput = async (selector, value) => await evaluate("(() => { const input=document.querySelector(" + JSON.stringify(selector) + "); if(!input) return false; const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set; if(!setter) return false; setter.call(input," + JSON.stringify(value) + "); input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); return true; })()");
+    const changedTitle = await changePropertyInput("#dynamic-chart-property-editor-Title", "Quarterly growth");
+    await poll(() => evaluate("document.querySelector('canvas[aria-label*=\"Quarterly growth\"]')?.getAttribute('aria-label') === 'Quarterly growth. Dynamic chart preview.'"), 10000, "Dynamic chart title did not update after PropertyEditor edit.");
+    const titleAfterEdit = await evaluate("document.querySelector('canvas[aria-label*=\"Quarterly growth\"]')?.getAttribute('aria-label') ?? null");
+    check("PropertyEditor title edits immediately update the Chart preview name", changedTitle && titleAfterEdit === "Quarterly growth. Dynamic chart preview.", titleAfterEdit);
+
+    const changedValue = await changePropertyInput("#" + dynamicInitial.firstValueInput, "8.6");
+    await poll(() => evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] tbody tr:first-child td:nth-child(2)')?.textContent?.trim() === '8.6'"), 10000, "Dynamic chart data table did not update after editing a series point.");
+    const valueAfterEdit = await evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] tbody tr:first-child td:nth-child(2)')?.textContent?.trim() ?? null");
+    check("PropertyEditor data-point edits update the chart's companion table", changedValue && valueAfterEdit === "8.6", valueAfterEdit);
+
+    const collectionSnapshot = await evaluate("(() => { const root=document.getElementById('dynamic-chart-property-editor'); const header=[...root.querySelectorAll('.property-editor-collection-header')].find(x=>x.innerText.includes('Data series')); return {items:root.querySelectorAll('.property-editor-collection-item').length,addButton:header?.querySelector('button')?.outerHTML??null,addText:header?.innerText.trim()??null}; })()");
+    check("PropertyEditor renders editable series collection actions", !!collectionSnapshot.addButton, collectionSnapshot);
+    const chartTypeSelect = await evaluate("document.querySelector('#dynamic-chart-property-editor select[id$=\"-ChartType\"]')?.id ?? null");
+    const changedChartType = chartTypeSelect ? await evaluate("(() => { const s=document.querySelector('#dynamic-chart-property-editor select[id$=\"-ChartType\"]'); if(!s) return false; s.value='Line'; s.dispatchEvent(new Event('input',{bubbles:true})); s.dispatchEvent(new Event('change',{bubbles:true})); return s.value === 'Line'; })()") : false;
+    await poll(() => evaluate("document.querySelector('#dynamic-chart-property-editor select[id$=\"-ChartType\"]')?.value === 'Line'"), 10000, "PropertyEditor chart-type selection did not update.");
+    check("PropertyEditor chart-type selection changes the selected dataset configuration", changedChartType, chartTypeSelect);
+
+    const openedSeriesMenu = await evaluate("(() => { const root=document.getElementById('dynamic-chart-property-editor'); const header=[...root.querySelectorAll('.property-editor-collection-header')].find(x=>x.innerText.includes('Data series')); const add=header?.querySelector('button'); if(!add) return false; add.click(); return true; })()");
+    await poll(() => evaluate("document.querySelectorAll('[role=\"menuitem\"]').length > 0"), 10000, "PropertyEditor Add menu did not open.");
+    const addMenuItems = await evaluate("([...document.querySelectorAll('[role=\"menuitem\"]')]).map(x=>({text:x.innerText.trim(),visible:!!x.getClientRects().length,display:getComputedStyle(x).display,id:x.id,cls:x.className,disabled:x.getAttribute('aria-disabled'),html:x.outerHTML.slice(0,250)}))");
+    const addedSeries = await evaluate("(() =\u003E { const item=[...document.querySelectorAll(\u0027[role=\\\u0022menuitem\\\u0022]\u0027)].find(x=\u003Ex.getClientRects().length > 0 \u0026\u0026 x.innerText.trim() === \u0027Chart builder series\u0027); if(!item) return false; item.click(); return true; })()");
+    await poll(() => evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length === 5"), 10000, "Adding a series did not add a table column.");
+    const columnsAfterAdd = await evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length ?? 0");
+    check("PropertyEditor Add creates a new chart series and companion table column", openedSeriesMenu && addedSeries && columnsAfterAdd === 5, {addMenuItems,columnsAfterAdd});
+
+    const undoClicked = await evaluate("(() => { const button=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Undo'); if(!button || button.disabled) return false; button.click(); return true; })()");
+    await poll(() => evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length === 4"), 10000, "Undo did not remove the added chart series.");
+    const columnsAfterUndo = await evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length ?? 0");
+    check("PropertyEditor collection Add participates in the shared Undo history", undoClicked && columnsAfterUndo === 4, columnsAfterUndo);
+
+    const redoClicked = await evaluate("(() => { const button=[...document.querySelectorAll('button')].find(x=>x.innerText.trim()==='Redo'); if(!button || button.disabled) return false; button.click(); return true; })()");
+    await poll(() => evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length === 5"), 10000, "Redo did not restore the added chart series.");
+    const columnsAfterRedo = await evaluate("document.querySelector('table[aria-label=\"Dynamic chart data\"] thead tr')?.children.length ?? 0");
+    check("PropertyEditor collection Add participates in the shared Redo history", redoClicked && columnsAfterRedo === 5, columnsAfterRedo);
+
+const keyboardCanvas = "document.querySelectorAll('canvas')[0]";
     const liveStatus = "(() => { const c=" + keyboardCanvas + "; const id=c?.getAttribute('aria-describedby')?.split(' ').find(id=>document.getElementById(id)?.getAttribute('role')==='status'); return id?document.getElementById(id).textContent:''; })";
     const focusAnchor = await evaluate("(() => { const c=" + keyboardCanvas + "; const b=document.createElement('button'); b.type='button'; b.textContent='Chart focus test anchor'; b.setAttribute('aria-label','Chart focus test anchor'); c.insertAdjacentElement('beforebegin',b); b.focus(); return {anchorActive:document.activeElement===b,canvasTabIndex:c.tabIndex}; })()");
     const sendKey = async (key, code, virtualKey) => {

@@ -1,0 +1,382 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel
+@using Bluent.Core
+@using Bluent.UI.Charts.ChartJs
+@using Bluent.UI.Charts.Components
+
+<div class="mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div>
+            <h3 class="mb-1">Dynamic Chart Builder</h3>
+            <p class="text-secondary mb-0">Edit the chart, series and data points with PropertyEditor. The preview and its accessible data table update from the same model.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <Button Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_commands.CanUndo)" />
+            <Button Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_commands.CanRedo)" />
+            <Button Text="Reset sample" OnClick="ResetSample" />
+        </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-12 col-xl-5">
+            <section class="p-4 rounded-4 shadow-2 h-100">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <div>
+                        <h4 class="h6 mb-1">Chart properties</h4>
+                        <p class="small text-secondary mb-0">Changes apply immediately.</p>
+                    </div>
+                    <span class="small text-secondary" role="status">@_changeCount edits</span>
+                </div>
+                <PropertyEditor id="dynamic-chart-property-editor"
+                                Object="@_settings"
+                                Categorize="true"
+                                LabelWidth="132"
+                                CommandManager="@_commands"
+                                PropertyUpdated="HandlePropertyUpdated" />
+            </section>
+        </div>
+
+        <div class="col-12 col-xl-7">
+            <section class="p-4 rounded-4 shadow-2 mb-4">
+                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                    <div>
+                        <h4 class="h6 mb-1">Live preview</h4>
+                        <p class="small text-secondary mb-0">Chart.js configuration is composed from the edited model.</p>
+                    </div>
+                    <span class="small text-secondary" role="status">@BuilderSummary</span>
+                </div>
+
+                <Chart role="img" aria-label="@BuilderChartAccessibleName">
+                    <Title Text="@_settings.Title" Display="@(!string.IsNullOrWhiteSpace(_settings.Title))" />
+                    <Subtitle Text="@_settings.Subtitle" Display="@(!string.IsNullOrWhiteSpace(_settings.Subtitle))" />
+                    <Legend Position="@_settings.LegendPosition" Display="@_settings.ShowLegend" />
+                    <Tooltip Enabled="@_settings.ShowTooltip" />
+                    <XScale Text="@_settings.XAxisTitle" Display="@_settings.ShowXAxis" />
+                    <YScale Text="@_settings.YAxisTitle" Display="@_settings.ShowYAxis" />
+
+                    @foreach (var entry in PreviewSeries)
+                    {
+                        <Dataset @key="entry.Series.Id"
+                                 Data="@GetAlignedData(entry.Series)"
+                                 ChartType="@ToChartType(entry.Series.ChartType)"
+                                 Label="@entry.Label"
+                                 BorderColor="@entry.Series.BorderColor"
+                                 BackgroundColor="@entry.Series.BackgroundColor"
+                                 BorderWidth="@entry.Series.BorderWidth"
+                                 BorderRadius="@entry.Series.BorderRadius"
+                                 Smooth="@entry.Series.Smooth" />
+                    }
+                </Chart>
+
+                <div class="small text-secondary mt-2" aria-live="polite" aria-atomic="true">
+                    @BuilderSummary. Use the table below as the text alternative to the canvas.
+                </div>
+            </section>
+
+            <section class="p-4 rounded-4 shadow-2">
+                <h4 class="h6 mb-1">Accessible data alternative</h4>
+                <p class="small text-secondary mb-3">The same categories and series values are exposed in a semantic table. Missing values are shown as an em dash.</p>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle mb-0" aria-label="Dynamic chart data">
+                        <caption class="visually-hidden">Data values for the dynamic chart preview.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                @foreach (var entry in PreviewSeries)
+                                {
+                                    <th scope="col">@entry.Label</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Categories.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="@Math.Max(1, PreviewSeries.Count + 1)" class="text-secondary">Add a data point and enter a category to populate the chart.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var category in Categories)
+                                {
+                                    <tr>
+                                        <th scope="row">@category</th>
+                                        @foreach (var entry in PreviewSeries)
+                                        {
+                                            <td>@FormatValue(GetPointValue(entry.Series, category))</td>
+                                        }
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="small text-secondary mt-3 mb-0" role="note">
+        Edit series and points in the PropertyEditor collections to add, remove or reorder them. Category labels are shared across series; missing values create gaps. Scatter remains available in the dedicated X/Y sample below.
+    </div>
+</div>
+
+@code {
+    private readonly CommandManager _commands = new();
+    private ChartBuilderSettings _settings = ChartBuilderSettings.CreateDefault();
+    private int _changeCount;
+
+    private IReadOnlyList<string> Categories
+    {
+        get
+        {
+            var result = new List<string>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (var point in _settings.Series.SelectMany(series => series.Points))
+            {
+                var category = point.Category?.Trim();
+                if (!string.IsNullOrWhiteSpace(category) && seen.Add(category))
+                    result.Add(category);
+            }
+
+            return result;
+        }
+    }
+
+    private IReadOnlyList<(ChartBuilderSeries Series, string Label)> PreviewSeries
+    {
+        get
+        {
+            var labels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var result = new List<(ChartBuilderSeries Series, string Label)>();
+
+            for (var index = 0; index < _settings.Series.Count; index++)
+            {
+                var series = _settings.Series[index];
+                var requested = string.IsNullOrWhiteSpace(series.Name) ? $"Series {index + 1}" : series.Name.Trim();
+                var label = requested;
+                var suffix = 2;
+
+                while (!labels.Add(label))
+                    label = $"{requested} ({suffix++})";
+
+                result.Add((series, label));
+            }
+
+            return result;
+        }
+    }
+
+    private string BuilderSummary
+    {
+        get
+        {
+            var pointCount = _settings.Series.Sum(series => series.Points.Count(point => !string.IsNullOrWhiteSpace(point.Category)));
+            return $"{_settings.Series.Count} series · {Categories.Count} categories · {pointCount} data points";
+        }
+    }
+
+    private string BuilderChartAccessibleName =>
+        string.IsNullOrWhiteSpace(_settings.Title) ? "Dynamic chart preview" : $"{_settings.Title}. Dynamic chart preview.";
+
+    private IReadOnlyList<KeyValuePair<string, double?>> GetAlignedData(ChartBuilderSeries series)
+    {
+        var values = new Dictionary<string, double?>(StringComparer.Ordinal);
+
+        foreach (var point in series.Points)
+        {
+            var category = point.Category?.Trim();
+            if (!string.IsNullOrWhiteSpace(category))
+                values.TryAdd(category, point.Value);
+        }
+
+        return Categories
+            .Select(category => new KeyValuePair<string, double?>(
+                category,
+                values.TryGetValue(category, out var value) ? value : null))
+            .ToArray();
+    }
+
+    private double? GetPointValue(ChartBuilderSeries series, string category)
+    {
+        var point = series.Points.FirstOrDefault(item =>
+            string.Equals(item.Category?.Trim(), category, StringComparison.Ordinal));
+
+        return point?.Value;
+    }
+
+    private static string FormatValue(double? value) =>
+        value?.ToString("N1", System.Globalization.CultureInfo.CurrentCulture) ?? "—";
+
+    private static ChartType ToChartType(ChartBuilderType type) =>
+        type switch
+        {
+            ChartBuilderType.Line => ChartType.Line,
+            ChartBuilderType.Pie => ChartType.Pie,
+            ChartBuilderType.Doughnut => ChartType.Doughnut,
+            ChartBuilderType.PolarArea => ChartType.PolarArea,
+            ChartBuilderType.Radar => ChartType.Radar,
+            _ => ChartType.Bar
+        };
+
+    private Task HandlePropertyUpdated()
+    {
+        _changeCount++;
+        return Task.CompletedTask;
+    }
+
+    private Task Undo()
+    {
+        if (_commands.CanUndo)
+            _commands.Undo();
+
+        return Task.CompletedTask;
+    }
+
+    private Task Redo()
+    {
+        if (_commands.CanRedo)
+            _commands.Redo();
+
+        return Task.CompletedTask;
+    }
+
+    private Task ResetSample()
+    {
+        _commands.Reset();
+        _settings = ChartBuilderSettings.CreateDefault();
+        _changeCount = 0;
+        return Task.CompletedTask;
+    }
+
+    public enum ChartBuilderType
+    {
+        Bar,
+        Line,
+        Pie,
+        Doughnut,
+        PolarArea,
+        Radar
+    }
+
+    public sealed class ChartBuilderSettings
+    {
+        [Category("Chart"), DisplayName("Title")]
+        public string Title { get; set; } = "Revenue performance";
+
+        [Category("Chart"), DisplayName("Subtitle")]
+        public string Subtitle { get; set; } = "Actual, forecast and target · USD thousands";
+
+        [Category("Chart"), DisplayName("Legend position")]
+        public Position LegendPosition { get; set; } = Position.Bottom;
+
+        [Category("Chart"), DisplayName("Show legend")]
+        public bool ShowLegend { get; set; } = true;
+
+        [Category("Chart"), DisplayName("Show tooltip")]
+        public bool ShowTooltip { get; set; } = true;
+
+        [Category("Axes"), DisplayName("X axis title")]
+        public string XAxisTitle { get; set; } = "Month";
+
+        [Category("Axes"), DisplayName("Show X axis")]
+        public bool ShowXAxis { get; set; } = true;
+
+        [Category("Axes"), DisplayName("Y axis title")]
+        public string YAxisTitle { get; set; } = "Revenue";
+
+        [Category("Axes"), DisplayName("Show Y axis")]
+        public bool ShowYAxis { get; set; } = true;
+
+        [Category("Series"), DisplayName("Data series")]
+        public List<ChartBuilderSeries> Series { get; set; } = [];
+
+        public static ChartBuilderSettings CreateDefault()
+        {
+            return new ChartBuilderSettings
+            {
+                Series =
+                [
+                    ChartBuilderSeries.Create("Actual", ChartBuilderType.Bar, "#0078D4", "#0078D4",
+                        [("Jan", 8.2), ("Feb", 9.5), ("Mar", 7.8), ("Apr", 11.2), ("May", 10.4), ("Jun", 12.6)]),
+                    ChartBuilderSeries.Create("Forecast", ChartBuilderType.Line, "#8764B8", "#8764B8",
+                        [("Jan", 7.9), ("Feb", 8.8), ("Mar", 8.7), ("Apr", 9.6), ("May", 11.1), ("Jun", 11.8)]),
+                    ChartBuilderSeries.Create("Target", ChartBuilderType.Line, "#107C10", "#107C10",
+                        [("Jan", 8.0), ("Feb", 9.2), ("Mar", 9.0), ("Apr", 10.4), ("May", 11.0), ("Jun", 12.0)])
+                ]
+            };
+        }
+    }
+
+    public sealed class ChartBuilderSeries
+    {
+        public ChartBuilderSeries()
+        {
+            Id = Guid.NewGuid();
+        }
+
+        [Browsable(false)]
+        public Guid Id { get; set; }
+
+        [Category("Series"), DisplayName("Series name")]
+        public string Name { get; set; } = "New series";
+
+        [Category("Series"), DisplayName("Chart type")]
+        public ChartBuilderType ChartType { get; set; } = ChartBuilderType.Bar;
+
+        [Category("Appearance"), DisplayName("Border color"), Description("CSS color used for the series outline.")]
+        public string BorderColor { get; set; } = "#0078D4";
+
+        [Category("Appearance"), DisplayName("Background color"), Description("CSS color used to fill the series.")]
+        public string BackgroundColor { get; set; } = "#0078D4";
+
+        [Category("Appearance"), DisplayName("Border width")]
+        public int BorderWidth { get; set; } = 2;
+
+        [Category("Appearance"), DisplayName("Border radius")]
+        public int BorderRadius { get; set; } = 4;
+
+        [Category("Appearance"), DisplayName("Smooth line")]
+        public bool Smooth { get; set; }
+
+        [Category("Data"), DisplayName("Data points")]
+        public List<ChartBuilderPoint> Points { get; set; } = [];
+
+        public static ChartBuilderSeries Create(
+            string name,
+            ChartBuilderType type,
+            string borderColor,
+            string backgroundColor,
+            IEnumerable<(string Category, double Value)> points)
+        {
+            return new ChartBuilderSeries
+            {
+                Name = name,
+                ChartType = type,
+                BorderColor = borderColor,
+                BackgroundColor = backgroundColor,
+                Points = points.Select(point => new ChartBuilderPoint
+                {
+                    Category = point.Category,
+                    Value = point.Value
+                }).ToList()
+            };
+        }
+    }
+
+    public sealed class ChartBuilderPoint
+    {
+        public ChartBuilderPoint()
+        {
+            Id = Guid.NewGuid();
+        }
+
+        [Browsable(false)]
+        public Guid Id { get; set; }
+
+        [Category("Data point"), DisplayName("Category")]
+        public string Category { get; set; } = string.Empty;
+
+        [Category("Data point"), DisplayName("Value")]
+        public double Value { get; set; }
+    }
+}
