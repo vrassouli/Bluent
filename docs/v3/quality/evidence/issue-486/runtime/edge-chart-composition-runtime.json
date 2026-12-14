@@ -3,7 +3,7 @@
   "browser": "Microsoft Edge (headless CDP)",
   "route": "/components/charts",
   "base": "http://127.0.0.1:5089",
-  "capturedAt": "2026-12-14T08:53:35.956Z",
+  "capturedAt": "2026-12-14T11:45:39.792Z",
   "checks": [
     {
       "name": "Charts route and showcase title render",
@@ -26,45 +26,52 @@
           "width": 477,
           "height": 238,
           "clientWidth": 477,
-          "clientHeight": 238.5,
+          "clientHeight": 238,
           "role": "img",
-          "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+          "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
           "tabIndex": 0,
           "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-          "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
+          "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
         },
         "tableRows": [
           [
             "Jan",
             "8.2",
-            "7.9"
+            "7.9",
+            "8.0"
           ],
           [
             "Feb",
             "9.5",
-            "8.8"
+            "8.8",
+            "9.2"
           ],
           [
             "Mar",
             "7.8",
-            "8.7"
+            "8.7",
+            "9.0"
           ],
           [
             "Apr",
             "11.2",
-            "9.6"
+            "9.6",
+            "10.4"
           ],
           [
             "May",
             "10.4",
-            "11.1"
+            "11.1",
+            "11.0"
           ],
           [
             "Jun",
             "12.6",
-            "11.8"
+            "11.8",
+            "12.0"
           ]
         ],
+        "trendSummary": "Actual revenue increased by 53.7% from Jan to Jun, finishing 0.8 thousand USD above forecast.",
         "darkTheme": {
           "foreground": "#fff",
           "background": "#292929",
@@ -82,7 +89,11 @@
           "Disable tooltip",
           "Hide X scale",
           "Hide Y scale",
-          "Legend: Bottom"
+          "Legend: Bottom",
+          "Month ↑",
+          "Actual",
+          "Forecast",
+          "Target"
         ]
       }
     },
@@ -93,12 +104,12 @@
         "width": 477,
         "height": 238,
         "clientWidth": 477,
-        "clientHeight": 238.5,
+        "clientHeight": 238,
         "role": "img",
-        "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+        "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
+        "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
       }
     },
     {
@@ -108,12 +119,12 @@
         "width": 477,
         "height": 238,
         "clientWidth": 477,
-        "clientHeight": 238.5,
+        "clientHeight": 238,
         "role": "img",
-        "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+        "label": "Monthly revenue chart showing actual, forecast and target values in thousands of dollars.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status"
+        "describedBy": "f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status"
       }
     },
     {
@@ -127,22 +138,22 @@
         "focusSnapshot": {
           "active": true,
           "ids": [
-            "f3b70d148-chart-keyboard-help",
-            "f3b70d148-chart-keyboard-status"
+            "f550ba90c-chart-keyboard-help",
+            "f550ba90c-chart-keyboard-status"
           ],
           "regions": [
             {
-              "id": "f3b70d148-chart-keyboard-help",
+              "id": "f550ba90c-chart-keyboard-help",
               "role": null,
               "text": "Use Left and Right to move between data points. Up and Down change the series. Home and End move to the first and last points. Escape clears the selection."
             },
             {
-              "id": "f3b70d148-chart-keyboard-status",
+              "id": "f550ba90c-chart-keyboard-status",
               "role": "status",
               "text": "Actual, Jan: 8.2."
             }
           ],
-          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual and forecast values in thousands of dollars.\" id=\"f3b70d148\" class=\" \" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f3b70d148-chart-keyboard-help f3b70d148-chart-keyboard-status\"></canvas>"
+          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual, forecast and target values in thousands of dollars.\" id=\"f550ba90c\" class=\"  bui-chart-canvas\" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f550ba90c-chart-keyboard-help f550ba90c-chart-keyboard-status\"></canvas>"
         },
         "focusAnnouncement": "Actual, Jan: 8.2."
       }
@@ -158,14 +169,19 @@
       "detail": "Forecast, Feb: 8.8."
     },
     {
+      "name": "second ArrowDown reaches the target series",
+      "passed": true,
+      "detail": "Target, Feb: 9.2."
+    },
+    {
       "name": "End moves to the last data point",
       "passed": true,
-      "detail": "Forecast, Jun: 11.8."
+      "detail": "Target, Jun: 12."
     },
     {
       "name": "Home moves to the first data point",
       "passed": true,
-      "detail": "Forecast, Jan: 7.9."
+      "detail": "Target, Jan: 8."
     },
     {
       "name": "Escape clears the chart point selection",
@@ -181,39 +197,74 @@
       }
     },
     {
-      "name": "mixed-chart example has a six-row HTML data table",
+      "name": "mixed-chart example has a six-row, four-column HTML data table",
       "passed": true,
       "detail": [
         [
           "Jan",
           "8.2",
-          "7.9"
+          "7.9",
+          "8.0"
         ],
         [
           "Feb",
           "9.5",
-          "8.8"
+          "8.8",
+          "9.2"
         ],
         [
           "Mar",
           "7.8",
-          "8.7"
+          "8.7",
+          "9.0"
         ],
         [
           "Apr",
           "11.2",
-          "9.6"
+          "9.6",
+          "10.4"
         ],
         [
           "May",
           "10.4",
-          "11.1"
+          "11.1",
+          "11.0"
         ],
         [
           "Jun",
           "12.6",
-          "11.8"
+          "11.8",
+          "12.0"
         ]
+      ]
+    },
+    {
+      "name": "companion data view includes a concise live trend summary",
+      "passed": true,
+      "detail": "Actual revenue increased by 53.7% from Jan to Jun, finishing 0.8 thousand USD above forecast."
+    },
+    {
+      "name": "companion table sorts actual values ascending",
+      "passed": true,
+      "detail": [
+        7.8,
+        8.2,
+        9.5,
+        10.4,
+        11.2,
+        12.6
+      ]
+    },
+    {
+      "name": "companion table sorts actual values descending",
+      "passed": true,
+      "detail": [
+        12.6,
+        11.2,
+        10.4,
+        9.5,
+        8.2,
+        7.8
       ]
     },
     {
@@ -264,35 +315,46 @@
       "detail": [
         [
           "Jan",
-          "15.0",
-          "10.9"
+          "9.3",
+          "6.2",
+          "15.8"
         ],
         [
           "Feb",
-          "12.7",
-          "11.1"
+          "8.9",
+          "15.8",
+          "7.7"
         ],
         [
           "Mar",
-          "12.9",
-          "10.1"
+          "6.3",
+          "15.6",
+          "7.5"
         ],
         [
           "Apr",
-          "7.6",
-          "5.5"
+          "14.0",
+          "8.0",
+          "4.1"
         ],
         [
           "May",
-          "7.9",
-          "14.9"
+          "6.8",
+          "9.9",
+          "7.2"
         ],
         [
           "Jun",
-          "5.3",
-          "15.3"
+          "6.9",
+          "14.2",
+          "9.7"
         ]
       ]
+    },
+    {
+      "name": "trend summary remains populated and is recalculated after data changes",
+      "passed": true,
+      "detail": "Actual revenue decreased by 25.8% from Jan to Jun, finishing 7.3 thousand USD below forecast."
     },
     {
       "name": "series-order control updates its state",
@@ -353,79 +415,79 @@
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 233,
             "height": 116,
             "clientWidth": 233,
-            "clientHeight": 116.5
+            "clientHeight": 116
           },
           {
             "width": 233,
             "height": 116,
             "clientWidth": 233,
-            "clientHeight": 116.5
+            "clientHeight": 116
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 126,
             "height": 63,
             "clientWidth": 126.5,
-            "clientHeight": 63.296875
+            "clientHeight": 63.25
           },
           {
             "width": 126,
             "height": 63,
             "clientWidth": 126.5,
-            "clientHeight": 63.296875
+            "clientHeight": 63.25
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           },
           {
             "width": 253,
             "height": 126,
             "clientWidth": 253,
-            "clientHeight": 126.5
+            "clientHeight": 126
           }
         ]
       }
@@ -437,7 +499,7 @@
         "width": 253,
         "height": 126,
         "clientWidth": 253,
-        "clientHeight": 126.5
+        "clientHeight": 126
       }
     },
     {
@@ -471,6 +533,6 @@
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-forced-colors.png",
     "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-reduced-motion.png"
   ],
-  "passed": 29,
+  "passed": 34,
   "failed": 0
 }

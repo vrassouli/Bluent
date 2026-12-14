@@ -36,7 +36,7 @@ This record covers the isolated v3/issue-486-chart-composition branch targeting 
 - Theme class/style/data-bui-theme changes, Forced Colors and Reduced Motion media changes refresh chart styling.
 - Chart.js legend and tooltip defaults follow the canvas computed LTR/RTL direction; explicit consumer settings remain authoritative.
 - ChartJsInterop and GaugeInterop now dispose their JS instance, module and .NET object references and tolerate an already-disconnected browser context.
-- Demo covers mixed Bar + Line, live data replacement, series reordering, Legend position/visibility, Tooltip enablement, X/Y Scale visibility, light/dark and Persian RTL charts, chart families, Scatter X/Y points, accessible naming and a companion HTML data table. Gauge remains a separate SVG example.
+- Demo covers mixed Bar + Line + Target, live data replacement, series reordering, Legend position/visibility, Tooltip enablement, X/Y Scale visibility, light/dark and Persian RTL charts, chart families, Scatter X/Y points, accessible naming and a four-column sortable HTML companion table with a concise live trend summary. Gauge remains a separate SVG example.
 
 ## Final local validation (latest working tree)
 
@@ -45,30 +45,30 @@ This record covers the isolated v3/issue-486-chart-composition branch targeting 
 | Chart.js TypeScript/Vite production build | Passed; Chart.js 4.6.3, Vite 7.3.8. |
 | Generated JavaScript bundles | ESM 327.86 kB (92.16 kB gzip); UMD 236.15 kB (81.27 kB gzip). |
 | npm audit | 0 vulnerabilities. |
-| Focused ChartCompositionContractTests | 6/6 passed. |
+| Focused Chart composition renderer/contract tests | 12/12 passed, including sortable companion data and trend-summary contract coverage. |
 | Full Release solution build (warnaserror) | Passed; 0 warnings / 0 errors. |
-| Full solution test suite | 719/719 passed; 0 failed / 0 skipped. |
+| Full solution test suite | 730/730 passed; 0 failed / 0 skipped. |
 | v3 docs contract | Passed; 0 findings. |
 | v3 Skills contract | Passed; 7 reviewed / 0 errors. |
-| Markdown links | 438 Markdown files checked; no broken local links. |
-| Edge local WebAssembly showcase runtime | 29/29 passed; 0 failed; no browser exceptions, console errors or failed application/network requests. |
+| Markdown links | 442 Markdown files checked; no broken local links. |
+| Edge local WebAssembly showcase runtime | 34/34 passed; 0 failed; no browser exceptions, console errors or failed application/network requests. |
 | Native Windows Contrast Themes / spoken assistive technology | Not performed. |
 
-The Edge runtime used the Debug Demo host at http://127.0.0.1:5089 with base href /, and a separate headless Microsoft Edge CDP profile. It verified 13 live canvas surfaces, accessible naming, the companion HTML table, Tab entry/focus and live announcement, ArrowLeft/ArrowRight point navigation (RTL-aware), ArrowUp/ArrowDown series navigation, Home/End, Escape and Tab exit, data/series updates, Legend/Tooltip/X/Y Scale controls, Legend position, the separate Gauge SVG and its accessible value, theme changes in both directions, Persian RTL, a 320px viewport, and browser-emulated Forced Colors and Reduced Motion. This is local WebAssembly browser evidence, not a Chrome/Edge × production InteractiveServer matrix or native OS/assistive-technology certification.
+The Edge runtime used the refreshed Debug Demo host at http://127.0.0.1:5089 with base href /, and a separate headless Microsoft Edge CDP profile. It verified 13 live canvas surfaces, accessible naming, the four-column Actual/Forecast/Target/Month companion data table, keyboard sorting of Actual ascending and descending, and a live revenue-trend summary recalculated from the same data after Update Data. It also checked Tab entry/focus and live announcement, ArrowLeft/ArrowRight point navigation (RTL-aware), ArrowUp/ArrowDown series navigation including Target, Home/End, Escape and Tab exit, data/series updates, Legend/Tooltip/X/Y Scale controls, Legend position, the separate Gauge SVG and its accessible value, theme changes in both directions, Persian RTL, a 320px viewport, and browser-emulated Forced Colors and Reduced Motion. This is local WebAssembly browser evidence, not a Chrome/Edge × production InteractiveServer matrix or native OS/assistive-technology certification.
 
-Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.json plus six PNG screenshots (desktop initial, themes/RTL, interactions, 320px narrow, Forced Colors, Reduced Motion). The JSON reports passed: 29, failed: 0, and errors: [].
+Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.json plus six PNG screenshots (desktop initial, themes/RTL, interactions, 320px narrow, Forced Colors, Reduced Motion). The refreshed JSON reports passed: 34, failed: 0, and errors: [].
 
 ## Review record
 
 - Branch: v3/issue-486-chart-composition, based on bluent-v3.
-- Design provenance: editable Penpot Page 95 and its three named boards. They remain marked DRAFT / DESIGN PROPOSAL / NOT APPROVED; this record does not claim independent designer approval or pixel-diff sign-off.
-- Engineering review: delegated AI-performed review of source behavior, public API boundary, generated bundles, demo, docs/Skill, tests and local Edge runtime. This is not a human code review or human designer sign-off.
+- Design provenance and AI-performed review: the three editable Penpot Page 95 boards were exported and visually inspected. Board 1 covers composition anatomy, ordered series and the separate SVG Gauge. Board 2 covers Light/Dark themes, RTL direction, 320px-to-400%-zoom reflow and avoidance of persistent horizontal overflow. Board 3 covers accessible naming/summary, keyboard and tooltip parity, high contrast, reduced motion, lifecycle/disposal, and the sortable companion-data view. The Board 3 parity gap found during review (only a static three-column table, no Target series or concise summary) was resolved in source: the demo now has exactly one Target dataset in each series-order branch, a sortable four-column accessible data table and a polite live summary, all verified by the 34/34 browser probe. All three boards remain marked DRAFT / DESIGN PROPOSAL / NOT APPROVED; this record does not claim maintainer/designer approval or pixel-diff sign-off.
+- Engineering review: delegated AI-performed review of source behavior, public API boundary, generated bundles, demo, docs/Skill, tests, local Edge runtime and Penpot board parity. The sortable companion table and summary are demo composition only; no public Chart API was added. This is not a human code review or human designer sign-off.
 - The task is unreleased and remains isolated to bluent-v3; no stable Dev/main/2.x code or NuGet release is changed.
 
 ## Known limitations
 
 - Gauge is separate SVG; its configuration parameters other than Value are not live-reconfigured after first initialization.
-- Canvas points are not separate semantic DOM controls. The canvas is keyboard-operable: Tab focuses it; arrows move between data points/series; Home/End jump; Escape clears; and a polite live region announces the selected series/category/value. The demo also provides a companion HTML table. DOM/live-region checks do not prove spoken screen-reader output or native assistive-technology acceptance.
+- Canvas points are not separate semantic DOM controls. The canvas is keyboard-operable: Tab focuses it; arrows move between data points/series; Home/End jump; Escape clears; and a polite live region announces the selected series/category/value. The demo provides a four-column sortable HTML table (Month, Actual, Forecast, Target) and a concise live trend summary from the same values. DOM/live-region checks do not prove spoken screen-reader output or native assistive-technology acceptance.
 - Dataset API has no unique stable key, so duplicate or unnamed labels use positional reconciliation.
 - Browser-emulated Forced Colors/Reduced Motion and computed theme checks are not native OS/AT certification.
 
@@ -80,6 +80,6 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - The generic production CompatibilityProbe measures actual canvas bounds against its parent width during 200% and 400% CSS root-font scaling at a 320px viewport, in addition to checking document overflow.
 - Published Production Compatibility: Edge/WebAssembly **100/100** and Chrome/WebAssembly **100/100**. Both cases include 200%/400% CSS text scaling and explicit canvas-within-parent assertions. Native browser site-zoom checks also pass at 200%/400% (10/10 per zoom level).
 - The normal local Edge/Server and Chrome/Server compatibility runs are not fully green: the existing generic fixture's live TextField binding assertion fails. To isolate Chart layout without hiding that limitation, an additional Edge/Server diagnostic explicitly left that one unrelated binding assertion unresolved and continued the remaining checks (**99/100**, with the sole failure being the TextField binding assertion). Both Chart-specific 200% and 400% CSS text-scaling assertions passed; the measured Canvas was 262px wide inside its 263.4px parent at a 320px viewport, with document scrollWidth 305px. Its JSON and screenshots are retained under `runtime/compatibility/edge-server-diagnostic/`. This is diagnostic evidence, not a fully green Server compatibility matrix; the hosted exact-head CI matrix remains the Server acceptance gate.
-- Release solution build: **0 warnings / 0 errors**. Full Release tests: **729/729**. Focused Chart composition HtmlRenderer tests: **11/11**. `npm audit` for the chart script package: **0 vulnerabilities**. v3 docs contract: **0 findings**; Skills contract: **7 reviewed / 0 errors**; Markdown links: **442 files**, no broken local links.
+- Release solution build: **0 warnings / 0 errors**. Full Release tests: **730/730**. Focused Chart composition HtmlRenderer/contract tests: **12/12**. `npm audit` for the chart script package: **0 vulnerabilities**. v3 docs contract: **0 findings**; Skills contract: **7 reviewed / 0 errors**; Markdown links: **442 files**, no broken local links.
 - Retained JSON reports, native zoom screenshots, viewport/theme screenshots and associated audit files are stored under `runtime/compatibility/` for the Edge/WASM and Chrome/WASM runs. The JSON reports include the per-check canvas and parent geometry from the 200%/400% text-scaling assertions.
 - This browser evidence establishes Chromium CSS sizing/reflow and DOM geometry only. It is not native Windows Contrast Themes, spoken screen-reader output, designer sign-off, visual pixel-diff acceptance or blanket WCAG certification.

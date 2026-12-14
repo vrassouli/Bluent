@@ -60,10 +60,21 @@ The current API has no stable dataset key. JavaScript therefore preserves a labe
 
 The exact build/test/browser evidence and remaining limitations are tracked in the Issue #486 evidence record. Engineering review is an AI-performed review and must not be described as a human designer sign-off.
 
+
+## AI design review record (2026-12-14)
+
+The three actual Penpot boards on Page 95 were exported and visually inspected against the source, demo and browser behavior:
+
+- **Composition anatomy & mixed chart:** reviewed Chart host, ordered Bar/Line composition, Target series, Title/Subtitle, Legend, Tooltip and axes, with Gauge kept as a separate SVG component.
+- **Themes, direction & responsive states:** reviewed Light/Dark contexts, Persian RTL, narrow 320px layout and 200%/400% zoom/reflow statements. Actual published compatibility probes measure canvas bounds against the parent.
+- **Interaction & accessibility contract:** reviewed accessible naming/summary, Tab and arrow-key path, keyboard/pointer tooltip parity, high contrast, reduced motion, lifecycle/disposal, and the companion data alternative. Source/demo review found the initial demo had only a static three-column table and no concise trend summary. The demo has now been brought into parity: Actual/Forecast/Target series, a four-column sortable native HTML table, and a polite live summary recalculated when data changes. The Target series appears once in each series-order branch. The refreshed local Edge probe verifies these behaviors at 34/34.
+
+This is an AI-performed design/source parity review, not a maintainer decision or independent human designer signature. The boards remain **DRAFT · DESIGN PROPOSAL · NOT APPROVED**. No pixel-diff acceptance, native Windows Contrast Themes, spoken screen-reader output or blanket WCAG certification is claimed.
+
 ## Responsive host and canvas sizing decision (2026-12-14)
 
 The Chart host provides a shrinkable positioning context (`position: relative`, full available inline size, `max-width: 100%`, `min-width: 0`). The canvas itself is constrained with `max-inline-size: 100%`; the component retains caller canvas attributes and marks an explicit inherited `Style` height/block-size so that it remains authoritative. Otherwise the default chart aspect ratio is preserved when a stale Chart.js intrinsic width is larger than its responsive host.
 
 Chart.js inline layout mutations are excluded from theme refresh when the changed declarations are limited to width, height, display and box-sizing. Theme classes, data-theme/data-bui-theme and meaningful style changes continue to refresh theme-derived colours and typography. This separates responsive layout from visual-theme mutation without adding a public component API or global token.
 
-Published Edge/WASM and Chrome/WASM CSS text-scaling probes now check actual canvas bounds against the responsive parent and pass at 200% and 400%. The generic local InteractiveServer fixture has an independent live TextField binding failure. A separate Edge/Server diagnostic isolated that assertion and confirmed the two Chart canvas geometry checks at 200%/400%; it is not a full Server pass. Hosted exact-head CI remains required before Review.
+Published Edge/WASM and Chrome/WASM CSS text-scaling probes check actual canvas bounds against the responsive parent and pass at 200% and 400%. The refreshed local Edge/WebAssembly Chart gallery probe passes 34/34, including the sortable table and live trend summary. The generic local InteractiveServer fixture has an independent live TextField binding failure. A separate Edge/Server diagnostic isolated that assertion and confirmed the two Chart canvas geometry checks at 200%/400%; it is not a full local Server pass. The previous pushed task head passed the full hosted Chrome/Edge × Server/WASM CI matrix; the follow-up demo parity commit must pass its own exact-head CI before merge.

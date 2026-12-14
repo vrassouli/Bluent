@@ -64,13 +64,18 @@ The chart canvas is keyboard-operable without adding a public component paramete
 
 Points are not emitted as separate semantic DOM controls. The local Edge runtime verifies DOM state, keyboard event handling and live-region text, but does not establish spoken Narrator/NVDA/VoiceOver output, native assistive-technology acceptance or blanket WCAG conformance.
 
+
+## Demo companion-data view
+
+The mixed Revenue example includes the same three datasets as the chart: Actual, Forecast and Target. Its separate accessible HTML table exposes Month, Actual, Forecast and Target columns. Each heading uses a native button and `aria-sort` state for ascending/descending sorting. A concise `aria-live` summary describes the first-to-last-month Actual change and its relationship to the final Forecast. The Update data action replaces all three series and recalculates both the table and summary. Series reordering keeps exactly one Target dataset in either ordering branch. This is demo composition and does not add a public Chart parameter or sorting API.
+
 ## Gauge boundary
 
 Gauge is a separate SVG visualization, not a Chart.js chart and not a child of Chart. Its existing direct parameters are FormatValue; StartAngle; EndAngle; Radius; Min; Max; HideValue; GaugeClass; DialClass; ValueDialClass; ValueClass; ViewBox; Colors; Value; and DisableAnimation. The current Blazor component initializes its appearance/configuration on first interactive render and subsequently updates Value. Changes to Min, Max, angles, radius, CSS classes, viewBox or colour thresholds after initialization are not a live reconfiguration contract today. This is a separately scoped API/runtime limitation and is not silently changed by #486.
 
 ## Verification
 
-Use the exact command results and limitations in the Issue #486 evidence record. The retained local Edge run is 29/29 on the WebAssembly showcase; it is not a production InteractiveServer matrix or native OS/assistive-technology acceptance. A successful build is necessary evidence, not by itself complete visual, responsive, native OS or accessibility acceptance.
+Use the exact command results and limitations in the Issue #486 evidence record. The refreshed local Edge WebAssembly showcase probe passes 34/34, including the three-series keyboard path, sortable four-column companion table, live trend summary and update-data recalculation. Published CSS compatibility probes pass in Edge/WASM and Chrome/WASM at 100/100 each. The complete Chrome/Edge × Server/WASM CI matrix passed on the preceding pushed task head; the next task commit reruns that matrix. These checks are not native OS/assistive-technology acceptance. A successful build is necessary evidence, not by itself complete visual, responsive, native OS or accessibility acceptance.
 
 ## Responsive canvas sizing
 

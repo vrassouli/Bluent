@@ -116,7 +116,7 @@ try {
     await poll(() => evaluate("document.querySelector('h1')?.textContent?.trim() === 'Charts'"), 120000, "Charts showcase did not render.");
     await poll(() => evaluate("document.querySelectorAll('canvas').length >= 13 && document.querySelectorAll('canvas')[0]?.getAttribute('aria-keyshortcuts')?.includes('ArrowRight') && [...document.querySelectorAll('[aria-label]')].some(x => x.getAttribute('aria-label').startsWith('Service availability') && !!x.querySelector('svg'))"), 30000, "Chart.js or Gauge initialization did not finish.");
 
-    const initial = await evaluate("(() => { const canvases=[...document.querySelectorAll('canvas')]; const c=canvases[0]; const r=c?.getBoundingClientRect(); const t=document.querySelector('table[aria-label*=revenue i]'); const rows=t?[...t.querySelectorAll('tbody tr')].map(x=>[...x.cells].map(y=>y.textContent.trim())):[]; const dark=canvases.find(x=>x.getAttribute('aria-label')==='Dark theme chart showing monthly revenue'); const rtl=canvases.find(x=>x.getAttribute('aria-label')==='نمودار درآمد ماهانه'); const style=x=>x?getComputedStyle(x):null; const gauge=document.querySelector('[aria-label^=\"Service availability\"]'); return {gauge:gauge?{label:gauge.getAttribute('aria-label'),value:gauge.getAttribute('aria-valuenow'),svg:!!gauge.querySelector('svg'),text:gauge.textContent.trim()}:null,title:document.querySelector('h1')?.textContent?.trim(),canvasCount:canvases.length,firstCanvas:c?{width:c.width,height:c.height,clientWidth:r.width,clientHeight:r.height,role:c.getAttribute('role'),label:c.getAttribute('aria-label'),tabIndex:c.tabIndex,shortcuts:c.getAttribute('aria-keyshortcuts'),describedBy:c.getAttribute('aria-describedby')}:null,tableRows:rows,darkTheme:dark?{foreground:style(dark).getPropertyValue('--colorNeutralForeground1').trim(),background:style(dark).getPropertyValue('--colorNeutralBackground1').trim(),direction:style(dark).direction}:null,rtl:rtl?{direction:style(rtl).direction,role:rtl.getAttribute('role'),label:rtl.getAttribute('aria-label')}:null,buttons:[...document.querySelectorAll('button')].map(x=>x.innerText.trim()).filter(Boolean)}; })()");
+    const initial = await evaluate("(() => { const canvases=[...document.querySelectorAll('canvas')]; const c=canvases[0]; const r=c?.getBoundingClientRect(); const t=document.querySelector('table[aria-label*=revenue i]'); const rows=t?[...t.querySelectorAll('tbody tr')].map(x=>[...x.cells].map(y=>y.textContent.trim())):[]; const dark=canvases.find(x=>x.getAttribute('aria-label')==='Dark theme chart showing monthly revenue'); const rtl=canvases.find(x=>x.getAttribute('aria-label')==='نمودار درآمد ماهانه'); const style=x=>x?getComputedStyle(x):null; const trendSummary=document.querySelector('p[aria-live=polite]')?.textContent?.trim()||''; const gauge=document.querySelector('[aria-label^=\"Service availability\"]'); return {gauge:gauge?{label:gauge.getAttribute('aria-label'),value:gauge.getAttribute('aria-valuenow'),svg:!!gauge.querySelector('svg'),text:gauge.textContent.trim()}:null,title:document.querySelector('h1')?.textContent?.trim(),canvasCount:canvases.length,firstCanvas:c?{width:c.width,height:c.height,clientWidth:r.width,clientHeight:r.height,role:c.getAttribute('role'),label:c.getAttribute('aria-label'),tabIndex:c.tabIndex,shortcuts:c.getAttribute('aria-keyshortcuts'),describedBy:c.getAttribute('aria-describedby')}:null,tableRows:rows,trendSummary,darkTheme:dark?{foreground:style(dark).getPropertyValue('--colorNeutralForeground1').trim(),background:style(dark).getPropertyValue('--colorNeutralBackground1').trim(),direction:style(dark).direction}:null,rtl:rtl?{direction:style(rtl).direction,role:rtl.getAttribute('role'),label:rtl.getAttribute('aria-label')}:null,buttons:[...document.querySelectorAll('button')].map(x=>x.innerText.trim()).filter(Boolean)}; })()");
     check("Charts route and showcase title render", initial.title === "Charts", initial.title);
     check("chart gallery renders multiple non-zero canvas surfaces", initial.canvasCount >= 13 && initial.firstCanvas?.width > 0 && initial.firstCanvas?.height > 0 && initial.firstCanvas?.clientWidth > 0 && initial.firstCanvas?.clientHeight > 0, initial);
     check("primary canvas exposes a consumer-provided accessible name", initial.firstCanvas?.role === "img" && !!initial.firstCanvas?.label, initial.firstCanvas);
@@ -143,6 +143,9 @@ try {
     await sendKey("ArrowDown","ArrowDown",40);
     const nextSeriesAnnouncement = await poll(() => evaluate(liveStatus + "()" ), 10000, "ArrowDown did not announce the next series.");
     check("ArrowDown changes the active data series", nextSeriesAnnouncement.includes("Forecast"), nextSeriesAnnouncement);
+    await sendKey("ArrowDown","ArrowDown",40);
+    const targetSeriesAnnouncement = await poll(() => evaluate(liveStatus + "()" ), 10000, "Second ArrowDown did not announce the target series.");
+    check("second ArrowDown reaches the target series", targetSeriesAnnouncement.includes("Target"), targetSeriesAnnouncement);
 
     await sendKey("End","End",35);
     const lastPointAnnouncement = await poll(() => evaluate(liveStatus + "()" ), 10000, "End did not select the final point in the current series.");
@@ -160,7 +163,17 @@ try {
     const tabResult = await evaluate("({continued:document.activeElement !== " + keyboardCanvas + ",activeElement:document.activeElement?.tagName})");
     check("Tab is not trapped by chart keyboard navigation", tabResult.continued, tabResult);
 
-    check("mixed-chart example has a six-row HTML data table", initial.tableRows.length === 6 && initial.tableRows.every(row => row.length === 3), initial.tableRows);
+    check("mixed-chart example has a six-row, four-column HTML data table", initial.tableRows.length === 6 && initial.tableRows.every(row => row.length === 4), initial.tableRows);
+    check("companion data view includes a concise live trend summary", initial.trendSummary.includes("Actual revenue") && initial.trendSummary.includes("from Jan to Jun") && initial.trendSummary.includes("forecast"), initial.trendSummary);
+
+    const actualAscendingClicked = await evaluate("[...document.querySelectorAll('button')].some(b=>{if(b.getAttribute('aria-label')==='Sort by actual revenue ascending'){b.click();return true;}return false;})");
+    const actualAscending = await poll(() => evaluate("(()=>{const t=document.querySelector('table[aria-label*=revenue i]');const values=[...t.querySelectorAll('tbody tr')].map(r=>Number(r.cells[1].textContent.trim()));return t.querySelectorAll('thead th')[1]?.getAttribute('aria-sort')==='ascending'&&values.length===6&&values.every((v,i)=>i===0||values[i-1]<=v)?values:null;})()"), 10000, "Actual column did not sort ascending.");
+    check("companion table sorts actual values ascending", !!actualAscendingClicked && actualAscending?.length===6, actualAscending);
+
+    const actualDescendingClicked = await evaluate("[...document.querySelectorAll('button')].some(b=>{if(b.getAttribute('aria-label')==='Sort by actual revenue descending'){b.click();return true;}return false;})");
+    const actualDescending = await poll(() => evaluate("(()=>{const t=document.querySelector('table[aria-label*=revenue i]');const values=[...t.querySelectorAll('tbody tr')].map(r=>Number(r.cells[1].textContent.trim()));return t.querySelectorAll('thead th')[1]?.getAttribute('aria-sort')==='descending'&&values.length===6&&values.every((v,i)=>i===0||values[i-1]>=v)?values:null;})()"), 10000, "Actual column did not sort descending.");
+    check("companion table sorts actual values descending", !!actualDescendingClicked && actualDescending?.length===6, actualDescending);
+    await evaluate("[...document.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')==='Sort by month ascending')?.click()");
     check("Gauge remains a separate rendered SVG meter with its accessible value", initial.gauge?.value === "64" && initial.gauge?.svg === true && initial.gauge?.label?.includes("64 percent"), initial.gauge);
     check("dark chart resolves Fluent dark foreground and surface tokens", initial.darkTheme?.foreground.toLowerCase() !== "#242424" && initial.darkTheme?.background.toLowerCase() === "#292929", initial.darkTheme);
     check("Persian chart inherits RTL direction and accessible naming", initial.rtl?.direction === "rtl" && initial.rtl?.role === "img" && !!initial.rtl?.label, initial.rtl);
@@ -178,10 +191,11 @@ try {
     const beforeData = initial.tableRows;
     await clickButton("Update data");
     const afterData = await poll(async () => {
-        const rows = await evaluate("(() => [...document.querySelectorAll('table[aria-label*=revenue i] tbody tr')].map(row=>[...row.cells].map(cell=>cell.textContent.trim())))()");
-        return rows.length === 6 && JSON.stringify(rows) !== JSON.stringify(beforeData) ? rows : null;
+        const snapshot = await evaluate("(() => ({rows:[...document.querySelectorAll('table[aria-label*=revenue i] tbody tr')].map(row=>[...row.cells].map(cell=>cell.textContent.trim())),summary:document.querySelector('p[aria-live=polite]')?.textContent?.trim()||''}))()");
+        return snapshot.rows.length === 6 && snapshot.rows.every(row=>row.length===4) && JSON.stringify(snapshot.rows) !== JSON.stringify(beforeData) ? snapshot : null;
     }, 15000, "Data update did not refresh the companion table.");
-    check("live data update changes the companion table", JSON.stringify(afterData) !== JSON.stringify(beforeData), afterData);
+    check("live data update changes the companion table", JSON.stringify(afterData.rows) !== JSON.stringify(beforeData), afterData.rows);
+    check("trend summary remains populated and is recalculated after data changes", afterData.summary.includes("Actual revenue") && afterData.summary.includes("from Jan to Jun") && afterData.summary !== initial.trendSummary, afterData.summary);
 
     const reverseClicked = await clickButton("Reverse series order");
     const restoreAvailable = await poll(() => evaluate("[...document.querySelectorAll('button')].some(b=>b.innerText.trim()==='Restore series order')"), 10000, "Series order toggle did not update.");

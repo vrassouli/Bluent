@@ -59,11 +59,20 @@ python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 ~~~
 
-Run the local Edge CDP probe against the exact built bundle and a Debug Demo host before Review. It checks keyboard Tab entry/exit, Arrow/Home/End/Escape navigation and live announcements, the Gauge SVG separately from Chart.js, LTR/RTL and dark/light themes, interaction controls, 320px reflow, browser-emulated Forced Colors and Reduced Motion. Keep this local WebAssembly run distinct from a production InteractiveServer matrix and native OS tests. Never claim spoken AT, native Contrast Themes, pixel-diff certification or designer sign-off unless actually performed.
+Run `node scripts/quality/probe_v3_chart_composition.mjs http://127.0.0.1:5089` against the exact built bundle and a refreshed Debug Demo host before Review. It checks keyboard Tab entry/exit, Arrow/Home/End/Escape navigation and live announcements (including the Target series), the 4-column sortable companion data table, live trend-summary recalculation, the Gauge SVG separately from Chart.js, LTR/RTL and dark/light themes, interaction controls, 320px reflow, browser-emulated Forced Colors and Reduced Motion. The 2026-12-14 refreshed local run is 34/34. Keep this local WebAssembly run distinct from a production InteractiveServer matrix and native OS tests. Never claim spoken AT, native Contrast Themes, pixel-diff certification or designer sign-off unless actually performed.
 
 ## Branch and status
 
 All code, docs, Skills, generated JS and tests remain on v3/issue-486-chart-composition or a task branch based on bluent-v3. Do not merge to Dev/main, publish stable NuGet packages or deploy. Project #5 advances to Review only after PR and evidence are ready, and to Done only after acceptance and merge into bluent-v3.
+
+
+## Demo companion-data contract
+
+- The Revenue mixed-chart demo composes exactly three ordered series: Actual, Forecast and Target. Each series-order branch must include one Target Dataset, never zero or two.
+- The separate HTML alternative has Month, Actual, Forecast and Target columns. Each heading is a native sort button and the owning header exposes `aria-sort`; values sort ascending/descending without changing Chart.js data order.
+- A concise polite live summary is calculated from the same Actual/Forecast data and recalculated when Update data replaces all three series.
+- The local Edge CDP chart-gallery probe checks the 4-column table, both sort directions, summary updates and Target keyboard navigation. Current demo/probe result: **34/34**.
+- This is demo composition. Do not add a public Chart parameter/API for table sorting or trend-summary behavior.
 
 ## Responsive canvas sizing
 

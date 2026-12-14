@@ -16,7 +16,7 @@
         <h3>Live composition</h3>
         <section class="p-7 rounded-5 shadow-3">
             <p>Change the child parameters and series order. The existing Chart.js instance is updated without replacing the canvas.</p>
-            <Chart role="img" aria-label="Monthly revenue chart showing actual and forecast values in thousands of dollars.">
+            <Chart role="img" aria-label="Monthly revenue chart showing actual, forecast and target values in thousands of dollars.">
                 <Title Text="@_chartTitle" />
                 <Subtitle Text="@_lineSubTitle" Size="14" />
                 <Legend Position="@_legendPosition" Display="@_showLegend" />
@@ -25,6 +25,13 @@
                 <YScale Text="@_yAxisTitle" Display="@_showYAxis" />
                 @if (_reverseSeriesOrder)
                 {
+                    <Dataset ChartType="ChartType.Line"
+                             Data="_target"
+                             Label="Target"
+                             BorderColor="@DefaultColors.Green"
+                             BackgroundColor="@DefaultColors.Green.Opacity(70)"
+                             BorderWidth="2"
+                             Smooth />
                     <Dataset ChartType="ChartType.Line"
                              Data="_forecast"
                              Label="Forecast"
@@ -56,6 +63,13 @@
                              BackgroundColor="@DefaultColors.Purple.Opacity(80)"
                              BorderWidth="2"
                              Smooth />
+                    <Dataset ChartType="ChartType.Line"
+                             Data="_target"
+                             Label="Target"
+                             BorderColor="@DefaultColors.Green"
+                             BackgroundColor="@DefaultColors.Green.Opacity(70)"
+                             BorderWidth="2"
+                             Smooth />
                 }
             </Chart>
 
@@ -76,18 +90,33 @@
                 <TextField @bind-Value="_yAxisTitle" />
             </div>
 
-            <table class="table table-sm mt-4" aria-label="Monthly revenue values represented in the chart">
-                <caption>Underlying chart data · USD thousands</caption>
+            <p class="mt-4 mb-2" aria-live="polite" aria-atomic="true">@RevenueTrendSummary</p>
+            <table class="table table-sm mt-2" aria-label="Monthly revenue values represented in the chart">
+                <caption>Underlying chart data · USD thousands. Activate a column heading to sort.</caption>
                 <thead>
-                    <tr><th scope="col">Month</th><th scope="col">Actual</th><th scope="col">Forecast</th></tr>
+                    <tr>
+                        <th scope="col" aria-sort="@GetAriaSort(MonthSortKey)">
+                            <button type="button" class="btn btn-link p-0" aria-label="@MonthSortLabel" @onclick="SortByMonth">Month @GetSortIndicator(MonthSortKey)</button>
+                        </th>
+                        <th scope="col" aria-sort="@GetAriaSort(ActualSortKey)">
+                            <button type="button" class="btn btn-link p-0" aria-label="@ActualSortLabel" @onclick="SortByActual">Actual @GetSortIndicator(ActualSortKey)</button>
+                        </th>
+                        <th scope="col" aria-sort="@GetAriaSort(ForecastSortKey)">
+                            <button type="button" class="btn btn-link p-0" aria-label="@ForecastSortLabel" @onclick="SortByForecast">Forecast @GetSortIndicator(ForecastSortKey)</button>
+                        </th>
+                        <th scope="col" aria-sort="@GetAriaSort(TargetSortKey)">
+                            <button type="button" class="btn btn-link p-0" aria-label="@TargetSortLabel" @onclick="SortByTarget">Target @GetSortIndicator(TargetSortKey)</button>
+                        </th>
+                    </tr>
                 </thead>
                 <tbody>
-                    @foreach (var month in _months)
+                    @foreach (var month in SortedMonths)
                     {
                         <tr>
                             <th scope="row">@month</th>
                             <td>@_actual[month].ToString("N1")</td>
                             <td>@_forecast[month].ToString("N1")</td>
+                            <td>@_target[month].ToString("N1")</td>
                         </tr>
                     }
                 </tbody>
@@ -241,6 +270,16 @@
         ["Jun"] = 11.8
     };
 
+    private Dictionary<string, double> _target = new()
+    {
+        ["Jan"] = 8.0,
+        ["Feb"] = 9.2,
+        ["Mar"] = 9.0,
+        ["Apr"] = 10.4,
+        ["May"] = 11.0,
+        ["Jun"] = 12.0
+    };
+
     private Dictionary<int, ScatterData<int, double>> _scatter = new()
     {
         [3] = new(3, 10.0),
@@ -256,7 +295,7 @@
     };
 
     private string _chartTitle = "Revenue performance";
-    private string _lineSubTitle = "Actual and forecast · USD thousands";
+    private string _lineSubTitle = "Actual, forecast and target · USD thousands";
     private string _xAxisTitle = "Month";
     private string _yAxisTitle = "Revenue";
     private Position _legendPosition = Position.Bottom;
@@ -265,14 +304,84 @@
     private bool _showXAxis = true;
     private bool _showYAxis = true;
     private bool _reverseSeriesOrder;
+    private string _sortColumn = MonthSortKey;
+    private bool _sortDescending;
+
+    private const string MonthSortKey = "month";
+    private const string ActualSortKey = "actual";
+    private const string ForecastSortKey = "forecast";
+    private const string TargetSortKey = "target";
 
     private string LegendPositionButtonText => $"Legend: {_legendPosition}";
+    private string MonthSortLabel => GetSortButtonLabel(MonthSortKey, "month");
+    private string ActualSortLabel => GetSortButtonLabel(ActualSortKey, "actual revenue");
+    private string ForecastSortLabel => GetSortButtonLabel(ForecastSortKey, "forecast revenue");
+    private string TargetSortLabel => GetSortButtonLabel(TargetSortKey, "target revenue");
+
+    private string RevenueTrendSummary
+    {
+        get
+        {
+            var firstMonth = _months[0];
+            var lastMonth = _months[^1];
+            var firstActual = _actual[firstMonth];
+            var lastActual = _actual[lastMonth];
+            var changePercent = firstActual == 0 ? 0 : (lastActual - firstActual) / Math.Abs(firstActual) * 100;
+            var forecastVariance = lastActual - _forecast[lastMonth];
+            var direction = changePercent >= 0 ? "increased" : "decreased";
+            var forecastPosition = forecastVariance >= 0 ? "above" : "below";
+
+            return $"Actual revenue {direction} by {Math.Abs(changePercent).ToString("N1", System.Globalization.CultureInfo.CurrentCulture)}% from {firstMonth} to {lastMonth}, finishing {Math.Abs(forecastVariance).ToString("N1", System.Globalization.CultureInfo.CurrentCulture)} thousand USD {forecastPosition} forecast.";
+        }
+    }
+
+    private IEnumerable<string> SortedMonths => _sortColumn switch
+    {
+        ActualSortKey => SortMonths(month => _actual[month]),
+        ForecastSortKey => SortMonths(month => _forecast[month]),
+        TargetSortKey => SortMonths(month => _target[month]),
+        _ => _sortDescending ? _months.Reverse() : _months
+    };
+
+    private IEnumerable<string> SortMonths(Func<string, double> selector)
+    {
+        var indexed = _months.Select((month, index) => new { month, index });
+        return _sortDescending
+            ? indexed.OrderByDescending(item => selector(item.month)).ThenBy(item => item.index).Select(item => item.month)
+            : indexed.OrderBy(item => selector(item.month)).ThenBy(item => item.index).Select(item => item.month);
+    }
+
+    private string GetAriaSort(string column) =>
+        _sortColumn != column ? "none" : _sortDescending ? "descending" : "ascending";
+
+    private string GetSortButtonLabel(string column, string label) =>
+        $"Sort by {label} {(_sortColumn == column && !_sortDescending ? "descending" : "ascending")}";
+
+    private string GetSortIndicator(string column) =>
+        _sortColumn != column ? string.Empty : _sortDescending ? "↓" : "↑";
+
+    private void SortByMonth() => ToggleSort(MonthSortKey);
+    private void SortByActual() => ToggleSort(ActualSortKey);
+    private void SortByForecast() => ToggleSort(ForecastSortKey);
+    private void SortByTarget() => ToggleSort(TargetSortKey);
+
+    private void ToggleSort(string column)
+    {
+        if (_sortColumn == column)
+            _sortDescending = !_sortDescending;
+        else
+        {
+            _sortColumn = column;
+            _sortDescending = false;
+        }
+    }
 
     private void UpdateData()
     {
         var random = Random.Shared;
         _actual = _months.ToDictionary(month => month, _ => Math.Round(random.NextDouble() * 12 + 4, 1));
         _forecast = _months.ToDictionary(month => month, _ => Math.Round(random.NextDouble() * 12 + 4, 1));
+        _target = _months.ToDictionary(month => month, _ => Math.Round(random.NextDouble() * 12 + 4, 1));
     }
 
     private void ToggleSeriesOrder() => _reverseSeriesOrder = !_reverseSeriesOrder;
