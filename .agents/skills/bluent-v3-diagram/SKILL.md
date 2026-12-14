@@ -48,7 +48,7 @@
 - The SVG is focusable and has a focus-visible outline. Forced-colors uses the system Highlight color.
 - Graph x/y coordinates and connector endpoints remain invariant under RTL. Surrounding consumer chrome should use logical CSS.
 - Use existing theme/focus roles; do not add a global token or promote draft #418 token names.
-- A local Chrome smoke on the Release-built demo verified both component routes, named toolbar controls, the named canvas group, semantic selection of Rectangle/Circle and no horizontal overflow at 390×844. This is limited browser evidence, not a full Chrome/Edge/browser matrix or a pointer/touch gesture test. Native OS contrast and spoken screen-reader behavior remain unverified.
+- A local Chrome smoke verified both component routes, named toolbar controls, the named canvas groups, semantic tool selection, responsive toolbar overflow and RTL mirroring. On the exact-head Debug host, a real desktop mouse drag created a Rectangle in both Diagram and DrawingCanvas; Undo removed and Redo restored each shape. This is limited real-pointer drawing evidence, not exhaustive touch, pointercancel/pointerleave, pan, drag-selected-node or keyboard-only graph editing. Native Windows OS contrast and spoken screen-reader behavior remain unverified.
 
 ## Verified consumer examples
 
@@ -67,4 +67,4 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 ~~~
 
-A focused renderer/source test is not a substitute for a real browser test. The local browser smoke is limited to the two demo routes, accessible-name presence, semantic Rectangle/Circle selection and 390×844 horizontal-overflow checks. Record pointer/touch gestures, keyboard-only graph editing, a browser matrix, RTL, native OS contrast, spoken AT and visual design parity as separate evidence classes. At the current checkpoint the focused suite has 12/12 tests and the full test project has 725/725; native AT and full browser/design acceptance remain open.
+A focused renderer/source test is not a substitute for a real browser test. Latest exact-head local verification (`fa7cc0c54315bcc4f9e9387a8c50aec3c3f217ea`, 2026-12-14): focused Diagram tests 12/12; full test project 730/730; Diagram and Demo.Pages Release builds 0 warnings/0 errors. Hosted exact-head checks: 54 success, 1 DataPager skip, 0 failures; Edge/WASM latest retry 100/100. Penpot page 97 contains four visually inspected ENGINEERING PROPOSAL boards; this is a delegated AI review, not a human designer sign-off or screenshot-diff acceptance. Native OS High Contrast, spoken AT, exhaustive touch/cancel/pan gestures, full keyboard graph editing and pixel-diff approval remain unverified.
