@@ -5193,7 +5193,7 @@
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
-  .bui-progress-bar > .progress > .bar {
+  .bui-progress-bar > .progress > .bar, .bui-progress-bar.indeterminate > .progress > .bar {
     background-color: Highlight;
     background-image: none;
     forced-color-adjust: none;

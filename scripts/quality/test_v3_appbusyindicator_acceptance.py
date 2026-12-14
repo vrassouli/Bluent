@@ -9,6 +9,9 @@ RUNNER = ROOT / "scripts/quality/run_v3_appbusyindicator_acceptance.ps1"
 WORKFLOW = ROOT / ".github/workflows/v3-compatibility-browsers.yml"
 WASM_ROUTE = ROOT / "src/Bluent.UI.Demo.Interactive.Client/Pages/AppBusyIndicatorsWebAssemblyProbe.razor"
 SERVER_ROUTE = ROOT / "src/Bluent.UI.Demo.SSR/Components/Pages/AppBusyIndicatorsServerProbe.razor"
+PROGRESS_SCSS = ROOT / "src/Bluent.UI/Styles/Components/_progress-bar.scss"
+PROGRESS_CSS = ROOT / "src/Bluent.UI/Styles/Components/components.css"
+SHIPPED_PROGRESS_CSS = ROOT / "src/Bluent.UI/wwwroot/bluent.ui.components.min.css"
 
 
 class AppBusyIndicatorBrowserAcceptanceTests(unittest.TestCase):
@@ -19,6 +22,9 @@ class AppBusyIndicatorBrowserAcceptanceTests(unittest.TestCase):
         cls.workflow = WORKFLOW.read_text(encoding="utf-8")
         cls.wasm_route = WASM_ROUTE.read_text(encoding="utf-8")
         cls.server_route = SERVER_ROUTE.read_text(encoding="utf-8")
+        cls.progress_scss = PROGRESS_SCSS.read_text(encoding="utf-8")
+        cls.progress_css = PROGRESS_CSS.read_text(encoding="utf-8")
+        cls.shipped_progress_css = SHIPPED_PROGRESS_CSS.read_text(encoding="utf-8-sig")
 
     def test_matrix_is_exactly_chrome_edge_by_server_wasm_and_issue_scoped(self):
         job = self.workflow.split("  app-busy-indicator-490:\n", 1)[1]
@@ -65,6 +71,15 @@ class AppBusyIndicatorBrowserAcceptanceTests(unittest.TestCase):
         self.assertIn('forcedColorAdjust', self.probe)
         self.assertIn('trackOutline', self.probe)
         self.assertIn("Browser.getVersion", self.probe)
+
+    def test_indeterminate_progress_forced_colors_override_has_sufficient_specificity_in_shipped_css(self):
+        forced_colors = self.progress_scss.split("@media (forced-colors: active)", 1)[1]
+        self.assertIn("&.indeterminate > .progress > .bar", forced_colors)
+        self.assertIn(".bui-progress-bar.indeterminate > .progress > .bar", self.progress_css)
+        compact_shipped = "".join(self.shipped_progress_css.split())
+        self.assertIn(".bui-progress-bar.indeterminate>.progress>.bar", compact_shipped)
+        self.assertIn("background-color:Highlight", compact_shipped)
+        self.assertIn("background-image:none", compact_shipped)
 
     def test_runner_uses_production_publish_and_unique_owned_browser_profile(self):
         self.assertIn("dotnet publish $project --configuration Release", self.runner)

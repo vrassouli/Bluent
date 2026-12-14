@@ -28,6 +28,16 @@ All three remain DRAFT. This is an editable engineering design, not an independe
 
 Production-published InteractiveServer reuses this exact showcase at `/compatibility/app-busy-indicators-server` through `src/Bluent.UI.Demo.SSR/Components/Pages/AppBusyIndicatorsServerProbe.razor`. The regular `/components/app-busy-indicators` page remains the shared showcase route; the explicit compatibility route is used for runtime acceptance.
 
+### Production-published Chrome runtime — passed locally in both render modes
+
+- Browser: Chrome `159.0.8154.58` (headless CDP), macOS `27.2.1` (Product Build `26B131`).
+- Host: current Release `dotnet publish` output for `Bluent.UI.Demo.SSR`, launched in `Production` from the publish directory at `http://127.0.0.1:5184` so the shipped static-web-assets CSS is loaded.
+- Routes: `/compatibility/app-busy-indicators-server` (`InteractiveServer`) and `/compatibility/app-busy-indicators-wasm` (`WebAssembly`); both use the same production showcase.
+- Result: **22/22 assertions passed in InteractiveServer and 22/22 in WebAssembly**. Both JSON summaries are retained in `chrome-local/`.
+- Coverage: idle/active transitions, accessibility tree name, explicit `aria-busy`, overlapping operations, background-thread notifications, local composition, RTL/Persian labeling, light/dark Fluent colors, reduced-motion one-shot behavior, forced-colors system outline and actual system `Highlight` color, 320px viewport without horizontal overflow, zero console errors and zero uncaught runtime exceptions.
+- CDP pointer-coordinate events drove the actual showcase controls. The 320px screenshots are retained for both render modes; active-state screenshots are also retained.
+- Forced-colors and reduced-motion are Chromium media emulation, not native macOS/Windows Contrast Themes. This does not claim spoken screen-reader acceptance or native OS contrast certification.
+
 ### Production-published Safari runtime — passed with viewport limitation
 
 - Browser: Safari 27.2 (`safaridriver` 27.2), macOS 27.2.1 (Product Build 26B131).
@@ -43,7 +53,7 @@ Production-published InteractiveServer reuses this exact showcase at `/compatibi
 
 The repository now has an Issue #490-only hosted browser matrix in `.github/workflows/v3-compatibility-browsers.yml`, using the actual shared showcase and a production-published SSR host. It runs four independent jobs: **Chrome / InteractiveServer**, **Chrome / WebAssembly**, **Edge / InteractiveServer**, and **Edge / WebAssembly**. Routes are `/compatibility/app-busy-indicators-server` and `/compatibility/app-busy-indicators-wasm`.
 
-Each job drives real pointer coordinates through CDP and records active/idle transitions, concurrent operations, background-thread notifications, nested/local composition, RTL/Persian labeling, progressbar accessible name and indeterminate value omission, pointer/focus behavior, light/dark Fluent theme-token resolution, reduced-motion one-shot animation, forced-colors system tokens (browser emulation only), and a 320px viewport. JSON and viewport PNG evidence are uploaded as job artifacts. These four jobs are **pending** until the dedicated workflow runs on the pushed PR head.
+Each job drives real pointer coordinates through CDP and records active/idle transitions, concurrent operations, background-thread notifications, nested/local composition, RTL/Persian labeling, progressbar accessible name and indeterminate value omission, pointer/focus behavior, light/dark Fluent theme-token resolution, reduced-motion one-shot animation, forced-colors system tokens (browser emulation only), and a 320px viewport. JSON and viewport PNG evidence are uploaded as job artifacts. The previous hosted run on head `090716d1` exposed the inherited ProgressBar selector-specificity defect in all four cells; the SCSS and shipped CSS are now corrected, and the same Chrome probe passes locally in both render modes (22/22 each). The four hosted Chrome/Edge cells must still pass on the new pushed head before acceptance.
 
 The shared #425 Chrome/WebAssembly job on head `442a0a8b` separately reported **79/79 Blazor assertions passed** and then failed during the native zoom runner's cleanup: `spawnSync powershell.exe ETIMEDOUT`. That is a harness cleanup failure after the assertions, not a component assertion failure; the overall job remains red and is not counted as a pass. The dedicated matrix avoids the site-zoom cleanup runner and launches a headless browser with a unique per-job profile.
 
@@ -67,15 +77,15 @@ dotnet build src/Bluent.UI.Utilities/Bluent.UI.Utilities.csproj --configuration 
 dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --filter FullyQualifiedName~AppBusyIndicatorTests --no-restore
 ```
 
-Recorded at this checkpoint: Utilities Release build passes with 0 warnings / 0 errors; focused AppBusyIndicator tests pass 8/8. The production-published Safari InteractiveServer checks above passed at the minimum available 336px viewport; they do not certify WebAssembly, 320px, browser-emulated reduced-motion/forced-colors, native OS contrast or spoken assistive technology.
+Recorded at this checkpoint: full Release solution build passes with **0 warnings / 0 errors** and full solution tests pass **726/726**; focused AppBusyIndicator tests pass 8/8; AppBusyIndicator browser source-acceptance tests pass 6/6; compiled public-contract tests pass 26/26; additive API ledger tests pass 8/8; Component Lab acceptance tests pass 15/15; public inventory tests pass 20/20. The production-published Chrome checks above pass 22/22 in both render modes, including browser-emulated reduced-motion/forced-colors and a 320px viewport. Safari InteractiveServer also passed at its minimum available 336px viewport. These results do not certify native OS contrast themes or spoken assistive technology.
 
 ## Required before Review
 
 - Full Release solution build and test suite.
 - Demo.Pages, SSR and WebAssembly host builds.
 - Component Lab / family coverage integration compatible with the open #421 workstream.
-- Chrome and Edge in WebAssembly and production-published InteractiveServer, including initial busy state, concurrent operations, background events, aria name, RTL, theme, reduced motion, forced colors and narrow viewport. Safari InteractiveServer is already covered above; Safari's current WebDriver environment cannot reach 320px (336px minimum).
-- Verify exact runtime behavior of reduced-motion and forced-colors inherited from ProgressBar. Label emulation as browser emulation; do not claim native OS High Contrast from browser media emulation.
+- Exact-head hosted Chrome and Edge in WebAssembly and production-published InteractiveServer, including initial busy state, concurrent operations, background events, aria name, RTL, theme, reduced motion, forced colors and narrow viewport. Chrome local now passes both render modes; Safari InteractiveServer is also covered above. Safari's current WebDriver environment cannot reach 320px (336px minimum).
+- Retain exact-head hosted Edge and Chrome matrix results. Local Chrome has verified ProgressBar reduced-motion and forced-colors behavior against the shipped CSS; label media emulation as browser emulation and do not claim native OS High Contrast from browser media emulation.
 - Retain exact-head JSON and screenshot artifacts, then record commit SHA and pass counts here.
 - AI-performed code/design/accessibility review with findings and fixes. Do not claim native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or independent human designer acceptance unless actually performed.
 
@@ -95,11 +105,11 @@ Review type: **AI-performed delegated review** of source, API, design record, do
 | Aggregate service state | Pass | Unmatched release is ignored; only 0↔1 edges notify; callbacks run outside the lock; pending transitions are FIFO under concurrent/reentrant calls. Eight focused tests include 2,000 parallel acquire/release pairs. |
 | Blazor lifecycle and threading | Pass | Subscribe-then-snapshot initial state; background events marshal through `InvokeAsync`; disposal unsubscribes and ignores late callbacks. Focused renderer tests pass. |
 | Semantics and accessible name | Pass | Existing indeterminate ProgressBar retains progressbar semantics without `aria-valuenow`; `AriaLabel` or localized English/fa-IR name is supplied. Host owns explicit `aria-busy`, task announcements and result/error semantics. Safari DOM checks also verified no focus stop and pointer-through wrapper. |
-| Fluent 2 / theme composition | Partial | Uses the existing Fluent-aligned ProgressBar and its theme/motion implementation; no duplicate spinner, color or motion tokens were introduced. Dedicated AppBusyIndicator Penpot boards are present but remain DRAFT. Exact pixel parity and a separate forced-colors/reduced-motion runtime pass are not claimed. |
-| RTL / responsive | Pass with limitation | Safari production InteractiveServer validated the RTL Persian accessible name and no horizontal overflow at its narrowest available 336px viewport. Safari WebDriver would not provide a 320px viewport, so 320px is not claimed. |
+| Fluent 2 / theme composition | Partial | Uses the existing Fluent-aligned ProgressBar and its theme/motion implementation; no duplicate spinner, color or motion tokens were introduced. Chrome browser-emulated reduced-motion/forced-colors checks pass in both render modes. Dedicated AppBusyIndicator Penpot boards remain DRAFT; exact pixel parity and native Contrast Themes are not claimed. |
+| RTL / responsive | Pass with limitation | Chrome production-published InteractiveServer and WebAssembly both validated the RTL Persian accessible name and no horizontal overflow at 320px. Safari InteractiveServer also passed at its narrowest available 336px viewport; Safari WebDriver would not provide 320px. |
 | Documentation / migration / Skill / inventory | Pass | Canonical v3 reference, design/API contract, API/asset inventory, M74 migration row, task Skill, evidence, `docs/v3/README.md`, `llms.txt`, changelog and compiled public contract updated. Source inventory remains 66 families; public contract audit has 140 types / 855 declared component properties. |
 | Full build and tests | Pass | Release solution build: 0 warnings / 0 errors. Full solution tests: 726/726. Inventory unit tests: 20/20. Docs contract, Skills contract, compiled API snapshot and Markdown links pass. |
-| Real browser runtime | Partial | Production-published InteractiveServer Safari run passed initial, single, overlapping, background-thread, local placement, RTL, ARIA and 336px narrow viewport cases. Browser interaction was dispatched using page `HTMLElement.click()` because Safari WebDriver coordinate clicks did not trigger the Blazor event in this setup. Chrome/Edge and WebAssembly matrix remains open. |
+| Real browser runtime | Partial | Production-published Safari InteractiveServer passed its supported cases. Production-published Chrome 159 passed **22/22** in InteractiveServer and **22/22** in WebAssembly using CDP pointer coordinates, including emulated reduced-motion/forced-colors and 320px reflow. Hosted Edge confirmation remains open; Safari viewport floor is 336px. |
 
 ### Findings and remediation
 
@@ -109,9 +119,10 @@ Review type: **AI-performed delegated review** of source, API, design record, do
 - **High — background event could update renderer from the wrong dispatcher:** fixed with `InvokeAsync` and disposal guards.
 - **Medium — indeterminate progressbar lacked an accessible name:** fixed with `AriaLabel` and localized English/fa-IR resource fallback.
 - **Medium — interactive demo boolean `aria-busy` rendered as an empty attribute:** fixed to explicit `true` / `false` strings and reverified in Safari.
+- **Medium — ProgressBar forced-colors rule lost to the more specific indeterminate gradient selector:** fixed in `_progress-bar.scss`; regenerated compiled and shipped CSS; Chrome verifies the forced-colors bar equals the actual system `Highlight` color with its gradient removed in both render modes.
 - **Medium — shared showcase was static SSR in the runtime test host:** fixed by adding a production `InteractiveServer` probe route that reuses the same showcase, not a second demo.
-- **Residual:** native Windows High Contrast, spoken NVDA/JAWS/VoiceOver/Narrator output, browser-emulated reduced-motion/forced-colors, Chrome/Edge, WebAssembly, physical-pointer input and a 320px viewport have not been verified in this environment. No claim is made for these.
+- **Residual:** native Windows/macOS contrast-theme behavior and spoken NVDA/JAWS/VoiceOver/Narrator output have not been verified. Edge hosted confirmation remains open. Chrome was tested with CDP pointer-coordinate input (not a physical mouse); Safari's 336px WebDriver viewport floor still applies. Browser-emulated reduced-motion/forced-colors and 320px reflow are verified in Chrome for both render modes, but are not native OS/AT certification.
 
 ### Review disposition
 
-No unresolved source-level high-severity issue remains in the reviewed scope. This issue is **not advanced to Review** while the independent #421 component coverage/demo gate remains open and the broader Chrome/Edge/WebAssembly matrix is outstanding. Keep #490 at `In progress`; retain the DRAFT PR against `bluent-v3` as the reviewable implementation checkpoint. Do not mark #421 Done, do not mark #490 Done, and do not merge/publish to 2.x.
+No unresolved source-level high-severity issue remains in the reviewed scope. This issue is **not advanced to Review** while the independent #421 component coverage/demo gate remains open and the exact-head hosted Chrome/Edge matrix is outstanding. Keep #490 at `In progress`; retain the DRAFT PR against `bluent-v3` as the reviewable implementation checkpoint. Do not mark #421 Done, do not mark #490 Done, and do not merge/publish to 2.x.

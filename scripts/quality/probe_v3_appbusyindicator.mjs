@@ -152,6 +152,16 @@ async function state() {
             const bar = element.querySelector('.bar');
             const progress = element.querySelector('.progress');
             const barStyle = getComputedStyle(bar);
+            const forcedColorsActive = matchMedia('(forced-colors: active)').matches;
+            const systemColor = (name) => {
+                if (!forcedColorsActive) return null;
+                const probe = document.createElement('span');
+                probe.style.color = name;
+                document.body.appendChild(probe);
+                const value = getComputedStyle(probe).color;
+                probe.remove();
+                return value;
+            };
             return {
                 label: element.getAttribute('aria-label'),
                 valueNow: element.getAttribute('aria-valuenow'),
@@ -164,6 +174,7 @@ async function state() {
                 barBackground: barStyle.backgroundColor,
                 barBackgroundImage: barStyle.backgroundImage,
                 forcedColorAdjust: barStyle.forcedColorAdjust,
+                systemHighlight: systemColor('Highlight'),
                 trackBackground: getComputedStyle(progress).backgroundColor,
                 trackOutline: getComputedStyle(progress).outlineStyle
             };
@@ -297,7 +308,10 @@ try {
     const forced = await waitForBars(1, 5000);
     check("forced-colors browser emulation is active", forced.forcedColors === true, forced.forcedColors);
     check("forced-colors uses system outline and Highlight segment",
-        forced.progressBars[0]?.trackOutline !== "none" && forced.progressBars[0]?.forcedColorAdjust === "none" && forced.progressBars[0]?.barBackgroundImage === "none", forced.progressBars[0]);
+        forced.progressBars[0]?.trackOutline !== "none" &&
+        forced.progressBars[0]?.forcedColorAdjust === "none" &&
+        forced.progressBars[0]?.barBackground === forced.progressBars[0]?.systemHighlight &&
+        forced.progressBars[0]?.barBackgroundImage === "none", forced.progressBars[0]);
     await waitForBars(0, 7000);
 
     // Restore media emulation before checking the narrow layout.

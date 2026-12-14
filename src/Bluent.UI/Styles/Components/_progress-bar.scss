@@ -78,11 +78,12 @@
             background-color: Canvas;
             outline: 1px solid CanvasText;
             outline-offset: -1px;
-            > .bar {
-                background-color: Highlight;
-                background-image: none;
-                forced-color-adjust: none;
-            }
+        }
+        > .progress > .bar,
+        &.indeterminate > .progress > .bar {
+            background-color: Highlight;
+            background-image: none;
+            forced-color-adjust: none;
         }
         > .message-bar {
             color: CanvasText;
