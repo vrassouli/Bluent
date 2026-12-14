@@ -74,6 +74,7 @@ All code, docs, Skills, generated JS and tests remain on v3/issue-486-chart-comp
 - The local Edge CDP chart-gallery probe checks the 4-column table, both sort directions, summary updates and Target keyboard navigation. Current demo/probe result: **43/43**.
 - This is demo composition. Do not add a public Chart parameter/API for table sorting or trend-summary behavior.
 - `DynamicChartBuilder.razor` is a demo-only `PropertyEditor` composition. The chart preview and semantic table derive from one editable settings model; chart-level properties, series, and category/value points update immediately. Series collection Add/Remove/Reorder remains within the existing PropertyEditor/CommandManager behavior, with shared Undo/Redo and Reset controls. The local Edge probe verifies title edits, data-point edits, chart-type selection, Add and Undo/Redo. Do not promote this sample model into a public Chart editing API.
+- The Builder design source is the dedicated Penpot Page 95 board `cc9c0965-9d7a-8047-8009-18685736dba2` in file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`. Keep the desktop Demo composition at `col-xl-4` / `col-xl-8`; its default Actual/Forecast/Target six-month values and semantic table match the board. The board status records delegated AI review only, not independent human sign-off or pixel-diff certification.
 
 ## Responsive canvas sizing
 
