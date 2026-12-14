@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Globalization;
 using Bluent.UI.Charts.ChartJs;
 using Microsoft.AspNetCore.Components;
 
@@ -12,6 +12,9 @@ public abstract class Dataset : ComponentBase
 
 public class Dataset<TKey, TValue> : Dataset, IDisposable
 {
+    private KeyValuePair<TKey, TValue>[] _dataSnapshot = [];
+    private CultureInfo _dataCulture = CultureInfo.CurrentCulture;
+
     [CascadingParameter] public Chart Chart { get; set; } = default!;
     [Parameter, EditorRequired] public IEnumerable<KeyValuePair<TKey, TValue>> Data { get; set; } = default!;
     [Parameter] public ChartType ChartType { get; set; } = ChartType.Bar;
@@ -23,32 +26,31 @@ public class Dataset<TKey, TValue> : Dataset, IDisposable
     [Parameter] public bool BorderSkipped { get; set; }
     [Parameter] public bool Smooth { get; set; }
     [Parameter] public FillTarget? FillTarget { get; set; }
-    
-    internal override IEnumerable<object?> Keys => Data.Select(x => (object?)x.Key);
+
+    internal override IEnumerable<object?> Keys =>
+        _dataSnapshot.Select(item => (object?)Convert.ToString(item.Key, _dataCulture));
+
+    protected override void OnParametersSet()
+    {
+        if (Chart is null)
+        {
+            throw new InvalidOperationException($"{nameof(Dataset)} should be nested in a Chart component.");
+        }
+
+        _dataCulture = CultureInfo.CurrentCulture;
+        _dataSnapshot = Data?.ToArray() ?? [];
+        Chart.Add(this);
+        base.OnParametersSet();
+    }
 
     public void Dispose()
     {
-        Chart.Remove(this);
-    }
-
-    protected override void OnInitialized()
-    {
-        if (Chart is null)
-            throw new InvalidOperationException($"{nameof(Dataset)} should be nested in a Chart component.");
-
-        Chart.Add(this);
-
-        base.OnInitialized();
+        Chart?.Remove(this);
     }
 
     internal override ChartDataset ToDataset(IEnumerable<string> keys)
     {
-        AreaFill? fill = null;
-
-        if (FillTarget is not null)
-        {
-            fill = new AreaFill(FillTarget.Value);
-        }
+        AreaFill? fill = FillTarget is null ? null : new AreaFill(FillTarget.Value);
 
         return new ChartDataset(ChartType, GetValues(keys))
         {
@@ -62,21 +64,20 @@ public class Dataset<TKey, TValue> : Dataset, IDisposable
             Tension = Smooth ? 0.4f : null
         };
     }
-    
-    private IEnumerable GetValues(IEnumerable<string> keys)
-    {
-        List<TValue> list = new List<TValue>();
 
-        if (Data.Any())
+    private IEnumerable<TValue> GetValues(IEnumerable<string> keys)
+    {
+        var valuesByKey = new Dictionary<string, TValue>(StringComparer.Ordinal);
+
+        foreach (var pair in _dataSnapshot)
         {
-            foreach (var key in keys)
-            {
-                var value = Data.FirstOrDefault(x => x.Key?.ToString() == key).Value;
-                list.Add(value);
-            }
+            var key = Convert.ToString(pair.Key, _dataCulture) ?? string.Empty;
+            valuesByKey.TryAdd(key, pair.Value);
         }
 
-        return list;
+        foreach (var key in keys)
+        {
+            yield return valuesByKey.TryGetValue(key, out var value) ? value : default!;
+        }
     }
-
 }

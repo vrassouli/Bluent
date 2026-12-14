@@ -1,0 +1,61 @@
+# Chart composition — design and API contract (#486)
+
+## Status and intent
+
+The editable Penpot artifact is an engineering design proposal. It is not represented as an independent designer sign-off or pixel-diff certification. Implementation remains unreleased on the isolated Bluent v3 task branch.
+
+Preserve Chart composition and Chart.js-specific capabilities while aligning the canvas presentation with Fluent 2 theme tokens. Do not flatten the separate Gauge SVG visualization into Chart.js and do not invent a new charting abstraction.
+
+## Authoritative editable design artifact
+
+Owned Penpot file: Bluent v3 Design System
+File ID: b64f6665-c9ab-80b5-8008-c4ac99d9d000
+Page: 95 · Chart composition · #486
+Page ID: 1af586cb-2d33-8029-8009-177962d58f87
+
+| Board | Node ID | Coverage |
+|---|---|---|
+| Composition anatomy & mixed chart | 1af586cb-2d33-8029-8009-177988efe833 | Chart host, mixed series, title/subtitle, legend, tooltip and axes. |
+| Themes, direction & responsive states | 1af586cb-2d33-8009-17798b3cdef4 | Light/Dark, Persian RTL, narrow container and zoom/reflow considerations. |
+| Interaction & accessibility contract | 1af586cb-2d33-8009-177990032e5b | Accessible name, data alternative, focus/keyboard boundary, forced colours, reduced motion and lifecycle. |
+
+The page contains three editable boards. They remain explicitly labelled DRAFT · DESIGN PROPOSAL · NOT APPROVED until design-to-code parity has been reviewed and the decision is recorded. The boards are not screenshots or a modified copy of the read-only upstream Fluent kit.
+
+## API inventory and compatibility
+
+The source-backed Blazor surface is documented in chart-composition.md. This task retains the existing consumer parameter, enum, constructor and method signatures; it does not add a new Dataset key parameter.
+
+The public CLR surface includes both Razor components and lower-level supporting types: ChartType, Position, FillTarget, ScatterData<TX,TY>, DefaultColors, ChartJsColor, ChartFontConfig, ChartPaddingConfig, ChartPlugin, ChartScale, ChartTitlePlugin, ChartTooltipPlugin and ChartColorsPlugin. ChartDataset, ChartConfig, ChartOptions, ChartData, AreaFill, ChartSubtitlePlugin and ChartLegendPlugin are internal implementation details.
+
+The current API has no stable dataset key. JavaScript therefore preserves a labelled series by matching chart type plus label. Duplicate or missing labels fall back to the prior position. Adding a public key parameter is outside this issue.
+
+## Visual and theme rules
+
+- Resolve Chart.js defaults from the current canvas' computed theme scope, not from global Chart.defaults.
+- Use existing Fluent 2 semantic roles for text, secondary text, neutral strokes, tooltip surface, brand and palette colours.
+- Explicit Chart.js options and explicit dataset colours are authoritative over defaults.
+- Derive Chart.js legend and tooltip rtl/textDirection defaults from the canvas computed direction; preserve consumer overrides.
+- Keep charts in separate brand/theme scopes independent on the same page.
+- Do not add global design tokens or change released 2.x theme files.
+- Preserve responsive Chart.js sizing. Verify against the measured parent after Blazor hydration; do not claim 400% zoom or mobile runtime coverage without an actual browser probe.
+
+## Interaction and accessibility rules
+
+- The component does not invent a consumer accessible name. Use inherited AdditionalAttributes on Chart for a name/description.
+- Provide an equivalent HTML data table or textual summary for important values.
+- Do not rely on a hover-only tooltip as the sole data presentation.
+- Respect prefers-reduced-motion and forced-colors system preferences.
+- Under a dir=rtl host, Chart.js keeps the existing category/data sequence but receives RTL legend/tooltip text direction.
+- The canvas is a keyboard-operated chart surface, not a set of individual semantic DOM controls: Tab enters it; ArrowLeft/ArrowRight move across data points (RTL-aware); ArrowUp/ArrowDown change the active series; Home/End jump to the first/last point; Escape clears selection. The selected series/category/value is announced through a polite live region. This is browser-verified keyboard/live-region behavior, not proof of spoken native screen-reader output.
+- Destroy the Chart.js instance and remove theme observers/media listeners on disposal or reinitialization.
+
+## Deliberate boundaries
+
+- Gauge remains a separate SVG component with its existing API.
+- Gauge configuration other than Value is currently captured at first initialization; live reconfiguration is not implied.
+- No new chart type, drilldown, editing, export, streaming, data-provider or per-dataset stable-key API is added.
+- A working Penpot board, source review or successful build alone does not prove complete design parity, WCAG conformance, native Windows contrast behavior or spoken assistive-technology acceptance.
+
+## Evidence and decisions
+
+The exact build/test/browser evidence and remaining limitations are tracked in the Issue #486 evidence record. Engineering review is an AI-performed review and must not be described as a human designer sign-off.

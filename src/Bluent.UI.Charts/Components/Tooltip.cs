@@ -1,33 +1,38 @@
-﻿using Bluent.UI.Charts.ChartJs;
+using Bluent.UI.Charts.ChartJs;
 using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Charts.Components;
 
 public class Tooltip : ComponentBase, IDisposable
 {
-    private ChartPlugin _plugin = default!;
+    private ChartPlugin? _plugin;
 
     [CascadingParameter] public ChartJs Chart { get; set; } = default!;
     [Parameter] public bool Enabled { get; set; } = true;
 
-    public void Dispose()
-    {
-        Chart.Remove(_plugin);
-    }
-
-    protected override void OnInitialized()
+    protected override void OnParametersSet()
     {
         if (Chart is null)
-            throw new InvalidOperationException($"Tooltip should be nested in a Chart component.");
+        {
+            throw new InvalidOperationException($"{nameof(Tooltip)} should be nested in a Chart component.");
+        }
 
-        _plugin = ToPlugin();
+        if (_plugin is not null)
+        {
+            Chart.Remove(_plugin);
+        }
+
+        _plugin = new ChartTooltipPlugin(Enabled);
         Chart.Add(_plugin);
-
-        base.OnInitialized();
+        base.OnParametersSet();
     }
 
-    private ChartPlugin ToPlugin()
+    public void Dispose()
     {
-        return new ChartTooltipPlugin(Enabled);
+        if (_plugin is not null)
+        {
+            Chart.Remove(_plugin);
+            _plugin = null;
+        }
     }
 }

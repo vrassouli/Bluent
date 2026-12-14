@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Bluent.Core;
 using Bluent.UI.Charts.ChartJs;
 using Bluent.UI.Charts.Interops;
@@ -92,6 +92,7 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
 
     internal void Add(Dataset dataset)
     {
+        DatasetsList.Remove(dataset);
         DatasetsList.Add(dataset);
         //StateHasChanged();
     }
@@ -137,20 +138,27 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
     
     public static List<string> MergeOrderedLists(IEnumerable<IEnumerable> lists)
     {
-        var graph = new Dictionary<string, HashSet<string>>();
-        var indegree = new Dictionary<string, int>();
+        ArgumentNullException.ThrowIfNull(lists);
+
+        var graph = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        var indegree = new Dictionary<string, int>(StringComparer.Ordinal);
+        var firstSeen = new Dictionary<string, int>(StringComparer.Ordinal);
 
         foreach (var list in lists)
         {
+            if (list is null)
+                continue;
+
             var items = list
                 .Cast<object?>()
-                .Select(x => x?.ToString() ?? string.Empty)
+                .Select(x => Convert.ToString(x, System.Globalization.CultureInfo.CurrentCulture) ?? string.Empty)
                 .ToList();
 
             foreach (var item in items)
             {
-                graph.TryAdd(item, []);
+                graph.TryAdd(item, new HashSet<string>(StringComparer.Ordinal));
                 indegree.TryAdd(item, 0);
+                firstSeen.TryAdd(item, firstSeen.Count);
             }
 
             for (var i = 0; i < items.Count - 1; i++)
@@ -166,16 +174,15 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
             }
         }
 
-        var queue = new Queue<string>(
-            indegree
-                .Where(x => x.Value == 0)
-                .Select(x => x.Key));
+        // Keep otherwise-unconstrained labels in their first-seen order.
+        var queue = new PriorityQueue<string, int>();
+        foreach (var item in indegree.Where(x => x.Value == 0).Select(x => x.Key))
+            queue.Enqueue(item, firstSeen[item]);
 
-        var result = new List<string>();
+        var result = new List<string>(indegree.Count);
 
-        while (queue.Count > 0)
+        while (queue.TryDequeue(out var current, out _))
         {
-            var current = queue.Dequeue();
             result.Add(current);
 
             foreach (var next in graph[current])
@@ -183,13 +190,22 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
                 indegree[next]--;
 
                 if (indegree[next] == 0)
-                    queue.Enqueue(next);
+                    queue.Enqueue(next, firstSeen[next]);
             }
         }
 
         if (result.Count != indegree.Count)
-            throw new InvalidOperationException("Lists contain conflicting orderings.");
+        {
+            var conflictingLabels = indegree
+                .Where(item => item.Value > 0)
+                .OrderBy(item => firstSeen[item.Key])
+                .Select(item => item.Key);
+
+            throw new InvalidOperationException(
+                $"Lists contain conflicting orderings. Labels involved in the conflict: {string.Join(", ", conflictingLabels)}.");
+        }
 
         return result;
     }
+
 }

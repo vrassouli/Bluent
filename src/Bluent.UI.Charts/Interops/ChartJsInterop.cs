@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Charts.ChartJs;
+using Bluent.UI.Charts.ChartJs;
 using Bluent.UI.Charts.Interops.Abstractions;
 using Microsoft.JSInterop;
 using System.Text.Json;
@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace Bluent.UI.Charts.Interops;
 
-internal class ChartJsInterop : IAsyncDisposable
+internal sealed class ChartJsInterop : IAsyncDisposable
 {
     private readonly IChartJsHost _host;
     private readonly Lazy<Task<IJSObjectReference>> _moduleTask;
@@ -14,23 +14,16 @@ internal class ChartJsInterop : IAsyncDisposable
     private IJSObjectReference? _reference;
     private DotNetObjectReference<IChartJsHost>? _hostReference;
 
-    private DotNetObjectReference<IChartJsHost> HostReference
-    {
-        get
-        {
-            if (_hostReference == null)
-                _hostReference = DotNetObjectReference.Create(_host);
-
-            return _hostReference;
-        }
-    }
+    private DotNetObjectReference<IChartJsHost> HostReference =>
+        _hostReference ??= DotNetObjectReference.Create(_host);
 
     public ChartJsInterop(IChartJsHost host, IJSRuntime jsRuntime)
     {
         _host = host;
         _moduleTask = new(() =>
-            jsRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/Bluent.UI.Charts/bluent.ui.charts.js")
-                .AsTask());
+            jsRuntime.InvokeAsync<IJSObjectReference>(
+                "import",
+                "./_content/Bluent.UI.Charts/bluent.ui.charts.js").AsTask());
     }
 
     public async ValueTask DisposeAsync()
@@ -38,20 +31,40 @@ internal class ChartJsInterop : IAsyncDisposable
         try
         {
             await DestroyAsync();
-
-            if (_reference != null)
-                await _reference.DisposeAsync();
-
-            if (_module != null)
-                await _module.DisposeAsync();
-
-            if (_hostReference != null)
-                _hostReference.Dispose();
         }
-        catch (Exception)
+        catch (JSDisconnectedException)
         {
-            // swallow!
+            // The browser context is already gone; JS resources disappear with it.
         }
+
+        if (_reference is not null)
+        {
+            try
+            {
+                await _reference.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser context is already gone.
+            }
+        }
+
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser context is already gone.
+            }
+        }
+
+        _hostReference?.Dispose();
+        _reference = null;
+        _module = null;
+        _hostReference = null;
     }
 
     public async Task InitializeAsync(ChartConfig config)
@@ -61,32 +74,21 @@ internal class ChartJsInterop : IAsyncDisposable
         {
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault
         };
-        var json = JsonSerializer.Serialize(config, jsonOptions);
-        Console.WriteLine(json);
+        Console.WriteLine(JsonSerializer.Serialize(config, jsonOptions));
 #endif
 
-        try
-        {
-            var module = await GetModuleAsync();
-            await module.InvokeVoidAsync("init", config);
-        }
-        catch
-        {
-            // swallow!
-        }
+        var chart = await GetChartAsync();
+        await chart.InvokeVoidAsync("init", config);
     }
 
     public async Task DestroyAsync()
     {
-        try
+        if (_reference is null)
         {
-            var module = await GetModuleAsync();
-            await module.InvokeVoidAsync("destroy");
+            return;
         }
-        catch
-        {
-            // swallow!
-        }
+
+        await _reference.InvokeVoidAsync("destroy");
     }
 
     public async Task UpdateAsync(ChartConfig config)
@@ -96,21 +98,25 @@ internal class ChartJsInterop : IAsyncDisposable
         {
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault
         };
-        var json = JsonSerializer.Serialize(config, jsonOptions);
-        Console.WriteLine(json);
+        Console.WriteLine(JsonSerializer.Serialize(config, jsonOptions));
 #endif
-        
-        var module = await GetModuleAsync();
-        await module.InvokeVoidAsync("update", config);
+
+        var chart = await GetChartAsync();
+        await chart.InvokeVoidAsync("update", config);
     }
 
-    private async Task<IJSObjectReference> GetModuleAsync()
+    private async Task<IJSObjectReference> GetChartAsync()
     {
-        if (_module == null)
+        if (_module is null)
+        {
             _module = await _moduleTask.Value;
+        }
 
-        if (_reference == null)
-            _reference = await _module.InvokeAsync<IJSObjectReference>("ChartJs.create", HostReference, _host.Id);
+        if (_reference is null)
+        {
+            _reference = await _module.InvokeAsync<IJSObjectReference>(
+                "ChartJs.create", HostReference, _host.Id);
+        }
 
         return _reference;
     }

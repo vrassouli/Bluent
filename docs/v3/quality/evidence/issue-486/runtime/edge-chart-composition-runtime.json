@@ -1,0 +1,476 @@
+{
+  "issue": 486,
+  "browser": "Microsoft Edge (headless CDP)",
+  "route": "/components/charts",
+  "base": "http://127.0.0.1:5089",
+  "capturedAt": "2026-12-14T05:49:17.685Z",
+  "checks": [
+    {
+      "name": "Charts route and showcase title render",
+      "passed": true,
+      "detail": "Charts"
+    },
+    {
+      "name": "chart gallery renders multiple non-zero canvas surfaces",
+      "passed": true,
+      "detail": {
+        "gauge": {
+          "label": "Service availability, 64 percent",
+          "value": "64",
+          "svg": true,
+          "text": "64 %"
+        },
+        "title": "Charts",
+        "canvasCount": 13,
+        "firstCanvas": {
+          "width": 477,
+          "height": 238,
+          "clientWidth": 477,
+          "clientHeight": 238.5,
+          "role": "img",
+          "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+          "tabIndex": 0,
+          "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+          "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+        },
+        "tableRows": [
+          [
+            "Jan",
+            "8.2",
+            "7.9"
+          ],
+          [
+            "Feb",
+            "9.5",
+            "8.8"
+          ],
+          [
+            "Mar",
+            "7.8",
+            "8.7"
+          ],
+          [
+            "Apr",
+            "11.2",
+            "9.6"
+          ],
+          [
+            "May",
+            "10.4",
+            "11.1"
+          ],
+          [
+            "Jun",
+            "12.6",
+            "11.8"
+          ]
+        ],
+        "darkTheme": {
+          "foreground": "#fff",
+          "background": "#292929",
+          "direction": "ltr"
+        },
+        "rtl": {
+          "direction": "rtl",
+          "role": "img",
+          "label": "نمودار درآمد ماهانه"
+        },
+        "buttons": [
+          "Update data",
+          "Reverse series order",
+          "Hide legend",
+          "Disable tooltip",
+          "Hide X scale",
+          "Hide Y scale",
+          "Legend: Bottom"
+        ]
+      }
+    },
+    {
+      "name": "primary canvas exposes a consumer-provided accessible name",
+      "passed": true,
+      "detail": {
+        "width": 477,
+        "height": 238,
+        "clientWidth": 477,
+        "clientHeight": 238.5,
+        "role": "img",
+        "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+      }
+    },
+    {
+      "name": "chart canvas is keyboard focusable and documents its shortcuts",
+      "passed": true,
+      "detail": {
+        "width": 477,
+        "height": 238,
+        "clientWidth": 477,
+        "clientHeight": 238.5,
+        "role": "img",
+        "label": "Monthly revenue chart showing actual and forecast values in thousands of dollars.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status"
+      }
+    },
+    {
+      "name": "Tab transfers focus to the chart and announces the first series and data point",
+      "passed": true,
+      "detail": {
+        "focusAnchor": {
+          "anchorActive": true,
+          "canvasTabIndex": 0
+        },
+        "focusSnapshot": {
+          "active": true,
+          "ids": [
+            "f39ffb594-chart-keyboard-help",
+            "f39ffb594-chart-keyboard-status"
+          ],
+          "regions": [
+            {
+              "id": "f39ffb594-chart-keyboard-help",
+              "role": null,
+              "text": "Use Left and Right to move between data points. Up and Down change the series. Home and End move to the first and last points. Escape clears the selection."
+            },
+            {
+              "id": "f39ffb594-chart-keyboard-status",
+              "role": "status",
+              "text": "Actual, Jan: 8.2."
+            }
+          ],
+          "chartHtml": "<canvas role=\"img\" aria-label=\"Monthly revenue chart showing actual and forecast values in thousands of dollars.\" id=\"f39ffb594\" class=\" \" width=\"477\" height=\"238\" style=\"display: block; box-sizing: border-box; height: 238.5px; width: 477px;\" tabindex=\"0\" aria-keyshortcuts=\"ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape\" aria-describedby=\"f39ffb594-chart-keyboard-help f39ffb594-chart-keyboard-status\"></canvas>"
+        },
+        "focusAnnouncement": "Actual, Jan: 8.2."
+      }
+    },
+    {
+      "name": "ArrowRight advances through data points",
+      "passed": true,
+      "detail": "Actual, Feb: 9.5."
+    },
+    {
+      "name": "ArrowDown changes the active data series",
+      "passed": true,
+      "detail": "Forecast, Feb: 8.8."
+    },
+    {
+      "name": "End moves to the last data point",
+      "passed": true,
+      "detail": "Forecast, Jun: 11.8."
+    },
+    {
+      "name": "Home moves to the first data point",
+      "passed": true,
+      "detail": "Forecast, Jan: 7.9."
+    },
+    {
+      "name": "Escape clears the chart point selection",
+      "passed": true,
+      "detail": "Chart point selection cleared."
+    },
+    {
+      "name": "Tab is not trapped by chart keyboard navigation",
+      "passed": true,
+      "detail": {
+        "continued": true,
+        "activeElement": "BUTTON"
+      }
+    },
+    {
+      "name": "mixed-chart example has a six-row HTML data table",
+      "passed": true,
+      "detail": [
+        [
+          "Jan",
+          "8.2",
+          "7.9"
+        ],
+        [
+          "Feb",
+          "9.5",
+          "8.8"
+        ],
+        [
+          "Mar",
+          "7.8",
+          "8.7"
+        ],
+        [
+          "Apr",
+          "11.2",
+          "9.6"
+        ],
+        [
+          "May",
+          "10.4",
+          "11.1"
+        ],
+        [
+          "Jun",
+          "12.6",
+          "11.8"
+        ]
+      ]
+    },
+    {
+      "name": "Gauge remains a separate rendered SVG meter with its accessible value",
+      "passed": true,
+      "detail": {
+        "label": "Service availability, 64 percent",
+        "value": "64",
+        "svg": true,
+        "text": "64 %"
+      }
+    },
+    {
+      "name": "dark chart resolves Fluent dark foreground and surface tokens",
+      "passed": true,
+      "detail": {
+        "foreground": "#fff",
+        "background": "#292929",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "Persian chart inherits RTL direction and accessible naming",
+      "passed": true,
+      "detail": {
+        "direction": "rtl",
+        "role": "img",
+        "label": "نمودار درآمد ماهانه"
+      }
+    },
+    {
+      "name": "existing chart updates when its nearest Fluent theme changes",
+      "passed": true,
+      "detail": {
+        "darkBefore": "#fff",
+        "lightAfter": "#242424",
+        "pixelsChanged": true
+      }
+    },
+    {
+      "name": "chart restores its original dark theme",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "live data update changes the companion table",
+      "passed": true,
+      "detail": [
+        [
+          "Jan",
+          "6.6",
+          "7.5"
+        ],
+        [
+          "Feb",
+          "12.3",
+          "4.8"
+        ],
+        [
+          "Mar",
+          "9.9",
+          "8.3"
+        ],
+        [
+          "Apr",
+          "15.9",
+          "10.2"
+        ],
+        [
+          "May",
+          "11.0",
+          "15.6"
+        ],
+        [
+          "Jun",
+          "8.5",
+          "10.9"
+        ]
+      ]
+    },
+    {
+      "name": "series-order control updates its state",
+      "passed": true,
+      "detail": {
+        "reverseClicked": true,
+        "restoreAvailable": true
+      }
+    },
+    {
+      "name": "Legend visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideLegend": true,
+        "showLegend": true
+      }
+    },
+    {
+      "name": "Tooltip enablement control updates dynamically",
+      "passed": true,
+      "detail": {
+        "disableTooltip": true,
+        "enableTooltip": true
+      }
+    },
+    {
+      "name": "Y scale visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideScale": true,
+        "showScale": true
+      }
+    },
+    {
+      "name": "X scale visibility control updates dynamically",
+      "passed": true,
+      "detail": {
+        "hideXScale": true,
+        "showXScale": true
+      }
+    },
+    {
+      "name": "Legend position updates dynamically",
+      "passed": true,
+      "detail": {
+        "legendPositionChanged": true,
+        "legendTopAvailable": true
+      }
+    },
+    {
+      "name": "320px viewport does not cause page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "canvas": [
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 233,
+            "height": 116,
+            "clientWidth": 233,
+            "clientHeight": 116.5
+          },
+          {
+            "width": 233,
+            "height": 116,
+            "clientWidth": 233,
+            "clientHeight": 116.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 126,
+            "height": 63,
+            "clientWidth": 126.5,
+            "clientHeight": 63.296875
+          },
+          {
+            "width": 126,
+            "height": 63,
+            "clientWidth": 126.5,
+            "clientHeight": 63.296875
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          },
+          {
+            "width": 253,
+            "height": 126,
+            "clientWidth": 253,
+            "clientHeight": 126.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "chart canvas reflows to a visible narrow width",
+      "passed": true,
+      "detail": {
+        "width": 253,
+        "height": 126,
+        "clientWidth": 253,
+        "clientHeight": 126.5
+      }
+    },
+    {
+      "name": "Forced Colors emulation is active with charts present",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "canvasCount": 13
+      }
+    },
+    {
+      "name": "Reduced Motion emulation remains active with charts present",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "canvasCount": 13
+      }
+    },
+    {
+      "name": "no unexpected browser exceptions, console errors or failed network requests",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-desktop-themes-rtl.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-desktop-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-desktop-interactions.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-narrow-320.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-forced-colors.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-486\\runtime\\edge-reduced-motion.png"
+  ],
+  "passed": 29,
+  "failed": 0
+}
