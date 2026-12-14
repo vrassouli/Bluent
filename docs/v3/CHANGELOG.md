@@ -1,8 +1,16 @@
-# Bluent v3 development changelog
+﻿# Bluent v3 development changelog
 
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+
+### AudioCapture (#485) — microphone lifecycle and MIME correctness
+
+- Preserve the existing public AudioCapture parameter and callback surface while making `Format` a preferred MediaRecorder MIME type, falling back safely when unavailable and reporting the actual encoder MIME on recorded audio.
+- Improve MediaRecorder capability detection, internal permission/device/runtime failure classification, track disposal, async getUserMedia/disposal races, object URL revocation and disconnected-circuit cleanup.
+- Add polite status messaging, English/fa-IR resources, responsive native playback styling, an expanded audio-capture showcase, canonical v3 documentation, design/API inventory, task Skill and retained issue evidence.
+- This is unreleased v3 work only; existing 2.x consumer docs and assets are unchanged.
+
 
 ### DockPanel (#482) — named dock areas and synchronized Pinned/Floating surfaces
 

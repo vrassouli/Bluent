@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="NotSupported" xml:space="preserve"><value>Audio recording is not supported by this browser or the current page context.</value></data>
+  <data name="RecordingStarted" xml:space="preserve"><value>Recording started.</value></data>
+  <data name="Finalizing" xml:space="preserve"><value>Recording stopped. Preparing audio…</value></data>
+  <data name="RecordingComplete" xml:space="preserve"><value>Recording complete.</value></data>
+  <data name="NoAudioData" xml:space="preserve"><value>Recording finished, but no audio data was returned.</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Microphone permission was denied. Allow microphone access and try again.</value></data>
+  <data name="NoDevice" xml:space="preserve"><value>No microphone was found.</value></data>
+  <data name="DeviceUnavailable" xml:space="preserve"><value>The microphone is unavailable or is being used by another application.</value></data>
+  <data name="SecurityError" xml:space="preserve"><value>Microphone access requires a secure page (HTTPS or localhost).</value></data>
+  <data name="RecorderUnavailable" xml:space="preserve"><value>The browser could not initialize audio recording.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Audio recording could not be completed.</value></data>
+  <data name="AlreadyRecording" xml:space="preserve"><value>A recording is already in progress.</value></data>
+</root>

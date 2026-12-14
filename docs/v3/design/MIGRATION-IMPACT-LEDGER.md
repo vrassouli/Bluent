@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -830,3 +830,14 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 - Replace stale Legend/Tooltip/Scale option registrations on parameter changes and dispose Chart.js/Gauge JS instances, module references, theme observers and .NET object references.
 - Add a mixed-chart live demo with an equivalent HTML data table and source-backed Scatter points. Keep Gauge as a separate SVG component; its configuration other than Value remains initialization-only in the current Blazor contract.
 - The v3 Penpot proposal, canonical reference, AI review/evidence and task Skill are linked from Issue #486 and its PR. Existing docs/components/chart.md, stable package behavior and 2.x release assets remain unchanged.
+
+## M74 — AudioCapture media format negotiation, error reporting and lifecycle (#485; implementation and delegated AI review complete; PR #649 targets `bluent-v3`; unreleased)
+
+- Preserve the existing eight direct `AudioCapture` parameters and callback payloads (`CaptureEnded : EventCallback<byte[]>`); no public error-detail/device-selection/waveform/duration/upload API is introduced. Existing 2.x reference and package assets remain unchanged.
+- Treat `Format` as a preferred `MediaRecorder` MIME type. Use `MediaRecorder.isTypeSupported` before specifying it; retry default recorder construction if the preferred option is rejected; set the emitted Blob type from the recorder's actual MIME/chunk type rather than the requested string. Unsupported preferred MIME can therefore fall back to a browser-selected format.
+- Check `MediaRecorder` availability separately from `getUserMedia`. Classify permission denial, missing device, unavailable/busy device, insecure context, unsupported recorder construction and runtime errors internally, then preserve the existing `NotSupported` / `NotAvailable` callback boundary.
+- Stop microphone tracks after recording, startup failure, runtime recorder error and component disposal. Release streams returned after an in-flight permission request resolves after disposal; detach recorder listeners and suppress a false successful stop callback after recorder failure/disposal.
+- Dispose the JS recorder/player before releasing JS/.NET interop references. Revoke playback object URLs when replacing the player and on component disposal. The native `<audio controls>` element remains the playback and keyboard owner.
+- Add a polite atomic status announcement, English/fa-IR messages, logical responsive player sizing, a dedicated `/components/audio-captures` showcase, canonical v3 reference, design/API contract, API/asset inventory, task Skill and M74 migration/evidence.
+- Owned Penpot artifact: Bluent v3 Design System, page 96 with editable anatomy/API, lifecycle/state, and responsive/RTL/accessibility boards. This is a delegated engineering design proposal; no independent human designer sign-off or pixel-diff certification is claimed.
+- Focused renderer/API/CSS tests and deterministic fake MediaRecorder tests cover public-surface preservation, MIME negotiation/fallback, permission failure, runtime error, track cleanup and async-disposal race. These probes do not replace actual Chrome/Edge microphone permission, real MIME, production InteractiveServer/WebAssembly, native OS contrast or spoken assistive-technology acceptance; those remain separate evidence gates until exercised.

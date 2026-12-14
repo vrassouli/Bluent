@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="NotSupported" xml:space="preserve"><value>ضبط صدا در این مرورگر یا محیط صفحه پشتیبانی نمی‌شود.</value></data>
+  <data name="RecordingStarted" xml:space="preserve"><value>ضبط صدا آغاز شد.</value></data>
+  <data name="Finalizing" xml:space="preserve"><value>ضبط متوقف شد. در حال آماده‌سازی صدا…</value></data>
+  <data name="RecordingComplete" xml:space="preserve"><value>ضبط صدا با موفقیت پایان یافت.</value></data>
+  <data name="NoAudioData" xml:space="preserve"><value>ضبط پایان یافت، اما داده‌ای از صدا دریافت نشد.</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>اجازه دسترسی به میکروفون داده نشد. دسترسی میکروفون را فعال کنید و دوباره تلاش کنید.</value></data>
+  <data name="NoDevice" xml:space="preserve"><value>هیچ میکروفونی پیدا نشد.</value></data>
+  <data name="DeviceUnavailable" xml:space="preserve"><value>میکروفون در دسترس نیست یا برنامه دیگری از آن استفاده می‌کند.</value></data>
+  <data name="SecurityError" xml:space="preserve"><value>دسترسی به میکروفون فقط در صفحه امن (HTTPS یا localhost) امکان‌پذیر است.</value></data>
+  <data name="RecorderUnavailable" xml:space="preserve"><value>مرورگر نتوانست ضبط صدا را راه‌اندازی کند.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>ضبط صدا با خطا مواجه شد.</value></data>
+  <data name="AlreadyRecording" xml:space="preserve"><value>ضبط صدا هم‌اکنون در حال انجام است.</value></data>
+</root>

@@ -371,7 +371,10 @@ class InteropSourceContractTests(unittest.TestCase):
         consumer=(__import__("pathlib").Path(__file__).resolve().parents[2]/
                   "src/Bluent.UI/Components/AudioCaptureComponent/AudioCapture.razor.cs").read_text(encoding="utf-8-sig")
         self.assertIn("public async Task StopAsync()",interop)
-        self.assertIn('await module.InvokeVoidAsync("stop");',interop)
+        stop=interop[interop.index("public async Task StopAsync()"):interop.index("public async Task<AudioCaptureStartResult> RecordAsync()")]
+        self.assertIn("if (!_disposed && _audioCaptureReference is not null)",stop)
+        self.assertIn('await _audioCaptureReference.InvokeVoidAsync("stop");',stop)
+        self.assertNotIn('module.InvokeVoidAsync("stop")',stop)
         self.assertIn("await _interop.StopAsync();",consumer)
         self.assertNotIn("async void Stop",interop)
         self.assertNotIn("catch (Exception)",interop)
