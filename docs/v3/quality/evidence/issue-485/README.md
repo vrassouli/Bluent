@@ -1,7 +1,7 @@
 # Issue #485 — AudioCapture evidence and delegated review
 
 **Status:** implementation and delegated AI review complete; PR #649 is in Review against `bluent-v3`; unreleased until exact-head CI and merge.
-**Reviewed source:** `1eb2d4c710485e32cb7304a5fe0cf222fae760b3` (rebased on `ea787390f185f4b63492eddc85a02c9735e92ef1`).
+**Reviewed source:** `738355c3be11715d5b5529a78ceec715bf17411f` (rebased on `ea787390f185f4b63492eddc85a02c9735e92ef1`; final evidence record is committed immediately after this source SHA).
 **Review type:** AI-performed engineering, API, lifecycle, accessibility-semantics, documentation and runtime review. No independent human designer signature, maintainer approval, pixel-diff certification or spoken assistive-technology certification is claimed.
 
 ## Source and design provenance
@@ -123,8 +123,9 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj \
 - Rebased the task commit onto current `bluent-v3` head `ea787390f185f4b63492eddc85a02c9735e92ef1`; reviewed task commit: `1eb2d4c710485e32cb7304a5fe0cf222fae760b3`.
 - Resolved the migration-ledger collision by preserving PropertyEditor as M72 and moving AudioCapture to M73; all AudioCapture links and the task Skill now reference M73.
 - Resolved the generated CSS collision by keeping both source SCSS component imports and regenerating the minified bundle with the repository's `BuildBundlerMinifier2022` target. The output contains both `.bui-audio-capture` and `.bui-property-editor`.
+- The compiled CLR contract gate caught two accidental API changes before acceptance: a new public `GetClasses()` override and a changed `OnAudioCaptured(byte[])` return type (`void` to `Task`). Both were corrected without regenerating the inventory snapshot: the component-specific class now lives in Razor markup, the original public `[JSInvokable] void OnAudioCaptured(byte[])` compatibility signature is retained, and the internal async callback goes through a private `HandleAudioCapturedAsync` method and `AudioCaptureEventHandler` proxy. Exact compiled API verification now passes: **140 public CLR types / 8 shared owned bases / 854 declared component properties / 23 shared-base properties; zero contract drift**.
 - No blocking source, API, lifecycle, renderer, localization or documentation findings remained after the rebase. No public AudioCapture parameter or callback signature changed.
-- Rebased verification: TypeScript ESM/Global bundle builds pass; Sass passes; focused AudioCapture renderer/API/CSS tests 5/5; fake MediaRecorder lifecycle probe 9/9; Bluent.UI and Demo.Pages Release builds 0 warnings/errors; full Release solution build 0 warnings/errors; full Release tests 718/718; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; 439 Markdown files link-checked; `git diff --check` passes.
+- Rebased verification: TypeScript ESM/Global bundle builds pass; Sass passes; focused AudioCapture renderer/API/CSS tests 5/5; fake MediaRecorder lifecycle probe 9/9; Bluent.UI and Demo.Pages Release builds 0 warnings/errors; full Release solution build 0 warnings/errors; full Release tests 718/718; compiled CLR API contract no drift; public inventory 20/20; interaction source contract 36/36; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; 439 Markdown files link-checked; `git diff --check` passes.
 - The Penpot plugin was unavailable for a fresh visual re-open during this rebase because its browser tab was suspended. Existing editable anatomy/API, lifecycle and responsive/RTL/accessibility boards remain referenced above; this report does not claim a new pixel-diff or human sign-off.
 - Hosted exact-head Actions are to be rerun against the final pushed PR SHA; pre-rebase workflow successes are not counted as current-head CI.
 
