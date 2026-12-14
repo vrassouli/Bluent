@@ -1,4 +1,4 @@
-# Bluent v3 AudioCapture — Issue #485 task Skill
+﻿# Bluent v3 AudioCapture — Issue #485 task Skill
 
 > Unreleased task-branch guidance only. For released 2.x consumers, use the existing [AudioCapture reference](../../../docs/components/audio-capture.md).
 
@@ -8,7 +8,7 @@
 - Canonical v3 record: `docs/v3/components/audio-capture.md`
 - Design/API contract: `docs/v3/design/AUDIOCAPTURE-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/AUDIOCAPTURE-API-ASSET-INVENTORY.md`
-- Migration M73: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Migration M74: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Evidence: `docs/v3/quality/evidence/issue-485/README.md`
 - Owned Penpot: Bluent v3 Design System, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 96 `1af586cb-2d33-8029-8009-177e493a2966`; anatomy/API board `1af586cb-2d33-8029-8009-177e4966a232`, lifecycle board `1af586cb-2d33-8029-8009-177e4c25dc88`, responsive/RTL/accessibility board `1af586cb-2d33-8029-8009-177e4f0fdfa1`.
 - Source: `src/Bluent.UI/Components/AudioCaptureComponent/`

@@ -1,11 +1,11 @@
-﻿using Bluent.UI.Charts.ChartJs;
+using Bluent.UI.Charts.ChartJs;
 using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Charts.Components;
 
 public abstract class Scale : ComponentBase, IDisposable
 {
-    private ChartScale _scale = default!;
+    private ChartScale? _scale;
     private readonly string _key;
 
     [CascadingParameter] public ChartJs Chart { get; set; } = default!;
@@ -17,24 +17,29 @@ public abstract class Scale : ComponentBase, IDisposable
         _key = key;
     }
 
-    public void Dispose()
-    {
-        Chart.Remove(_scale);
-    }
-
-    protected override void OnInitialized()
+    protected override void OnParametersSet()
     {
         if (Chart is null)
-            throw new InvalidOperationException($"Scale should be nested in a Chart component.");
+        {
+            throw new InvalidOperationException($"{GetType().Name} should be nested in a Chart component.");
+        }
 
-        _scale = ToPlugin();
+        if (_scale is not null)
+        {
+            Chart.Remove(_scale);
+        }
+
+        _scale = new ChartScale(_key, Display, Text);
         Chart.Add(_scale);
-
-        base.OnInitialized();
+        base.OnParametersSet();
     }
 
-    private ChartScale ToPlugin()
+    public void Dispose()
     {
-        return new ChartScale(_key, Display, Text);
+        if (_scale is not null)
+        {
+            Chart.Remove(_scale);
+            _scale = null;
+        }
     }
 }

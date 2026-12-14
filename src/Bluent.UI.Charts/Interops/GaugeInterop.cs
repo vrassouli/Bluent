@@ -3,7 +3,7 @@ using Microsoft.JSInterop;
 
 namespace Bluent.UI.Charts.Interops;
 
-internal class GaugeInterop : IAsyncDisposable
+internal sealed class GaugeInterop : IAsyncDisposable
 {
     private readonly IGaugeHost _host;
     private readonly Lazy<Task<IJSObjectReference>> _moduleTask;
@@ -11,101 +11,107 @@ internal class GaugeInterop : IAsyncDisposable
     private IJSObjectReference? _reference;
     private DotNetObjectReference<IGaugeHost>? _hostReference;
 
-    private DotNetObjectReference<IGaugeHost> HostReference
-    {
-        get
-        {
-            if (_hostReference == null)
-                _hostReference = DotNetObjectReference.Create(_host);
-
-            return _hostReference;
-        }
-    }
+    private DotNetObjectReference<IGaugeHost> HostReference =>
+        _hostReference ??= DotNetObjectReference.Create(_host);
 
     public GaugeInterop(IGaugeHost host, IJSRuntime jsRuntime)
     {
         _host = host;
         _moduleTask = new(() =>
-            jsRuntime.InvokeAsync<IJSObjectReference>("import", "./_content/Bluent.UI.Charts/bluent.ui.charts.js")
-                .AsTask());
+            jsRuntime.InvokeAsync<IJSObjectReference>(
+                "import",
+                "./_content/Bluent.UI.Charts/bluent.ui.charts.js").AsTask());
     }
 
     public async ValueTask DisposeAsync()
     {
         try
         {
-            //await DestroyAsync();
-
-            if (_reference != null)
-                await _reference.DisposeAsync();
-
-            if (_module != null)
-                await _module.DisposeAsync();
-
-            if (_hostReference != null)
-                _hostReference.Dispose();
+            await DestroyAsync();
         }
-        catch (Exception)
+        catch (JSDisconnectedException)
         {
-            // swallow!
+            // The browser context is already gone; JS resources disappear with it.
         }
+
+        if (_reference is not null)
+        {
+            try
+            {
+                await _reference.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser context is already gone.
+            }
+        }
+
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser context is already gone.
+            }
+        }
+
+        _hostReference?.Dispose();
+        _reference = null;
+        _module = null;
+        _hostReference = null;
     }
 
     public async Task InitializeAsync(GuageConfig config)
     {
-        try
-        {
-            var module = await GetModuleAsync();
-            await module.InvokeVoidAsync("init", config);
-        }
-        catch
-        {
-            // swallow!
-        }
+        var gauge = await GetGaugeAsync();
+        await gauge.InvokeVoidAsync("init", config);
     }
 
     public async Task SetValueAsync(double value, bool animated)
     {
-        try
+        var gauge = await GetGaugeAsync();
+
+        if (animated)
         {
-            var module = await GetModuleAsync();
-            if (animated)
-                await module.InvokeVoidAsync("setValueAnimated", value);
-            else
-                await module.InvokeVoidAsync("setValue", value);
+            await gauge.InvokeVoidAsync("setValueAnimated", value);
         }
-        catch
+        else
         {
-            // swallow!
+            await gauge.InvokeVoidAsync("setValue", value);
         }
     }
 
-    // public async Task DestroyAsync()
-    // {
-    //     try
-    //     {
-    //         var module = await GetModuleAsync();
-    //         await module.InvokeVoidAsync("destroy");
-    //     }
-    //     catch
-    //     {
-    //         // swallow!
-    //     }
-    // }
-
-    private async Task<IJSObjectReference> GetModuleAsync()
+    public async Task DestroyAsync()
     {
-        if (_module == null)
-            _module = await _moduleTask.Value;
+        if (_reference is null)
+        {
+            return;
+        }
 
-        if (_reference == null)
-            _reference = await _module.InvokeAsync<IJSObjectReference>("Gauge.create", HostReference, _host.Id);
+        await _reference.InvokeVoidAsync("destroy");
+    }
+
+    private async Task<IJSObjectReference> GetGaugeAsync()
+    {
+        if (_module is null)
+        {
+            _module = await _moduleTask.Value;
+        }
+
+        if (_reference is null)
+        {
+            _reference = await _module.InvokeAsync<IJSObjectReference>(
+                "Gauge.create", HostReference, _host.Id);
+        }
 
         return _reference;
     }
 }
 
-internal class GuageConfig
+internal sealed class GuageConfig
 {
     public int? StartAngle { get; init; }
     public int? EndAngle { get; init; }

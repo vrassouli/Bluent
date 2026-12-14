@@ -1,4 +1,4 @@
-# AudioCapture — design and API contract (#485)
+﻿# AudioCapture — design and API contract (#485)
 
 **Status:** delegated engineering proposal, implementation in progress · unreleased.
 **Issue:** https://github.com/vrassouli/Bluent/issues/485
@@ -70,4 +70,4 @@ No waveform, transcription, upload/storage, multi-track, recording time limit or
 
 ## 2.x migration impact
 
-The direct public component API and callback payloads are unchanged. The `Format` value now has operational meaning as a preferred MediaRecorder MIME type, with a safe fallback and truthful actual Blob type. Recording support detection now includes MediaRecorder capability; browser status messages are more explicit; resources are disposed more thoroughly. Existing 2.x documentation and assets remain untouched. See migration M73 in `MIGRATION-IMPACT-LEDGER.md`.
+The direct public component API and callback payloads are unchanged. The `Format` value now has operational meaning as a preferred MediaRecorder MIME type, with a safe fallback and truthful actual Blob type. Recording support detection now includes MediaRecorder capability; browser status messages are more explicit; resources are disposed more thoroughly. Existing 2.x documentation and assets remain untouched. See migration M74 in `MIGRATION-IMPACT-LEDGER.md`.

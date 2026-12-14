@@ -229,3 +229,10 @@
 - Give ToolbarDivider semantic separator role/orientation matching the visual axis; keep its Overflow representation as MenuDivider.
 - Expand /components/toolbars with named horizontal/vertical/RTL toolbars, adaptive overflow, dropdown, toggle, disabled and native-link examples. Add the source-grounded v3 reference, design/API contract, API inventory, M61 migration, evidence and task Skill.
 - Unreleased on v3/issue-473-toolbar; no stable 2.x branch, package, release or deployment is changed.
+
+## Unreleased — Issue #486 Chart composition
+
+- Refresh the Charts script package to Chart.js 4.6.3 and Vite 7.3.8; restore the missing SVG Gauge TypeScript source and remove unused build plugins.
+- Improve live Dataset ordering/reconciliation and dynamic Legend/Tooltip/Scale updates without changing the public Blazor API.
+- Resolve per-canvas Fluent 2 theme defaults and respect Forced Colors / Reduced Motion preferences.
+- Expand the Charts demo with mixed-series updates, Scatter points and an equivalent HTML data table.

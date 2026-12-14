@@ -25,6 +25,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Bluent.UI\Bluent.UI.csproj"/>
+        <ProjectReference Include="..\..\src\Bluent.UI.Charts\Bluent.UI.Charts.csproj"/>
         <ProjectReference Include="..\..\src\Bluent.UI.Utilities\Bluent.UI.Utilities.csproj"/>
     </ItemGroup>
 
