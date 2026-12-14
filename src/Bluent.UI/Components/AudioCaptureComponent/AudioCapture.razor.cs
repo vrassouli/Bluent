@@ -24,14 +24,9 @@ public partial class AudioCapture : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
-    public override IEnumerable<string> GetClasses()
-    {
-        yield return "bui-audio-capture";
-    }
-
     protected override void OnInitialized()
     {
-        _interop = new AudioCaptureInterop(new AudioCaptureEventHandler(OnAudioCaptured, OnAudioCaptureErrorAsync), JsRuntime, Id, Format);
+        _interop = new AudioCaptureInterop(new AudioCaptureEventHandler(HandleAudioCapturedAsync, OnAudioCaptureErrorAsync), JsRuntime, Id, Format);
         base.OnInitialized();
     }
 
@@ -52,8 +47,7 @@ public partial class AudioCapture : IAsyncDisposable
         await base.OnAfterRenderAsync(firstRender);
     }
 
-    [JSInvokable]
-    public Task OnAudioCaptured(byte[] buffer)
+    private Task HandleAudioCapturedAsync(byte[] buffer)
     {
         if (_disposed) return Task.CompletedTask;
         return InvokeAsync(async () =>
@@ -66,6 +60,11 @@ public partial class AudioCapture : IAsyncDisposable
             await CaptureEnded.InvokeAsync(buffer);
         });
     }
+
+    // Preserve the original public JS callback signature for existing consumers.
+    // New JS interop uses the internal async event-handler proxy above.
+    [JSInvokable]
+    public void OnAudioCaptured(byte[] buffer) => _ = HandleAudioCapturedAsync(buffer);
 
     private Task OnAudioCaptureErrorAsync(string reason)
     {
