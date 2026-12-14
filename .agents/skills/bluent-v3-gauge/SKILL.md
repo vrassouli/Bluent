@@ -20,6 +20,8 @@
 - Focused tests: `tests/RegexSampleGeneratorTest/GaugeRenderSemanticsTests.cs`
 - InteractiveServer fixture/probe: `src/Bluent.UI.Demo.SSR/Components/Pages/GaugeInteractiveServerProbe.razor`, `scripts/quality/probe_v3_gauge_server.mjs`
 
+- Implementation commit: `867eaeb134d6470c8459394d87990c954bc207ae`.
+
 ## Workflow and branch isolation
 
 All Issue #487 changes belong on `v3/issue-487-gauge`, based on `bluent-v3`; its PR targets `bluent-v3` only. Never merge/cherry-pick/publish v3 work to `Dev`, `main`, stable branches or 2.x packages. Keep Project #5 Status aligned with the actual workflow. The component may move to Review only after the exact-head WASM and InteractiveServer probes, full CI, design/evidence review, and PR are ready.

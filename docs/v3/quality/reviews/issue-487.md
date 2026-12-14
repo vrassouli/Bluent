@@ -7,8 +7,9 @@
 - Issue: https://github.com/vrassouli/Bluent/issues/487
 - Parent epic: #416 — Bluent v3 Extensions, Charts / sequence 60.
 - Working branch: `v3/issue-487-gauge`, based on `bluent-v3`.
+- Implementation commit: `867eaeb134d6470c8459394d87990c954bc207ae` (`feat(v3): complete Gauge SVG meter (#487)`).
 - Integration target: `bluent-v3`; no merge, cherry-pick, package publish, or deployment to `Dev`, `main`, or any 2.x release was performed.
-- Implementation baseline before the task changes: `631803aa` (`feat(v3): harden HierarchyTreeBrowser (#491) (#653)`). The exact implementation commit SHA is recorded in the PR after commit/push.
+- Implementation baseline before the task changes: `631803aa` (`feat(v3): harden HierarchyTreeBrowser (#491) (#653)`). The implementation commit SHA is `867eaeb134d6470c8459394d87990c954bc207ae`.
 - Public API baseline: the existing 15 direct Gauge `[Parameter]` members; preserved.
 - Existing 2.x `docs/components/gauge.md` and the released package asset layout remain unchanged.
 
