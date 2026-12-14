@@ -1,6 +1,7 @@
 # Issue #485 — AudioCapture evidence and delegated review
 
-**Status:** implementation and delegated engineering review on `v3/issue-485-audiocapture`; unreleased until PR acceptance and merge into `bluent-v3`.
+**Status:** implementation and delegated AI review complete; PR #649 is in Review against `bluent-v3`; unreleased until exact-head CI and merge.
+**Reviewed source:** `1eb2d4c710485e32cb7304a5fe0cf222fae760b3` (rebased on `ea787390f185f4b63492eddc85a02c9735e92ef1`).
 **Review type:** AI-performed engineering, API, lifecycle, accessibility-semantics, documentation and runtime review. No independent human designer signature, maintainer approval, pixel-diff certification or spoken assistive-technology certification is claimed.
 
 ## Source and design provenance
@@ -17,7 +18,7 @@
 
 ## Retained browser evidence
 
-`browser/audiocapture-interactiveserver-chrome.json` is the authoritative run summary for the latest successful local browser run. It records **21/21 assertions passed**, zero browser exceptions/console errors, and a successful SignalR WebSocket handshake (HTTP 101).
+`browser/audiocapture-interactiveserver-chrome.json` is the retained successful Chrome run from pre-rebase source SHA `126831ae9288497cd1686ea54ed865b298cf3099`. It records **21/21 assertions passed**, zero browser exceptions/console errors, and a successful SignalR WebSocket handshake (HTTP 101). This run is historical evidence for that exact SHA, not a fresh browser pass on the rebased commit.
 
 Environment: Chrome `159.0.8154.58`, published Release `Bluent.UI.Demo.SSR` hosted in Production, dedicated `InteractiveServer` route `/compatibility/audio-captures-server`, local loopback origin, Chrome fake media-device and fake permission UI. The host grants the `audioCapture` browser permission to the local test origin. This tests browser recording and Blazor Server interaction without opening or reading a physical microphone.
 
@@ -100,22 +101,32 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj \
 
 ## Evidence boundaries and remaining limitations
 
-- The latest real-browser matrix is **Chrome + Production InteractiveServer only** (21/21 assertions, including Enter/Space and Tab behavior). Edge and WebAssembly render-mode runs were not completed for this task.
+- Real-browser evidence retained for the original task SHA is **Chrome + Production InteractiveServer only** (21/21 assertions, including Enter/Space and Tab behavior). A fresh post-rebase local rerun was attempted but Chrome DevTools became unavailable before assertions; no pass is claimed on the rebased SHA. Edge and WebAssembly render-mode runs were not completed locally for this task.
 - Browser media input is Chrome's fake media device. Physical microphone hardware and native OS permission UI were not tested.
 - OS-level Windows High Contrast/Contrast Themes, native forced-colors behavior, Narrator/NVDA/VoiceOver speech and native reduced-motion settings were not exercised. CSS/DOM inspection does not certify those surfaces. The browser probe verifies native focusability, sequential Tab order, Enter activation and Space activation in Chrome.
 - Penpot boards are AI-authored editable engineering proposals. Design/API and source parity were reviewed by the agent; this does not imply a human designer sign-off or pixel-diff certification.
 - The focused component tests verify native Button/ARIA rendering and `fa-IR`/English resource lookup. The real browser probe also verifies focus order, Enter start and Space stop.
 - The public `CaptureEnded` contract intentionally remains `byte[]`; MIME metadata is not exposed through that public callback. The component uses actual Blob MIME internally for playback.
 - No waveform, transcription, upload/persistence, multi-track, recording duration limit or device selection was added.
-- Markdown local links: **435 Markdown files checked**.
+- Markdown local links: **439 Markdown files checked**.
 - v3 docs contract: **PASS, 0 findings**.
 - v3 Skills contract: **PASS, 7 reviewed files, 0 errors**.
 - TypeScript ESM and Global bundles: **both compiled successfully**.
 - Sass build: **passed**.
 - Full Bluent.sln Release build with warnings as errors: **0 warnings, 0 errors**.
-- Full Bluent.sln Release tests: **691 passed, 0 failed, 0 skipped**.
+- Full Bluent.sln Release tests on rebased source: **718 passed, 0 failed, 0 skipped** (includes the current `bluent-v3` base and AudioCapture changes).
 - `git diff --check`: **passed**.
-- These are local task-branch results before hosted PR CI. The original task-head GitHub Actions were manually dispatched and passed. After rebasing onto the current `bluent-v3` head, exact-head CI must be rerun and recorded against the rebased commit before merge.
+- These local results were rerun after rebasing onto `bluent-v3` commit `ea787390f185f4b63492eddc85a02c9735e92ef1`. The earlier task-head GitHub Actions belonged to pre-rebase SHA `126831ae9288497cd1686ea54ed865b298cf3099` and are historical only; exact-head hosted CI is dispatched separately for reviewed SHA `1eb2d4c710485e32cb7304a5fe0cf222fae760b3` before merge.
+
+## Rebase and delegated review record
+
+- Rebased the task commit onto current `bluent-v3` head `ea787390f185f4b63492eddc85a02c9735e92ef1`; reviewed task commit: `1eb2d4c710485e32cb7304a5fe0cf222fae760b3`.
+- Resolved the migration-ledger collision by preserving PropertyEditor as M72 and moving AudioCapture to M73; all AudioCapture links and the task Skill now reference M73.
+- Resolved the generated CSS collision by keeping both source SCSS component imports and regenerating the minified bundle with the repository's `BuildBundlerMinifier2022` target. The output contains both `.bui-audio-capture` and `.bui-property-editor`.
+- No blocking source, API, lifecycle, renderer, localization or documentation findings remained after the rebase. No public AudioCapture parameter or callback signature changed.
+- Rebased verification: TypeScript ESM/Global bundle builds pass; Sass passes; focused AudioCapture renderer/API/CSS tests 5/5; fake MediaRecorder lifecycle probe 9/9; Bluent.UI and Demo.Pages Release builds 0 warnings/errors; full Release solution build 0 warnings/errors; full Release tests 718/718; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; 439 Markdown files link-checked; `git diff --check` passes.
+- The Penpot plugin was unavailable for a fresh visual re-open during this rebase because its browser tab was suspended. Existing editable anatomy/API, lifecycle and responsive/RTL/accessibility boards remain referenced above; this report does not claim a new pixel-diff or human sign-off.
+- Hosted exact-head Actions are to be rerun against the final pushed PR SHA; pre-rebase workflow successes are not counted as current-head CI.
 
 ## Release isolation
 
