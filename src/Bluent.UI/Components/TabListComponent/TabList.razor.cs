@@ -162,9 +162,11 @@ public partial class TabList : IAsyncDisposable
         if (!_tabItems.Contains(tabItem))
         {
             _tabItems.Add(tabItem);
-            StateHasChanged();
+            CheckOverflow();
         }
     }
+
+    internal void RequestOverflowCheck() => CheckOverflow();
 
     internal void Add(Tab tab)
     {
@@ -185,8 +187,8 @@ public partial class TabList : IAsyncDisposable
 
     internal void Remove(TabListTabItem tabItem)
     {
-        _tabItems.Remove(tabItem);
-        StateHasChanged();
+        if (_tabItems.Remove(tabItem))
+            CheckOverflow();
     }
 
     internal void Remove(Tab tab)

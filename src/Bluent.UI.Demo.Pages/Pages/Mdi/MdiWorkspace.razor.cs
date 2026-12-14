@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Demo.Pages.Pages.Mdi;
 
-public partial class Index : ComponentBase
+public partial class MdiWorkspace : ComponentBase
 {
     private IMdiTab? _tab;
     private readonly Dictionary<string, object?> _parameterizedDocumentParameters = new();
