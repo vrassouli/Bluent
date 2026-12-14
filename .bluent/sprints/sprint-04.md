@@ -339,3 +339,11 @@ This is a v3 workstream on the separate `bluent-v3` integration branch; it does 
 - MenuList #462 is complete: PR #611 was squash-merged into `bluent-v3` as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`; exact-head hosted CI passed 14/14 workflows; Project #5 Done.
 - MenuItem #517 is **In progress** on `v3/issue-517-menuitem`. The accepted Page 81 design/API contract preserves the current public parameters, Checked visual-only and Data passthrough; implementation, showcase, docs, Skill, M51 migration, 505/505 tests and local browser matrix 108/108 are recorded.
 - Hosted exact-head CI and delegated technical review are still required before moving #517 to Review/Done. No Dev/main/stable/2.x changes or package/release/deployment actions are allowed.
+
+## AppBusyIndicator #490 — review-ready checkpoint (2026-12-14)
+
+- Branch `v3/issue-490-appbusyindicator`, PR #652 → `bluent-v3`; exact task head `c1173caa508ae0c62cdd9c10941451f18cbf1a90`; MacBook checkout clean and synchronized with origin.
+- Hosted run #49250702331 passed 30/30 jobs; the four production-published AppBusyIndicator browser cells (Chrome/Edge × InteractiveServer/WebAssembly) passed 22/22 each, 88/88 total. JSON/PNG artifact links and exact limitations are in `docs/v3/quality/evidence/issue-490/README.md`.
+- Delegated AI source/API/accessibility/design review complete; the three owned Penpot Page 98 boards are AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED). All 13 progress track/active/highlight shapes were aligned to the existing 4px Large ProgressBar. This is not a human designer signature or pixel-diff certification.
+- #421 platform acceptance is already complete; its wider 66-family ledger remains a separate In Progress workstream, not a blocker to #490 Review.
+- #490 is Review-ready; do not mark Done until PR #652 is accepted and merged into `bluent-v3`. No Dev/main/2.x merge, stable package publication, release or deployment. Native OS Contrast Themes and spoken screen-reader acceptance remain unclaimed.

@@ -10,7 +10,7 @@
 - API/asset inventory: `docs/v3/design/APPBUSYINDICATOR-API-ASSET-INVENTORY.md`
 - Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M74
 - Evidence: `docs/v3/quality/evidence/issue-490/README.md`
-- Owned Penpot: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `cc9c0965-9d7a-8047-8009-181bab1bb890`; boards `cc9c0965-9d7a-8047-8009-181bdad83006`, `cc9c0965-9d7a-8047-8009-181bdc1cf523`, `cc9c0965-9d7a-8047-8009-181bddc8cf27`. All remain DRAFT until design parity is reviewed.
+- Owned Penpot: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `cc9c0965-9d7a-8047-8009-181bab1bb890`; boards `cc9c0965-9d7a-8047-8009-181bdad83006`, `cc9c0965-9d7a-8047-8009-181bdc1cf523`, `cc9c0965-9d7a-8047-8009-181bddc8cf27`. All three boards carry **AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED)**. The shell-anatomy board was visually exported and inspected; the other two were inspected via Penpot shape/text/geometry readback because their export endpoint returned blank canvases. All 13 progress track/active/highlight shapes were corrected to the existing ProgressBar Large 4px height. No pixel-diff or independent human designer sign-off is claimed.
 - Component source: `src/Bluent.UI.Utilities/AppBusyIndicator.razor(.cs)`.
 - Service: `src/Bluent.UI.Utilities/Abstractions/IBusyIndicator.cs`, `src/Bluent.UI.Utilities/Services/BusyIndicator.cs`.
 - Existing visual primitive: `src/Bluent.UI/Components/ProgressBarComponent/`.
@@ -49,6 +49,13 @@ python scripts/quality/check_markdown_links.py
 ```
 
 Run the dedicated 2×2 real-browser matrix using `scripts/quality/run_v3_appbusyindicator_acceptance.ps1` (workflow: `.github/workflows/v3-compatibility-browsers.yml`, job `app-busy-indicator-490`). Its static probe guard is `python -m unittest discover -s scripts/quality -p test_v3_appbusyindicator_acceptance.py -v`. The matrix covers Chrome/Edge × production-published InteractiveServer/WebAssembly for initial state, overlapping/background operations, nested/local composition, ARIA/AX tree, LTR/RTL, light/dark theme tokens, reduced motion, browser-emulated forced-colors and a 320px viewport. Record exact SHA/results in `docs/v3/quality/evidence/issue-490/README.md`. HtmlRenderer and browser emulation do not prove native Windows Contrast Themes or spoken screen-reader acceptance.
+
+## Delegated review checkpoint — 2026-12-14
+
+- Source/API/lifecycle/accessibility/design review is complete for the scope of Issue #490; no unresolved source-level high-severity finding remains.
+- Exact tested head: `c1173caa508ae0c62cdd9c10941451f18cbf1a90`; hosted run #49250702331 passed 30/30 jobs, including Chrome/Edge × InteractiveServer/WebAssembly AppBusyIndicator 22/22 per cell (88/88). See the evidence README for retained JSON/PNG artifact links.
+- GitHub Project #5 should be **Review** while PR #652 is open and ready for acceptance. #421’s accepted reusable Lab prerequisite is separate from its still-open 66-family coverage ledger; that ledger is not a blocker to this issue’s Review transition.
+- Browser forced-colors/reduced-motion are emulated; CDP coordinates are not physical mouse input; Safari WebDriver viewport floor is 336px; native OS Contrast Themes and spoken assistive technology are not claimed.
 
 ## Release boundary
 

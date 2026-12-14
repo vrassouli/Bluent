@@ -2,7 +2,7 @@
 
 Issue: https://github.com/vrassouli/Bluent/issues/490
 Task branch: `v3/issue-490-appbusyindicator` → `bluent-v3`
-Status: implementation in progress; unreleased.
+Status: implementation and delegated engineering review complete; ready for Review; unreleased.
 
 ## Design provenance
 
@@ -12,7 +12,7 @@ The editable design is in the owned Penpot file **Bluent v3 Design System** (`b6
 - `cc9c0965-9d7a-8047-8009-181bdc1cf523` — placement, themes and direction.
 - `cc9c0965-9d7a-8047-8009-181bddc8cf27` — accessibility, service and lifecycle.
 
-All three remain DRAFT. This is an editable engineering design, not an independent human sign-off or pixel-diff certification.
+All three boards were reviewed in the owned Penpot file and now carry **AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED)**. The shell-anatomy board was exported and visually inspected. The placement/theme/RTL and accessibility/lifecycle boards were inspected through live Penpot shape/text/geometry readback; Penpot export returned blank canvases for those two moved artboards, so no pixel-diff or full raster-review claim is made. A 2–6px bar-height mismatch was found and corrected: all 13 track/active/highlight shapes across the three boards now use the existing ProgressBar Large 4px track height. This is delegated AI engineering/design acceptance, not independent human designer sign-off or pixel-diff certification.
 
 ## Source-level findings addressed
 
@@ -88,14 +88,25 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --con
 
 Recorded at this checkpoint: full Release solution build passes with **0 warnings / 0 errors** and full solution tests pass **726/726**; focused AppBusyIndicator tests pass 8/8; AppBusyIndicator browser source-acceptance tests pass 6/6; compiled public-contract tests pass 26/26; additive API ledger tests pass 8/8; Component Lab acceptance tests pass 15/15; public inventory tests pass 20/20. Production-published hosted Chrome/Edge checks pass **88/88 across all four render-mode/browser cells**; local Chrome also passes 22/22 in both render modes, including browser-emulated reduced-motion/forced-colors and a 320px viewport. Safari InteractiveServer also passed at its minimum available 336px viewport. These results do not certify native OS contrast themes or spoken assistive technology.
 
-## Required before Review
 
-- Full Release solution build and test suite.
-- Demo.Pages, SSR and WebAssembly host builds.
-- Component Lab / family coverage integration compatible with the open #421 workstream.
-- Exact-head hosted Chrome and Edge in WebAssembly and production-published InteractiveServer are complete on `34b7591bd4d7f8778bdbe161ecd50550b27f927b`: four cells, 22/22 each. JSON and screenshots are retained in the linked GitHub Actions artifacts above. Chrome local and Safari InteractiveServer evidence is also retained; Safari’s WebDriver environment cannot reach 320px (336px minimum).
-- Keep browser-emulation evidence distinct from native OS High Contrast and spoken assistive technology; these native OS/AT checks remain unclaimed.
-- AI-performed code/design/accessibility review with findings and fixes. Do not claim native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or independent human designer acceptance unless actually performed.
+### Exact-head hosted CI — 2026-12-14
+
+The final pre-review implementation/documentation head `c1173caa508ae0c62cdd9c10941451f18cbf1a90` passed [Bluent v3 Real Compatibility Browsers run #555](https://github.com/vrassouli/Bluent/actions/runs/49250702331): **30/30 jobs successful**, zero failures/cancellations. The dedicated AppBusyIndicator matrix passed **22/22 in each of four cells (88/88)**; all four JSON summaries were downloaded and independently inspected (`failed=0`, no console errors or uncaught page exceptions). Forced-colors verified the emulated system `Highlight` against the actual progress segment with the gradient removed; each narrow viewport reports `documentWidth=320`.
+
+| Browser cell | Result | Exact-head artifact |
+|---|---:|---|
+| Chrome / InteractiveServer | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16733179811) |
+| Chrome / WebAssembly | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16734503288) |
+| Edge / InteractiveServer | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16735222551) |
+| Edge / WebAssembly | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16735300986) |
+
+## Review readiness
+
+The Review gate is satisfied for this component task: the PR targets `bluent-v3`, the production showcase and compatibility probes are present, API/docs/Skill/migration/inventory records are linked, the delegated AI source/API/accessibility/design review is recorded below, and exact-head hosted CI is fully green. The reusable Component Lab platform prerequisite from #421 was accepted and integrated via PR #551/#557; the separate wider 66-family coverage ledger remains In progress but is **not a blocker** to an individual component moving to Review.
+
+Exact-head evidence is on `c1173caa508ae0c62cdd9c10941451f18cbf1a90`: the hosted compatibility workflow completed **30/30 jobs successfully**, and the four AppBusyIndicator cells each passed **22/22 assertions (88/88)**. Reports and captures are retained in the four artifacts linked below.
+
+Residual limits are explicit rather than treated as hidden passes: browser forced-colors/reduced-motion are emulation rather than native OS settings; physical mouse input was not used (CDP pointer coordinates were); no spoken Narrator/NVDA/JAWS/VoiceOver acceptance is claimed; Safari WebDriver bottoms out at 336px and therefore does not prove 320px in Safari. These do not prevent this delegated engineering task from entering Review; they remain recorded scope limitations.
 
 ## Release and workflow boundary
 
@@ -113,7 +124,7 @@ Review type: **AI-performed delegated review** of source, API, design record, do
 | Aggregate service state | Pass | Unmatched release is ignored; only 0↔1 edges notify; callbacks run outside the lock; pending transitions are FIFO under concurrent/reentrant calls. Eight focused tests include 2,000 parallel acquire/release pairs. |
 | Blazor lifecycle and threading | Pass | Subscribe-then-snapshot initial state; background events marshal through `InvokeAsync`; disposal unsubscribes and ignores late callbacks. Focused renderer tests pass. |
 | Semantics and accessible name | Pass | Existing indeterminate ProgressBar retains progressbar semantics without `aria-valuenow`; `AriaLabel` or localized English/fa-IR name is supplied. Host owns explicit `aria-busy`, task announcements and result/error semantics. Safari DOM checks also verified no focus stop and pointer-through wrapper. |
-| Fluent 2 / theme composition | Partial | Uses the existing Fluent-aligned ProgressBar and its theme/motion implementation; no duplicate spinner, color or motion tokens were introduced. Chrome browser-emulated reduced-motion/forced-colors checks pass in both render modes. Dedicated AppBusyIndicator Penpot boards remain DRAFT; exact pixel parity and native Contrast Themes are not claimed. |
+| Fluent 2 / theme composition and design parity | Pass (delegated engineering review) | Existing Fluent-aligned ProgressBar, theme/motion behavior and no duplicate token system. Penpot page 98 and all three editable boards were reviewed; all visual tracks were corrected to the existing Large 4px height and marked AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED). Shell board raster export was visually inspected; two moved artboards were checked by structured shape/text/geometry readback because Penpot export returned blank canvases. No pixel-diff or native Contrast Themes claim. |
 | RTL / responsive | Pass with limitation | Chrome production-published InteractiveServer and WebAssembly both validated the RTL Persian accessible name and no horizontal overflow at 320px. Safari InteractiveServer also passed at its narrowest available 336px viewport; Safari WebDriver would not provide 320px. |
 | Documentation / migration / Skill / inventory | Pass | Canonical v3 reference, design/API contract, API/asset inventory, M74 migration row, task Skill, evidence, `docs/v3/README.md`, `llms.txt`, changelog and compiled public contract updated. Source inventory remains 66 families; public contract audit has 140 types / 855 declared component properties. |
 | Full build and tests | Pass | Release solution build: 0 warnings / 0 errors. Full solution tests: 726/726. Inventory unit tests: 20/20. Docs contract, Skills contract, compiled API snapshot and Markdown links pass. |
@@ -133,4 +144,4 @@ Review type: **AI-performed delegated review** of source, API, design record, do
 
 ### Review disposition
 
-No unresolved source-level high-severity issue remains in the reviewed scope. The exact-head hosted Chrome/Edge matrix is complete (88/88); however this issue is **not advanced to Review** while the independent #421 component coverage/demo gate remains open and human design review / native assistive-technology boundaries remain outstanding. Keep #490 at `In progress`; retain the DRAFT PR against `bluent-v3` as the reviewable implementation checkpoint. Do not mark #421 Done, do not mark #490 Done, and do not merge/publish to 2.x.
+No unresolved source-level high-severity issue remains in the reviewed scope. The delegated AI engineering review is complete and the Review gate is met. The wider #421 66-family ledger is an independent workstream, not a blocker to #490 Review; do not mark #421 Done or change its metrics. Advance #490 to **Review** and make PR #652 ready for review, but do not mark #490 Done until the PR is accepted and merged into `bluent-v3`. No `Dev`/`main`/stable merge, package publication, release or deployment is authorized. Native OS contrast and spoken screen-reader acceptance remain unclaimed.
