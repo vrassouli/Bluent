@@ -18,8 +18,9 @@ Page ID: 1af586cb-2d33-8029-8009-177962d58f87
 | Composition anatomy & mixed chart | 1af586cb-2d33-8029-8009-177988efe833 | Chart host, mixed series, title/subtitle, legend, tooltip and axes. |
 | Themes, direction & responsive states | 1af586cb-2d33-8009-17798b3cdef4 | Light/Dark, Persian RTL, narrow container and zoom/reflow considerations. |
 | Interaction & accessibility contract | 1af586cb-2d33-8009-177990032e5b | Accessible name, data alternative, focus/keyboard boundary, forced colours, reduced motion and lifecycle. |
+| Dynamic Chart Builder · PropertyEditor composition | cc9c0965-9d7a-8047-8009-18685736dba2 | Demo-only PropertyEditor, editable chart/series/point settings, shared preview/table and desktop 4/8 layout. |
 
-The page contains three editable boards. They remain explicitly labelled DRAFT · DESIGN PROPOSAL · NOT APPROVED until design-to-code parity has been reviewed and the decision is recorded. The boards are not screenshots or a modified copy of the read-only upstream Fluent kit.
+The page contains four editable boards. The three original Chart composition boards remain explicitly labelled DRAFT · DESIGN PROPOSAL · NOT APPROVED. The dedicated Dynamic Chart Builder board records `AI REVIEWED · DESIGN ACCEPTED` following an AI-performed design/source parity review; this is not an independent designer sign-off, maintainer decision or pixel-diff certification. The boards are not screenshots or a modified copy of the read-only upstream Fluent kit.
 
 ## API inventory and compatibility
 
@@ -63,13 +64,14 @@ The exact build/test/browser evidence and remaining limitations are tracked in t
 
 ## AI design review record (2026-12-14)
 
-The three actual Penpot boards on Page 95 were exported and visually inspected against the source, demo and browser behavior:
+The three original Chart composition boards and the dedicated Dynamic Chart Builder board on Page 95 were exported and visually inspected against the source, demo and browser behavior:
 
 - **Composition anatomy & mixed chart:** reviewed Chart host, ordered Bar/Line composition, Target series, Title/Subtitle, Legend, Tooltip and axes, with Gauge kept as a separate SVG component.
 - **Themes, direction & responsive states:** reviewed Light/Dark contexts, Persian RTL, narrow 320px layout and 200%/400% zoom/reflow statements. Actual published compatibility probes measure canvas bounds against the parent.
-- **Interaction & accessibility contract:** reviewed accessible naming/summary, Tab and arrow-key path, keyboard/pointer tooltip parity, high contrast, reduced motion, lifecycle/disposal, and the companion data alternative. Source/demo review found the initial demo had only a static three-column table and no concise trend summary. The demo has now been brought into parity: Actual/Forecast/Target series, a four-column sortable native HTML table, and a polite live summary recalculated when data changes. The Target series appears once in each series-order branch. The refreshed local Edge probe verifies these behaviors at 34/34.
+- **Interaction & accessibility contract:** reviewed accessible naming/summary, Tab and arrow-key path, keyboard/pointer tooltip parity, high contrast, reduced motion, lifecycle/disposal, and the companion data alternative. Source/demo review found the initial demo had only a static three-column table and no concise trend summary. The demo has now been brought into parity: Actual/Forecast/Target series, a four-column sortable native HTML table, and a polite live summary recalculated when data changes. The Target series appears once in each series-order branch. The refreshed local Edge probe verifies these behaviors at 43/43.
+- **Dynamic Chart Builder · PropertyEditor composition:** updated board `cc9c0965-9d7a-8047-8009-18685736dba2` to show the three editable Actual/Forecast/Target series, all six Jan–Jun categories and the same six-row/four-column table values as `DynamicChartBuilder.razor`. Desktop composition now matches `col-xl-4` properties and `col-xl-8` preview/table. The board records `AI REVIEWED · DESIGN ACCEPTED`; this is the result of delegated AI design review only.
 
-This is an AI-performed design/source parity review, not a maintainer decision or independent human designer signature. The boards remain **DRAFT · DESIGN PROPOSAL · NOT APPROVED**. No pixel-diff acceptance, native Windows Contrast Themes, spoken screen-reader output or blanket WCAG certification is claimed.
+This is an AI-performed design/source parity review, not a maintainer decision or independent human designer signature. Only the dedicated Builder board is marked **AI REVIEWED · DESIGN ACCEPTED**; the three original Chart composition boards remain **DRAFT · DESIGN PROPOSAL · NOT APPROVED**. No pixel-diff acceptance, native Windows Contrast Themes, spoken screen-reader output or blanket WCAG certification is claimed.
 
 ## Responsive host and canvas sizing decision (2026-12-14)
 
