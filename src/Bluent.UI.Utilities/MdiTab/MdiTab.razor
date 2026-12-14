@@ -4,11 +4,13 @@
 
 <Tab Text="@Title"
      Icon="@Icon"
+     Data="@OverflowIdentity"
      Class="@Class">
     <Actions>
         <Button Icon="@FluentIcons.Dismiss"
                 Size="ButtonSize.Small"
                 Appearance="ButtonAppearance.Subtle"
+                aria-label="@CloseTabAccessibleName"
                 OnClick="CloseTab"/>
     </Actions>
     <ChildContent>

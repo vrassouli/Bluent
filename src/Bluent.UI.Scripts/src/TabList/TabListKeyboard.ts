@@ -8,7 +8,8 @@ type TabListListeners = {
 const attached = new WeakMap<HTMLElement, TabListListeners>();
 
 function getTabs(root: HTMLElement): HTMLButtonElement[] {
-    return Array.from(root.querySelectorAll<HTMLButtonElement>(":scope > .overflow-items > [role='tab']"));
+    return Array.from(root.querySelectorAll<HTMLButtonElement>(
+        ":scope > .overflow-items > [role='tab'], :scope > .overflow-items > .tab-item-container > [role='tab']"));
 }
 
 function isVisible(tab: HTMLButtonElement): boolean {
@@ -134,10 +135,21 @@ export class TabListKeyboard {
             if (tab && root.contains(tab))
                 getTabs(root).forEach(item => { item.tabIndex = item === tab ? 0 : -1; });
         };
-        const focusout: EventListener = () => {
+        const focusout: EventListener = event => {
+            const previousTarget = event.target instanceof Element ? event.target : null;
             queueMicrotask(() => {
-                if (!root.contains(document.activeElement))
-                    syncTabIndex(root);
+                if (root.contains(document.activeElement))
+                    return;
+
+                syncTabIndex(root);
+
+                // A close action can remove itself while it owns focus. Restore focus
+                // to the selected tab only when that focused action was actually removed;
+                // ordinary Tab / Shift+Tab navigation must remain untouched.
+                if (root.isConnected && previousTarget && !previousTarget.isConnected) {
+                    const selectedTab = getTabs(root).find(tab => tab.getAttribute("aria-selected") === "true");
+                    selectedTab?.focus();
+                }
             });
         };
 

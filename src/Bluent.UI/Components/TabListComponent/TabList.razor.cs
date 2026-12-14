@@ -226,6 +226,21 @@ public partial class TabList : IAsyncDisposable
         StateHasChanged();
     }
 
+    internal bool SelectTabByData(object data)
+    {
+        var matchingTabs = _tabs
+            .Select((tab, index) => (tab, index))
+            .Where(item => Equals(item.tab.Data, data))
+            .Take(2)
+            .ToArray();
+
+        if (matchingTabs.Length != 1)
+            return false;
+
+        SelectTab(matchingTabs[0].index);
+        return true;
+    }
+
     internal void SelectTab(Tab tab)
     {
         var index = _tabs.IndexOf(tab);

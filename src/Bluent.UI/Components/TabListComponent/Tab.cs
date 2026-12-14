@@ -81,8 +81,12 @@ public class Tab : OverflowItemComponentBase
         {
             if (Overflow is TabList tabList)
             {
-                if (string.IsNullOrEmpty(Href) && _overflowItemIndex >= 0)
+                if (string.IsNullOrEmpty(Href) &&
+                    (Data is null || !tabList.SelectTabByData(Data)) &&
+                    _overflowItemIndex >= 0)
+                {
                     tabList.SelectTab(_overflowItemIndex);
+                }
 
                 // MenuItem already requests its normal close. The TabList host
                 // owns the shared Overflow Popover; explicitly finish through

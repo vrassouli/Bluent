@@ -1,83 +1,100 @@
 using Bluent.Core;
 using Bluent.UI.Components;
 using Bluent.UI.Utilities.Abstractions;
+using Bluent.UI.Components.OverflowComponent;
+using Bluent.UI.Utilities.Resources;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 
 namespace Bluent.UI.Utilities;
 
 public partial class MdiTab : IDisposable
 {
     private CommandManager? _commandManager;
+    private CommandManager? _subscribedCommandManager;
     private object? _instance;
+    private bool _disposed;
 
     [Parameter, EditorRequired] public Type ComponentType { get; set; }
     [Parameter, EditorRequired] public string TabId { get; set; }
-    [Parameter, EditorRequired] public Dictionary<string, object>? Parameters { get; set; }
+    [Parameter, EditorRequired] public Dictionary<string, object?>? Parameters { get; set; }
     [Parameter, EditorRequired] public CommandManager? CommandManager { get; set; }
     [Parameter] public string? Class { get; set; }
     [CascadingParameter] public MdiTabList Parent { get; set; } = default!;
     [CascadingParameter] public Popover? Popover { get; set; }
+    [CascadingParameter] private OverflowRenderContext? OverflowContext { get; set; }
 
     [Inject] private IMdiService MdiService { get; set; } = default!;
+    [Inject] private IStringLocalizer<MdiTabResources> Localizer { get; set; } = default!;
 
-    public IMdiDocument? Document => _instance as IMdiDocument;
+    internal IMdiDocument? CapturedDocument => _instance as IMdiDocument;
+    internal object OverflowIdentity => new MdiTabIdentity(TabId);
+    private bool IsOverflowMenuRender => OverflowContext?.RenderOverflowMenuItem == true;
+    public IMdiDocument? Document => CapturedDocument ?? Parent?.GetDocument(TabId);
 
     private string Title
     {
         get
         {
-            var title = Document?.Title ?? "Opening...";
-            var cmdManager = GetCommandManager();
+            var title = Document?.Title ?? Localizer["OpeningDocument"].Value;
+            var commandManager = GetCommandManager();
 
-            if (Document?.HasChanges ?? cmdManager.HasChanges)
+            if (Document?.HasChanges ?? commandManager.HasChanges)
                 title += "*";
 
             return title;
         }
     }
 
-    private IconDefinition? Icon => (_instance as IMdiDocument)?.Icon;
+    private string CloseTabAccessibleName => Localizer["CloseTab", Title].Value;
+    private IconDefinition? Icon => Document?.Icon;
 
     protected override void OnInitialized()
     {
-        if (Popover is null)
-            Parent.Add(this);
+        if (!IsOverflowMenuRender)
+        {
+            if (Popover is null)
+                Parent?.Add(this);
 
-        var commandManager = GetCommandManager();
-        commandManager.CommandExecuted += OnCommandExecuted;
-        commandManager.SavePointChanged += OnSavePointChanged;
-
+            UpdateCommandManagerSubscription();
+        }
         base.OnInitialized();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!IsOverflowMenuRender)
+            UpdateCommandManagerSubscription();
+
+        base.OnParametersSet();
     }
 
     public void Dispose()
     {
-        Parent.Remove(this);
+        if (_disposed)
+            return;
 
-        var commandManager = GetCommandManager();
-        commandManager.CommandExecuted -= OnCommandExecuted;
-        commandManager.SavePointChanged -= OnSavePointChanged;
+        _disposed = true;
+        Parent?.Remove(this);
+        UnsubscribeCommandManager();
     }
 
     private async Task CloseTab()
     {
-        await Parent.CloseTab(this);
+        if (Parent is not null)
+            await Parent.CloseTab(this);
+        else
+            MdiService.CloseDocument(TabId);
     }
 
-    private IDictionary<string, object>? GetParameters()
+    private IDictionary<string, object?> GetParameters()
     {
-        var commandManager = GetCommandManager();
+        var parameters = Parameters is null
+            ? new Dictionary<string, object?>()
+            : new Dictionary<string, object?>(Parameters);
 
-        if (Parameters is null)
-        {
-            return new Dictionary<string, object>
-            {
-                { nameof(CommandManager), commandManager }
-            };
-        }
-
-        Parameters[nameof(CommandManager)] = commandManager;
-        return Parameters;
+        parameters[nameof(CommandManager)] = GetCommandManager();
+        return parameters;
     }
 
     private CommandManager GetCommandManager()
@@ -86,8 +103,8 @@ public partial class MdiTab : IDisposable
             return CommandManager;
 
         if (Parameters is not null &&
-            Parameters.TryGetValue(nameof(CommandManager), out var cmdMan) &&
-            cmdMan is CommandManager commandManager)
+            Parameters.TryGetValue(nameof(CommandManager), out var commandManagerValue) &&
+            commandManagerValue is CommandManager commandManager)
         {
             return commandManager;
         }
@@ -95,12 +112,47 @@ public partial class MdiTab : IDisposable
         return _commandManager ??= new CommandManager();
     }
 
-    private void OnCommandExecuted(object? sender, EventArgs e) => StateHasChanged();
-    private void OnSavePointChanged(object? sender, EventArgs e) => StateHasChanged();
+    private void UpdateCommandManagerSubscription()
+    {
+        var commandManager = GetCommandManager();
+        if (ReferenceEquals(commandManager, _subscribedCommandManager))
+            return;
+
+        UnsubscribeCommandManager();
+        _subscribedCommandManager = commandManager;
+        _subscribedCommandManager.CommandExecuted += OnCommandExecuted;
+        _subscribedCommandManager.SavePointChanged += OnSavePointChanged;
+    }
+
+    private void UnsubscribeCommandManager()
+    {
+        if (_subscribedCommandManager is null)
+            return;
+
+        _subscribedCommandManager.CommandExecuted -= OnCommandExecuted;
+        _subscribedCommandManager.SavePointChanged -= OnSavePointChanged;
+        _subscribedCommandManager = null;
+    }
+
+    private void OnCommandExecuted(object? sender, EventArgs e) => RefreshFromEvent();
+    private void OnSavePointChanged(object? sender, EventArgs e) => RefreshFromEvent();
+
+    private void RefreshFromEvent()
+    {
+        if (_disposed)
+            return;
+
+        _ = InvokeAsync(() =>
+        {
+            if (!_disposed)
+                StateHasChanged();
+        });
+    }
 
     private void OnComponentCaptured(object componentInstance)
     {
         _instance = componentInstance;
-        Parent.OnDocumentRendered(this);
+        Parent?.OnDocumentRendered(this);
+        RefreshFromEvent();
     }
 }
