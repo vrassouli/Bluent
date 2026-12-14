@@ -79,10 +79,13 @@ The canvas is a bounded host containing a named, focusable SVG `role=group` surf
 - Use existing theme roles and the current focus role; do not introduce new global tokens or override #418 token governance.
 - The SVG focus indicator is a two-pixel visible outline; forced-colors uses the system Highlight value.
 - No separate public Theme, Appearance, Size or Density parameter is added.
+- The package directly references `Microsoft.Extensions.Localization` for its embedded resource localizer. This is a transitive package dependency, not a new consumer component parameter or CLR API.
 
 ## 4. Accessibility contract and boundaries
 
 The host exposes role=group and consumer-provided accessible naming through AdditionalAttributes. The SVG surface is a named group with an aria-description of the active keyboard instructions; each rendered element is a separately focusable role=group with an accessible label (element identity, bounds and selected state) and capability-based aria-keyshortcuts. With selection enabled and no consumer drawing tool active, Enter selects/toggles the focused element, Escape clears selection, arrow keys nudge selected movable elements (Shift uses a 10× step, based on SnapSize or 1), and Delete removes selected elements when AllowDelete is enabled. Movement uses the existing DragElementsCommand history path. Native sequential Tab order is used; there is no roving-focus model or directional graph traversal between nodes.
+
+All SVG/element accessible names, geometry summaries, selection suffixes and keyboard descriptions are localized via embedded `DiagramResources` and `IStringLocalizer<DiagramResources>`. The package ships neutral English resources and a `fa-IR` satellite resource assembly. The existing `AddBluentUI()` service registration calls `AddLocalization()`; consumers select their UI culture through the application localization pipeline. `aria-keyshortcuts` values remain standardized key names, independent of display language.
 
 Consumers are responsible for:
 - accessible names for their tool buttons and property controls;
@@ -125,11 +128,11 @@ The Components.Internals namespace contains implementation helpers and is not a 
 
 ## 7. Verification status
 
-- Focused renderer/source regression suite: 13/13 passed, including keyboard focus targets/instructions, key bindings, focus lifecycle cleanup, and demo tool-completion wiring.
+- Focused renderer/source/localization regression suite: 14/14 passed, including keyboard focus targets/instructions, key bindings, focus lifecycle cleanup, and demo tool-completion wiring.
 - Bluent.UI.Diagrams Release build: 0 warnings / 0 errors.
 - Bluent.UI.Demo.Pages Release build: 0 warnings / 0 errors.
 - NuGet vulnerability feed could not be contacted from the local host (NU1900); this is an environment warning and does not indicate a code/build failure.
-- Local Chrome smoke on the Debug demo after the keyboard follow-up: a Rectangle was drawn with the real desktop pointer; the Diagram demo returned to Pointer and enabled Undo. Native CDP keyboard input verified Tab from Pointer → SVG surface → Rectangle group → Enter selection → ArrowRight one-unit nudge → Escape clear → Enter → Delete (the focused group was disposed and focus left it) → Undo restore. The full Release test project passed 756/756; the full Release solution and Debug demo builds passed with 0 warnings / 0 errors; docs contract passed with 0 findings, Skill contract passed (7 files / 0 errors), and 457 Markdown files were link-checked. The earlier Chrome/Edge × Server/WASM compatibility matrix remains 404/404 on its recorded pre-keyboard source SHA. This is not directional graph traversal, spoken screen-reader verification, a full browser matrix for the keyboard changes, physical touch testing or WCAG certification.
+- Local Chrome smoke on the Debug demo after the keyboard follow-up: a Rectangle was drawn with the real desktop pointer; the Diagram demo returned to Pointer and enabled Undo. Native CDP keyboard input verified Tab from Pointer → SVG surface → Rectangle group → Enter selection → ArrowRight one-unit nudge → Escape clear → Enter → Delete (the focused group was disposed and focus left it) → Undo restore. The full Release test project passed 757/757; the full Release solution and Debug demo builds passed with 0 warnings / 0 errors; docs contract passed with 0 findings, Skill contract passed (7 files / 0 errors), and 457 Markdown files were link-checked. The earlier Chrome/Edge × Server/WASM compatibility matrix remains 404/404 on its recorded pre-keyboard source SHA. This is not directional graph traversal, spoken screen-reader verification, a full browser matrix for the keyboard changes, physical touch testing or WCAG certification.
 - Directional graph traversal, connector-specific keyboard editing, spoken assistive technology, physical touch, and pixel-diff review remain unverified. Earlier responsive/RTL and native Windows High Contrast evidence remains recorded separately; this follow-up does not claim WCAG certification.
 
 ## 8. Compatibility and release isolation

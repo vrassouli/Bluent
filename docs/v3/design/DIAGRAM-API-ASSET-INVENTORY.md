@@ -156,3 +156,8 @@ Page 97: 1af586cb-2d33-8029-8009-1788371578b7.
 - 1af586cb-2d33-8029-8009-17883ecf7cb2: responsive, direction, themes and accessibility
 
 The boards are editable engineering proposals and not an independent human design sign-off or pixel-diff certification.
+## Localized accessibility resources
+
+- Resource marker: `src/Bluent.UI.Diagrams/Resources/DiagramResources.cs` (`Bluent.UI.Diagrams.Resources.DiagramResources`).
+- Neutral English resource: `DiagramResources.resx`; Persian resource: `DiagramResources.fa-IR.resx`. They cover drawing-surface naming, supported shape/node/connector names, custom-element fallback, geometry/selection labels and keyboard instructions.
+- The package has a direct `Microsoft.Extensions.Localization` dependency. Consumer apps use the existing `AddBluentUI()` setup, which registers localization services; the app controls `CurrentUICulture`. No public component parameter or CLR type is added for localization.

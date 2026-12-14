@@ -8,5 +8,15 @@
     "file": "keyboard-flow.json",
     "bytes": 1112,
     "sha256": "eb44186a845f8c9ec21b41cf0453f54ad2ee71e6231deaecec7fe5adb8162aa5"
+  },
+  {
+    "file": "localization-runtime.json",
+    "bytes": 1125,
+    "sha256": "7107da4a3d8dde445590f410a038b83f1f4775bf61e46b6c86895c020eba1c91"
+  },
+  {
+    "file": "localized-element.png",
+    "bytes": 43067,
+    "sha256": "2d457404b5d4f9951437f78889e083429bd5db646ea8cd7a25f366b15f07c87f"
   }
 ]

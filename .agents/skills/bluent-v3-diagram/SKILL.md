@@ -44,10 +44,11 @@
 
 ## Styling, accessibility and RTL
 
-- Canvas host has group semantics; supply a readable aria-label or aria-labelledby through inherited AdditionalAttributes. The SVG surface has the name `Drawing surface` and an `aria-description` with its active keyboard instructions.
+- Canvas host has group semantics; supply a readable aria-label or aria-labelledby through inherited AdditionalAttributes when a consumer-specific name is more useful. The SVG surface name, each shape/node/connector label, geometry/selection suffix and active keyboard instructions resolve through `IStringLocalizer<DiagramResources>` (embedded English fallback plus `fa-IR`).
 - Each rendered SVG element is a named `role=group` Tab target with a label that includes its shape/node identity, bounds and selected state; `aria-keyshortcuts` is limited to enabled operations. The visible element focus ring and SVG focus treatment use the system Highlight color in forced-colors.
 - Graph x/y coordinates and connector endpoints remain invariant under RTL. Surrounding consumer chrome should use logical CSS.
 - Use existing theme/focus roles; do not add a global token or promote draft #418 token names.
+- `Bluent.UI.Diagrams` directly depends on `Microsoft.Extensions.Localization`. Consumer apps should use the existing `AddBluentUI()` registration (which calls `AddLocalization()`) and set `CurrentUICulture` through their host localization pipeline. Do not hardcode localized strings in the canvas.
 - Live Chrome/CDP on the exact-head Debug host verified native Tab from the Pointer tool to the SVG surface and then a shape group; the full Tab → Enter → ArrowRight → Escape → Enter → Delete → Undo sequence selected, nudged, cleared, deleted and restored a node. A separate fresh draw confirmed the Diagram demo's `OnToolOperationCompleted` callback returns the consumer toolbar to Pointer and enables Undo. This is bounded sequential keyboard editing; directional graph traversal, connector-specific keyboard editing and spoken screen-reader output remain unverified.
 - A local Chrome smoke also verified both component routes, named toolbar controls, semantic tool selection, responsive toolbar overflow and RTL mirroring. On the actual Windows 11 host, native High Contrast Black kept the SVG focus outline visible; DrawingCanvas UI Automation/Tab traversal reached its SVG host. Desktop mouse creation/Undo/Redo passed on both routes. Touch emulation is not a physical-device test, and exhaustive pointercancel/pointerleave/pan combinations remain open.
 

@@ -102,6 +102,7 @@ The package has no built-in BPMN palette, persistence service or application ins
 
 - Canvas host exposes role=group and accepts a consumer-provided accessible name through AdditionalAttributes (aria-label or aria-labelledby).
 - SVG root has tabindex=0 and owns pointer, wheel and key event dispatch. A visible focus-visible outline is defined; forced-colors uses system Highlight.
+- SVG/element accessible names, geometry summaries, selected suffixes and keyboard instructions resolve through embedded `DiagramResources` using `IStringLocalizer<DiagramResources>`. The package ships neutral English resources and a `fa-IR` satellite. `AddBluentUI()` registers localization services; the host selects `CurrentUICulture` through its normal localization pipeline.
 - Each rendered drawing element is a separately focusable SVG group with an accessible label (shape/node name, diagram-space bounds and selected state) and capability-based `aria-keyshortcuts`. Native Tab order visits the named SVG drawing surface and then each rendered element; the elements use sequential tab stops, not a roving-focus model.
 - PointerUp is the gesture commit boundary. PointerLeave, PointerCancel, active-tool replacement and unregistration cancel/rollback in-progress gestures.
 - Cancelled drag resets transient element displacement and viewport pan. Cancelled marquee selection does not select elements. Cancelled ink/connector/node previews are removed and not recorded as undo commands.

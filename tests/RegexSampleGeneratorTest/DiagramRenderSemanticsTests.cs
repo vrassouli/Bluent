@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System.Globalization;
+using System.Resources;
+using System.Reflection;
 using Bluent.UI.Diagrams.Components;
 using Bluent.UI.Extensions;
 using Bluent.UI.Diagrams.Elements;
@@ -179,7 +181,7 @@ public sealed class DiagramRenderSemanticsTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(canvasMarkup, Does.Contain("aria-label=\"Drawing surface\""));
+            Assert.That(canvasMarkup, Does.Contain("aria-label=\"@Localizer[\"DrawingSurface\"]\""));
             Assert.That(canvasMarkup, Does.Contain("aria-description=\"@GetKeyboardInstructions()\""));
             Assert.That(elementHost, Does.Contain("role=\"group\""));
             Assert.That(elementHost, Does.Contain("tabindex=\"0\""));
@@ -189,16 +191,60 @@ public sealed class DiagramRenderSemanticsTests
             Assert.That(elementHostCode, Does.Contain("Canvas.BlurElement(Element);"));
             Assert.That(elementHostCode, Does.Contain("Canvas?.BlurElement(_element);"));
             Assert.That(demoMarkup, Does.Contain("OnToolOperationCompleted=\"ToolOperationCompleted\""));
+            Assert.That(canvas, Does.Contain("using Microsoft.Extensions.Localization;"));
+            Assert.That(canvas, Does.Contain("IStringLocalizer<DiagramResources> Localizer"));
+            Assert.That(canvas, Does.Contain("Localizer[\"KeyboardTab\"]"));
             Assert.That(canvas, Does.Contain("case \"Enter\":"));
             Assert.That(canvas, Does.Contain("case \"Escape\":"));
             Assert.That(canvas, Does.Contain("case \"ArrowUp\":"));
             Assert.That(canvas, Does.Contain("case \"ArrowRight\":"));
             Assert.That(canvas, Does.Contain("new DragElementsCommand(movable, new Distance2D(dx, dy))"));
             Assert.That(canvas, Does.Contain("Selection == SelectionMode.None"));
+            Assert.That(canvas.Split("if (Selection == SelectionMode.None || Tool is not null)").Length - 1, Is.EqualTo(2));
             Assert.That(styles, Does.Contain(".bui-drawing-element:focus-visible .bui-drawing-element-focus-ring"));
             Assert.That(styles, Does.Contain("stroke: Highlight"));
         });
     }
+
+    [Test]
+    public void DiagramAccessibleResourcesAreLocalizedForEnglishAndPersian()
+    {
+        var resources = new ResourceManager(
+            "Bluent.UI.Diagrams.Resources.DiagramResources",
+            typeof(DrawingCanvas).Assembly);
+        var english = CultureInfo.GetCultureInfo("en");
+        var persian = CultureInfo.GetCultureInfo("fa-IR");
+        var keys = new[]
+        {
+            "DrawingSurface",
+            "RectangleElement",
+            "CircleElement",
+            "LineElement",
+            "DiamondElement",
+            "DiagramConnectorElement",
+            "DiagramNodeElement",
+            "DiagramNodeWithText",
+            "DrawingElementWithName",
+            "ElementBounds",
+            "SelectedSuffix",
+            "KeyboardTab",
+            "KeyboardEnter",
+            "KeyboardEscape",
+            "KeyboardArrowKeys",
+            "KeyboardDelete"
+        };
+
+        foreach (var key in keys)
+        {
+            var englishValue = resources.GetString(key, english);
+            var persianValue = resources.GetString(key, persian);
+            Assert.That(englishValue, Is.Not.Null.And.Not.Empty, $"Missing English resource: {key}");
+            Assert.That(persianValue, Is.Not.Null.And.Not.Empty, $"Missing fa-IR resource: {key}");
+            Assert.That(persianValue, Is.Not.EqualTo(englishValue), $"Untranslated fa-IR resource: {key}");
+            Assert.That(persianValue!.Any(character => character is >= '\u0600' and <= '\u06FF'), Is.True, $"fa-IR resource is not Persian-script text: {key}");
+        }
+
+}
 
     [Test]
     public void DrawingDemosUseUniqueLabelTargetsAndNamedCanvasGroups()

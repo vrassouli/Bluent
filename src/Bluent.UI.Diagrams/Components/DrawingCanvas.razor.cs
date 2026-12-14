@@ -9,9 +9,11 @@ using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Basic;
 using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Extensions;
+using Bluent.UI.Diagrams.Resources;
 using Bluent.UI.Diagrams.Tools;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Localization;
 using System.ComponentModel;
 using System.Globalization;
 
@@ -49,6 +51,8 @@ public partial class DrawingCanvas : IDisposable
     [Parameter] public int SnapSize { get; set; }
     [Parameter] public double SelectionPadding { get; set; }
     [Parameter] public EventCallback<IEnumerable<IDrawingShape>> OnSelectionChanged { get; set; }
+
+    [Inject] private IStringLocalizer<DiagramResources> Localizer { get; set; } = default!;
 
     public virtual IEnumerable<IDrawingShape> SelectedElements => Elements.Where(x => x.IsSelected);
     public IEnumerable<IDrawingShape> Elements => _elements;
@@ -287,24 +291,24 @@ public partial class DrawingCanvas : IDisposable
     {
         var name = element switch
         {
-            RectElement => "Rectangle",
-            CircleElement => "Circle",
-            LineElement => "Line",
-            DiamondElement => "Diamond",
-            IDiagramConnector => "Diagram connector",
-            DiagramNodeBase node when !string.IsNullOrWhiteSpace(node.Text) => $"{node.Text} node",
-            IDiagramNode => "Diagram node",
-            _ => element.GetType().Name.Replace("Element", string.Empty, StringComparison.Ordinal)
+            RectElement => Localizer["RectangleElement"].Value,
+            CircleElement => Localizer["CircleElement"].Value,
+            LineElement => Localizer["LineElement"].Value,
+            DiamondElement => Localizer["DiamondElement"].Value,
+            IDiagramConnector => Localizer["DiagramConnectorElement"].Value,
+            DiagramNodeBase node when !string.IsNullOrWhiteSpace(node.Text) => Localizer["DiagramNodeWithText", node.Text].Value,
+            IDiagramNode => Localizer["DiagramNodeElement"].Value,
+            _ => Localizer["DrawingElementWithName", element.GetType().Name.Replace("Element", string.Empty, StringComparison.Ordinal)].Value
         };
         var boundary = element.Boundary;
         static string Number(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
-        var selected = element.IsSelected ? ", selected" : string.Empty;
-        return $"{name}, x {Number(boundary.X)}, y {Number(boundary.Y)}, width {Number(boundary.Width)}, height {Number(boundary.Height)}{selected}";
+        var selected = element.IsSelected ? Localizer["SelectedSuffix"].Value : string.Empty;
+        return Localizer["ElementBounds", name, Number(boundary.X), Number(boundary.Y), Number(boundary.Width), Number(boundary.Height), selected].Value;
     }
 
     internal string GetElementKeyboardShortcuts()
     {
-        if (Selection == SelectionMode.None)
+        if (Selection == SelectionMode.None || Tool is not null)
             return string.Empty;
 
         var shortcuts = new List<string> { "Enter", "Escape" };
@@ -317,19 +321,22 @@ public partial class DrawingCanvas : IDisposable
 
     internal string GetKeyboardInstructions()
     {
-        if (Selection == SelectionMode.None)
-            return "Use Tab to move between drawing elements.";
-
         var instructions = new List<string>
         {
-            "Use Tab to move between drawing elements.",
-            "Press Enter to select the focused element.",
-            "Press Escape to clear the selection."
+            Localizer["KeyboardTab"].Value
         };
+
+        if (Selection == SelectionMode.None || Tool is not null)
+            return string.Join(' ', instructions);
+
+        instructions.Add(Localizer["KeyboardEnter"].Value);
+        instructions.Add(Localizer["KeyboardEscape"].Value);
+
         if (AllowDrag)
-            instructions.Add("Use the arrow keys to move selected movable elements; hold Shift to move by a larger step.");
+            instructions.Add(Localizer["KeyboardArrowKeys"].Value);
         if (AllowDelete)
-            instructions.Add("Press Delete to remove selected elements.");
+            instructions.Add(Localizer["KeyboardDelete"].Value);
+
         return string.Join(' ', instructions);
     }
 
