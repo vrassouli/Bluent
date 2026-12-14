@@ -6,16 +6,23 @@
     <div class="w-100 w-md-50 m-auto">
         <h1>Audio capture</h1>
 
-        <h3>Default</h3>
+        <h3>Preferred Ogg / Opus format</h3>
+        <p class="text-muted">The Format value is a preferred MediaRecorder MIME type. Unsupported formats fall back to the browser encoder and the captured Blob keeps its actual MIME type.</p>
         <section class="p-7 rounded-5 shadow-3">
-            <AudioCapture Format="audio/ogg; codecs=opus"
+            <AudioCapture Text="Record audio"
+                          Format="audio/ogg; codecs=opus"
+                          Appearance="ButtonAppearance.Primary"
                           NotSupported="OnNotSupported"
                           NotAvailable="OnNotAvailable"
                           CaptureStarted="OnCaptureStarted"
                           CaptureEnded="OnCaptureEnded" />
-            <div>
-                @_message
-            </div>
+            <p class="pt-3" role="status" aria-live="polite">@_message</p>
+        </section>
+
+        <h3 class="mt-8">Default format</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <AudioCapture Text="Record audio" />
+            <p class="text-muted pt-2">Uses the component's default preferred format (audio/mp3); the browser's actual MediaRecorder output MIME type is used for playback and delivery.</p>
         </section>
     </div>
 </div>
@@ -38,8 +45,8 @@
         _message = "Recording...";
     }
 
-    private void OnCaptureEnded()
+    private void OnCaptureEnded(byte[] buffer)
     {
-        _message = null;
+        _message = $"Recording completed. Captured {buffer.Length:N0} bytes.";
     }
 }

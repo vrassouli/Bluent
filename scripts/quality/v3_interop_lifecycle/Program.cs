@@ -47,9 +47,17 @@ internal static class Program
 
     private static object CreateInterop(FakeRuntime js)
     {
-        Type type=typeof(AudioCapture).Assembly.GetType("Bluent.UI.Interops.AudioCaptureInterop",throwOnError:true)!;
+        Assembly assembly=typeof(AudioCapture).Assembly;
+        Type handlerType=assembly.GetType("Bluent.UI.Interops.AudioCaptureEventHandler",throwOnError:true)!;
+        Func<byte[],Task> onCaptured=_ => Task.CompletedTask;
+        Func<string,Task> onError=_ => Task.CompletedTask;
+        object handler=Activator.CreateInstance(handlerType,
+            BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
+            binder:null,args:new object?[]{onCaptured,onError},culture:null)!;
+
+        Type type=assembly.GetType("Bluent.UI.Interops.AudioCaptureInterop",throwOnError:true)!;
         return Activator.CreateInstance(type,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,
-            binder:null,args:new object?[]{new AudioCapture(),js,"audio-test","audio/ogg"},culture:null)!;
+            binder:null,args:new object?[]{handler,js,"audio-test","audio/ogg"},culture:null)!;
     }
 
     private static object CreateOverflowInterop(FakeRuntime js)
@@ -169,9 +177,13 @@ internal static class Program
         js.Handle.StopGate=gate;
         var interop=CreateInterop(js);
         Assert(js.ImportCount==0,"module remains lazy before StopAsync");
-        Task operation=InvokeTask(interop,"StopAsync");
-        Assert(js.ImportCount==1,"module import started");
+        await InvokeTask(interop,"StopAsync");
+        Assert(js.ImportCount==0&&js.Handle.StopCount==0,
+            "StopAsync before recorder creation is a no-op and does not import JS");
+        await InvokeTask(interop,"RecordAsync");
+        Assert(js.ImportCount==1,"module import started by recording");
         Assert(js.Module.CreateCount==1,"AudioCapture.create used once");
+        Task operation=InvokeTask(interop,"StopAsync");
         Assert(js.Handle.StopCount==1,"stop JS call started");
         Assert(!operation.IsCompleted,"managed StopAsync must await unresolved JS");
         gate.SetResult();
@@ -191,6 +203,7 @@ internal static class Program
         var interop=CreateInterop(js);
         try
         {
+            await InvokeTask(interop,"RecordAsync");
             await InvokeTask(interop,"StopAsync");
             throw new InvalidOperationException("JSException should propagate, not be swallowed");
         }
@@ -208,6 +221,7 @@ internal static class Program
     {
         var js=new FakeRuntime();
         var interop=CreateInterop(js);
+        await InvokeTask(interop,"RecordAsync");
         await InvokeTask(interop,"StopAsync");
         js.Handle.DisposeFailure=new JSDisconnectedException("circuit disconnected");
         await Dispose(interop);
@@ -220,6 +234,7 @@ internal static class Program
     {
         var js=new FakeRuntime();
         var interop=CreateInterop(js);
+        await InvokeTask(interop,"RecordAsync");
         await InvokeTask(interop,"StopAsync");
         js.Handle.DisposeFailure=new JSException("broken JS dispose");
         try
@@ -1014,6 +1029,10 @@ internal sealed class FakeJsHandle: IJSObjectReference
             CheckOverflowCount++;
             if(CheckOverflowGate is not null)await CheckOverflowGate.Task.WaitAsync(cancellationToken);
             if(CheckOverflowFailure is not null)throw CheckOverflowFailure;
+        }
+        else if(identifier=="record")
+        {
+            // Return a default start result; these assertions exercise ownership and Stop/Dispose ordering.
         }
         else if(identifier=="stop")
         {
