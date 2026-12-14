@@ -1,4 +1,4 @@
-﻿"""Explicit negative controls proving v3 quality policy fails closed."""
+"""Explicit negative controls proving v3 quality policy fails closed."""
 from __future__ import annotations
 import unittest
 from pathlib import Path
@@ -81,6 +81,14 @@ class V3QualityContractTests(unittest.TestCase):
         ):
             self.assertIn(marker,probe)
         self.assertNotIn('mode==="Server"?"5268":"5269"',probe)
+    def test_native_input_probe_must_capture_trusted_text_and_enter_once(self):
+        source=BROWSER_PROBE.read_text(encoding="utf-8-sig")
+        check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),source)
+        for marker in ("const nativeTextKeys=[", "window.__v3InputEvents", "window.__v3EnterEvents"):
+            with self.subTest(marker=marker):
+                with self.assertRaisesRegex(QualityContractError,"native browser input evidence contract"):
+                    check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),source.replace(marker,"removed-probe-evidence"))
+
     def test_browser_job_must_run_on_every_pr(self):
         current=BROWSERS.read_text(encoding="utf-8-sig")
         with self.assertRaisesRegex(QualityContractError,"cannot skip"):
