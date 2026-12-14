@@ -21,6 +21,35 @@ class ComponentLabPlatformAcceptanceTests(unittest.TestCase):
             ROOT / "src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor"
         ).read_text(encoding="utf-8-sig")
 
+    def test_app_busy_issue_evidence_is_separate_from_representative_pilot_count(self) -> None:
+        entry = next(x for x in self.queue["families"] if x["family"] == "AppBusyIndicator")
+        task = entry["taskEvidence"]
+        self.assertEqual(task["issue"], 490)
+        self.assertEqual(task["classification"], "dedicated_component_issue_evidence_not_lab_pilot")
+        self.assertFalse(task["includedInRepresentativePilotCount"])
+        self.assertEqual(task["pullRequest"], 652)
+        self.assertIsNone(entry["scenarioId"])
+        self.assertEqual(entry["scenarioEvidence"], "no_component_lab_scenario")
+        for flag in ("apiPropertiesEventsMapped", "completeDemoAcceptance", "componentDesignAccepted", "browserMatrixAccepted"):
+            self.assertFalse(entry[flag], flag)
+        self.assertEqual(self.queue["familiesWithRepresentativeLabScenario"], 18)
+        self.assertEqual(self.queue["familiesWithRealBrowserSpecimen"], 16)
+        self.assertEqual(self.ledger["platformGate"]["familyAcceptance"]["acceptedFamilyCount"], 0)
+
+    def test_app_busy_issue_cannot_be_promoted_to_lab_pilot_by_task_evidence(self) -> None:
+        queue = copy.deepcopy(self.queue)
+        entry = next(x for x in queue["families"] if x["family"] == "AppBusyIndicator")
+        entry["scenarioId"] = "invented-lab-scenario"
+        with self.assertRaises(AssertionError):
+            validate_platform_gate(copy.deepcopy(self.ledger), queue)
+
+    def test_app_busy_queue_evidence_must_match_coverage_ledger(self) -> None:
+        queue = copy.deepcopy(self.queue)
+        entry = next(x for x in queue["families"] if x["family"] == "AppBusyIndicator")
+        entry["taskEvidence"]["pullRequest"] = 999
+        with self.assertRaises(AssertionError):
+            validate_platform_gate(copy.deepcopy(self.ledger), queue)
+
     def test_selectfield_keeps_native_scalar_and_array_bindings(self) -> None:
         validate_selectfield_source_contract(self.selectfield_source)
 

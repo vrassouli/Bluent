@@ -48,7 +48,7 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 ```
 
-Also run real Chrome/Edge WebAssembly and production-published InteractiveServer checks for initial state, overlapping/background operations, ARIA, LTR/RTL, theme, reduced motion, browser-emulated forced-colors and 320px overflow. Record exact SHA/results in `docs/v3/quality/evidence/issue-490/README.md`. HtmlRenderer and browser emulation do not prove native Windows Contrast Themes or spoken screen-reader acceptance.
+Run the dedicated 2×2 real-browser matrix using `scripts/quality/run_v3_appbusyindicator_acceptance.ps1` (workflow: `.github/workflows/v3-compatibility-browsers.yml`, job `app-busy-indicator-490`). Its static probe guard is `python -m unittest discover -s scripts/quality -p test_v3_appbusyindicator_acceptance.py -v`. The matrix covers Chrome/Edge × production-published InteractiveServer/WebAssembly for initial state, overlapping/background operations, nested/local composition, ARIA/AX tree, LTR/RTL, light/dark theme tokens, reduced motion, browser-emulated forced-colors and a 320px viewport. Record exact SHA/results in `docs/v3/quality/evidence/issue-490/README.md`. HtmlRenderer and browser emulation do not prove native Windows Contrast Themes or spoken screen-reader acceptance.
 
 ## Release boundary
 

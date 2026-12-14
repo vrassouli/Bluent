@@ -1477,14 +1477,92 @@
       "existingDocumentationFiles": [
         "docs/components/app-busy-indicator.md"
       ],
-      "existingConsumerExampleFiles": [],
+      "existingConsumerExampleFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor"
+      ],
       "scenarioId": null,
       "scenarioEvidence": "no_component_lab_scenario",
       "apiPropertiesEventsMapped": false,
       "completeDemoAcceptance": false,
       "componentDesignAccepted": false,
       "browserMatrixAccepted": false,
-      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests"
+      "outstanding": "Full public API/property/event/state mapping, design parity, theme/RTL/keyboard/accessibility and all render-mode tests",
+      "taskEvidence": {
+        "issue": 490,
+        "family": "AppBusyIndicator",
+        "classification": "dedicated_component_issue_evidence_not_lab_pilot",
+        "status": "implementation_checkpoint_draft_pr",
+        "pullRequest": 652,
+        "pullRequestUrl": "https://github.com/vrassouli/Bluent/pull/652",
+        "pullRequestDraft": true,
+        "baseBranch": "bluent-v3",
+        "taskBranch": "v3/issue-490-appbusyindicator",
+        "validatedHead": "442a0a8b2da2f373184f9ca0dc58ea785063adae",
+        "localEvidence": {
+          "utilitiesReleaseBuild": "0_warnings_0_errors_at_bc488673_product_sources_unchanged_in_442a0a8b",
+          "fullSolutionReleaseBuild": "0_warnings_0_errors_at_bc488673_product_sources_unchanged_in_442a0a8b",
+          "fullSolutionReleaseTests": "726/726_at_bc488673_product_sources_unchanged_in_442a0a8b",
+          "focusedAppBusyIndicatorHtmlRendererAndServiceTests": "8/8",
+          "parallelAcquireReleasePairs": 2000,
+          "inventoryTests": "20/20",
+          "issue418AggregateApiLedgerTests": "8/8_after_AriaLabel_baseline_updated_to_855",
+          "compiledClrContract": "140_public_candidate_types_855_component_properties_203_methods_8_shared_bases_PASS_26_of_26",
+          "publicSourceInventory": "66_family_queue_140_source_candidates_0_drift_PASS",
+          "documentationContract": "0_findings",
+          "skillContract": "0_errors",
+          "markdownLinkContract": "443_files_0_broken",
+          "safariProductionInteractiveServer": "single_overlap_background_thread_local_composition_RTL_aria_and_336px_no_overflow_pass",
+          "safariWebDriverInteraction": "HTMLElement.click_DOM_dispatched_not_physical_pointer",
+          "safariNarrowViewport": "336px_minimum_scrollWidth_equals_innerWidth_320px_not_tested",
+          "dedicatedShowcaseRoute": "/components/app-busy-indicators",
+          "productionInteractiveServerProbe": "/compatibility/app-busy-indicators-server",
+          "browserEvidenceScreenshot": "docs/v3/quality/evidence/issue-490/safari-interactive-server-busy.png",
+          "dedicatedBrowserMatrix": "workflow_added_for_Chrome_Edge_x_InteractiveServer_WebAssembly_awaiting_exact_head_CI",
+          "hostedGenericChromeWasmProbe": "79_of_79_browser_assertions_passed_then_job_failed_only_during_native_zoom_runner_PowerShell_cleanup_timeout",
+          "webAssemblyRuntimeProbeRoute": "/compatibility/app-busy-indicators-wasm",
+          "appBusyIndicatorBrowserMatrixStaticTests": "5/5",
+          "safariProductionWebAssembly": "same_published_SSR_host_interactive_webassembly_single_overlap_background_local_composition_RTL_aria_and_336px_no_overflow_pass",
+          "webAssemblyEvidenceScreenshot": "docs/v3/quality/evidence/issue-490/safari-webassembly-busy.png"
+        },
+        "designReview": {
+          "status": "ai_reviewed_draft_parity_review_pending",
+          "platform": "Penpot",
+          "file": "Bluent v3 Design System",
+          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+          "pageId": "cc9c0965-9d7a-8047-8009-181bab1bb890",
+          "pageName": "98 · AppBusyIndicator anatomy, behavior & accessibility · #490",
+          "boards": [
+            "cc9c0965-9d7a-8047-8009-181bdad83006",
+            "cc9c0965-9d7a-8047-8009-181bdc1cf523",
+            "cc9c0965-9d7a-8047-8009-181bddc8cf27"
+          ],
+          "approvalEvidence": "Three editable boards created and AI-reviewed; all remain DRAFT. No independent human designer signature or pixel-diff acceptance is claimed."
+        },
+        "hostedCi": {
+          "status": "pending_new_commit",
+          "head": "442a0a8b2da2f373184f9ca0dc58ea785063adae",
+          "runs": {
+            "baselineQualityGate": 49240211553,
+            "tokenContract": 49240211530,
+            "componentLabPilot": 49240211524,
+            "realBrowserLab": 49240211658,
+            "realCompatibilityBrowsers": 49240211568,
+            "publicComponentCensus": 49240211683,
+            "documentationContract": 49240211586,
+            "skillRoutingContract": 49240211598,
+            "webkitPortalLab": 49240211712,
+            "firefoxPortalLab": 49240211523
+          },
+          "knownCompletedChecks": {
+            "tokenContract": "success",
+            "documentationContract": "success",
+            "skillRoutingContract": "success"
+          },
+          "note": "Dedicated 2x2 Chrome/Edge x InteractiveServer/WebAssembly browser jobs and a static probe-contract test are now part of PR #652. The exact-head jobs have not run yet; do not mark the matrix accepted until all four cells and all source/evidence guards pass."
+        },
+        "includedInRepresentativePilotCount": false,
+        "countingNote": "Issue-specific AppBusyIndicator implementation evidence is separate from the shared representative Component Lab families. It does not add a 19th pilot, does not increase the 16 families with existing real browser specimens, and does not change the 18 representative pilots / 66 source families / 0 fully accepted family counters. The broader #421 gate remains open."
+      }
     },
     {
       "family": "Hierarchy",

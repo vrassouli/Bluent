@@ -15,6 +15,7 @@
 | Persian resources | `src/Bluent.UI.Utilities/Resources/AppBusyIndicatorResources.fa-IR.resx` | Persian accessible name |
 | Demo | `src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor` | Shared showcase `/components/app-busy-indicators` |
 | SSR probe | `src/Bluent.UI.Demo.SSR/Components/Pages/AppBusyIndicatorsServerProbe.razor` | InteractiveServer `/compatibility/app-busy-indicators-server` |
+| WebAssembly probe | `src/Bluent.UI.Demo.Interactive.Client/Pages/AppBusyIndicatorsWebAssemblyProbe.razor` | InteractiveWebAssembly `/compatibility/app-busy-indicators-wasm` |
 | Tests | `tests/RegexSampleGeneratorTest/AppBusyIndicatorTests.cs` | Renderer, accessibility, concurrency and event tests |
 
 ## Public component parameters

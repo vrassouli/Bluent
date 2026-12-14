@@ -104,6 +104,27 @@ def validate_platform_gate(data: dict, queue: dict) -> None:
     assert task["pullRequest"] == 631 and task["pullRequestDraft"] is False
     assert len(task["validatedHead"]) == 40
     assert datapager["scenarioId"] is None and datapager["scenarioEvidence"] == "no_component_lab_scenario"
+
+    # AppBusyIndicator #490 has dedicated implementation evidence, not a Lab pilot.
+    app_busy = next(x for x in queue["families"] if x["family"] == "AppBusyIndicator")
+    app_busy_task = app_busy.get("taskEvidence")
+    assert app_busy_task is not None and app_busy_task["issue"] == 490
+    ledger_app_busy = next(x for x in data.get("componentIssueEvidence", []) if x["issue"] == 490)
+    assert ledger_app_busy == app_busy_task, "AppBusyIndicator task evidence must match the coverage ledger exactly"
+    assert app_busy_task["classification"] == "dedicated_component_issue_evidence_not_lab_pilot"
+    assert app_busy_task["includedInRepresentativePilotCount"] is False
+    assert app_busy_task["pullRequest"] == 652 and app_busy_task["pullRequestDraft"] is True
+    assert app_busy_task["taskBranch"] == "v3/issue-490-appbusyindicator"
+    assert app_busy_task["validatedHead"] == "442a0a8b2da2f373184f9ca0dc58ea785063adae"
+    assert app_busy_task["localEvidence"]["focusedAppBusyIndicatorHtmlRendererAndServiceTests"] == "8/8"
+    assert "safariProductionInteractiveServer" in app_busy_task["localEvidence"]
+    assert app_busy_task["designReview"]["status"] == "ai_reviewed_draft_parity_review_pending"
+    assert len(app_busy_task["designReview"]["boards"]) == 3
+    assert app_busy_task["hostedCi"]["head"] == app_busy_task["validatedHead"]
+    assert app_busy_task["hostedCi"]["status"] in {"running", "pending_new_commit", "pending_synced_head", "pending_final_head", "success"}
+    assert app_busy["scenarioId"] is None and app_busy["scenarioEvidence"] == "no_component_lab_scenario"
+    assert not app_busy["apiPropertiesEventsMapped"] and not app_busy["completeDemoAcceptance"]
+    assert not app_busy["componentDesignAccepted"] and not app_busy["browserMatrixAccepted"]
     assert queue["familiesWithRepresentativeLabScenario"] == 18
     assert queue["familiesWithRealBrowserSpecimen"] == 16
 

@@ -56,8 +56,8 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(matches[0]["routing"], "dedicated-source-routed")
             self.assertEqual(matches[0]["consumerExample"], example)
             self.assertEqual(matches[0]["evidenceKind"], kind)
-        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 42)
-        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 42)
+        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 43)
+        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 43)
     def test_one_component_owns_each_multitag_family_parent(self):
         for family, name in audit.FAMILY_PRIMARY_COMPONENTS.items():
             matching = [r for r in self.rows if r["family"] == family and r["markupName"] == name]
@@ -185,7 +185,7 @@ class InventoryTests(unittest.TestCase):
     def test_snapshot_drift(self):
         self.assertEqual(json.loads(audit.OUT.read_text(encoding="utf-8")), self.payload)
         self.assertEqual(self.payload["penpot"]["pageId"], "44b12572-0104-807e-8008-ca032a4746f0")
-        self.assertEqual(sum(r["routing"] == "sole-family-provisional" for r in self.rows), 42)
+        self.assertEqual(sum(r["routing"] == "sole-family-provisional" for r in self.rows), 41)
         self.assertTrue(all(r["verification"] == "source-candidate" for r in self.rows))
         self.assertTrue(all(r["componentIssue"] == r["familyIssue"] for r in self.rows if r["routing"] == "sole-family-provisional"))
 

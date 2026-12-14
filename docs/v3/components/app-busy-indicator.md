@@ -127,3 +127,6 @@ Focused renderer/service coverage is in `AppBusyIndicatorTests.cs`. Retained res
 ## Release boundary
 
 This work is unreleased and isolated to the v3 task branch. Do not edit the existing 2.x reference, merge to `Dev`/`main`, publish NuGet packages or deploy a stable application from this task.
+
+
+WebAssembly browser acceptance reuses the same showcase on `/compatibility/app-busy-indicators-wasm`, routed by `src/Bluent.UI.Demo.Interactive.Client/Pages/AppBusyIndicatorsWebAssemblyProbe.razor`. The dedicated 4-cell browser matrix and evidence paths are recorded in `docs/v3/quality/evidence/issue-490/README.md`.

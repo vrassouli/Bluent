@@ -38,6 +38,15 @@ Production-published InteractiveServer reuses this exact showcase at `/compatibi
 - Interaction was dispatched with the page's native `HTMLElement.click()` because Safari WebDriver's coordinate-click did not trigger the Blazor event in this setup. This is a DOM-dispatched browser test, not a physical pointer test.
 - Limitation: this Safari/WebDriver setup enforces a minimum inner viewport of 336px. A requested 320px window remained 336px, so **320px is not claimed as tested**. Browser `prefers-reduced-motion` and `forced-colors` were not activated in this run. Native OS High Contrast and spoken screen-reader output were not tested.
 
+
+### Dedicated hosted browser matrix
+
+The repository now has an Issue #490-only hosted browser matrix in `.github/workflows/v3-compatibility-browsers.yml`, using the actual shared showcase and a production-published SSR host. It runs four independent jobs: **Chrome / InteractiveServer**, **Chrome / WebAssembly**, **Edge / InteractiveServer**, and **Edge / WebAssembly**. Routes are `/compatibility/app-busy-indicators-server` and `/compatibility/app-busy-indicators-wasm`.
+
+Each job drives real pointer coordinates through CDP and records active/idle transitions, concurrent operations, background-thread notifications, nested/local composition, RTL/Persian labeling, progressbar accessible name and indeterminate value omission, pointer/focus behavior, light/dark Fluent theme-token resolution, reduced-motion one-shot animation, forced-colors system tokens (browser emulation only), and a 320px viewport. JSON and viewport PNG evidence are uploaded as job artifacts. These four jobs are **pending** until the dedicated workflow runs on the pushed PR head.
+
+The shared #425 Chrome/WebAssembly job on head `442a0a8b` separately reported **79/79 Blazor assertions passed** and then failed during the native zoom runner's cleanup: `spawnSync powershell.exe ETIMEDOUT`. That is a harness cleanup failure after the assertions, not a component assertion failure; the overall job remains red and is not counted as a pass. The dedicated matrix avoids the site-zoom cleanup runner and launches a headless browser with a unique per-job profile.
+
 ## Current automated evidence
 
 The focused `AppBusyIndicatorTests` suite currently covers:
