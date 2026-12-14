@@ -1,0 +1,2674 @@
+{
+  "issue": 487,
+  "browser": "Edge headless CDP",
+  "base": "http://localhost:5016",
+  "checks": [
+    {
+      "name": "named meter host",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "role": "meter",
+        "label": "Service availability",
+        "min": "0",
+        "max": "100",
+        "now": "64",
+        "valuetext": "64 %",
+        "svg": true,
+        "hidden": "true",
+        "focusable": "false",
+        "paths": 2,
+        "inputs": [
+          {
+            "id": "f7425ed19",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f7d2bef61",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowXAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowYAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-XAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-YAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowLegend",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowTooltip",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-Subtitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-Title",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BackgroundColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Value",
+            "type": "text",
+            "value": "8.2",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Value",
+            "type": "text",
+            "value": "9.5",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Value",
+            "type": "text",
+            "value": "7.8",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Value",
+            "type": "text",
+            "value": "11.2",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Value",
+            "type": "text",
+            "value": "12.6",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Name",
+            "type": "text",
+            "value": "Actual",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BackgroundColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Value",
+            "type": "text",
+            "value": "7.9",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Value",
+            "type": "text",
+            "value": "8.8",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Value",
+            "type": "text",
+            "value": "8.7",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Value",
+            "type": "text",
+            "value": "9.6",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Value",
+            "type": "text",
+            "value": "11.1",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Value",
+            "type": "text",
+            "value": "11.8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Name",
+            "type": "text",
+            "value": "Forecast",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BackgroundColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Value",
+            "type": "text",
+            "value": "8",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Value",
+            "type": "text",
+            "value": "9.2",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Value",
+            "type": "text",
+            "value": "9",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Value",
+            "type": "text",
+            "value": "11",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Value",
+            "type": "text",
+            "value": "12",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Name",
+            "type": "text",
+            "value": "Target",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "_chartTitle",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "_lineSubTitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "_xAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "_yAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "gauge-value",
+            "type": "text",
+            "value": "64",
+            "checked": false
+          },
+          {
+            "id": "gauge-min",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-max",
+            "type": "text",
+            "value": "100",
+            "checked": false
+          },
+          {
+            "id": "gauge-start-angle",
+            "type": "text",
+            "value": "180",
+            "checked": false
+          },
+          {
+            "id": "gauge-end-angle",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-radius",
+            "type": "text",
+            "value": "40",
+            "checked": false
+          },
+          {
+            "id": "gauge-disable-animation",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "gauge-svg-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-view-box",
+            "type": "text",
+            "value": "",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite range and initial value",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "role": "meter",
+        "label": "Service availability",
+        "min": "0",
+        "max": "100",
+        "now": "64",
+        "valuetext": "64 %",
+        "svg": true,
+        "hidden": "true",
+        "focusable": "false",
+        "paths": 2,
+        "inputs": [
+          {
+            "id": "f7425ed19",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f7d2bef61",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowXAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowYAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-XAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-YAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowLegend",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowTooltip",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-Subtitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-Title",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BackgroundColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Value",
+            "type": "text",
+            "value": "8.2",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Value",
+            "type": "text",
+            "value": "9.5",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Value",
+            "type": "text",
+            "value": "7.8",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Value",
+            "type": "text",
+            "value": "11.2",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Value",
+            "type": "text",
+            "value": "12.6",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Name",
+            "type": "text",
+            "value": "Actual",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BackgroundColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Value",
+            "type": "text",
+            "value": "7.9",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Value",
+            "type": "text",
+            "value": "8.8",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Value",
+            "type": "text",
+            "value": "8.7",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Value",
+            "type": "text",
+            "value": "9.6",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Value",
+            "type": "text",
+            "value": "11.1",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Value",
+            "type": "text",
+            "value": "11.8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Name",
+            "type": "text",
+            "value": "Forecast",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BackgroundColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Value",
+            "type": "text",
+            "value": "8",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Value",
+            "type": "text",
+            "value": "9.2",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Value",
+            "type": "text",
+            "value": "9",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Value",
+            "type": "text",
+            "value": "11",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Value",
+            "type": "text",
+            "value": "12",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Name",
+            "type": "text",
+            "value": "Target",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "_chartTitle",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "_lineSubTitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "_xAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "_yAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "gauge-value",
+            "type": "text",
+            "value": "64",
+            "checked": false
+          },
+          {
+            "id": "gauge-min",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-max",
+            "type": "text",
+            "value": "100",
+            "checked": false
+          },
+          {
+            "id": "gauge-start-angle",
+            "type": "text",
+            "value": "180",
+            "checked": false
+          },
+          {
+            "id": "gauge-end-angle",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-radius",
+            "type": "text",
+            "value": "40",
+            "checked": false
+          },
+          {
+            "id": "gauge-disable-animation",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "gauge-svg-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-view-box",
+            "type": "text",
+            "value": "",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "decorative, non-focusable SVG",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "role": "meter",
+        "label": "Service availability",
+        "min": "0",
+        "max": "100",
+        "now": "64",
+        "valuetext": "64 %",
+        "svg": true,
+        "hidden": "true",
+        "focusable": "false",
+        "paths": 2,
+        "inputs": [
+          {
+            "id": "f7425ed19",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f7d2bef61",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowXAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowYAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-XAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-YAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowLegend",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowTooltip",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-Subtitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-Title",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BackgroundColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Value",
+            "type": "text",
+            "value": "8.2",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Value",
+            "type": "text",
+            "value": "9.5",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Value",
+            "type": "text",
+            "value": "7.8",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Value",
+            "type": "text",
+            "value": "11.2",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Value",
+            "type": "text",
+            "value": "12.6",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Name",
+            "type": "text",
+            "value": "Actual",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BackgroundColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Value",
+            "type": "text",
+            "value": "7.9",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Value",
+            "type": "text",
+            "value": "8.8",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Value",
+            "type": "text",
+            "value": "8.7",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Value",
+            "type": "text",
+            "value": "9.6",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Value",
+            "type": "text",
+            "value": "11.1",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Value",
+            "type": "text",
+            "value": "11.8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Name",
+            "type": "text",
+            "value": "Forecast",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BackgroundColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Value",
+            "type": "text",
+            "value": "8",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Value",
+            "type": "text",
+            "value": "9.2",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Value",
+            "type": "text",
+            "value": "9",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Value",
+            "type": "text",
+            "value": "11",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Value",
+            "type": "text",
+            "value": "12",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Name",
+            "type": "text",
+            "value": "Target",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "_chartTitle",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "_lineSubTitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "_xAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "_yAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "gauge-value",
+            "type": "text",
+            "value": "64",
+            "checked": false
+          },
+          {
+            "id": "gauge-min",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-max",
+            "type": "text",
+            "value": "100",
+            "checked": false
+          },
+          {
+            "id": "gauge-start-angle",
+            "type": "text",
+            "value": "180",
+            "checked": false
+          },
+          {
+            "id": "gauge-end-angle",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-radius",
+            "type": "text",
+            "value": "40",
+            "checked": false
+          },
+          {
+            "id": "gauge-disable-animation",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "gauge-svg-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-view-box",
+            "type": "text",
+            "value": "",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "SVG geometry exists",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "role": "meter",
+        "label": "Service availability",
+        "min": "0",
+        "max": "100",
+        "now": "64",
+        "valuetext": "64 %",
+        "svg": true,
+        "hidden": "true",
+        "focusable": "false",
+        "paths": 2,
+        "inputs": [
+          {
+            "id": "f7425ed19",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f7d2bef61",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowXAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowYAxis",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-XAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-YAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowLegend",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-ShowTooltip",
+            "type": "checkbox",
+            "value": "True",
+            "checked": true
+          },
+          {
+            "id": "dynamic-chart-property-editor-Subtitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "dynamic-chart-property-editor-Title",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BackgroundColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderColor",
+            "type": "text",
+            "value": "#0078D4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f192988c2-Value",
+            "type": "text",
+            "value": "8.2",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f34e8ec38-Value",
+            "type": "text",
+            "value": "9.5",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f337fbc4a-Value",
+            "type": "text",
+            "value": "7.8",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f10dfa532-Value",
+            "type": "text",
+            "value": "11.2",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f595f39e3-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f27c46c64-Value",
+            "type": "text",
+            "value": "12.6",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Name",
+            "type": "text",
+            "value": "Actual",
+            "checked": false
+          },
+          {
+            "id": "f3ed2a0bc-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BackgroundColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderColor",
+            "type": "text",
+            "value": "#8764B8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f45a65529-Value",
+            "type": "text",
+            "value": "7.9",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f69b8a12-Value",
+            "type": "text",
+            "value": "8.8",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f7dd7747e-Value",
+            "type": "text",
+            "value": "8.7",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "f4a10938d-Value",
+            "type": "text",
+            "value": "9.6",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "fd06a06a-Value",
+            "type": "text",
+            "value": "11.1",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f1bfbe12c-Value",
+            "type": "text",
+            "value": "11.8",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Name",
+            "type": "text",
+            "value": "Forecast",
+            "checked": false
+          },
+          {
+            "id": "f3360dad9-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BackgroundColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderColor",
+            "type": "text",
+            "value": "#107C10",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderRadius",
+            "type": "text",
+            "value": "4",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-BorderWidth",
+            "type": "text",
+            "value": "2",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Category",
+            "type": "text",
+            "value": "Jan",
+            "checked": false
+          },
+          {
+            "id": "f48753300-Value",
+            "type": "text",
+            "value": "8",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Category",
+            "type": "text",
+            "value": "Feb",
+            "checked": false
+          },
+          {
+            "id": "f5a53eb3e-Value",
+            "type": "text",
+            "value": "9.2",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Category",
+            "type": "text",
+            "value": "Mar",
+            "checked": false
+          },
+          {
+            "id": "f1f274475-Value",
+            "type": "text",
+            "value": "9",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Category",
+            "type": "text",
+            "value": "Apr",
+            "checked": false
+          },
+          {
+            "id": "fe5e0521-Value",
+            "type": "text",
+            "value": "10.4",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Category",
+            "type": "text",
+            "value": "May",
+            "checked": false
+          },
+          {
+            "id": "f169f993c-Value",
+            "type": "text",
+            "value": "11",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Category",
+            "type": "text",
+            "value": "Jun",
+            "checked": false
+          },
+          {
+            "id": "f4295c5e-Value",
+            "type": "text",
+            "value": "12",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Name",
+            "type": "text",
+            "value": "Target",
+            "checked": false
+          },
+          {
+            "id": "f67df3e32-Smooth",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "_chartTitle",
+            "type": "text",
+            "value": "Revenue performance",
+            "checked": false
+          },
+          {
+            "id": "_lineSubTitle",
+            "type": "text",
+            "value": "Actual, forecast and target · USD thousands",
+            "checked": false
+          },
+          {
+            "id": "_xAxisTitle",
+            "type": "text",
+            "value": "Month",
+            "checked": false
+          },
+          {
+            "id": "_yAxisTitle",
+            "type": "text",
+            "value": "Revenue",
+            "checked": false
+          },
+          {
+            "id": "gauge-value",
+            "type": "text",
+            "value": "64",
+            "checked": false
+          },
+          {
+            "id": "gauge-min",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-max",
+            "type": "text",
+            "value": "100",
+            "checked": false
+          },
+          {
+            "id": "gauge-start-angle",
+            "type": "text",
+            "value": "180",
+            "checked": false
+          },
+          {
+            "id": "gauge-end-angle",
+            "type": "text",
+            "value": "0",
+            "checked": false
+          },
+          {
+            "id": "gauge-radius",
+            "type": "text",
+            "value": "40",
+            "checked": false
+          },
+          {
+            "id": "gauge-disable-animation",
+            "type": "checkbox",
+            "value": "True",
+            "checked": false
+          },
+          {
+            "id": "gauge-svg-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-dial-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-value-class",
+            "type": "text",
+            "value": "",
+            "checked": false
+          },
+          {
+            "id": "gauge-view-box",
+            "type": "text",
+            "value": "",
+            "checked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Value update preserves host and updates ARIA",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "now": "83",
+        "text": "83 %"
+      }
+    },
+    {
+      "name": "async formatter supplies aria-valuetext",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "now": "83",
+        "text": "83 %"
+      }
+    },
+    {
+      "name": "formatter changes update accessible value text",
+      "passed": true,
+      "detail": "83.0 / 100.0"
+    },
+    {
+      "name": "configuration update rebuilds SVG, preserves host",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "max": "120",
+        "now": "83",
+        "d": "M 10 50 A 40 40 0 0 1 72.656 17.035"
+      }
+    },
+    {
+      "name": "new range keeps aria value in bounds",
+      "passed": true,
+      "detail": {
+        "id": "f4a0dd2ff",
+        "max": "120",
+        "now": "83",
+        "d": "M 10 50 A 40 40 0 0 1 72.656 17.035"
+      }
+    },
+    {
+      "name": "minimum range updates live",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "name": "lowering Max clamps the existing SVG value and formatter consistently",
+      "passed": true,
+      "detail": {
+        "min": "10",
+        "max": "50",
+        "now": "50",
+        "text": "50.0 / 50.0",
+        "svgText": "50.0 / 50.0"
+      }
+    },
+    {
+      "name": "angles and radius dynamically rebuild SVG geometry",
+      "passed": true,
+      "detail": {
+        "viewBox": "0 0 100 100",
+        "path": "M 15.359 30 A 40 40 0 0 1 84.449 29.671"
+      }
+    },
+    {
+      "name": "all public SVG styling and ViewBox parameters apply dynamically",
+      "passed": true,
+      "detail": {
+        "gauge": "probe-gauge",
+        "dial": "probe-dial",
+        "valueDial": "probe-value-dial",
+        "valueText": "probe-value-text",
+        "viewBox": "0 0 120 120"
+      }
+    },
+    {
+      "name": "threshold preset control works",
+      "passed": true,
+      "detail": "#666"
+    },
+    {
+      "name": "HideValue clears visible SVG label but retains meter host",
+      "passed": true,
+      "detail": {
+        "button": true,
+        "textExists": true,
+        "text": "",
+        "role": "meter"
+      }
+    },
+    {
+      "name": "Dark RTL specimen has meter and SVG",
+      "passed": true,
+      "detail": {
+        "found": true,
+        "direction": "rtl",
+        "theme": "dark",
+        "svg": true
+      }
+    },
+    {
+      "name": "320px viewport avoids horizontal overflow",
+      "passed": true,
+      "detail": {
+        "viewport": 320,
+        "scroll": 320,
+        "client": 320,
+        "host": 240
+      }
+    },
+    {
+      "name": "reduced motion preference emulation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "reduced motion applies value without a timed transition",
+      "passed": true,
+      "detail": {
+        "inline": "stroke",
+        "duration": "0s",
+        "property": "stroke"
+      }
+    },
+    {
+      "name": "Forced Colors uses system track, highlight arc and text",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "track": "CanvasText",
+        "valueDial": "highlight",
+        "text": "CanvasText"
+      }
+    },
+    {
+      "name": "forced-colors remains applied during value updates",
+      "passed": true,
+      "detail": {
+        "now": "86",
+        "stroke": "highlight"
+      }
+    },
+    {
+      "name": "leaving Forced Colors restores the caller threshold color",
+      "passed": true,
+      "detail": {
+        "forced": false,
+        "stroke": "rgb(16, 124, 16)",
+        "track": "var(--colorNeutralStroke2, #E1DFDD)"
+      }
+    },
+    {
+      "name": "no browser runtime/network errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-narrow-320.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-forced-colors-reduced-motion.png"
+  ],
+  "startedAt": "2026-12-14T19:48:50.633Z",
+  "initial": {
+    "id": "f4a0dd2ff",
+    "role": "meter",
+    "label": "Service availability",
+    "min": "0",
+    "max": "100",
+    "now": "64",
+    "valuetext": "64 %",
+    "svg": true,
+    "hidden": "true",
+    "focusable": "false",
+    "paths": 2,
+    "inputs": [
+      {
+        "id": "f7425ed19",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "f7d2bef61",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "dynamic-chart-property-editor-ShowXAxis",
+        "type": "checkbox",
+        "value": "True",
+        "checked": true
+      },
+      {
+        "id": "dynamic-chart-property-editor-ShowYAxis",
+        "type": "checkbox",
+        "value": "True",
+        "checked": true
+      },
+      {
+        "id": "dynamic-chart-property-editor-XAxisTitle",
+        "type": "text",
+        "value": "Month",
+        "checked": false
+      },
+      {
+        "id": "dynamic-chart-property-editor-YAxisTitle",
+        "type": "text",
+        "value": "Revenue",
+        "checked": false
+      },
+      {
+        "id": "dynamic-chart-property-editor-ShowLegend",
+        "type": "checkbox",
+        "value": "True",
+        "checked": true
+      },
+      {
+        "id": "dynamic-chart-property-editor-ShowTooltip",
+        "type": "checkbox",
+        "value": "True",
+        "checked": true
+      },
+      {
+        "id": "dynamic-chart-property-editor-Subtitle",
+        "type": "text",
+        "value": "Actual, forecast and target · USD thousands",
+        "checked": false
+      },
+      {
+        "id": "dynamic-chart-property-editor-Title",
+        "type": "text",
+        "value": "Revenue performance",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-BackgroundColor",
+        "type": "text",
+        "value": "#0078D4",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-BorderColor",
+        "type": "text",
+        "value": "#0078D4",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-BorderRadius",
+        "type": "text",
+        "value": "4",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-BorderWidth",
+        "type": "text",
+        "value": "2",
+        "checked": false
+      },
+      {
+        "id": "f192988c2-Category",
+        "type": "text",
+        "value": "Jan",
+        "checked": false
+      },
+      {
+        "id": "f192988c2-Value",
+        "type": "text",
+        "value": "8.2",
+        "checked": false
+      },
+      {
+        "id": "f34e8ec38-Category",
+        "type": "text",
+        "value": "Feb",
+        "checked": false
+      },
+      {
+        "id": "f34e8ec38-Value",
+        "type": "text",
+        "value": "9.5",
+        "checked": false
+      },
+      {
+        "id": "f337fbc4a-Category",
+        "type": "text",
+        "value": "Mar",
+        "checked": false
+      },
+      {
+        "id": "f337fbc4a-Value",
+        "type": "text",
+        "value": "7.8",
+        "checked": false
+      },
+      {
+        "id": "f10dfa532-Category",
+        "type": "text",
+        "value": "Apr",
+        "checked": false
+      },
+      {
+        "id": "f10dfa532-Value",
+        "type": "text",
+        "value": "11.2",
+        "checked": false
+      },
+      {
+        "id": "f595f39e3-Category",
+        "type": "text",
+        "value": "May",
+        "checked": false
+      },
+      {
+        "id": "f595f39e3-Value",
+        "type": "text",
+        "value": "10.4",
+        "checked": false
+      },
+      {
+        "id": "f27c46c64-Category",
+        "type": "text",
+        "value": "Jun",
+        "checked": false
+      },
+      {
+        "id": "f27c46c64-Value",
+        "type": "text",
+        "value": "12.6",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-Name",
+        "type": "text",
+        "value": "Actual",
+        "checked": false
+      },
+      {
+        "id": "f3ed2a0bc-Smooth",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-BackgroundColor",
+        "type": "text",
+        "value": "#8764B8",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-BorderColor",
+        "type": "text",
+        "value": "#8764B8",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-BorderRadius",
+        "type": "text",
+        "value": "4",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-BorderWidth",
+        "type": "text",
+        "value": "2",
+        "checked": false
+      },
+      {
+        "id": "f45a65529-Category",
+        "type": "text",
+        "value": "Jan",
+        "checked": false
+      },
+      {
+        "id": "f45a65529-Value",
+        "type": "text",
+        "value": "7.9",
+        "checked": false
+      },
+      {
+        "id": "f69b8a12-Category",
+        "type": "text",
+        "value": "Feb",
+        "checked": false
+      },
+      {
+        "id": "f69b8a12-Value",
+        "type": "text",
+        "value": "8.8",
+        "checked": false
+      },
+      {
+        "id": "f7dd7747e-Category",
+        "type": "text",
+        "value": "Mar",
+        "checked": false
+      },
+      {
+        "id": "f7dd7747e-Value",
+        "type": "text",
+        "value": "8.7",
+        "checked": false
+      },
+      {
+        "id": "f4a10938d-Category",
+        "type": "text",
+        "value": "Apr",
+        "checked": false
+      },
+      {
+        "id": "f4a10938d-Value",
+        "type": "text",
+        "value": "9.6",
+        "checked": false
+      },
+      {
+        "id": "fd06a06a-Category",
+        "type": "text",
+        "value": "May",
+        "checked": false
+      },
+      {
+        "id": "fd06a06a-Value",
+        "type": "text",
+        "value": "11.1",
+        "checked": false
+      },
+      {
+        "id": "f1bfbe12c-Category",
+        "type": "text",
+        "value": "Jun",
+        "checked": false
+      },
+      {
+        "id": "f1bfbe12c-Value",
+        "type": "text",
+        "value": "11.8",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-Name",
+        "type": "text",
+        "value": "Forecast",
+        "checked": false
+      },
+      {
+        "id": "f3360dad9-Smooth",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-BackgroundColor",
+        "type": "text",
+        "value": "#107C10",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-BorderColor",
+        "type": "text",
+        "value": "#107C10",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-BorderRadius",
+        "type": "text",
+        "value": "4",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-BorderWidth",
+        "type": "text",
+        "value": "2",
+        "checked": false
+      },
+      {
+        "id": "f48753300-Category",
+        "type": "text",
+        "value": "Jan",
+        "checked": false
+      },
+      {
+        "id": "f48753300-Value",
+        "type": "text",
+        "value": "8",
+        "checked": false
+      },
+      {
+        "id": "f5a53eb3e-Category",
+        "type": "text",
+        "value": "Feb",
+        "checked": false
+      },
+      {
+        "id": "f5a53eb3e-Value",
+        "type": "text",
+        "value": "9.2",
+        "checked": false
+      },
+      {
+        "id": "f1f274475-Category",
+        "type": "text",
+        "value": "Mar",
+        "checked": false
+      },
+      {
+        "id": "f1f274475-Value",
+        "type": "text",
+        "value": "9",
+        "checked": false
+      },
+      {
+        "id": "fe5e0521-Category",
+        "type": "text",
+        "value": "Apr",
+        "checked": false
+      },
+      {
+        "id": "fe5e0521-Value",
+        "type": "text",
+        "value": "10.4",
+        "checked": false
+      },
+      {
+        "id": "f169f993c-Category",
+        "type": "text",
+        "value": "May",
+        "checked": false
+      },
+      {
+        "id": "f169f993c-Value",
+        "type": "text",
+        "value": "11",
+        "checked": false
+      },
+      {
+        "id": "f4295c5e-Category",
+        "type": "text",
+        "value": "Jun",
+        "checked": false
+      },
+      {
+        "id": "f4295c5e-Value",
+        "type": "text",
+        "value": "12",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-Name",
+        "type": "text",
+        "value": "Target",
+        "checked": false
+      },
+      {
+        "id": "f67df3e32-Smooth",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "_chartTitle",
+        "type": "text",
+        "value": "Revenue performance",
+        "checked": false
+      },
+      {
+        "id": "_lineSubTitle",
+        "type": "text",
+        "value": "Actual, forecast and target · USD thousands",
+        "checked": false
+      },
+      {
+        "id": "_xAxisTitle",
+        "type": "text",
+        "value": "Month",
+        "checked": false
+      },
+      {
+        "id": "_yAxisTitle",
+        "type": "text",
+        "value": "Revenue",
+        "checked": false
+      },
+      {
+        "id": "gauge-value",
+        "type": "text",
+        "value": "64",
+        "checked": false
+      },
+      {
+        "id": "gauge-min",
+        "type": "text",
+        "value": "0",
+        "checked": false
+      },
+      {
+        "id": "gauge-max",
+        "type": "text",
+        "value": "100",
+        "checked": false
+      },
+      {
+        "id": "gauge-start-angle",
+        "type": "text",
+        "value": "180",
+        "checked": false
+      },
+      {
+        "id": "gauge-end-angle",
+        "type": "text",
+        "value": "0",
+        "checked": false
+      },
+      {
+        "id": "gauge-radius",
+        "type": "text",
+        "value": "40",
+        "checked": false
+      },
+      {
+        "id": "gauge-disable-animation",
+        "type": "checkbox",
+        "value": "True",
+        "checked": false
+      },
+      {
+        "id": "gauge-svg-class",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "id": "gauge-dial-class",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "id": "gauge-value-dial-class",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "id": "gauge-value-class",
+        "type": "text",
+        "value": "",
+        "checked": false
+      },
+      {
+        "id": "gauge-view-box",
+        "type": "text",
+        "value": "",
+        "checked": false
+      }
+    ]
+  },
+  "final": {
+    "role": "meter",
+    "min": "10",
+    "max": "120",
+    "now": "86",
+    "valuetext": "86.0 / 120.0"
+  },
+  "finishedAt": "2026-12-14T19:49:02.972Z",
+  "passed": 23,
+  "failed": 0
+}

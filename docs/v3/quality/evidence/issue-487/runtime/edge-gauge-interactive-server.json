@@ -1,0 +1,77 @@
+{
+  "issue": 487,
+  "browser": "Edge headless CDP",
+  "mode": "Production InteractiveServer",
+  "url": "http://127.0.0.1:5089/compatibility/gauge-server",
+  "checks": [
+    {
+      "name": "InteractiveServer circuit hydrates Gauge SVG",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true"
+      }
+    },
+    {
+      "name": "server meter exposes accessible name and initial value",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true"
+      }
+    },
+    {
+      "name": "InteractiveServer event updates component, ARIA and formatter",
+      "passed": true,
+      "detail": {
+        "now": "52",
+        "text": "52 percent",
+        "body": "52",
+        "svg": true
+      }
+    },
+    {
+      "name": "disposing Gauge by navigation produces no JS/console/network errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\runtime\\edge-server-updated.png"
+  ],
+  "startedAt": "2026-12-14T20:00:56.862Z",
+  "initial": {
+    "id": "gauge-server-meter",
+    "role": "meter",
+    "label": "Server CPU utilization",
+    "min": "0",
+    "max": "100",
+    "now": "42",
+    "text": "42 percent",
+    "svg": true,
+    "hidden": "true"
+  },
+  "afterNavigation": {
+    "path": "/",
+    "errors": 0
+  },
+  "finishedAt": "2026-12-14T20:01:01.079Z",
+  "passed": 4,
+  "failed": 0
+}
