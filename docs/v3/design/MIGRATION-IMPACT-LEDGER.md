@@ -915,3 +915,13 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Migration is behavioral, not a public CLR API addition: caller parameter dictionaries are no longer mutated; close controls become separate keyboard stops instead of invalid nested controls; active selection is resolved by document ID; and event callbacks are dispatcher-safe. Existing tab and MDI method signatures are preserved.
 - Design provenance: owned Penpot Bluent v3 Design System, page 100 with anatomy/API, state/theme/responsive and semantics/keyboard/lifecycle boards. AI-authored engineering proposal; independent human designer sign-off and pixel-diff certification are not claimed.
 - Verification and residual boundaries are recorded in `docs/v3/quality/evidence/issue-492/README.md`; native OS Contrast Themes and spoken assistive-technology acceptance require direct evidence and must not be inferred from browser emulation or HtmlRenderer.
+
+
+## M80 — AccordionPanel Disabled disclosure and deferred-content focus lifecycle (#507; unreleased)
+
+- Add one additive direct `AccordionPanel.Disabled : bool` parameter, default `false`. Do not add a group-level Disabled parameter or alter the existing `Accordion` public API.
+- `Disabled=true` renders native disabled semantics on the disclosure button and prevents user-initiated disclosure activation. The actual `Expanded` value and `aria-expanded` remain truthful; an already expanded disabled panel stays visible.
+- The independent `HeaderAction` remains a sibling control and is not implicitly disabled. `Expand()`, `Collapse()` and `Toggle()` remain programmatically callable; Disabled is not an authorization boundary.
+- Track focus entry/exit in the stable panel shell. When collapse will hide/remove a subtree that currently owns focus, restore focus to that panel's disclosure button after render. Do not move focus if it was outside the panel. This covers deferred content without adding JS assets.
+- Add the owned Penpot page 102 with editable anatomy/API, visual state/theme/responsive and keyboard/accessibility/lifecycle boards; add the disabled and focus-return demo, canonical API extension, task-specific design/API and asset inventories, compiled API migration review, regression tests, evidence and task Skill.
+- Behavioral migration is additive in v3: existing consumers remain enabled by default; consumers may opt into `Disabled`. Collapsing a focused panel now returns focus to its trigger. No released 2.x API, source, docs, assets or packages change.
