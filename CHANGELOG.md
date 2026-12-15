@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to Bluent will be documented in this file.
 
@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Bluent v3 development (unreleased; isolated to `bluent-v3`)
+- MdiTab / MdiTabList #492: preserve the public MDI contract while hardening document selection/disposal, avoid mutating caller parameter dictionaries, localize the close-action name, and render tab actions as sibling controls within one overflow item. Adds an expanded multi-document demo and v3 design/docs/evidence; unreleased and isolated from 2.x.
 - AppBusyIndicator #490: preserve legacy Style/SetBusy/SetIdeal APIs; add an accessible-name parameter and initial busy-state snapshot; harden reference-counted concurrent/reentrant notifications; add localized English/fa-IR naming and a focused interactive demo. Not released to v2.x.
 ### PropertyEditor (#483) - reflected object editing and undoable collections
 

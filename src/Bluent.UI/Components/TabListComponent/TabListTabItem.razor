@@ -1,39 +1,45 @@
-﻿@inherits BluentUiComponentBase
+@inherits BluentUiComponentBase
 
 @{
-    __builder.OpenElement(0, GetItemTag());
+    if (Actions is not null)
+    {
+        __builder.OpenElement(0, "div");
+        __builder.AddAttribute(1, "class", "tab-item-container");
+    }
+
+    __builder.OpenElement(2, GetItemTag());
     if (!IsLink)
-        __builder.AddAttribute(1, "type", "button");
+        __builder.AddAttribute(3, "type", "button");
     else
-        __builder.AddAttribute(2, "href", Href);
-    __builder.AddMultipleAttributes(3, AdditionalAttributes);
-    __builder.AddAttribute(4, "id", Id);
-    __builder.AddAttribute(5, "class", GetComponentClass());
-    __builder.AddAttribute(6, "style", Style);
-    __builder.AddAttribute(7, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+        __builder.AddAttribute(4, "href", Href);
+    __builder.AddMultipleAttributes(5, AdditionalAttributes);
+    __builder.AddAttribute(6, "id", Id);
+    __builder.AddAttribute(7, "class", GetComponentClass());
+    __builder.AddAttribute(8, "style", Style);
+    __builder.AddAttribute(9, "onclick", EventCallback.Factory.Create(this, ClickHandler));
 
     if (!IsLink && TabList is TabList tabList && tabList.IsPanelMode)
     {
-        __builder.AddAttribute(8, "role", "tab");
-        __builder.AddAttribute(9, "aria-selected", tabList.IsSelected(this) ? "true" : "false");
+        __builder.AddAttribute(10, "role", "tab");
+        __builder.AddAttribute(11, "aria-selected", tabList.IsSelected(this) ? "true" : "false");
         if (ChildContent is not null)
-            __builder.AddAttribute(10, "aria-controls", tabList.GetTabPanelId(this));
-        __builder.AddAttribute(11, "tabindex", tabList.GetTabIndex(this).ToString());
+            __builder.AddAttribute(12, "aria-controls", tabList.GetTabPanelId(this));
+        __builder.AddAttribute(13, "tabindex", tabList.GetTabIndex(this).ToString());
     }
     else if (IsLink)
     {
         if (IsLinkActive)
-            __builder.AddAttribute(12, "aria-current", "page");
+            __builder.AddAttribute(14, "aria-current", "page");
 
         if (string.IsNullOrEmpty(Text) &&
             !string.IsNullOrWhiteSpace(MenuLabel) &&
             !(AdditionalAttributes?.ContainsKey("aria-label") ?? false))
         {
-            __builder.AddAttribute(13, "aria-label", MenuLabel);
+            __builder.AddAttribute(15, "aria-label", MenuLabel);
         }
     }
 
-    __builder.OpenRegion(14);
+    __builder.OpenRegion(16);
 }
 
 @if (Icon.HasValue)
@@ -49,12 +55,19 @@
     <span>@Text</span>
 }
 
-@if (Actions != null)
-{
-    @Actions
-}
-
 @{
     __builder.CloseRegion();
     __builder.CloseElement();
+}
+
+@if (Actions is not null)
+{
+    <div class="tab-item-actions">
+        @Actions
+    </div>
+}
+
+@{
+    if (Actions is not null)
+        __builder.CloseElement();
 }

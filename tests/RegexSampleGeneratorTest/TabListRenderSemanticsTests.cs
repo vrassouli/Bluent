@@ -175,6 +175,42 @@ public sealed class TabListRenderSemanticsTests
     }
 
     [Test]
+    public async Task ActionsRenderAsASiblingOfTheTabButtonInsteadOfANestedInteractiveControl()
+    {
+        var content = (RenderFragment)(builder =>
+        {
+            builder.OpenComponent<Tab>(0);
+            builder.AddAttribute(1, nameof(Tab.Text), "Workspace document");
+            builder.AddAttribute(2, nameof(Tab.ChildContent), (RenderFragment)(panel => panel.AddContent(0, "Document content")));
+            builder.AddAttribute(3, nameof(Tab.Actions), (RenderFragment)(actions =>
+            {
+                actions.OpenElement(0, "button");
+                actions.AddAttribute(1, "type", "button");
+                actions.AddAttribute(2, "aria-label", "Close Workspace document");
+                actions.AddContent(3, "Close");
+                actions.CloseElement();
+            }));
+            builder.CloseComponent();
+        });
+
+        var markup = await RenderTabListAsync(content);
+        var tabStart = markup.IndexOf("role=\"tab\"", StringComparison.Ordinal);
+        var tabEnd = markup.IndexOf("</button>", tabStart, StringComparison.Ordinal);
+        var actionsStart = markup.IndexOf("class=\"tab-item-actions\"", StringComparison.Ordinal);
+        var actionButtonStart = markup.IndexOf("<button", actionsStart, StringComparison.Ordinal);
+        var containerEnd = markup.IndexOf("</div>", actionsStart, StringComparison.Ordinal);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("class=\"tab-item-container\""));
+            Assert.That(actionsStart, Is.GreaterThan(tabEnd));
+            Assert.That(actionButtonStart, Is.GreaterThan(tabEnd));
+            Assert.That(containerEnd, Is.GreaterThan(actionButtonStart));
+            Assert.That(markup, Does.Contain("aria-label=\"Close Workspace document\""));
+        });
+    }
+
+    [Test]
     public void TabListKeepsItsExistingPublicParameterSurface()
     {
         var parameters = typeof(TabList).GetProperties(BindingFlags.Instance | BindingFlags.Public)

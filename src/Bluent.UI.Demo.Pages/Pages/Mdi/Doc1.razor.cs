@@ -8,8 +8,12 @@ namespace Bluent.UI.Demo.Pages.Pages.Mdi;
 public partial class Doc1 : IMdiDocument, IDisposable
 {
     private bool _loaded;
+    private CommandManager? _subscribedCommandManager;
 
-    public string Title => _loaded ? "Document 1" : "Waiting...";
+    [Parameter] public string DocumentName { get; set; } = "Document 1";
+    [Parameter] public int InitialCounter { get; set; }
+
+    public string Title => _loaded ? DocumentName : "Waiting...";
     public IconDefinition Icon => FluentIcons.TreeDeciduous;
     public List<DocumentToolbarItem> Items { get; }
     public bool HasChanges => CommandManager.HasChanges;
@@ -46,14 +50,40 @@ public partial class Doc1 : IMdiDocument, IDisposable
 
     protected override async Task OnInitializedAsync()
     {
+        Counter = InitialCounter;
         await LoadAsync();
-        CommandManager.CommandExecuted += OnCommandExecuted;
+        UpdateCommandManagerSubscription();
         await base.OnInitializedAsync();
+    }
+
+    protected override void OnParametersSet()
+    {
+        UpdateCommandManagerSubscription();
+        base.OnParametersSet();
     }
 
     public void Dispose()
     {
-        CommandManager.CommandExecuted -= OnCommandExecuted;
+        UnsubscribeCommandManager();
+    }
+
+    private void UpdateCommandManagerSubscription()
+    {
+        if (ReferenceEquals(CommandManager, _subscribedCommandManager))
+            return;
+
+        UnsubscribeCommandManager();
+        _subscribedCommandManager = CommandManager;
+        _subscribedCommandManager.CommandExecuted += OnCommandExecuted;
+    }
+
+    private void UnsubscribeCommandManager()
+    {
+        if (_subscribedCommandManager is null)
+            return;
+
+        _subscribedCommandManager.CommandExecuted -= OnCommandExecuted;
+        _subscribedCommandManager = null;
     }
 
     private void OnCommandExecuted(object? sender, EventArgs e)

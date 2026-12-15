@@ -1,0 +1,48 @@
+@using Bluent.UI.Demo.Pages.Layout
+@using Bluent.UI.Components
+@using Bluent.UI.Utilities
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<div class="container-fluid py-3" data-bui-theme="@_theme" dir="@(_rtl ? "rtl" : "ltr")"
+     style="background-color: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);">
+    <h3>Multi-document workspace</h3>
+    <p class="text-secondary mb-3">
+        Each document keeps its own component state and command history. Reopen the fixed-ID sample to select its existing tab, or create multiple independent documents.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Workspace theme and direction">
+        <Button Text="@($"Theme: {_theme}")" Icon="@FluentIcons.Desktop" Appearance="ButtonAppearance.Subtle" OnClick="ToggleTheme" />
+        <Button Text="@($"Direction: {(_rtl ? "RTL" : "LTR")}")" Icon="@FluentIcons.Settings" Appearance="ButtonAppearance.Subtle" OnClick="ToggleDirection" />
+    </div>
+
+    <Toolbar>
+        <ToolbarButton Text="Open Document 1" Icon="@FluentIcons.FolderOpen" OnClick="OpenDoc1" />
+        <ToolbarButton Text="New Document 1" Icon="@FluentIcons.DocumentAdd" OnClick="OpenNewDoc1" />
+        <ToolbarButton Text="New Document 2" Icon="@FluentIcons.DocumentAdd" OnClick="OpenNewDoc2" />
+        <ToolbarButton Text="Open parameterized" Icon="@FluentIcons.DocumentAdd" OnClick="OpenParameterizedDoc" />
+        <ToolbarButton Text="Change parameters" Icon="@FluentIcons.Edit" OnClick="ChangeDocumentParameters" disabled="@(!_parameterizedDocumentOpen)" />
+        <ToolbarButton Text="Replace command manager" Icon="@FluentIcons.ArrowSync" OnClick="ReplaceDocumentCommandManager" disabled="@(!_parameterizedDocumentOpen)" />
+        <ToolbarDivider />
+        <ToolbarButton Text="Close active (service)" Icon="@FluentIcons.Dismiss" OnClick="CloseActiveDocument" disabled="@(_tab is null)" />
+        <ToolbarDivider />
+        <UndoToolbarButton CommandManager="_tab?.Document?.CommandManager" />
+        <RedoToolbarButton CommandManager="_tab?.Document?.CommandManager" />
+        <ToolbarDivider />
+        <MdiTabToolbarItem Document="_tab?.Document" />
+    </Toolbar>
+
+    <p class="small text-secondary mt-2">
+        Demo state: @_parameterizedDocumentState · parameter revision @_parameterRevision · command manager generation @_commandManagerGeneration
+    </p>
+
+    @if (_tab is not null)
+    {
+        <div class="small text-secondary mt-2 mb-2">
+            Selected document ID: <code>@_tab.TabId</code>
+        </div>
+    }
+
+    <MdiTabList TabChanged="OnTabChanged" Class="h-100 overflow-auto mdi-document-tabs" />
+</div>
+
+<Containers />

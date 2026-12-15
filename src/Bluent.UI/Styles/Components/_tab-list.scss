@@ -5,7 +5,23 @@
         > .bui-overflow {
             align-items: stretch;
 
-            > .overflow-items > .tab-item {
+            > .overflow-items > .tab-item-container {
+                display: inline-flex;
+                align-items: stretch;
+                flex: 0 0 auto;
+                min-inline-size: 0;
+                position: relative;
+
+                > .tab-item-actions {
+                    display: inline-flex;
+                    align-items: center;
+                    flex: 0 0 auto;
+                    padding-inline-end: var(--spacingHorizontalXXS);
+                }
+            }
+
+            > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                 text-transform: none;
                 outline-style: none;
                 padding: var(--spacingVerticalM) var(--spacingHorizontalMNudge);
@@ -175,7 +191,8 @@
             &.vertical {
                 width: max-content;
 
-                > .overflow-items > .tab-item {
+                > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
 
                     &:hover {
                         &:before {
@@ -249,7 +266,8 @@
     &.subtle {
         > .header {
             > .bui-overflow {
-                > .overflow-items > .tab-item {
+                > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                     &:hover {
                         background-color: var(--colorSubtleBackgroundHover);
 
@@ -265,7 +283,8 @@
     &.small {
         > .header {
             > .bui-overflow {
-                > .overflow-items > .tab-item {
+                > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                     padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
                     gap: var(--spacingHorizontalXXS);
 
@@ -286,7 +305,8 @@
                 }
 
                 &.vertical {
-                    > .overflow-items > .tab-item {
+                    > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                         &:hover {
                             &:before {
                                 top: var(--spacingHorizontalSNudge);
@@ -313,7 +333,8 @@
     &.large {
         > .header {
             > .bui-overflow {
-                > .overflow-items > .tab-item {
+                > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                     padding: var(--spacingVerticalL) var(--spacingHorizontalMNudge);
                     gap: var(--spacingHorizontalSNudge);
 
@@ -351,7 +372,8 @@
                 }
 
                 &.vertical {
-                    > .overflow-items > .tab-item {
+                    > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                         &:hover {
                             &:before {
                                 top: var(--spacingHorizontalM);
@@ -381,7 +403,8 @@
         &.vertical {
             > .header {
                 > .bui-overflow {
-                    > .overflow-items > .tab-item {
+                    > .overflow-items > .tab-item,
+                > .overflow-items > .tab-item-container > .tab-item {
                         &:hover {
                             &:before {
                                 right: 0;
@@ -403,7 +426,8 @@
 }
 
 @media (forced-colors: active) {
-    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item:focus-visible {
+    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item:focus-visible,
+.bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item-container > .tab-item:focus-visible {
         outline-color: Highlight;
     }
 }
@@ -412,4 +436,21 @@
     .bui-tab-list > .panels > .tab-panel:focus-visible {
         outline-color: Highlight;
     }
+}
+
+
+.bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item-container > .tab-item.selected::after {
+    display: none;
+}
+
+.bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item-container:has(> .tab-item.selected)::after {
+    position: absolute;
+    content: "";
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorCompoundBrandStroke);
+    right: var(--spacingHorizontalM);
+    left: var(--spacingHorizontalM);
+    height: var(--strokeWidthThicker);
+    bottom: 0;
+    pointer-events: none;
 }

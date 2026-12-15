@@ -162,9 +162,11 @@ public partial class TabList : IAsyncDisposable
         if (!_tabItems.Contains(tabItem))
         {
             _tabItems.Add(tabItem);
-            StateHasChanged();
+            CheckOverflow();
         }
     }
+
+    internal void RequestOverflowCheck() => CheckOverflow();
 
     internal void Add(Tab tab)
     {
@@ -185,8 +187,8 @@ public partial class TabList : IAsyncDisposable
 
     internal void Remove(TabListTabItem tabItem)
     {
-        _tabItems.Remove(tabItem);
-        StateHasChanged();
+        if (_tabItems.Remove(tabItem))
+            CheckOverflow();
     }
 
     internal void Remove(Tab tab)
@@ -224,6 +226,21 @@ public partial class TabList : IAsyncDisposable
         SelectedIndexChanged.InvokeAsync(SelectedIndex);
         tabItem.OnStateChanged();
         StateHasChanged();
+    }
+
+    internal bool SelectTabByData(object data)
+    {
+        var matchingTabs = _tabs
+            .Select((tab, index) => (tab, index))
+            .Where(item => Equals(item.tab.Data, data))
+            .Take(2)
+            .ToArray();
+
+        if (matchingTabs.Length != 1)
+            return false;
+
+        SelectTab(matchingTabs[0].index);
+        return true;
     }
 
     internal void SelectTab(Tab tab)

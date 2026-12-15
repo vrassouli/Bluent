@@ -51,14 +51,14 @@ export class Overflow {
             this.clearOverflowingItems(children);
             this.clearOverflowingItems(overflowMenuChildren);
 
-            let firstOverflow = this.getFirstOverflowIndex(children, itemsContainer ?? this._element, itemsContainer !== null, false);
-
-            // The trigger starts hidden and therefore does not initially consume
-            // flex space inside the opt-in items wrapper. Once overflow is found,
-            // reserve its width before marking items so visible tabs never end up
-            // clipped behind the trigger.
-            if (itemsContainer && firstOverflow !== -1)
-                firstOverflow = this.getFirstOverflowIndex(children, itemsContainer, true, true);
+            // Reserve the overflow trigger's width during the final fit calculation even
+            // when every item fits before the trigger is shown. Otherwise a near-full
+            // strip can leave the last item's action underneath the More button.
+            const firstOverflow = this.getFirstOverflowIndex(
+                children,
+                itemsContainer ?? this._element,
+                itemsContainer !== null,
+                itemsContainer !== null);
 
             this.setOverflowingItems(firstOverflow, children);
             this.setOverflowingItems(firstOverflow, overflowMenuChildren);

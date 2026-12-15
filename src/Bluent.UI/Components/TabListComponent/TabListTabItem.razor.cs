@@ -8,6 +8,10 @@ namespace Bluent.UI.Components.TabListComponent;
 public partial class TabListTabItem
 {
     private string? _href;
+    private string? _overflowText;
+    private IconDefinition? _overflowIcon;
+    private bool _hasOverflowActions;
+    private bool _hasOverflowLayoutSnapshot;
     [Parameter] public string Text { get; set; } = default!;
     [Parameter] public string? MenuLabel { get; set; }
     [Parameter] public IconDefinition? Icon { get; set; }
@@ -60,6 +64,20 @@ public partial class TabListTabItem
             _href = Href;
             CheckLinkActiveState();
         }
+
+        var hasOverflowActions = Actions is not null;
+        var overflowLayoutChanged = !_hasOverflowLayoutSnapshot ||
+            !string.Equals(_overflowText, Text, StringComparison.Ordinal) ||
+            !Equals(_overflowIcon, Icon) ||
+            _hasOverflowActions != hasOverflowActions;
+
+        _overflowText = Text;
+        _overflowIcon = Icon;
+        _hasOverflowActions = hasOverflowActions;
+        _hasOverflowLayoutSnapshot = true;
+
+        if (overflowLayoutChanged && TabList is TabList tabList)
+            tabList.RequestOverflowCheck();
 
         base.OnParametersSet();
     }

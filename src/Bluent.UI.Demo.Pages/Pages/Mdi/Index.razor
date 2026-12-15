@@ -1,23 +1,7 @@
 @page "/mdi"
-@using Bluent.UI.Demo.Pages.Layout
-@using Bluent.UI.Utilities
-@layout EmptyLayout
+@using Bluent.UI.Demo.Pages.Pages.Mdi
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Pages.Layout.MdiInteractiveLayout
 
-<Toolbar>
-    <ToolbarButton Text="Doc 1" 
-                   Icon="@FluentIcons.FolderOpen"
-                   OnClick="OpenDoc1"/>
-
-    <ToolbarButton Text="New Doc 2" 
-                   Icon="@FluentIcons.DocumentAdd"
-                   OnClick="OpenNewDoc2"/>
-
-    <ToolbarDivider />
-    
-    <UndoToolbarButton CommandManager="_tab?.Document?.CommandManager" />
-    <RedoToolbarButton CommandManager="_tab?.Document?.CommandManager" />
-    <ToolbarDivider />
-    <MdiTabToolbarItem Document="_tab?.Document"/>
-</Toolbar>
-
-<MdiTabList TabChanged="OnTabChanged" />
+<MdiWorkspace />

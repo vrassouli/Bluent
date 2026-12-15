@@ -30,6 +30,7 @@ public partial class Doc2 : IMdiDocument, IDisposable
                 Tooltip = "Increase Value",
                 CanExecute = CanIncreaseValue
             },
+            new DocumentToolbarDivider(),
             new DocumentToolbarCommand(FluentIcons.SubtractCircle, OnDecreaseValue)
             {
                 Text = "Decrease",
