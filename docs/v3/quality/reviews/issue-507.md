@@ -10,6 +10,12 @@
 - Product API delta: one direct `AccordionPanel.Disabled : bool` parameter, default `false`.
 - Product behavior: native disabled disclosure; do not alter `Expanded`; preserve independent HeaderAction; programmatic methods remain application-callable; focus returns only when the collapsing panel owned focus.
 
+## Exact implementation revision reviewed
+
+- Implementation commit: `36afdca678c37c3fe2ea41682dc9c8e80e572b44` (`feat(accordion): add disabled panel and focus-safe collapse (#507)`).
+- Parent base: `384a6c9936c4cab7d8a212ad7682d033e054b014`.
+- The commit includes the reviewed component diff, generated styles, test/demo changes, issue Skill, design/API/migration docs, four browser reports and responsive screenshots.
+
 ## Checks performed
 
 | Area | Result | Evidence / notes |
