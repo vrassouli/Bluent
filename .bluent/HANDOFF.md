@@ -328,3 +328,14 @@ The hosted Public Component Census found the public DisposeAsync() override was 
 ### Toolbar #473 — MenuList compatibility follow-up
 
 Restored the stable Toolbar demo dropdown name Open menu because the shared MenuList consumer runtime probe uses it to find the Toolbar consumer. The icon now matches the label (FolderOpen). Updated the Toolbar CDP probe accordingly. Local Chrome/Edge × WASM/production Server MenuList consumer matrix passes 96/96 (24 per cell); Toolbar matrix passes 94/94 (23 per WASM, 24 per Server). No MenuList component code changed.
+
+## 2026-12-15 ToolbarButtons #493 — implementation checkpoint
+
+- Issue #493 was verified in Project #5 as Backlog; its Foundation dependencies #417/#418/#419/#420/#425 are Done. The reusable Component Lab prerequisite was separately accepted through #557. #493 was advanced through Ready to In progress after confirming the remaining #421 coverage work does not block this independently scoped utility.
+- Work is isolated on v3/issue-493-toolbarbuttons, based on bluent-v3; no Dev/main/2.x branch, package, release or deployment was changed.
+- Owned Penpot design: Bluent v3 Design System, page 101 ToolbarButtons #493, three editable boards for anatomy/API, state/theme/responsive, and accessibility/RTL/lifecycle. This is an AI-authored engineering design artifact, not human designer sign-off or pixel-diff certification.
+- Save/Undo/Redo preserve the public parameter contract. All three observe CommandExecuted and SavePointChanged; Reset therefore disables stale Undo/Redo. Event renders use the renderer dispatcher, stale manager events are ignored, manager replacement detaches old events, disposal removes subscriptions, and icon-only helpers fall back to Tooltip via ToolbarButton.MenuLabel.
+- Focused renderer tests: 4/4. Full Release solution build with warnings-as-errors: 0 warnings / 0 errors. Full solution Release tests: 758/758. Utilities and Demo.Pages Release builds: 0 warnings / 0 errors. Docs, Skill, Markdown links and 66/66 public inventory checks passed.
+- Dedicated /components/toolbar-buttons demo added, with a live document editor, separate per-document CommandManagers, host-owned save point, Persian RTL icon-only example and live status updates.
+- Local Chrome Debug browser evidence is recorded in docs/v3/quality/evidence/issue-493/README.md and chrome-debug-runtime.json: Add/Undo/Redo/Save, save-point transitions, document switch, old-manager detachment, Toolbar ArrowRight + Space, Dark/RTL toggles and 390px viewport all exercised. This is not Edge or published Server/WASM coverage; native Contrast Themes and spoken AT are untested.
+- PR/exact-head hosted CI and final Review transition remain pending. Keep this issue In progress until the reviewable PR and hosted checks/evidence are ready.

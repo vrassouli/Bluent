@@ -873,3 +873,12 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 - Default palette and neutral geometry use existing Fluent CSS tokens; caller Colors remain authoritative. Theme observers and media listeners are detached on reconfigure/disposal. Responsive SVG bounds are constrained to the host inline width.
 - The Dynamic Gauge Builder sample exposes the existing configuration and formatter options without introducing demo-only APIs into the component. The v3 reference, design/API contract, API/asset inventory, issue evidence and task Skill are recorded. The three owned Penpot Page 95 boards remain DRAFT until final visual inspection/parity review.
 - Behavioral migration: consumers can now rely on parameter updates after initialization being reflected in the live SVG and the host meter semantics being present. Consumers must supply an accessible name and avoid relying on SVG-only communication. No stable 2.x source/assets/docs, NuGet package, tag or deployment are changed.
+
+## M77 — ToolbarButtons CommandManager reset state and icon-only naming (#493)
+
+- Keep SaveToolbarButton, UndoToolbarButton, and RedoToolbarButton names, namespaces, direct parameter names/types, icons, and callback ownership unchanged; no source-breaking v2-to-v3 API migration is introduced.
+- Undo/Redo now observe SavePointChanged as well as CommandExecuted. This makes CommandManager.Reset() immediately clear stale enabled states because Reset publishes SavePointChanged after it clears the undo/redo stacks.
+- Icon-only actions pass Text, or otherwise the caller-localized Tooltip, through the existing ToolbarButton.MenuLabel accessible-label fallback. No new public label parameter is added.
+- Event notifications are renderer-dispatched; a replaced manager is unsubscribed before the new instance is observed, and all handlers are removed on component disposal.
+- A dedicated v3 editor showcase, source-backed API reference, Penpot design/API contract, API/asset inventory, task Skill and issue evidence record are added.
+- This entry applies only to the unreleased bluent-v3 work. Existing 2.x ToolbarButtons documentation, source, package assets and releases remain unchanged.

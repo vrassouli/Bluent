@@ -123,6 +123,9 @@ The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/com
 
 ## Bluent v3 isolated design work (not released)
 
+- [ToolbarButtons v3 (#493, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-buttons.md): source-compatible Save/Undo/Redo helpers, CommandManager reset/save-point state tracking, renderer-safe subscriptions, tooltip-based icon-only naming, and a dedicated editor showcase. Unreleased; legacy 2.x reference remains authoritative.
+
+
 - [AppBusyIndicator v3 (#490, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/app-busy-indicator.md): non-blocking top-edge composition over the existing indeterminate ProgressBar; preserves Style/SetBusy/SetIdeal, adds AriaLabel and a default-interface IsBusy snapshot, reference-counted concurrency and renderer-dispatched updates. Three Penpot page-98 boards remain DRAFT; focused source tests pass 8/8; production-published Safari InteractiveServer and WebAssembly smoke scenarios pass at a 336px minimum viewport (320px is not reachable in that WebDriver setup). A dedicated four-cell Chrome/Edge × InteractiveServer/WebAssembly workflow is pending on the next PR head; native assistive technology remains unverified. The 2.x AppBusyIndicator reference remains authoritative for released consumers.
 
 - [Wizard v3 implementation record (#479, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/wizard.md): preserves the existing Wizard/WizardStep parameter surface; adds semantic ordered progress, named stable panels, optional native title navigation, awaited step callbacks, dynamic index reconciliation, English/fa-IR progress labels and a documented Orientation layout migration. Unreleased; the existing 2.x reference remains authoritative.

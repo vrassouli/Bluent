@@ -5,56 +5,91 @@
 
 <ToolbarButton Icon="@FluentIcons.Save"
                Text="@Text"
+               MenuLabel="@AccessibleLabel"
                Tooltip="@Tooltip"
-               OnClick="OnSave"
-               disabled="@(!CanExecute)"/>
+               OnClick="@OnSave"
+               disabled="@(!CanExecute)" />
 
 @code {
     private CommandManager? _commandManager;
+    private bool _disposed;
 
-    [Parameter, EditorRequired] public CommandManager CommandManager { get; set; }
-    [Parameter] public string? Text { get; set; }
-    [Parameter] public string? Tooltip { get; set; }
-    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter, EditorRequired]
+    public CommandManager CommandManager { get; set; } = default!;
+
+    [Parameter]
+    public string? Text { get; set; }
+
+    [Parameter]
+    public string? Tooltip { get; set; }
+
+    [Parameter]
+    public EventCallback OnSave { get; set; }
 
     private bool CanExecute => _commandManager?.HasChanges ?? false;
 
+    private string? AccessibleLabel =>
+        !string.IsNullOrWhiteSpace(Text) ? Text : Tooltip;
+
     protected override void OnParametersSet()
     {
-        InitializeCommandManager();
         base.OnParametersSet();
+
+        if (ReferenceEquals(_commandManager, CommandManager))
+            return;
+
+        DetachCommandManager();
+        _commandManager = CommandManager;
+
+        if (_commandManager is null)
+            return;
+
+        _commandManager.CommandExecuted += OnCommandManagerChanged;
+        _commandManager.SavePointChanged += OnCommandManagerChanged;
     }
 
-    private void InitializeCommandManager()
+    private void OnCommandManagerChanged(object? sender, EventArgs args) =>
+        _ = RefreshStateAsync(sender);
+
+    private async Task RefreshStateAsync(object? sender)
     {
-        if (_commandManager != CommandManager)
+        if (_disposed || !ReferenceEquals(sender, _commandManager))
+            return;
+
+        try
         {
-            UnsetEvents();
-            _commandManager = CommandManager;
-            SetEvents();
+            await InvokeAsync(() =>
+            {
+                if (!_disposed && ReferenceEquals(sender, _commandManager))
+                    StateHasChanged();
+            });
+        }
+        catch (ObjectDisposedException) when (_disposed)
+        {
+            // The renderer can be disposed while an event is being dispatched.
+        }
+        catch (InvalidOperationException) when (_disposed)
+        {
+            // Ignore a late event after the renderer has stopped accepting work.
         }
     }
 
-    public void Dispose() => UnsetEvents();
-
-    private void SetEvents()
+    private void DetachCommandManager()
     {
         if (_commandManager is null)
             return;
 
-        _commandManager.CommandExecuted += OnCommandExecuted;
-        _commandManager.SavePointChanged += OnSavePointChanged;
+        _commandManager.CommandExecuted -= OnCommandManagerChanged;
+        _commandManager.SavePointChanged -= OnCommandManagerChanged;
+        _commandManager = null;
     }
 
-    private void UnsetEvents()
+    public void Dispose()
     {
-        if (_commandManager is null)
+        if (_disposed)
             return;
 
-        _commandManager.CommandExecuted -= OnCommandExecuted;
-        _commandManager.SavePointChanged -= OnSavePointChanged;
+        _disposed = true;
+        DetachCommandManager();
     }
-
-    private void OnCommandExecuted(object? sender, EventArgs e) => StateHasChanged();
-    private void OnSavePointChanged(object? sender, EventArgs e) => StateHasChanged();
 }

@@ -2913,10 +2913,10 @@
       "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
-      "documentationRoute": "docs/components/toolbar-buttons.md",
-      "demoRoute": "docs/components/toolbar-buttons.md",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+      "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+      "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI.Utilities",
@@ -2934,10 +2934,10 @@
       "evidenceKind": null,
       "reviewOwnerIssue": null,
       "routing": "family-primary-provisional",
-      "documentationRoute": "docs/components/toolbar-buttons.md",
-      "demoRoute": "pending-per-component-demo",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+      "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+      "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI.Utilities",
@@ -2955,10 +2955,10 @@
       "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
-      "documentationRoute": "docs/components/toolbar-buttons.md",
-      "demoRoute": "docs/components/toolbar-buttons.md",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+      "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+      "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md"
     }
   ]
 }
