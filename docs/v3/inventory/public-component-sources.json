@@ -389,14 +389,14 @@
       "family": "Card",
       "componentIssue": 512,
       "verification": "source-candidate",
-      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor",
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
       "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
-      "documentationRoute": "docs/components/card.md",
-      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/card-header.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
+      "skillRoute": ".agents/skills/bluent-v3-cardheader/SKILL.md",
+      "designRoute": "docs/v3/design/CARDHEADER-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI",

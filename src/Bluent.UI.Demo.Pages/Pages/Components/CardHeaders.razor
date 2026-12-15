@@ -1,0 +1,150 @@
+@page "/components/card-headers"
+@namespace Bluent.UI.Demo.Pages.Components
+<PageTitle>CardHeader</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="card-header-page">
+        <header>
+            <h1>CardHeader</h1>
+            <p>
+                CardHeader composes optional image, title, supporting description and trailing action slots.
+                It is presentational; the parent Card owns the surface and interaction semantics.
+            </p>
+        </header>
+
+        <section class="card-header-demo-section">
+            <h2>Complete composition</h2>
+            <p>
+                This is a static composite card because its trailing Button is an independent action.
+                Use a pointer, or Tab into the action, to see the contextual reveal behavior.
+            </p>
+            <Card Class="w-100" data-card-header-demo="complete" aria-label="Quarterly report">
+                <CardHeader ContextualAction>
+                    <Image>
+                        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+                            <circle cx="22" cy="22" r="22" fill="#DCEBFA" />
+                            <text x="22" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#0F6CBD">EA</text>
+                        </svg>
+                    </Image>
+                    <Header><strong>Elvia Atkins</strong> mentioned you</Header>
+                    <Description>5h ago · About us - Overview</Description>
+                    <Action>
+                        <Button Icon="@FluentIcons.MoreHorizontal"
+                                Appearance="ButtonAppearance.Transparent"
+                                OnClick="RecordAction"
+                                aria-label="More actions for Elvia's update"
+                                data-card-header-action="more" />
+                    </Action>
+                </CardHeader>
+                <CardContent>
+                    <p class="mb-0">Review the shared document and capture the decisions needed for the next release.</p>
+                </CardContent>
+            </Card>
+            <p class="card-header-demo-status" role="status">@ActionMessage</p>
+        </section>
+
+        <section class="card-header-demo-section">
+            <h2>Optional slot combinations</h2>
+            <div class="card-header-demo-grid">
+                <Card Class="w-100" aria-label="Header only card">
+                    <CardHeader>
+                        <Header><strong>Operations overview</strong></Header>
+                    </CardHeader>
+                    <CardContent>Only the Header fragment is supplied.</CardContent>
+                </Card>
+                <Card Class="w-100" aria-label="Header and description card">
+                    <CardHeader>
+                        <Header><strong>Service request</strong></Header>
+                        <Description>Assigned to West Office · 2 hours ago</Description>
+                    </CardHeader>
+                    <CardContent>Image and Action are omitted; their wrappers are not rendered.</CardContent>
+                </Card>
+                <Card Class="w-100" aria-label="Image and title card">
+                    <CardHeader>
+                        <Image>
+                            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                                <rect x="1" y="1" width="38" height="38" rx="10" fill="#E8F2FA" />
+                                <path d="M12 20h16M20 12v16" stroke="#0F6CBD" stroke-width="2" />
+                            </svg>
+                        </Image>
+                        <Header><strong>New workspace</strong></Header>
+                    </CardHeader>
+                    <CardContent>Empty slots are omitted instead of reserving placeholder space.</CardContent>
+                </Card>
+            </div>
+        </section>
+
+        <section class="card-header-demo-section">
+            <h2>Inherited Card sizes and appearances</h2>
+            <p>CardHeader has no independent Size or Appearance parameter. The parent Card controls spacing and surface treatment.</p>
+            <div class="card-header-demo-grid">
+                <Card Class="w-100" Size="CardSize.Small" Appearance="CardAppearance.Filled">
+                    <CardHeader>
+                        <Header><strong>Small · Filled</strong></Header>
+                        <Description>Compact parent spacing</Description>
+                    </CardHeader>
+                </Card>
+                <Card Class="w-100" Size="CardSize.Medium" Appearance="CardAppearance.Outline">
+                    <CardHeader>
+                        <Header><strong>Medium · Outline</strong></Header>
+                        <Description>Regular parent spacing</Description>
+                    </CardHeader>
+                </Card>
+                <Card Class="w-100" Size="CardSize.Large" Appearance="CardAppearance.Subtle">
+                    <CardHeader>
+                        <Header><strong>Large · Subtle</strong></Header>
+                        <Description>Relaxed parent spacing</Description>
+                    </CardHeader>
+                </Card>
+                <Card Class="w-100" Appearance="CardAppearance.FilledAlternative">
+                    <CardHeader>
+                        <Header><strong>Filled alternative</strong></Header>
+                        <Description>Alternative parent surface</Description>
+                    </CardHeader>
+                </Card>
+            </div>
+        </section>
+
+        <section class="card-header-demo-section" dir="rtl" lang="fa">
+            <h2>چیدمان راست‌به‌چپ</h2>
+            <p>جایگاه تصویر و Action با ویژگی‌های منطقی CSS از جهت متن پیروی می‌کند؛ ترتیب DOM و ترتیب فوکوس تغییر نمی‌کند.</p>
+            <Card Class="w-100" aria-label="نمونه کارت راست به چپ">
+                <CardHeader>
+                    <Image>
+                        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                            <circle cx="20" cy="20" r="19" fill="#DCEBFA" />
+                            <text x="20" y="25" text-anchor="middle" font-size="12" fill="#0F6CBD">م</text>
+                        </svg>
+                    </Image>
+                    <Header><strong>درخواست خدمات</strong></Header>
+                    <Description>به‌روزرسانی امروز · دفتر ارومیه</Description>
+                    <Action>
+                        <Button Text="اقدام‌ها" OnClick="RecordAction" aria-label="اقدام‌های درخواست خدمات" />
+                    </Action>
+                </CardHeader>
+                <CardContent>محتوای کارت پس از سربرگ قرار می‌گیرد.</CardContent>
+            </Card>
+        </section>
+
+        <section class="card-header-demo-section">
+            <h2>Interaction and accessibility boundary</h2>
+            <ul>
+                <li>Header and Description are caller-owned fragments; choose suitable heading and text semantics for the context.</li>
+                <li>Action should be an independently named native control when interactive.</li>
+                <li>Use a static/composite Card for child actions. Do not nest them inside a whole-card action, selectable Card or link.</li>
+                <li>ContextualAction is hidden at rest only for fine hover pointers; parent hover or focus-within reveals it. Coarse/touch pointers keep it visible.</li>
+                <li>Reduced motion, dark theme and forced-colors treatment are owned by the parent Card and shared theme CSS.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private int _actionCount;
+
+    private string ActionMessage => _actionCount == 0
+        ? "No header action has been activated yet."
+        : string.Format("Header action activated {0} time(s).", _actionCount);
+
+    private void RecordAction() => _actionCount++;
+}
