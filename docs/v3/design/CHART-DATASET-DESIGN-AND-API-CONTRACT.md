@@ -92,5 +92,5 @@ Implementation parity is judged against this contract and the three page-104 boa
 - [x] Focused renderer tests and full Release solution suite pass (8 focused tests; full solution suite 790/790).
 - [x] Charts package and Demo.Pages Release builds pass with warnings as errors.
 - [x] Docs, task Skill, migration, API/asset inventory and evidence are current.
-- [ ] Source/diff/API/accessibility/design review and applicable browser/visual checks are retained against the exact reviewed commit.
+- [x] Delegated AI source/diff/API/accessibility/design review is retained for exact implementation commit `df81934664cc7cb18d42fc42f06cf1b4f8174d7b` in [AI-REVIEW-2026-12-15.md](../quality/evidence/issue-509/AI-REVIEW-2026-12-15.md); browser/visual evidence and residual limits are recorded.
 - [ ] PR targeting `bluent-v3` passes exact-head hosted CI.

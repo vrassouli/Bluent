@@ -11,6 +11,7 @@
 - GitHub Project: Bluent Project #5; workflow status: **In progress**
 - Branch: `v3/issue-509-chart-dataset`, created from the current `bluent-v3` head
 - PR: not yet created
+- Delegated AI review: [AI-REVIEW-2026-12-15.md](AI-REVIEW-2026-12-15.md), exact reviewed implementation commit df81934664cc7cb18d42fc42f06cf1b4f8174d7b; no blocking findings, residual limits retained.
 - Stable `Dev`/main/v2.x source, generated release assets, stable NuGet, tags and deployments: unchanged
 
 ## Source/API review
