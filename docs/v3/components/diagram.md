@@ -1,4 +1,4 @@
-﻿# Diagram / DrawingCanvas
+# Diagram / DrawingCanvas
 
 > **Bluent v3 task-branch reference. Unreleased.** This describes issue #488 on the isolated v3/issue-488-diagram branch. Existing 2.x consumers must continue to use [Diagram](../../components/diagram.md) and [Diagram Shapes](../../components/diagram-shapes.md).
 
@@ -167,7 +167,9 @@ The DrawingCanvas page follows the same ownership model:
 | Demo Pages build | Bluent.UI.Demo.Pages Release build | Pass, 0 warnings / 0 errors |
 | Limited local Chrome smoke | Both demo routes load; named controls/canvas group; Rectangle/Circle semantic selection; no horizontal overflow at 390×844 | Pass, limited scope |
 | Browser interactions / responsive / RTL / native OS contrast | Chrome desktop drag + Undo/Redo; 320px toolbar overflow; RTL mirroring; Windows 11 High Contrast Black | Pass, bounded scope; see evidence log |
-| Directional graph traversal, connector keyboard editing, spoken AT, physical touch, exhaustive gesture matrix, visual pixel diff | Not verified | Open |
+| Full directional graph traversal / connector-specific keyboard editing | Outside the bounded Diagram keyboard contract; no full graph-editor API is claimed | Documented limitation |
+| Spoken AT output, physical-device touch, exhaustive gesture matrix and screenshot pixel-diff | Not claimed; browser keyboard/focus, touch emulation, native Windows High Contrast Black, responsive/RTL and hosted browser matrices are recorded separately | Documented evidence limits; no certification claim |
+| Runtime/performance coverage | 757/757 Release test-project tests, 36 hosted compatibility jobs, Component Lab 4/4, Firefox 1/1, WebKit 1/1; responsive and interaction checks | Pass; no standalone quantitative latency benchmark is claimed |
 
 ## 2.x to v3 compatibility
 
@@ -192,3 +194,12 @@ See the [delegated AI review record](../quality/reviews/issue-488.md) for the ex
 ## Additional exact-head runtime review (2026-12-14)
 
 The follow-up evidence log records the live pointer/touch rollback and commit checks on both routes, command-history restoration, keyboard menu dismissal/focus return, and the narrow responsive Header correction. The 320px DrawingCanvas toolbar overflow is resolved through the existing Overflow component: after its ResizeObserver settles, the Diamond and Ink tools are moved into the named More commands menu. The responsive matrix (320/360/375/390/440/768 CSS px, LTR and RTL) found no visible element outside the viewport. Chromium touch emulation is not a physical-device test. Reduced-motion emulation resolved shape transition/animation to zero seconds. Narrator was launched but spoken output could not be captured; no spoken AT claim is made. The four Penpot page-97 boards are ENGINEERING PROPOSALs and have an AI-performed review, not human sign-off or pixel-diff acceptance. See [the full evidence log](../quality/evidence/issue-488/README.md) for test scopes and remaining acceptance limits.
+
+## Final delegated acceptance disposition (2026-12-15)
+
+- The bounded keyboard behavior documented above is the supported contract for Diagram / DrawingCanvas. This issue does not promise a full graph editor, directional traversal, connector-specific keyboard editing or a non-visual graph model; those are explicitly recorded as out of scope rather than silently treated as delivered.
+- Accessibility evidence covers named host/SVG/element groups, sequential Tab focus, supported Enter/Escape/nudge/Delete behavior, localized English/fa-IR resources, reduced-motion behavior, RTL and Windows 11 High Contrast Black. Spoken screen-reader output and physical-device touch are not claimed. Chromium touch emulation is not a hardware test.
+- Runtime coverage on exact PR head e33d0d1099a5b88174e11b5294d20d9cc7325827: Release Quality Gate, docs/Skill/package/component contracts, 36 compatibility jobs, Component Lab 4/4, Firefox 1/1 and WebKit 1/1 all passed; three unrelated conditional matrix cells were skipped. Local repository contracts passed and the worktree is clean.
+- Responsive layout and real browser interaction checks cover the relevant supported pathways. No standalone quantitative latency benchmark or screenshot pixel-diff certification was produced; no timing/performance or visual-fidelity claim beyond the recorded evidence is made.
+- The Penpot source is an AI-reviewed engineering proposal with an additive source-backed implementation-review board. The four original page-97 boards remain ENGINEERING PROPOSAL; the addendum is AI REVIEW · NOT DESIGN APPROVAL. This is the delegated review result, not an independent designer signature.
+- This acceptance disposition applies only to issue #488 and its PR into bluent-v3. It does not publish/release the package or authorize changes to 2.x/default branches.
