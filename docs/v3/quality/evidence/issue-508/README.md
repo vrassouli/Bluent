@@ -1,6 +1,6 @@
 # DataGridColumn #508 — quality evidence and acceptance record
 
-> Implementation and local delegated engineering review are complete on branch v3/issue-508-datagrid-column. PR #673 targets bluent-v3; the change remains unreleased and is not merged. Exact-head hosted CI is the final evidence gate before Project #5 moves to Review.
+> Implementation and local delegated engineering review are complete on branch v3/issue-508-datagrid-column (reviewed head cb65178a1649e4a44d66c2d0af06019d256c0e84). PR #673 targets bluent-v3; the change remains unreleased and is not merged. Exact-head hosted CI is the final evidence gate before Project #5 moves to Review. See the AI review record at docs/v3/quality/reviews/issue-508.md.
 
 ## Design provenance
 
