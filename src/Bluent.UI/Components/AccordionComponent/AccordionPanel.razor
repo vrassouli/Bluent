@@ -4,9 +4,11 @@
 <div @attributes=AdditionalAttributes id="@Id" class="@GetComponentClass()" style="@Style">
     <div class="@GetHeaderClasses()">
         <div class="header-heading" role="heading" aria-level="@NormalizedHeadingLevel">
-            <button id="@HeaderId"
+            <button @ref="_headerButton"
+                    id="@HeaderId"
                     class="header-button"
                     type="button"
+                    disabled="@Disabled"
                     aria-expanded="@(Expanded ? "true" : "false")"
                     aria-controls="@PanelId"
                     aria-disabled="@GetAriaDisabled()"
@@ -33,7 +35,9 @@
          class="panel @PanelClasses"
          role="@GetPanelRole()"
          aria-labelledby="@HeaderId"
-         hidden="@(!Expanded)">
+         hidden="@(!Expanded)"
+         @onfocusin="OnPanelFocusIn"
+         @onfocusout="OnPanelFocusOut">
         @if (!DeferredLoading || Expanded)
         {
             <CascadingValue Value="this" IsFixed>

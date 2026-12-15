@@ -136,6 +136,108 @@ public sealed class AccordionRenderSemanticsTests
     }
 
     [Test]
+    public async Task DisabledPanelUsesNativeDisabledTriggerWithoutChangingExpandedState()
+    {
+        var collapsedMarkup = await RenderAccordionAsync(panelParameters: new Dictionary<string, object?>
+        {
+            [nameof(AccordionPanel.Disabled)] = true
+        });
+        var expandedMarkup = await RenderAccordionAsync(
+            accordionParameters: new Dictionary<string, object?>
+            {
+                [nameof(Accordion.HeaderAction)] = AccordionHeaderAction.Toggle
+            },
+            panelParameters: new Dictionary<string, object?>
+            {
+                [nameof(AccordionPanel.Disabled)] = true,
+                [nameof(AccordionPanel.Expanded)] = true
+            });
+
+        var collapsedTrigger = Regex.Match(collapsedMarkup, "<button(?<attrs>[^>]*)>", RegexOptions.Singleline);
+        var expandedTrigger = Regex.Match(expandedMarkup, "<button(?<attrs>[^>]*)>", RegexOptions.Singleline);
+        var expandedPanel = Regex.Match(expandedMarkup, "<div(?=[^>]*class=\"panel)[^>]*>", RegexOptions.Singleline);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(collapsedTrigger.Success, Is.True, collapsedMarkup);
+            Assert.That(collapsedTrigger.Groups["attrs"].Value, Does.Contain("disabled"));
+            Assert.That(collapsedTrigger.Groups["attrs"].Value, Does.Contain("aria-expanded=\"false\""));
+            Assert.That(expandedTrigger.Success, Is.True, expandedMarkup);
+            Assert.That(expandedTrigger.Groups["attrs"].Value, Does.Contain("disabled"));
+            Assert.That(expandedTrigger.Groups["attrs"].Value, Does.Contain("aria-expanded=\"true\""));
+            Assert.That(expandedPanel.Success, Is.True, expandedMarkup);
+            Assert.That(expandedPanel.Value, Does.Not.Contain("hidden"));
+        });
+    }
+
+    [Test]
+    public async Task DisabledTriggerBlocksUserHandlerButProgrammaticMethodsRemainAvailable()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        services.AddSingleton<IJSRuntime, TestJsRuntime>();
+        services.AddBluentUI();
+
+        await using var provider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        AccordionPanel? panel = null;
+        var childContent = new RenderFragment(builder =>
+        {
+            builder.OpenComponent<AccordionPanel>(0);
+            builder.AddAttribute(1, nameof(AccordionPanel.Header), "Disabled actions");
+            builder.AddAttribute(2, nameof(AccordionPanel.Disabled), true);
+            builder.AddComponentReferenceCapture(3, instance => panel = (AccordionPanel)instance);
+            builder.CloseComponent();
+        });
+        var rootParameters = ParameterView.FromDictionary(new Dictionary<string, object?>
+        {
+            [nameof(Accordion.ChildContent)] = childContent,
+            [nameof(Accordion.HeaderAction)] = AccordionHeaderAction.Toggle
+        });
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderComponentAsync<Accordion>(rootParameters);
+            await root.QuiescenceTask;
+        });
+
+        Assert.That(panel, Is.Not.Null);
+        var clickHandler = typeof(AccordionPanel).GetMethod("ClickHandler", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(clickHandler, Is.Not.Null);
+
+        await renderer.Dispatcher.InvokeAsync(() => clickHandler!.Invoke(panel, null));
+        Assert.That(panel!.Expanded, Is.False);
+
+        await renderer.Dispatcher.InvokeAsync(() => panel.Expand());
+        Assert.That(panel.Expanded, Is.True);
+        await renderer.Dispatcher.InvokeAsync(() => panel.Collapse());
+        Assert.That(panel.Expanded, Is.False);
+    }
+
+    [Test]
+    public async Task DisabledDisclosureDoesNotDisableIndependentHeaderAction()
+    {
+        var markup = await RenderAccordionAsync(panelParameters: new Dictionary<string, object?>
+        {
+            [nameof(AccordionPanel.Disabled)] = true,
+            [nameof(AccordionPanel.HeaderAction)] = ButtonContent("Edit")
+        });
+
+        var trigger = Regex.Match(markup, "<button(?<attrs>[^>]*)>", RegexOptions.Singleline);
+        var action = Regex.Match(markup, "<div class=\"action\">(?<content>.*?)</div>", RegexOptions.Singleline);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(trigger.Success, Is.True, markup);
+            Assert.That(trigger.Groups["attrs"].Value, Does.Contain("disabled"));
+            Assert.That(action.Success, Is.True, markup);
+            Assert.That(action.Groups["content"].Value, Does.Contain("<button"));
+            Assert.That(action.Groups["content"].Value, Does.Not.Contain("disabled"));
+        });
+    }
+
+    [Test]
     public async Task ExpandedToggleModeRemainsCollapsible()
     {
         var markup = await RenderAccordionAsync(
@@ -320,6 +422,21 @@ public sealed class AccordionRenderSemanticsTests
     }
 
     [Test]
+    public void DisabledIsAnAdditiveBooleanParameterWithFalseDefault()
+    {
+        var property = typeof(AccordionPanel).GetProperty(nameof(AccordionPanel.Disabled));
+        var panel = new AccordionPanel();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(property, Is.Not.Null);
+            Assert.That(property!.PropertyType, Is.EqualTo(typeof(bool)));
+            Assert.That(property.GetCustomAttribute<ParameterAttribute>(), Is.Not.Null);
+            Assert.That(panel.Disabled, Is.False);
+        });
+    }
+
+    [Test]
     public void AccordionAndPanelExposeOnlyTheAuditedParametersPlusHeadingLevel()
     {
         var accordionParameters = GetOwnParameters(typeof(Accordion));
@@ -330,7 +447,7 @@ public sealed class AccordionRenderSemanticsTests
             Assert.That(accordionParameters, Is.EqualTo(new[] { "ChildContent", "HeaderAction", "Multiple" }));
             Assert.That(panelParameters, Is.EqualTo(new[]
             {
-                "ChildContent", "CollapsedClasses", "CollapsedHeaderClasses", "DeferredLoading",
+                "ChildContent", "CollapsedClasses", "CollapsedHeaderClasses", "DeferredLoading", "Disabled",
                 "Expanded", "ExpandedChanged", "ExpandedClasses", "ExpandedHeaderClasses",
                 "Header", "HeaderAction", "HeaderIcon", "HeadingLevel", "PanelClasses"
             }));

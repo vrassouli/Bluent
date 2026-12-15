@@ -45,14 +45,19 @@
                         background-color var(--durationFaster) var(--curveEasyEase),
                         color var(--durationFaster) var(--curveEasyEase);
 
-                    &:hover {
+                    &:hover:not(:disabled) {
                         background-color: var(--colorTransparentBackgroundHover);
                         color: var(--colorNeutralForeground1Hover);
                     }
 
-                    &:active {
+                    &:active:not(:disabled) {
                         background-color: var(--colorTransparentBackgroundPressed);
                         color: var(--colorNeutralForeground1Pressed);
+                    }
+
+                    &:disabled {
+                        color: var(--colorNeutralForegroundDisabled);
+                        cursor: not-allowed;
                     }
 
                     &:focus-visible {
@@ -168,6 +173,10 @@
 @media (forced-colors: active) {
     .bui-accordion .header-button:focus-visible {
         outline-color: Highlight;
+    }
+
+    .bui-accordion .header-button:disabled {
+        color: GrayText;
     }
 }
 
