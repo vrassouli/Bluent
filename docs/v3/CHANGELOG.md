@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### MdiTab / MdiTabList (#492) — multi-document lifecycle and accessible tab actions
+
+- Preserve the existing public MDI component/service API while making document lifecycle and CommandManager subscriptions safe across parameter replacement, missing parent cascades and disposal.
+- Correlate tabs and document events by stable TabId, avoid mutating caller-owned dynamic parameters, and dispatch state notifications through the Blazor renderer.
+- Render close actions as siblings to native tab controls, preserve tab/Overflow identity and focus behavior, remeasure Overflow on child changes, and add English/Persian accessible labels.
+- Add the multi-document MDI showcase and Production acceptance route, canonical v3 docs, Penpot-backed design/API review record, API inventory, M79 migration entry, task Skill and retained browser evidence. This remains unreleased v3 work; released 2.x source, docs and packages are unchanged.
+
 ### ToolbarButtons (#493) — CommandManager state, lifecycle and icon-only naming
 
 - Preserve the existing Save/Undo/Redo helper API while refreshing all three buttons from CommandManager command and save-point notifications. Undo/Redo now immediately reflect Reset().

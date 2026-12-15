@@ -156,7 +156,7 @@ try {
   }, 90000, "Production SSR host did not become ready");
 
   const browser = start(chromePath, [
-    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-extensions",
+    "--headless=new", "--no-sandbox", "--disable-gpu", "--js-flags=--expose-gc", "--disable-extensions",
     "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0",
     "--remote-allow-origins=*", "--user-data-dir=" + profileDir, "about:blank"
   ]);
@@ -304,6 +304,29 @@ try {
   } else check("Selected tab close action receives focus before close", false, closeState);
   await screenshot("chrome-production-mdi-after-close");
 
+  // Bounded lifecycle soak: warm up 3 cycles, then time 30 real Blazor open/close cycles.
+  await evaluate('window.gc?.()');
+  const soakBaseline = await evaluate('({ tabs: document.querySelectorAll("[role=tab]").length, nodes: document.getElementsByTagName("*").length, heap: performance.memory?.usedJSHeapSize ?? null })');
+  const soakDurations = [];
+  for (let i = 0; i < 33; i++) {
+    const started = Date.now();
+    await clickButton("New Document 1");
+    await waitFor(tabCount + "===4", "Soak open did not create a fourth tab");
+    const closePoint = await evaluate(`(() => { const t=document.querySelector("[role=tab][aria-selected=true]"); const b=t?.closest(".tab-item-container")?.querySelector(".tab-item-actions button"); if(!b||b.disabled)return null; b.scrollIntoView({block:"center",inline:"center"}); const r=b.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
+    if (!closePoint) throw new Error("Selected MDI close action was not visible/enabled during soak");
+    await clickAt(closePoint);
+    await waitFor(tabCount + "===3", "Soak close did not return to three tabs");
+    if (i >= 3) soakDurations.push(Date.now() - started);
+  }
+  await evaluate('window.gc?.()');
+  await delay(500);
+  const soakAfter = await evaluate('({ tabs: document.querySelectorAll("[role=tab]").length, nodes: document.getElementsByTagName("*").length, heap: performance.memory?.usedJSHeapSize ?? null })');
+  const sortedSoak = [...soakDurations].sort((a, b) => a - b);
+  const soakP95 = sortedSoak[Math.ceil(sortedSoak.length * 0.95) - 1];
+  check("30-cycle production open/close soak returns to stable tab and DOM counts", soakAfter.tabs === soakBaseline.tabs && soakAfter.nodes <= soakBaseline.nodes + 30, {
+    cycles: soakDurations.length, warmupCycles: 3, baseline: soakBaseline, after: soakAfter,
+    durationMs: { min: Math.min(...soakDurations), median: sortedSoak[Math.floor(sortedSoak.length / 2)], p95: soakP95, max: Math.max(...soakDurations) }
+  });
   const errors = runtimeErrors.filter(error =>
     !(typeof error === "object" && String(error.url || "").includes("dotnet-browser-tools/hot-reload-settings.json"))
   );

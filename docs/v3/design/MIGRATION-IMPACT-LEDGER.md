@@ -903,7 +903,7 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - A dedicated v3 editor showcase, source-backed API reference, Penpot design/API contract, API/asset inventory, task Skill and issue evidence record are added.
 - This entry applies only to the unreleased bluent-v3 work. Existing 2.x ToolbarButtons documentation, source, package assets and releases remain unchanged.
 
-## M79 — MdiTab / MdiTabList multi-document lifecycle and accessible action composition (#492; implementation in progress; unreleased)
+## M79 — MdiTab / MdiTabList multi-document lifecycle and accessible action composition (#492; delegated AI review and task verification complete; unreleased pending PR #659 integration)
 
 - Preserve the public `MdiTab`, `MdiTabList`, `MdiTabToolbarItem`, `IMdiTab`, `IMdiDocument`, `IMdiService`, `DocumentToolbarItem`, `DocumentToolbarDivider`, and `DocumentToolbarCommand` signatures. No new public consumer parameter, method, event, enum, service or package dependency is introduced. Add only the internal `IMdiServiceEvents` notification boundary.
 - Make `MdiTab` disposal null-safe for missing parent cascades (including Popover-hosted composition), idempotent and safe when the captured document has not rendered. Keep command-manager subscriptions synchronized with parameter changes and marshal command notifications through the Blazor dispatcher.

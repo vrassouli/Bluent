@@ -148,6 +148,21 @@ The More-menu render is a second presentation of each tab, not a second document
 
 The existing tab primitive supplies the `tablist`, `tab` and `tabpanel` semantics and its direction-aware keyboard behavior. Use the host `dir="rtl"` for Persian/Arabic workspaces. Light/dark theme colors and focus treatments are inherited from the shared TabList/Button design tokens; responsive overflow remains owned by Overflow. Native OS high-contrast and spoken screen-reader acceptance are separate from HtmlRenderer or browser-emulated forced-colors checks and must not be inferred from them.
 
+
+## Issue #492 verification record
+
+The issue-specific Production-published InteractiveServer acceptance route is `/compatibility/mdi-server`.
+
+- Chrome: **15/15** browser assertions.
+- Edge: **15/15** browser assertions.
+- Both runs exercise the published Release host in `ASPNETCORE_ENVIRONMENT=Production`, at desktop and 320px mobile viewport sizes. They cover stable/fixed IDs, multiple documents, dynamic parameters, command-manager replacement, Overflow/More menu behavior, Escape, close-focus restoration and runtime error reporting.
+- Each browser completed three warm-up and 30 measured open/close cycles. Tab count returned to baseline and DOM node count stayed within the recorded tolerance. This is a bounded lifecycle smoke test, not a comprehensive memory-leak or performance benchmark.
+- Full Release solution tests: **778/778**; full solution build: **0 warnings / 0 errors**; compiled public API checks: **26/26**. See the [retained issue #492 evidence](../quality/evidence/issue-492/README.md) and per-browser JSON reports/screenshots.
+- Hosted CI on the reviewed task head passed Release build/tests, compiled API, docs/Skill contracts and the relevant compatibility matrix.
+
+The owned Penpot page-100 anatomy/API, states/themes/responsive, and semantics/keyboard/lifecycle boards were inspected as an AI-performed engineering/design review. This is not independent human designer sign-off or pixel-diff certification.
+
+Native Windows Contrast Themes and spoken screen-reader output have **not** been verified in this environment. The source review checks semantic shared tokens, logical CSS, forced-colors system-value conventions and reduced-motion conventions; these checks do not substitute for native OS high-contrast or spoken assistive-technology acceptance.
 ## Scope and limitations
 
 - MDI is a live component-backed workspace, not a document database or routing system.

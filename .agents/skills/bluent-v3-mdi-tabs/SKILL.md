@@ -1,6 +1,6 @@
 # Bluent v3 MdiTab / MdiTabList — Issue #492 task Skill
 
-> Active, unreleased v3 task on `v3/issue-492-mdi-tabs` targeting `bluent-v3`. The legacy 2.x consumer reference remains authoritative for released packages.
+> Delegated AI engineering/design review and implementation verification are recorded for unreleased v3 task `v3/issue-492-mdi-tabs`; PR #659 targets `bluent-v3`. The legacy 2.x consumer reference remains authoritative for released packages.
 
 ## Sources of truth
 
@@ -58,7 +58,7 @@ python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py
 ~~~
 
-A Release build or HtmlRenderer test is not browser acceptance. A Chrome Production-published InteractiveServer CDP probe now passes 13/13 assertions for fixed/duplicate IDs, multiple documents, parameter propagation, manager replacement, 320px Overflow/More menu, Escape, close-focus restoration and runtime errors. Exact-head Chrome WebAssembly and Edge remain open. The earlier Chrome Development-profile probe covers RTL, theme, and keyboard navigation. Browser-emulated forced colors are not native OS high contrast; AX snapshots are not spoken Narrator/NVDA/VoiceOver acceptance. Native contrast and spoken AT remain open.
+A Release build or HtmlRenderer test is not browser acceptance. Production-published InteractiveServer CDP probes pass Chrome 15/15 and Edge 15/15 at product source commit `7f81e0d10611861dde1d29f0370ad9c2a58128b6`, including fixed/duplicate IDs, multiple documents, dynamic parameters, manager replacement, 320px Overflow/More menu, Escape, close-focus restoration and runtime-error checks. Each browser also completed a bounded 3-warm-up + 30-cycle real open/close soak; tab count returned to baseline and DOM count stayed within the documented tolerance. This is a lifecycle smoke test, not a comprehensive memory-leak/performance benchmark. The owned Penpot page-100 boards were inspected as an AI engineering/design review; this is not human designer sign-off or pixel-diff certification. Earlier Chrome Development-profile probes cover RTL, themes and wider keyboard navigation. Native OS high-contrast and spoken Narrator/NVDA/VoiceOver checks remain explicitly unverified; browser emulation/DOM inspection are not substitutes.
 
 ## Release isolation
 
