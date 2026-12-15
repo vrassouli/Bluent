@@ -1,6 +1,6 @@
 {
   "issue": 492,
-  "sourceCommit": "d7f99649e207f19e50822a0c9291df3d56a08fb6",
+  "sourceCommit": "f2a9813c82fd709a5701e13e83acbf2d9c628bf6",
   "browser": "Chrome headless via DevTools Protocol",
   "mode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
   "route": "/compatibility/mdi-server",
@@ -31,8 +31,8 @@
       "name": "Two same-type documents get distinct stable tab elements",
       "pass": true,
       "detail": [
-        "f37f32c29",
-        "fff2a411"
+        "f48aad5b4",
+        "f4db60c9b"
       ]
     },
     {
@@ -86,28 +86,28 @@
               "width": 151.84375,
               "display": "flex",
               "text": "Document 1",
-              "html": "<div class=\"tab-item-container\"><button type=\"button\" id=\"f37f32c29\" class=\"tab-item \" rol"
+              "html": "<div class=\"tab-item-container\"><button type=\"button\" id=\"f48aad5b4\" class=\"tab-item \" rol"
             },
             {
               "class": "tab-item-container overflowing",
               "width": 0,
               "display": "none",
               "text": "Document 1",
-              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"fff2a411\" class=\"tab"
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f4db60c9b\" class=\"ta"
             },
             {
               "class": "tab-item-container overflowing",
               "width": 0,
               "display": "none",
               "text": "Document 2",
-              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f6e695d77\" class=\"ta"
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f5272e21c\" class=\"ta"
             },
             {
               "class": "tab-item-container overflowing",
               "width": 0,
               "display": "none",
               "text": "Parameterized document · revision 1*",
-              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f172d402d\" class=\"ta"
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" id=\"f4210b002\" class=\"ta"
             }
           ]
         },
@@ -135,25 +135,25 @@
         ],
         "tabs": [
           {
-            "id": "f37f32c29",
+            "id": "f48aad5b4",
             "text": "Document 1",
             "rect": 125.84375,
             "display": "flex"
           },
           {
-            "id": "fff2a411",
+            "id": "f4db60c9b",
             "text": "Document 1",
             "rect": 0,
             "display": "flex"
           },
           {
-            "id": "f6e695d77",
+            "id": "f5272e21c",
             "text": "Document 2",
             "rect": 0,
             "display": "flex"
           },
           {
-            "id": "f172d402d",
+            "id": "f4210b002",
             "text": "Parameterized document · revision 1*",
             "rect": 0,
             "display": "flex"
@@ -179,20 +179,20 @@
         "expanded": "true",
         "menuText": "Document 1\nDocument 2\nParameterized document · revision 1*",
         "triggerDiagnostic": {
-          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f4d7ce07f\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f4d7ce07f_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f4389ded6\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f2b04bd7b\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f81d5515\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f81d5515_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f17dd27b6\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f49308746\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
           "rect": {
             "x": 253,
-            "y": 512.75,
+            "y": 548.75,
             "width": 32,
             "height": 32
           },
-          "centerHit": "<div class=\"sidebar d-flex flex-column expanded\" b-fm1rtw8mda=\"\"><nav class=\"demo-nav expanded\" aria-label=\"Demo navigation\" b-5tuj029xly=\"\"><div class=\"primary-links\" b-5tuj029xly=\"\"><div id=\"f331d21ba\" class=\"bui-tab-list vertical subtle small \"><div class=\"header\"><div id=\"f331d21ba_overflow\" class=\"bui-overflow vertical\"><div class=\"overflow-items\"><a href=\"http://127.0.0.1:60968/\" id=\"f3bfcdbe8\" class=\"tab-item vertical \"><i aria-hidden=\"true\" id=\"f9b7d05b\" class=\"bui-icon icon-ic_fluent_ho",
+          "centerHit": "<div class=\"sidebar d-flex flex-column expanded\" b-fm1rtw8mda=\"\"><nav class=\"demo-nav expanded\" aria-label=\"Demo navigation\" b-5tuj029xly=\"\"><div class=\"primary-links\" b-5tuj029xly=\"\"><div id=\"feab5314\" class=\"bui-tab-list vertical subtle small \"><div class=\"header\"><div id=\"feab5314_overflow\" class=\"bui-overflow vertical\"><div class=\"overflow-items\"><a href=\"http://127.0.0.1:51413/\" id=\"f5864799\" class=\"tab-item vertical \"><i aria-hidden=\"true\" id=\"f3b171799\" class=\"bui-icon icon-ic_fluent_home",
           "centerHitIsTrigger": false,
           "disabled": false,
           "expanded": "false",
           "haspopup": "menu",
-          "controls": "f4d7ce07f_surface",
-          "surface": "<div id=\"f4d7ce07f_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f4d7ce07f\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f943550e\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f6f8f3abb\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f2a8a6762\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f444c0087\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f20da0d\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f32dce20d\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f32b4b745\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f11a0524b\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f3b4a5fac\" class=\"bui-icon icon-ic_fluent_vehicle_car_profile_20_filled a",
+          "controls": "f81d5515_surface",
+          "surface": "<div id=\"f81d5515_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f81d5515\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f654d4c31\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div id=\"f285b7d4c\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f7e86dd45\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f23acbbbd\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f3250f404\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4e04a9bb\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f72872af4\" class=\"bui-icon icon-ic_fluent_tree_deciduous_20_regular icon\"></i><div class=\"title\">Document 1</div></div><!--!--><!--!--><!--!--><div id=\"f4f95f3ac\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><!--!--><i aria-hidden=\"true\" id=\"f4a99eb1d\" class=\"bui-icon icon-ic_fluent_vehicle_car_profile_20_filled ",
           "pointerEvents": "auto",
           "zIndex": "auto"
         }
@@ -212,8 +212,8 @@
           "focusedBefore": true
         },
         "focusState": {
-          "selectedId": "f172d402d",
-          "focusedId": "f172d402d",
+          "selectedId": "f4210b002",
+          "focusedId": "f4210b002",
           "selectedText": "Waiting...*",
           "activeRole": "tab",
           "restored": true
@@ -229,5 +229,5 @@
   "runtimeErrors": [],
   "passed": 14,
   "failed": 0,
-  "capturedAt": "2026-12-15T07:41:19.196Z"
+  "capturedAt": "2026-12-15T08:03:22.731Z"
 }
