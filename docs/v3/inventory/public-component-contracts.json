@@ -746,6 +746,7 @@
         "CollapsedClasses": "String | get=True set=True | ParameterAttribute",
         "CollapsedHeaderClasses": "String | get=True set=True | ParameterAttribute",
         "DeferredLoading": "Boolean | get=True set=True | ParameterAttribute",
+        "Disabled": "Boolean | get=True set=True | ParameterAttribute",
         "Expanded": "Boolean | get=True set=True | ParameterAttribute",
         "ExpandedChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CBoolean\u003E | get=True set=True | ParameterAttribute",
         "ExpandedClasses": "String | get=True set=True | ParameterAttribute",

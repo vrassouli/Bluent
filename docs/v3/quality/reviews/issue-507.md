@@ -21,7 +21,7 @@
 | Area | Result | Evidence / notes |
 |---|---|---|
 | Issue workflow and branch isolation | PASS | Project #5 Status transitioned Backlog → Ready → In progress; dedicated task branch from `origin/bluent-v3`; stable `Dev` untouched. |
-| Source/API review | PASS | Fresh Release CLR candidate vs canonical snapshot: exactly one added `AccordionPanel.Disabled : bool` `[Parameter]`, default false; no removed/other changed types or members; 8 shared bases and all 203 methods unchanged. See `ACCORDIONPANEL-API-MIGRATION-REVIEW.md`. |
+| Source/API review | PASS | Fresh Release CLR candidate vs base snapshot: exactly one added `AccordionPanel.Disabled : bool` `[Parameter]`, default false; no removed/other changed types or members; 8 shared bases and all 203 methods unchanged. The task branch's canonical snapshot is deliberately updated by the same generator with only this one property. See `ACCORDIONPANEL-API-MIGRATION-REVIEW.md`. |
 | Design artifact and parity | AI REVIEW PASS | Visually exported and compared all three owned Penpot page-102 boards with the implementation and browser states. Corrected distinct Hover/Pressed swatches and the clipped expanded-disabled anatomy sample. All board exports rechecked after fixes; no human designer sign-off is claimed. |
 | Focused renderer/API tests | PASS 17/17 | `AccordionRenderSemanticsTests`, Release, no restore; includes explicit bool/Parameter/default-false reflection guard. |
 | Sass | PASS | `build:scss` succeeded; upstream Sass/Bootstrap deprecation warnings remain. |
@@ -36,6 +36,7 @@
 
 - Initial finding: a Razor demo with both named `HeaderAction` and implicit child content produced `RZ9996`. Fixed by using explicit `ChildContent` fragments; all three demo build targets now pass.
 - Design finding: Hover and Pressed were initially represented identically to Rest, and the expanded-disabled anatomy specimen extended beyond its canvas. Updated both state surfaces to distinct Fluent neutral fills, enlarged the specimen canvas and shifted the note cards down; re-exported all three boards to confirm clean composition and the visible AI-review labels.
+- Initial hosted CLR export baseline CI failed because the canonical frozen snapshot did not yet include the issue-approved API addition. The fresh Release candidate was structurally diffed against the base; only `AccordionPanel.Disabled` was added. The canonical task-branch snapshot was then updated through the repository generator, with an exact one-entry diff. Re-run of the hosted guard is pending.
 - Browser-probe polling initially sampled an old InteractiveServer render while asynchronous event dispatch was still completing. The probe was corrected to wait for the actual `aria-expanded=false` transition; both Server browsers then passed all 29 assertions.
 - Initial native disabled state and focus handoff passed in all four browser/runtime combinations. No unresolved blocker is currently identified in the tested scope.
 

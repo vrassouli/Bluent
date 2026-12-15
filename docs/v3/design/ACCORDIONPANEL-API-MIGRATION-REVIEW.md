@@ -1,13 +1,14 @@
 # AccordionPanel #507 — compiled public API migration review
 
-> **AI-performed CLR metadata review · 2026-12-15 · unreleased · branch `v3/issue-507-accordion-panel`.** This compares a fresh Release assembly metadata candidate with the accepted `bluent-v3` public component contract snapshot. The canonical snapshot is deliberately unchanged; the generated candidate lived under the local temporary directory.
+> **AI-performed CLR metadata review · 2026-12-15 · unreleased · branch `v3/issue-507-accordion-panel`.** A fresh Release metadata candidate was compared to the `bluent-v3` base snapshot. After confirming the exact additive API delta, the branch's canonical snapshot was deliberately updated through the repository generator so CI can enforce the newly reviewed contract.
 
 ## Baseline and candidate
 
 - Canonical reference: `docs/v3/inventory/public-component-contracts.json` on `bluent-v3` base `384a6c9936c4cab7d8a212ad7682d033e054b014`.
-- Candidate command: `dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj --configuration Release --no-build -- <repo-root> --write-contracts --contracts-path <TEMP>\bluent-507-public-contracts-candidate.json`.
+- Candidate comparison was first generated under the local temporary directory using `--write-contracts --contracts-path <TEMP>\bluent-507-public-contracts-candidate.json`; no tracked file was changed during the initial comparison.
 - Metadata source: Release DLLs for all four component packages and `Bluent.Core`, produced from the task working tree.
-- Candidate location used: `C:\Users\MateMCP\AppData\Local\Temp\bluent-507-public-contracts-candidate.json` (ephemeral local build evidence; not committed).
+- After reviewing the candidate, the canonical branch snapshot was updated with `dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj --configuration Release -- . --write-contracts --contracts-path docs/v3/inventory/public-component-contracts.json`.
+- The resulting committed snapshot diff against the `bluent-v3` base is exactly one JSON property entry under `Bluent.UI::Bluent.UI.Components.AccordionPanel`; no counts, other components or shared-base declarations changed.
 - Generator resolution: 140 source candidates; 106 public-candidate CLR exports; 34 review-classified CLR exports; zero missing, ambiguous or hidden types.
 
 ## Exact comparison
@@ -33,7 +34,7 @@ The only property delta is:
 |---|---|---|
 | `Disabled` | `System.Boolean`, public get/set | `ParameterAttribute` |
 
-No existing property was removed or changed. No constructor, public method, CLR event, base type, abstract flag, other component contract or shared-base contract changed. `Accordion` remains exactly as it was on the baseline. The new test also pins `Disabled` to CLR `bool`, `[Parameter]`, and the runtime default `false`.
+No existing property was removed or changed. The branch-local canonical snapshot now contains this exact approved addition and otherwise remains semantically unchanged from the `bluent-v3` base. No constructor, public method, CLR event, base type, abstract flag, other component contract or shared-base contract changed. `Accordion` remains exactly as it was on the baseline. The new test also pins `Disabled` to CLR `bool`, `[Parameter]`, and the runtime default `false`.
 
 ## Compatibility decision
 
@@ -41,7 +42,7 @@ No existing property was removed or changed. No constructor, public method, CLR 
 - **Scoped semantics:** only the disclosure button is disabled. The parent `Accordion` contract, `HeaderAction`, event callback signatures and programmatic `Expand/Collapse/Toggle` methods remain unchanged.
 - No inherited base parameter was added or modified.
 - No framework dependency, JavaScript API, icon/font/image asset or package reference was introduced.
-- No release snapshot was rewritten to hide drift. The one property is explicitly documented by #507, and a dedicated issue-specific test asserts the approved shape.
+- The canonical compiled API snapshot is deliberately updated to record the reviewed additive property. Its one-line diff is generated from Release metadata and enforced by the existing `--check-contracts` CI guard; it was not rewritten to hide unrelated drift. The dedicated issue-specific test also pins the approved shape.
 
 ## Scope and limitations
 
