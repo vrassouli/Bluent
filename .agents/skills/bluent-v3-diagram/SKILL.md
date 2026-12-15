@@ -105,3 +105,13 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 
 
 - Post-rebase compatibility proof: all four Chrome/Edge × Server/WASM cells ran after base `631803aa` and passed 101/101 each. See the retained manifest at `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`.
+
+## Final exact-head status and design refresh (2026-12-15)
+
+This latest section supersedes earlier pre-refresh statements about stale Penpot annotations and unattributed local 404s.
+
+- Latest reviewed code/docs head before this evidence refresh: 6a592755b59cee6ac07bbd2587574ba0f87a8e86. Exact-head hosted checks all passed: Baseline Quality Gate, docs contract, skill routing, package boundary, component census, Menu Runtime, Chrome/Edge compatibility, Component Lab, Firefox and WebKit. Compatibility: 36 passed / 3 conditional skips / 0 failures; Component Lab 4/4; Firefox 1/1; WebKit 1/1. The skips are unrelated conditional AppBusyIndicator, DataPager and HierarchyTreeBrowser matrix cells.
+- Penpot page 97 was updated with new editable text layers for the Interaction footer and Responsive/accessibility implementation observations. Exports of both boards were re-rendered and visually inspected. Two orphaned page-root text scraps were removed. The Addendum evidence footer now points to 6a592755. The four original boards intentionally retain ENGINEERING PROPOSAL; the additive board remains AI REVIEW · NOT DESIGN APPROVAL.
+- The previously generic local 404s were reproduced on VHD-PC4: the Release Blazor dev server listens on 127.0.0.1:6235 at /, while the app requests PWA assets under /Bluent/. /Bluent/manifest.webmanifest, /Bluent/service-worker.js and /Bluent/service-worker-assets.js return 404; the matching root paths return 200. This is a local development-host path-base mismatch, not a Diagram component resource. Service-worker registration consequently reports a 404 TypeError in that root-host setup. Do not silently whitelist other application 404s.
+- Remaining verification limits: no physical touch digitizer is enumerated on VHD-PC4; Narrator is installed but no speech-viewer/audio-capture path is available; complete directional graph traversal and connector-specific keyboard editing are not implemented. Touch emulation and the documented bounded keyboard model are not substitutes for those claims.
+- Project #5 remains Review until the outstanding acceptance evidence/feature gates are resolved. No production/default-branch merge, NuGet publication or deployment is authorized by this task.
