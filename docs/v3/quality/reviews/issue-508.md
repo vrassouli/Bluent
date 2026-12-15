@@ -10,7 +10,7 @@
 - Reviewed base: 2d301902ce10d0020589700a09dfc692c8f0c009 (origin/bluent-v3).
 - Reviewed task tree: e03d77b2dffc521b069cc094c0e9129d2a7a4ce7.
 - The original implementation commit remains in the task history: 9b140e4f2c0748f3502fe6577ab33f295f5bb07b. Synchronization merge e03d77b2 has parents 198b66c243032c97e0f70d4f98bb8434db408c1a and current base 2d301902ce10d0020589700a09dfc692c8f0c009.
-- The synchronization merge incorporates the current bluent-v3 baseline and resolves the PR base conflict without adding any new DataGridColumn runtime scope. #507 remains Migration M80; DataGridColumn is M82.
+- The synchronization merge incorporates the current bluent-v3 baseline and resolves the PR base conflict without adding any new DataGridColumn runtime scope. #507 remains Migration M80; DataGridColumn is M83.
 - No stable Dev, main, release branch, v2.x package or deployment was changed.
 
 ## Review checklist and results
@@ -25,7 +25,7 @@
 | RTL, responsive, themes, forced colors | PASS in browser-tested scope | Real Chrome/Edge × WebAssembly/production InteractiveServer, including RTL and 320px viewport, Dark theme, and browser-emulated forced-colors. Native Windows Contrast Themes were not tested. |
 | Demo and consumer ownership | PASS | Isolated sortable Birth date showcase uses provider-owned sorting and does not leak state into other grid examples. |
 | Design artifact | AI REVIEW PASS with export limitation | Owned Penpot file/page 103 and all four editable boards inspected. Anatomy board was visually exported. The three larger boards did not raster-export in this session; their editable hierarchy/text was inspected. Corrected the misleading Freezed/obsolete wording and width-normalization copy, and clarified Frozen vs Freezed in the ownership map. No pixel-diff or human designer signature is claimed. |
-| Documentation, inventory and Skill | PASS | Canonical DataGridColumn docs, API/source inventory, migration M82, task Skill, README and retained evidence updated. |
+| Documentation, inventory and Skill | PASS | Canonical DataGridColumn docs, API/source inventory, migration M83, task Skill, README and retained evidence updated. |
 | Focused and full tests | PASS | DataGrid renderer filter 7/7; compiled contract regressions 29/29; #418 additive API ledger 8/8; full solution tests 803/803 (0 failed, 0 skipped) on the synchronized tree. |
 | Build and static contracts | PASS | Full Release solution build with warnaserror: 0 warnings / 0 errors. Sass, docs contract (0 findings), Skill contract (7 files, 0 errors), Markdown links (480 files) and public inventory audit (140 candidates / 66 families) pass. |
 | Production browser matrix | PASS 80/80 | Chrome + Edge × WebAssembly + production InteractiveServer; 20/20 assertions per combination, zero console errors and zero page exceptions. Four JSON reports and sixteen PNG screenshots under docs/v3/quality/evidence/issue-508/browser-final/. |

@@ -1,6 +1,6 @@
 # Bluent v3 Chart Dataset — Issue #509 task Skill
 
-> Task branch: `v3/issue-509-chart-dataset`; PR target: `bluent-v3` only. The task is in progress and unreleased. Existing 2.x Chart documentation and packages remain authoritative for released consumers.
+> **Completed and integrated:** implementation, delegated AI review and acceptance are complete. PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as commit `2d301902ce10d0020589700a09dfc692c8f0c009`; Issue [#509](https://github.com/vrassouli/Bluent/issues/509) is closed and Project #5 Status is `Done`. The task branch has been deleted. This is v3 integration work, not a stable 2.x or NuGet release. Existing 2.x Chart documentation and packages remain authoritative for released consumers.
 
 ## Sources of truth
 
@@ -70,6 +70,16 @@ python scripts/quality/check_markdown_links.py
 
 Run a live browser probe against a fresh Debug Demo host after building the exact task head. Cover the Dataset key-alignment visual, missing/null cells, update behavior, canvas parent sizing, LTR/RTL, Light/Dark, 320px, zoom, keyboard, accessibility live region, forced-colors and reduced-motion behavior (the last cases are inherited from Chart). Keep WebAssembly separate from production-published InteractiveServer. Do not claim native Windows Contrast Themes, native screen-reader speech, physical-device behavior, or pixel-diff design acceptance unless directly performed.
 
-## Release boundary and workflow
+## Completion record — 2026-12-15
 
-All #509 code/docs/demo/tests/Skill/evidence remain on `v3/issue-509-chart-dataset` and its PR to `bluent-v3`. Do not merge to Dev/main/stable, publish NuGet, tag or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done using its real Status field. Review requires reviewable PR, exact-head CI and retained evidence; Done requires accepted merge into `bluent-v3`. Do not use this task Skill for a 2.x consumer checkout.
+- PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as `2d301902ce10d0020589700a09dfc692c8f0c009`.
+- Final task head: `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`.
+- Issue [#509](https://github.com/vrassouli/Bluent/issues/509) is closed as completed; Bluent Project #5 Status is **Done**.
+- The task branch was deleted locally and remotely. Dev01 is clean on `bluent-v3`.
+- Exact-head hosted PR CI: **47 successful, 3 skipped, 0 failed**. The merge-commit push workflow `Trigger Bluent v3 demo deployment` completed successfully.
+- Local verification and retained evidence are recorded under `docs/v3/quality/evidence/issue-509/README.md` and `AI-REVIEW-2026-12-15.md`.
+- Known evidence limits remain explicit: production-published InteractiveServer matrix, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design sign-off and pixel-diff certification were not performed and are not claimed.
+
+## Release boundary
+
+The task is complete on the unreleased `bluent-v3` integration line only. This task did not authorize merging into `Dev`, `main` or stable/release branches, publishing stable NuGet packages, tagging a stable release or deploying a production release. Existing 2.x consumer documentation and packages remain authoritative for released consumers. Do not use this task Skill as a 2.x consumer guide.
