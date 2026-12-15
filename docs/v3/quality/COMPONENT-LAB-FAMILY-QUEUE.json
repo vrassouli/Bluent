@@ -1621,7 +1621,7 @@
         "src/Bluent.UI.Utilities/ToolbarButtons/UndoToolbarButton.razor"
       ],
       "existingDocumentationFiles": [
-        "docs/components/toolbar-buttons.md"
+        "docs/v3/components/toolbar-buttons.md"
       ],
       "existingConsumerExampleFiles": [
         "docs/components/toolbar-buttons.md"

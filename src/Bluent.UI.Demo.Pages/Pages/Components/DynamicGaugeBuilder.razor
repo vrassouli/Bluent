@@ -1,0 +1,186 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+
+<section class="p-7 rounded-5 shadow-3">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-5">
+        <div class="flex-grow-1">
+            <h3>Dynamic Gauge builder</h3>
+            <p class="text-secondary">
+                Explore the complete Gauge parameter surface. Values outside Min/Max are clamped in the visual and accessible meter. Configuration changes rebuild the SVG instance in place;
+                the host meter and its accessible name remain stable.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 align-items-start">
+                <NumericField TValue="double" id="gauge-value" Label="Value" @bind-Value="_value" Min="-100000" Max="100000" Step="1" />
+                <NumericField TValue="double" id="gauge-min" Label="Minimum" @bind-Value="_min" Min="-100000" Max="@(_max - 0.01)" Step="1" />
+                <NumericField TValue="double" id="gauge-max" Label="Maximum" @bind-Value="_max" Min="@(_min + 0.01)" Max="100000" Step="1" />
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 align-items-start mt-3">
+                <NumericField TValue="int" id="gauge-start-angle" Label="Start angle" @bind-Value="_startAngle" Min="@(_endAngle + 1)" Max="360" Step="5" />
+                <NumericField TValue="int" id="gauge-end-angle" Label="End angle" @bind-Value="_endAngle" Min="0" Max="@(_startAngle - 1)" Step="5" />
+                <NumericField TValue="int" id="gauge-radius" Label="Radius" @bind-Value="_radius" Min="1" Max="48" Step="1" />
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <Button Text="@(_hideValue ? "Show value text" : "Hide value text")" OnClick="ToggleValueText" />
+                <Checkbox TValue="bool" id="gauge-disable-animation" @bind-Value="_disableAnimation" Label="Disable animation" />
+            </div>
+
+            <div class="mt-4">
+                <label class="form-label mb-2">Value formatting</label>
+                <div class="d-flex flex-wrap gap-2">
+                    <Button Text="Percent" Variant="@FormatVariant("percent")" OnClick="@(() => SetFormatMode("percent"))" />
+                    <Button Text="Range" Variant="@FormatVariant("range")" OnClick="@(() => SetFormatMode("range"))" />
+                    <Button Text="Currency" Variant="@FormatVariant("currency")" OnClick="@(() => SetFormatMode("currency"))" />
+                </div>
+                <p class="text-secondary small mt-2">Current formatter: @_formatMode</p>
+            </div>
+
+            <div class="mt-4">
+                <p class="form-label mb-2">Threshold color mapping</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <Button Text="Fluent defaults" OnClick="UseFluentColors" />
+                    <Button Text="Availability" OnClick="UseAvailabilityColors" />
+                    <Button Text="Reversed severity" OnClick="UseSeverityColors" />
+                </div>
+                <p class="text-secondary small mt-2">@ColorDescription</p>
+            </div>
+
+            <details class="mt-4">
+                <summary>Advanced SVG styling parameters</summary>
+                <div class="d-flex flex-column gap-3 mt-3">
+                    <TextField id="gauge-svg-class" Label="GaugeClass" @bind-Value="_gaugeClass" />
+                    <TextField id="gauge-dial-class" Label="DialClass" @bind-Value="_dialClass" />
+                    <TextField id="gauge-value-dial-class" Label="ValueDialClass" @bind-Value="_valueDialClass" />
+                    <TextField id="gauge-value-class" Label="ValueClass" @bind-Value="_valueClass" />
+                    <TextField id="gauge-view-box" Label="ViewBox" @bind-Value="_viewBox" />
+                </div>
+            </details>
+        </div>
+
+        <div class="d-flex flex-column align-items-center gap-3" style="min-width: min(100%, 260px)">
+            <div class="p-4 rounded-4 border w-100">
+                <h4 class="mb-1">Service availability</h4>
+                <p class="text-secondary small">Live SVG meter preview</p>
+                <Gauge Min="_min"
+                       Max="_max"
+                       Value="_value"
+                       StartAngle="_startAngle"
+                       EndAngle="_endAngle"
+                       Radius="_radius"
+                       HideValue="_hideValue"
+                       DisableAnimation="_disableAnimation"
+                       GaugeClass="@Optional(_gaugeClass)"
+                       DialClass="@Optional(_dialClass)"
+                       ValueDialClass="@Optional(_valueDialClass)"
+                       ValueClass="@Optional(_valueClass)"
+                       ViewBox="@Optional(_viewBox)"
+                       Colors="_colors"
+                       FormatValue="@CreateFormatter()"
+                       aria-label="Service availability"
+                       Style="width: 100%; max-width: 240px;" />
+                <p class="text-center mt-3 mb-0" aria-live="polite" aria-atomic="true">@GaugeSummary</p>
+            </div>
+
+            <div data-bui-theme="dark" dir="rtl" class="p-4 rounded-4 w-100">
+                <h4 class="mb-2">Dark · RTL</h4>
+                <Gauge Min="0" Max="100" Value="72" StartAngle="135" EndAngle="45" Radius="40"
+                       aria-label="System capacity, 72 percent"
+                       FormatValue="FormatStaticValue"
+                       Style="width: 100%; max-width: 200px;" />
+            </div>
+        </div>
+    </div>
+
+    <p class="text-secondary small mt-4 mb-0">
+        Gauge is a read-only measurement, not an input. The surrounding text mirrors the current value;
+        important measurements should never be communicated by color or SVG alone.
+    </p>
+</section>
+
+@code {
+    private double _value = 64;
+    private double _min;
+    private double _max = 100;
+    private int _startAngle = 180;
+    private int _endAngle;
+    private int _radius = 40;
+    private bool _hideValue;
+    private bool _disableAnimation;
+    private string _formatMode = "percent";
+    private string _gaugeClass = string.Empty;
+    private string _dialClass = string.Empty;
+    private string _valueDialClass = string.Empty;
+    private string _valueClass = string.Empty;
+    private string _viewBox = string.Empty;
+    private Dictionary<double, string>? _colors;
+    private string? _cachedFormatMode;
+    private double _cachedFormatMax;
+    private Func<double, Task<string>>? _cachedFormatter;
+
+    private string ColorDescription => _colors is null
+        ? "Uses Fluent semantic palette tokens that resolve with the active theme."
+        : "Uses the explicit threshold-to-color mapping shown by the selected preset.";
+
+    private string GaugeSummary =>
+        $"Current value: {_value.ToString("N1", CultureInfo.CurrentCulture)}; range {_min.ToString("N1", CultureInfo.CurrentCulture)} to {_max.ToString("N1", CultureInfo.CurrentCulture)}.";
+
+    // Reuse the same delegate until its actual inputs change. This lets Gauge
+    // distinguish a formatter change from unrelated demo rerenders.
+    private Func<double, Task<string>> CreateFormatter()
+    {
+        if (_cachedFormatter is not null &&
+            string.Equals(_cachedFormatMode, _formatMode, StringComparison.Ordinal) &&
+            _cachedFormatMax.Equals(_max))
+        {
+            return _cachedFormatter;
+        }
+
+        var mode = _formatMode;
+        var max = _max;
+        _cachedFormatMode = mode;
+        _cachedFormatMax = max;
+        _cachedFormatter = value =>
+        {
+            var formatted = mode switch
+            {
+                "range" => $"{value.ToString("N1", CultureInfo.CurrentCulture)} / {max.ToString("N1", CultureInfo.CurrentCulture)}",
+                "currency" => value.ToString("C0", CultureInfo.CurrentCulture),
+                _ => value.ToString("N0", CultureInfo.CurrentCulture) + " %"
+            };
+            return Task.FromResult(formatted);
+        };
+
+        return _cachedFormatter;
+    }
+
+    private static Task<string> FormatStaticValue(double value) =>
+        Task.FromResult(value.ToString("N0", CultureInfo.CurrentCulture) + " %");
+
+    private void SetFormatMode(string mode) => _formatMode = mode;
+    private void ToggleValueText() => _hideValue = !_hideValue;
+
+    private string FormatVariant(string mode) =>
+        string.Equals(_formatMode, mode, StringComparison.Ordinal) ? "Primary" : "Secondary";
+
+    private void UseFluentColors() => _colors = null;
+
+    private void UseAvailabilityColors() => _colors = new Dictionary<double, string>
+    {
+        [40] = "#C50F1F",
+        [75] = "#D83B01",
+        [100] = "#107C10"
+    };
+
+    private void UseSeverityColors() => _colors = new Dictionary<double, string>
+    {
+        [40] = "#107C10",
+        [75] = "#EAA300",
+        [100] = "#C50F1F"
+    };
+
+    private static string? Optional(string value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value;
+}

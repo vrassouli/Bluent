@@ -1,0 +1,41 @@
+@page "/compatibility/gauge-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+
+<Containers />
+<section class="p-6">
+    <h1>Gauge InteractiveServer compatibility probe</h1>
+    <Gauge id="gauge-server-meter"
+           Min="0"
+           Max="100"
+           Value="@_value"
+           FormatValue="FormatValue"
+           aria-label="Server CPU utilization"
+           Style="width: 240px; max-width: 100%;" />
+    <Button Text="Increment server value" OnClick="IncrementValue" />
+    <p id="gauge-server-value" aria-live="polite">@_value.ToString("N0", CultureInfo.InvariantCulture)</p>
+    <div id="gauge-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" hidden></div>
+</section>
+
+@code {
+    private double _value = 42;
+    private bool _interactiveReady;
+
+    private void IncrementValue() => _value = Math.Min(100, _value + 10);
+
+    private static Task<string> FormatValue(double value) =>
+        Task.FromResult(value.ToString("N0", CultureInfo.InvariantCulture) + " percent");
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

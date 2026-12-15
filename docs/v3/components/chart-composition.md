@@ -81,7 +81,7 @@ The local Edge probe verifies the initial Builder preview/table, title and data-
 
 ## Gauge boundary
 
-Gauge is a separate SVG visualization, not a Chart.js chart and not a child of Chart. Its existing direct parameters are FormatValue; StartAngle; EndAngle; Radius; Min; Max; HideValue; GaugeClass; DialClass; ValueDialClass; ValueClass; ViewBox; Colors; Value; and DisableAnimation. The current Blazor component initializes its appearance/configuration on first interactive render and subsequently updates Value. Changes to Min, Max, angles, radius, CSS classes, viewBox or colour thresholds after initialization are not a live reconfiguration contract today. This is a separately scoped API/runtime limitation and is not silently changed by #486.
+Gauge is a separate SVG meter, not a Chart.js chart and not a child of Chart. Its existing direct parameters remain FormatValue; StartAngle; EndAngle; Radius; Min; Max; HideValue; GaugeClass; DialClass; ValueDialClass; ValueClass; ViewBox; Colors; Value; and DisableAnimation. Issue #487 adds live reconfiguration for range, angles, radius, display, classes, ViewBox and threshold colors while retaining the host element and preserving the existing public API. Value-only changes reuse the existing SVG instance. See the [canonical v3 Gauge reference](gauge.md), [design/API contract](../design/GAUGE-DESIGN-AND-API-CONTRACT.md) and [Issue #487 evidence](../quality/evidence/issue-487/README.md).
 
 ## Verification
 

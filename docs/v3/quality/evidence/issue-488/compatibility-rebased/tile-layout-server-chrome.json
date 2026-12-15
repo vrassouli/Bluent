@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "route": "http://127.0.0.1:60153/compatibility/tile-layouts-server",
+  "mode": "Server",
+  "browser": "Chrome",
+  "initial": {
+    "count": 18,
+    "min": "300px",
+    "gap": "1rem",
+    "direction": "ltr",
+    "frameDirection": "ltr",
+    "rootClass": "bui-tile-layout tile-layout-demo-grid",
+    "rootRole": null,
+    "tabIndex": null
+  },
+  "configured": {
+    "width": "360px",
+    "gap": "24px",
+    "columns": "451px 451px",
+    "children": 48
+  },
+  "rtl": {
+    "dir": "rtl",
+    "computed": "rtl",
+    "first": [
+      "Workspace 1",
+      "Workspace 2"
+    ],
+    "count": 48
+  },
+  "selection": "Selected workspace 12.",
+  "desktop": {
+    "viewport": 1280,
+    "documentScroll": 1265,
+    "frame": {
+      "width": 960,
+      "scroll": 958,
+      "client": 958
+    },
+    "root": {
+      "width": 926,
+      "scroll": 926,
+      "client": 926,
+      "count": 48,
+      "columns": "451px 451px",
+      "gap": "24px"
+    }
+  },
+  "mobile": {
+    "viewport": 320,
+    "documentScroll": 305,
+    "frame": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "root": {
+      "width": 209.40625,
+      "client": 209,
+      "scroll": 209,
+      "columns": "209.406px"
+    },
+    "narrowParent": {
+      "width": 243.40625,
+      "client": 241,
+      "scroll": 241,
+      "columns": "none"
+    },
+    "narrow": {
+      "width": 217.40625,
+      "client": 217,
+      "scroll": 217,
+      "columns": "217.406px"
+    },
+    "count": 48,
+    "direction": "rtl",
+    "tableResponsive": {
+      "x": 30.8,
+      "right": 274.2,
+      "width": 243.4,
+      "client": 243,
+      "scroll": 326,
+      "overflowX": "auto"
+    },
+    "selection": "Selected workspace 12."
+  },
+  "accessibility": {
+    "namedActionCount": 1,
+    "hasGridRole": false
+  },
+  "screenshots": [
+    {
+      "filename": "tile-layout-server-chrome-desktop.png",
+      "width": 1280,
+      "height": 820,
+      "bytes": 36046,
+      "sha256": "366663ceae6111ca44a3188c54d3b99adb8687d5b0f17ce08b0986e4f3b97ccd",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 59,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "tile-layout-server-chrome-mobile.png",
+      "width": 320,
+      "height": 820,
+      "bytes": 22518,
+      "sha256": "f70605fc6c2a879029421922e60980e811534571416ff2cd4e03a4ed5ec1be50",
+      "sampledPixels": 1920,
+      "uniqueSampleColors": 26,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    }
+  ],
+  "commit": "13652b0da274b4c388fd362f2a509224c9ab6176"
+}

@@ -192,8 +192,22 @@ try {
   return await cdp.js("document.querySelector('[data-testid=event-count]')?.textContent.includes('1')");
  },"real Blazor button callback",30000);
  assert("click changed real component state",clicked);
- const value=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(x,'v3-qa');x.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText',data:'v3-qa'}));return x.value;})()");
- const bound=await until(()=>cdp.js("document.querySelector('[data-testid=bound-value]')?.textContent.includes('v3-qa')"),"live bound field",17000);
+ const inputSetup=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();x.setSelectionRange(0,x.value.length);window.__v3InputEvents=[];x.addEventListener('input',e=>window.__v3InputEvents.push({trusted:e.isTrusted,inputType:e.inputType,bubbles:e.bubbles,composed:e.composed,cancelable:e.cancelable,data:e.data,value:x.value}),{capture:true});return {focused:document.activeElement===x,initial:x.value}})()");
+ const nativeTextKeys=[
+  {key:"v",code:"KeyV",vk:86,text:"v"},
+  {key:"3",code:"Digit3",vk:51,text:"3"},
+  {key:"-",code:"Minus",vk:189,text:"-"},
+  {key:"q",code:"KeyQ",vk:81,text:"q"},
+  {key:"a",code:"KeyA",vk:65,text:"a"},
+ ];
+ for(const key of nativeTextKeys){
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:key.key,code:key.code,text:key.text,unmodifiedText:key.text,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:key.key,code:key.code,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
+ }
+ const value=await cdp.js("document.querySelector('#compatibility-input')?.value");
+ const bound=await until(()=>cdp.js("document.querySelector('[data-testid=bound-value]')?.textContent.includes('v3-qa')"),"live bound field",30000).catch(()=>false);
+ const inputEvidence=await cdp.js("(()=>({events:window.__v3InputEvents||[],bound:document.querySelector('[data-testid=bound-value]')?.textContent,focused:document.activeElement?.id}))()");
+ assert("two-way TextField binding receives trusted native text input",inputSetup.focused&&value==="v3-qa"&&bound&&inputEvidence.events.some(e=>e.trusted&&e.inputType==="insertText"),{inputSetup,value,bound,inputEvidence});
  assert("two-way TextField binding",initial.hasLabel&&value==="v3-qa"&&bound);
  const focus=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();return document.activeElement===x&&x.getBoundingClientRect().width>0;})()");
  assert("native input focus",focus);
@@ -206,10 +220,12 @@ try {
  // Use genuine CDP keyboard events: keyDown must include text for Chromium's
  // native button Enter activation; JS .click() would conceal broken behavior.
  const enterBefore=await cdp.js("Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1)");
+ const enterSetup=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');window.__v3EnterEvents={keydown:[],keyup:[],clicks:[]};for(const type of ['keydown','keyup'])b.addEventListener(type,e=>window.__v3EnterEvents[type].push({key:e.key,trusted:e.isTrusted,defaultPrevented:e.defaultPrevented}),{capture:true});b.addEventListener('click',e=>window.__v3EnterEvents.clicks.push({trusted:e.isTrusted,detail:e.detail,defaultPrevented:e.defaultPrevented}),{capture:true});return {id:b.id,focused:document.activeElement===b,disabled:b.disabled,connected:b.isConnected}})()");
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",text:"\r",unmodifiedText:"\r",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
- const enterAfter=await until(async()=>{const n=await cdp.js("Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1)");return n===enterBefore+1?n:null;},"real native Enter invokes one Blazor callback",9000);
- assert("Enter invokes actual Bluent Button callback exactly once",enterAfter===enterBefore+1,{enterBefore,enterAfter});
+ const observed=await until(async()=>{const n=await cdp.js("Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1)");return n!==enterBefore?n:null;},"real native Enter callback response",15000).catch(()=>null);
+ const enterEvidence=await cdp.js("(()=>({count:Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1),activeId:document.activeElement?.id,buttonConnected:[...document.querySelectorAll('button')].some(x=>x.textContent?.trim()==='Increment'),events:window.__v3EnterEvents}))()");
+ assert("Enter invokes actual Bluent Button callback exactly once",enterSetup.focused&&observed===enterBefore+1&&enterEvidence.count===enterBefore+1&&enterEvidence.events?.clicks?.length===1&&enterEvidence.events.clicks[0].trusted,{enterBefore,observed,enterSetup,enterEvidence});
  // Pointer modality must first leave the keyboard-focused Button. A
  // mouse click on the *same already-keyboard-focused Button* may legitimately
  // retain focus-visible per browser heuristics; that is not a defect.

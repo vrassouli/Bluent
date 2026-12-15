@@ -120,7 +120,24 @@ V3_ROUTE_OVERRIDES = {
         "skillRoute": ".agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md",
         "designRoute": "docs/v3/design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md",
     },
-}
+    ("Bluent.UI.Utilities", "SaveToolbarButton"): {
+        "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+        "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+        "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md",
+    },
+    ("Bluent.UI.Utilities", "UndoToolbarButton"): {
+        "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+        "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+        "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md",
+    },
+    ("Bluent.UI.Utilities", "RedoToolbarButton"): {
+        "documentationRoute": "docs/v3/components/toolbar-buttons.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+        "skillRoute": ".agents/skills/bluent-v3-toolbarbuttons/SKILL.md",
+        "designRoute": "docs/v3/design/TOOLBAR-BUTTONS-DESIGN-AND-API-CONTRACT.md",
+    },}
 
 FAMILY_PRIMARY_COMPONENTS = {
     'Dialog': 'Dialog',

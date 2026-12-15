@@ -1,42 +1,45 @@
 @using Blazored.LocalStorage
 @using Bluent.UI.Interops.Abstractions
 @inject NavigationManager Navigation
-<Button Icon="@(SideMenuExpanded ? FluentIcons.PanelRightExpand : FluentIcons.PanelLeftExpand)"
-        OnClick="ToggleExpand"
-        aria-label="Toggle demo navigation"
-        Size="ButtonSize.Large" 
-        Appearance="ButtonAppearance.Subtle"  />
-<Button Appearance="ButtonAppearance.Transparent" Href="@Navigation.BaseUri" Text="Bluent" />
-<div class="flex-fill"></div>
-<Popover>
-    <Trigger>
-        <Button Icon="@FluentIcons.Color" Appearance="ButtonAppearance.Subtle" Size="ButtonSize.Large" Class="fs-6 rounded-0" aria-label="Choose theme color" />
-    </Trigger>
-    <Surface>
-        <div class="d-flex flex-column gap-3 overflow-auto" style="max-height: 400px;">
-            @foreach (var color in _colors)
-            {
-                <Card Orientation="CardOrientation.Horizontal" Class="flex-shrink-0">
-                    <CardPreview>
-                        <div style="background-color: @color.ColorHex" class="w-100 h-100">
-                        </div>
-                    </CardPreview>
-                    <CardHeader>
-                        <Header>
-                            @color.Name
-                        </Header>
-                        <Description>
-                            <Link Text="Apply" OnClick="()=>SetTheme(color.Name)" />
-                        </Description>
-                    </CardHeader>
-                </Card>
-            }
-        </div>
-    </Surface>
-</Popover>
-<Switch @bind-Value="IsDarkTheme" Label="Dark theme" />
-<Switch @bind-Value="IsRtl" Label="Right-to-left layout" />
-
+<div class="demo-header">
+    <div class="demo-header__identity">
+        <Button Icon="@(SideMenuExpanded ? FluentIcons.PanelRightExpand : FluentIcons.PanelLeftExpand)"
+                OnClick="ToggleExpand"
+                aria-label="Toggle demo navigation"
+                Size="ButtonSize.Large"
+                Appearance="ButtonAppearance.Subtle" />
+        <Button Appearance="ButtonAppearance.Transparent" Href="@Navigation.BaseUri" Text="Bluent" />
+    </div>
+    <div class="demo-header__controls">
+        <Popover>
+            <Trigger>
+                <Button Icon="@FluentIcons.Color" Appearance="ButtonAppearance.Subtle" Size="ButtonSize.Large" Class="fs-6 rounded-0" aria-label="Choose theme color" />
+            </Trigger>
+            <Surface>
+                <div class="d-flex flex-column gap-3 overflow-auto" style="max-height: 400px;">
+                    @foreach (var color in _colors)
+                    {
+                        <Card Orientation="CardOrientation.Horizontal" Class="flex-shrink-0">
+                            <CardPreview>
+                                <div style="background-color: @color.ColorHex" class="w-100 h-100"></div>
+                            </CardPreview>
+                            <CardHeader>
+                                <Header>
+                                    @color.Name
+                                </Header>
+                                <Description>
+                                    <Link Text="Apply" OnClick="() => SetTheme(color.Name)" />
+                                </Description>
+                            </CardHeader>
+                        </Card>
+                    }
+                </div>
+            </Surface>
+        </Popover>
+        <Switch @bind-Value="IsDarkTheme" Label="Dark theme" />
+        <Switch @bind-Value="IsRtl" Label="Right-to-left layout" />
+    </div>
+</div>
 @code {
     private const string RtlDirection = "rtl";
     private const string LtrDirection = "ltr";

@@ -8,7 +8,7 @@
 - Canonical v3 reference: `docs/v3/components/mdi-tabs.md`
 - Design/API contract: `docs/v3/design/MDITAB-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/MDITAB-API-ASSET-INVENTORY.md`
-- Migration M76: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Migration M79: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Evidence: `docs/v3/quality/evidence/issue-492/README.md`
 - Owned Penpot: Bluent v3 Design System, page 100 `cc9c0965-9d7a-8047-8009-18b34d4237d0`; boards `cc9c0965-9d7a-8047-8009-18b3f7b6db51`, `cc9c0965-9d7a-8047-8009-18b3fb69ec7e`, `cc9c0965-9d7a-8047-8009-18b401c0f33e`.
 - MDI source: `src/Bluent.UI.Utilities/MdiTab/`, `src/Bluent.UI.Utilities/Abstractions/`, `src/Bluent.UI.Utilities/Services/`.

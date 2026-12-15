@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "renderMode": "Server",
+  "scope": "actual Chromium per-site zoom loaded before browser launch; fail on SETTLED document overflow; initial Chart.js width is separately recorded",
+  "source": "Chromium persisted per_host_zoom_levels",
+  "browser": "Edge",
+  "results": [
+    {
+      "factor": 2,
+      "mode": "native-Chromium-profile-site-zoom",
+      "browser": "Edge",
+      "url": "http://127.0.0.1:56290/compatibility/server",
+      "profile": "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-425-native-zoom-wWqSug\\zoom-2",
+      "checks": [
+        {
+          "name": "native browser persisted site zoom applied to device pixel ratio",
+          "pass": true,
+          "detail": {
+            "actual": 2,
+            "factor": 2,
+            "nativeZoomLevel": 3.8017840169239308
+          }
+        },
+        {
+          "name": "required real Bluent controls remain horizontally in zoom viewport",
+          "pass": true,
+          "detail": [
+            {
+              "selector": "h1",
+              "exists": true,
+              "left": 33.1171875,
+              "right": 587.3828125,
+              "width": 554.265625
+            },
+            {
+              "selector": "#compatibility-input",
+              "exists": true,
+              "left": 114.5703125,
+              "right": 298.0703125,
+              "width": 183.5
+            },
+            {
+              "selector": "[data-testid=event-count]",
+              "exists": true,
+              "left": 33.1171875,
+              "right": 587.3828125,
+              "width": 554.265625
+            },
+            {
+              "selector": "[data-testid=popover-trigger]",
+              "exists": true,
+              "left": 33.1171875,
+              "right": 224.9921875,
+              "width": 191.875
+            }
+          ]
+        },
+        {
+          "name": "entire app document has no horizontal overflow at native site zoom",
+          "pass": true,
+          "detail": {
+            "overflow": 0,
+            "offenders": [],
+            "knownIssue": "#486"
+          }
+        },
+        {
+          "name": "real native field label is pointer-hittable at site zoom",
+          "pass": true,
+          "detail": {
+            "x": 71.42578125,
+            "y": 170.140625,
+            "hit": true,
+            "visible": true
+          }
+        },
+        {
+          "name": "real zoom label mouse click focuses the exact native TextField",
+          "pass": true
+        },
+        {
+          "name": "Tab from zoomed form focuses actual Bluent Button with focus-visible",
+          "pass": true,
+          "detail": {
+            "actualButton": true,
+            "focusVisible": true,
+            "rect": {
+              "left": 33.1171875,
+              "right": 129.1171875,
+              "top": 154.390625,
+              "bottom": 186.390625
+            },
+            "viewport": {
+              "width": 628,
+              "height": 340
+            }
+          }
+        },
+        {
+          "name": "keyboard-focused Button is scrolled fully into native zoom viewport",
+          "pass": true,
+          "detail": {
+            "actualButton": true,
+            "focusVisible": true,
+            "rect": {
+              "left": 33.1171875,
+              "right": 129.1171875,
+              "top": 154.390625,
+              "bottom": 186.390625
+            },
+            "viewport": {
+              "width": 628,
+              "height": 340
+            }
+          }
+        },
+        {
+          "name": "real Enter at native site zoom invokes exactly one Blazor callback",
+          "pass": true,
+          "detail": {
+            "prior": 0,
+            "actual": 1,
+            "settled": 1
+          }
+        },
+        {
+          "name": "site zoom shrinks CSS viewport without CSS font resizing",
+          "pass": true,
+          "detail": {
+            "actual": 628,
+            "expectedCssViewport": 628,
+            "rootFont": "16px",
+            "pngWidth": 1256
+          }
+        },
+        {
+          "name": "actual native zoom viewport screenshot is a nonempty PNG",
+          "pass": true,
+          "detail": {
+            "filename": "native-zoom-200-Edge-Server.png",
+            "png": true,
+            "width": 1256,
+            "height": 681,
+            "bytes": 45938
+          }
+        }
+      ],
+      "errors": [],
+      "initialMetrics": {
+        "devicePixelRatio": 2,
+        "viewportWidth": 628,
+        "documentScrollWidth": 620,
+        "rootFont": "16px",
+        "blazorReady": true,
+        "blazorInteractive": true,
+        "items": [
+          {
+            "selector": "h1",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 587.3828125,
+            "width": 554.265625
+          },
+          {
+            "selector": "#compatibility-input",
+            "exists": true,
+            "left": 114.5703125,
+            "right": 298.0703125,
+            "width": 183.5
+          },
+          {
+            "selector": "[data-testid=event-count]",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 587.3828125,
+            "width": 554.265625
+          },
+          {
+            "selector": "[data-testid=popover-trigger]",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 224.9921875,
+            "width": 191.875
+          }
+        ],
+        "offenders": []
+      },
+      "metrics": {
+        "devicePixelRatio": 2,
+        "viewportWidth": 628,
+        "documentScrollWidth": 620,
+        "rootFont": "16px",
+        "blazorReady": true,
+        "blazorInteractive": true,
+        "items": [
+          {
+            "selector": "h1",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 587.3828125,
+            "width": 554.265625
+          },
+          {
+            "selector": "#compatibility-input",
+            "exists": true,
+            "left": 114.5703125,
+            "right": 298.0703125,
+            "width": 183.5
+          },
+          {
+            "selector": "[data-testid=event-count]",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 587.3828125,
+            "width": 554.265625
+          },
+          {
+            "selector": "[data-testid=popover-trigger]",
+            "exists": true,
+            "left": 33.1171875,
+            "right": 224.9921875,
+            "width": 191.875
+          }
+        ],
+        "offenders": []
+      },
+      "earlyOverflowPx": 0,
+      "documentOverflowPx": 0,
+      "knownIssue": "none",
+      "screenshot": {
+        "filename": "native-zoom-200-Edge-Server.png",
+        "png": true,
+        "width": 1256,
+        "height": 681,
+        "bytes": 45938
+      },
+      "cleanup": "matched=16 killed=3 remaining=0"
+    },
+    {
+      "factor": 4,
+      "mode": "native-Chromium-profile-site-zoom",
+      "browser": "Edge",
+      "url": "http://127.0.0.1:56290/compatibility/server",
+      "profile": "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-425-native-zoom-wWqSug\\zoom-4",
+      "checks": [
+        {
+          "name": "native browser persisted site zoom applied to device pixel ratio",
+          "pass": true,
+          "detail": {
+            "actual": 4,
+            "factor": 4,
+            "nativeZoomLevel": 7.6035680338478615
+          }
+        },
+        {
+          "name": "required real Bluent controls remain horizontally in zoom viewport",
+          "pass": true,
+          "detail": [
+            {
+              "selector": "h1",
+              "exists": true,
+              "left": 20.55859375,
+              "right": 289.69140625,
+              "width": 269.1328125
+            },
+            {
+              "selector": "#compatibility-input",
+              "exists": true,
+              "left": 102.01171875,
+              "right": 285.51171875,
+              "width": 183.5
+            },
+            {
+              "selector": "[data-testid=event-count]",
+              "exists": true,
+              "left": 20.55859375,
+              "right": 289.69140625,
+              "width": 269.1328125
+            },
+            {
+              "selector": "[data-testid=popover-trigger]",
+              "exists": true,
+              "left": 20.55859375,
+              "right": 212.43359375,
+              "width": 191.875
+            }
+          ]
+        },
+        {
+          "name": "entire app document has no horizontal overflow at native site zoom",
+          "pass": true,
+          "detail": {
+            "overflow": 0,
+            "offenders": [],
+            "knownIssue": "#486"
+          }
+        },
+        {
+          "name": "real native field label is pointer-hittable at site zoom",
+          "pass": true,
+          "detail": {
+            "x": 58.8671875,
+            "y": 85.23046875,
+            "hit": true,
+            "visible": true
+          }
+        },
+        {
+          "name": "real zoom label mouse click focuses the exact native TextField",
+          "pass": true
+        },
+        {
+          "name": "Tab from zoomed form focuses actual Bluent Button with focus-visible",
+          "pass": true,
+          "detail": {
+            "actualButton": true,
+            "focusVisible": true,
+            "rect": {
+              "left": 20.55859375,
+              "right": 116.55859375,
+              "top": 69.23046875,
+              "bottom": 101.23046875
+            },
+            "viewport": {
+              "width": 314,
+              "height": 170
+            }
+          }
+        },
+        {
+          "name": "keyboard-focused Button is scrolled fully into native zoom viewport",
+          "pass": true,
+          "detail": {
+            "actualButton": true,
+            "focusVisible": true,
+            "rect": {
+              "left": 20.55859375,
+              "right": 116.55859375,
+              "top": 69.23046875,
+              "bottom": 101.23046875
+            },
+            "viewport": {
+              "width": 314,
+              "height": 170
+            }
+          }
+        },
+        {
+          "name": "real Enter at native site zoom invokes exactly one Blazor callback",
+          "pass": true,
+          "detail": {
+            "prior": 0,
+            "actual": 1,
+            "settled": 1
+          }
+        },
+        {
+          "name": "site zoom shrinks CSS viewport without CSS font resizing",
+          "pass": true,
+          "detail": {
+            "actual": 314,
+            "expectedCssViewport": 314,
+            "rootFont": "16px",
+            "pngWidth": 1256
+          }
+        },
+        {
+          "name": "actual native zoom viewport screenshot is a nonempty PNG",
+          "pass": true,
+          "detail": {
+            "filename": "native-zoom-400-Edge-Server.png",
+            "png": true,
+            "width": 1256,
+            "height": 681,
+            "bytes": 57920
+          }
+        }
+      ],
+      "errors": [],
+      "initialMetrics": {
+        "devicePixelRatio": 4,
+        "viewportWidth": 314,
+        "documentScrollWidth": 310,
+        "rootFont": "16px",
+        "blazorReady": true,
+        "blazorInteractive": true,
+        "items": [
+          {
+            "selector": "h1",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 289.69140625,
+            "width": 269.1328125
+          },
+          {
+            "selector": "#compatibility-input",
+            "exists": true,
+            "left": 102.01171875,
+            "right": 285.51171875,
+            "width": 183.5
+          },
+          {
+            "selector": "[data-testid=event-count]",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 289.69140625,
+            "width": 269.1328125
+          },
+          {
+            "selector": "[data-testid=popover-trigger]",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 212.43359375,
+            "width": 191.875
+          }
+        ],
+        "offenders": []
+      },
+      "metrics": {
+        "devicePixelRatio": 4,
+        "viewportWidth": 314,
+        "documentScrollWidth": 310,
+        "rootFont": "16px",
+        "blazorReady": true,
+        "blazorInteractive": true,
+        "items": [
+          {
+            "selector": "h1",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 289.69140625,
+            "width": 269.1328125
+          },
+          {
+            "selector": "#compatibility-input",
+            "exists": true,
+            "left": 102.01171875,
+            "right": 285.51171875,
+            "width": 183.5
+          },
+          {
+            "selector": "[data-testid=event-count]",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 289.69140625,
+            "width": 269.1328125
+          },
+          {
+            "selector": "[data-testid=popover-trigger]",
+            "exists": true,
+            "left": 20.55859375,
+            "right": 212.43359375,
+            "width": 191.875
+          }
+        ],
+        "offenders": []
+      },
+      "earlyOverflowPx": 0,
+      "documentOverflowPx": 0,
+      "knownIssue": "none",
+      "screenshot": {
+        "filename": "native-zoom-400-Edge-Server.png",
+        "png": true,
+        "width": 1256,
+        "height": 681,
+        "bytes": 57920
+      },
+      "cleanup": "matched=16 killed=4 remaining=0"
+    }
+  ],
+  "errors": []
+}

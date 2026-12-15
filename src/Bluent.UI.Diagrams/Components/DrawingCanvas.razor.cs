@@ -4,20 +4,28 @@
 //#define LOG_KEYBOARD_EVENT_DETAILS
 
 using Bluent.Core;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements;
+using Bluent.UI.Diagrams.Elements.Basic;
+using Bluent.UI.Diagrams.Elements.Diagram;
 using Bluent.UI.Diagrams.Extensions;
+using Bluent.UI.Diagrams.Resources;
 using Bluent.UI.Diagrams.Tools;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Localization;
 using System.ComponentModel;
+using System.Globalization;
 
 namespace Bluent.UI.Diagrams.Components;
 
-public partial class DrawingCanvas
+public partial class DrawingCanvas : IDisposable
 {
     private const double _zoomStep = 0.02;
 
     private bool _shouldRender = true;
+    private bool _disposed;
+    private bool _allowDrag;
     private bool _allowPan;
     private bool _allowScale;
     private bool _allowDelete;
@@ -27,6 +35,7 @@ public partial class DrawingCanvas
     private ITool? _tool;
     private List<IDrawingShape> _elements = new();
     private List<ITool> _internalTools = new();
+    private IDrawingShape? _focusedElement;
 
     [Parameter] public CommandManager? CommandManager { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -42,6 +51,8 @@ public partial class DrawingCanvas
     [Parameter] public int SnapSize { get; set; }
     [Parameter] public double SelectionPadding { get; set; }
     [Parameter] public EventCallback<IEnumerable<IDrawingShape>> OnSelectionChanged { get; set; }
+
+    [Inject] private IStringLocalizer<DiagramResources> Localizer { get; set; } = default!;
 
     public virtual IEnumerable<IDrawingShape> SelectedElements => Elements.Where(x => x.IsSelected);
     public IEnumerable<IDrawingShape> Elements => _elements;
@@ -78,24 +89,16 @@ public partial class DrawingCanvas
             }
         }
 
-        //if (_allowDrag != AllowDrag)
-        //{
-        //    _allowDrag = AllowDrag;
-
-        //    if (_allowDrag)
-        //        ActivateDragTool();
-        //    else
-        //        DeactivateDragTool();
-        //}
-
-        if (_allowPan != AllowPan)
+        if (_allowDrag != AllowDrag || _allowPan != AllowPan)
         {
+            _allowDrag = AllowDrag;
             _allowPan = AllowPan;
 
-            if (_allowPan)
+            // Drag and pan share one pointer dispatcher. Recreate it when either
+            // capability changes so each tool owns exactly one event subscription.
+            DeactivatePanTool();
+            if (_allowDrag || _allowPan)
                 ActivatePanTool();
-            else
-                DeactivatePanTool();
         }
 
         if (_allowScale != AllowScale)
@@ -151,8 +154,6 @@ public partial class DrawingCanvas
     protected virtual void ActivatePanTool()
     {
         var tool = new DragTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 
@@ -161,8 +162,6 @@ public partial class DrawingCanvas
     protected virtual void ActivateDeleteTool()
     {
         var tool = new DeleteElementsTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 
@@ -214,26 +213,54 @@ public partial class DrawingCanvas
 
     protected void ActivateTool(ITool tool)
     {
+        if (_disposed || _internalTools.Any(existing => existing.GetType() == tool.GetType()))
+            return;
+
+        tool.Register(this);
         _internalTools.Add(tool);
     }
 
     protected void DeactivateTool<T>()
     {
-        _internalTools.RemoveAll(t => t.GetType() == typeof(T));
+        var tools = _internalTools.Where(tool => tool.GetType() == typeof(T)).ToArray();
+        foreach (var tool in tools)
+        {
+            tool.Unregister();
+            _internalTools.Remove(tool);
+        }
+    }
+
+    void IDisposable.Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        UnregisterTool();
+
+        foreach (var tool in _internalTools.ToArray())
+            tool.Unregister();
+
+        _internalTools.Clear();
     }
 
     internal void AddElement(IDrawingShape element)
     {
+        if (_disposed)
+            return;
+
         _elements.Add(element);
         StateHasChanged();
     }
 
     internal void RemoveElement(IDrawingShape element)
     {
-        _elements.Remove(element);
-        element.IsSelected = false;
-
-        StateHasChanged();
+        if (_elements.Remove(element))
+        {
+            element.IsSelected = false;
+            if (!_disposed)
+                StateHasChanged();
+        }
     }
 
     // internal void ToggleElementSelection(IDrawingElement element, bool addToSelections)
@@ -249,6 +276,129 @@ public partial class DrawingCanvas
         return SelectedElements.Contains(element);
     }
 
+    internal void FocusElement(IDrawingShape element)
+    {
+        _focusedElement = element;
+    }
+
+    internal void BlurElement(IDrawingShape element)
+    {
+        if (ReferenceEquals(_focusedElement, element))
+            _focusedElement = null;
+    }
+
+    internal string GetAccessibleElementLabel(IDrawingShape element)
+    {
+        var name = element switch
+        {
+            RectElement => Localizer["RectangleElement"].Value,
+            CircleElement => Localizer["CircleElement"].Value,
+            LineElement => Localizer["LineElement"].Value,
+            DiamondElement => Localizer["DiamondElement"].Value,
+            IDiagramConnector => Localizer["DiagramConnectorElement"].Value,
+            DiagramNodeBase node when !string.IsNullOrWhiteSpace(node.Text) => Localizer["DiagramNodeWithText", node.Text].Value,
+            IDiagramNode => Localizer["DiagramNodeElement"].Value,
+            _ => Localizer["DrawingElementWithName", element.GetType().Name.Replace("Element", string.Empty, StringComparison.Ordinal)].Value
+        };
+        var boundary = element.Boundary;
+        static string Number(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+        var selected = element.IsSelected ? Localizer["SelectedSuffix"].Value : string.Empty;
+        return Localizer["ElementBounds", name, Number(boundary.X), Number(boundary.Y), Number(boundary.Width), Number(boundary.Height), selected].Value;
+    }
+
+    internal string GetElementKeyboardShortcuts()
+    {
+        if (Selection == SelectionMode.None || Tool is not null)
+            return string.Empty;
+
+        var shortcuts = new List<string> { "Enter", "Escape" };
+        if (AllowDrag)
+            shortcuts.AddRange(new[] { "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight" });
+        if (AllowDelete)
+            shortcuts.Add("Delete");
+        return string.Join(' ', shortcuts);
+    }
+
+    internal string GetKeyboardInstructions()
+    {
+        var instructions = new List<string>
+        {
+            Localizer["KeyboardTab"].Value
+        };
+
+        if (Selection == SelectionMode.None || Tool is not null)
+            return string.Join(' ', instructions);
+
+        instructions.Add(Localizer["KeyboardEnter"].Value);
+        instructions.Add(Localizer["KeyboardEscape"].Value);
+
+        if (AllowDrag)
+            instructions.Add(Localizer["KeyboardArrowKeys"].Value);
+        if (AllowDelete)
+            instructions.Add(Localizer["KeyboardDelete"].Value);
+
+        return string.Join(' ', instructions);
+    }
+
+    private void HandleFocusedElementKeyDown(KeyboardEventArgs args)
+    {
+        if (_disposed || Tool is not null || _focusedElement is null || Selection == SelectionMode.None)
+            return;
+
+        switch (args.Key)
+        {
+            case "Enter":
+                if (IsSelected(_focusedElement))
+                {
+                    if (Selection == SelectionMode.Multiple)
+                        DeselectElement(_focusedElement);
+                }
+                else
+                {
+                    SelectElement(_focusedElement, Selection == SelectionMode.Multiple);
+                }
+                break;
+
+            case "Escape":
+                ClearSelection();
+                break;
+
+            case "ArrowUp":
+                MoveFocusedSelection(0, -GetKeyboardMoveStep(args));
+                break;
+
+            case "ArrowDown":
+                MoveFocusedSelection(0, GetKeyboardMoveStep(args));
+                break;
+
+            case "ArrowLeft":
+                MoveFocusedSelection(-GetKeyboardMoveStep(args), 0);
+                break;
+
+            case "ArrowRight":
+                MoveFocusedSelection(GetKeyboardMoveStep(args), 0);
+                break;
+        }
+    }
+
+    private double GetKeyboardMoveStep(KeyboardEventArgs args)
+    {
+        var step = SnapSize > 0 ? SnapSize : 1;
+        return args.ShiftKey ? step * 10 : step;
+    }
+
+    private void MoveFocusedSelection(double dx, double dy)
+    {
+        if (!AllowDrag || _focusedElement is null || !IsSelected(_focusedElement))
+            return;
+
+        var movable = SelectedElements.OfType<IDrawingElement>().ToList();
+        if (movable.Count == 0)
+            return;
+
+        ExecuteCommand(new DragElementsCommand(movable, new Distance2D(dx, dy)));
+    }
+
     internal void Pan(double x, double y)
     {
         _activePan.Dx = x;
@@ -261,7 +411,15 @@ public partial class DrawingCanvas
     {
         SetPan(_pan.Dx + _activePan.Dx, _pan.Dy + _activePan.Dy);
 
-        StateHasChanged();
+        if (!_disposed)
+            StateHasChanged();
+    }
+
+    internal void CancelPan()
+    {
+        _activePan = new();
+        if (!_disposed)
+            StateHasChanged();
     }
 
     internal void SetPan(double x, double y)
@@ -502,6 +660,7 @@ public partial class DrawingCanvas
     private void HandleKeyDown(KeyboardEventArgs args)
     {
         _shouldRender = false;
+        HandleFocusedElementKeyDown(args);
         KeyDown?.Invoke(this, args);
 
 #if DEBUG && LOG_KEYBOARD_EVENTS
@@ -583,8 +742,6 @@ public partial class DrawingCanvas
     private void ActivateScaleTool()
     {
         var tool = new ScaleTool();
-        tool.Register(this);
-
         ActivateTool(tool);
     }
 

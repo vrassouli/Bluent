@@ -5,31 +5,31 @@
 @using Bluent.UI.Diagrams.Tools.Drawings.Basic
 
 <Toolbar>
-    <ToolbarButton Icon="@FluentIcons.Cursor" ActiveIcon="@(Tool is null ? "icon-ic_fluent_cursor_20_regular" : "icon-ic_fluent_cursor_20_filled")" OnClick="DeselectTool" Toggled="@(Tool is null)" />
-    <ToolbarButton Icon="@FluentIcons.CircleHintCursor" OnClick="SelectAreaSelectTool" Toggled="@(Tool is AreaSelectTool)" />
+    <ToolbarButton Icon="@FluentIcons.Cursor" ActiveIcon="@(Tool is null ? "icon-ic_fluent_cursor_20_regular" : "icon-ic_fluent_cursor_20_filled")" OnClick="DeselectTool" Toggled="@(Tool is null)" aria-label="Pointer tool" />
+    <ToolbarButton Icon="@FluentIcons.CircleHintCursor" OnClick="SelectAreaSelectTool" Toggled="@(Tool is AreaSelectTool)" aria-label="Area selection tool" />
     <ToolbarDivider />
-    <ToolbarButton Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_canUndo)" />
-    <ToolbarButton Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_canRedo)" />
+    <ToolbarButton Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_canUndo)" aria-label="Undo" />
+    <ToolbarButton Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_canRedo)" aria-label="Redo" />
     <ToolbarDivider />
-    <ToolbarButton Icon="@FluentIcons.Line" OnClick="SelectLineTool" Toggled="@(Tool is DrawLineTool)" />
-    <ToolbarButton Icon="@FluentIcons.RectangleLandscape" OnClick="SelectRectTool" Toggled="@(Tool is DrawRectTool<RectSelectionOptions>)" />
-    <ToolbarButton Icon="@FluentIcons.Circle" OnClick="SelectCircleTool" Toggled="@(Tool is DrawCircleTool)" />
-    <ToolbarButton Icon="@FluentIcons.Diamond" OnClick="SelectDiamondTool" Toggled="@(Tool is DrawDiamondTool)" />
+    <ToolbarButton Icon="@FluentIcons.Line" OnClick="SelectLineTool" Toggled="@(Tool is DrawLineTool)" aria-label="Line tool" />
+    <ToolbarButton Icon="@FluentIcons.RectangleLandscape" OnClick="SelectRectTool" Toggled="@(Tool is DrawRectTool<RectSelectionOptions>)" aria-label="Rectangle tool" />
+    <ToolbarButton Icon="@FluentIcons.Circle" OnClick="SelectCircleTool" Toggled="@(Tool is DrawCircleTool)" aria-label="Circle tool" />
+    <ToolbarButton Icon="@FluentIcons.Diamond" OnClick="SelectDiamondTool" Toggled="@(Tool is DrawDiamondTool)" aria-label="Diamond tool" />
     <ToolbarDivider />
-    <ToolbarButton Icon="@FluentIcons.InkStroke" OnClick="SelectInkToShapeTool" Toggled="@(Tool is InkToShapeTool)" />
+    <ToolbarButton Icon="@FluentIcons.InkStroke" OnClick="SelectInkToShapeTool" Toggled="@(Tool is InkToShapeTool)" aria-label="Ink to shape tool" />
 </Toolbar>
 
 <Stack Orientation="Orientation.Horizontal" Class="flex-fill">
     <Stack Orientation="Orientation.Vertical" Class="gap-1" HorizontalAlignment="StackAlignment.Start">
         <Stack Class="gap-2" HorizontalAlignment="StackAlignment.Center">
-            <input type="color" id="head" name="head" @bind-value="FillColor" />
-            <label for="head">Fill</label>
+            <input type="color" id="fill-color" name="fill-color" aria-label="Fill color" @bind-value="FillColor" />
+            <label for="fill-color">Fill</label>
         </Stack>
         <Stack Class="gap-2" HorizontalAlignment="StackAlignment.Center">
-            <input type="color" id="head" name="head" @bind-value="StrokeColor" />
-            <label for="head">Stroke</label>
+            <input type="color" id="stroke-color" name="stroke-color" aria-label="Stroke color" @bind-value="StrokeColor" />
+            <label for="stroke-color">Stroke</label>
         </Stack>
-        <Button Icon="@FluentIcons.LineThickness">
+        <Button Icon="@FluentIcons.LineThickness" aria-label="Stroke thickness">
             <Dropdown>
                 <MenuList>
                     <MenuItem Title="0" OnClick="() => SetStrokeWidth(0)" Checked="_strokeWidth == 0" />
@@ -49,6 +49,7 @@
                    OnToolOperationCompleted="ToolOperationCompleted"
                    CommandManager="_commandManager"
                    SnapSize="10"
+                   aria-label="Freeform drawing canvas"
                    AllowDrag
                    AllowPan
                    AllowScale
@@ -61,6 +62,7 @@
                 </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid-pattern)"></rect>
+            <CursorLocation />
 
         </ChildContent>
     </DrawingCanvas>
