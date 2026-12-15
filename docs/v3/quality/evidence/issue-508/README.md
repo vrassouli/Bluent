@@ -25,7 +25,7 @@ These are AI-authored engineering design artifacts and an AI-performed design re
 - Leaves actual ordering to the consumer/provider; the callback reports the requested next direction.
 - Keeps frozen and scrollable cells in the existing single virtualized row stream.
 - Adds an isolated provider-owned sortable Birth date specimen to the DataGrid showcase.
-- Adds canonical docs, component/API inventory, migration M81, task Skill, compiled CLR regression, shipped CSS regression, and browser evidence.
+- Adds canonical docs, component/API inventory, migration M82, task Skill, compiled CLR regression, shipped CSS regression, and browser evidence.
 
 ## Verification on the rebased task tree
 

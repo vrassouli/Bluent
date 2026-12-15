@@ -2,6 +2,8 @@
 
 > Unreleased v3 work. Existing 2.x Chart and Gauge documentation remains authoritative for released consumers.
 
+> The independent public `Dataset<TKey,TValue>` child is documented separately in the [Chart Dataset reference](chart-dataset.md) and Issue #509; this page remains the parent Chart composition contract.
+
 ## Package and source
 
 - Package: Bluent.UI.Charts

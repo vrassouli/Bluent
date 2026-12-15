@@ -10,7 +10,7 @@
 - Grid root reference: docs/v3/components/data-grid.md
 - Design/API contract: docs/v3/design/DATAGRIDCOLUMN-DESIGN-AND-API-CONTRACT.md
 - Source/API inventory: docs/v3/design/DATAGRIDCOLUMN-API-ASSET-INVENTORY.md
-- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M80
+- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M82
 - CLR contract: docs/v3/inventory/public-component-contracts.json
 - Evidence: docs/v3/quality/evidence/issue-508/README.md
 - Owned Penpot file: Bluent v3 Design System, b64f6665-c9ab-80b5-8008-c4ac99d9d000. Page 103, ID 98b14eb3-7de9-80c9-8009-19c7f20b1afa.
