@@ -1,6 +1,6 @@
 # DataGridColumn #508 — quality evidence and acceptance record
 
-> Implementation and delegated AI engineering review are complete on branch v3/issue-508-datagrid-column. The task branch is synchronized with the current bluent-v3 base in merge commit e03d77b2dffc521b069cc094c0e9129d2a7a4ce7 (base parent 2d301902ce10d0020589700a09dfc692c8f0c009). PR #673 targets bluent-v3 and remains open/unmerged pending exact-head hosted CI. Project #5 is already Review; move to Done and close the issue only after CI passes and the PR is merged. See the AI review record at docs/v3/quality/reviews/issue-508.md.
+> Implementation and delegated AI engineering review are complete on branch v3/issue-508-datagrid-column. The task branch is synchronized with the current bluent-v3 base in merge commit 5a3e3c46391319a8aadc275998789d6ce790f07c (base parent ef2d92ea31eec46173d81ed0449a2bc65a46b12b; prior task head 0adf171ff25b671999d0df24e3f1c842f2d2f820). PR #673 targets bluent-v3 and remains open/unmerged pending exact-head hosted CI. Project #5 is already Review; move to Done and close the issue only after CI passes and the PR is merged. See the AI review record at docs/v3/quality/reviews/issue-508.md.
 
 ## Design provenance
 
@@ -34,20 +34,20 @@ These are AI-authored engineering design artifacts and an AI-performed design re
 - Sass build passed.
 - Standalone Bluent.UI Release build after explicit minified-asset regeneration: **0 warnings / 0 errors**.
 - Full Bluent.sln Release build with warnaserror: **0 warnings / 0 errors**.
-- Full solution tests on the synchronized merge tree: **803/803 passed**, 0 failed, 0 skipped.
+- Full solution tests on the latest synchronized merge tree: **805/805 passed**, 0 failed, 0 skipped.
 - Focused DataGrid renderer tests: **7/7 passed**.
 - Compiled CLR inventory: **140 component records**, 8 shared bases, **860 declared component properties**, 203 methods; 140 source candidates, 106 consumer candidates, 34 review-classified exports; 0 missing/ambiguous/hidden.
 - Compiled contract regression suite: **29/29 passed**, including the #507 and #508 additive API guards and the shipped frozen-cell CSS regression.
 - Issue #418 additive API ledger tests: **8/8 passed**.
 - Docs contract: **0 findings**.
 - Skill contract: **7 reviewed files, 0 errors**.
-- Markdown links: **480 files checked**.
+- Markdown links: **490 files checked**.
 - Public inventory audit: **140 source candidates / 66 retrieval families**, passed.
 - git diff --check passed at the final source checkpoint.
 
 ### Production browser runtime matrix
 
-The same #508 probe was run against the rebased tree in Chrome and Edge, on both WebAssembly and a production-published InteractiveServer host. Each combination passed **20/20 assertions**:
+The same #508 probe was run against the rebased tree in Chrome and Edge, on both WebAssembly and a production-published InteractiveServer host. The latest matrix was rerun on merge tree 5a3e3c46 after incorporating Basic Shapes #489. Each combination passed **20/20 assertions**:
 
 | Browser | WebAssembly | Production InteractiveServer |
 | --- | ---: | ---: |
