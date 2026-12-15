@@ -1,10 +1,11 @@
-﻿@typeparam TItem
+@typeparam TItem
 
 <div id="@GetCellId()"
      class="@GetClass()"
      style="@GetStyle()"
      role="@(IsHeader ? "columnheader" : "gridcell")"
      aria-colindex="@(ColumnIndex + 1)"
+     aria-sort="@(IsHeader ? Column.GetAriaSortValue() : null)"
      tabindex="-1">
     @GetContent()
 </div>
