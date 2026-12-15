@@ -1,15 +1,15 @@
 # AI-performed review — Bluent Gauge #487
 
-**Review status:** implementation and local automated acceptance review complete; PR #660 is open and exact-head hosted CI is being refreshed after the visual parity refinement. This is an AI-performed engineering/design/accessibility review, not a human designer signature, maintainer approval, or release approval.
+**Review status (2026-12-15):** implementation merged into bluent-v3 by PR #660 (merge commit e6c8f7f1546efc507732825837380ccd749e36bf); exact-head hosted CI is green. The delegated AI design review is accepted and saved as Penpot revision 1314. Native Windows 11 High Contrast passed 8/8 and NVDA 2026.3.2 spoken Browse Mode passed 6/6. This is an AI-performed delegated review, not a human designer signature or pixel-diff certification; the v3 integration remains unreleased.
 
 ## Scope and baseline
 
 - Issue: https://github.com/vrassouli/Bluent/issues/487
 - Parent epic: #416 — Bluent v3 Extensions, Charts / sequence 60.
-- Working branch: `v3/issue-487-gauge`, based on `bluent-v3`.
-- Implementation commit: `867eaeb134d6470c8459394d87990c954bc207ae` (`feat(v3): complete Gauge SVG meter (#487)`).
+- Implementation task branch: v3/issue-487-gauge, based on bluent-v3; acceptance evidence is being added through v3/issue-487-acceptance, also based on bluent-v3.
+- Reviewed implementation source head: ac784ec18eb31eb178ba48adc638f7be3b7eba71; merged into bluent-v3 as e6c8f7f1546efc507732825837380ccd749e36bf by PR #660.
 - Integration target: `bluent-v3`; no merge, cherry-pick, package publish, or deployment to `Dev`, `main`, or any 2.x release was performed.
-- Implementation baseline before the task changes: `631803aa` (`feat(v3): harden HierarchyTreeBrowser (#491) (#653)`). The implementation commit SHA is `867eaeb134d6470c8459394d87990c954bc207ae`.
+- Implementation baseline before the task changes: 631803aa (HierarchyTreeBrowser #491/#653). Gauge source head ac784ec18eb31eb178ba48adc638f7be3b7eba71 was merged into bluent-v3 as e6c8f7f1546efc507732825837380ccd749e36bf by PR #660.
 - Public API baseline: the existing 15 direct Gauge `[Parameter]` members; preserved.
 - Existing 2.x `docs/components/gauge.md` and the released package asset layout remain unchanged.
 
@@ -25,9 +25,9 @@
 | Async and lifecycle | Pass | Async formatter replies are request-versioned to discard stale results. Theme observers and media-query listeners are disposed on reconfigure and component disposal. JS/.NET/module references are released, with disconnected InteractiveServer disposal tolerated. |
 | Themes, motion, direction and responsive layout | Pass in browser emulation | Fluent tokens, Dark/RTL, 320px no-overflow, `prefers-reduced-motion` zero-duration updates, Forced Colors CanvasText/Highlight and threshold-color restoration were verified in Edge. |
 | Demo completeness | Pass | Dynamic builder exposes the existing configuration, formatter modes, threshold presets, value updates and advanced SVG styling without adding demo-only component API. A separate SSR-only compatibility fixture verifies InteractiveServer. |
-| Documentation, migration and Skills | Pass | Canonical v3 reference, design/API contract, API/asset inventory, M76 migration, changelog, v3 index, evidence and task Skill are present; 0 v3 docs findings, 7 Skills reviewed/0 errors, 456 Markdown files with valid local links. |
-| Design artifact | Partial / DRAFT | Three editable boards exist on the owned Bluent v3 Design System, Page 95. PNG exports were inspected and clipping corrected. Boards remain DRAFT; no pixel-diff, independent human designer signature, or maintainer sign-off is claimed. |
-| Browser runtime | Pass for tested modes | Edge WebAssembly 24/24 assertions and production-published InteractiveServer 4/4 assertions; zero JS exceptions, console errors or application/network errors. |
+| Documentation, migration and Skills | Pass | Canonical v3 reference, design/API contract, API/asset inventory, M76 migration, changelog, v3 index, evidence and task Skill are present; 0 v3 docs findings, 7 Skills reviewed/0 errors, 467 Markdown files with valid local links. |
+| Design artifact | Pass — delegated AI review | Three editable Page 95 Penpot boards were re-exported, visually inspected and renamed/relabelled AI REVIEWED · DESIGN ACCEPTED (DELEGATED). Named version saved at revision 1314. No human designer signature or pixel-diff certification is claimed. |
+| Browser runtime | Pass for tested modes | Edge WebAssembly 24/24 and production-published InteractiveServer 4/4; zero JS exceptions, console errors or application/network errors. Native Windows 11 High Contrast / headed Edge / InteractiveServer 8/8; NVDA 2026.3.2 Browse Mode / Speech Viewer 6/6. |
 
 ## Findings and remediation
 
@@ -51,19 +51,21 @@ No unresolved blocking source/runtime finding remains in the tested Edge WebAsse
 - Full solution Release build: passed, 0 warnings/errors.
 - Full solution tests: 754/754 passed, 0 failed, 0 skipped.
 - Focused Gauge tests: 11/11 passed.
-- v3 docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 456 files; `git diff --check`: passed.
+- v3 docs contract: 0 findings; Skills contract: 7 reviewed/0 errors; Markdown links: 467 files; `git diff --check`: passed.
 - WASM Edge browser probe: `docs/v3/quality/evidence/issue-487/runtime/edge-gauge-runtime.json`, 24/24.
-- Published InteractiveServer Edge browser probe: `docs/v3/quality/evidence/issue-487/runtime/edge-gauge-interactive-server.json`, 4/4.
+- Published InteractiveServer Edge browser probe: docs/v3/quality/evidence/issue-487/runtime/edge-gauge-interactive-server.json, 4/4.
+- Native Windows 11 High Contrast / headed Edge / production InteractiveServer: 8/8 passed, native OS preference verified (not browser emulation), CanvasText/Highlight mappings checked before and after a 42→52 update, and navigation/disposal verified. Evidence: docs/v3/quality/evidence/issue-487/native-windows-high-contrast/.
+- NVDA 2026.3.2 / headed Edge / production InteractiveServer: 6/6 passed. Browse Mode and Speech Viewer recorded the accessible name Server CPU utilization and values 42 percent then 52 percent; UIA reports the host as non-keyboard-focusable meter. NVDA's spoken role string is progress bar. Evidence: docs/v3/quality/evidence/issue-487/native-nvda/.
+- Windows High Contrast settings were restored exactly to their original disabled High Contrast White state; isolated Edge, SSR and NVDA processes were cleaned up.
+- Penpot design decision and version: Page 95, three board ids listed above, named revision 1314.
 - Screenshots and probe source are retained under `docs/v3/quality/evidence/issue-487/runtime/` and `scripts/quality/`.
 
 ## Residual limitations and honest boundaries
 
-1. Browser-emulated Forced Colors is not native Windows Contrast Themes; native OS testing remains outstanding.
-2. No spoken Narrator/NVDA/VoiceOver output was tested. Browser DOM/ARIA behavior is not a spoken-AT result.
-3. Penpot boards remain DRAFT. The exported boards were visually inspected and the arc geometry/stroke/cap in the anatomy, Light/Dark/Forced Colors and responsive specimens were corrected to match the live component. Full live browser-to-board pixel comparison and human designer/maintainer decision remain outstanding.
-4. No quantitative performance benchmark or cross-browser Firefox/Safari matrix was run; Edge headless Chromium is the executed runtime evidence.
-5. PR #660 is open against `bluent-v3`; after the visual-parity refinement is pushed, recheck all exact-head hosted Actions (including WebKit) before moving Project #5 to Review. Keep Project #5 In progress until that gate is green. The issue must not be marked Done until the PR is accepted/merged into `bluent-v3`.
-
+1. No cross-browser Firefox/Safari runtime matrix or quantitative performance benchmark was run. Existing Edge WASM and production InteractiveServer runtime checks cover the component paths listed above; do not treat them as a benchmark.
+2. Narrator and VoiceOver were not tested. NVDA 2026.3.2 was tested in Browse Mode; the Speech Viewer reports the Gauge as progress bar with the correct accessible name and current value. No universal screen-reader certification is claimed.
+3. Full live browser-to-board pixel-diff was not run. The editable source boards were re-exported, visually reviewed, corrected and accepted through delegated AI design review; no independent human designer signature is claimed.
+4. The component is integrated into bluent-v3 but remains unreleased. Stable Dev/main, 2.x packages and deployments were not changed.
 ## Review decision
 
-**AI engineering/source/API/accessibility/runtime review: Pass for the tested scope.** No source-level blocker remains. PR #660 already targets `bluent-v3`. Push the final reviewed commit, recheck exact-head hosted CI, and move the actual Project #5 Status to Review only after CI/evidence are ready. Keep residual native/human-only design evidence visible; do not claim those gates are passed.
+**AI engineering/source/API/accessibility/runtime/design review: Accepted for the tested scope.** PR #660 is merged into bluent-v3; native High Contrast, native NVDA and delegated Penpot design acceptance are now evidenced. Remaining non-blocking limitations are the missing Firefox/Safari matrix, quantitative performance benchmark, full pixel-diff, and Narrator/VoiceOver coverage. Do not describe these limits as completed. The v3 branch remains unreleased and no stable release action is authorized by this issue.

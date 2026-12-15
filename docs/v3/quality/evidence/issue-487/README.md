@@ -1,12 +1,14 @@
 # Gauge #487 — evidence log
 
-> Task-branch evidence for the unreleased Bluent v3 Gauge implementation. This record distinguishes source/build/HtmlRenderer evidence from real browser, native OS and assistive-technology evidence.
+> Acceptance evidence for the unreleased Bluent v3 Gauge implementation, integrated into bluent-v3 by PR #660. This record distinguishes source/build/HtmlRenderer evidence from real browser, native Windows OS and spoken assistive-technology evidence.
 
 ## Scope
 
 - Issue: https://github.com/vrassouli/Bluent/issues/487
-- Branch: `v3/issue-487-gauge`
-- Target integration branch: `bluent-v3`
+- Implementation task branch: v3/issue-487-gauge
+- Acceptance evidence branch: v3/issue-487-acceptance
+- Target integration branch: bluent-v3
+- Merged PR: #660, merge commit e6c8f7f1546efc507732825837380ccd749e36bf (reviewed source head ac784ec18eb31eb178ba48adc638f7be3b7eba71)
 - Package: `Bluent.UI.Charts`
 - Demo: `/components/charts` — `DynamicGaugeBuilder.razor`
 - Owned Penpot: Bluent v3 Design System, Page 95 (`1af586cb-2d33-8029-8009-177962d58f87`); boards `cc9c0965-9d7a-8047-8009-18b31d71ade7`, `cc9c0965-9d7a-8047-8009-18b3212c08dd`, `cc9c0965-9d7a-8047-8009-18b325cb6e49`
@@ -51,10 +53,27 @@ This is browser-emulated Forced Colors, not native Windows Contrast Themes. The 
 
 The production-published SSR host was exercised with Microsoft Edge headless Chromium using `scripts/quality/probe_v3_gauge_server.mjs` against `/compatibility/gauge-server`. **4/4 assertions passed; 0 JavaScript exceptions, console errors, or application/network errors.** The checks established an interactive SignalR circuit, post-hydration SVG creation, named meter semantics and initial `aria-valuetext`, event-driven Value update (42→52) with matching ARIA/formatter/summary text, and navigation away from the component without JS/network errors. Machine report: `runtime/edge-gauge-interactive-server.json`; screenshots: `runtime/edge-server-initial.png` and `runtime/edge-server-updated.png`.
 
-## Remaining acceptance evidence
+## Native Windows High Contrast — 2026-12-15
 
-- Native Windows Contrast Themes, if available.
-- Actual spoken Narrator/NVDA/VoiceOver output.
-- Full live browser-to-board parity and independent design/maintainer decision. The three editable Penpot exports were inspected and layout clipping corrected; boards remain DRAFT.
+The production-published InteractiveServer fixture was run in headed Microsoft Edge on Windows 11 Pro with the actual Windows High Contrast Black preference enabled through the OS API. The browser was not configured with DevTools forced-colors emulation (emulatedMedia: false).
 
-No native OS contrast, spoken assistive technology, pixel-diff, independent human designer approval, or blanket WCAG certification is claimed by this checkpoint.
+- 8/8 assertions passed; 0 failed.
+- Verified native forced-colors: active, named role=meter host and initial 42% value, CanvasText for the neutral SVG track and value text, Highlight for the value arc, 42→52 server-side update with the same system colors, and clean navigation/disposal.
+- The isolated run restored the original system settings exactly: High Contrast White scheme selected but disabled (flags=126, enabled=false). Isolated Edge/SSR processes were stopped.
+- Machine report: native-windows-high-contrast/edge-gauge-interactive-server.json; OS state/restore manifest: native-windows-high-contrast/windows-native-high-contrast-state.json; screenshots: native-windows-high-contrast/edge-server-initial.png and native-windows-high-contrast/edge-server-updated.png.
+
+## NVDA spoken output — 2026-12-15
+
+NVDA 2026.3.2 was started with an isolated profile and Speech Viewer, against the same production-published InteractiveServer route in headed Edge.
+
+- 6/6 assertions passed; 0 failed.
+- Browse Mode speech contains Server CPU utilization, the value 42 percent, and after the server event the updated value 52 percent. The accessibility tree reports LocalizedControlType=meter and IsKeyboardFocusable=false; NVDA's uttered role text is progress bar.
+- The Gauge itself is correctly not a keyboard stop; the sample increment button is keyboard-focusable and was activated with Enter. The SVG remains decorative and the host exposes the value.
+- Machine report: native-nvda/report.json; UIA inventory: native-nvda/edge-nvda-gauge-uia.json; speech transcript: native-nvda/edge-nvda-gauge-speech.txt; screenshot: native-nvda/edge-nvda-gauge.png.
+- The temporary NVDA, Edge and SSR processes were closed; an existing user NVDA session would not be interrupted.
+
+## Design acceptance and remaining boundaries
+
+The three editable Page 95 Penpot boards were re-exported, inspected and relabelled AI REVIEWED · DESIGN ACCEPTED (DELEGATED). A named version was saved at revision 1314: Gauge #487 — AI reviewed design accepted (delegated), 2026-12-15. This records the delegated AI design review, not an independent human designer signature.
+
+No full live browser-to-board pixel-diff was run. Narrator and VoiceOver were not tested. No quantitative performance benchmark or Firefox/Safari runtime matrix was run. These boundaries are explicit; no blanket WCAG or universal assistive-technology certification is claimed.
