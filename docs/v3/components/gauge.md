@@ -108,6 +108,6 @@ Static SSR/prerender renders the named meter host and current ARIA range/value, 
 
 ## Known evidence boundaries
 
-HtmlRenderer tests establish server-rendered meter semantics and the public CLR parameter contract; they do not prove browser layout, animation, focus, spoken assistive technology, or OS theme behavior. Browser-emulated Forced Colors is not native Windows Contrast Themes. Chromium accessibility-tree snapshots do not establish Narrator/NVDA/VoiceOver speech. See [Issue #487 evidence](../quality/evidence/issue-487/README.md) for exact executed checks and remaining limitations.
+HtmlRenderer tests establish server-rendered meter semantics and the public CLR parameter contract; browser/runtime checks establish SVG layout and interaction. Native Windows 11 High Contrast was tested with headed Edge against production-published InteractiveServer (8/8 assertions), and NVDA 2026.3.2 Browse Mode/Speech Viewer read the meter name and 42%/52% values on the same route (6/6 assertions). Narrator and VoiceOver were not tested. No pixel-diff certification or blanket WCAG conformance claim is made. See the Issue #487 evidence log for exact evidence and remaining boundaries.
 
 The original 2.x [Gauge reference](../../components/gauge.md) remains unchanged and is authoritative for released consumers.

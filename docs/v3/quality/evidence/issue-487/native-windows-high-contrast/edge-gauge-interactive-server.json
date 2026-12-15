@@ -1,0 +1,200 @@
+{
+  "issue": 487,
+  "browser": "Microsoft Edge headed Windows session · native High Contrast",
+  "mode": "Production InteractiveServer",
+  "url": "http://127.0.0.1:52969/compatibility/gauge-server",
+  "checks": [
+    {
+      "name": "InteractiveServer hydrates decorative Gauge SVG",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true",
+        "forcedColors": true,
+        "trackAttr": "CanvasText",
+        "trackComputed": "rgb(255, 255, 255)",
+        "expectedCanvasText": "rgb(255, 255, 255)",
+        "valueAttr": "#666",
+        "valueInline": "highlight",
+        "valueComputed": "rgb(142, 227, 240)",
+        "expectedHighlight": "rgb(142, 227, 240)",
+        "textFill": "CanvasText",
+        "textComputed": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "native Windows Forced Colors preference is active (not browser emulation)",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true",
+        "forcedColors": true,
+        "trackAttr": "CanvasText",
+        "trackComputed": "rgb(255, 255, 255)",
+        "expectedCanvasText": "rgb(255, 255, 255)",
+        "valueAttr": "#666",
+        "valueInline": "highlight",
+        "valueComputed": "rgb(142, 227, 240)",
+        "expectedHighlight": "rgb(142, 227, 240)",
+        "textFill": "CanvasText",
+        "textComputed": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "meter exposes its name and initial value",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true",
+        "forcedColors": true,
+        "trackAttr": "CanvasText",
+        "trackComputed": "rgb(255, 255, 255)",
+        "expectedCanvasText": "rgb(255, 255, 255)",
+        "valueAttr": "#666",
+        "valueInline": "highlight",
+        "valueComputed": "rgb(142, 227, 240)",
+        "expectedHighlight": "rgb(142, 227, 240)",
+        "textFill": "CanvasText",
+        "textComputed": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "native HC maps neutral track and SVG text to CanvasText",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true",
+        "forcedColors": true,
+        "trackAttr": "CanvasText",
+        "trackComputed": "rgb(255, 255, 255)",
+        "expectedCanvasText": "rgb(255, 255, 255)",
+        "valueAttr": "#666",
+        "valueInline": "highlight",
+        "valueComputed": "rgb(142, 227, 240)",
+        "expectedHighlight": "rgb(142, 227, 240)",
+        "textFill": "CanvasText",
+        "textComputed": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "native HC maps value arc to Highlight",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "role": "meter",
+        "label": "Server CPU utilization",
+        "min": "0",
+        "max": "100",
+        "now": "42",
+        "text": "42 percent",
+        "svg": true,
+        "hidden": "true",
+        "forcedColors": true,
+        "trackAttr": "CanvasText",
+        "trackComputed": "rgb(255, 255, 255)",
+        "expectedCanvasText": "rgb(255, 255, 255)",
+        "valueAttr": "#666",
+        "valueInline": "highlight",
+        "valueComputed": "rgb(142, 227, 240)",
+        "expectedHighlight": "rgb(142, 227, 240)",
+        "textFill": "CanvasText",
+        "textComputed": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "InteractiveServer event updates meter value/text while preserving host",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "now": "52",
+        "text": "52 percent",
+        "body": "52",
+        "svg": true,
+        "track": "CanvasText",
+        "value": "highlight",
+        "forcedColors": true
+      }
+    },
+    {
+      "name": "Highlight and CanvasText remain active after value update",
+      "passed": true,
+      "detail": {
+        "id": "gauge-server-meter",
+        "now": "52",
+        "text": "52 percent",
+        "body": "52",
+        "svg": true,
+        "track": "CanvasText",
+        "value": "highlight",
+        "forcedColors": true
+      }
+    },
+    {
+      "name": "disposing Gauge by navigation produces no JS/console/network errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\native-windows-high-contrast\\edge-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-487\\native-windows-high-contrast\\edge-server-updated.png"
+  ],
+  "startedAt": "2026-12-15T12:57:48.292Z",
+  "initial": {
+    "id": "gauge-server-meter",
+    "role": "meter",
+    "label": "Server CPU utilization",
+    "min": "0",
+    "max": "100",
+    "now": "42",
+    "text": "42 percent",
+    "svg": true,
+    "hidden": "true",
+    "forcedColors": true,
+    "trackAttr": "CanvasText",
+    "trackComputed": "rgb(255, 255, 255)",
+    "expectedCanvasText": "rgb(255, 255, 255)",
+    "valueAttr": "#666",
+    "valueInline": "highlight",
+    "valueComputed": "rgb(142, 227, 240)",
+    "expectedHighlight": "rgb(142, 227, 240)",
+    "textFill": "CanvasText",
+    "textComputed": "rgb(255, 255, 255)"
+  },
+  "afterNavigation": {
+    "path": "/",
+    "errors": 0
+  },
+  "finishedAt": "2026-12-15T12:57:52.255Z",
+  "passed": 8,
+  "failed": 0
+}

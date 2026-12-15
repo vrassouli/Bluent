@@ -1,6 +1,6 @@
 # Bluent v3 Gauge — Issue #487
 
-> Task skill for the unreleased v3 Gauge implementation. Do not apply to a stable 2.x consumer checkout.
+> Implementation and acceptance evidence merged into bluent-v3 by PR #660. Delegated AI design review, native Windows 11 High Contrast, and NVDA Browse Mode/Speech Viewer checks are accepted for the tested scope. Gauge v3 remains unreleased; do not apply this Skill to a stable 2.x consumer checkout.
 
 ## Sources of truth
 
@@ -20,11 +20,12 @@
 - Focused tests: `tests/RegexSampleGeneratorTest/GaugeRenderSemanticsTests.cs`
 - InteractiveServer fixture/probe: `src/Bluent.UI.Demo.SSR/Components/Pages/GaugeInteractiveServerProbe.razor`, `scripts/quality/probe_v3_gauge_server.mjs`
 
-- Implementation commit: `867eaeb134d6470c8459394d87990c954bc207ae`.
+- Reviewed implementation source head: ac784ec18eb31eb178ba48adc638f7be3b7eba71; merged by PR #660 into bluent-v3 as e6c8f7f1546efc507732825837380ccd749e36bf.
+- Acceptance evidence and native QA harness: docs/v3/quality/evidence/issue-487/README.md, scripts/quality/run_v3_gauge_native_highcontrast.ps1, and scripts/quality/run_v3_gauge_nvda.ps1.
 
 ## Workflow and branch isolation
 
-All Issue #487 changes belong on `v3/issue-487-gauge`, based on `bluent-v3`; its PR targets `bluent-v3` only. Never merge/cherry-pick/publish v3 work to `Dev`, `main`, stable branches or 2.x packages. Keep Project #5 Status aligned with the actual workflow. The component may move to Review only after the exact-head WASM and InteractiveServer probes, full CI, design/evidence review, and PR are ready.
+Implementation is integrated into bluent-v3 by PR #660. The follow-up acceptance/evidence changes are made on v3/issue-487-acceptance, based on bluent-v3, and target bluent-v3 only. Never merge/cherry-pick/publish v3 work to Dev, main, stable branches or 2.x packages. Keep Project #5 Status aligned with the actual workflow: Done only after evidence and integration are accepted.
 
 ## Public API and boundaries
 
@@ -74,6 +75,19 @@ git diff --check
 ```
 
 Run the Edge WebAssembly matrix with `node scripts/quality/probe_v3_gauge.mjs http://localhost:5016`. For InteractiveServer, publish `src/Bluent.UI.Demo.SSR`, run the published host from its publish folder, and execute `node scripts/quality/probe_v3_gauge_server.mjs http://127.0.0.1:5089`. The latter verifies circuit hydration, post-hydration SVG creation, a server event updating the value and accessible formatter, and navigation/disposal. Local renderer/source-contract tests do not prove browser behavior. Browser-emulated Forced Colors is not native Windows Contrast Themes; accessibility-tree/browser checks do not prove spoken Narrator/NVDA/VoiceOver output. Never claim unrun native AT or pixel-diff acceptance.
-## Design review status
+## Design and native accessibility acceptance
 
-The three Page 95 boards are editable and PNG-exported/visually inspected. Layout clipping found during export was corrected. They remain DRAFT; this does not imply a human designer signature, pixel-diff certification or maintainer sign-off. Full live browser-to-board pixel parity and a human designer/maintainer decision remain distinct evidence gates.
+The three editable Page 95 boards were reviewed/exported and labelled AI REVIEWED · DESIGN ACCEPTED (DELEGATED). A named Penpot file version was saved at revision 1314 (Gauge #487 — AI reviewed design accepted (delegated), 2026-12-15). This is delegated AI design acceptance, not human designer sign-off or pixel-diff certification.
+
+Native Windows 11 High Contrast + headed Edge + production InteractiveServer passed 8/8. NVDA 2026.3.2 Browse Mode/Speech Viewer + headed Edge + production InteractiveServer passed 6/6, reading Server CPU utilization with 42 percent and after update 52 percent. NVDA utters the semantic role as progress bar; the OS/UIA localized type reports meter. Narrator and VoiceOver have not been tested. Evidence is under docs/v3/quality/evidence/issue-487/native-windows-high-contrast/ and native-nvda/.
+
+The High Contrast runner restores the original OS state exactly and uses only an isolated Edge profile. The NVDA runner uses an isolated NVDA configuration, refuses to take over an existing running NVDA session, and cleans up its own temporary processes.
+
+## Native Windows and NVDA acceptance runners
+
+Run from the repository root on Windows 11 with Microsoft Edge installed:
+
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_gauge_native_highcontrast.ps1
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_gauge_nvda.ps1
+
+The native High Contrast runner enables a native OS scheme only for the test window, then restores the previous flags and scheme exactly. The NVDA runner starts an isolated profile and Speech Viewer; it refuses to take over a real existing NVDA session. Both runners use a production-published InteractiveServer host and an isolated headed Edge profile. Inspect the retained JSON, transcript and PNG evidence after execution.

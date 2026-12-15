@@ -1,6 +1,6 @@
 # Gauge — design and API contract (#487)
 
-> **Status: AI-reviewed and implementation-aligned design proposal / DRAFT.** The three editable source-owned boards have undergone AI visual/source review against the current Gauge behavior. This is not a maintainer sign-off, independent human designer signature, pixel-diff result, or release approval.
+> **Status: AI REVIEWED · DESIGN ACCEPTED (DELEGATED), 2026-12-15.** The three editable Page 95 boards were re-exported and reviewed against the implementation, then renamed and relabelled to show delegated design acceptance. A named Penpot version was saved: Gauge #487 — AI reviewed design accepted (delegated), 2026-12-15 (revision 1314). This is AI-performed delegated acceptance, not a human designer signature, pixel-diff certification, or release approval.
 
 ## Ownership and provenance
 
@@ -49,7 +49,7 @@ No `ValueChanged` or two-way binding is added. `Value` is display input. Inherit
 - The SVG is decorative (`aria-hidden="true"`, `focusable="false"`). It does not create an additional tab stop.
 - Gauge is read-only. Do not assign `role="slider"`, do not add keyboard mutation semantics, and do not put interactive controls inside the SVG.
 - Consumers provide equivalent text or tabular context for important measurements. Color is never the sole communication channel.
-- Browser accessibility-tree observations are not spoken Narrator/NVDA/VoiceOver verification.
+- Native Windows 11 High Contrast was verified with headed Edge against the production-published InteractiveServer fixture (8/8 assertions); NVDA 2026.3.2 Browse Mode and Speech Viewer were verified against the same route (6/6 assertions). Narrator and VoiceOver were not tested.
 
 ## Lifecycle and configuration contract
 
@@ -61,4 +61,4 @@ The JS adapter must own and deterministically release its MutationObserver, medi
 
 ## Source and design review status
 
-Three editable boards were created on the correct Page 95 in the owned Bluent v3 Penpot file. AI-performed visual review re-exported all three boards and aligned each meter specimen to the same 270° SVG geometry, 72% arc extent, 9-unit stroke and round value cap; the Light, Dark, Forced Colors and three responsive specimens now use real editable SVG paths. The Forced Colors note explicitly maps CanvasText to track/text and Highlight to the value arc. The Dispose card copy was resized so it no longer clips. The boards remain DRAFT: this is not an independent human designer signature, pixel-diff certification or maintainer sign-off; full live browser-to-board pixel parity and a human maintainer decision remain outstanding.
+The three editable boards on the correct Page 95 were re-exported and visually reviewed against the implementation. Each specimen uses the 270° SVG geometry, 72% arc extent, 9-unit stroke and round value cap; Light, Dark, Forced Colors and three responsive specimens use editable SVG paths. The Forced Colors note maps CanvasText to track/text and Highlight to the value arc. The Dispose card copy no longer clips. All three boards and their kicker labels now read AI REVIEWED · DESIGN ACCEPTED (DELEGATED). The Penpot file has a named snapshot at revision 1314 (Gauge #487 — AI reviewed design accepted (delegated), 2026-12-15). No human designer signature, pixel-diff certification, or cross-browser screenshot-diff is claimed.
