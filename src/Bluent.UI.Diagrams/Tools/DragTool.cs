@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Commands.Basic;
+using Bluent.UI.Diagrams.Commands.Basic;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Extensions;
 using Microsoft.AspNetCore.Components.Web;
@@ -47,6 +47,17 @@ internal class DragTool : SinglePointerToolBase
             }
         }
 
+        _panStart = null;
+        _dragStart = null;
+        _dragDelta = null;
+    }
+
+    protected override void OnTargetPointerCancelled()
+    {
+        foreach (var element in Canvas.SelectedElements.OfType<IDrawingElement>())
+            element.CancelDrag();
+
+        Canvas.CancelPan();
         _panStart = null;
         _dragStart = null;
         _dragDelta = null;

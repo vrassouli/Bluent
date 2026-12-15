@@ -108,7 +108,7 @@ This change is source-compatible for consumers of the existing three components.
 2. Icon-only helpers use the localized Tooltip as their MenuLabel fallback when Text is omitted.
 3. Command notifications are renderer-dispatched, stale manager events are ignored after replacement, and subscriptions are detached on disposal.
 
-The old 2.x reference and assets are not edited. See migration entry M77 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md).
+The old 2.x reference and assets are not edited. See migration entry M78 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md).
 
 ## Source and verification
 

@@ -9,7 +9,7 @@
 - Preserve the existing Save/Undo/Redo helper API while refreshing all three buttons from CommandManager command and save-point notifications. Undo/Redo now immediately reflect Reset().
 - Marshal helper notifications through the Blazor renderer dispatcher, switch subscriptions safely when a document supplies a new CommandManager, and dispose event subscriptions deterministically.
 - Use the caller-localized Tooltip as the accessible label fallback for icon-only helpers, without adding public parameters.
-- Add a dedicated interactive document editor showcase, Persian RTL example, canonical v3 reference, Penpot-backed design/API contract, source/asset inventory, M77 migration note, task Skill and retained evidence. This is unreleased v3 work; legacy 2.x assets remain unchanged.
+- Add a dedicated interactive document editor showcase, Persian RTL example, canonical v3 reference, Penpot-backed design/API contract, source/asset inventory, M78 migration note, task Skill and retained evidence. This is unreleased v3 work; legacy 2.x assets remain unchanged.
 
 ### Gauge (#487) — dynamic SVG configuration and meter accessibility
 

@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Components;
+using Bluent.UI.Diagrams.Components;
 using Bluent.UI.Diagrams.Tools.Drawings;
 using Microsoft.AspNetCore.Components.Web;
 using System.ComponentModel;
@@ -33,6 +33,12 @@ public abstract class ElementDrawingToolBase : IElementDrawingTool
 
     public void Register(DrawingCanvas svgCanvas)
     {
+        if (ReferenceEquals(Canvas, svgCanvas))
+            return;
+
+        if (Canvas is not null)
+            Unregister();
+
         Canvas = svgCanvas;
         Canvas.PointerDown += OnPointerDown;
         Canvas.PointerUp += OnPointerUp;
@@ -43,14 +49,27 @@ public abstract class ElementDrawingToolBase : IElementDrawingTool
 
     public void Unregister()
     {
-        if (Canvas is not null)
+        var canvas = Canvas;
+        if (canvas is null)
+            return;
+
+        try
         {
-            Canvas.PointerDown -= OnPointerDown;
-            Canvas.PointerUp -= OnPointerUp;
-            Canvas.PointerCancel -= OnPointerCancel;
-            Canvas.PointerMove -= OnPointerMove;
-            Canvas.PointerLeave -= OnPointerLeave;
+            OnUnregister();
         }
+        finally
+        {
+            canvas.PointerDown -= OnPointerDown;
+            canvas.PointerUp -= OnPointerUp;
+            canvas.PointerCancel -= OnPointerCancel;
+            canvas.PointerMove -= OnPointerMove;
+            canvas.PointerLeave -= OnPointerLeave;
+            Canvas = null;
+        }
+    }
+
+    protected virtual void OnUnregister()
+    {
     }
 
     private void OnPointerDown(object? sender, PointerEventArgs e)

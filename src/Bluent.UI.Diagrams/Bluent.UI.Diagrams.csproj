@@ -41,6 +41,7 @@
     <ItemGroup>
         <PackageReference Include="BuildBundlerMinifier2022" Version="2.9.11" />
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.16" />
     </ItemGroup>
 
     <ItemGroup>
