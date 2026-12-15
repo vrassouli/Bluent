@@ -135,4 +135,3 @@ public sealed class DataGridColumnContractTests
 
     private sealed record Order(int Number, string Name);
 }
-
