@@ -13,6 +13,7 @@
 | Family v3 issue is Done and accepted PR merged to `bluent-v3` | Merged source, canonical component page, demo, Skill, migration ledger | Document precisely what was accepted on `bluent-v3`; still not a stable v3 NuGet release |
 | Family is Charts/Diagrams/Utilities or a Bluent extension | Inventory owner and appropriate v3 issue | Preserve extension behavior, do not fabricate a nonexistent Fluent equivalent |
 
+**Chart Dataset example:** Issue #509 is **In progress** on `v3/issue-509-chart-dataset`, targeting `bluent-v3`. Use the [canonical v3 Dataset reference](../../../docs/v3/components/chart-dataset.md), [design/API contract](../../../docs/v3/design/CHART-DATASET-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../../../docs/v3/design/CHART-DATASET-API-ASSET-INVENTORY.md) and [task Skill](../bluent-v3-chart-dataset/SKILL.md). Dataset is a declarative, non-visual Chart child; the parent owns category ordering, canvas, keyboard/ARIA and responsive/theme behavior. The owned Penpot Page 104 boards are engineering proposals, not human designer sign-off. The 2.x Chart consumer reference remains authoritative for released packages.
 ## Source precedence
 
 Use the exact package revision for consumers. For v3 implementation use: accepted architectural decision → owned Penpot design with file/page/variant IDs → real merged source/typed API → verified demo/test → documented migration. Treat draft token names, guessed imports and unmerged experimental CSS as tentative even if CI passed.
