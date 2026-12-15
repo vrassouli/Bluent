@@ -33,3 +33,8 @@ ElementHost owns focusable named SVG group, focus ring and selection visuals. Dr
 
 ## Verification
 Run focused DiagramRenderSemanticsTests, Bluent.UI.Diagrams Release build, Demo.Pages Release build, full solution Release build/test, docs/Skill/Markdown contract scripts, and git diff --check. Then exercise /components/basic-shapes in a real browser: live updates, 390px and desktop, Light/Dark, LTR/RTL, focus, console/network and disposal. Browser emulation is not native OS Contrast Themes or spoken NVDA/Narrator/VoiceOver evidence.
+## Local interactive demo verification — 2026-12-15
+
+The showcase is hosted by src/Bluent.UI.Demo (Blazor WebAssembly). For local interactive verification, build and run its Debug configuration with the Debug index base path /; the SSR host is static and does not validate event binding. The Release published base path is /Bluent/, so opening a Release app at / can produce misleading boot/download failures.
+
+The dedicated Edge run on VHD-PC4 verified live Circle/Line/Rect parameter changes, keyboard focus visibility, desktop and 390px responsive layout, and the app-level Dark/RTL modes. BasicShapes.razor.css is the page-scoped styling source; keep the CSS isolated to the showcase and avoid introducing global tokens or component APIs for demo-only layout work.
