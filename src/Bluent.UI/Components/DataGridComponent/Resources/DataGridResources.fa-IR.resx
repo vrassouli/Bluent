@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -6,4 +6,4 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="UnableToLoadRecords" xml:space="preserve"><value>بارگذاری اطلاعات ناموفق بود.</value></data>
   <data name="NoRecordsToDisplay" xml:space="preserve"><value>رکوردی برای نمایش وجود ندارد.</value></data>
-</root>
+<data name="SortColumnAscending" xml:space="preserve"><value>مرتب‌سازی {0} به‌صورت صعودی</value></data><data name="SortColumnDescending" xml:space="preserve"><value>مرتب‌سازی {0} به‌صورت نزولی</value></data><data name="ClearColumnSort" xml:space="preserve"><value>حذف مرتب‌سازی {0}</value></data></root>

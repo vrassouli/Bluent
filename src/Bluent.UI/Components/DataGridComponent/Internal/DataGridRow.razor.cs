@@ -19,8 +19,8 @@ public partial class DataGridRow<TItem>
     {
         var columns = Columns.ToArray();
 
-        _renderedColumns = columns.Where(column => column.Freezed)
-            .Concat(columns.Where(column => !column.Freezed))
+        _renderedColumns = columns.Where(column => column.IsFrozen)
+            .Concat(columns.Where(column => !column.IsFrozen))
             .ToArray();
 
         base.OnParametersSet();
@@ -32,7 +32,7 @@ public partial class DataGridRow<TItem>
 
         for (var index = 0; index < columnIndex; index++)
         {
-            if (_renderedColumns[index].Freezed)
+            if (_renderedColumns[index].IsFrozen)
                 offset += _renderedColumns[index].Width;
         }
 

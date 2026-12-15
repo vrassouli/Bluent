@@ -135,11 +135,21 @@ async function press(key) {
         ArrowDown: [40, "ArrowDown"], ArrowUp: [38, "ArrowUp"],
         ArrowLeft: [37, "ArrowLeft"], ArrowRight: [39, "ArrowRight"],
         Home: [36, "Home"], End: [35, "End"],
-        PageDown: [34, "PageDown"], PageUp: [33, "PageUp"]
+        PageDown: [34, "PageDown"], PageUp: [33, "PageUp"],
+        Enter: [13, "Enter", "Enter"], Space: [32, "Space", " "]
     };
-    const [windowsVirtualKeyCode, code] = keys[key];
-    await send("Input.dispatchKeyEvent", { type:"keyDown", key, code, windowsVirtualKeyCode });
-    await send("Input.dispatchKeyEvent", { type:"keyUp", key, code, windowsVirtualKeyCode });
+    const [windowsVirtualKeyCode, code, keyValue] = keys[key];
+    const dispatchKey = keyValue ?? key;
+    const text = key === "Enter" ? "\\r" : (key === "Space" ? " " : undefined);
+    const keyText = key === "Enter" ? "\r" : (key === "Space" ? " " : undefined);
+    await send("Input.dispatchKeyEvent", {
+        type:"keyDown", key:dispatchKey, code, windowsVirtualKeyCode,
+        nativeVirtualKeyCode:windowsVirtualKeyCode, text:keyText, unmodifiedText:keyText
+    });
+    await send("Input.dispatchKeyEvent", {
+        type:"keyUp", key:dispatchKey, code, windowsVirtualKeyCode,
+        nativeVirtualKeyCode:windowsVirtualKeyCode
+    });
 }
 
 async function screenshot(fileName) {
@@ -207,6 +217,137 @@ try {
     record("provider reaches a non-busy rendered state",
         initial.grids.every(grid => grid.busy !== "true" && grid.dataRows >= 0), initial.grids);
     await screenshot(`${browserName.toLowerCase()}-${runtimeSlug}-data-grid-initial.png`);
+
+    const sortInitial = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid?.querySelectorAll('.header [role="columnheader"]') ?? [])
+            .find(item => item.querySelector('.bui-data-grid-sort-button'));
+        const button = header?.querySelector('.bui-data-grid-sort-button');
+        const firstRow = Array.from(grid?.querySelectorAll('.content [role="row"]') ?? [])
+            .find(row => row.querySelector('[role="gridcell"]'));
+        return {
+            gridFound:!!grid,
+            headerFound:!!header,
+            nativeButton:button?.tagName === 'BUTTON',
+            label:button?.getAttribute('aria-label'),
+            initialSort:header?.getAttribute('aria-sort'),
+            initialBirthdate:firstRow?.querySelectorAll('[role="gridcell"]')[2]?.textContent?.trim()
+        };
+    })()`);
+    record("sortable column renders a native header button with localized action name",
+        sortInitial.gridFound && sortInitial.headerFound && sortInitial.nativeButton &&
+        sortInitial.label?.includes("Birth date") && sortInitial.label?.includes("ascending"),
+        sortInitial);
+    record("sortable column starts in neutral aria-sort state", sortInitial.initialSort === null, sortInitial);
+
+    await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        grid.querySelector('.header .bui-data-grid-sort-button').click();
+    })()`);
+    await waitFor(() => evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        return Array.from(grid?.querySelectorAll('.header [role="columnheader"]') ?? []).find(item => item.querySelector('.bui-data-grid-sort-button'))?.getAttribute('aria-sort') === 'ascending';
+    })()`), 10000);
+    const sortAscending = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid.querySelectorAll('.header [role="columnheader"]')).find(item => item.querySelector('.bui-data-grid-sort-button'));
+        const button = header.querySelector('.bui-data-grid-sort-button');
+        const firstRow = Array.from(grid.querySelectorAll('.content [role="row"]'))
+            .find(row => row.querySelector('[role="gridcell"]'));
+        return {
+            direction:header.getAttribute('aria-sort'),
+            label:button.getAttribute('aria-label'),
+            firstBirthdate:firstRow?.querySelectorAll('[role="gridcell"]')[2]?.textContent?.trim()
+        };
+    })()`);
+    record("sort click requests ascending and provider returns reordered data",
+        sortAscending.direction === "ascending" && sortAscending.firstBirthdate !== sortInitial.initialBirthdate,
+        { sortInitial, sortAscending });
+
+    const enterFocus = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const button = grid.querySelector('.header .bui-data-grid-sort-button');
+        window.__bluentSortKeyEvents = [];
+        for (const name of ['keydown', 'keypress', 'keyup', 'click']) {
+            button.addEventListener(name, event => window.__bluentSortKeyEvents.push({
+                type:name, key:event.key, code:event.code, trusted:event.isTrusted,
+                active:document.activeElement === button
+            }));
+        }
+        button.focus();
+        return { focused:document.activeElement === button, label:button.getAttribute('aria-label') };
+    })()`);
+    record("sortable header button can receive keyboard focus", enterFocus.focused, enterFocus);
+    await press("Enter");
+    await delay(500);
+    const enterDebug = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid.querySelectorAll('.header [role="columnheader"]'))
+            .find(item => item.querySelector('.bui-data-grid-sort-button'));
+        const button = header.querySelector('.bui-data-grid-sort-button');
+        return {
+            direction:header.getAttribute('aria-sort'),
+            label:button.getAttribute('aria-label'),
+            focused:document.activeElement === button,
+            events:window.__bluentSortKeyEvents
+        };
+    })()`);
+    record("Enter keyboard activation requests descending",
+        enterDebug.direction === "descending", enterDebug);
+    if (enterDebug.direction !== "descending")
+        throw new Error("Native Enter activation did not request descending sort: " + JSON.stringify(enterDebug));
+    const sortDescending = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid.querySelectorAll('.header [role="columnheader"]')).find(item => item.querySelector('.bui-data-grid-sort-button'));
+        const button = header.querySelector('.bui-data-grid-sort-button');
+        const firstRow = Array.from(grid.querySelectorAll('.content [role="row"]'))
+            .find(row => row.querySelector('[role="gridcell"]'));
+        return {
+            direction:header.getAttribute('aria-sort'),
+            label:button.getAttribute('aria-label'),
+            firstBirthdate:firstRow?.querySelectorAll('[role="gridcell"]')[2]?.textContent?.trim(),
+            focused:document.activeElement === button
+        };
+    })()`);
+    record("Enter requests descending and keeps focus on the native button",
+        sortDescending.direction === "descending" && sortDescending.focused &&
+        sortDescending.firstBirthdate !== sortAscending.firstBirthdate &&
+        sortDescending.label?.includes("Clear sorting"),
+        sortDescending);
+
+    await press("Space");
+    await waitFor(() => evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid?.querySelectorAll('.header [role="columnheader"]') ?? []).find(item => item.querySelector('.bui-data-grid-sort-button'));
+        return header && !header.hasAttribute('aria-sort');
+    })()`), 10000);
+    const sortCleared = await evaluate(`(() => {
+        const grid = Array.from(document.querySelectorAll('[role="grid"]'))
+            .find(item => item.getAttribute('aria-label') === 'People records');
+        const header = Array.from(grid.querySelectorAll('.header [role="columnheader"]')).find(item => item.querySelector('.bui-data-grid-sort-button'));
+        const button = header.querySelector('.bui-data-grid-sort-button');
+        const firstRow = Array.from(grid.querySelectorAll('.content [role="row"]'))
+            .find(row => row.querySelector('[role="gridcell"]'));
+        return {
+            direction:header.getAttribute('aria-sort'),
+            label:button.getAttribute('aria-label'),
+            firstBirthdate:firstRow?.querySelectorAll('[role="gridcell"]')[2]?.textContent?.trim(),
+            focused:document.activeElement === button
+        };
+    })()`);
+    record("Space clears sorting and restores provider original order",
+        sortCleared.direction === null && sortCleared.focused &&
+        sortCleared.firstBirthdate === sortInitial.initialBirthdate &&
+        sortCleared.label?.includes("ascending"),
+        sortCleared);
 
     const gridIndex = Math.max(0, initial.grids.findIndex(grid => grid.label?.includes("custom cell")));
     await evaluate(`(() => { const g=document.querySelectorAll('[role="grid"]')[${gridIndex}]; g.focus(); return document.activeElement===g; })()`);

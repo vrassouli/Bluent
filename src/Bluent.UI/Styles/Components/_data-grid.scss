@@ -85,6 +85,36 @@
                 background-color: var(--colorNeutralBackground2);
             }
 
+            > .bui-data-grid-sort-button {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--spacingHorizontalS);
+                width: 100%;
+                min-width: 0;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font: inherit;
+                text-align: start;
+                cursor: pointer;
+
+                &:focus-visible {
+                    outline: 2px solid var(--colorBrandBackground);
+                    outline-offset: 2px;
+                    border-radius: var(--borderRadiusSmall);
+                }
+
+                .content { flex: 1 1 auto; }
+
+                .bui-data-grid-sort-indicator {
+                    flex: 0 0 auto;
+                    color: var(--colorNeutralForeground2);
+                    font-size: var(--fontSize200);
+                }
+            }
+
             &.is-active {
                 outline: 2px solid var(--colorBrandBackground);
                 outline-offset: -2px;
@@ -152,6 +182,9 @@
             &.is-frozen {
                 border-inline-end: 1px solid CanvasText;
             }
+
+            > .bui-data-grid-sort-button:focus-visible { outline-color: Highlight; }
+            .bui-data-grid-sort-indicator { color: CanvasText; }
         }
 
         .data-row-placeholder .skeleton {

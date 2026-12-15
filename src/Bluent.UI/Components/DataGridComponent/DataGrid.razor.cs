@@ -272,20 +272,20 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
 
     internal void AddColumn(DataGridColumn<TItem> column)
     {
-        if (_columns.Contains(column))
-            return;
+        var activeColumn = _columns.ElementAtOrDefault(_activeColumnIndex);
+        _columns.Remove(column);
 
-        if (column.Freezed) {
-            var firstScrollable = _columns.FindIndex(existing => !existing.Freezed);
-            if (firstScrollable < 0)
-                _columns.Add(column);
-            else
-                _columns.Insert(firstScrollable, column);
-        }
-        else
-        {
-            _columns.Add(column);
-        }
+        var insertionIndex = column.IsFrozen
+            ? _columns.FindLastIndex(existing => existing.IsFrozen) + 1
+            : _columns.Count;
+
+        _columns.Insert(insertionIndex, column);
+
+        var retainedActiveColumn = activeColumn is not null && _columns.Contains(activeColumn)
+            ? activeColumn
+            : column;
+
+        _activeColumnIndex = Math.Max(0, _columns.IndexOf(retainedActiveColumn));
         _ = InvokeAsync(StateHasChanged);
     }
 
