@@ -72,6 +72,10 @@ def check_browser_contract(workflow:str, probe:str)->None:
                  "probe_v3_compatibility_runtime.mjs","if: always()",
                  "actions/upload-artifact@v4","retention-days: 7"):
         need(term in workflow,"missing actual browser evidence gate: "+term)
+    for term in ("const nativeTextKeys=[", "Input.dispatchKeyEvent", "window.__v3InputEvents", "two-way TextField binding receives trusted native text input",
+                 "window.__v3EnterEvents", "real native Enter callback response",
+                 "enterEvidence.events?.clicks?.length===1"):
+        need(term in probe, "native browser input evidence contract missing: " + term)
     for term in ("Page.captureScreenshot","Input.dispatchKeyEvent",
                  "compatibility-input","bound-value","event-count",
                  "forced-colors","prefers-reduced-motion","const screenshots=",

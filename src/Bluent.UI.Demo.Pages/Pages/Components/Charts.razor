@@ -232,21 +232,8 @@
                 <Dataset ChartType="ChartType.Line" Data="_forecast" Label="Forecast" Smooth />
             </Chart>
         </section>
+        <DynamicGaugeBuilder />
 
-        <h3>Gauge (separate SVG visualization)</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Gauge role="meter"
-                   aria-label="Service availability, 64 percent"
-                   aria-valuemin="0"
-                   aria-valuemax="100"
-                   aria-valuenow="64"
-                   FormatValue="FormatGaugeValue"
-                   Colors="@_gaugeColors"
-                   StartAngle="180"
-                   EndAngle="0"
-                   Value="64"
-                   Style="width: 200px" />
-        </section>
     </div>
 </div>
 
