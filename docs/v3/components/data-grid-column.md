@@ -1,6 +1,6 @@
 # DataGridColumn<TItem> — Bluent v3 reference (#508)
 
-> Status: implementation in progress on v3/issue-508-datagrid-column; unreleased. Existing 2.x DataGridColumn documentation remains authoritative for released packages.
+> Status: implementation complete on v3/issue-508-datagrid-column; rebased verification underway; unreleased. Existing 2.x DataGridColumn documentation remains authoritative for released packages.
 
 ## Purpose and ownership
 

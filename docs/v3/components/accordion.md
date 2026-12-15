@@ -66,6 +66,7 @@ Use the application's existing Bluent stylesheet links; Accordion does not add a
 | `Expanded` | `bool` | `false` | Current expanded state. |
 | `ExpandedChanged` | `EventCallback<bool>` | — | Receives the new expanded state after a transition. Supports `@bind-Expanded`. |
 | `DeferredLoading` | `bool` | `false` | Defers rendering `ChildContent` while collapsed. The child subtree is removed on collapse and mounted again on the next expansion. |
+| `Disabled` | `bool` | `false` | Disables the disclosure trigger without rewriting `Expanded`; independent `HeaderAction` controls and programmatic methods remain available. Added by #507. |
 | `PanelClasses` | `string?` | `null` | Additional classes on the panel container. |
 | `ExpandedClasses` | `string?` | `null` | Additional root classes while expanded. |
 | `CollapsedClasses` | `string?` | `null` | Additional root classes while collapsed. |
@@ -74,7 +75,7 @@ Use the application's existing Bluent stylesheet links; Accordion does not add a
 
 Public methods on `AccordionPanel` are `Expand()`, `Collapse()` and `Toggle()`. They are also callable through a Razor component reference.
 
-The sole additive public API in #469, `HeadingLevel`, has an exact Release-CLR migration review and regression pin: [Accordion #469 API migration review](../design/ACCORDION-API-MIGRATION-REVIEW.md).
+The `HeadingLevel` addition from #469 has an exact Release-CLR migration review and regression pin: [Accordion #469 API migration review](../design/ACCORDION-API-MIGRATION-REVIEW.md). The independently tracked `Disabled` extension is specified in [AccordionPanel #507 design/API contract](../design/ACCORDIONPANEL-DESIGN-AND-API-CONTRACT.md) and its [public API/asset inventory](../design/ACCORDIONPANEL-API-ASSET-INVENTORY.md).
 
 ### Inherited members
 
@@ -90,6 +91,7 @@ The `HeaderAction` names are intentionally different: on `Accordion` it is the `
 - The panel container is kept in the DOM with its stable ID even while collapsed. This keeps the disclosure's `aria-controls` reference valid.
 - `DeferredLoading` controls only the child subtree. When the panel is collapsed its content is removed; when expanded it is rendered again. It is not a cache or a data-loading service.
 - `HeaderAction` is a sibling of the disclosure button. Clicking an action does not invoke the panel's disclosure handler.
+- `Disabled=true` sets the native `disabled` state on the disclosure button and blocks pointer/keyboard disclosure activation. It does not change `Expanded` and does not disable independent controls inside the separate `HeaderAction` slot. The public `Expand()`, `Collapse()` and `Toggle()` methods remain callable by the owning application.
 
 ## Accessibility contract
 
@@ -101,7 +103,7 @@ The header is a native `button type="button"` inside a heading container with `r
 
 The controlled panel has `aria-labelledby` pointing back to the trigger. A `role="region"` landmark is added for single-open accordions; it is omitted when `Multiple=true` to avoid generating a large set of simultaneously available landmarks. The panel remains labelled in both cases.
 
-The browser provides native Tab / Shift+Tab navigation and Enter / Space button activation. Accordion does not add arrow-key navigation, a roving tab stop, a custom key handler, or a focus trap. The action slot must contain its own accessible controls and remains a separate focus stop.
+The browser provides native Tab / Shift+Tab navigation and Enter / Space button activation. Accordion does not add arrow-key navigation, a roving tab stop, a custom key handler, or a focus trap. The action slot must contain its own accessible controls and remains a separate focus stop. When a collapse hides or removes the currently focused panel subtree, focus is restored to that panel's disclosure button after rendering; collapse does not steal focus when it was already outside the panel.
 
 The disclosure uses a visible `:focus-visible` outline, a system `Highlight` fallback under `forced-colors: active`, and reduced-motion handling. Layout uses logical inline properties for RTL. Consumers remain responsible for choosing an appropriate `HeadingLevel` in the surrounding page outline and for giving icon-only action buttons an accessible name.
 
@@ -109,7 +111,7 @@ The disclosure uses a visible `:focus-visible` outline, a system `Highlight` fal
 
 The component uses the approved global Fluent-aligned semantic/theme tokens owned by #418. The Figma-only Accordion token collections are draft design references, not shipped CSS variables and not a new global token contract.
 
-There is one supported component row density. No `Size`, `Density`, `Disabled`, `Loading`, `Error` or `Orientation` parameter is introduced by this work. Header titles may wrap at narrow widths; the action remains an independent control. CSS uses logical padding/margins, and focus/forced-colors/reduced-motion states remain visible.
+There is one supported component row density. No `Size`, `Density`, `Loading`, `Error` or `Orientation` parameter is introduced by this component family. `Disabled` is the scoped AccordionPanel extension from #507; it applies to the disclosure trigger only. Header titles may wrap at narrow widths; the action remains an independent control. CSS uses logical padding/margins, and focus/forced-colors/reduced-motion states remain visible.
 
 ## Migration notes
 
@@ -119,7 +121,8 @@ The v3 DOM intentionally replaces the legacy clickable header wrapper with a sem
 
 ## Design and verification status
 
-- Editable design: [Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc).
+- #469 design: [Figma working file](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc).
+- #507 AccordionPanel extension: [owned Penpot page 102](https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=98b14eb3-7de9-80c9-8009-19c6e072fb57).
 - Anatomy/API: [board 317:3](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-3).
 - States, themes and responsive: [board 317:40](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-40).
 - Keyboard, accessibility and ownership: [board 317:91](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=317-91).

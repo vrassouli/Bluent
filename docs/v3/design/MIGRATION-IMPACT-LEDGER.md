@@ -917,7 +917,16 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Verification and residual boundaries are recorded in `docs/v3/quality/evidence/issue-492/README.md`; native OS Contrast Themes and spoken assistive-technology acceptance require direct evidence and must not be inferred from browser emulation or HtmlRenderer.
 
 
-## M80 — DataGridColumn declarative layout, frozen compatibility and controlled sorting (#508; implementation in progress; unreleased)
+## M80 — AccordionPanel Disabled disclosure and deferred-content focus lifecycle (#507; unreleased)
+
+- Add one additive direct `AccordionPanel.Disabled : bool` parameter, default `false`. Do not add a group-level Disabled parameter or alter the existing `Accordion` public API.
+- `Disabled=true` renders native disabled semantics on the disclosure button and prevents user-initiated disclosure activation. The actual `Expanded` value and `aria-expanded` remain truthful; an already expanded disabled panel stays visible.
+- The independent `HeaderAction` remains a sibling control and is not implicitly disabled. `Expand()`, `Collapse()` and `Toggle()` remain programmatically callable; Disabled is not an authorization boundary.
+- Track focus entry/exit in the stable panel shell. When collapse will hide/remove a subtree that currently owns focus, restore focus to that panel's disclosure button after render. Do not move focus if it was outside the panel. This covers deferred content without adding JS assets.
+- Add the owned Penpot page 102 with editable anatomy/API, visual state/theme/responsive and keyboard/accessibility/lifecycle boards; add the disabled and focus-return demo, canonical API extension, task-specific design/API and asset inventories, compiled API migration review, regression tests, evidence and task Skill.
+- Behavioral migration is additive in v3: existing consumers remain enabled by default; consumers may opt into `Disabled`. Collapsing a focused panel now returns focus to its trigger. No released 2.x API, source, docs, assets or packages change.
+
+## M81 — DataGridColumn declarative layout, frozen compatibility and controlled sorting (#508; implementation complete; unreleased)
 
 - Preserve the existing DataGridColumn<TItem> parameters and defaults: Header, Field, CellClasses, HeaderClasses, ChildContent, Format, Width=150, Wrap=false and Freezed=false. Keep Freezed available as a compatibility alias; introduce Frozen as the preferred spelling without removing the legacy parameter.
 - Recompile the cached Field accessor when the Field expression changes, including clearing the cache when Field becomes null. CSS width output is culture-invariant. Width values must be positive and finite; invalid values fail explicitly rather than yielding invalid CSS.

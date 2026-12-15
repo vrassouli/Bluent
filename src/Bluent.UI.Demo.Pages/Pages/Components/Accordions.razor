@@ -118,6 +118,47 @@
             </Accordion>
         </section>
 
+        <h2>Disabled disclosure and independent header actions</h2>
+        <p>A disabled panel cannot be opened or closed through its disclosure button. An independent header action remains interactive and does not change the panel state.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel Header="Unavailable configuration" HeaderIcon="@FluentIcons.Settings" Disabled>
+                    <ChildContent>
+                        <p>This collapsed panel cannot be opened through its disabled disclosure trigger.</p>
+                    </ChildContent>
+                </AccordionPanel>
+                <AccordionPanel Header="Read-only service snapshot" HeaderIcon="@FluentIcons.Info" Disabled Expanded>
+                    <HeaderAction>
+                        <Button Text="Refresh snapshot" OnClick="RefreshDisabledSnapshot" />
+                    </HeaderAction>
+                    <ChildContent>
+                        <p>This disabled panel remains visibly expanded. Disabled does not silently change its current state.</p>
+                    </ChildContent>
+                </AccordionPanel>
+            </Accordion>
+            <p class="mt-3" role="status">@_disabledSnapshotStatus</p>
+        </section>
+
+        <h2>Deferred content and focus restoration</h2>
+        <p>When a panel is collapsed while focus is inside content that is about to be hidden or removed, focus returns to that panel's disclosure button. Focus elsewhere is not stolen.</p>
+        <section class="p-7 rounded-5 shadow-3 mb-8">
+            <Accordion HeaderAction="AccordionHeaderAction.Toggle">
+                <AccordionPanel @ref="_focusReturnPanel" Header="Keyboard-safe deferred details" HeaderIcon="@FluentIcons.ContactCard" DeferredLoading>
+                    <HeaderAction>
+                        <button type="button" class="bui-button" @onclick="CollapseFocusReturnPanel">Collapse from header action</button>
+                    </HeaderAction>
+                    <ChildContent>
+                        <label for="accordion-focus-demo-input" class="form-label">Contact name</label>
+                        <input id="accordion-focus-demo-input" class="form-control" value="Alex Morgan" />
+                        <div class="mt-3">
+                            <button type="button" class="bui-button" @onclick="CollapseFocusReturnPanel">Collapse and return focus</button>
+                        </div>
+                    </ChildContent>
+                </AccordionPanel>
+            </Accordion>
+            <p class="mt-3" role="status">@_focusReturnStatus</p>
+        </section>
+
         <h2>Heading level, IDs and styling hooks</h2>
         <p>Use HeadingLevel to fit the surrounding document outline. IDs and custom attributes are forwarded by the base component; the panel and trigger IDs are derived from the root ID.</p>
         <section class="p-7 rounded-5 shadow-3 mb-8">
@@ -159,6 +200,9 @@
 @code {
     private string _headerActionStatus = "No header action activated yet.";
     private AccordionPanel? _programmaticPanel;
+    private AccordionPanel? _focusReturnPanel;
+    private string _focusReturnStatus = "No collapse action invoked yet.";
+    private string _disabledSnapshotStatus = "No snapshot action activated yet.";
     private bool _programmaticExpanded;
     private int _expandedChangedCount;
 
@@ -176,6 +220,24 @@
 
     private void EditBillingContact() => RecordHeaderAction("Billing contact");
     private void EditDeliveryInstructions() => RecordHeaderAction("Delivery instructions");
+
+    private void RefreshDisabledSnapshot()
+    {
+        _disabledSnapshotStatus = "Independent action activated while the disclosure remains disabled and expanded.";
+    }
+
+    private void CollapseFocusReturnPanel()
+    {
+        if (_focusReturnPanel is null)
+        {
+            _focusReturnStatus = "Collapse action invoked, but the panel reference is unavailable.";
+            return;
+        }
+
+        var wasExpanded = _focusReturnPanel.Expanded;
+        _focusReturnPanel.Collapse();
+        _focusReturnStatus = $"Collapse action invoked · reference available · before: {wasExpanded} · after: {_focusReturnPanel.Expanded}";
+    }
 
     private void ExpandProgrammaticPanel() => _programmaticPanel?.Expand();
 

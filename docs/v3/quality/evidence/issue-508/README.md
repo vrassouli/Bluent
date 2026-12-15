@@ -1,66 +1,71 @@
 # DataGridColumn #508 — quality evidence and acceptance record
 
-> Current status: implementation in progress; branch v3/issue-508-datagrid-column; unreleased. Project #5 Status remains In progress.
+> Implementation and local delegated engineering review are complete on branch v3/issue-508-datagrid-column. PR #673 targets bluent-v3; the change remains unreleased and is not merged. Exact-head hosted CI is the final evidence gate before Project #5 moves to Review.
 
 ## Design provenance
 
-Editable engineering design in the owned Penpot file Bluent v3 Design System (b64f6665-c9ab-80b5-8008-c4ac99d9d000), page 103 · DataGridColumn anatomy & API contract · #508 (98b14eb3-7de9-80c9-8009-19c7f20b1afa). Boards:
-- anatomy/rendered specimen: 98b14eb3-7de9-80c9-8008-19c7f22af1bf
-- public API/defaults: 98b14eb3-7de9-80c9-8009-19c7f74c19a0
-- interaction/RTL/responsive: 98b14eb3-7de9-80c9-8009-19c7fea12288
+Editable engineering design in the owned Penpot file **Bluent v3 Design System** (b64f6665-c9ab-80b5-8008-c4ac99d9d000), page 103 · DataGridColumn anatomy & API contract · #508 (98b14eb3-7de9-80c9-8009-19c7f20b1afa). Four boards:
+
+- Anatomy/rendered specimen: 98b14eb3-7de9-80c9-8008-19c7f22af1bf
+- Public API/defaults: 98b14eb3-7de9-80c9-8009-19c7f74c19a0
+- Interaction/RTL/responsive: 98b14eb3-7de9-80c9-8009-19c7fea12288
 - #474 integration boundary: 98b14eb3-7de9-80c9-8009-19c80825da07
 
-These are editable engineering artifacts, not independent human designer sign-off or a measured pixel-diff baseline.
+The four editable board structures and content were inspected. The first anatomy board was exported and visually inspected; Penpot's PNG export returned blank images for the three larger boards, so those boards were inspected through their editable hierarchy/text rather than claiming a pixel-level visual export. During that review, two API descriptions were corrected: Freezed is a functional compatibility parameter (not an obsolete alias), and widths are validated/rejected rather than silently normalized. The integration board was corrected to distinguish canonical Frozen from the retained compatibility parameter Freezed.
+
+These are AI-authored engineering design artifacts and an AI-performed design review, not independent human designer sign-off or a measured pixel-diff baseline.
 
 ## Implementation scope
 
-- Preserves original column parameters and defaults, including the functional legacy Freezed parameter.
-- Adds canonical Frozen, DataGridSortDirection and controlled sorting parameters Sortable, SortDirection and OnSort.
-- Corrects stale Field accessor cache when Field changes or is cleared.
-- Validates positive finite widths and emits invariant CSS pixel values.
-- Renders a native keyboard-operable sort button in the header, localized English/fa-IR action names and controlled aria-sort.
-- Keeps actual ordering consumer/provider-owned.
-- Integrates frozen placement with the existing single virtualized row stream; no second provider/virtualizer.
-- Adds isolated provider-owned sorting to the DataGrid showcase.
-- Adds canonical docs, design/API and source inventory, migration M80, task Skill and a compiled CLR regression.
+- Preserves original column parameters/defaults, including functional Freezed compatibility.
+- Adds canonical Frozen, DataGridSortDirection, and controlled sorting parameters Sortable, SortDirection, OnSort.
+- Refreshes/clears the compiled Field accessor when its expression changes.
+- Validates widths as positive finite values and serializes CSS pixels invariantly.
+- Renders native keyboard-operable sortable header buttons, localized English/fa-IR accessible action names, and controlled aria-sort.
+- Leaves actual ordering to the consumer/provider; the callback reports the requested next direction.
+- Keeps frozen and scrollable cells in the existing single virtualized row stream.
+- Adds an isolated provider-owned sortable Birth date specimen to the DataGrid showcase.
+- Adds canonical docs, component/API inventory, migration M81, task Skill, compiled CLR regression, shipped CSS regression, and browser evidence.
 
-## Verification at this checkpoint
+## Verification on the rebased task tree
 
-### Build and tests
+### Build and automated tests
 
-- Focused DataGrid renderer/column contract tests: **19/19 passed** with -warnaserror.
-- Bluent.UI Release build: **0 warnings / 0 errors**.
-- Bluent.UI.Demo.Pages Release build: **0 warnings / 0 errors**.
-- Full Bluent.sln Release build: **0 warnings / 0 errors**.
-- Full solution tests: **791/791 passed**.
-- Compiled CLR metadata check: **140 source candidates**, **106 consumer candidates**, **34 review-classified exports**, **0 missing / ambiguous / hidden**; 140 component records, eight shared bases, 859 declared component properties and 203 methods.
-- Compiled API regression tests: **27/27 passed**, including the #508 additive column contract guard.
+- Sass build passed.
+- Standalone Bluent.UI Release build after explicit minified-asset regeneration: **0 warnings / 0 errors**.
+- Full Bluent.sln Release build with warnaserror: **0 warnings / 0 errors**.
+- Full solution tests: **795/795 passed**, 0 failed, 0 skipped.
+- Focused DataGrid renderer tests: **7/7 passed**.
+- Compiled CLR inventory: **140 component records**, 8 shared bases, **860 declared component properties**, 203 methods; 140 source candidates, 106 consumer candidates, 34 review-classified exports; 0 missing/ambiguous/hidden.
+- Compiled contract regression suite: **29/29 passed**, including the #507 and #508 additive API guards and the shipped frozen-cell CSS regression.
 - Issue #418 additive API ledger tests: **8/8 passed**.
 - Docs contract: **0 findings**.
-- Skill contract: **0 errors**.
-- Markdown links: **475 files checked**.
-- Source inventory audit: **140 candidates / 66 retrieval families**, passed.
-- SCSS build completed; git diff --check passed at the last source checkpoint.
+- Skill contract: **7 reviewed files, 0 errors**.
+- Markdown links: **480 files checked**.
+- Public inventory audit: **140 source candidates / 66 retrieval families**, passed.
+- git diff --check passed at the final source checkpoint.
 
 ### Production browser runtime matrix
 
-The existing production-published DataGrid runner was extended with #508 assertions for native sortable-header rendering, localized accessible name, neutral and active aria-sort, provider-owned ordering, click, Enter, Space and focus preservation. Each browser/runtime combination completed **20/20 assertions**, with **0 page exceptions** and **0 console errors**.
+The same #508 probe was run against the rebased tree in Chrome and Edge, on both WebAssembly and a production-published InteractiveServer host. Each combination passed **20/20 assertions**:
 
-| Browser | WebAssembly | InteractiveServer (production-published) |
+| Browser | WebAssembly | Production InteractiveServer |
 | --- | ---: | ---: |
 | Chrome | 20/20 | 20/20 |
 | Edge | 20/20 | 20/20 |
 
-The browser checks also cover the existing DataGrid family behavior: one virtualized stream, frozen cells, RTL keyboard semantics, narrow viewport, dark theme and browser-emulated forced-colors. Screenshots and JSON assertion records are retained under browser-local/.
+**80/80 total assertions**; all four JSON reports have status=passed, 0 console errors and 0 page exceptions. The matrix covers named grids, one virtualized row group, semantic headers/cells, sticky frozen cells and synchronized header/body scroll, provider state, sortable native button, click/Enter/Space, controlled aria-sort, provider-returned ordering, keyboard focus, RTL navigation, 320px viewport, dark theme and browser-emulated forced colors. Sixteen screenshots (initial, narrow, dark and forced-colors for each combination) and four JSON reports are retained under browser-rebased/.
 
-Forced-colors here is browser emulation, not native Windows Contrast Themes. No spoken screen-reader result or native assistive-technology acceptance is claimed. No human designer sign-off or measured pixel-diff certification is claimed.
+### Shipped CSS regression found and resolved during rebase
 
-## Evidence not yet claimed
+The first post-rebase browser pass correctly exposed that the checked-in minified asset was stale: the source stylesheet contained .is-frozen { position: sticky }, but the old minified bundle consumed by the browser did not. The asset was regenerated through the repository's BuildBundlerMinifier2022 pipeline by deleting only wwwroot/bluent.ui.components.min.css, then building Bluent.UI independently before building/publishing the host. The regenerated asset is 208,002 bytes and contains the frozen selector and position:sticky. A regression test now asserts that the shipped minified frozen-cell rule remains present. The browser matrix was rerun only after regeneration and passed 80/80.
 
-Before moving to Review, still run:
-- full Release solution build and full solution tests on this task branch;
-- final docs/Skills/Markdown contract suite and issue evidence update;
-- production-hosted Chrome/Edge × WebAssembly/InteractiveServer runtime checks for sort click/keyboard, controlled refresh, frozen LTR/RTL layout, responsive behavior, themes, reduced motion and browser forced-colors;
-- exact-head hosted GitHub Actions for the eventual PR.
+## Residual evidence limits
 
-No native Windows Contrast Themes or spoken screen-reader acceptance is claimed. HtmlRenderer and browser-emulated forced-colors are not substitutes for native OS/assistive-technology evidence. No human designer sign-off or pixel-diff certification is claimed.
+- Forced-colors was browser-emulated; native Windows Contrast Themes were not tested.
+- No spoken screen-reader or native assistive-technology acceptance is claimed.
+- No independent human designer sign-off or quantitative pixel-diff is claimed.
+- The three larger Penpot boards could not be raster-exported in this session; their editable structure/text was inspected, and the specific API-copy inconsistencies found were corrected.
+- Exact-head hosted GitHub Actions must be green before moving the actual Project #5 Status to Review.
+
+No stable Dev, main, release branch, v2.x package or deployed asset was changed. This issue does not authorize publishing or final integration into a stable branch.

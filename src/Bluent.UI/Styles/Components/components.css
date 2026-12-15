@@ -52,13 +52,17 @@
   cursor: pointer;
   transition: background-color var(--durationFaster) var(--curveEasyEase), color var(--durationFaster) var(--curveEasyEase);
 }
-.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:hover {
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:hover:not(:disabled) {
   background-color: var(--colorTransparentBackgroundHover);
   color: var(--colorNeutralForeground1Hover);
 }
-.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:active {
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:active:not(:disabled) {
   background-color: var(--colorTransparentBackgroundPressed);
   color: var(--colorNeutralForeground1Pressed);
+}
+.bui-accordion > .accordion-panel > .header > .header-heading > .header-button:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
 }
 .bui-accordion > .accordion-panel > .header > .header-heading > .header-button:focus-visible {
   outline: 2px solid var(--bui-accordion-focus-ring-color, var(--colorBrandBackground));
@@ -125,6 +129,9 @@
 @media (forced-colors: active) {
   .bui-accordion .header-button:focus-visible {
     outline-color: Highlight;
+  }
+  .bui-accordion .header-button:disabled {
+    color: GrayText;
   }
 }
 @media (prefers-reduced-motion: reduce) {
