@@ -1,13 +1,17 @@
-﻿@inherits BluentComponentBase
+@inherits BluentComponentBase
 @using Bluent.UI.Diagrams.Components.Internals
 @using Bluent.UI.Diagrams.Elements.Diagram
 
 <CascadingValue Value="this" IsFixed>
     <div @attributes=AdditionalAttributes
+         role="group"
          id="@Id"
          class="@GetComponentClass()"
          style="@Style">
         <svg cursor="@Cursor"
+             role="group"
+             aria-label="@Localizer["DrawingSurface"]"
+             aria-description="@GetKeyboardInstructions()"
              tabindex="0"
              @onpointerdown="HandlePointerDown"
              @onpointerup="HandlePointerUp"

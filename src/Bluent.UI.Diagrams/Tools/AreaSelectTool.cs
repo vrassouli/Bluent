@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Diagrams.Components;
+using Bluent.UI.Diagrams.Components;
 using Bluent.UI.Diagrams.Elements;
 using Bluent.UI.Diagrams.Elements.Basic;
 using Bluent.UI.Diagrams.Extensions;
@@ -51,6 +51,7 @@ public class AreaSelectTool : ITool
         _canvas.PointerUp -= OnPointerUp;
         _canvas.PointerLeave -= OnPointerLeave;
         _canvas.PointerCancel -= OnPointerCancel;
+        Cancel();
     }
 
     private void OnPointerMove(object? sender, PointerEventArgs e)
@@ -106,13 +107,18 @@ public class AreaSelectTool : ITool
     private void OnPointerLeave(object? sender, PointerEventArgs e)
     {
         if (e.PointerId == _pointerId)
-            SelectElements();
+            Cancel();
     }
 
     private void OnPointerCancel(object? sender, PointerEventArgs e)
     {
         if (e.PointerId == _pointerId)
-            SelectElements();
+            Cancel();
+    }
+
+    private void Cancel()
+    {
+        Reset();
     }
 
     private void SelectElements()
