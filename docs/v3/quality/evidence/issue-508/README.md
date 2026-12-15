@@ -1,6 +1,6 @@
 # DataGridColumn #508 — quality evidence and acceptance record
 
-> Implementation and local delegated engineering review are complete on branch v3/issue-508-datagrid-column (reviewed head cb65178a1649e4a44d66c2d0af06019d256c0e84). PR #673 targets bluent-v3; the change remains unreleased and is not merged. Exact-head hosted CI is the final evidence gate before Project #5 moves to Review. See the AI review record at docs/v3/quality/reviews/issue-508.md.
+> Implementation and delegated AI engineering review are complete on branch v3/issue-508-datagrid-column. The task branch is synchronized with the current bluent-v3 base in merge commit e03d77b2dffc521b069cc094c0e9129d2a7a4ce7 (base parent 2d301902ce10d0020589700a09dfc692c8f0c009). PR #673 targets bluent-v3 and remains open/unmerged pending exact-head hosted CI. Project #5 is already Review; move to Done and close the issue only after CI passes and the PR is merged. See the AI review record at docs/v3/quality/reviews/issue-508.md.
 
 ## Design provenance
 
@@ -34,7 +34,7 @@ These are AI-authored engineering design artifacts and an AI-performed design re
 - Sass build passed.
 - Standalone Bluent.UI Release build after explicit minified-asset regeneration: **0 warnings / 0 errors**.
 - Full Bluent.sln Release build with warnaserror: **0 warnings / 0 errors**.
-- Full solution tests: **795/795 passed**, 0 failed, 0 skipped.
+- Full solution tests on the synchronized merge tree: **803/803 passed**, 0 failed, 0 skipped.
 - Focused DataGrid renderer tests: **7/7 passed**.
 - Compiled CLR inventory: **140 component records**, 8 shared bases, **860 declared component properties**, 203 methods; 140 source candidates, 106 consumer candidates, 34 review-classified exports; 0 missing/ambiguous/hidden.
 - Compiled contract regression suite: **29/29 passed**, including the #507 and #508 additive API guards and the shipped frozen-cell CSS regression.
@@ -54,7 +54,7 @@ The same #508 probe was run against the rebased tree in Chrome and Edge, on both
 | Chrome | 20/20 | 20/20 |
 | Edge | 20/20 | 20/20 |
 
-**80/80 total assertions**; all four JSON reports have status=passed, 0 console errors and 0 page exceptions. The matrix covers named grids, one virtualized row group, semantic headers/cells, sticky frozen cells and synchronized header/body scroll, provider state, sortable native button, click/Enter/Space, controlled aria-sort, provider-returned ordering, keyboard focus, RTL navigation, 320px viewport, dark theme and browser-emulated forced colors. Sixteen screenshots (initial, narrow, dark and forced-colors for each combination) and four JSON reports are retained under browser-rebased/.
+**80/80 total assertions**; all four JSON reports have status=passed, 0 console errors and 0 page exceptions. The matrix covers named grids, one virtualized row group, semantic headers/cells, sticky frozen cells and synchronized header/body scroll, provider state, sortable native button, click/Enter/Space, controlled aria-sort, provider-returned ordering, keyboard focus, RTL navigation, 320px viewport, dark theme and browser-emulated forced colors. Sixteen screenshots (initial, narrow, dark and forced-colors for each combination) and four JSON reports are retained under browser-rebased/. A fresh rerun on the current synchronized tree also passed 20/20 in each of Chrome/Edge × WebAssembly/production InteractiveServer (**80/80 total**, zero console errors and page exceptions). The latest captures and reports are under browser-final/.
 
 ### Shipped CSS regression found and resolved during rebase
 
@@ -66,6 +66,6 @@ The first post-rebase browser pass correctly exposed that the checked-in minifie
 - No spoken screen-reader or native assistive-technology acceptance is claimed.
 - No independent human designer sign-off or quantitative pixel-diff is claimed.
 - The three larger Penpot boards could not be raster-exported in this session; their editable structure/text was inspected, and the specific API-copy inconsistencies found were corrected.
-- Exact-head hosted GitHub Actions must be green before moving the actual Project #5 Status to Review.
+- Exact-head hosted GitHub Actions for the pushed, synchronized PR head must be green before merging. Project #5 currently remains Review; Done and issue closure follow successful merge.
 
 No stable Dev, main, release branch, v2.x package or deployed asset was changed. This issue does not authorize publishing or final integration into a stable branch.

@@ -1,16 +1,16 @@
 # DataGridColumn #508 — delegated AI review record
 
-> Review outcome: **AI-performed engineering review passed for the locally verified scope.** Exact reviewed task head: cb65178a1649e4a44d66c2d0af06019d256c0e84. This is not a human code review, independent designer sign-off, native assistive-technology acceptance, or merge approval.
+> Review outcome: **AI-performed engineering review passed for the locally verified scope.** Synchronized task tree: e03d77b2dffc521b069cc094c0e9129d2a7a4ce7. The full Release solution build/test and fresh four-cell production-browser matrix have been rerun on this tree. This is not a human code review, independent designer sign-off, native assistive-technology acceptance, or merge approval.
 
 ## Scope and revision
 
 - Issue: #508 — DataGridColumn<TItem>, independent public column API/layout.
 - PR: #673, target bluent-v3.
 - Task branch: v3/issue-508-datagrid-column.
-- Reviewed base: 4fc30dee68be412a0d79e9fa99f9554c497ba079 (origin/bluent-v3).
-- Reviewed task head: cb65178a1649e4a44d66c2d0af06019d256c0e84.
-- Original implementation commit retained as first parent: 9b140e4f2c0748f3502fe6577ab33f295f5bb07b.
-- The merge commit incorporates the latest bluent-v3 baseline, including AccordionPanel #507, and resolves the old PR base conflict. #507 remains Migration M80; DataGridColumn is M82.
+- Reviewed base: 2d301902ce10d0020589700a09dfc692c8f0c009 (origin/bluent-v3).
+- Reviewed task tree: e03d77b2dffc521b069cc094c0e9129d2a7a4ce7.
+- The original implementation commit remains in the task history: 9b140e4f2c0748f3502fe6577ab33f295f5bb07b. Synchronization merge e03d77b2 has parents 198b66c243032c97e0f70d4f98bb8434db408c1a and current base 2d301902ce10d0020589700a09dfc692c8f0c009.
+- The synchronization merge incorporates the current bluent-v3 baseline and resolves the PR base conflict without adding any new DataGridColumn runtime scope. #507 remains Migration M80; DataGridColumn is M82.
 - No stable Dev, main, release branch, v2.x package or deployment was changed.
 
 ## Review checklist and results
@@ -26,10 +26,10 @@
 | Demo and consumer ownership | PASS | Isolated sortable Birth date showcase uses provider-owned sorting and does not leak state into other grid examples. |
 | Design artifact | AI REVIEW PASS with export limitation | Owned Penpot file/page 103 and all four editable boards inspected. Anatomy board was visually exported. The three larger boards did not raster-export in this session; their editable hierarchy/text was inspected. Corrected the misleading Freezed/obsolete wording and width-normalization copy, and clarified Frozen vs Freezed in the ownership map. No pixel-diff or human designer signature is claimed. |
 | Documentation, inventory and Skill | PASS | Canonical DataGridColumn docs, API/source inventory, migration M82, task Skill, README and retained evidence updated. |
-| Focused and full tests | PASS | DataGrid renderer filter 7/7; compiled contract regressions 29/29; #418 additive API ledger 8/8; full solution tests 795/795 (0 failed, 0 skipped). |
+| Focused and full tests | PASS | DataGrid renderer filter 7/7; compiled contract regressions 29/29; #418 additive API ledger 8/8; full solution tests 803/803 (0 failed, 0 skipped) on the synchronized tree. |
 | Build and static contracts | PASS | Full Release solution build with warnaserror: 0 warnings / 0 errors. Sass, docs contract (0 findings), Skill contract (7 files, 0 errors), Markdown links (480 files) and public inventory audit (140 candidates / 66 families) pass. |
-| Production browser matrix | PASS 80/80 | Chrome + Edge × WebAssembly + production InteractiveServer; 20/20 assertions per combination, zero console errors and zero page exceptions. Four JSON reports and sixteen PNG screenshots under docs/v3/quality/evidence/issue-508/browser-rebased/. |
-| Exact-head hosted CI | PENDING | Must be inspected after pushing this exact head. Only after every required job is green should Project #5 move to Review. |
+| Production browser matrix | PASS 80/80 | Chrome + Edge × WebAssembly + production InteractiveServer; 20/20 assertions per combination, zero console errors and zero page exceptions. Four JSON reports and sixteen PNG screenshots under docs/v3/quality/evidence/issue-508/browser-final/. |
+| Exact-head hosted CI | PENDING | Must be inspected after pushing the synchronized task head. Project #5 is already Review; only after every required job is green should PR #673 be merged and the issue move to Done. |
 
 ## Findings and remediation
 
@@ -44,8 +44,8 @@
 - No spoken screen-reader or native assistive-technology acceptance is claimed.
 - No independent human designer sign-off or quantitative pixel-diff is claimed.
 - Three larger Penpot boards were not raster-exported; their editable source structure/text was reviewed.
-- Hosted exact-head GitHub Actions remain the last automated gate before Project #5 Status can be moved to Review.
+- Hosted exact-head GitHub Actions remain the last automated gate before PR #673 can be merged. Project #5 remains Review until merge.
 
 ## Decision
 
-The implementation and local delegated engineering acceptance are complete for the stated scope. Keep the issue unreleased and the PR unmerged. Do not move Project #5 to Done: that status is reserved for accepted PR merge into bluent-v3. Once exact-head hosted CI is green, move the actual Project #5 Status to **Review** and retain PR #673 as the review/acceptance boundary.
+The implementation and local delegated engineering acceptance are complete for the stated scope. Keep the issue open and unreleased and PR #673 unmerged until the exact synchronized head passes hosted CI. Project #5 is already **Review**. Once CI is green, merge PR #673 into bluent-v3, then move the actual Project #5 Status to **Done** and close #508 as completed.
