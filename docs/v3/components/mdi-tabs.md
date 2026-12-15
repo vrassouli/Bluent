@@ -155,6 +155,7 @@ The issue-specific Production-published InteractiveServer acceptance route is `/
 
 - Chrome: **15/15** browser assertions.
 - Edge: **15/15** browser assertions.
+- Native Windows High Contrast Black in headed Edge: **18/18** assertions on Production InteractiveServer, with no DevTools forced-colors emulation. Both selected-tab and Close action focus rings were visible (:focus-visible, 2px solid outline); the original Windows High Contrast flags/scheme were restored exactly after the run.
 - Both runs exercise the published Release host in `ASPNETCORE_ENVIRONMENT=Production`, at desktop and 320px mobile viewport sizes. They cover stable/fixed IDs, multiple documents, dynamic parameters, command-manager replacement, Overflow/More menu behavior, Escape, close-focus restoration and runtime error reporting.
 - Each browser completed three warm-up and 30 measured open/close cycles. Tab count returned to baseline and DOM node count stayed within the recorded tolerance. This is a bounded lifecycle smoke test, not a comprehensive memory-leak or performance benchmark.
 - Full Release solution tests: **778/778**; full solution build: **0 warnings / 0 errors**; compiled public API checks: **26/26**. See the [retained issue #492 evidence](../quality/evidence/issue-492/README.md) and per-browser JSON reports/screenshots.
@@ -162,7 +163,7 @@ The issue-specific Production-published InteractiveServer acceptance route is `/
 
 The owned Penpot page-100 anatomy/API, states/themes/responsive, and semantics/keyboard/lifecycle boards were inspected as an AI-performed engineering/design review. This is not independent human designer sign-off or pixel-diff certification.
 
-Native Windows Contrast Themes and spoken screen-reader output have **not** been verified in this environment. The source review checks semantic shared tokens, logical CSS, forced-colors system-value conventions and reduced-motion conventions; these checks do not substitute for native OS high-contrast or spoken assistive-technology acceptance.
+Native Windows High Contrast Black **was** verified in headed Edge against the Production InteractiveServer host (18/18); the selected tab and Close action both retained visible 2px keyboard focus rings while native forced-colors: active was enabled. Windows state was restored exactly after the test. Spoken screen-reader output (Narrator/NVDA/VoiceOver) has **not** been verified and is not claimed. The source review also checks semantic shared tokens, logical CSS, forced-colors system-value conventions and reduced-motion conventions.
 ## Scope and limitations
 
 - MDI is a live component-backed workspace, not a document database or routing system.

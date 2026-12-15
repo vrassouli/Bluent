@@ -68,6 +68,6 @@ This scoped shared-primitive adjustment is required for correct MDI semantics an
 ## Review boundaries
 
 - HtmlRenderer and source tests verify rendered structure and public contract, not actual screen-reader speech.
-- Source/shared-token review checked semantic roles, forced-colors system-value conventions and reduced-motion conventions. Browser forced-colors emulation does not prove native Windows Contrast Themes.
+- Source/shared-token review checked semantic roles, forced-colors system-value conventions and reduced-motion conventions. Native Windows High Contrast Black was also verified in headed Edge on the Production InteractiveServer host: 18/18 assertions, native forced-colors and prefers-contrast active without DevTools media emulation, visible 2px focus rings on both selected MDI tab and Close action, 30-cycle lifecycle soak, and exact restoration of the original Windows flags/scheme. Spoken assistive-technology output remains unverified.
 - The owned Penpot boards were inspected and compared with rendered runtime states as an AI-performed engineering/design review; this does not establish pixel-diff certification or independent human designer sign-off.
 - Production Chrome and Edge InteractiveServer probes pass 15/15 at product source commit `7f81e0d10611861dde1d29f0370ad9c2a58128b6`; each includes 3 warm-ups plus 30 real open/close cycles and verifies tab/DOM counts return within the documented bound. See the retained issue evidence README and JSON reports.
