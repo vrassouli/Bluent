@@ -934,3 +934,12 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add a dedicated `/components/charts` example with two independent category key sets, nullable values, a semantic companion table and live parent-bound updates; add focused renderer/API tests plus canonical reference, design/API contract, API/asset inventory, task Skill and evidence record.
 - Design provenance: owned Penpot Bluent v3 Design System Page 104 (`98b14eb3-7de9-80c9-8009-19e1a4fed67a`), with anatomy (`98b14eb3-7de9-80c9-8009-19e1caae74d6`), API/lifecycle (`98b14eb3-7de9-80c9-8009-19e1cd04669e`) and direction/acceptance (`98b14eb3-7de9-80c9-8009-19e1d1f6c178`) boards. They are editable engineering proposals; independent designer sign-off and pixel-diff certification are not claimed.
 - Migration impact is documentation/demo/test routing and clarified usage only; no new CLR public API or dependency. Existing 2.x Chart source/docs, generated assets, stable NuGet, tags and deployments remain unchanged.
+
+## M82 — Basic Shapes / Circle, Line and Rect source-backed contract and live composition (#489; v3 task in progress; unreleased)
+
+- Preserve existing public Circle, Line and Rect parameter names/types and native SVG mapping. No new component parameter, event, service or JavaScript dependency is introduced.
+- Document the separation between primitive wrapper/model, DrawingCanvas viewport/tool/selection ownership, and shared ElementHost focus/accessibility ownership. Do not duplicate #488 or alter existing v2 documentation.
+- The wrappers update their existing model on later Blazor parameter sets and remove it on disposal. The initialization-only synchronization defect discovered in #411 was already corrected in shared #488.
+- Add live /components/basic-shapes with editable numeric/color controls for every direct shape parameter, same-instance dynamic updates, and RTL/Dark host examples. The application validates domain coordinates and dimensions; no new policy is added for non-finite/negative SVG values.
+- Design provenance: owned Penpot Bluent v3 Design System, page 102, with anatomy/API, dynamic geometry/styles, and responsive/RTL/theme/accessibility boards. All remain engineering drafts until parity review; do not claim human sign-off or pixel-diff certification.
+- Migration is documentation/demo discoverability and behavior clarification, not public CLR API change. No stable Dev/main/2.x source, NuGet package, tag, deployment or release changes.

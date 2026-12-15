@@ -1,0 +1,150 @@
+@page "/components/basic-shapes"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Diagrams.Components
+
+<PageTitle>Basic Shapes</PageTitle>
+
+<div class="basic-shapes-page">
+    <div class="basic-shapes-content">
+        <h1>Basic Shapes</h1>
+        <p class="basic-shapes-intro">
+            Compose Circle, Line and Rect as declarative SVG primitives inside DrawingCanvas.
+            Change values below to update the same rendered shapes without recreating the canvas.
+        </p>
+
+        <h2>Interactive geometry and styles</h2>
+        <section class="basic-shapes-editor" aria-label="Shape properties">
+            <div class="basic-shapes-fields">
+                <fieldset class="basic-shapes-fieldset">
+                    <legend >Circle</legend>
+                    <label  for="basic-circle-cx">Center X</label>
+                    <input id="basic-circle-cx"  type="number" step="any" @bind="_circleCx" @bind:event="oninput" />
+                    <label  for="basic-circle-cy">Center Y</label>
+                    <input id="basic-circle-cy"  type="number" step="any" @bind="_circleCy" @bind:event="oninput" />
+                    <label  for="basic-circle-radius">Radius</label>
+                    <input id="basic-circle-radius"  type="number" step="any" @bind="_circleRadius" @bind:event="oninput" />
+                    <label  for="basic-circle-fill">Fill</label>
+                    <input id="basic-circle-fill"  type="color" @bind="_circleFill" />
+                    <label  for="basic-circle-stroke">Stroke</label>
+                    <input id="basic-circle-stroke"  type="color" @bind="_circleStroke" />
+                    <label  for="basic-circle-stroke-width">Stroke width</label>
+                    <input id="basic-circle-stroke-width"  type="number" min="0" step="0.5" @bind="_circleStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+
+                <fieldset class="basic-shapes-fieldset">
+                    <legend >Line</legend>
+                    <label  for="basic-line-x1">Start X</label>
+                    <input id="basic-line-x1"  type="number" step="any" @bind="_lineX1" @bind:event="oninput" />
+                    <label  for="basic-line-y1">Start Y</label>
+                    <input id="basic-line-y1"  type="number" step="any" @bind="_lineY1" @bind:event="oninput" />
+                    <label  for="basic-line-x2">End X</label>
+                    <input id="basic-line-x2"  type="number" step="any" @bind="_lineX2" @bind:event="oninput" />
+                    <label  for="basic-line-y2">End Y</label>
+                    <input id="basic-line-y2"  type="number" step="any" @bind="_lineY2" @bind:event="oninput" />
+                    <label  for="basic-line-fill">Fill</label>
+                    <input id="basic-line-fill"  type="color" @bind="_lineFill" />
+                    <label  for="basic-line-stroke">Stroke</label>
+                    <input id="basic-line-stroke"  type="color" @bind="_lineStroke" />
+                    <label  for="basic-line-stroke-width">Stroke width</label>
+                    <input id="basic-line-stroke-width"  type="number" min="0" step="0.5" @bind="_lineStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+
+                <fieldset class="basic-shapes-fieldset">
+                    <legend >Rect</legend>
+                    <label  for="basic-rect-x">X</label>
+                    <input id="basic-rect-x"  type="number" step="any" @bind="_rectX" @bind:event="oninput" />
+                    <label  for="basic-rect-y">Y</label>
+                    <input id="basic-rect-y"  type="number" step="any" @bind="_rectY" @bind:event="oninput" />
+                    <label  for="basic-rect-width">Width</label>
+                    <input id="basic-rect-width"  type="number" step="any" @bind="_rectWidth" @bind:event="oninput" />
+                    <label  for="basic-rect-height">Height</label>
+                    <input id="basic-rect-height"  type="number" step="any" @bind="_rectHeight" @bind:event="oninput" />
+                    <label  for="basic-rect-rx">Corner radius X</label>
+                    <input id="basic-rect-rx"  type="number" min="0" step="any" @bind="_rectRx" @bind:event="oninput" />
+                    <label  for="basic-rect-ry">Corner radius Y</label>
+                    <input id="basic-rect-ry"  type="number" min="0" step="any" @bind="_rectRy" @bind:event="oninput" />
+                    <label  for="basic-rect-fill">Fill</label>
+                    <input id="basic-rect-fill"  type="color" @bind="_rectFill" />
+                    <label  for="basic-rect-stroke">Stroke</label>
+                    <input id="basic-rect-stroke"  type="color" @bind="_rectStroke" />
+                    <label  for="basic-rect-stroke-width">Stroke width</label>
+                    <input id="basic-rect-stroke-width"  type="number" min="0" step="0.5" @bind="_rectStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+            </div>
+        </section>
+
+        <section class="basic-shapes-preview">
+            <h2>Live SVG output</h2>
+            <p >The numeric values are diagram-space coordinates. DrawingCanvas owns the SVG host and viewport transforms; the three child components own their model geometry and caller-supplied style.</p>
+            <DrawingCanvas Class="basic-shapes-canvas" Style="height: 340px;" aria-label="Interactive basic shapes preview">
+                <Circle Cx="@_circleCx" Cy="@_circleCy" R="@_circleRadius"
+                        Fill="@_circleFill" Stroke="@_circleStroke" StrokeWidth="@_circleStrokeWidth" />
+                <Line X1="@_lineX1" Y1="@_lineY1" X2="@_lineX2" Y2="@_lineY2"
+                      Fill="@_lineFill" Stroke="@_lineStroke" StrokeWidth="@_lineStrokeWidth" />
+                <Rect X="@_rectX" Y="@_rectY" Width="@_rectWidth" Height="@_rectHeight"
+                      Rx="@_rectRx" Ry="@_rectRy" Fill="@_rectFill"
+                      Stroke="@_rectStroke" StrokeWidth="@_rectStrokeWidth" />
+            </DrawingCanvas>
+        </section>
+
+        <h2>Theme and direction boundaries</h2>
+        <div class="basic-shapes-examples">
+            <section class="basic-shapes-example">
+                <h3>Dark surface</h3>
+                <div class="basic-shapes-dark-surface">
+                    <DrawingCanvas Class="basic-shapes-canvas" Style="height: 220px;" aria-label="Basic shapes on a dark surface">
+                        <Circle Cx="72" Cy="78" R="34" Fill="#243A52" Stroke="#82B9E8" StrokeWidth="3" />
+                        <Line X1="142" Y1="42" X2="278" Y2="132" Stroke="#ADADAD" StrokeWidth="4" />
+                        <Rect X="165" Y="38" Width="105" Height="104" Rx="12" Ry="12" Fill="#1F3B37" Stroke="#7DBCB4" StrokeWidth="3" />
+                    </DrawingCanvas>
+                </div>
+            </section>
+            <section class="basic-shapes-example" dir="rtl">
+                <h3>RTL host</h3>
+                <div class="basic-shapes-rtl-surface">
+                    <DrawingCanvas Class="basic-shapes-canvas" Style="height: 220px;" aria-label="Basic shapes inside a right-to-left host">
+                        <Circle Cx="72" Cy="78" R="34" Fill="#EAF2FB" Stroke="#1267B4" StrokeWidth="3" />
+                        <Line X1="142" Y1="42" X2="278" Y2="132" Stroke="#616161" StrokeWidth="4" />
+                        <Rect X="165" Y="38" Width="105" Height="104" Rx="12" Ry="12" Fill="#E8F4F3" Stroke="#18599B" StrokeWidth="3" />
+                    </DrawingCanvas>
+                </div>
+            </section>
+        </div>
+
+        <h2>Composition and usage notes</h2>
+        <ul class="basic-shapes-notes">
+            <li>Place each primitive inside a DrawingCanvas; outside that cascading host it throws an InvalidOperationException.</li>
+            <li>Keep shape geometry in diagram-space coordinates. Put toolbars, property editors, save/undo controls and persistence in the consumer application.</li>
+            <li>Fill, Stroke and StrokeWidth are explicit SVG presentation values. The primitive does not automatically substitute theme tokens.</li>
+            <li>The canvas host renders each element as a named, focusable SVG group. Its selection and focus visuals are shared host behavior, not extra primitive parameters.</li>
+            <li>Dimensions and coordinates are forwarded to SVG without a new validation policy. Consumers should validate finite values and positive dimensions where their domain requires them.</li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    private double _circleCx = 70;
+    private double _circleCy = 92;
+    private double _circleRadius = 32;
+    private string _circleFill = "#EAF2FB";
+    private string _circleStroke = "#1267B4";
+    private double _circleStrokeWidth = 3;
+
+    private double _lineX1 = 118;
+    private double _lineY1 = 35;
+    private double _lineX2 = 173;
+    private double _lineY2 = 142;
+    private string _lineFill = "#FFFFFF";
+    private string _lineStroke = "#616161";
+    private double _lineStrokeWidth = 4;
+
+    private double _rectX = 182;
+    private double _rectY = 38;
+    private double _rectWidth = 95;
+    private double _rectHeight = 112;
+    private double _rectRx = 12;
+    private double _rectRy = 12;
+    private string _rectFill = "#E8F4F3";
+    private string _rectStroke = "#18599B";
+    private double _rectStrokeWidth = 3;
+}

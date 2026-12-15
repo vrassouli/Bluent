@@ -343,6 +343,71 @@ public sealed class DiagramRenderSemanticsTests
     }
 
     [Test]
+    public async Task LineAndRectRerenderWhenTheirParametersChangeAfterInitialization()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        services.AddSingleton<IJSRuntime, NoOpJsRuntime>();
+        services.AddBluentUI();
+        await using var provider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+        BasicShapesTestHost? host = null;
+        HtmlRootComponent root = default;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            root = await renderer.RenderComponentAsync<BasicShapesTestHost>(ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                [nameof(BasicShapesTestHost.OnReference)] = (Action<BasicShapesTestHost>)(instance => host = instance)
+            }));
+            await root.QuiescenceTask;
+        });
+
+        var initial = await renderer.Dispatcher.InvokeAsync(root.ToHtmlString);
+        Assert.Multiple(() =>
+        {
+            Assert.That(initial, Does.Contain(@"x1=""30"""));
+            Assert.That(initial, Does.Contain(@"y1=""40"""));
+            Assert.That(initial, Does.Contain(@"x2=""80"""));
+            Assert.That(initial, Does.Contain(@"y2=""90"""));
+            Assert.That(initial, Does.Contain(@"x=""100"""));
+            Assert.That(initial, Does.Contain(@"y=""110"""));
+            Assert.That(initial, Does.Contain(@"width=""120"""));
+            Assert.That(initial, Does.Contain(@"height=""60"""));
+            Assert.That(initial, Does.Contain(@"rx=""4"""));
+            Assert.That(initial, Does.Contain(@"ry=""6"""));
+        });
+
+        await renderer.Dispatcher.InvokeAsync(host!.UpdateShapesAsync);
+        var updated = await renderer.Dispatcher.InvokeAsync(root.ToHtmlString);
+        Assert.Multiple(() =>
+        {
+            Assert.That(updated, Does.Contain(@"x1=""50"""));
+            Assert.That(updated, Does.Contain(@"y1=""60"""));
+            Assert.That(updated, Does.Contain(@"x2=""140"""));
+            Assert.That(updated, Does.Contain(@"y2=""20"""));
+            Assert.That(updated, Does.Contain(@"stroke=""#abcdef"""));
+            Assert.That(updated, Does.Contain(@"stroke-width=""3"""));
+            Assert.That(updated, Does.Contain(@"x=""125"""));
+            Assert.That(updated, Does.Contain(@"y=""135"""));
+            Assert.That(updated, Does.Contain(@"width=""150"""));
+            Assert.That(updated, Does.Contain(@"height=""75"""));
+            Assert.That(updated, Does.Contain(@"rx=""8"""));
+            Assert.That(updated, Does.Contain(@"ry=""10"""));
+            Assert.That(updated, Does.Contain(@"fill=""#123456"""));
+            Assert.That(updated, Does.Not.Contain(@"x1=""30"""));
+            Assert.That(updated, Does.Not.Contain(@"x=""100"""));
+        });
+    }
+
+    [Test]
+    public void RectangleWithoutExplicitOriginUsesZeroForItsModelBoundary()
+    {
+        var rectangle = new RectElement(null, null, 120, 60, null, null);
+        Assert.That(rectangle.Boundary, Is.EqualTo(new Boundary(0, 0, 120, 60)));
+        Assert.That(rectangle.Rx, Is.Null);
+        Assert.That(rectangle.Ry, Is.Null);
+    }
+    [Test]
     public async Task DragOnlyRegistersOnceAndDisablingItDetachesThePointerHandler()
     {
         var services = new ServiceCollection();
@@ -426,6 +491,56 @@ public sealed class DiagramRenderSemanticsTests
         }
     }
 
+    private sealed class BasicShapesTestHost : ComponentBase
+    {
+        [Parameter] public Action<BasicShapesTestHost>? OnReference { get; set; }
+
+        private double _lineX1 = 30, _lineY1 = 40, _lineX2 = 80, _lineY2 = 90;
+        private string _lineStroke = "#000000";
+        private double _lineStrokeWidth = 1;
+        private double _rectX = 100, _rectY = 110, _rectWidth = 120, _rectHeight = 60, _rectRx = 4, _rectRy = 6;
+        private string _rectFill = "#00ff00";
+
+        protected override void OnInitialized() => OnReference?.Invoke(this);
+
+        protected override void BuildRenderTree(RenderTreeBuilder builder)
+        {
+            builder.OpenComponent<DrawingCanvas>(0);
+            builder.AddAttribute(1, nameof(DrawingCanvas.AdditionalAttributes),
+                new Dictionary<string, object> { ["aria-label"] = "Basic shapes test canvas" });
+            builder.AddAttribute(2, nameof(DrawingCanvas.ChildContent), (RenderFragment)(content =>
+            {
+                content.OpenComponent<Line>(0);
+                content.AddAttribute(1, nameof(Line.X1), _lineX1);
+                content.AddAttribute(2, nameof(Line.Y1), _lineY1);
+                content.AddAttribute(3, nameof(Line.X2), _lineX2);
+                content.AddAttribute(4, nameof(Line.Y2), _lineY2);
+                content.AddAttribute(5, nameof(Line.Stroke), _lineStroke);
+                content.AddAttribute(6, nameof(Line.StrokeWidth), _lineStrokeWidth);
+                content.CloseComponent();
+
+                content.OpenComponent<Rect>(7);
+                content.AddAttribute(8, nameof(Rect.X), _rectX);
+                content.AddAttribute(9, nameof(Rect.Y), _rectY);
+                content.AddAttribute(10, nameof(Rect.Width), _rectWidth);
+                content.AddAttribute(11, nameof(Rect.Height), _rectHeight);
+                content.AddAttribute(12, nameof(Rect.Rx), _rectRx);
+                content.AddAttribute(13, nameof(Rect.Ry), _rectRy);
+                content.AddAttribute(14, nameof(Rect.Fill), _rectFill);
+                content.CloseComponent();
+            }));
+            builder.CloseComponent();
+        }
+
+        public Task UpdateShapesAsync()
+        {
+            _lineX1 = 50; _lineY1 = 60; _lineX2 = 140; _lineY2 = 20;
+            _lineStroke = "#abcdef"; _lineStrokeWidth = 3;
+            _rectX = 125; _rectY = 135; _rectWidth = 150; _rectHeight = 75;
+            _rectRx = 8; _rectRy = 10; _rectFill = "#123456";
+            return InvokeAsync(StateHasChanged);
+        }
+    }
     private sealed class NoOpJsRuntime : IJSRuntime
     {
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) => ValueTask.FromResult(default(TValue)!);
