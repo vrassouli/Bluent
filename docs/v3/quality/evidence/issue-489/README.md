@@ -46,7 +46,7 @@ Append exact reviewed SHAs and measured focused/solution test, build, browser an
 
 ## Post-rebase verification — 2026-12-15
 
-- Rebasing onto the latest bluent-v3 retained the newly merged AccordionPanel migration entry as M80 and moved the Basic Shapes entry to M81; no ledger entry was dropped. No other merge conflicts occurred.
+- Rebasing onto the latest bluent-v3 retained the newly merged AccordionPanel migration entry as M80 and moved the Basic Shapes entry to M82; no ledger entry was dropped. No other merge conflicts occurred.
 - Focused DiagramRenderSemanticsTests: 16/16 passed.
 - Full Bluent.sln Release build: 0 warnings / 0 errors.
 - Full Bluent.sln Release tests: 784/784 passed, 0 failed, 0 skipped. The increase from 780 reflects four tests added by the newer bluent-v3 base.
