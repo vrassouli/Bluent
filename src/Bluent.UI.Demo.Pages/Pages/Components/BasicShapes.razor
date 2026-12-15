@@ -1,0 +1,150 @@
+@page "/components/basic-shapes"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Diagrams.Components
+
+<PageTitle>Basic Shapes</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-90 m-auto">
+        <h1>Basic Shapes</h1>
+        <p class="text-secondary">
+            Compose Circle, Line and Rect as declarative SVG primitives inside DrawingCanvas.
+            Change values below to update the same rendered shapes without recreating the canvas.
+        </p>
+
+        <h3>Interactive geometry and styles</h3>
+        <section class="rounded-3 border p-4 mb-4">
+            <div class="row g-4">
+                <fieldset class="col-12 col-lg-4">
+                    <legend class="h5">Circle</legend>
+                    <label class="form-label" for="basic-circle-cx">Center X</label>
+                    <input id="basic-circle-cx" class="form-control mb-2" type="number" step="any" @bind="_circleCx" @bind:event="oninput" />
+                    <label class="form-label" for="basic-circle-cy">Center Y</label>
+                    <input id="basic-circle-cy" class="form-control mb-2" type="number" step="any" @bind="_circleCy" @bind:event="oninput" />
+                    <label class="form-label" for="basic-circle-radius">Radius</label>
+                    <input id="basic-circle-radius" class="form-control mb-2" type="number" step="any" @bind="_circleRadius" @bind:event="oninput" />
+                    <label class="form-label" for="basic-circle-fill">Fill</label>
+                    <input id="basic-circle-fill" class="form-control form-control-color mb-2" type="color" @bind="_circleFill" />
+                    <label class="form-label" for="basic-circle-stroke">Stroke</label>
+                    <input id="basic-circle-stroke" class="form-control form-control-color mb-2" type="color" @bind="_circleStroke" />
+                    <label class="form-label" for="basic-circle-stroke-width">Stroke width</label>
+                    <input id="basic-circle-stroke-width" class="form-control" type="number" min="0" step="0.5" @bind="_circleStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+
+                <fieldset class="col-12 col-lg-4">
+                    <legend class="h5">Line</legend>
+                    <label class="form-label" for="basic-line-x1">Start X</label>
+                    <input id="basic-line-x1" class="form-control mb-2" type="number" step="any" @bind="_lineX1" @bind:event="oninput" />
+                    <label class="form-label" for="basic-line-y1">Start Y</label>
+                    <input id="basic-line-y1" class="form-control mb-2" type="number" step="any" @bind="_lineY1" @bind:event="oninput" />
+                    <label class="form-label" for="basic-line-x2">End X</label>
+                    <input id="basic-line-x2" class="form-control mb-2" type="number" step="any" @bind="_lineX2" @bind:event="oninput" />
+                    <label class="form-label" for="basic-line-y2">End Y</label>
+                    <input id="basic-line-y2" class="form-control mb-2" type="number" step="any" @bind="_lineY2" @bind:event="oninput" />
+                    <label class="form-label" for="basic-line-fill">Fill</label>
+                    <input id="basic-line-fill" class="form-control form-control-color mb-2" type="color" @bind="_lineFill" />
+                    <label class="form-label" for="basic-line-stroke">Stroke</label>
+                    <input id="basic-line-stroke" class="form-control form-control-color mb-2" type="color" @bind="_lineStroke" />
+                    <label class="form-label" for="basic-line-stroke-width">Stroke width</label>
+                    <input id="basic-line-stroke-width" class="form-control" type="number" min="0" step="0.5" @bind="_lineStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+
+                <fieldset class="col-12 col-lg-4">
+                    <legend class="h5">Rect</legend>
+                    <label class="form-label" for="basic-rect-x">X</label>
+                    <input id="basic-rect-x" class="form-control mb-2" type="number" step="any" @bind="_rectX" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-y">Y</label>
+                    <input id="basic-rect-y" class="form-control mb-2" type="number" step="any" @bind="_rectY" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-width">Width</label>
+                    <input id="basic-rect-width" class="form-control mb-2" type="number" step="any" @bind="_rectWidth" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-height">Height</label>
+                    <input id="basic-rect-height" class="form-control mb-2" type="number" step="any" @bind="_rectHeight" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-rx">Corner radius X</label>
+                    <input id="basic-rect-rx" class="form-control mb-2" type="number" min="0" step="any" @bind="_rectRx" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-ry">Corner radius Y</label>
+                    <input id="basic-rect-ry" class="form-control mb-2" type="number" min="0" step="any" @bind="_rectRy" @bind:event="oninput" />
+                    <label class="form-label" for="basic-rect-fill">Fill</label>
+                    <input id="basic-rect-fill" class="form-control form-control-color mb-2" type="color" @bind="_rectFill" />
+                    <label class="form-label" for="basic-rect-stroke">Stroke</label>
+                    <input id="basic-rect-stroke" class="form-control form-control-color mb-2" type="color" @bind="_rectStroke" />
+                    <label class="form-label" for="basic-rect-stroke-width">Stroke width</label>
+                    <input id="basic-rect-stroke-width" class="form-control" type="number" min="0" step="0.5" @bind="_rectStrokeWidth" @bind:event="oninput" />
+                </fieldset>
+            </div>
+        </section>
+
+        <section class="rounded-3 border p-3 mb-4">
+            <h4>Live SVG output</h4>
+            <p class="text-secondary small">The numeric values are diagram-space coordinates. DrawingCanvas owns the SVG host and viewport transforms; the three child components own their model geometry and caller-supplied style.</p>
+            <DrawingCanvas Class="w-100" Style="height: 340px;" aria-label="Interactive basic shapes preview">
+                <Circle Cx="@_circleCx" Cy="@_circleCy" R="@_circleRadius"
+                        Fill="@_circleFill" Stroke="@_circleStroke" StrokeWidth="@_circleStrokeWidth" />
+                <Line X1="@_lineX1" Y1="@_lineY1" X2="@_lineX2" Y2="@_lineY2"
+                      Fill="@_lineFill" Stroke="@_lineStroke" StrokeWidth="@_lineStrokeWidth" />
+                <Rect X="@_rectX" Y="@_rectY" Width="@_rectWidth" Height="@_rectHeight"
+                      Rx="@_rectRx" Ry="@_rectRy" Fill="@_rectFill"
+                      Stroke="@_rectStroke" StrokeWidth="@_rectStrokeWidth" />
+            </DrawingCanvas>
+        </section>
+
+        <h3>Theme and direction boundaries</h3>
+        <div class="row g-4 mb-4">
+            <section class="col-12 col-lg-6">
+                <h4>Dark surface</h4>
+                <div class="rounded-3 bg-dark p-3">
+                    <DrawingCanvas Class="w-100" Style="height: 220px;" aria-label="Basic shapes on a dark surface">
+                        <Circle Cx="72" Cy="78" R="34" Fill="#243A52" Stroke="#82B9E8" StrokeWidth="3" />
+                        <Line X1="142" Y1="42" X2="278" Y2="132" Stroke="#ADADAD" StrokeWidth="4" />
+                        <Rect X="310" Y="38" Width="142" Height="104" Rx="12" Ry="12" Fill="#1F3B37" Stroke="#7DBCB4" StrokeWidth="3" />
+                    </DrawingCanvas>
+                </div>
+            </section>
+            <section class="col-12 col-lg-6" dir="rtl">
+                <h4>RTL host</h4>
+                <div class="rounded-3 border p-3">
+                    <DrawingCanvas Class="w-100" Style="height: 220px;" aria-label="Basic shapes inside a right-to-left host">
+                        <Circle Cx="72" Cy="78" R="34" Fill="#EAF2FB" Stroke="#1267B4" StrokeWidth="3" />
+                        <Line X1="142" Y1="42" X2="278" Y2="132" Stroke="#616161" StrokeWidth="4" />
+                        <Rect X="310" Y="38" Width="142" Height="104" Rx="12" Ry="12" Fill="#E8F4F3" Stroke="#18599B" StrokeWidth="3" />
+                    </DrawingCanvas>
+                </div>
+            </section>
+        </div>
+
+        <h3>Composition and usage notes</h3>
+        <ul>
+            <li>Place each primitive inside a DrawingCanvas; outside that cascading host it throws an InvalidOperationException.</li>
+            <li>Keep shape geometry in diagram-space coordinates. Put toolbars, property editors, save/undo controls and persistence in the consumer application.</li>
+            <li>Fill, Stroke and StrokeWidth are explicit SVG presentation values. The primitive does not automatically substitute theme tokens.</li>
+            <li>The canvas host renders each element as a named, focusable SVG group. Its selection and focus visuals are shared host behavior, not extra primitive parameters.</li>
+            <li>Dimensions and coordinates are forwarded to SVG without a new validation policy. Consumers should validate finite values and positive dimensions where their domain requires them.</li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    private double _circleCx = 94;
+    private double _circleCy = 105;
+    private double _circleRadius = 42;
+    private string _circleFill = "#EAF2FB";
+    private string _circleStroke = "#1267B4";
+    private double _circleStrokeWidth = 3;
+
+    private double _lineX1 = 184;
+    private double _lineY1 = 55;
+    private double _lineX2 = 318;
+    private double _lineY2 = 148;
+    private string _lineFill = "#FFFFFF";
+    private string _lineStroke = "#616161";
+    private double _lineStrokeWidth = 4;
+
+    private double _rectX = 360;
+    private double _rectY = 48;
+    private double _rectWidth = 160;
+    private double _rectHeight = 112;
+    private double _rectRx = 12;
+    private double _rectRy = 12;
+    private string _rectFill = "#E8F4F3";
+    private string _rectStroke = "#18599B";
+    private double _rectStrokeWidth = 3;
+}
