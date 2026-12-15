@@ -7,9 +7,10 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
-const root = resolve(new URL("../../", import.meta.url).pathname);
+const root = fileURLToPath(new URL("../../", import.meta.url));
 const chromePath = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const project = "src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj";
 const route = "/compatibility/mdi-server";
@@ -262,17 +263,32 @@ try {
   check("320px viewport keeps tab items in More without document horizontal scroll",
     triggerVisible && hiddenCount > 0 && narrow.documentWidth <= narrow.clientWidth + 1, narrow);
   if (triggerVisible) {
-    await clickSelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button");
+    const moreTriggerDiagnostic = await evaluate(`(() => {
+      const e=document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button");
+      if(!e)return null;
+      const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);
+      const surfaceId=e.getAttribute("aria-controls");
+      return {html:e.outerHTML,rect:{x:r.x,y:r.y,width:r.width,height:r.height},centerHit:hit?.outerHTML?.slice(0,500),centerHitIsTrigger:hit===e||e.contains(hit),disabled:e.disabled,expanded:e.getAttribute("aria-expanded"),haspopup:e.getAttribute("aria-haspopup"),controls:surfaceId,surface:surfaceId?document.getElementById(surfaceId)?.outerHTML?.slice(0,1200):null,pointerEvents:getComputedStyle(e).pointerEvents,zIndex:getComputedStyle(e).zIndex};
+    })()`);
+    const triggerFocused = await evaluate(`(() => { const e=document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button"); e?.focus(); return !!e && document.activeElement===e; })()`);
+    check("More tabs trigger is keyboard focusable", triggerFocused);
+    await press("Enter");
     await waitFor(`!!(document.querySelector(".bui-tab-list.mdi-document-tabs [role=menu] [role=menuitem]") || document.querySelector("[role=menu] [role=menuitem]"))`, "More tabs menu failed to open");
     const menu = await evaluate(`(() => {
       const trigger=document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button");
       const menu=[...document.querySelectorAll("[role=menu]")].find(e=>e.getClientRects().length>0 && e.innerText.trim());
       return {items:[...(menu?.querySelectorAll("[role=menuitem]")??[])].map(e=>e.innerText.trim()),expanded:trigger?.getAttribute("aria-expanded"),menuText:menu?.innerText.trim()};
     })()`);
-    check("More tabs menu exposes overflowed document tabs", menu.items.length > 0 && menu.expanded === "true", menu);
-    await press("Escape");
-    await waitFor(`document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button")?.getAttribute("aria-expanded") !== "true"`, "Escape failed to dismiss More tabs menu");
-    check("Escape dismisses More tabs menu", true);
+    const menuOpened = menu.items.length > 0 && menu.expanded === "true";
+    check("More tabs menu exposes overflowed document tabs", menuOpened, { ...menu, triggerDiagnostic: moreTriggerDiagnostic });
+    if (menuOpened) {
+      await press("Escape");
+      await waitFor(`document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button")?.getAttribute("aria-expanded") !== "true"`, "Escape failed to dismiss More tabs menu");
+      const focusRestored = await evaluate(`(() => { const e=document.querySelector(".bui-tab-list.mdi-document-tabs .bui-overflow .overflow-button"); return !!e && document.activeElement===e; })()`);
+      check("Escape dismisses More tabs menu and restores focus", focusRestored);
+    } else {
+      check("Escape dismisses More tabs menu after open", false, { reason: "The menu did not open, so Escape dismissal cannot be verified." });
+    }
   } else check("More tabs trigger is visible at narrow viewport", false, narrow);
   await screenshot("chrome-production-mdi-mobile-320");
 
