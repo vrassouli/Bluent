@@ -54,3 +54,9 @@ Append exact reviewed SHAs and measured focused/solution test, build, browser an
 - WebAssembly Demo Debug and Release builds were both re-run after the responsive CSS change and passed with 0 warnings / 0 errors.
 - Reviewed implementation commit: 69beda02b7bf30b357099b478a045ae79dac7771; base: 4fc30dee68be412a0d79e9fa99f9554c497ba079. The evidence-only update is committed separately after this implementation commit.
 - Residual limits remain explicit: no native Windows Contrast Themes or spoken AT execution; Penpot Page 102 is an engineering draft, with no independent designer sign-off or pixel-diff certification. PR #671 remains Draft and no merge/release/deployment was performed.
+## Post-sync validation after Chart Dataset #509 integration — 2026-12-15
+
+- Rebased the task branch onto current `bluent-v3` at `2d301902ce10d0020589700a09dfc692c8f0c009` after PR #509 advanced the integration branch. The only content conflict was the migration ledger.
+- Preserved AccordionPanel #507 as **M80** and Chart Dataset #509 as **M81**; Basic Shapes #489 is now **M82**. No entry or implementation from #509 was removed or rewritten.
+- Local source-validation commit `30466bad697a1ce0c2a9ad1bbe2959d377a35b7c`: focused DiagramRenderSemanticsTests **16/16**; full Release solution build **0 warnings / 0 errors**; full Release solution tests **792/792**, 0 skipped; v3 docs contract **0 findings**; Skills contract **7 reviewed files / 0 errors**; Markdown links checked in **485 files**; `git diff --check` clean.
+- The conflict repair changed only migration/evidence documentation; Basic Shapes component/demo/test source remained unchanged. Exact-head hosted CI must run again after the rebased branch is pushed.
