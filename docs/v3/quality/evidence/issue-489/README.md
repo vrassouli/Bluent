@@ -4,7 +4,7 @@
 
 - Repository: vrassouli/Bluent; VHD-PC4; D:\projects\Bluent.
 - Branch: v3/issue-489-basic-shapes.
-- Base: 384a6c9936c4cab7d8a212ad7682d033e054b014 (origin/bluent-v3).
+- Initial base: 384a6c9936c4cab7d8a212ad7682d033e054b014; rebased onto bluent-v3 4fc30dee68be412a0d79e9fa99f9554c497ba079 on 2026-12-15.
 - Project #5 actual Status: In progress.
 - One-issue exception for #489 recorded in #552; wider queue remains paused.
 - Foundation dependencies #417/#418/#419/#420/#425 are closed. #421 Component Lab platform prerequisite was accepted/integrated; its wider coverage ledger is not a blocker. #488 merged by PR #650.
@@ -42,4 +42,15 @@ Append exact reviewed SHAs and measured focused/solution test, build, browser an
 - Full Bluent.sln Release build: 0 warnings / 0 errors.
 - Full Bluent.sln Release tests: 780/780 passed, 0 skipped.
 - v3 docs contract: 0 findings; v3 Skill contract: 7 files / 0 errors; Markdown links: 475 files checked; git diff --check: pass.
-- Exact reviewed commit: bb455dc9344c5d13b8ceaee38cf7c3176d2fc658.
+- Rebased task implementation commit: 69beda02; it includes the responsive demo/forced-colors fixes and is based on bluent-v3 4fc30dee68be412a0d79e9fa99f9554c497ba079.
+
+## Post-rebase verification — 2026-12-15
+
+- Rebasing onto the latest bluent-v3 retained the newly merged AccordionPanel migration entry as M80 and moved the Basic Shapes entry to M81; no ledger entry was dropped. No other merge conflicts occurred.
+- Focused DiagramRenderSemanticsTests: 16/16 passed.
+- Full Bluent.sln Release build: 0 warnings / 0 errors.
+- Full Bluent.sln Release tests: 784/784 passed, 0 failed, 0 skipped. The increase from 780 reflects four tests added by the newer bluent-v3 base.
+- v3 documentation contract: 0 findings; Skill contract: 7 files / 0 errors; Markdown links: 480 files checked; git diff --check: pass.
+- WebAssembly Demo Debug and Release builds were both re-run after the responsive CSS change and passed with 0 warnings / 0 errors.
+- Reviewed implementation commit: 69beda02b7bf30b357099b478a045ae79dac7771; base: 4fc30dee68be412a0d79e9fa99f9554c497ba079. The evidence-only update is committed separately after this implementation commit.
+- Residual limits remain explicit: no native Windows Contrast Themes or spoken AT execution; Penpot Page 102 is an engineering draft, with no independent designer sign-off or pixel-diff certification. PR #671 remains Draft and no merge/release/deployment was performed.
