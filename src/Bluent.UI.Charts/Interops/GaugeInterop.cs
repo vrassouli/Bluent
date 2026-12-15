@@ -64,10 +64,16 @@ internal sealed class GaugeInterop : IAsyncDisposable
         _hostReference = null;
     }
 
-    public async Task InitializeAsync(GuageConfig config)
+    public async Task InitializeAsync(GaugeConfig config)
     {
         var gauge = await GetGaugeAsync();
         await gauge.InvokeVoidAsync("init", config);
+    }
+
+    public async Task UpdateConfigurationAsync(GaugeConfig config)
+    {
+        var gauge = await GetGaugeAsync();
+        await gauge.InvokeVoidAsync("update", config);
     }
 
     public async Task SetValueAsync(double value, bool animated)
@@ -111,7 +117,7 @@ internal sealed class GaugeInterop : IAsyncDisposable
     }
 }
 
-internal sealed class GuageConfig
+internal sealed class GaugeConfig
 {
     public int? StartAngle { get; init; }
     public int? EndAngle { get; init; }

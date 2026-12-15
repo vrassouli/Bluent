@@ -55,7 +55,7 @@ The original Edge / Server hosted failure is retained as a harness defect on `eb
 
 ## Rebased integration checkpoint (2026-12-14)
 
-The branch was rebased onto `bluent-v3` base `631803aaa669af50a8a12dba6029aff38fc36cbd`, which includes Chart composition #486 and HierarchyTreeBrowser #491. Both are retained. The migration ledger has been reconciled as Chart M73, AudioCapture/AppBusyIndicator M74 (the existing base numbering), HierarchyTreeBrowser M75 and Diagram/DrawingCanvas M76.
+The branch was rebased onto `bluent-v3` base `631803aaa669af50a8a12dba6029aff38fc36cbd`, which includes Chart composition #486 and HierarchyTreeBrowser #491. Both are retained. The migration ledger has been reconciled as Chart M73, AudioCapture/AppBusyIndicator M74 (the existing base numbering), HierarchyTreeBrowser M75, Gauge M76 and Diagram/DrawingCanvas M77.
 
 Local verification on the rebased tree: focused Diagram tests **12/12**; full test suite **755/755**, zero failures/skips; full Solution Release build **0 warnings / 0 errors**; docs contract **0 findings**; Skills contract **7 reviewed files / 0 errors**; Markdown links **456 files**; Node compatibility-probe syntax and `git diff --check` passed. The full compatibility probe matrix (Chrome/Edge × Server/WASM) was previously run locally after replacing synthetic `InputEvent` dispatch with native CDP `Input.insertText`: **101/101 per cell**, 404 total assertions. Hosted CI must be re-triggered for the final rebased commit; earlier green/failure results remain tied to their specific historical SHAs.
 

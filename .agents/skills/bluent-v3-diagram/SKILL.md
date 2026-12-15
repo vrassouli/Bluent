@@ -98,7 +98,7 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 
 ## Latest base synchronization (2026-12-14)
 
-- Task branch rebased onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, retaining Chart composition #486 and HierarchyTreeBrowser #491. Diagram is M76 in the migration ledger; HierarchyTreeBrowser owns M75.
+- Task branch rebased onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, retaining Chart composition #486 and HierarchyTreeBrowser #491. Diagram is M77 in the migration ledger; HierarchyTreeBrowser owns M75.
 - Local post-rebase verification: Diagram tests 12/12; full test suite 755/755; full Solution Release build 0 warnings/errors; docs contract 0 findings; Skills contract 7/7; local links 456 files. Fresh hosted CI on the rebased SHA is still required.
 - Compatibility probe fix remains: native CDP `Input.insertText` rather than a synthetic DOM `InputEvent`; the four local browser/renderer cells passed 101/101 before the base rebase.
 - Keep Project #5 at Review while directional graph traversal/connector editing, spoken AT, physical touch/gesture breadth, design evidence and remaining diagnostic items are unresolved.

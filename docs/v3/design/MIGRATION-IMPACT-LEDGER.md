@@ -864,7 +864,17 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 - Migration is behavioral, not a CLR API change: callers can now set the accessible name on the actual Tree root via unmatched `aria-label` / `aria-labelledby`; latest async results win, and stale responses after collapse/disposal are ignored. No v2.x consumer docs, source or packages are changed.
 - Design: owned Penpot Bluent v3 Design System, page 99, three editable engineering boards for anatomy/API, RTL/theme/responsive states and keyboard/ARIA/lifecycle. They are AI-authored drafts, not an independent human designer sign-off or pixel-diff certification.
 
-## M76 - Diagram / DrawingCanvas lifecycle, interaction and primitive synchronization (#488; implementation and delegated AI review complete; PR #650 open against updated bluent-v3; fresh exact-head CI pending; Review; unreleased)
+## M76 — Gauge live configuration and meter semantics (#487; v3-only behavioral improvement; unreleased)
+
+- Preserve the existing 15 direct Gauge parameters and the separate SVG implementation; no consumer-facing parameter, event, public helper type, or two-way Value binding is added. Existing 2.x docs/package behavior remains unchanged.
+- Gauge configuration changes (Min/Max, angles, Radius, HideValue, classes, ViewBox and Colors) now rebuild only the JS-owned SVG subtree. The host node and caller-provided name/metadata remain stable. Value-only changes reuse the existing instance and retain DisableAnimation behavior.
+- The host renders role=meter with finite aria-valuemin/max and a clamped aria-valuenow. A consumer-provided aria-label or aria-labelledby is required. The SVG is decorative to AT. A resolved FormatValue updates aria-valuetext; stale asynchronous formatter replies cannot overwrite a newer value.
+- Reject non-finite Min/Max/Value, Max <= Min, non-positive Radius, and invalid threshold entries. This turns previously undefined/pathological geometry into an explicit ArgumentOutOfRangeException/ArgumentException contract in v3.
+- Default palette and neutral geometry use existing Fluent CSS tokens; caller Colors remain authoritative. Theme observers and media listeners are detached on reconfigure/disposal. Responsive SVG bounds are constrained to the host inline width.
+- The Dynamic Gauge Builder sample exposes the existing configuration and formatter options without introducing demo-only APIs into the component. The v3 reference, design/API contract, API/asset inventory, issue evidence and task Skill are recorded. The three owned Penpot Page 95 boards remain DRAFT until final visual inspection/parity review.
+- Behavioral migration: consumers can now rely on parameter updates after initialization being reflected in the live SVG and the host meter semantics being present. Consumers must supply an accessible name and avoid relying on SVG-only communication. No stable 2.x source/assets/docs, NuGet package, tag or deployment are changed.
+
+## M77 - Diagram / DrawingCanvas lifecycle, interaction and primitive synchronization (#488; implementation and delegated AI review complete; PR #650 open against updated bluent-v3; fresh exact-head CI pending; Review; unreleased)
 
 | Area | Existing 2.x / starting v3 source | v3 task-branch contract | Migration impact / evidence |
 | --- | --- | --- | --- |

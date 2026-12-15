@@ -1,8 +1,15 @@
-﻿# Bluent v3 development changelog
+# Bluent v3 development changelog
 
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+
+### Gauge (#487) — dynamic SVG configuration and meter accessibility
+
+- Preserve Gauge's existing consumer API while applying live configuration changes to the SVG instance; value-only changes keep the current instance and animation policy.
+- Render a named host-owned meter with range/current-value ARIA, expose resolved FormatValue through aria-valuetext, and mark the SVG itself decorative. Validate finite range/value, positive radius and threshold colors.
+- Apply existing Fluent palette/neutral tokens, responsive SVG sizing and deterministic theme/interop disposal. Add the dynamic Gauge builder and source-backed reference, design/API contract, API inventory and evidence record.
+- This is unreleased v3 work. Existing 2.x docs, source and package assets remain unchanged.
 
 ### HierarchyTreeBrowser (#491) — named Tree root and refresh lifecycle
 
