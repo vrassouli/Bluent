@@ -1,0 +1,311 @@
+{
+  "issue": 514,
+  "component": "CardFooter",
+  "browser": "Chrome",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:51225/components/card-footers",
+  "classification": "Live browser CDP verification. Forced-colors/reduced-motion and native OS contrast/spoken AT are not assessed by this probe.",
+  "generatedAt": "2026-12-16T09:46:54.958Z",
+  "passed": 19,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Static composite Card owns group semantics",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly release review",
+        "tabindex": null,
+        "footerTag": "DIV",
+        "footerRole": null,
+        "footerTabindex": null,
+        "display": "flex",
+        "wrap": "wrap",
+        "gap": "12px",
+        "direction": "ltr",
+        "count": 3,
+        "controlNames": [
+          "Cancel",
+          "Save draft",
+          "Publish"
+        ],
+        "className": "card-footer "
+      }
+    },
+    {
+      "name": "Footer is a plain non-focusable presentation wrapper",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly release review",
+        "tabindex": null,
+        "footerTag": "DIV",
+        "footerRole": null,
+        "footerTabindex": null,
+        "display": "flex",
+        "wrap": "wrap",
+        "gap": "12px",
+        "direction": "ltr",
+        "count": 3,
+        "controlNames": [
+          "Cancel",
+          "Save draft",
+          "Publish"
+        ],
+        "className": "card-footer "
+      }
+    },
+    {
+      "name": "Existing parent CSS is flex-wrap with the 12px gap",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly release review",
+        "tabindex": null,
+        "footerTag": "DIV",
+        "footerRole": null,
+        "footerTabindex": null,
+        "display": "flex",
+        "wrap": "wrap",
+        "gap": "12px",
+        "direction": "ltr",
+        "count": 3,
+        "controlNames": [
+          "Cancel",
+          "Save draft",
+          "Publish"
+        ],
+        "className": "card-footer "
+      }
+    },
+    {
+      "name": "Three native footer controls render in caller order",
+      "passed": true,
+      "details": {
+        "role": "group",
+        "name": "Quarterly release review",
+        "tabindex": null,
+        "footerTag": "DIV",
+        "footerRole": null,
+        "footerTabindex": null,
+        "display": "flex",
+        "wrap": "wrap",
+        "gap": "12px",
+        "direction": "ltr",
+        "count": 3,
+        "controlNames": [
+          "Cancel",
+          "Save draft",
+          "Publish"
+        ],
+        "className": "card-footer "
+      }
+    },
+    {
+      "name": "Cancel callback responds to a real browser mouse sequence",
+      "passed": true,
+      "details": {
+        "status": "Cancel: 1 · Saved: 0 · Published: 0",
+        "expected": "Cancel: 1 · Saved: 0 · Published: 0"
+      }
+    },
+    {
+      "name": "Save callback responds to a real browser mouse sequence",
+      "passed": true,
+      "details": {
+        "status": "Cancel: 1 · Saved: 1 · Published: 0",
+        "expected": "Cancel: 1 · Saved: 1 · Published: 0"
+      }
+    },
+    {
+      "name": "Publish callback responds to a real browser mouse sequence",
+      "passed": true,
+      "details": {
+        "status": "Cancel: 1 · Saved: 1 · Published: 1",
+        "expected": "Cancel: 1 · Saved: 1 · Published: 1"
+      }
+    },
+    {
+      "name": "Browser-emulated touch tap invokes a native footer action",
+      "passed": true,
+      "details": {
+        "status": "Cancel: 1 · Saved: 2 · Published: 1"
+      }
+    },
+    {
+      "name": "Tab moves from first footer action to second in DOM order",
+      "passed": true,
+      "details": {
+        "active": "save",
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "name": "Second Tab stop is the third footer action",
+      "passed": true,
+      "details": {
+        "active": "publish"
+      }
+    },
+    {
+      "name": "Enter activates focused native footer Button",
+      "passed": true,
+      "details": {
+        "beforeEnter": {
+          "tag": "BUTTON",
+          "action": "cancel",
+          "disabled": false,
+          "outer": "<button type=\"button\" data-card-footer-action=\"cancel\" id=\"f7561d97b\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Cancel</div></div></button>"
+        },
+        "status": "Cancel: 2 · Saved: 2 · Published: 1",
+        "active": "cancel",
+        "events": [
+          {
+            "key": "Enter",
+            "code": "Enter",
+            "target": "BUTTON",
+            "action": "cancel"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Empty ChildContent remains one empty non-interactive wrapper",
+      "passed": true,
+      "details": {
+        "exists": true,
+        "tag": "DIV",
+        "children": 0,
+        "role": null,
+        "tabindex": null
+      }
+    },
+    {
+      "name": "Parent size/appearance showcase renders four Card variants",
+      "passed": true,
+      "details": {
+        "count": 4,
+        "classes": [
+          "bui-card small w-100",
+          "bui-card filled-alternative w-100",
+          "bui-card large outline w-100",
+          "bui-card subtle w-100"
+        ]
+      }
+    },
+    {
+      "name": "Persian footer inherits RTL and keeps source order",
+      "passed": true,
+      "details": {
+        "direction": "rtl",
+        "dir": "rtl",
+        "lang": "fa",
+        "order": [
+          "rtl-cancel",
+          "rtl-save",
+          "rtl-approve"
+        ],
+        "rects": [
+          {
+            "name": "انصراف",
+            "left": 1304,
+            "right": 1400
+          },
+          {
+            "name": "ذخیرهٔ پیش‌نویس",
+            "left": 1154.890625,
+            "right": 1292
+          },
+          {
+            "name": "تأیید نهایی",
+            "left": 1046.890625,
+            "right": 1142.890625
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL first source action appears at inline-start (right)",
+      "passed": true,
+      "details": {
+        "direction": "rtl",
+        "dir": "rtl",
+        "lang": "fa",
+        "order": [
+          "rtl-cancel",
+          "rtl-save",
+          "rtl-approve"
+        ],
+        "rects": [
+          {
+            "name": "انصراف",
+            "left": 1304,
+            "right": 1400
+          },
+          {
+            "name": "ذخیرهٔ پیش‌نویس",
+            "left": 1154.890625,
+            "right": 1292
+          },
+          {
+            "name": "تأیید نهایی",
+            "left": 1046.890625,
+            "right": 1142.890625
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "footerWidth": 281,
+        "flexWrap": "wrap",
+        "tops": [
+          1012,
+          1056
+        ],
+        "labels": [
+          "Return for correction",
+          "Save as draft",
+          "Approve request"
+        ]
+      }
+    },
+    {
+      "name": "Narrow footer retains flex wrapping and reflows actions onto multiple lines",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "footerWidth": 281,
+        "flexWrap": "wrap",
+        "tops": [
+          1012,
+          1056
+        ],
+        "labels": [
+          "Return for correction",
+          "Save as draft",
+          "Approve request"
+        ]
+      }
+    },
+    {
+      "name": "No unhandled browser runtime or console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network responses",
+      "passed": true,
+      "details": []
+    }
+  ]
+}
