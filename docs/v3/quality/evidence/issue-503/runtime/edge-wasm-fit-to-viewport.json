@@ -1,0 +1,483 @@
+{
+  "issue": 503,
+  "branch": "v3/issue-503-fit-to-viewport",
+  "browser": "Microsoft Edge headless CDP",
+  "renderMode": "Blazor WebAssembly Debug demo host",
+  "url": "http://127.0.0.1:5204/components/diagrams",
+  "capturedAt": "2026-12-15T20:10:52.846Z",
+  "checks": [
+    {
+      "name": "Desktop 1440 full graph fits the SVG viewport with 40px inset",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 318.703125,
+          "top": 633.046875,
+          "right": 1425,
+          "bottom": 1133.046875,
+          "width": 1106.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 359.43934893608093,
+          "top": 730.2803038358688,
+          "right": 1384.2638146877289,
+          "bottom": 1035.813459932804
+        },
+        "transform": "translate(232.15457989598278, 45.69771677725968) scale(0.736224444045911)",
+        "button": true,
+        "buttonTabIndex": -1,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 1440
+      }
+    },
+    {
+      "name": "Fit action is a named member of an accessible Toolbar with one roving Tab stop",
+      "passed": true,
+      "detail": {
+        "present": true,
+        "controls": [
+          {
+            "name": "Pointer tool",
+            "tabIndex": 0
+          },
+          {
+            "name": "Area selection tool",
+            "tabIndex": -1
+          },
+          {
+            "name": "Fit diagram to viewport",
+            "tabIndex": -1
+          },
+          {
+            "name": "Undo",
+            "tabIndex": -1
+          },
+          {
+            "name": "Rectangle tool",
+            "tabIndex": -1
+          },
+          {
+            "name": "Circle tool",
+            "tabIndex": -1
+          },
+          {
+            "name": "Boundary circle tool",
+            "tabIndex": -1
+          },
+          {
+            "name": "Rectangle container tool",
+            "tabIndex": -1
+          },
+          {
+            "name": "Connector tool",
+            "tabIndex": -1
+          }
+        ],
+        "tabStops": 1,
+        "fit": -1
+      }
+    },
+    {
+      "name": "Mobile 390 full graph fits the resized SVG viewport",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 39.703125,
+          "top": 943.3125,
+          "right": 375,
+          "bottom": 1443.3125,
+          "width": 335.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.88626098632812,
+          "top": 1155.3109970092773,
+          "right": 334.8168640136719,
+          "bottom": 1231.3140144348145
+        },
+        "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+        "button": true,
+        "buttonTabIndex": -1,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 390
+      }
+    },
+    {
+      "name": "Mobile 320 full graph fits the resized SVG viewport",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 39.703125,
+          "top": 1118.90625,
+          "right": 305,
+          "bottom": 1618.90625,
+          "width": 265.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.83604997396469,
+          "top": 1341.3244038522243,
+          "right": 264.8670536875725,
+          "bottom": 1396.48810108006
+        },
+        "transform": "translate(74.69331734218078, 213.1134269637733) scale(0.132924587517934)",
+        "button": true,
+        "buttonTabIndex": -1,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 320
+      }
+    },
+    {
+      "name": "Mobile 320 document has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 39.703125,
+          "top": 1118.90625,
+          "right": 305,
+          "bottom": 1618.90625,
+          "width": 265.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.83604997396469,
+          "top": 1341.3244038522243,
+          "right": 264.8670536875725,
+          "bottom": 1396.48810108006
+        },
+        "transform": "translate(74.69331734218078, 213.1134269637733) scale(0.132924587517934)",
+        "button": true,
+        "buttonTabIndex": -1,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 320
+      }
+    },
+    {
+      "name": "Toolbar exposes exactly one roving Tab stop for keyboard entry",
+      "passed": true,
+      "detail": {
+        "inside": true,
+        "active": "Pointer tool",
+        "count": 1
+      }
+    },
+    {
+      "name": "ArrowRight roving focus reaches the Fit action with visible keyboard focus",
+      "passed": true,
+      "detail": {
+        "inside": true,
+        "active": "Fit diagram to viewport",
+        "tabIndex": 0,
+        "visible": true
+      }
+    },
+    {
+      "name": "Manual pan changes the shared viewport transform",
+      "passed": true,
+      "detail": {
+        "before": "translate(232.18676022238162, 45.66350206241034) scale(0.7363477403156384)",
+        "after": "translate(283.1867602223816, 68.66350206241034) scale(0.7363477403156384)"
+      }
+    },
+    {
+      "name": "Manual pan exits auto-fit and is not overwritten by a subsequent resize",
+      "passed": true,
+      "detail": {
+        "afterPan": "translate(283.1867602223816, 68.66350206241034) scale(0.7363477403156384)",
+        "afterResize": "translate(283.1867602223816, 68.66350206241034) scale(0.7363477403156384)"
+      }
+    },
+    {
+      "name": "Explicit Fit re-enables auto-fit and centers the graph again",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 39.703125,
+          "top": 943.3125,
+          "right": 375,
+          "bottom": 1443.3125,
+          "width": 335.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.88626098632812,
+          "top": 1155.3109970092773,
+          "right": 334.8168640136719,
+          "bottom": 1231.3140144348145
+        },
+        "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+        "button": true,
+        "buttonTabIndex": 0,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 390
+      }
+    },
+    {
+      "name": "Fit remains inside the viewport under RTL direction",
+      "passed": true,
+      "detail": {
+        "direction": {
+          "dir": "rtl",
+          "width": 335.296875
+        },
+        "svg": {
+          "left": 39.703125,
+          "top": 943.3125,
+          "right": 375,
+          "bottom": 1443.3125,
+          "width": 335.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.88626098632812,
+          "top": 1155.3109970092773,
+          "right": 334.8168640136719,
+          "bottom": 1231.3140144348145
+        },
+        "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+        "button": true,
+        "buttonTabIndex": 0,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 390
+      }
+    },
+    {
+      "name": "Touch-emulated activation invokes the Fit button",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 39.703125,
+          "top": 943.3125,
+          "right": 375,
+          "bottom": 1443.3125,
+          "width": 335.296875,
+          "height": 500
+        },
+        "graph": {
+          "left": 79.88626098632812,
+          "top": 1155.3109970092773,
+          "right": 334.8168640136719,
+          "bottom": 1231.3140144348145
+        },
+        "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+        "button": true,
+        "buttonTabIndex": 0,
+        "buttonName": "Fit diagram to viewport",
+        "status": "The full process diagram is fitted to the viewport.",
+        "documentWidth": 390
+      }
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "snapshots": {
+    "desktop": {
+      "svg": {
+        "left": 318.703125,
+        "top": 633.046875,
+        "right": 1425,
+        "bottom": 1133.046875,
+        "width": 1106.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 359.43934893608093,
+        "top": 730.2803038358688,
+        "right": 1384.2638146877289,
+        "bottom": 1035.813459932804
+      },
+      "transform": "translate(232.15457989598278, 45.69771677725968) scale(0.736224444045911)",
+      "button": true,
+      "buttonTabIndex": -1,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 1440
+    },
+    "mobile390": {
+      "svg": {
+        "left": 39.703125,
+        "top": 943.3125,
+        "right": 375,
+        "bottom": 1443.3125,
+        "width": 335.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 79.88626098632812,
+        "top": 1155.3109970092773,
+        "right": 334.8168640136719,
+        "bottom": 1231.3140144348145
+      },
+      "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+      "button": true,
+      "buttonTabIndex": -1,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 390
+    },
+    "mobile320": {
+      "svg": {
+        "left": 39.703125,
+        "top": 1118.90625,
+        "right": 305,
+        "bottom": 1618.90625,
+        "width": 265.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 79.83604997396469,
+        "top": 1341.3244038522243,
+        "right": 264.8670536875725,
+        "bottom": 1396.48810108006
+      },
+      "transform": "translate(74.69331734218078, 213.1134269637733) scale(0.132924587517934)",
+      "button": true,
+      "buttonTabIndex": -1,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 320
+    },
+    "beforePan": {
+      "svg": {
+        "left": 318.703125,
+        "top": 633.046875,
+        "right": 1425,
+        "bottom": 1133.046875,
+        "width": 1106.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 359.4394814968109,
+        "top": 730.2547181844711,
+        "right": 1384.4355285167694,
+        "bottom": 1035.8390281796455
+      },
+      "transform": "translate(232.18676022238162, 45.66350206241034) scale(0.7363477403156384)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 1440
+    },
+    "afterPan": {
+      "svg": {
+        "left": 318.703125,
+        "top": 633.046875,
+        "right": 1425,
+        "bottom": 1133.046875,
+        "width": 1106.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 410.4394814968109,
+        "top": 753.2547219991684,
+        "right": 1435.4355285167694,
+        "bottom": 1058.8390319943428
+      },
+      "transform": "translate(283.1867602223816, 68.66350206241034) scale(0.7363477403156384)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 1440
+    },
+    "afterPanResize": {
+      "svg": {
+        "left": 39.703125,
+        "top": 943.3125,
+        "right": 375,
+        "bottom": 1443.3125,
+        "width": 335.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 131.4394814968109,
+        "top": 1063.5203469991684,
+        "right": 1156.4355285167694,
+        "bottom": 1369.1046569943428
+      },
+      "transform": "translate(283.1867602223816, 68.66350206241034) scale(0.7363477403156384)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 390
+    },
+    "refit": {
+      "svg": {
+        "left": 39.703125,
+        "top": 943.3125,
+        "right": 375,
+        "bottom": 1443.3125,
+        "width": 335.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 79.88626098632812,
+        "top": 1155.3109970092773,
+        "right": 334.8168640136719,
+        "bottom": 1231.3140144348145
+      },
+      "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 390
+    },
+    "rtl": {
+      "svg": {
+        "left": 39.703125,
+        "top": 943.3125,
+        "right": 375,
+        "bottom": 1443.3125,
+        "width": 335.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 79.88626098632812,
+        "top": 1155.3109970092773,
+        "right": 334.8168640136719,
+        "bottom": 1231.3140144348145
+      },
+      "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 390
+    },
+    "touch": {
+      "svg": {
+        "left": 39.703125,
+        "top": 943.3125,
+        "right": 375,
+        "bottom": 1443.3125,
+        "width": 335.296875,
+        "height": 500
+      },
+      "graph": {
+        "left": 79.88626098632812,
+        "top": 1155.3109970092773,
+        "right": 334.8168640136719,
+        "bottom": 1231.3140144348145
+      },
+      "transform": "translate(87.79948663916787, 199.17870673421808) scale(0.18313979555236728)",
+      "button": true,
+      "buttonTabIndex": 0,
+      "buttonName": "Fit diagram to viewport",
+      "status": "The full process diagram is fitted to the viewport.",
+      "documentWidth": 390
+    }
+  },
+  "runtimeExceptions": [],
+  "hostLogTail": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:5204\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Development\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: D:\\projects\\Bluent\\src\\Bluent.UI.Demo\r\n",
+  "limits": "Edge WebAssembly only; touch is Chromium emulation, not physical-device touch. This probe is not spoken AT, native contrast or pixel-diff certification."
+}

@@ -17,6 +17,7 @@
 
     <ToolbarButton Icon="@FluentIcons.CircleHintCursor" OnClick="SelectAreaSelectTool" Toggled="@(_tool is DiagramAreaSelectTool)" aria-label="Area selection tool" />
     <ToolbarDivider />
+    <ToolbarButton Icon="@FluentIcons.ArrowFit" OnClick="FitToViewport" aria-label="Fit diagram to viewport" />
     <ToolbarButton Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_canUndo)" aria-label="Undo" />
     <ToolbarButton Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_canRedo)" aria-label="Redo" />
     <ToolbarButton Tooltip="Rectangle" Icon="@FluentIcons.RectangleLandscape" OnClick="SelectRectTool" Toggled="@(_tool is DrawRectangleNodeTool)" aria-label="Rectangle tool" />
@@ -28,6 +29,7 @@
     <ToolbarDivider />
     <ToolbarButton Tooltip="Connector" Icon="@FluentIcons.ArrowFlowDiagonalUpRight" OnClick="SelectConnectorTool" Toggled="@(_tool is DrawDiagramConnectorTool)" aria-label="Connector tool" />
 
+    <span role="status" aria-live="polite" class="small text-muted">@_fitStatus</span>
 </Toolbar>
 
 <Stack Orientation="Orientation.Horizontal" Class="flex-fill">
@@ -35,7 +37,7 @@
         Side...
     </Stack>
 
-    <Diagram Class="flex-fill"
+    <Diagram @ref="_canvas" Class="flex-fill"
              Style="height: 500px"
              aria-label="Interactive diagram editor"
              Tool="Tool"

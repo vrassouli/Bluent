@@ -69,6 +69,39 @@ Names and types are preserved. Later parameter changes now synchronize into the 
 
 DrawingCanvas exposes Elements, SelectedElements and Scale; pointer events PointerCancel, PointerDown, PointerEnter, PointerLeave, PointerMove, PointerOut, PointerOver and PointerUp; MouseWheel, KeyDown and KeyUp; and methods ExecuteCommand, SelectElement, DeselectElement, ClearSelection, ResetScale, ResetPan, ScreenToDiagram (two overloads) and DiagramToScreen. The component implements IDisposable explicitly; disposal is performed by Blazor and does not add a public callable Dispose method to the consumer API.
 
+### FitToViewportAsync and responsive auto-fit (#503)
+
+Call await canvas.FitToViewportAsync(padding: 32) to measure the rendered SVG viewport in CSS pixels, collect finite visual bounds of the canvas models, compute a bounded uniform scale, and center the complete model using the existing canvas scale and pan transform. The same transform is consumed by ScreenToDiagram and DiagramToScreen; consumers must not add a CSS transform around the SVG or implement a second renderer.
+
+The bounds calculation includes every root drawing element; recursively nested IDiagramElementContainer children and IDiagramBoundaryContainer boundary nodes, with reference-identity cycle protection; connector endpoints and every finite connector waypoint (including waypoints when an endpoint boundary itself is invalid); half the active stroke width; and default DiagramConnectorBase marker extent.
+
+Padding is a finite, non-negative screen-space inset in CSS pixels and defaults to 32. Empty models, unmeasurable/non-positive viewports, unusable geometry and models that cannot fit above the minimum safe scale return false without claiming a successful fit. Invalid padding throws ArgumentOutOfRangeException. Tiny or single-axis geometry is handled without division by zero; maximum fit scale is bounded at 4 and the minimum safe scale is 0.005.
+
+After a successful fit, a ResizeObserver re-fits the model when the actual SVG viewport changes size. A user-initiated pan or zoom exits auto-fit; calling FitToViewportAsync again re-enables it. The observer and JS module are disposed with the component and tolerate an already-disconnected InteractiveServer circuit. Calls before interactive rendering cannot measure the SVG and return false.
+
+Fit is a method, not a component parameter, and the canvas does not render a toolbar. Compose a keyboard-focusable consumer-owned button in the surrounding toolbar:
+
+~~~razor
+<DrawingCanvas @ref="_canvas" Style="height: 500px" AllowPan AllowScale>
+    @* Consumer-owned SVG content and diagram models. *@
+</DrawingCanvas>
+<ToolbarButton Icon="@FluentIcons.ArrowFit"
+               OnClick="FitToViewport"
+               aria-label="Fit diagram to viewport" />
+
+@code {
+    private DrawingCanvas? _canvas;
+
+    private async Task FitToViewport()
+    {
+        if (_canvas is not null)
+            await _canvas.FitToViewportAsync(32);
+    }
+}
+~~~
+
+The button remains a native keyboard-focusable action and can be activated by touch. RTL does not mirror graph coordinates or connector geometry. See the #503 design/API contract, the #503 evidence record, and the editable Penpot proposal on page 97: https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=1af586cb-2d33-8029-8009-1788371578b7.
+
 ### CursorLocation and utility contracts
 
 `CursorLocation` has no direct component parameters. It requires the cascading `DrawingCanvas`, subscribes to `PointerMove` and `PointerOut`, converts pointer offsets with `EventArgsExtensions.ToOffsetPoint`, and displays the resulting diagram-space coordinate. It detaches both event subscriptions on disposal. The DrawingCanvases demo composes this helper inside the canvas content.

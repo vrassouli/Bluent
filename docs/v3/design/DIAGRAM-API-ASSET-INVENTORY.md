@@ -74,6 +74,8 @@ Diagram inherits every DrawingCanvas parameter. A non-null Tool must implement I
 - DeselectElement(IDrawingShape)
 - ClearSelection()
 - ResetScale(), ResetPan()
+- FitToViewportAsync(double padding = 32) : Task<bool>; measures the live SVG viewport, fits model bounds into screen-space padding, and enables responsive auto-fit until a user pan/zoom.
+- DrawingCanvas implements IDisposable explicitly and IAsyncDisposable for safe release of the internal responsive-viewport observer and JS module; there is no new public Dispose method or public JS API.
 - ScreenToDiagram(ScreenPoint), ScreenToDiagram(ScreenPoint, int? snapSize)
 - DiagramToScreen(DiagramPoint)
 
