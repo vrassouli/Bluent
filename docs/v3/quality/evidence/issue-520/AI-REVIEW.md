@@ -2,7 +2,7 @@
 
 ## Review result
 
-**Outcome: implementation and local acceptance evidence complete for the documented TreeItem child-row contract; hosted exact-head CI and PR review remain pending.** This is an AI-performed review. It is not a human designer signature, native assistive-technology certification or pixel-diff approval.
+**Outcome: implementation, local acceptance and hosted exact-head CI are complete for the documented TreeItem child-row contract. PR #681 is ready for review and has not yet been merged.** This is an AI-performed review. It is not a human designer signature, native assistive-technology certification or pixel-diff approval.
 
 Reviewed scope: v3/issue-520-treeitem; PR target: bluent-v3; parent behavior baseline: Tree #477.
 
@@ -41,10 +41,11 @@ The layout preserves Tree as the parent interaction owner; variants are componen
 - Focused Tree renderer/API tests: 8/8 passed.
 - Demo.Pages and Demo.SSR Release builds: 0 warnings / 0 errors.
 - Full Solution Release build: 0 warnings / 0 errors.
-- Full Solution Release tests: 824/824 passed, none skipped.
+- Full Solution Release tests: 838/838 passed, none skipped.
 - v3 docs contract, Skill contract, Markdown link checker, public inventory audit and task-scoped git diff --check: passed.
 - New route browser matrix: 70/70 assertions across Chrome/Edge x WebAssembly/production InteractiveServer.
 - Both Server runs verified SignalR WebSocket HTTP 101.
+- Hosted exact-PR-head GitHub Actions: **52 successful checks, 0 failures, 4 skipped** on integration head `689ed8b82c10cccf704d0ce78489e1c4cefe7b33`; the intermittent shared Edge / InteractiveServer compatibility job passed on the failed-job retry.
 - Evidence JSON and PNG files are in docs/v3/quality/evidence/issue-520/runtime/.
 
 ## Accessibility / residual limitations
@@ -53,8 +54,9 @@ The layout preserves Tree as the parent interaction owner; variants are componen
 - Forced-colors and reduced-motion were activated through browser media emulation only.
 - Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, touch hardware, exhaustive drag/drop pointer/touch sequence, and screenshot pixel-diff review were not run.
 - Design boards are AI-authored proposals and were not human-signed.
-- Hosted exact-head GitHub Actions and PR review are pending; no merge or release is claimed.
+- The GitHub PR has no separately submitted human review; this document records the delegated AI review and the hosted checks, not human approval.
+- The PR was marked ready for review after all checks passed. No merge or release is claimed in this review record.
 
 ## Exact reviewed source revision
 
-The exact source implementation, demo, regression test and initial evidence revision reviewed are recorded at commit 4f4d6353dd02078407fe62122bbad8c0ccfb6121. This review record is a subsequent documentation-only update; it does not change the tested source revision.
+The exact source implementation, demo, regression test and initial evidence revision reviewed are recorded at commit `4f4d6353dd02078407fe62122bbad8c0ccfb6121`. The task branch was then synchronized with `origin/bluent-v3` by integration commit `689ed8b82c10cccf704d0ce78489e1c4cefe7b33`; hosted CI passed on that exact integration head. This review record update documents the resulting evidence and does not alter component runtime code.
