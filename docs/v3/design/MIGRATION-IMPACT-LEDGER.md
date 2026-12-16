@@ -1014,7 +1014,17 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add focused regression coverage for the row's safe consumer attributes and Tree-owned structural ARIA attributes; retain the existing Tree #477 tests and browser matrix as parent-family evidence, not proof of the new route.
 - Migration is additive documentation, design, discoverability, demo and tests. Existing 2.x source, docs, assets, NuGet packages, stable branches and deployments remain unchanged.
 
-## M90 — WizardStep independent child-panel contract, design and verification (#521; in progress; unreleased)
+## M90 — CardFooter independent composition contract and verification (#514; additive; unreleased)
+
+- Preserve the existing one-parameter public surface: ChildContent: RenderFragment?. Common Id, Class, Style, AdditionalAttributes and Tooltip members remain inherited.
+- Keep the single plain div.card-footer wrapper. Empty content remains an empty wrapper. The existing parent-owned flex row, flex-wrap: wrap, min-inline-size: 0, flex-shrink: 0 and 12px child gap remain unchanged.
+- Card owns outer slot spacing, size (Small/Medium/Large), appearance (Filled/FilledAlternative/Outline/Subtle), surface/theme/root semantics and keyboard interaction. CardFooter adds no independent role, tab stop, callback, keyboard handler, focus manager, state, padding token, separator, shadow, JS or localization.
+- Independently operable footer Buttons/Links are allowed only inside a static/composite Card group. Whole-card action, selectable Card and linked Card modes must not contain nested interactive descendants. RTL changes logical placement but not fragment/DOM/Tab order.
+- Add an independently discoverable /components/card-footers InteractiveAuto showcase and reuse its shared fragment on the production /compatibility/card-footer-server probe. Demonstrate multiple actions, narrow wrap, parent size/appearance, Persian RTL, empty content and semantic ownership.
+- Add focused HtmlRenderer/reflection coverage, canonical reference, design/API contract, API/asset inventory, task Skill, evidence/review records and editable owned Penpot boards on Page 111.
+- Migration is additive discoverability and documented composition behavior only. No CLR API, production Card CSS, JavaScript, localization, package dependency or 2.x released source/docs/assets change. The existing 2.x Card reference remains authoritative for released consumers.
+
+## M91 — WizardStep independent child-panel contract, design and verification (#521; in progress; unreleased)
 
 Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews/issue-521.md). The #411 inventory was cross-checked and contains no direct WizardStep finding; the parent Wizard remains tracked by #479.
 

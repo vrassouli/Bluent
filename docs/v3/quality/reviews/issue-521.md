@@ -34,7 +34,7 @@ No public API expansion was approved or needed. The source exposes exactly five 
 - [x] Tooltip/common base lifecycle and unmatched `id`/`class`/`style`/data attributes reviewed.
 - [x] Light/dark/brand and appearance/size ownership checked against the existing parent `_wizard.scss`; the child intentionally adds no independent style surface.
 - [x] v2.x source/package/docs isolation preserved; no JS, npm, runtime dependency or public CLR API change.
-- [x] Canonical docs, design/API contract, API/asset inventory, task Skill, migration M90 and evidence README present.
+- [x] Canonical docs, design/API contract, API/asset inventory, task Skill, migration M91 and evidence README present.
 - [x] Actual Penpot board visually exported and corrected; implementation behavior compared with its structural/state/ownership intent.
 - [x] Browser runtime: Chrome 159 InteractiveServer **18/18** (SignalR WebSocket connected, including parent reduced-motion and forced-colors CSS checks); InteractiveWebAssembly **16/16** (last successful core matrix); total **34/34**. A later expanded WASM rerun was interrupted by the local Chrome target closing before its first transition; the previous 16/16 WASM report remains the valid evidence. Do not claim the two extra CSS assertions for WASM.
 - [x] Focused Wizard renderer tests **20/20**.

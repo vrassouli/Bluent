@@ -30,7 +30,7 @@ See the retained [AI design/engineering/accessibility review](../../reviews/issu
 - [x] Canonical docs, API/asset inventory, migration row M90, task Skill and evidence index added.
 - [x] Delegated AI source/design/accessibility review recorded; the board remains DRAFT pending human designer sign-off / pixel-diff certification.
 - [x] Six hosted workflows passed on pre-sync head `1c75443334487d58d9e3fefe9b23a30e43ac419e` (Baseline Quality Gate, Real Compatibility Browsers: 40/40 jobs completed / 0 failed, Documentation Contract, Skill Routing Contract, Public Component Census, Local Package Boundary).
-- [x] Synced current base `41a42985da7702c1d1c7e4209d866bef907d4f75` into this task branch as `ab366adb134dcfba72b58eb138c0dbd254aae649`; TreeItem M89 and WizardStep M90 migration entries are both retained. Post-sync Release build 0 warnings/errors; full solution 842/842; focused Wizard 20/20; docs/Skill/public-inventory contracts pass; 524 Markdown files link-checked; Sass and diff checks pass.
+- [x] Synced current base `41a42985da7702c1d1c7e4209d866bef907d4f75` into this task branch as `ab366adb134dcfba72b58eb138c0dbd254aae649`; TreeItem M89 and WizardStep M91 migration entries are both retained. Post-sync Release build 0 warnings/errors; full solution 842/842; focused Wizard 20/20; docs/Skill/public-inventory contracts pass; 524 Markdown files link-checked; Sass and diff checks pass.
 - [ ] Final exact-head hosted CI on the post-sync PR commit.
 - [ ] Native Windows Contrast Themes and spoken screen-reader acceptance.
 
