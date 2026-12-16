@@ -104,7 +104,7 @@ Tree handles ArrowUp/ArrowDown, Home/End, Enter, Space in checkbox mode, locale-
 - Parent behavior/browser evidence: Tree #477 evidence, docs/v3/quality/evidence/issue-477/README.md.
 - Design/API contract: ../design/TREEITEM-DESIGN-AND-API-CONTRACT.md.
 - Source/API/asset inventory: ../design/TREEITEM-API-ASSET-INVENTORY.md.
-- Migration: ../design/MIGRATION-IMPACT-LEDGER.md, M87.
+- Migration: ../design/MIGRATION-IMPACT-LEDGER.md, M89.
 - Retained evidence: ../quality/evidence/issue-520/README.md.
 
 The dedicated route passes 70/70 local browser assertions across Chrome/Edge and WebAssembly/production InteractiveServer; both Server runs confirmed SignalR WebSocket 101. Native OS Contrast Themes and spoken assistive-technology output were not tested. This work documents and independently demonstrates the existing TreeItem child API; it does not replace or fork the Tree root behavior delivered by #477. Existing 2.x source and consumer documentation remain authoritative for released packages.

@@ -32,7 +32,7 @@ The layout preserves Tree as the parent interaction owner; variants are componen
 - Added a shared TreeItemShowcase rendered in WebAssembly and a production-published InteractiveServer fixture; both paths exercise the same component markup.
 - Added branch/leaf, nested content, presentational ItemTemplate, item OnClick, independent/cascade checkbox modes, disabled checkbox, native links and Persian RTL examples.
 - Added /components/tree-items navigation entry.
-- Added dedicated TreeItem reference, API/design contract, source/API/asset inventory, Skill, migration M87, changelog, issue evidence and links from the Tree reference.
+- Added dedicated TreeItem reference, API/design contract, source/API/asset inventory, Skill, migration M89, changelog, issue evidence and links from the Tree reference.
 - Added a regression test proving accessible naming / safe data attributes pass through while Tree-owned structural role, tabindex and ARIA attributes cannot be overridden.
 - No TreeItem runtime API, CSS, JS, design token, package or dependency changed. The runtime implementation remains the shared Tree #477 source.
 

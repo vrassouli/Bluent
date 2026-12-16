@@ -5512,12 +5512,23 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  box-sizing: border-box;
   min-block-size: 24px;
-  min-inline-size: 24px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   color: var(--colorNeutralForeground3);
   cursor: pointer;
   vertical-align: middle;
+}
+.bui-radio-group .bui-radio-box:hover > input:not(:disabled) + .indicator {
+  border-color: var(--colorNeutralStrokeAccessibleHover);
+}
+.bui-radio-group .bui-radio-box:active > input:not(:disabled) + .indicator {
+  border-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+.bui-radio-group .bui-radio-box > input:disabled + .indicator {
+  cursor: default;
 }
 .bui-radio-group .bui-radio-box > input {
   position: absolute;
@@ -5546,12 +5557,6 @@
 }
 .bui-radio-group .bui-radio-box > input:checked + .indicator + label.option-label {
   color: var(--colorNeutralForeground1);
-}
-.bui-radio-group .bui-radio-box > input:hover:not(:disabled) + .indicator {
-  border-color: var(--colorNeutralStrokeAccessibleHover);
-}
-.bui-radio-group .bui-radio-box > input:active:not(:disabled) + .indicator {
-  border-color: var(--colorNeutralStrokeAccessiblePressed);
 }
 .bui-radio-group .bui-radio-box > input:focus-visible + .indicator {
   outline: 2px solid var(--colorStrokeFocus2);
@@ -5587,6 +5592,9 @@
 }
 .bui-radio-group .bui-radio-box > label.option-label {
   align-self: center;
+  min-inline-size: 0;
+  max-inline-size: calc(100% - 32px);
+  overflow-wrap: anywhere;
   margin-block-start: calc((16px - var(--lineHeightBase300)) / 2);
   padding: var(--spacingVerticalS) var(--spacingHorizontalXS);
   color: inherit;

@@ -339,3 +339,30 @@ Restored the stable Toolbar demo dropdown name Open menu because the shared Menu
 - Dedicated /components/toolbar-buttons demo added, with a live document editor, separate per-document CommandManagers, host-owned save point, Persian RTL icon-only example and live status updates.
 - Local Chrome Debug browser evidence is recorded in docs/v3/quality/evidence/issue-493/README.md and chrome-debug-runtime.json: Add/Undo/Redo/Save, save-point transitions, document switch, old-manager detachment, Toolbar ArrowRight + Space, Dark/RTL toggles and 390px viewport all exercised. This is not Edge or published Server/WASM coverage; native Contrast Themes and spoken AT are untested.
 - PR/exact-head hosted CI and final Review transition remain pending. Keep this issue In progress until the reviewable PR and hosted checks/evidence are ready.
+
+## 2026-12-16 Bluent #513 CardContent — implementation checkpoint
+
+- Issue #513 passed the design gate and entered In progress on Project #5; implementation is isolated to v3/issue-513-cardcontent from bluent-v3.
+- Owned Penpot: Bluent v3 Design System page 107, four editable boards and two true parent-context Variant Containers. Page and board IDs are in docs/v3/design/CARDCONTENT-DESIGN-AND-API-CONTRACT.md and were linked on the Issue.
+- Source review confirms the existing CardContent is correctly a plain div.card-content with a single ChildContent: RenderFragment? direct parameter. Card parent owns size, appearance, surface, root semantics, focus and keyboard behavior; no product API/CSS/JS change is currently justified.
+- Added a standalone /components/card-contents InteractiveAuto showcase, shared content for a production InteractiveServer probe, and seven focused HtmlRenderer/reflection tests. Focused tests pass 7/7; Demo.Pages and Demo.SSR Release builds pass with 0 warnings/errors.
+- Added the canonical component reference, design/API contract, API/asset inventory, task Skill, M86 migration entry, evidence/review records, and index/router links.
+- Browser runtime matrix, full solution Release build/test, docs/Skill/Markdown links, final source/design parity, exact-head hosted PR checks and final merge/cleanup remain open. Do not promote to Review/Done before those are actually complete.
+
+### #513 CardContent - latest acceptance checkpoint (2026-12-16)
+
+- Focused CardContent renderer/reflection suite: 11/11.
+- Live browser matrix: Chrome and Edge, WebAssembly and production-published InteractiveServer: 96/96 assertions; all four JSON reports show 0 runtime errors and 0 failed network responses. 16 screenshots retained in the four issue evidence directories.
+- Coverage includes static/action/selectable/link/disabled parent modes, browser AX tree, pointer/Space/touch emulation, Light/Dark/Excel v3 theme token scopes, forced-colors/reduced-motion emulation, Persian RTL and 320px reflow.
+- Residual evidence boundary: no native Windows Contrast Themes, physical touch device or spoken Narrator/NVDA/VoiceOver acceptance is claimed.
+- Full solution final verification, documentation gates and exact-head hosted PR checks remain to be rerun/recorded before Review.
+
+### #513 CardContent - final local gate checkpoint (2026-12-16)
+
+- Full solution Release build: 0 warnings / 0 errors.
+- Full solution Release tests: 833/833, 0 failed, 0 skipped.
+- Focused CardContent tests: 11/11.
+- Demo.Pages and production Demo.SSR Release builds: 0 warnings / 0 errors.
+- Docs contract: 0 findings; Skills contract: 0 errors; Markdown links: 506 files; Sass and git diff --check pass.
+- Browser acceptance: 96/96 across Chrome/Edge x WebAssembly/production InteractiveServer, with zero runtime errors and failed network responses.
+- Only exact-head hosted CI and the separate maintainer-approved final integration into bluent-v3 remain; no Dev/main/v2.x merge, NuGet publish or deployment is authorized.

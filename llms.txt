@@ -1,4 +1,4 @@
-# Bluent
+﻿# Bluent
 
 > Bluent is a Blazor-native UI toolkit for building modern, component-rich business applications with forms, navigation, feedback, overlays, data presentation, charts, diagrams, and desktop-style interaction patterns.
 
@@ -78,6 +78,7 @@ All 58 currently tracked `Bluent.UI` component families have source-verified can
 - [ProgressBar](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/progress-bar.md)
 - [PropertyEditor](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/property-editor.md)
 - [RadioGroup](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/radio-group.md)
+- [Radio v3 experimental reference, issue #519](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/radio.md)
 - [RangeSlider](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/range-slider.md)
 - [SelectField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/select-field.md)
 - [Skeleton](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/skeleton.md)
@@ -259,6 +260,11 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - TileLayout is CSS-only content layout; do not assume data virtualization, grid semantics, or keyboard-grid behavior. The existing 2.x reference remains authoritative for released consumers.
 
 ## Bluent v3 development references (unreleased)
+- [Radio v3 child option reference (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/radio.md)
+- [Radio v3 design and API contract (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RADIO-DESIGN-AND-API-CONTRACT.md)
+- [Radio v3 API and asset inventory (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/RADIO-API-ASSET-INVENTORY.md)
+- [Radio v3 issue evidence (#519)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/quality/evidence/issue-519/README.md)
+- Radio v3 task Skill: .agents/skills/bluent-v3-radio/SKILL.md
 - [PropertyEditor v3 component reference](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/property-editor.md)
 - [PropertyEditor Fluent design and API contract](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md)
 - [PropertyEditor API and asset inventory](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/design/PROPERTYEDITOR-API-ASSET-INVENTORY.md)
