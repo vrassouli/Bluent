@@ -16,12 +16,12 @@ Use this skill when implementing, reviewing, documenting or debugging `ItemsList
 
 ## Non-negotiable boundaries
 
-1. Preserve the existing public parameters. Do not add a drag, provider, virtualization, Disabled, Size, Density, nested hierarchy or popup API without a separately approved issue.
+1. Preserve the #468 collection API. Issue #524 is the separately scoped ListItem exception: it adds only `ListItemSize` and `ListItemAppearance` as presentation-only parameters. Do not add a typed Disabled parameter, drag, provider, virtualization, Density, nested hierarchy or popup API.
 2. Treat Listbox, navigation list and action/static list as different semantic modes.
 3. Do not put interactive descendants inside a listbox option or inside the generated action button.
 4. Keep DataList's derived component contract and DropdownList's role=presentation renderer and keyboard behavior intact.
 5. Keep Tree, NavList, MenuList and DataList as distinct families; don't fold their APIs into List.
-6. Work only on `v3/issue-468-list` based on `bluent-v3`; PR target is `bluent-v3`. Never alter stable `Dev`, `main` or 2.x release assets.
+6. For #468 family integration work, use `v3/issue-468-list`; for the independent #524 ListItem work, use `v3/issue-524-listitem`. Both branches are based on `bluent-v3` and PRs target `bluent-v3`; never alter stable `Dev`, `main` or 2.x release assets.
 
 ## Keyboard and ARIA contract
 

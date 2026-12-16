@@ -19,8 +19,10 @@
 | ListItem | OnClick | EventCallback | Optional action callback; preserved |
 | ListItem | Href | string? | Native link destination; preserved |
 | ListItem | Match | NavLinkMatch | Route matching; preserved |
+| ListItem | Size | ListItemSize | Added by issue #524: Small/Medium/Large presentation size; Medium default |
+| ListItem | Appearance | ListItemAppearance | Added by issue #524: Standard/Subtle/Outlined presentation; Standard default |
 
-No new public parameter, enum member, nested type or package dependency is introduced. Existing inherited `BluentUiComponentBase` parameters continue to apply. `Draggable` is commented out and is not public API; `DndContext` and the private drag-end helper do not create a supported drag contract.
+Issue #524 adds two presentation enums and parameters to `ListItem`: `ListItemSize` and `ListItemAppearance`. No new package dependency, drag API, provider, virtualization, hierarchy, or disabled parameter is introduced. Existing inherited `BluentUiComponentBase` parameters continue to apply. `Draggable` is commented out and is not public API; `DndContext` and the private drag-end helper do not create a supported drag contract.
 
 ## Internal dependencies and behavior
 

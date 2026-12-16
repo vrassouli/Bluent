@@ -9,7 +9,7 @@ List is a flat collection family. It supports selectable options, navigation lin
 
 ## Public API
 
-The existing public parameter surface is retained.
+The `ItemsList` collection API remains unchanged. Issue #524 adds presentation-only size and appearance options to `ListItem`; selection and semantic ownership remain with the existing list contract.
 
 ### ItemsList
 
@@ -32,8 +32,10 @@ The existing public parameter surface is retained.
 | `OnClick` | `EventCallback` | Optional item action |
 | `Href` | `string?` | Native navigation destination |
 | `Match` | `NavLinkMatch` | Route matching; defaults to prefix matching |
+| `Size` | `ListItemSize` | `Small` (32px), `Medium` (40px, default), `Large` (48px) |
+| `Appearance` | `ListItemAppearance` | `Standard` (default), `Subtle`, `Outlined` |
 
-Inherited Bluent component parameters (including `Id`, `Class`, `Style`, and unmatched HTML attributes) remain available. No List-specific public parameter was added.
+Inherited Bluent component parameters (including `Id`, `Class`, `Style`, and unmatched HTML attributes) remain available. `Size` and `Appearance` affect only row presentation; they do not change selection, navigation, keyboard or ARIA behavior. Disabled remains the native unmatched HTML boolean attribute, not a dedicated parameter.
 
 ## Semantic modes
 
@@ -94,6 +96,19 @@ Use `SelectionMode.None` for an action or informational collection.
 
 The root is `ul[role=list]`, each item is an `li`. An item with `OnClick` renders a native `button type=button`; a static item is non-focusable content. An `Href` item remains a native anchor.
 
+### Size and appearance
+
+`ListItemSize` provides Small (32px), Medium (40px, default) and Large (48px). `ListItemAppearance` provides Standard (default), Subtle and Outlined. These are independent: any size can be combined with any appearance. The parameters affect the item presentation only; `ItemsList` continues to own collection semantics and selection. Use the native `disabled` HTML boolean attribute for disabled items.
+
+```razor
+<ItemsList SelectionMode="SelectionMode.None" aria-label="Document actions">
+    <ListItem Text="Compact" Size="ListItemSize.Small" />
+    <ListItem Text="Default subtle" Appearance="ListItemAppearance.Subtle" />
+    <ListItem Text="Large outlined" Size="ListItemSize.Large"
+              Appearance="ListItemAppearance.Outlined" />
+    <ListItem Text="Unavailable" Href="/reports" disabled />
+</ItemsList>
+```
 ## Content and accessibility
 
 - Give each listbox or navigation/action collection an accessible name with `aria-label` or `aria-labelledby`.
@@ -107,7 +122,7 @@ The root is `ul[role=list]`, each item is an `li`. An item with `OnClick` render
 
 `DataList<TItem>` and `DropdownList` intentionally retain their existing legacy composition renderer. This preserves provider/virtualization selection and the dropdown's managed listbox keyboard model. `HierarchyItemBrowser` uses `SelectionMode.None` and owns its selection/action controls separately.
 
-List does not expose a drag API, item provider, virtualization, nested hierarchy, disabled/size/density parameters, popup or portal behavior. Use Tree, DataList, NavList or MenuList for their distinct interaction models.
+List does not expose a drag API, item provider, virtualization, nested hierarchy, density parameter, popup or portal behavior. `ListItem` size and appearance are limited to the two presentation enums above; disabled remains an HTML attribute. Use Tree, DataList, NavList or MenuList for their distinct interaction models.
 
 ## Related references
 

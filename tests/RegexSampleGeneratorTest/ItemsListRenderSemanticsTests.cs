@@ -165,7 +165,7 @@ public sealed class ItemsListRenderSemanticsTests
     }
 
     [Test]
-    public void ItemsListAndListItemKeepTheirExistingPublicParameterSurface()
+    public void ItemsListAndListItemExposeTheirApprovedPublicParameterSurfaces()
     {
         Assert.Multiple(() =>
         {
@@ -175,8 +175,8 @@ public sealed class ItemsListRenderSemanticsTests
             }));
             Assert.That(GetDirectParameters(typeof(ListItem)), Is.EqualTo(new[]
             {
-                "ChildContent", "Data", "Href", "Icon", "Match", "OnClick",
-                "Selected", "SelectedChanged", "Text"
+                "Appearance", "ChildContent", "Data", "Href", "Icon", "Match", "OnClick",
+                "Selected", "SelectedChanged", "Size", "Text"
             }));
         });
     }
