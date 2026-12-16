@@ -88,6 +88,7 @@
       <_ContentIncludedByDefault Remove="Pages\Components\Stacks.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\SubComponents\TreeViewItemRenderer.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\TabLists.razor" />
+      <_ContentIncludedByDefault Remove="Pages\Components\Tabs.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Tags.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\Toasts.razor" />
       <_ContentIncludedByDefault Remove="Pages\Components\ToastsComponents\CustomToastComponent.razor" />

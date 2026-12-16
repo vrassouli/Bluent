@@ -1,0 +1,81 @@
+{
+  "route": "/components/tabs",
+  "browser": "Chrome headless via CDP",
+  "host": "Blazor WebAssembly Demo Development",
+  "mobile": {
+    "width": 390,
+    "docWidth": 390,
+    "sidebar": "sidebar d-flex flex-column compact",
+    "nav": "demo-nav compact",
+    "switches": [
+      {
+        "id": "f59915284",
+        "checked": false,
+        "label": "Dark theme"
+      },
+      {
+        "id": "f7329ff1d",
+        "checked": false,
+        "label": "Right-to-left layout"
+      }
+    ]
+  },
+  "dark": {
+    "checked": true,
+    "bodyClass": "",
+    "rootColor": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "rtl": {
+    "checked": true,
+    "htmlDir": "rtl",
+    "bodyDir": "",
+    "bodyDirection": "rtl",
+    "contentDirection": "rtl",
+    "tablistDirection": "rtl",
+    "docWidth": 390,
+    "width": 390
+  },
+  "reducedMotion": {
+    "matches": true,
+    "transition": "0s",
+    "animation": "0s"
+  },
+  "touch": {
+    "method": "Chrome CDP touch emulation with touchStart/touchEnd on a visible tab",
+    "targetText": "Activity",
+    "beforeSelected": "Overview",
+    "afterSelected": "Activity",
+    "activeText": "Activity",
+    "result": "pass"
+  },
+  "keyboard": {
+    "arrow": {
+      "text": "Activity",
+      "selected": [
+        "true",
+        "false",
+        "false"
+      ]
+    },
+    "enter": {
+      "text": "Activity",
+      "selected": [
+        "false",
+        "true",
+        "false"
+      ]
+    }
+  },
+  "runtimeErrors": [],
+  "forcedColors": {
+    "method": "Chrome CDP forced-colors emulation plus native Tab-key navigation to selected tab",
+    "mediaMatches": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "Highlight (Chromium computed mapping: rgba(0, 230, 255, 0.8))",
+    "screenshot": "chrome-wasm-forced-colors-390.png",
+    "scope": "Chromium forced-colors emulation only; not native Windows Contrast Themes"
+  }
+}

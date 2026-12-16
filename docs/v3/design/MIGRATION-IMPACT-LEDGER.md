@@ -1068,3 +1068,13 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Add the independent /components/action-card-groups consumer showcase, production-published InteractiveServer compatibility route, focused source/API/renderer coverage, canonical component reference, editable Penpot design/API contract, source/API/asset inventory and task Skill. The owned Penpot Page 116 boards cover anatomy/API, responsive/density/Persian RTL, and states/accessibility/acceptance.
 - Retain the vertical seamless stack, shared boundary/surface and inter-card separators. Do not introduce speculative Orientation/Gap/Size/Density APIs or global tokens. Verify current overflow:clip against first/last child focus indicators in a real browser before accepting its focus behavior. RTL must affect visual inline layout only; preserve DOM and keyboard order.
 - Migration impact is additive consumer discoverability, standalone documentation/demo and test coverage. Existing ActionCardGroup markup and public CLR API remain unchanged. No stable Dev/main/2.x source, documentation, assets, NuGet package, tag, deployment or release changes.
+
+## M95 — Tab child contract (Issue #523)
+
+**Status:** Review · task branch v3/issue-523-tab · PR #689 targets bluent-v3.
+
+**Impact:** No new public CLR parameter, service, enum, JS module, token or package dependency. Existing Tab direct parameters and parent TabList behavior are preserved. Adds a dedicated v3 child-component reference, source/API inventory, design contract, Penpot artifact, demo route, API/renderer tests and task Skill. No change is made to the existing 2.x consumer documentation or released package assets.
+
+**Compatibility:** Source/API-compatible. Tab remains a child of TabList; no standalone behavior is introduced. Route Href remains native anchor navigation; panel children retain parent-owned selection, ARIA and keyboard behavior; Actions are sibling controls.
+
+**Evidence:** docs/v3/quality/evidence/issue-523/README.md and REVIEW.md. Focused tests, full-solution test/build evidence and exact-head hosted PR workflows are recorded; Chrome / Server passed 101/101 checks.
