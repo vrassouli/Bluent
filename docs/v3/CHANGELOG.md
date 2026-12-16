@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### DrawingCanvas (#510) — standalone consumer contract and responsive showcase
+
+- Preserve the existing DrawingCanvas public API and reuse the runtime implementation completed by #488; reuse FitToViewportAsync and viewport observation delivered by #503 / PR #677.
+- Add the independent canonical consumer reference, design/API contract, API/asset inventory, task Skill, migration M85 and evidence ledger. Explicitly document the ownership boundary between DrawingCanvas, Diagram and Circle/Line/Rect.
+- Extend /components/drawing-canvases with a named Fit toolbar action, polite outcome status, opt-in delete keyboard capability and responsive inspector/canvas layout. Release resources by detaching the demo's CommandManager and custom-tool event subscriptions.
+- Add a focused public Fit signature/default regression while retaining the existing DrawingCanvas renderer/lifecycle and Fit geometry suites. No public CLR API is added; released 2.x assets and docs remain unchanged.
+
 ### CardHeader (#512) — source-backed composition contract and focused showcase
 
 - Preserve the five existing direct parameters (Image, Header, Description, Action, ContextualAction) and inherited base behavior; do not invent size, appearance, click or selection API on the header.

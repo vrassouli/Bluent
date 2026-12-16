@@ -1,0 +1,280 @@
+{
+  "issue": 510,
+  "branch": "v3/issue-510-drawing-canvas",
+  "browser": "Microsoft Edge headless CDP",
+  "renderMode": "Blazor WebAssembly Debug demo host",
+  "url": "http://127.0.0.1:54988/components/drawing-canvases",
+  "capturedAt": "2026-12-16T05:53:43.257Z",
+  "checks": [
+    {
+      "name": "Standalone route renders a named, focusable SVG group and external Fit action",
+      "passed": true,
+      "detail": {
+        "svg": {
+          "left": 373.46875,
+          "top": 80,
+          "right": 756,
+          "bottom": 400,
+          "width": 382.53125,
+          "height": 320,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "fitButton": true
+      }
+    },
+    {
+      "name": "Empty canvas Fit returns its explicit non-measurable status",
+      "passed": true,
+      "detail": "There is nothing measurable to fit yet. Draw a shape first."
+    },
+    {
+      "name": "Rectangle drawing tool creates a model-backed SVG element",
+      "passed": true,
+      "detail": {
+        "root": {
+          "width": 382.53125,
+          "height": 320,
+          "scrollWidth": 383,
+          "clientWidth": 383
+        },
+        "svg": {
+          "left": 373.46875,
+          "top": 80,
+          "right": 756,
+          "bottom": 400,
+          "width": 382.53125,
+          "height": 320,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "graph": {
+          "left": 453.46875,
+          "top": 160,
+          "right": 623.46875,
+          "bottom": 300
+        },
+        "localBox": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140
+        },
+        "transform": "translate(0, 0) scale(1)",
+        "groupChildren": 1,
+        "layoutDirection": "row",
+        "inspectorDirection": "column",
+        "documentWidth": 756,
+        "viewportWidth": 756,
+        "fitButton": true,
+        "status": "There is nothing measurable to fit yet. Draw a shape first."
+      }
+    },
+    {
+      "name": "Fit places drawn geometry inside the desktop SVG viewport",
+      "passed": true,
+      "detail": {
+        "root": {
+          "width": 1066.53125,
+          "height": 585,
+          "scrollWidth": 1067,
+          "clientWidth": 1067
+        },
+        "svg": {
+          "left": 373.46875,
+          "top": 80,
+          "right": 1440,
+          "bottom": 665,
+          "width": 1066.53125,
+          "height": 585,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "graph": {
+          "left": 592.6563568115234,
+          "top": 113.84752655029297,
+          "right": 1220.8123846054077,
+          "bottom": 631.1524906158447
+        },
+        "localBox": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140
+        },
+        "transform": "translate(-76.41522606382978, -261.75531914893617) scale(3.6950354609929077)",
+        "groupChildren": 1,
+        "layoutDirection": "row",
+        "inspectorDirection": "column",
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "fitButton": true,
+        "status": "The drawing is fitted to the available viewport."
+      }
+    },
+    {
+      "name": "Tablet 768 remains measurable and auto-fits after ResizeObserver",
+      "passed": true,
+      "detail": {
+        "root": {
+          "width": 394.53125,
+          "height": 585,
+          "scrollWidth": 395,
+          "clientWidth": 395
+        },
+        "svg": {
+          "left": 373.46875,
+          "top": 80,
+          "right": 768,
+          "bottom": 665,
+          "width": 394.53125,
+          "height": 585,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "graph": {
+          "left": 406.43520736694336,
+          "top": 237.19480180740356,
+          "right": 735.0335087776184,
+          "bottom": 507.8051676750183
+        },
+        "localBox": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140
+        },
+        "transform": "translate(-121.66803728070175, 2.560307017543863) scale(1.9329312865497077)",
+        "groupChildren": 1,
+        "layoutDirection": "row",
+        "inspectorDirection": "column",
+        "documentWidth": 768,
+        "viewportWidth": 768,
+        "fitButton": true,
+        "status": "The drawing is fitted to the available viewport."
+      }
+    },
+    {
+      "name": "Mobile 390 reflows inspector and keeps canvas inside viewport",
+      "passed": true,
+      "detail": {
+        "root": {
+          "width": 390,
+          "height": 548.59375,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "svg": {
+          "left": 0,
+          "top": 160,
+          "right": 390,
+          "bottom": 708.59375,
+          "width": 390,
+          "height": 548.59375,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "graph": {
+          "left": 32.95322799682617,
+          "top": 300.8465919494629,
+          "right": 357.0468153953552,
+          "bottom": 567.7471933364868
+        },
+        "localBox": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140
+        },
+        "transform": "translate(-119.56140350877192, -11.668037280701753) scale(1.9064327485380117)",
+        "groupChildren": 1,
+        "layoutDirection": "column",
+        "inspectorDirection": "row",
+        "documentWidth": 390,
+        "viewportWidth": 390,
+        "fitButton": true,
+        "status": "The drawing is fitted to the available viewport."
+      }
+    },
+    {
+      "name": "Compact 320 reflows controls and has no DrawingCanvas host overflow",
+      "passed": true,
+      "detail": {
+        "root": {
+          "width": 320,
+          "height": 548.59375,
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "svg": {
+          "left": 0,
+          "top": 204,
+          "right": 320,
+          "bottom": 752.59375,
+          "width": 320,
+          "height": 548.59375,
+          "tabIndex": 0,
+          "role": "group",
+          "label": "Drawing surface"
+        },
+        "graph": {
+          "left": 32.74853515625,
+          "top": 373.5015525817871,
+          "right": 287.25146102905273,
+          "bottom": 583.0921974182129
+        },
+        "localBox": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140
+        },
+        "transform": "translate(-87.01754385964912, 49.73547149122808) scale(1.4970760233918128)",
+        "groupChildren": 1,
+        "layoutDirection": "column",
+        "inspectorDirection": "row",
+        "documentWidth": 320,
+        "viewportWidth": 320,
+        "fitButton": true,
+        "status": "The drawing is fitted to the available viewport."
+      }
+    },
+    {
+      "name": "RTL changes page direction without mirroring drawing-space geometry",
+      "passed": true,
+      "detail": {
+        "beforeRtl": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140,
+          "children": 1
+        },
+        "afterRtl": {
+          "x": 80,
+          "y": 80,
+          "width": 170,
+          "height": 140,
+          "children": 1
+        }
+      }
+    },
+    {
+      "name": "Browser emulation can activate forced-colors and reduced-motion media queries",
+      "passed": true,
+      "detail": {
+        "forced": true,
+        "reduced": true
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "limits": "Edge WebAssembly only. Forced-colors, reduced-motion and viewport tests are browser emulation, not native Windows Contrast Themes, spoken screen-reader acceptance or physical-device touch certification. No pixel-diff sign-off is claimed."
+}

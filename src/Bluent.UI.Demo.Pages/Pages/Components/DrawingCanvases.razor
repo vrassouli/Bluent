@@ -10,6 +10,8 @@
     <ToolbarDivider />
     <ToolbarButton Icon="@FluentIcons.ArrowUndo" OnClick="Undo" disabled="@(!_canUndo)" aria-label="Undo" />
     <ToolbarButton Icon="@FluentIcons.ArrowRedo" OnClick="Redo" disabled="@(!_canRedo)" aria-label="Redo" />
+    <ToolbarButton Icon="@FluentIcons.ArrowFit" OnClick="FitToViewport" aria-label="Fit drawing to viewport" />
+    <span id="drawing-canvas-fit-status" class="small text-muted" role="status" aria-live="polite">@_fitStatus</span>
     <ToolbarDivider />
     <ToolbarButton Icon="@FluentIcons.Line" OnClick="SelectLineTool" Toggled="@(Tool is DrawLineTool)" aria-label="Line tool" />
     <ToolbarButton Icon="@FluentIcons.RectangleLandscape" OnClick="SelectRectTool" Toggled="@(Tool is DrawRectTool<RectSelectionOptions>)" aria-label="Rectangle tool" />
@@ -19,8 +21,9 @@
     <ToolbarButton Icon="@FluentIcons.InkStroke" OnClick="SelectInkToShapeTool" Toggled="@(Tool is InkToShapeTool)" aria-label="Ink to shape tool" />
 </Toolbar>
 
-<Stack Orientation="Orientation.Horizontal" Class="flex-fill">
-    <Stack Orientation="Orientation.Vertical" Class="gap-1" HorizontalAlignment="StackAlignment.Start">
+<div class="drawing-canvas-host">
+<Stack Orientation="Orientation.Horizontal" Class="flex-fill drawing-canvas-layout">
+    <Stack Orientation="Orientation.Vertical" Class="gap-1 drawing-canvas-inspector" HorizontalAlignment="StackAlignment.Start">
         <Stack Class="gap-2" HorizontalAlignment="StackAlignment.Center">
             <input type="color" id="fill-color" name="fill-color" aria-label="Fill color" @bind-value="FillColor" />
             <label for="fill-color">Fill</label>
@@ -53,7 +56,9 @@
                    AllowDrag
                    AllowPan
                    AllowScale
-                   Class="flex-fill">
+                   AllowDelete
+                   Style="height: min(65vh, 640px); min-height: 320px;"
+                   Class="flex-fill drawing-canvas-surface">
 
         <ChildContent>
             <defs>
@@ -67,3 +72,4 @@
         </ChildContent>
     </DrawingCanvas>
 </Stack>
+</div>
