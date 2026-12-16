@@ -1,0 +1,160 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<div class="card-footer-page">
+    <header>
+        <h1>CardFooter</h1>
+        <p>
+            CardFooter is the optional action row at the end of a Card. It renders caller-owned content;
+            the parent Card owns the surface and interaction model, while each child control owns its
+            own semantics and keyboard behavior.
+        </p>
+    </header>
+
+    <section class="card-footer-demo-section" id="card-footer-composition">
+        <h2>Complete action composition</h2>
+        <p>
+            A static/composite Card is used because its footer contains three independent Buttons.
+            Tab moves through those native controls in their DOM order.
+        </p>
+        <Card Class="w-100" aria-label="Quarterly release review" data-card-footer-demo="complete">
+            <CardHeader>
+                <Header><strong>Quarterly release review</strong></Header>
+                <Description>Release 4.2 · Updated today</Description>
+            </CardHeader>
+            <CardContent>
+                <p class="mb-0">Review the release notes, verify the final checklist and choose the next action.</p>
+            </CardContent>
+            <CardFooter data-card-footer="complete">
+                <Button Text="Cancel" OnClick="RecordCancel" data-card-footer-action="cancel" />
+                <Button Text="Save draft" OnClick="RecordSave" data-card-footer-action="save" />
+                <Button Text="Publish" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" data-card-footer-action="publish" />
+            </CardFooter>
+        </Card>
+        <p class="card-footer-demo-status" role="status" aria-live="polite" data-card-footer-status>@ActionMessage</p>
+    </section>
+
+    <section class="card-footer-demo-section">
+        <h2>Action wrapping at narrow widths</h2>
+        <p>
+            The existing footer uses a wrapping flex row and a 12px gap. This narrow host is a demonstration
+            of reflow, not a new CardFooter size or breakpoint parameter.
+        </p>
+        <div class="card-footer-narrow-host">
+            <Card Class="w-100" aria-label="Service request actions" data-card-footer-demo="narrow">
+                <CardHeader>
+                    <Header><strong>Service request · #10482</strong></Header>
+                    <Description>Engineering review pending</Description>
+                </CardHeader>
+                <CardContent>
+                    <p class="mb-0">Choose an action for this request. The action row may wrap when the host becomes narrow.</p>
+                </CardContent>
+                <CardFooter data-card-footer="narrow">
+                    <Button Text="Return for correction" OnClick="RecordCancel" data-card-footer-action="return" />
+                    <Button Text="Save as draft" OnClick="RecordSave" data-card-footer-action="draft" />
+                    <Button Text="Approve request" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" data-card-footer-action="approve" />
+                </CardFooter>
+            </Card>
+        </div>
+    </section>
+
+    <section class="card-footer-demo-section">
+        <h2>Parent-owned size and appearance</h2>
+        <p>
+            CardFooter has no Size or Appearance parameter. The same child fragment inherits parent Card
+            spacing and surface treatment.
+        </p>
+        <div class="card-footer-demo-grid">
+            <Card Class="w-100" Size="CardSize.Small" Appearance="CardAppearance.Filled">
+                <CardHeader><Header><strong>Small · Filled</strong></Header></CardHeader>
+                <CardContent>Compact parent spacing.</CardContent>
+                <CardFooter>
+                    <Button Text="Cancel" OnClick="RecordCancel" />
+                    <Button Text="Apply" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" />
+                </CardFooter>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Medium" Appearance="CardAppearance.FilledAlternative">
+                <CardHeader><Header><strong>Medium · Filled alternative</strong></Header></CardHeader>
+                <CardContent>Regular parent spacing.</CardContent>
+                <CardFooter>
+                    <Button Text="Cancel" OnClick="RecordCancel" />
+                    <Button Text="Apply" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" />
+                </CardFooter>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Large" Appearance="CardAppearance.Outline">
+                <CardHeader><Header><strong>Large · Outline</strong></Header></CardHeader>
+                <CardContent>Relaxed parent spacing.</CardContent>
+                <CardFooter>
+                    <Button Text="Cancel" OnClick="RecordCancel" />
+                    <Button Text="Apply" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" />
+                </CardFooter>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Medium" Appearance="CardAppearance.Subtle">
+                <CardHeader><Header><strong>Medium · Subtle</strong></Header></CardHeader>
+                <CardContent>Low-emphasis parent surface.</CardContent>
+                <CardFooter>
+                    <Button Text="Cancel" OnClick="RecordCancel" />
+                    <Button Text="Apply" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" />
+                </CardFooter>
+            </Card>
+        </div>
+    </section>
+
+    <section class="card-footer-demo-section" dir="rtl" lang="fa">
+        <h2>چیدمان راست‌به‌چپ</h2>
+        <p>
+            جهت بصری از میزبان پیروی می‌کند؛ ترتیب عناصر در DOM و ترتیب دریافت فوکوس با Tab تغییر نمی‌کند.
+            دکمهٔ اول در ترتیب منبع، اولین توقف صفحه‌کلید باقی می‌ماند.
+        </p>
+        <Card Class="w-100" aria-label="نمونه کارت فارسی" data-card-footer-demo="rtl">
+            <CardHeader>
+                <Header><strong>درخواست خدمات</strong></Header>
+                <Description>به‌روزرسانی امروز · دفتر ارومیه</Description>
+            </CardHeader>
+            <CardContent>
+                <p class="mb-0">پس از بررسی اطلاعات، نتیجهٔ مناسب را انتخاب کنید.</p>
+            </CardContent>
+            <CardFooter dir="rtl" lang="fa" data-card-footer="rtl">
+                <Button Text="انصراف" OnClick="RecordCancel" data-card-footer-action="rtl-cancel" />
+                <Button Text="ذخیرهٔ پیش‌نویس" OnClick="RecordSave" data-card-footer-action="rtl-save" />
+                <Button Text="تأیید نهایی" Appearance="ButtonAppearance.Primary" OnClick="RecordPublish" data-card-footer-action="rtl-approve" />
+            </CardFooter>
+        </Card>
+    </section>
+
+    <section class="card-footer-demo-section">
+        <h2>Empty and semantic boundaries</h2>
+        <p>
+            An omitted or empty ChildContent remains an empty wrapper. CardFooter does not invent
+            placeholder text, a separator, a role or a keyboard stop.
+        </p>
+        <Card Class="w-100" aria-label="Card with an empty footer">
+            <CardHeader>
+                <Header><strong>Header and body only</strong></Header>
+                <Description>No footer actions are supplied.</Description>
+            </CardHeader>
+            <CardContent><p class="mb-0">The footer slot is intentionally empty.</p></CardContent>
+            <CardFooter data-card-footer="empty" />
+        </Card>
+        <ul>
+            <li>Static/composite Card uses a group root and may contain independent footer controls.</li>
+            <li>Do not nest interactive descendants inside a whole-card button, selectable Card or linked Card.</li>
+            <li>CardFooter itself has no role, tabindex, aria state, callback, focus manager or keyboard handler.</li>
+            <li>Child Button and Link components own their names, native behavior, disabled state and focus-visible styling.</li>
+            <li>Card owns size, appearance, surface, theme, root interaction and keyboard behavior.</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private int _cancelCount;
+    private int _saveCount;
+    private int _publishCount;
+
+    private string ActionMessage =>
+        $"Cancel: {_cancelCount} · Saved: {_saveCount} · Published: {_publishCount}";
+
+    private void RecordCancel() => _cancelCount++;
+    private void RecordSave() => _saveCount++;
+    private void RecordPublish() => _publishCount++;
+}

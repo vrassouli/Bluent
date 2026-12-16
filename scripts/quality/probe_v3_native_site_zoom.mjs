@@ -80,7 +80,11 @@ function cleanupOwned(profileRoot){
  ].join("\n");
  return execFileSync("powershell.exe",["-NoProfile","-NonInteractive","-Command",code],
   {env:{...process.env,BLUENT_V3_ZOOM_OWNED_ROOT:uniqueRoot,BLUENT_V3_ZOOM_PROCESS_NAME:processName},
-   windowsHide:true,encoding:"utf8",timeout:15000}).trim();
+  // Hosted Windows runners can take longer to enumerate/stop a busy
+  // Chromium process tree through Win32_Process. Keep cleanup fail-closed
+  // (the remaining-process query must still return zero), but give the
+  // bounded scoped cleanup enough time to finish before declaring timeout.
+  windowsHide:true,encoding:"utf8",timeout:45000}).trim();
 }
 const metricExpr="(()=>{const sels=['h1','#compatibility-input','[data-testid=event-count]','[data-testid=popover-trigger]'];const items=sels.map(selector=>{const e=document.querySelector(selector),r=e?.getBoundingClientRect();return {selector,exists:!!e,left:r?.left,right:r?.right,width:r?.width}});const offenders=[...document.querySelectorAll('body *')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,cls:String(e.className?.baseVal??e.className??'').slice(0,75),left:r.left,right:r.right,width:r.width}}).filter(x=>x.right>innerWidth+.5||x.left<-.5).slice(0,15);return {devicePixelRatio,viewportWidth:innerWidth,documentScrollWidth:document.documentElement.scrollWidth,rootFont:getComputedStyle(document.documentElement).fontSize,blazorReady:!!window.Blazor,blazorInteractive:document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true',items,offenders}})()";
 for(const factor of [2,4]){
