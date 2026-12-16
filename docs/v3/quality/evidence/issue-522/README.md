@@ -56,6 +56,12 @@ All runs target `docs/v3/quality/evidence/issue-522/` and use a dedicated browse
 
 Reports: `webassembly-chrome.json`, `webassembly-msedge.json`, `server-chrome.json`, `server-msedge.json`; runner logs/screenshots are retained in `runtime/` where generated.
 
+## Compiled CLR API contract migration
+
+The initial hosted Public Component Census correctly rejected the newly exported `ToolbarButton.Size` property because the frozen contract was not yet updated. A separate Release-metadata candidate was generated and structurally compared before adopting the change. The only difference was `ToolbarButton.Size : ButtonSize` (`get/set`, `[Parameter]`); no other component or shared base changed. The reviewed canonical snapshot now records **140 component types / 861 declared component properties / 204 methods / 8 shared public bases / 23 shared-base properties / 139 constructors / 13 CLR events**.
+
+The repository's `V3CompiledInventory` generator performed the snapshot update. `test_v3_compiled_contract.py` now includes an exact ToolbarButton property-set/signature regression and all cumulative assertions were advanced to 861; the Issue #418 aggregate-ledger test was updated to the same cumulative snapshot. Verification: `--check-contracts` passes; compiled CLR regression suite **31/31**; Issue #418 additive-ledger regression suite **8/8**. The candidate temporary JSON was removed after comparison. Full comparison and compatibility decision are recorded in `docs/v3/inventory/README.md` under the #522 review entry.
+
 ## Exact-head verification after syncing the moving integration base
 
 - Task head: `fa6d76a43e7d6a371d07ad5d864328c2150b51b2` (includes latest `origin/bluent-v3` at `6ed8b2cb`; preserves CardFooter migration M90 and records ToolbarButton as M91).

@@ -96,9 +96,9 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         )
         # SplitPanel #480 adds eight nullable MinSize parameters; DockPanel #482 adds DockModeChanged; PropertyEditor #483 adds seven renderer helper properties. The #418-specific Dialog/Popover contracts above remain unchanged.
         # #507 later adds the independent AccordionPanel.Disabled parameter; keep
-        # the cumulative canonical snapshot at 860 while #418's own component
+        # the cumulative canonical snapshot at 861 while #418's own component
         # deltas above remain unchanged.
-        self.assertEqual(property_count, 860)
+        self.assertEqual(property_count, 861)
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 204)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)

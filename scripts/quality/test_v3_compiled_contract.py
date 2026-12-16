@@ -32,6 +32,43 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("140 fully qualified public CLR types", result.stdout)
 
+    def test_toolbarbutton_522_additive_size_parameter_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        key = "Bluent.UI::Bluent.UI.Components.ToolbarButton"
+        toolbar_button = payload["Components"][key]
+
+        self.assertEqual(
+            toolbar_button["BaseType"],
+            "Bluent.UI.Components.OverflowItemComponentBase",
+        )
+        self.assertFalse(toolbar_button["IsAbstract"])
+        self.assertEqual(
+            set(toolbar_button["Properties"]),
+            {
+                "Appearance", "Dropdown", "DropdownPlacement", "Href", "Icon",
+                "MenuLabel", "OnClick", "ShowDropdownIndicator", "Size", "Text",
+                "TextClass", "Toggled", "ToggledChanged",
+            },
+        )
+        self.assertEqual(
+            toolbar_button["Properties"]["Size"],
+            "Bluent.UI.Components.ButtonSize | get=True set=True | ParameterAttribute",
+        )
+        self.assertEqual(toolbar_button["Methods"], [])
+        self.assertEqual(toolbar_button["Constructors"], ["()"])
+        self.assertEqual(toolbar_button["Fields"], {})
+        self.assertEqual(toolbar_button["Events"], {})
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(
+            sum(len(component["Properties"]) for component in payload["Components"].values()),
+            861,
+        )
+        self.assertEqual(
+            sum(len(component["Methods"]) for component in payload["Components"].values()),
+            204,
+        )
+
     def test_drawingcanvas_503_additive_fit_to_viewport_method_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
         key = "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.DrawingCanvas"
@@ -71,7 +108,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(tag["Properties"], expected)
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
 
@@ -101,7 +138,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(
             sum(len(c["Properties"]) for c in payload["Components"].values()),
-            860,
+            861,
         )
         self.assertEqual(
             sum(len(c["Methods"]) for c in payload["Components"].values()),
@@ -148,7 +185,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertIn("IsSimpleType(System.Type):Boolean | generic=0", item["Methods"])
         self.assertEqual(len(components), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in components.values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in components.values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in components.values()), 204)
 
     def test_datagrid_474_additive_grid_and_internal_helper_contract_is_recorded(self):
@@ -220,7 +257,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(
             sum(len(c["Properties"]) for c in payload["Components"].values()),
-            860,
+            861,
         )
         self.assertEqual(
             sum(len(c["Methods"]) for c in payload["Components"].values()),
@@ -251,7 +288,7 @@ class CompiledContractTests(unittest.TestCase):
         # It enables standard @bind-DockMode; no existing parameter/signature changed.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_app_busy_indicator_490_additive_accessible_name_parameter_is_recorded(self):
@@ -267,7 +304,7 @@ class CompiledContractTests(unittest.TestCase):
         )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_formatting_and_property_order_are_not_api_changes(self):
@@ -329,7 +366,7 @@ class CompiledContractTests(unittest.TestCase):
                 )
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c.get("Methods", [])) for c in payload["Components"].values()), 204)
 
     def test_splitpanel_480_additive_minimum_bounds_are_recorded(self):
@@ -353,7 +390,7 @@ class CompiledContractTests(unittest.TestCase):
             "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
         ])
         self.assertEqual(len(payload["Components"]), 140)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
     def test_slider_442_additive_parameters_and_lifecycle_override_are_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -386,7 +423,7 @@ class CompiledContractTests(unittest.TestCase):
         # method to release the Slider-owned pointer/JS resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_range_slider_443_additive_parameters_and_lifecycle_are_recorded(self):
@@ -422,7 +459,7 @@ class CompiledContractTests(unittest.TestCase):
         # Existing Min/Max/Value/ValueChanged/ThumbSize signatures remain intact.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_stack_455_additive_axis_gap_parameters_are_recorded(self):
@@ -435,7 +472,7 @@ class CompiledContractTests(unittest.TestCase):
                          "String | get=True set=True | ParameterAttribute")
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_stack_455_inherited_tooltip_contract_is_recorded(self):
@@ -467,7 +504,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(skeleton["Events"], {})
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
     def test_dropdownlist_463_records_inherited_lifecycle_override_without_new_parameters(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -490,7 +527,7 @@ class CompiledContractTests(unittest.TestCase):
         # override only releases DropdownList-owned JS/keyboard resources.
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_drawer_460_additive_accessibility_and_footer_api_is_recorded(self):
@@ -538,7 +575,7 @@ class CompiledContractTests(unittest.TestCase):
 
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
     def test_accordionpanel_507_additive_disabled_parameter_is_recorded(self):
         payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
@@ -551,7 +588,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(
             sum(len(c["Properties"]) for c in payload["Components"].values()),
-            860,
+            861,
         )
 
     def test_datagridcolumn_508_shipped_css_keeps_frozen_cells_sticky(self):
@@ -598,7 +635,7 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(column["Events"], {})
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
 
@@ -635,7 +672,7 @@ class CompiledContractTests(unittest.TestCase):
         ])
         self.assertEqual(len(payload["Components"]), 140)
         self.assertEqual(len(payload["SharedBaseContracts"]), 8)
-        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 860)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), 861)
         self.assertEqual(sum(len(c["Methods"]) for c in payload["Components"].values()), 204)
 
     def test_switch_checkbox_inheritance_reversion_fails(self):

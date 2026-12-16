@@ -3063,6 +3063,7 @@
         "MenuLabel": "String | get=True set=True | ParameterAttribute",
         "OnClick": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",
         "ShowDropdownIndicator": "Boolean | get=True set=True | ParameterAttribute",
+        "Size": "Bluent.UI.Components.ButtonSize | get=True set=True | ParameterAttribute",
         "Text": "String | get=True set=True | ParameterAttribute",
         "TextClass": "String | get=True set=True | ParameterAttribute",
         "Toggled": "System.Nullable\u00601\u003CBoolean\u003E | get=True set=True | ParameterAttribute",
