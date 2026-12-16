@@ -30,7 +30,7 @@
 | Shared generic Edge / production InteractiveServer probe | 101/101 locally on Dev01; 0 errors |
 | Actual Edge native site zoom | 10/10 at 200%; 10/10 at 400%; zero horizontal overflow |
 | Generic compatibility screenshots | 7 runtime PNGs and 2 native zoom PNGs retained |
-| Fresh exact-head hosted PR CI | Pending on newly pushed rebased head |
+| Fresh exact-head hosted PR CI | 10/10 workflows passed on c990f52c96f3465b0485f73eafee47df6ca36aea; run links in the AI review record |
 
 CardFooter browser reports cover wrapper/semantics, parent Card group semantics, mouse callbacks and browser-emulated touch, Tab/Enter, empty content, parent variants, Persian RTL and DOM order, 320px overflow, wrapping, browser errors and failed network responses. Emulated touch is not physical hardware acceptance.
 
@@ -38,7 +38,7 @@ CardFooter browser reports cover wrapper/semantics, parent Card group semantics,
 
 The earlier hosted Bluent v3 Real Compatibility Browsers run on predecessor head 2fdd104eb480c6400a647c42312da79d4b1d2c06 failed only its shared Edge / Server compatibility cell. The failing scenario was the generic CompatibilityProbe (TextField input binding and callback interactions), not the CardFooter route. The root cause was not established; the failure is not dismissed as a flake, and no test was weakened or skipped.
 
-After rebasing onto current bluent-v3 (including TreeItem #520), the same generic Edge / production InteractiveServer probe passed locally on Dev01: 101/101 checks, 0 errors. Native Chromium site zoom passed 10/10 at both 200% and 400%, with zero settled horizontal overflow and working Enter callback. These local results do not replace the new exact-head hosted run. JSON and PNG evidence is retained in compatibility-edge-server/.
+After rebasing onto current bluent-v3 (including TreeItem #520), the same generic Edge / production InteractiveServer probe passed locally on Dev01: 101/101 checks, 0 errors. Native Chromium site zoom passed 10/10 at both 200% and 400%, with zero settled horizontal overflow and working Enter callback. The subsequent exact-head hosted PR run on c990f52c96f3465b0485f73eafee47df6ca36aea passed all 10/10 workflows, including Edge/Server and Edge/WASM. JSON and PNG evidence is retained in compatibility-edge-server/.
 
 ## Review decisions and limits
 
