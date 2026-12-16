@@ -322,6 +322,7 @@
         "DeselectElement(Bluent.UI.Diagrams.Elements.IDrawingShape):Void | generic=0",
         "DiagramToScreen(Bluent.UI.Diagrams.Elements.DiagramPoint):Bluent.UI.Diagrams.Elements.ScreenPoint | generic=0",
         "ExecuteCommand(Bluent.Core.ICommand):Void | generic=0",
+        "FitToViewportAsync(Double):System.Threading.Tasks.Task\u00601\u003CBoolean\u003E | generic=0",
         "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
         "ResetPan():Void | generic=0",
         "ResetScale():Void | generic=0",

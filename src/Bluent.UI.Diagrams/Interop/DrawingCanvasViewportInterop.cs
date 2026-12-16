@@ -48,15 +48,7 @@ internal sealed class DrawingCanvasViewportInterop : IAsyncDisposable
         var module = await _moduleTask.Value;
         if (_disposed)
         {
-            try
-            {
-                await module.DisposeAsync();
-            }
-            catch (JSDisconnectedException)
-            {
-                // The circuit may have closed while the import was completing.
-            }
-
+            // DisposeAsync owns the in-flight import and releases this module once awaited.
             throw new ObjectDisposedException(nameof(DrawingCanvasViewportInterop));
         }
 

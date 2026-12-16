@@ -9,6 +9,7 @@
 - Canonical reference: docs/v3/components/diagram.md.
 - Design/API contract: docs/v3/design/DIAGRAM-FIT-TO-VIEWPORT-DESIGN-AND-API-CONTRACT.md.
 - API/asset inventory: docs/v3/design/DIAGRAM-API-ASSET-INVENTORY.md.
+- Compiled CLR compatibility review: docs/v3/design/DIAGRAM-API-MIGRATION-REVIEW-503.md.
 - Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M83.
 - Evidence: docs/v3/quality/evidence/issue-503/README.md.
 - Owned Penpot file Bluent v3 Design System, page 97; Fit board 98b14eb3-7de9-80c9-8009-1a0ff0321426.
@@ -41,7 +42,11 @@ node --check src/Bluent.UI.Diagrams/wwwroot/fitToViewport.js
 python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
+dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj -c Release -- . --check-contracts
+python scripts/quality/test_v3_compiled_contract.py -v
 ~~~
+
+Before changing docs/v3/inventory/public-component-contracts.json, generate a temporary candidate with --write-contracts --contracts-path and compare every Components and SharedBaseContracts entry. Record the exact approved issue-owned delta in DIAGRAM-API-MIGRATION-REVIEW-503.md; only then use the repository generator to update the canonical snapshot and update aggregate-count regression tests.
 
 The full exact-head browser matrix must cover desktop/mobile viewport sizes, resize after Fit, explicit pan/zoom exit and reactivation, RTL, keyboard access and touch emulation. Do not claim physical-device touch or spoken screen-reader acceptance from Chromium emulation. Do not claim human design approval or screenshot pixel-diff certification from the engineering proposal.
 

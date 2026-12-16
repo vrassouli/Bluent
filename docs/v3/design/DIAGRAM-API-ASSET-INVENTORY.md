@@ -79,7 +79,7 @@ Diagram inherits every DrawingCanvas parameter. A non-null Tool must implement I
 - ScreenToDiagram(ScreenPoint), ScreenToDiagram(ScreenPoint, int? snapSize)
 - DiagramToScreen(DiagramPoint)
 
-`DrawingCanvas` implements `IDisposable` explicitly (`void IDisposable.Dispose()`); Blazor invokes it during component teardown. There is no public callable `DrawingCanvas.Dispose()` member in the consumer API.
+DrawingCanvas implements IDisposable explicitly and IAsyncDisposable. Blazor prefers async component disposal and awaits the interop cleanup; both paths share an idempotent core. There is no public callable DrawingCanvas.Dispose() member or public JS API in the consumer contract. The additive FitToViewport CLR delta and the inventory schema's implemented-interface limitation are reviewed in DIAGRAM-API-MIGRATION-REVIEW-503.md.
 
 ### CursorLocation and helper contracts
 

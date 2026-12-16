@@ -56,6 +56,10 @@ The focused test suite covers:
 
 Live browser evidence for desktop 1440px and mobile 390/320px, resize after Fit, manual pan/zoom exit, RTL, keyboard focus and touch emulation must be recorded in docs/v3/quality/evidence/issue-503/README.md before the issue advances to Review. Browser touch emulation is not physical-device touch testing. No native spoken assistive-technology or independent design-owner approval is implied by automated checks.
 
+## Compiled API migration review
+
+The exact additive CLR signature and IAsyncDisposable lifecycle decision are recorded in [the #503 compiled API migration review](DIAGRAM-API-MIGRATION-REVIEW-503.md). The canonical compiled snapshot is regenerated only after the candidate diff is reviewed and remains scoped to the metadata fields it actually captures.
+
 ## Migration and release boundary
 
 This is additive in the unreleased v3 API. Existing DrawingCanvas component parameters and model types remain unchanged. Consumers gain the optional method and responsive-fit behavior only when they explicitly call it. The internal JS module is not a public consumer API. The existing 2.x packages, docs, Dev, main, NuGet publication and deployments are not modified.
