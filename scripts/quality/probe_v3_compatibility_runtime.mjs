@@ -477,7 +477,9 @@ try {
      BLUENT_V3_ZOOM_APP_URL:url,
      BLUENT_V3_ZOOM_EVIDENCE_DIR:dest,
      BLUENT_V3_BROWSER_NAME:browserName},
-    windowsHide:true,encoding:"utf8",timeout:180000,maxBuffer:1024*1024});
+    // The full browser matrix includes two native zoom profiles and scoped
+     // Windows process-tree cleanup; allow that bounded cleanup to finish.
+     windowsHide:true,encoding:"utf8",timeout:240000,maxBuffer:1024*1024});
   console.log(nativeZoomLog.trim());
   const zoom=JSON.parse(readFileSync(join(dest,"native-site-zoom-"+browserName+"-"+mode+".json"),"utf8"));
   for(const entry of zoom.results||[]){
