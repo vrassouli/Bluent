@@ -1007,7 +1007,14 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Design provenance: owned Bluent v3 Design System Penpot Page 59 boards 9496bca2-43d8-8054-8009-1aaa63bfd4fa, 9496bca2-43d8-8054-8009-1aaad6508926 and 9496bca2-43d8-8054-8009-1aaaf4d35bba. Delegated AI review is recorded as AI REVIEWED · SOURCE-ALIGNED; this is not an independent human designer signature or pixel-diff certification.
 - Migration is additive documentation/demo/test discovery plus a corrective pointer-state behavior for the option caption. No public CLR API migration is required. Existing 2.x source/docs/assets/packages and stable Dev/main remain unchanged.
 
-## M89 — WizardStep independent child-panel contract, design and verification (#521; in progress; unreleased)
+## M89 — TreeItem independent child-component documentation and showcase (#520; in progress; unreleased)
+
+- Preserve the existing TreeItem direct parameters, types, defaults, cascades, read-only Items view, inherited base members and lifecycle. No CLR/API, JS, token, package or dependency change is introduced.
+- Add a standalone TreeItem reference, design/API contract, source/API/asset inventory and dedicated /components/tree-items showcase. TreeItem remains a child row inside Tree; the Tree root continues to own semantics, focus, keyboard navigation, hierarchy metadata and shared DnD context.
+- Add focused regression coverage for the row's safe consumer attributes and Tree-owned structural ARIA attributes; retain the existing Tree #477 tests and browser matrix as parent-family evidence, not proof of the new route.
+- Migration is additive documentation, design, discoverability, demo and tests. Existing 2.x source, docs, assets, NuGet packages, stable branches and deployments remain unchanged.
+
+## M90 — WizardStep independent child-panel contract, design and verification (#521; in progress; unreleased)
 
 Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews/issue-521.md). The #411 inventory was cross-checked and contains no direct WizardStep finding; the parent Wizard remains tracked by #479.
 

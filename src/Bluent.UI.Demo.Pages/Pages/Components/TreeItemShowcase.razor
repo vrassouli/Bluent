@@ -1,0 +1,118 @@
+@using Bluent.UI.Components
+
+
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <h1>TreeItem</h1>
+        <p class="mb-5">
+            TreeItem is the reusable row and child-composition primitive inside Tree.
+            Tree owns the composite keyboard model, focus order and tree semantics.
+        </p>
+
+        <h2>Branches, leaves and templates</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <Tree aria-label="TreeItem branch and leaf examples">
+                <TreeItem Title="Projects" Icon="@FluentIcons.Folder" ExpandedIcon="@FluentIcons.FolderOpen" Expanded>
+                    <TreeItem Title="Bluent" Icon="@FluentIcons.Folder" ExpandedIcon="@FluentIcons.FolderOpen" Expanded>
+                        <TreeItem Title="Source" Icon="@FluentIcons.Folder" />
+                        <TreeItem Title="Documentation" Icon="@FluentIcons.Folder" />
+                        <TreeItem Title="Release notes" OnClick="HandleReleaseNotesClick" />
+                        <TreeItem Title="Build artifacts">
+                            <ItemTemplate>
+                                <span>Build artifacts</span>
+                                <span class="text-muted small ms-2">4 files</span>
+                            </ItemTemplate>
+                        </TreeItem>
+                    </TreeItem>
+                    <TreeItem Title="Ruzin" Icon="@FluentIcons.Folder" />
+                </TreeItem>
+                <TreeItem Title="Shared workspace" Icon="@FluentIcons.Folder" />
+            </Tree>
+            <p id="treeitem-last-activated" class="mt-4 mb-0" role="status">@_lastActivated</p>
+        </section>
+
+        <h2>Checkbox modes</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <h3>Independent</h3>
+                    <Tree CheckboxMode="TreeCheckboxMode.Independent" aria-label="Independent TreeItem checkboxes">
+                        <TreeItem Title="Review source" IsChecked="@_sourceChecked" IsCheckedChanged="OnSourceCheckedChanged" />
+                        <TreeItem Title="Run tests" IsChecked="true" />
+                        <TreeItem Title="Publish package" IsChecked="false" DisableCheckBox="true" />
+                    </Tree>
+                    <p id="treeitem-check-status" class="mt-3 mb-0" role="status">@_checkMessage</p>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3>Cascade</h3>
+                    <Tree CheckboxMode="TreeCheckboxMode.Cascade" aria-label="Cascading TreeItem checkboxes">
+                        <TreeItem Title="Release checklist">
+                            <TreeItem Title="Build" IsChecked="true" />
+                            <TreeItem Title="Tests" IsChecked="false" />
+                            <TreeItem Title="Documentation" IsChecked="false" />
+                        </TreeItem>
+                    </Tree>
+                </div>
+            </div>
+        </section>
+
+        <h2>Native links</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <Tree aria-label="TreeItem native link examples">
+                <TreeItem Title="Microsoft Learn" Href="https://learn.microsoft.com/dotnet/" Target="_blank" />
+                <TreeItem Title="Bluent source repository" Href="https://github.com/vrassouli/Bluent" Target="_blank" />
+            </Tree>
+            <p class="mt-3 mb-0 text-muted">
+                Href and Target retain native anchor behavior. The anchor is not a second Tab stop inside the composite tree.
+            </p>
+        </section>
+
+        <h2>Persian and RTL content</h2>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <Tree dir="rtl" aria-label="درخت نمونه برای زبان فارسی">
+                <TreeItem Title="فضای کاری" Expanded>
+                    <TreeItem Title="پروژه‌ها" Expanded>
+                        <TreeItem Title="مستندات" />
+                        <TreeItem Title="کد منبع" />
+                    </TreeItem>
+                    <TreeItem Title="گزارش‌ها" />
+                </TreeItem>
+            </Tree>
+        </section>
+
+        <h2>Ownership and keyboard behavior</h2>
+        <section class="p-7 rounded-5 shadow-3">
+            <p>
+                Every Tree root needs an accessible name. Each TreeItem is a treeitem inside that
+                root; child rows are grouped under their parent. Branches expose expanded state,
+                while leaves omit it. Check state is not selection state.
+            </p>
+            <p class="mb-0">
+                Arrow keys, Home/End, Enter, Space and RTL-aware horizontal navigation are owned
+                by Tree. TreeItem does not install a second keyboard manager. Keep ItemTemplate
+                presentational: do not place independent buttons, links or inputs inside it.
+            </p>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool? _sourceChecked;
+    private string _lastActivated = "Activate Release notes to see the item callback.";
+    private string _checkMessage = "Toggle Review source to see the nullable check-state callback.";
+
+    private Task HandleReleaseNotesClick()
+    {
+        _lastActivated = "TreeItem.OnClick: Release notes";
+        return Task.CompletedTask;
+    }
+
+    private Task OnSourceCheckedChanged(bool? value)
+    {
+        _sourceChecked = value;
+        var state = value.HasValue ? value.Value.ToString() : "mixed";
+        _checkMessage = "IsCheckedChanged: " + state;
+        return Task.CompletedTask;
+    }
+}

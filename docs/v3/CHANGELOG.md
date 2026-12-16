@@ -286,3 +286,10 @@
 - Improve live Dataset ordering/reconciliation and dynamic Legend/Tooltip/Scale updates without changing the public Blazor API.
 - Resolve per-canvas Fluent 2 theme defaults and respect Forced Colors / Reduced Motion preferences.
 - Expand the Charts demo with mixed-series updates, Scatter points and an equivalent HTML data table.
+
+### TreeItem (#520) — independent child-component contract and showcase
+
+- Preserve the existing TreeItem public API and its role as a child row inside Tree; Tree remains the sole owner of the root tree semantics, roving focus, keyboard navigation and shared DnD context.
+- Add an independently discoverable TreeItem reference, design/API contract, API/asset inventory, task Skill and issue evidence. The owned Penpot page 110 contains editable anatomy, state/theme/responsive, and keyboard/ARIA/lifecycle boards plus native row-state variants.
+- Add /components/tree-items with branch/leaf, template, native link, checkbox-mode and Persian RTL examples; add focused TreeItem attribute/API regression coverage. Do not introduce a standalone treeitem widget, new selection model, provider, virtualization, density API, keyboard handler, JS module or new public parameter.
+- Record migration M87. This is unreleased bluent-v3 work only; stable Dev/main, existing 2.x source/docs/assets, packages, tags and deployments remain unchanged.
