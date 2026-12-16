@@ -360,9 +360,9 @@ Restored the stable Toolbar demo dropdown name Open menu because the shared Menu
 ### #513 CardContent - final local gate checkpoint (2026-12-16)
 
 - Full solution Release build: 0 warnings / 0 errors.
-- Full solution Release tests: 822/822, 0 failed, 0 skipped.
+- Full solution Release tests: 833/833, 0 failed, 0 skipped.
 - Focused CardContent tests: 11/11.
 - Demo.Pages and production Demo.SSR Release builds: 0 warnings / 0 errors.
-- Docs contract: 0 findings; Skills contract: 0 errors; Markdown links: 499 files; Sass and git diff --check pass.
+- Docs contract: 0 findings; Skills contract: 0 errors; Markdown links: 506 files; Sass and git diff --check pass.
 - Browser acceptance: 96/96 across Chrome/Edge x WebAssembly/production InteractiveServer, with zero runtime errors and failed network responses.
 - Only exact-head hosted CI and the separate maintainer-approved final integration into bluent-v3 remain; no Dev/main/v2.x merge, NuGet publish or deployment is authorized.

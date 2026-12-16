@@ -31,4 +31,4 @@
 
 ## Remaining gates
 
-Full-solution Release build passed with 0 warnings/errors; all 822 solution tests pass with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 499-file Markdown link check, Sass and git diff checks pass. The only automated gate not yet exercised is exact-head GitHub Actions after PR creation. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.
+Full-solution Release build passed with 0 warnings/errors; all 833 solution tests pass with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 506-file Markdown link check, Sass and git diff checks pass. The only automated gate not yet exercised is exact-head GitHub Actions after PR creation. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.

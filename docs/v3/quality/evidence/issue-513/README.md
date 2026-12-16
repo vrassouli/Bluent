@@ -53,7 +53,7 @@ Browser forced-colors, reduced-motion, and touch are browser-emulation results o
 
 ## Full-solution and hosted CI gates
 
-Confirmed on the current pre-commit task-branch tree: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed 822/822 with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 499 files, Sass passed and git diff --check passed. The exact-head hosted GitHub Actions are not yet recorded; append those results after PR creation.
+Confirmed on the current pre-commit task-branch tree: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed 833/833 with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 506 files, Sass passed and git diff --check passed. The exact-head hosted GitHub Actions are not yet recorded; append those results after PR creation.
 
 ## Delegated review and residual limits
 
