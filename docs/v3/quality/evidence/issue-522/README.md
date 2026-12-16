@@ -21,7 +21,7 @@ All three editable boards were exported and visually inspected. The review is de
 - Parent Toolbar remains owner of roving focus, arrows/Home/End and RTL; Overflow/Popover/MenuList retain responsive measurement, popup/focus and menu traversal ownership.
 - Demo: `/components/toolbars`, source `src/Bluent.UI.Demo.Pages/Pages/Components/Toolbars.razor` (all 3 appearances × 3 sizes).
 - Focused tests: `tests/RegexSampleGeneratorTest/ToolbarRenderSemanticsTests.cs`.
-- Docs: `docs/v3/components/toolbar-button.md`, `docs/v3/design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md`, `docs/v3/design/TOOLBAR-BUTTON-API-ASSET-INVENTORY.md`; migration M91; task Skill `.agents/skills/bluent-v3-toolbarbutton/SKILL.md`.
+- Docs: `docs/v3/components/toolbar-button.md`, `docs/v3/design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md`, `docs/v3/design/TOOLBAR-BUTTON-API-ASSET-INVENTORY.md`; migration M92; task Skill `.agents/skills/bluent-v3-toolbarbutton/SKILL.md`.
 
 ## Verification log
 
@@ -64,7 +64,7 @@ The repository's `V3CompiledInventory` generator performed the snapshot update. 
 
 ## Exact-head verification after syncing the moving integration base
 
-- Task head: `fa6d76a43e7d6a371d07ad5d864328c2150b51b2` (includes latest `origin/bluent-v3` at `6ed8b2cb`; preserves CardFooter migration M90 and records ToolbarButton as M91).
+- Task head: `fa6d76a43e7d6a371d07ad5d864328c2150b51b2` (includes latest `origin/bluent-v3` at `6ed8b2cb`; preserves CardFooter migration M90 and records ToolbarButton as M92).
 - The full Release build/test and docs gates above were rerun after this base synchronization: **13 projects / 0 warnings / 0 errors; 853/853 tests; Docs/Skill contracts pass; 528 Markdown files; public API inventory pass**.
 - The full browser matrix was rerun after synchronization on this task head. Latest reports: Chrome/Edge WebAssembly **27/27 each**; Chrome/Edge production InteractiveServer **29/29 each**. Total **112/112**, with no runtime/network errors, all size heights 24/32/40px, SignalR 101 and a live Save callback in both Server runs. Final runner logs are in `runtime/wasm-chrome-final.log`, `wasm-edge-final.log`, `server-chrome-final.log`, and `server-edge-final.log`.
 ## Final local verification — current implementation snapshot

@@ -1024,7 +1024,18 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add focused HtmlRenderer/reflection coverage, canonical reference, design/API contract, API/asset inventory, task Skill, evidence/review records and editable owned Penpot boards on Page 111.
 - Migration is additive discoverability and documented composition behavior only. No CLR API, production Card CSS, JavaScript, localization, package dependency or 2.x released source/docs/assets change. The existing 2.x Card reference remains authoritative for released consumers.
 
-## M91 — ToolbarButton Size forwarding and independent component contract (#522; additive; unreleased)
+## M91 — WizardStep independent child-panel contract, design and verification (#521; in progress; unreleased)
+
+Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews/issue-521.md). The #411 inventory was cross-checked and contains no direct WizardStep finding; the parent Wizard remains tracked by #479.
+
+- Preserve the existing five direct WizardStep parameters and inherited Bluent/Tooltip members exactly; no new public CLR type/member, token, JavaScript module, package dependency or Wizard-level API is introduced.
+- Record the independent child composition boundary: Wizard owns registration order, progress, current index, navigation and focus movement; WizardStep owns the stable named `section[role=group]` panel, `aria-labelledby` relationship, programmatic focus target and eager/deferred child-fragment lifecycle. Application content owns validation, data, persistence, loading, error and retry.
+- Fix failed-initialization cleanup so a WizardStep that correctly rejects missing parent composition does not throw a secondary null-reference during Blazor disposal; successful registration remains guarded against duplicate unregister and still unregisters through parent disposal.
+- Add an independently discoverable canonical WizardStep reference, design/API contract, source/asset inventory, task Skill, evidence README and a dedicated runnable WizardStep composition section in `/components/wizards`, including unmatched attributes, consumer-owned validation, deferred child mounting and Persian RTL content.
+- Design provenance: owned Penpot Bluent v3 Design System, page 89, issue board `9496bca2-43d8-8054-8009-1ad68e97c17a`. The editable board is an engineering proposal and remains DRAFT pending exact design-to-runtime parity review; it is not human designer sign-off or pixel-diff certification.
+- Migration is additive documentation/demo/test discovery and lifecycle hardening; no public CLR API migration is required. Existing 2.x Wizard code, documentation, assets, package versions and releases remain unchanged.
+
+## M92 — ToolbarButton Size forwarding and independent component contract (#522; additive; unreleased)
 
 - Preserve every existing ToolbarButton parameter and ToolbarButtonAppearance member. Add only `Size : ButtonSize`, default `Medium`, using the existing shared enum and forwarding it to the primary Button. Medium preserves current Button default and existing rendering when omitted.
 - Do not add a Toolbar/root Size or Density parameter. When responsive Overflow relocates the command into a MenuItem, it keeps shared menu row sizing; ToolbarButton.Size is not forwarded into MenuItem.

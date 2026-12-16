@@ -21,15 +21,35 @@ The task branch was rebased onto current bluent-v3 after TreeItem #520 integrate
 - [x] Docs contract, Skill contract, Markdown links (524 files) and whitespace checks passed.
 - [x] Shared generic Edge / production InteractiveServer compatibility probe passed locally after rebase: 101/101, zero errors.
 - [x] Actual Chromium Edge per-site zoom passed at 200% and 400% (10/10 each), with zero overflow; JSON and nine PNG captures retained.
-- [ ] Fresh exact-head hosted PR CI — pending after pushing the rebased evidence commit.
+- [x] Fresh exact-head hosted PR CI — 10/10 workflows passed on exact head c990f52c96f3465b0485f73eafee47df6ca36aea (no failed jobs).
 
+## Exact-head hosted CI acceptance
+
+All ten GitHub Actions workflows passed on c990f52c96f3465b0485f73eafee47df6ca36aea:
+
+| Workflow | Run | Result |
+| --- | ---: | --- |
+| Documentation Contract | [49807708960](https://github.com/vrassouli/Bluent/actions/runs/49807708960) | PASS |
+| Baseline Quality Gate | [49807709035](https://github.com/vrassouli/Bluent/actions/runs/49807709035) | PASS |
+| Skill Routing Contract | [49807709018](https://github.com/vrassouli/Bluent/actions/runs/49807709018) | PASS |
+| Local Package Boundary | [49807708959](https://github.com/vrassouli/Bluent/actions/runs/49807708959) | PASS |
+| Button Runtime Contract | [49807708907](https://github.com/vrassouli/Bluent/actions/runs/49807708907) | PASS |
+| Real Browser Lab | [49807708933](https://github.com/vrassouli/Bluent/actions/runs/49807708933) | PASS — 4/4 Chrome/Edge × WASM/Server |
+| Firefox Portal Lab | [49807708844](https://github.com/vrassouli/Bluent/actions/runs/49807708844) | PASS |
+| Component Lab Pilot | [49807708529](https://github.com/vrassouli/Bluent/actions/runs/49807708529) | PASS — 4/4 browser jobs |
+| WebKit Portal Lab | [49807708801](https://github.com/vrassouli/Bluent/actions/runs/49807708801) | PASS |
+| Real Compatibility Browsers | [49807708627](https://github.com/vrassouli/Bluent/actions/runs/49807708627) | PASS — Edge/Chrome × WASM/Server |
+
+No workflow or required job failed. Four unrelated matrix entries were skipped by configured path/filter conditions. The final Edge/WASM cleanup remediation and trusted-pointer harness changes are included on the reviewed head. Dev01 Edge/WASM reproduction passed 101/101; native site zoom passed 10/10 at 200% and 400%, with zero overflow and zero remaining owned browser processes.
+
+The PR has zero submitted review records and zero open review threads. Repository rules for bluent-v3 require a PR and resolved conversations; no formal approval count is configured. This is an AI-performed review, not a human approval.
 ## Findings and decisions
 
 - An initial focused test expected raw Persian text in HTML; HtmlRenderer correctly emitted numeric HTML entities. The assertion was corrected to HTML-decode output; no product code change was required.
 - Footer itself must not be focusable or receive a role. Child controls retain native focus and keyboard behavior.
 - Narrow responsive specimen was refined to demonstrate wrapping; browser probes separately verify 320px viewport width and scrollWidth/clientWidth behavior.
 - Responsive Penpot board label positions were corrected and its export re-inspected.
-- Previous hosted CI on predecessor head 2fdd104eb480c6400a647c42312da79d4b1d2c06 failed the generic Edge / Server compatibility fixture. Root cause remains unestablished; the test was not weakened. The same generic Edge / production InteractiveServer probe now passes locally on rebased source (101/101), but only a fresh exact-head hosted run closes that gate.
+Earlier hosted failures were isolated to the shared test harness, not the CardFooter route or production component. The pointer fixture now sends explicit CDP button state and verifies one trusted click; Windows native-zoom cleanup now has a bounded 45-second timeout while remaining scoped to the random profile token. No assertion was weakened. The exact reviewed head c990f52c96f3465b0485f73eafee47df6ca36aea passed all ten hosted workflows.
 
 ## Evidence limitations
 

@@ -85,7 +85,7 @@ Light/Dark, focus-visible, forced-colors and reduced-motion behavior are inherit
 - Source: `src/Bluent.UI/Components/ToolbarComponent/ToolbarButton.cs`.
 - Tests: `tests/RegexSampleGeneratorTest/ToolbarRenderSemanticsTests.cs`.
 - Demo: `src/Bluent.UI.Demo.Pages/Pages/Components/Toolbars.razor`.
-- [Design/API contract](../design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md) · [API/asset inventory](../design/TOOLBAR-BUTTON-API-ASSET-INVENTORY.md) · [migration M91](../design/MIGRATION-IMPACT-LEDGER.md).
+- [Design/API contract](../design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md) · [API/asset inventory](../design/TOOLBAR-BUTTON-API-ASSET-INVENTORY.md) · [migration M92](../design/MIGRATION-IMPACT-LEDGER.md).
 - [Issue #522 evidence](../quality/evidence/issue-522/README.md).
 
 This v3 task does not change released 2.x packages or behavior. AX inspection is not spoken assistive-technology acceptance, native Windows Contrast Themes testing or WCAG certification.

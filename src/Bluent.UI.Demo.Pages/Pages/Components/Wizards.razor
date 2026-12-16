@@ -94,6 +94,63 @@
         </section>
 
         <section class="mt-8 p-6 rounded-4 shadow-2">
+            <h2 class="mt-0">WizardStep — independent panel contract</h2>
+            <p class="text-secondary">
+                Each step owns a stable, named panel. The parent Wizard owns progress, navigation and focus movement;
+                the consumer owns validation and the content inside the panel.
+            </p>
+            <Wizard @bind-CurrentStep="_stepContractIndex"
+                    DisplayNavigationButtons="true"
+                    LabelNext="Next panel"
+                    LabelPrevious="Previous panel"
+                    AllowNext="(_stepContractIndex != 1 || !string.IsNullOrWhiteSpace(_stepContractRequired))"
+                    OnNext="ValidateStepContractAsync">
+                <WizardStep Title="Panel attributes" id="wizardstep-contract-attributes"
+                            Class="wizardstep-contract-panel"
+                            Style="min-width:0"
+                            data-testid="wizardstep-contract-panel">
+                    <h3 class="mt-0">Inherited root attributes</h3>
+                    <p>
+                        The panel accepts the inherited <code>id</code>, <code>class</code>, <code>style</code>
+                        and unmatched native attributes. Its named-group semantics and focus target remain owned
+                        by WizardStep.
+                    </p>
+                    <p class="text-secondary mb-0">
+                        Inspect this panel in the browser: <code>data-testid="wizardstep-contract-panel"</code>.
+                    </p>
+                </WizardStep>
+                <WizardStep Title="Consumer-owned validation">
+                    <h3 class="mt-0">Validation belongs to the application</h3>
+                    <label class="d-block" for="wizardstep-contract-required">Required workspace code</label>
+                    <input id="wizardstep-contract-required"
+                           class="bui-wizard-demo-input"
+                           @bind="_stepContractRequired"
+                           @bind:event="oninput" />
+                    <p class="text-secondary mb-0 mt-2" role="status" aria-live="polite">@_stepContractValidationMessage</p>
+                    <p class="text-secondary mb-0 mt-1">
+                        The consumer keeps Next disabled until the required value is present, then handles the
+                        navigation callback. WizardStep exposes no Valid/Completed parameter.
+                    </p>
+                </WizardStep>
+                <WizardStep Title="Deferred child content" DeferredLoading="true">
+                    <h3 class="mt-0">Deferred fragment mounting</h3>
+                    <p>
+                        This child subtree is created only when its panel becomes active. The panel shell remains
+                        registered while inactive; child-local state may be recreated, so durable values should
+                        live in the parent model.
+                    </p>
+                </WizardStep>
+                <WizardStep Title="Persian RTL content">
+                    <div dir="rtl" lang="fa-IR" class="text-end">
+                        <h3 class="mt-0">جزئیات مرحله</h3>
+                        <p>محتوای فارسی در پنل مرحله، جهت نوشتار را از میزبان دریافت می‌کند.</p>
+                        <p class="text-secondary mb-0">WizardStep جهت مستقلی به محتوای مصرف‌کننده تحمیل نمی‌کند.</p>
+                    </div>
+                </WizardStep>
+            </Wizard>
+        </section>
+
+        <section class="mt-8 p-6 rounded-4 shadow-2">
             <h2 class="mt-0">Vertical orientation</h2>
             <p class="text-secondary">
                 The progress rail sits at inline-start and reflows above the panel on narrow screens.
@@ -120,6 +177,9 @@
 @code {
     private Orientation _orientation = Orientation.Horizontal;
     private int _currentStep;
+    private int _stepContractIndex;
+    private string _stepContractRequired = string.Empty;
+    private string _stepContractValidationMessage = "Enter a workspace code to enable Next.";
     private bool _navigateOnStepClick;
     private string _ownerName = "Alex Morgan";
     private string _workspaceName = string.Empty;
@@ -129,6 +189,12 @@
 
     private bool CanContinue =>
         _currentStep != 1 || !string.IsNullOrWhiteSpace(_workspaceName);
+
+    private Task ValidateStepContractAsync()
+    {
+        _stepContractValidationMessage = "Consumer validation passed; navigation may continue.";
+        return Task.CompletedTask;
+    }
 
     private Task BeforeNextAsync()
     {
@@ -163,6 +229,9 @@
     private Task ResetAsync()
     {
         _currentStep = 0;
+        _stepContractIndex = 0;
+        _stepContractRequired = string.Empty;
+        _stepContractValidationMessage = "Enter a workspace code to enable Next.";
         _ownerName = "Alex Morgan";
         _workspaceName = string.Empty;
         _memberEmails = string.Empty;

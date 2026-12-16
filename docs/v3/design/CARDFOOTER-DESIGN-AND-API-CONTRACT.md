@@ -54,5 +54,5 @@ Use the upstream Fluent 2 Card composition guidance as a visual and interaction 
 - [x] The four Penpot boards cover anatomy, child layout, reflow, RTL/focus order and parent ownership.
 - [x] The demo uses native child Buttons and a Persian RTL example.
 - [x] Chrome/Edge WebAssembly and production InteractiveServer probes pass 76/76 assertions, with 12 desktop/RTL/320px captures; exact reports are linked in the evidence README.
-- [ ] Exact-head hosted PR CI must pass before Review / merge.
+- [x] Exact-head hosted PR CI passed: 10/10 workflows green on c990f52c96f3465b0485f73eafee47df6ca36aea (run matrix in the AI review record).
 - [ ] Native OS Contrast Themes, physical touch hardware, and spoken AT remain separate acceptance activities; do not infer them from browser emulation.
