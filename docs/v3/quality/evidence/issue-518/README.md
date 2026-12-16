@@ -25,7 +25,10 @@
 | Check | Result | Notes |
 |---|---|---|
 | `dotnet restore tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --disable-parallel` | Passed | Restored test project and required referenced projects. |
-| Focused `NavItemComponentTests` + `NavListRenderSemanticsTests` | **13/13 passed** | HtmlRenderer/source/API assertions, including current-route update, Href clearing, disabled route, disabled descendant and direct API inventory. Does not exercise a browser or keyboard focus. |
+| Focused `NavItemComponentTests` + `NavListRenderSemanticsTests` | **13/13 passed** | HtmlRenderer/source/API assertions, including current-route update, Href clearing, disabled route, disabled descendant and direct API inventory. |
+| Production Chrome InteractiveServer + WebAssembly probes | **Both interactive** | Both probe pages and shared CSS HTTP 200; real native disclosure click and keyboard activation verified. |
+| Keyboard interaction (Chrome, both render modes) | **Pass** | Tab traverses current link → regular link → disclosure button (skips disabled row); Space opens child list; Escape closes it. Focus-visible outline is distinct from the persistent current-route marker. |
+| RTL / 320px (Chrome WebAssembly) | **Visual pass** | Direction switch changed the probe to RTL; row bounds remained within 320px viewport (no horizontal overflow in NavList). Labels/icons reflowed and the disclosure indicator reversed. |
 | `npm ci --prefix src/Bluent.UI` | Passed | Installed the committed lockfile dependencies; npm reported 0 vulnerabilities. |
 | `npm run build:scss --prefix src/Bluent.UI` | Passed | Generated component CSS and minified bundle. Existing Sass/Bootstrap deprecation warnings are upstream and not new compilation errors. |
 
@@ -41,4 +44,4 @@
 
 ## Review record
 
-The delegated AI review inspected the source API, item/parent ownership, editable Penpot draft boards, route recomputation, disabled semantics, generated styles, full Release build/test output, docs/Skill/links checks and the production SSR browser smoke. The focused renderer coverage guards stale `Match`/`Href` route state and disabled descendants. Edge/WASM, additional focused keyboard/theme/forced-color/reduced-motion browser coverage and exact-head hosted CI remain open; keep Project #5 In progress until the PR and evidence gates are actually satisfied.
+The delegated AI review inspected the source API, item/parent ownership, editable Penpot draft boards, route recomputation, disabled semantics, generated styles, full Release build/test output, docs/Skill/links checks and production-published Chrome InteractiveServer/WebAssembly probes. The focused renderer coverage guards stale `Match`/`Href` route state and disabled descendants; live probes confirm native disclosure, Tab/Space/Escape behavior, visible focus separation and 320px RTL reflow. Edge, theme/forced-color/reduced-motion, native OS contrast/spoken AT and exact-head hosted CI remain open; keep Project #5 In progress until all required acceptance gates are satisfied.

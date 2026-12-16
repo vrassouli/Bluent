@@ -40,6 +40,8 @@ npm run build:scss --prefix src/Bluent.UI
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror
+dotnet build src/Bluent.UI.Demo.Interactive.Client/Bluent.UI.Demo.Interactive.Client.csproj --configuration Release --no-restore -warnaserror
+dotnet publish src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore --output <publish-dir> -warnaserror
 python3 scripts/quality/check_v3_docs_contract.py
 python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py

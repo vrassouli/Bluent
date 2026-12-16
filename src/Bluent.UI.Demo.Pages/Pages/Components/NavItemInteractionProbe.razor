@@ -1,0 +1,44 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using Microsoft.AspNetCore.Components.Routing
+
+<div class="p-5" data-testid="nav-item-interaction-probe" dir="@_direction">
+    <h1>NavItem interaction probe</h1>
+    <p>Live route, disabled and disclosure states for Issue #518.</p>
+    <label for="nav-item-probe-direction">Direction</label>
+    <select id="nav-item-probe-direction" class="form-select mb-3" @bind="_direction">
+        <option value="ltr">Left to right</option>
+        <option value="rtl">Right to left</option>
+    </select>
+
+    <NavList aria-label="NavItem interaction probe">
+        <NavItem Text="Current route" Icon="@FluentIcons.Home" Href="@CurrentHref" Match="NavLinkMatch.All" />
+        <NavItem Text="Regular destination" Icon="@FluentIcons.BookOpen" Href="/getting-started" />
+        <NavItem Text="Disabled destination" Icon="@FluentIcons.LockClosed" Href="@CurrentHref" disabled />
+        <NavItem Text="Expandable group" Icon="@FluentIcons.Folder" @bind-Expanded="_expanded">
+            <NavItem Text="Nested destination" Icon="@FluentIcons.Document" Href="/reports" />
+            <NavItem Text="Disabled current child" Icon="@FluentIcons.LockClosed" Href="@CurrentHref" disabled />
+        </NavItem>
+    </NavList>
+
+    <output id="nav-item-expanded-state" data-testid="nav-item-expanded-state" aria-live="polite">Group expanded: @_expanded</output>
+    <span id="nav-item-interactive-ready" data-testid="nav-item-interactive-ready" data-ready="@(_ready ? "true" : "false")" class="visually-hidden" role="status">NavItem interactive probe ready</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string CurrentHref { get; set; } = string.Empty;
+
+    private bool _expanded;
+    private bool _ready;
+    private string _direction = "ltr";
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

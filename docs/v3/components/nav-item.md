@@ -11,6 +11,9 @@
 | Styles | `src/Bluent.UI/Styles/Components/_nav-list.scss` (shared family stylesheet) |
 | Parent | [NavList #466](nav-list.md) |
 | Demo | `/components/nav-lists`, `src/Bluent.UI.Demo.Pages/Pages/Components/NavLists.razor` |
+| InteractiveServer fixture | `/compatibility/nav-item-server`, `src/Bluent.UI.Demo.SSR/Components/Pages/NavItemInteractiveServerProbe.razor` |
+| InteractiveWebAssembly fixture | `/compatibility/nav-item-wasm`, `src/Bluent.UI.Demo.Interactive.Client/Pages/NavItemWebAssemblyProbe.razor` |
+| Shared browser probe | `src/Bluent.UI.Demo.Pages/Pages/Components/NavItemInteractionProbe.razor` |
 | Focused tests | `tests/RegexSampleGeneratorTest/NavItemComponentTests.cs`; `NavListRenderSemanticsTests.cs` |
 | Design/API contract | [NavItem design and API contract](../design/NAVITEM-DESIGN-AND-API-CONTRACT.md) |
 | API and asset inventory | [NavItem API and asset inventory](../design/NAVITEM-API-ASSET-INVENTORY.md) |
@@ -58,7 +61,7 @@ The shared family stylesheet uses logical layout for RTL, supports the existing 
 
 ## Demo and migration
 
-The existing `/components/nav-lists` showcase includes a dedicated **NavItem visual states** section with current, regular and disabled destinations plus a disabled current-route child. It also demonstrates nesting, sibling Options, compact parent presentation, Persian RTL and Drawer composition.
+The existing `/components/nav-lists` showcase includes a dedicated **NavItem visual states** section with current, regular and disabled destinations plus a disabled current-route child. It also demonstrates nesting, sibling Options, compact parent presentation, Persian RTL and Drawer composition. Two dedicated browser fixtures exercise the shared NavItem interaction probe in production-published InteractiveServer and InteractiveWebAssembly render modes: `/compatibility/nav-item-server` and `/compatibility/nav-item-wasm`. The fixture supports LTR/RTL switching and exposes the live disclosure state for browser automation.
 
 Issue #518 introduces no CLR public API addition/removal and no package or JavaScript dependency. The task corrects route-state recomputation when `Match` changes or `Href` is cleared and aligns the current/disabled styling with the editable design proposal. Existing 2.x source, documentation, assets and packages are unchanged. See [migration M85](../design/MIGRATION-IMPACT-LEDGER.md).
 

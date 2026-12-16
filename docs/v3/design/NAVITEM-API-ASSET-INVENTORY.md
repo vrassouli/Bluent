@@ -40,6 +40,9 @@ Inherited API is owned by `BluentUiComponentBase` / `BluentComponentBase`: compo
 | `src/Bluent.UI/wwwroot/bluent.ui.components.css` | Generated bundle output. |
 | `src/Bluent.UI/wwwroot/bluent.ui.components.min.css` | Generated minified bundle output. |
 | `src/Bluent.UI.Demo.Pages/Pages/Components/NavLists.razor` | Runnable NavItem and NavList state showcase at `/components/nav-lists`. |
+| `src/Bluent.UI.Demo.Pages/Pages/Components/NavItemInteractionProbe.razor` | Shared live interaction probe with route, disabled and disclosure states plus RTL/LTR switch. |
+| `src/Bluent.UI.Demo.SSR/Components/Pages/NavItemInteractiveServerProbe.razor` | Production InteractiveServer route `/compatibility/nav-item-server`. |
+| `src/Bluent.UI.Demo.Interactive.Client/Pages/NavItemWebAssemblyProbe.razor` | Production InteractiveWebAssembly route `/compatibility/nav-item-wasm`. |
 | `tests/RegexSampleGeneratorTest/NavItemComponentTests.cs` | Child component route/disabled/API regression tests. |
 | `tests/RegexSampleGeneratorTest/NavListRenderSemanticsTests.cs` | Parent navigation semantics and interaction contract tests. |
 
