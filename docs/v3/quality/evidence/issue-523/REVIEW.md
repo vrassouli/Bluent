@@ -11,7 +11,7 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 - Branch: v3/issue-523-tab
 - Target: bluent-v3
 - Dependencies: #411's shared semantics gap was addressed by #465 and accepted through PR #615.
-- Exact implementation SHA: to be recorded after commit creation.
+- Exact implementation SHA reviewed: `9bcbd392a149cc0d59f89ef34c90c9ce818a1d0f`. The review record is committed in the following evidence-only commit.
 
 ## Criteria reviewed
 
