@@ -3,6 +3,15 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+
+### CardHeader (#512) — source-backed composition contract and focused showcase
+
+- Preserve the five existing direct parameters (Image, Header, Description, Action, ContextualAction) and inherited base behavior; do not invent size, appearance, click or selection API on the header.
+- Add dedicated CardHeader renderer/reflection coverage and a focused /components/card-headers InteractiveAuto showcase for optional slots, contextual actions, inherited Card variants and Persian RTL composition; its content is reused by the production InteractiveServer probe.
+- Record the native editable Penpot page 105 design/API boards, source/API inventory, canonical reference, task Skill, migration M84 and issue evidence. Card remains the owner of surface and root interaction semantics; independent Action controls use a static/composite parent Card.
+- This is unreleased bluent-v3 work only; existing 2.x docs, source, assets, packages, Dev/main and deployments remain unchanged.
+
+
 ### Basic Shapes (#489) — Circle, Line and Rect live parameter composition
 
 - Preserve the existing Circle, Line and Rect public component APIs and SVG semantics. The shared Diagram/DrawingCanvas/ElementHost behavior and dynamic model synchronization remain owned by #488; no duplicate infrastructure, public API or JavaScript is added here.

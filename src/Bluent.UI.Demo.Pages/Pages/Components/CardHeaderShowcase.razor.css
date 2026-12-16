@@ -1,0 +1,50 @@
+.card-header-page {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin-inline: auto;
+    min-width: 0;
+}
+
+.card-header-demo-section {
+    display: grid;
+    gap: .75rem;
+    min-width: 0;
+}
+
+.card-header-demo-section > h2,
+.card-header-demo-section > p {
+    margin-block: 0;
+}
+
+.card-header-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    min-width: 0;
+}
+
+.card-header-demo-grid > * {
+    min-width: 0;
+}
+
+.card-header-demo-status {
+    margin: 0;
+    color: var(--colorNeutralForeground2);
+    font-size: .875rem;
+}
+
+.card-header-page ul {
+    margin-block: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.card-header-page li + li {
+    margin-block-start: .45rem;
+}
+
+@media (max-width: 36rem) {
+    .card-header-demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,23 @@
+@page "/compatibility/card-headers-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+
+<Containers />
+<CardHeaderShowcase />
+<span id="card-header-server-ready" data-ready="@(_interactiveReady ? "true" : "false")" role="status" class="visually-hidden">CardHeader InteractiveServer ready</span>
+
+@code {
+    private bool _interactiveReady;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}
