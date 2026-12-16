@@ -7477,6 +7477,30 @@ button.bui-tag:disabled {
 .bui-toolbar-button > .active-icon, .bui-toolbar-button > .dropdown-active-icon {
   display: none;
 }
+.bui-toolbar-button.small {
+  font-size: var(--fontSizeBase200);
+  padding: 3px var(--spacingHorizontalS);
+  line-height: var(--lineHeightBase200);
+  font-weight: var(--fontWeightRegular);
+  min-width: 24px;
+}
+.bui-toolbar-button.small > .icon, .bui-toolbar-button.small > .active-icon, .bui-toolbar-button.small > .dropdown-icon, .bui-toolbar-button.small > .dropdown-active-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+}
+.bui-toolbar-button.large {
+  font-size: var(--fontSizeBase400);
+  padding: 8px var(--spacingHorizontalL);
+  line-height: var(--lineHeightBase400);
+  font-weight: var(--fontWeightSemibold);
+  min-width: 40px;
+}
+.bui-toolbar-button.large > .icon, .bui-toolbar-button.large > .active-icon, .bui-toolbar-button.large > .dropdown-icon, .bui-toolbar-button.large > .dropdown-active-icon {
+  font-size: 22px;
+  height: 22px;
+  width: 22px;
+}
 .bui-toolbar-button.toggled {
   background-color: var(--colorNeutralBackground1Selected);
   color: var(--colorNeutralForeground1Selected);

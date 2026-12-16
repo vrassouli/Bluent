@@ -17,6 +17,7 @@ public class ToolbarButton : OverflowItemComponentBase
     [Parameter] public EventCallback<bool> ToggledChanged { get; set; }
     [Parameter] public Placement DropdownPlacement { get; set; } = Placement.Bottom;
     [Parameter] public ToolbarButtonAppearance Appearance { get; set; } = ToolbarButtonAppearance.Default;
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Medium;
 
     protected override void RenderOverflowItem(RenderTreeBuilder builder)
     {
@@ -27,16 +28,17 @@ public class ToolbarButton : OverflowItemComponentBase
         builder.AddAttribute(3, nameof(Button.Icon), Icon);
         builder.AddAttribute(4, nameof(Button.Href), Href);
         builder.AddAttribute(5, nameof(Button.Appearance), Enum.Parse<ButtonAppearance>(Appearance.ToString()));
-        builder.AddAttribute(6, nameof(Button.Dropdown), Dropdown);
-        builder.AddAttribute(7, nameof(Button.ShowDropdownIndicator), ShowDropdownIndicator);
-        builder.AddAttribute(8, nameof(Button.DropdownPlacement), DropdownPlacement);
-        builder.AddAttribute(9, nameof(Button.OnClick), OnClick);
-        builder.AddAttribute(10, nameof(Button.Tooltip), Tooltip);
-        builder.AddAttribute(11, nameof(Button.Class), Class);
-        builder.AddAttribute(12, nameof(Button.Style), Style);
-        builder.AddAttribute(13, nameof(Button.Toggled), Toggled);
-        builder.AddAttribute(14, nameof(Button.ToggledChanged), ToggledChanged);
-        builder.AddMultipleAttributes(15, GetPrimaryAdditionalAttributes());
+        builder.AddAttribute(6, nameof(Button.Size), Size);
+        builder.AddAttribute(7, nameof(Button.Dropdown), Dropdown);
+        builder.AddAttribute(8, nameof(Button.ShowDropdownIndicator), ShowDropdownIndicator);
+        builder.AddAttribute(9, nameof(Button.DropdownPlacement), DropdownPlacement);
+        builder.AddAttribute(10, nameof(Button.OnClick), OnClick);
+        builder.AddAttribute(11, nameof(Button.Tooltip), Tooltip);
+        builder.AddAttribute(12, nameof(Button.Class), Class);
+        builder.AddAttribute(13, nameof(Button.Style), Style);
+        builder.AddAttribute(14, nameof(Button.Toggled), Toggled);
+        builder.AddAttribute(15, nameof(Button.ToggledChanged), ToggledChanged);
+        builder.AddMultipleAttributes(16, GetPrimaryAdditionalAttributes());
 
         builder.CloseComponent();
     }

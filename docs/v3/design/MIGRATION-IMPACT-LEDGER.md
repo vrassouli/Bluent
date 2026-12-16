@@ -1013,3 +1013,12 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add a standalone TreeItem reference, design/API contract, source/API/asset inventory and dedicated /components/tree-items showcase. TreeItem remains a child row inside Tree; the Tree root continues to own semantics, focus, keyboard navigation, hierarchy metadata and shared DnD context.
 - Add focused regression coverage for the row's safe consumer attributes and Tree-owned structural ARIA attributes; retain the existing Tree #477 tests and browser matrix as parent-family evidence, not proof of the new route.
 - Migration is additive documentation, design, discoverability, demo and tests. Existing 2.x source, docs, assets, NuGet packages, stable branches and deployments remain unchanged.
+
+
+## M90 — ToolbarButton Size forwarding and independent component contract (#522; additive; unreleased)
+
+- Preserve every existing ToolbarButton parameter and ToolbarButtonAppearance member. Add only `Size : ButtonSize`, default `Medium`, using the existing shared enum and forwarding it to primary Button. Medium preserves current Button default and existing rendering when omitted.
+- Do not add a Toolbar/root Size or Density parameter. When responsive Overflow relocates the command into a MenuItem, it keeps shared menu row sizing; ToolbarButton.Size is not forwarded into MenuItem.
+- Preserve Button-owned native disabled/link/toggle/tooltip/focus behavior and Toolbar-owned keyboard/roving-focus/RTL behavior. Overflow, Popover, MenuList and MenuItem retain their existing measurement, popup, traversal and menuitem/visual-Checked semantics. No new token, CSS family, JS, package or localization resource is introduced.
+- Add independent ToolbarButton API/design docs, public and Overflow inventories, task Skill, renderer/API regression tests, the three-appearance × three-size `/components/toolbars` showcase matrix and retained issue evidence.
+- Migration is additive in unreleased v3; consumers may opt into Small/Large per item and need no change when Size is omitted. Existing 2.x source/docs/assets/packages, Dev/main, stable tags and deployments remain unchanged.

@@ -32,7 +32,7 @@ Toolbar inherits the public abstract Overflow and declares no direct public para
 
 ### ToolbarButton
 
-The existing direct parameters remain unchanged:
+The direct parameters are source-defined as follows:
 
 | Parameter | Type | Contract |
 |---|---|---|
@@ -48,8 +48,9 @@ The existing direct parameters remain unchanged:
 | ToggledChanged | EventCallback<bool> | Receives next toggle state. |
 | DropdownPlacement | Placement | Defaults to Bottom. |
 | Appearance | ToolbarButtonAppearance | Defaults to Default; values Default, Primary, Subtle. |
+| Size | ButtonSize | Defaults to Medium; Small, Medium, Large; applies per command to the primary Button only. |
 
-The primary representation delegates to Button; the Overflow representation delegates to MenuItem and retains MenuLabel ?? Text plus existing icon/link/callback/dropdown/checked forwarding. No Size, Density, Loading, new Disabled, selection or keyboard parameter is added.
+The primary representation delegates to Button; the Overflow representation delegates to MenuItem and retains MenuLabel ?? Text plus existing icon/link/callback/dropdown/checked forwarding. `Size` is an additive per-command setting for the primary Button; the Overflow menu row keeps its shared MenuItem sizing. No Toolbar-root Size/Density, Loading, direct Disabled, selection or keyboard parameter is added. See [ToolbarButton #522](toolbar-button.md).
 
 ### ToolbarDivider
 
