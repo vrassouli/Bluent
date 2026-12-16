@@ -30,7 +30,7 @@ Keep exactly the source-backed direct parameters: `Text`, `Icon`, `Href`, `Match
 
 ## Visual decisions
 
-Current route uses `colorBrandBackground2`, `colorBrandForeground2` and `colorBrandStroke1`; hover/pressed use state tokens; focus-visible remains a separate outline. Disabled rows suppress hover/pressed. Forced colors use Canvas/CanvasText/Highlight; reduced motion suppresses item/disclosure animation; RTL uses logical properties.
+Current route uses `colorBrandBackground2`, `colorBrandForeground2` and `colorBrandStroke1`; hover/pressed use state tokens; focus-visible remains a separate outline. Disabled rows suppress hover/pressed. Long labels wrap at narrow widths (including localized Persian text) rather than being clipped by ellipsis. Forced colors use Canvas/CanvasText/Highlight; reduced motion suppresses item/disclosure animation; RTL uses logical properties.
 
 ## Verification commands
 

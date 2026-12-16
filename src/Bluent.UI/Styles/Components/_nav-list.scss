@@ -32,7 +32,9 @@
     .leading-icon { position: relative; display: inline-flex; flex: 0 0 20px; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 20px; line-height: 20px; }
     .icon, .active-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 20px; line-height: 20px; }
     .active-icon { display: none; color: var(--colorNeutralForeground2BrandSelected); }
-    .text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity var(--durationNormal) var(--curveEasyEaseMax), max-width var(--durationNormal) var(--curveEasyEaseMax); }
+    // Let long localized destinations wrap instead of clipping their labels
+    // at narrow viewports. Compact mode still hides the label through max-width.
+    .text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; white-space: normal; transition: opacity var(--durationNormal) var(--curveEasyEaseMax), max-width var(--durationNormal) var(--curveEasyEaseMax); }
     .expander { flex: 0 0 20px; width: 20px; height: 20px; margin-inline-start: auto; transform: rotate(0deg); transition: transform var(--durationNormal) var(--curveEasyEaseMax); }
 
     .disclosure-toggle {

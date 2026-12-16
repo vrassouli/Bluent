@@ -57,7 +57,7 @@ Common `Id`, `Class`, `Style`, `AdditionalAttributes` and Tooltip behavior are i
 
 The current enabled route has a subtle semantic brand background (`colorBrandBackground2`), brand foreground (`colorBrandForeground2`) and a persistent inset brand stroke (`colorBrandStroke1`). Hover and pressed use the corresponding semantic `...Hover` and `...Pressed` tokens. Keyboard focus is a separate visible focus outline; it is not represented by the current-route fill. Disabled rows suppress hover/pressed treatment and use the disabled foreground token.
 
-The shared family stylesheet uses logical layout for RTL, supports the existing light/dark/brand theme tokens, maps current-route emphasis to system colors in forced-colors mode, and reduces transitions when `prefers-reduced-motion: reduce` is active. Density and compact presentation are not NavItem-owned. Validate long labels and narrow layouts with the host NavList; do not infer browser reflow from static rendering alone.
+The shared family stylesheet uses logical layout for RTL, wraps long/localized labels rather than clipping them at narrow widths, supports the existing light/dark/brand theme tokens, maps current-route emphasis to system colors in forced-colors mode, and reduces transitions when `prefers-reduced-motion: reduce` is active. Density and compact presentation are not NavItem-owned. Validate long labels and narrow layouts with the host NavList; do not infer browser reflow from static rendering alone.
 
 ## Demo and migration
 

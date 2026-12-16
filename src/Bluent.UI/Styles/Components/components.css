@@ -4668,9 +4668,8 @@
 .bui-nav-list .bui-nav-item .text {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
   transition: opacity var(--durationNormal) var(--curveEasyEaseMax), max-width var(--durationNormal) var(--curveEasyEaseMax);
 }
 .bui-nav-list .bui-nav-item .expander {

@@ -35,7 +35,7 @@ Inherited API is owned by `BluentUiComponentBase` / `BluentComponentBase`: compo
 |---|---|
 | `src/Bluent.UI/Components/NavListComponent/NavItem.razor` | Row DOM, route/disclosure composition, native control semantics. |
 | `src/Bluent.UI/Components/NavListComponent/NavItem.razor.cs` | Route matching, expansion callbacks, child registry and lifecycle. |
-| `src/Bluent.UI/Styles/Components/_nav-list.scss` | Shared NavList/NavItem style; #518 edits only item current/disabled states and related reduced-motion selector. |
+| `src/Bluent.UI/Styles/Components/_nav-list.scss` | Shared NavList/NavItem style; #518 edits item current/disabled states and long-label wrapping while preserving parent layout/keyboard ownership. |
 | `src/Bluent.UI/Styles/Components/components.css` | Generated Sass output; do not hand-edit. |
 | `src/Bluent.UI/wwwroot/bluent.ui.components.css` | Generated bundle output. |
 | `src/Bluent.UI/wwwroot/bluent.ui.components.min.css` | Generated minified bundle output. |

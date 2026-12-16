@@ -54,7 +54,7 @@ Penpot is the authoritative source. The boards were opened/exported and visually
 | Focus-visible | Distinct visible focus outline on the actual native link/button. Never substitute the active background for focus. |
 | Forced colors | Use `Canvas`, `CanvasText` and `Highlight` system colors; do not rely on authored brand fills alone. |
 | Reduced motion | Suppress row/disclosure transitions under `prefers-reduced-motion: reduce`. |
-| RTL / narrow | Logical alignment/spacing and inherited direction; label can shrink/wrap within NavList. No NavItem-owned density/orientation switch. |
+| RTL / narrow | Logical alignment/spacing and inherited direction; long labels wrap naturally within NavList without ellipsis clipping. No NavItem-owned density/orientation switch. |
 
 The component stylesheet is shared with NavList at `src/Bluent.UI/Styles/Components/_nav-list.scss`; changes must remain scoped to item states and must not replace NavList root/scroll/focus-boundary rules.
 

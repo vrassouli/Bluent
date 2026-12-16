@@ -14,6 +14,7 @@
         <NavItem Text="Current route" Icon="@FluentIcons.Home" Href="@CurrentHref" Match="NavLinkMatch.All" />
         <NavItem Text="Regular destination" Icon="@FluentIcons.BookOpen" Href="/getting-started" />
         <NavItem Text="Disabled destination" Icon="@FluentIcons.LockClosed" Href="@CurrentHref" disabled />
+        <NavItem Text="A very long report destination title that should wrap naturally on narrow screens" Icon="@FluentIcons.Document" Href="/reports/annual" />
         <NavItem Text="Expandable group" Icon="@FluentIcons.Folder" @bind-Expanded="_expanded">
             <NavItem Text="Nested destination" Icon="@FluentIcons.Document" Href="/reports" />
             <NavItem Text="Disabled current child" Icon="@FluentIcons.LockClosed" Href="@CurrentHref" disabled />
