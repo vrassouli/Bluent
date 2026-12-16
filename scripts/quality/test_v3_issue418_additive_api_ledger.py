@@ -100,7 +100,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # deltas above remain unchanged.
         self.assertEqual(property_count, 860)
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 203)
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 204)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 

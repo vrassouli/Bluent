@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -951,6 +951,18 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add live /components/basic-shapes with editable numeric/color controls for every direct shape parameter, same-instance dynamic updates, and RTL/Dark host examples. The application validates domain coordinates and dimensions; no new policy is added for non-finite/negative SVG values.
 - Design provenance: owned Penpot Bluent v3 Design System, page 102, with anatomy/API, dynamic geometry/styles, and responsive/RTL/theme/accessibility boards. All remain engineering drafts until parity review; do not claim human sign-off or pixel-diff certification.
 - Migration is documentation/demo discoverability and behavior clarification, not public CLR API change. No stable Dev/main/2.x source, NuGet package, tag, deployment or release changes.
+
+## M83 — Diagram / DrawingCanvas responsive FitToViewport and initial centering (#503; implementation in progress; unreleased)
+
+- Add the additive DrawingCanvas.FitToViewportAsync(double padding = 32) method. It measures the actual SVG viewport and applies one bounded uniform scale/translation through the existing DrawingCanvas transform; ScreenToDiagram and DiagramToScreen continue to use that same transform. No component parameter or second renderer is introduced.
+- Derive bounds from finite root and recursively nested diagram/boundary elements, shape stroke extents, connector endpoints and routed waypoints. Use reference-identity traversal protection for cyclic/repeated nested model references, include default marker extents, and handle negative origins, single-axis geometry, empty models and non-measurable/too-large viewports without claiming a successful fit.
+- A successful Fit attaches a ResizeObserver to the SVG viewport. Refit on responsive dimension changes; explicit user pan/zoom exits auto-fit. The module, observer and callback reference are released through async component disposal and tolerate an already-disconnected InteractiveServer circuit.
+- The Diagram showcase exposes a keyboard-focusable, touch-activatable Fit toolbar action and an initial-fit branched/cyclic process sample with negative coordinates and connector waypoints. Consumer-owned controls remain outside the canvas.
+- Design provenance: owned Penpot Bluent v3 Design System, page 97, board 98b14eb3-7de9-80c9-8009-1a0ff0321426, “Diagram · Responsive FitToViewport · #503 · ENGINEERING PROPOSAL”. This is an editable engineering proposal, not independent human designer sign-off or pixel-diff approval.
+- Migration is additive in unreleased v3. Consumers opt into the method; the new internal JS viewport observer is not a public JS API. Existing 2.x source/docs/assets/packages and Dev/main remain unchanged.
+
+- Compiled CLR compatibility review: one additive public method (FitToViewportAsync(Double): Task<Boolean>) changes DrawingCanvas; zero component types, properties, prior methods, constructors, events or shared bases are removed/changed. IAsyncDisposable is separately reviewed/tested but not represented by the current compiled JSON schema. See DIAGRAM-API-MIGRATION-REVIEW-503.md.
+- Post-rebase with #508 already on bluent-v3: the combined Release inventory is 140 types / 860 properties / 204 methods. Relative to the updated target branch, #503 adds exactly one DrawingCanvas method and no properties/types/constructors/events. Full Release build 0 warnings/errors; solution tests 811/811; Fit 6/6; DataGrid 19/19; compiled contract regressions 30/30; Issue 418 additive API ledger regressions 8/8; Edge/WebAssembly responsive browser probe 12/12 after rebase.
 ## M84 — CardHeader composition contract and task verification (#512; v3 implementation in progress; unreleased)
 
 - Preserve CardHeader's existing five direct parameters exactly: Image, Header, Description, Action and ContextualAction. No new consumer parameter, event, method, dependency, JavaScript module, localization resource or global token is added. Existing 2.x documentation, source and packages remain untouched.
