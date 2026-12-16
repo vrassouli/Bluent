@@ -36,6 +36,10 @@ Package `Bluent.UI`, namespace `Bluent.UI.Components`. Interactive showcase: `/c
 | `CurrentStepChanged` | `EventCallback<int>` | default | Awaited step-change request. |
 | `OnNext`, `OnPrevious`, `OnDone`, `OnCancel` | `EventCallback` | default | Awaitable consumer lifecycle callbacks. |
 
+## Independent WizardStep reference
+
+The child panel also has a dedicated [WizardStep reference](wizard-step.md), [design/API contract](../design/WIZARDSTEP-DESIGN-AND-API-CONTRACT.md), and [API/asset inventory](../design/WIZARDSTEP-API-ASSET-INVENTORY.md) under Issue #521. That record covers the child’s stable panel shell, inherited attributes, deferred fragment lifecycle and parent/child ownership boundary without duplicating the parent Wizard navigation contract.
+
 ## WizardStep parameters
 
 | Parameter | Type | Default | Behavior |

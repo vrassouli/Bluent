@@ -219,6 +219,108 @@ public sealed class WizardRenderSemanticsTests
     }
 
     [Test]
+    public async Task WizardStepRejectsUseOutsideItsRequiredParent()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        services.AddSingleton<IJSRuntime, TestJsRuntime>();
+        services.AddBluentUI();
+        await using var provider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        var exception = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+            await renderer.Dispatcher.InvokeAsync(async () =>
+            {
+                var component = await renderer.RenderComponentAsync<WizardStep>(ParameterView.Empty);
+                await component.QuiescenceTask;
+            }));
+
+        Assert.That(exception!.Message, Does.Contain("WizardStep"));
+        Assert.That(exception.Message, Does.Contain("Wizard"));
+    }
+
+    [Test]
+    public async Task DeferredStepMountsOnlyItsActiveChildAndKeepsTheOtherPanelShells()
+    {
+        var markup = await RenderWizardAsync(currentStep: 2, deferredLoading: true);
+        var panels = Regex.Matches(markup, "<section[^>]*role=\"group\"[^>]*>").Select(x => x.Value).ToArray();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(panels, Has.Length.EqualTo(3));
+            Assert.That(panels.Count(x => x.Contains(" hidden", StringComparison.Ordinal)), Is.EqualTo(2));
+            Assert.That(markup, Does.Not.Contain("Deferred payload 1"));
+            Assert.That(markup, Does.Not.Contain("Deferred payload 2"));
+            Assert.That(markup, Does.Contain("Deferred payload 3"));
+        });
+    }
+
+    [Test]
+    public void WizardStepInheritsTheCommonAndTooltipComponentSurface()
+    {
+        var inherited = typeof(WizardStep).GetProperties(BindingFlags.Instance | BindingFlags.Public)
+            .Select(property => property.Name)
+            .ToHashSet(StringComparer.Ordinal);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(inherited, Does.Contain("Id"));
+            Assert.That(inherited, Does.Contain("Class"));
+            Assert.That(inherited, Does.Contain("Style"));
+            Assert.That(inherited, Does.Contain("AdditionalAttributes"));
+            Assert.That(inherited, Does.Contain("Tooltip"));
+            Assert.That(inherited, Does.Contain("TooltipContent"));
+            Assert.That(inherited, Does.Contain("TooltipPlacement"));
+            Assert.That(inherited, Does.Contain("TooltipAppearance"));
+            Assert.That(inherited, Does.Contain("DisplayTooltipArrow"));
+        });
+    }
+
+    [Test]
+    public async Task DisposingWizardStepUnregistersItFromItsParent()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        services.AddSingleton<IJSRuntime, TestJsRuntime>();
+        services.AddBluentUI();
+        await using var provider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+        WizardStep? step = null;
+        Wizard? wizard = null;
+
+        var childContent = (RenderFragment)(builder =>
+        {
+            builder.OpenComponent<WizardStep>(0);
+            builder.AddAttribute(1, nameof(WizardStep.Title), "Disposable step");
+            builder.AddComponentReferenceCapture(2, instance => step = (WizardStep)instance);
+            builder.CloseComponent();
+        });
+        var wizardContent = (RenderFragment)(builder =>
+        {
+            builder.OpenComponent<Wizard>(0);
+            builder.AddAttribute(1, nameof(Wizard.ChildContent), childContent);
+            builder.AddComponentReferenceCapture(2, instance => wizard = (Wizard)instance);
+            builder.CloseComponent();
+        });
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var hostParameters = new Dictionary<string, object?>
+            {
+                [nameof(CascadingValue<Wizard>.Value)] = new Wizard(),
+                [nameof(CascadingValue<Wizard>.ChildContent)] = wizardContent
+            };
+            await renderer.RenderComponentAsync<CascadingValue<Wizard>>(ParameterView.FromDictionary(hostParameters));
+        });
+
+        Assert.That(step, Is.Not.Null);
+        Assert.That(wizard, Is.Not.Null);
+        Assert.That(GetStepIndex(wizard!, step!), Is.EqualTo(0));
+        await renderer.Dispatcher.InvokeAsync(async () => await step!.DisposeAsync());
+        Assert.That(GetStepIndex(wizard!, step!), Is.EqualTo(-1));
+    }
+
+    [Test]
     public void WizardAndWizardStepPreserveTheirExistingDirectParameterSurface()
     {
         Assert.Multiple(() => { Assert.That(GetDirectParameters(typeof(Wizard)), Is.EqualTo(new[] { "AllowNext", "AllowPrevious", "CanCancel", "ChildContent", "CurrentStep", "CurrentStepChanged", "DisplayNavigationButtons", "DisplayStepTitles", "LabelCancel", "LabelDone", "LabelNext", "LabelPrevious", "NavigateOnStepClick", "OnCancel", "OnDone", "OnNext", "OnPrevious", "Orientation", "StepTitleClass", "SubmitWhenDone" })); Assert.That(GetDirectParameters(typeof(WizardStep)), Is.EqualTo(new[] { "ChildContent", "DeferredLoading", "Index", "IndexChanged", "Title" })); });
