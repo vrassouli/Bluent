@@ -1,0 +1,73 @@
+.card-content-page {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin-inline: auto;
+    min-inline-size: 0;
+}
+
+.card-content-demo-section {
+    display: grid;
+    gap: .75rem;
+    min-inline-size: 0;
+}
+
+.card-content-demo-section > h2,
+.card-content-demo-section > p {
+    margin-block: 0;
+}
+
+.card-content-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+.card-content-demo-grid > * {
+    min-inline-size: 0;
+}
+
+.card-content-demo-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-block-start: 1rem;
+}
+
+.card-content-demo-status {
+    margin: 0;
+    color: var(--colorNeutralForeground2);
+    font-size: .875rem;
+}
+
+.card-content-page ul {
+    margin-block: .5rem 0;
+    padding-inline-start: 1.25rem;
+}
+
+.card-content-page li + li {
+    margin-block-start: .45rem;
+}
+
+@media (max-width: 36rem) {
+    .card-content-demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.card-content-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+.card-content-theme-grid > [data-bui-v3-tokens] {
+    min-inline-size: 0;
+    border-radius: var(--borderRadiusMedium);
+    padding: 1rem;
+    background: var(--colorNeutralBackground2);
+    color: var(--colorNeutralForeground1);
+}

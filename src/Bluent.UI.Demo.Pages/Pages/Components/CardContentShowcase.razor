@@ -1,0 +1,185 @@
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<div class="card-content-page">
+    <header>
+        <h1>CardContent</h1>
+        <p>CardContent is the main-body composition slot. It renders caller-provided content; the parent Card owns spacing, surface, responsive layout and any root interaction.</p>
+    </header>
+    <section class="card-content-demo-section">
+        <h2>Simple body content</h2>
+        <p>A single fragment is rendered in source order without extra semantics or placeholder markup.</p>
+        <Card Class="w-100" aria-label="Quarterly planning">
+            <CardHeader>
+                <Header><strong>Quarterly planning</strong></Header>
+                <Description>Updated today · Product team</Description>
+            </CardHeader>
+            <CardContent data-card-content="simple">
+                <p class="mb-0">Review the roadmap, align owners and capture the decisions needed for the next release.</p>
+            </CardContent>
+        </Card>
+    </section>
+    <section class="card-content-demo-section">
+        <h2>Rich content and independent descendants</h2>
+        <p>A static/composite Card can contain independent controls in its body. CardContent itself remains a plain content wrapper.</p>
+        <Card Class="w-100" aria-label="Service request summary">
+            <CardHeader>
+                <Header><strong>Service request · #10482</strong></Header>
+                <Description>Assigned to West Office</Description>
+            </CardHeader>
+            <CardContent data-card-content="rich">
+                <h3>Request summary</h3>
+                <p>The submitted documents are ready for engineering review.</p>
+                <ul>
+                    <li>Owner information verified</li>
+                    <li>Attachments received</li>
+                    <li>Technical review pending</li>
+                </ul>
+                <div class="card-content-demo-actions">
+                    <Button Text="Open request" OnClick="RecordAction" data-card-content-action="open" />
+                    <a href="#card-content-composition">View workflow details</a>
+                </div>
+            </CardContent>
+        </Card>
+        <p class="card-content-demo-status" role="status" aria-live="polite">@ActionMessage</p>
+    </section>
+    <section class="card-content-demo-section">
+        <h2>Empty content</h2>
+        <p>An omitted or empty ChildContent fragment does not create a message or an artificial placeholder.</p>
+        <Card Class="w-100" aria-label="Card with an empty content slot">
+            <CardHeader>
+                <Header><strong>Header-only composition</strong></Header>
+                <Description>The body is intentionally empty.</Description>
+            </CardHeader>
+            <CardContent data-card-content="empty" />
+        </Card>
+    </section>
+    <section class="card-content-demo-section">
+        <h2>Parent-owned interaction states</h2>
+        <p>Selection, link navigation and disabled state are owned by the Card root. CardContent remains a plain content wrapper.</p>
+        <Card Selected="@_isSelected" SelectedChanged="HandleSelected" aria-label="Selectable service summary">
+            <CardContent data-card-content="selectable">
+                <strong>Selectable Card</strong>
+                <p class="mb-0">Use pointer or Space on the Card surface to toggle selection.</p>
+            </CardContent>
+        </Card>
+        <p class="card-content-demo-status" role="status" aria-live="polite" data-card-selection-status>@SelectionMessage</p>
+        <Card Href="/components/cards" aria-label="Linked Card example">
+            <CardContent data-card-content="link-parent">
+                <strong>Linked Card</strong>
+                <p class="mb-0">The parent is a native link; the content slot does not add a link or tab stop.</p>
+            </CardContent>
+        </Card>
+        <Card OnClick="RecordDisabledAction" disabled aria-label="Disabled Card action">
+            <CardContent data-card-content="disabled">
+                <strong>Disabled Card action</strong>
+                <p class="mb-0">The disabled state is owned by the parent Card.</p>
+            </CardContent>
+        </Card>
+        <p class="card-content-demo-status" role="status" aria-live="polite" data-disabled-action-status>@DisabledActionMessage</p>
+        <Card Href="/components/cards" disabled aria-label="Disabled link Card example">
+            <CardContent data-card-content="disabled-link">
+                <strong>Disabled link Card</strong>
+                <p class="mb-0">The link identity remains available but navigation is suppressed by the parent.</p>
+            </CardContent>
+        </Card>
+    </section>
+
+    <section class="card-content-demo-section">
+        <h2>Theme inheritance · Light, Dark and brand token scope</h2>
+        <p>Each parent Card inherits the host token scope. CardContent does not create a theme boundary or override the parent surface and foreground.</p>
+        <div class="card-content-theme-grid">
+            <div data-bui-v3-tokens data-bui-brand="default" data-bui-theme="light" data-card-content-theme="default-light" aria-label="Default light theme">
+                <Card Class="w-100" aria-label="Default light themed Card">
+                    <CardHeader><Header><strong>Default · Light</strong></Header><Description>Neutral theme scope</Description></CardHeader>
+                    <CardContent><p class="mb-2">Content inherits the Light parent foreground and surface.</p><Button Text="Primary action" Appearance="ButtonAppearance.Primary" /></CardContent>
+                </Card>
+            </div>
+            <div data-bui-v3-tokens data-bui-brand="default" data-bui-theme="dark" data-card-content-theme="default-dark" aria-label="Default dark theme">
+                <Card Class="w-100" aria-label="Default dark themed Card">
+                    <CardHeader><Header><strong>Default · Dark</strong></Header><Description>Neutral theme scope</Description></CardHeader>
+                    <CardContent><p class="mb-2">Content inherits the Dark parent foreground and surface.</p><Button Text="Primary action" Appearance="ButtonAppearance.Primary" /></CardContent>
+                </Card>
+            </div>
+            <div data-bui-v3-tokens data-bui-brand="excel" data-bui-theme="dark" data-card-content-theme="excel-dark" aria-label="Excel brand foreground token in dark theme">
+                <Card Class="w-100" aria-label="Excel dark brand Card">
+                    <CardHeader><Header><strong>Excel brand · Dark host</strong></Header><Description>Brand-specific token scope</Description></CardHeader>
+                    <CardContent><p class="mb-2">The body keeps the parent neutral foreground while this caller-owned link consumes the Excel-scoped semantic link token.</p><a class="card-content-theme-brand-link" href="#card-content-composition">Excel brand link foreground</a></CardContent>
+                </Card>
+            </div>
+        </div>
+    </section>
+
+    <section class="card-content-demo-section">
+        <h2>Parent-owned sizes and appearances</h2>
+        <p>Size and Appearance belong to Card, not CardContent. The body follows the parent surface and its 8 / 12 / 16 px spacing.</p>
+        <div class="card-content-demo-grid">
+            <Card Class="w-100" Size="CardSize.Small" Appearance="CardAppearance.Filled">
+                <CardContent><strong>Small · Filled</strong><p class="mb-0">Compact parent spacing.</p></CardContent>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Medium" Appearance="CardAppearance.FilledAlternative">
+                <CardContent><strong>Medium · Filled alternative</strong><p class="mb-0">Regular parent spacing.</p></CardContent>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Large" Appearance="CardAppearance.Outline">
+                <CardContent><strong>Large · Outline</strong><p class="mb-0">Relaxed parent spacing.</p></CardContent>
+            </Card>
+            <Card Class="w-100" Size="CardSize.Medium" Appearance="CardAppearance.Subtle">
+                <CardContent><strong>Medium · Subtle</strong><p class="mb-0">Subtle parent surface.</p></CardContent>
+            </Card>
+        </div>
+    </section>
+    <section class="card-content-demo-section" dir="rtl" lang="fa">
+        <h2>نمونهٔ راست‌به‌چپ</h2>
+        <p>محتوای فارسی در همان slot قرار می‌گیرد و جهت نوشتار را از میزبان یا ویژگی‌های خود عنصر می‌گیرد.</p>
+        <Card Class="w-100" aria-label="نمونه کارت فارسی">
+            <CardHeader>
+                <Header><strong>درخواست خدمات</strong></Header>
+                <Description>به‌روزرسانی امروز · دفتر ارومیه</Description>
+            </CardHeader>
+            <CardContent dir="rtl" lang="fa" data-card-content="rtl">
+                <p class="mb-0">متن فارسی بدون تغییر ترتیب DOM و ترتیب صفحه‌کلید، مطابق جهت نوشتار بازجریان پیدا می‌کند.</p>
+            </CardContent>
+        </Card>
+    </section>
+    <section class="card-content-demo-section">
+        <h2>Narrow width and long text</h2>
+        <p>Long unbroken content should wrap inside the parent instead of widening the card.</p>
+        <Card Class="w-100" aria-label="Narrow content example">
+            <CardContent dir="ltr" data-card-content="long-token">
+                <p class="mb-0">https://example.test/reference/very-long-unbroken-token-that-must-wrap-within-the-card-content-area-without-horizontal-overflow</p>
+            </CardContent>
+        </Card>
+    </section>
+    <section class="card-content-demo-section" id="card-content-composition">
+        <h2>Semantics and ownership</h2>
+        <ul>
+            <li>CardContent adds no role, tab stop, ARIA widget state or keyboard handler.</li>
+            <li>Static/composite Card uses a group root and may contain independent native controls.</li>
+            <li>Whole-card action, selectable Card and linked Card own their root interaction; do not nest interactive descendants in those modes.</li>
+            <li>Parent Card owns size, appearance, theme surface, focus, reduced-motion and forced-colors treatment.</li>
+            <li>Child content owns its headings, landmarks, link names, validation and control semantics.</li>
+        </ul>
+    </section>
+</div>
+
+@code {
+    private int _actionCount;
+    private bool _isSelected;
+    private int _disabledActionCount;
+
+    private string ActionMessage => _actionCount == 0
+        ? "No body action has been activated yet."
+        : $"Body action activated {_actionCount} time(s).";
+
+    private string SelectionMessage => _isSelected
+        ? "Selectable Card is selected."
+        : "Selectable Card is not selected.";
+
+    private string DisabledActionMessage => _disabledActionCount == 0
+        ? "Disabled Card action has not been activated."
+        : $"Disabled Card action activated {_disabledActionCount} time(s).";
+
+    private void RecordAction() => _actionCount++;
+    private void HandleSelected(bool selected) => _isSelected = selected;
+    private void RecordDisabledAction() => _disabledActionCount++;
+}
