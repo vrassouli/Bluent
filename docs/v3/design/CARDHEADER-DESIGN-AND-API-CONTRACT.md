@@ -44,7 +44,7 @@ Inherited common members: Id (computed from unmatched id attribute), Class, Styl
 
 ## Implementation parity scope
 
-Implementation: `src/Bluent.UI/Components/CardComponent/CardHeader.razor`; CSS behavior: `src/Bluent.UI/Styles/Components/_card.scss`; showcase: `src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor`.
+Implementation: src/Bluent.UI/Components/CardComponent/CardHeader.razor; CSS: src/Bluent.UI/Styles/Components/_card.scss; demo route: src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor (InteractiveAuto); shared showcase: CardHeaderShowcase.razor, reused by the production InteractiveServer probe.
 
 Delegated review compares slot order, optional rendering, parent-controlled size/appearance, fine-pointer contextual visibility, focus-within reveal, touch availability, logical RTL flow and role ownership. Browser screenshots and AX-tree checks are still required before this can move to Review. Native Windows Contrast Themes, spoken screen-reader sessions and pixel-diff are not claimed by the Penpot boards.
 

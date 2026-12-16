@@ -6,7 +6,7 @@
 
 - Component: src/Bluent.UI/Components/CardComponent/CardHeader.razor and CardHeader.razor.cs
 - Parent Card family: #452; clickability and interactive-root ownership remains with the parent.
-- Demo: /components/card-headers
+- Demo: /components/card-headers (InteractiveAuto route wrapper CardHeaders.razor); shared interactive content CardHeaderShowcase.razor is reused by the production InteractiveServer probe.
 - Focused tests: tests/RegexSampleGeneratorTest/CardHeaderRenderTests.cs
 - Design: owned Bluent v3 Design System Penpot file, page 105 and three editable boards (IDs in the design contract).
 - Browser probe: scripts/quality/probe_v3_cardheader.mjs, scripts/quality/run_v3_cardheader.ps1.
@@ -37,7 +37,8 @@ Each row exercised the new page with a real Chrome/Edge browser process and the 
 | Edge | WebAssembly | **18/18** | 0 | 0 |
 | Chrome | Production-published InteractiveServer | **18/18** | 0 | 0 |
 | Edge | Production-published InteractiveServer | **18/18** | 0 | 0 |
-| **Total** | **4 combinations** | **72/72** | **0** | **0** |
+| Chrome | Production-published InteractiveAuto main route | **18/18** | 0 | 0 |
+| **Total** | **5 combinations** | **90/90** | **0** | **0** |
 
 The browser checks cover:
 - Static Card group semantics and accessible name in the accessibility tree.
@@ -55,10 +56,11 @@ Report and screenshot directories:
 - issue-512-Edge-WebAssembly/
 - issue-512-Chrome-InteractiveServer/
 - issue-512-Edge-InteractiveServer/
+- issue-512-InteractiveAuto/ (Chrome, production-published main route)
 
 ## Delegated AI review
 
-The source/API review found no product-code correction necessary. The existing five direct parameters and shared Card CSS contract are retained without change. The actual gap was task-level test coverage and a discoverable focused demo; these are now added. The reviewed composition boundary matches the parent Card contract: use a static/composite Card group when Action contains an independent interactive control.
+The source/API review found no product-code correction necessary. The main route uses InteractiveAuto; the same content is reused by the dedicated InteractiveServer probe. Four Chrome/Edge WebAssembly/Server runs (72/72) and a separate production-published InteractiveAuto main-route run (18/18) passed after the change. The main route callback, keyboard activation and accessibility tree were verified on the published host. The reviewed composition boundary matches the parent Card contract: use a static/composite Card group when Action contains an independent interactive control.
 
 ## Residual limitations — not claimed as accepted
 
@@ -66,4 +68,4 @@ The source/API review found no product-code correction necessary. The existing f
 - Forced-colors and reduced-motion checks use Chromium CDP emulation, not native Windows Contrast Themes or host OS certification.
 - Touch availability was exercised in Chromium mobile/touch-input emulation. This is not a physical touch-device test and does not claim a specific primary-pointer media-query value.
 - No spoken Narrator, NVDA or VoiceOver session is claimed.
-- Hosted exact-head CI has not yet run for the final commit; it must be verified after the task branch is pushed.
+- Hosted exact-head CI must be verified against the final task-branch commit before merge.

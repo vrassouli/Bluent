@@ -389,7 +389,7 @@
       "family": "Card",
       "componentIssue": 512,
       "verification": "source-candidate",
-      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor",
       "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",

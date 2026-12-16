@@ -530,7 +530,7 @@
         "docs/v3/components/card-header.md"
       ],
       "existingConsumerExampleFiles": [
-        "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
+        "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor",
         "src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor"
       ],
       "scenarioId": null,

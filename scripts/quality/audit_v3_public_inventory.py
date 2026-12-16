@@ -63,7 +63,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Charts', 'Dataset'): (509, 'src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor', 'markup'),
     ('Bluent.UI.Diagrams', 'DrawingCanvas'): (510, 'src/Bluent.UI.Demo.Pages/Pages/Components/DrawingCanvases.razor', 'markup'),
     ('Bluent.UI', 'BreadcrumbItem'): (511, 'src/Bluent.UI.Demo.Pages/Pages/Components/Breadcrumbs.razor', 'markup'),
-    ('Bluent.UI', 'CardHeader'): (512, 'src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor', 'markup'),
+    ('Bluent.UI', 'CardHeader'): (512, 'src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor', 'markup'),
     ('Bluent.UI', 'CardContent'): (513, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
     ('Bluent.UI', 'CardFooter'): (514, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
     ('Bluent.UI', 'CardPreview'): (515, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),

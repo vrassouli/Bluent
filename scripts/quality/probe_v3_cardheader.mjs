@@ -129,6 +129,7 @@ try {
   const hovered = await evaluate('getComputedStyle(document.querySelector('+JSON.stringify(action)+').parentElement).opacity');
   check('Contextual action is revealed by parent hover', hovered==='1', {opacity:hovered});
   await click(action);
+  await until(() => evaluate('document.querySelector(".card-header-demo-status")?.textContent.trim()').then(v=>v==='Header action activated 1 time(s).'), 'native click callback');
   const afterClick = await evaluate('document.querySelector(".card-header-demo-status")?.textContent.trim()');
   check('Native child action invokes the Blazor callback', afterClick==='Header action activated 1 time(s).', {status:afterClick});
   await screenshot('02-cardheader-hover-action');

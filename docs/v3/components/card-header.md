@@ -9,7 +9,7 @@
 - Source: `src/Bluent.UI/Components/CardComponent/CardHeader.razor` and `CardHeader.razor.cs`
 - Package / namespace: `Bluent.UI` / `Bluent.UI.Components`
 - Parent: [Card (#452)](card.md)
-- Demo: `/components/card-headers`, source `src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor`
+- Demo: /components/card-headers; InteractiveAuto route: src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor; shared showcase content: src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor with CardHeaderShowcase.razor.css.
 - Focused tests: `tests/RegexSampleGeneratorTest/CardHeaderRenderTests.cs`
 - Design/API contract: [CardHeader contract](../design/CARDHEADER-DESIGN-AND-API-CONTRACT.md)
 - API/asset inventory: [CardHeader inventory](../design/CARDHEADER-API-ASSET-INVENTORY.md)

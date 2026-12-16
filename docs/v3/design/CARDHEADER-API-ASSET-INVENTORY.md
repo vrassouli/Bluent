@@ -30,7 +30,8 @@ Common root attributes: computed Id, Class, Style and capture-unmatched Addition
 | JavaScript | None; parent card behavior and native child controls own interaction | None |
 | Localization resources | None; supplied fragments are consumer content | None |
 | Images/icons | Consumer-owned Image fragment | None |
-| Demo | src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor and scoped CSS | Added |
+| Demo route | src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor (InteractiveAuto) | Added |
+| Demo content | src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor and scoped CSS | Added; reused by the production InteractiveServer probe |
 | Tests | tests/RegexSampleGeneratorTest/CardHeaderRenderTests.cs | Added 6 renderer/reflection tests |
 
 ## Design and docs artifacts
