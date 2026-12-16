@@ -1014,11 +1014,20 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add focused regression coverage for the row's safe consumer attributes and Tree-owned structural ARIA attributes; retain the existing Tree #477 tests and browser matrix as parent-family evidence, not proof of the new route.
 - Migration is additive documentation, design, discoverability, demo and tests. Existing 2.x source, docs, assets, NuGet packages, stable branches and deployments remain unchanged.
 
+## M90 — CardFooter independent composition contract and verification (#514; additive; unreleased)
 
-## M90 — ToolbarButton Size forwarding and independent component contract (#522; additive; unreleased)
+- Preserve the existing one-parameter public surface: ChildContent: RenderFragment?. Common Id, Class, Style, AdditionalAttributes and Tooltip members remain inherited.
+- Keep the single plain div.card-footer wrapper. Empty content remains an empty wrapper. The existing parent-owned flex row, flex-wrap: wrap, min-inline-size: 0, flex-shrink: 0 and 12px child gap remain unchanged.
+- Card owns outer slot spacing, size (Small/Medium/Large), appearance (Filled/FilledAlternative/Outline/Subtle), surface/theme/root semantics and keyboard interaction. CardFooter adds no independent role, tab stop, callback, keyboard handler, focus manager, state, padding token, separator, shadow, JS or localization.
+- Independently operable footer Buttons/Links are allowed only inside a static/composite Card group. Whole-card action, selectable Card and linked Card modes must not contain nested interactive descendants. RTL changes logical placement but not fragment/DOM/Tab order.
+- Add an independently discoverable /components/card-footers InteractiveAuto showcase and reuse its shared fragment on the production /compatibility/card-footer-server probe. Demonstrate multiple actions, narrow wrap, parent size/appearance, Persian RTL, empty content and semantic ownership.
+- Add focused HtmlRenderer/reflection coverage, canonical reference, design/API contract, API/asset inventory, task Skill, evidence/review records and editable owned Penpot boards on Page 111.
+- Migration is additive discoverability and documented composition behavior only. No CLR API, production Card CSS, JavaScript, localization, package dependency or 2.x released source/docs/assets change. The existing 2.x Card reference remains authoritative for released consumers.
 
-- Preserve every existing ToolbarButton parameter and ToolbarButtonAppearance member. Add only `Size : ButtonSize`, default `Medium`, using the existing shared enum and forwarding it to primary Button. Medium preserves current Button default and existing rendering when omitted.
+## M91 — ToolbarButton Size forwarding and independent component contract (#522; additive; unreleased)
+
+- Preserve every existing ToolbarButton parameter and ToolbarButtonAppearance member. Add only `Size : ButtonSize`, default `Medium`, using the existing shared enum and forwarding it to the primary Button. Medium preserves current Button default and existing rendering when omitted.
 - Do not add a Toolbar/root Size or Density parameter. When responsive Overflow relocates the command into a MenuItem, it keeps shared menu row sizing; ToolbarButton.Size is not forwarded into MenuItem.
-- Preserve Button-owned native disabled/link/toggle/tooltip/focus behavior and Toolbar-owned keyboard/roving-focus/RTL behavior. Overflow, Popover, MenuList and MenuItem retain their existing measurement, popup, traversal and menuitem/visual-Checked semantics. No new token, CSS family, JS, package or localization resource is introduced.
+- Preserve Button-owned native disabled/link/toggle/tooltip/focus behavior and Toolbar-owned keyboard/roving-focus/RTL behavior. Overflow, Popover, MenuList and MenuItem retain their existing measurement, popup, traversal and menuitem/visual-Checked semantics. No new token, JS, package or localization resource is introduced; existing ToolbarButton `_toolbar-button.scss` receives only Small/Large modifiers.
 - Add independent ToolbarButton API/design docs, public and Overflow inventories, task Skill, renderer/API regression tests, the three-appearance × three-size `/components/toolbars` showcase matrix and retained issue evidence.
 - Migration is additive in unreleased v3; consumers may opt into Small/Large per item and need no change when Size is omitted. Existing 2.x source/docs/assets/packages, Dev/main, stable tags and deployments remain unchanged.

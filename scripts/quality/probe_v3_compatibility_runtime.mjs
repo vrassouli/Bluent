@@ -234,8 +234,8 @@ try {
  const labelHit=await cdp.js("(()=>{const l=document.querySelector('label[for=compatibility-input]'),r=l.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:document.elementFromPoint(x,y)?.closest('label')===l}})()");
  assert("real pointer targets editable field label before Button",labelHit.hit===true,labelHit);
  if(!labelHit.hit)throw Error("Unsafe pointer target on field label");
- await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",x:labelHit.x,y:labelHit.y,clickCount:1});
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",x:labelHit.x,y:labelHit.y,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",buttons:1,x:labelHit.x,y:labelHit.y,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",buttons:0,x:labelHit.x,y:labelHit.y,clickCount:1});
  const fieldPointerFocus=await cdp.js("document.activeElement?.id==='compatibility-input'");
  assert("pointer click transfers native focus to TextField",fieldPointerFocus);
  // A real pointer click must not inherit the old keyboard-only state.
@@ -245,11 +245,14 @@ try {
  const pointer=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return {x,y,hit:document.elementFromPoint(x,y)?.closest('button')===b}})()");
  assert("real pointer hit test targets Increment button",pointer.hit===true,pointer);
  if(!pointer.hit)throw Error("Unsafe pointer target in live keyboard QA");
- await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",x:pointer.x,y:pointer.y,clickCount:1});
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",x:pointer.x,y:pointer.y,clickCount:1});
+ const pointerBefore=await cdp.js("Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1)");
+ const pointerSetup=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');window.__v3PointerEvents=[];for(const type of ['pointerdown','mousedown','pointerup','mouseup','click'])b.addEventListener(type,e=>window.__v3PointerEvents.push({type,trusted:e.isTrusted,button:e.button,buttons:e.buttons,detail:e.detail,defaultPrevented:e.defaultPrevented}),{capture:true});return {focused:document.activeElement===b,disabled:b.disabled,connected:b.isConnected}})()");
+ await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",buttons:1,x:pointer.x,y:pointer.y,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",buttons:0,x:pointer.x,y:pointer.y,clickCount:1});
  const pointerAfter=await until(async()=>{const n=await cdp.js("Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]||-1)");return n===enterBefore+2?n:null;},"real pointer Blazor callback",9000);
+ const pointerEventEvidence=await cdp.js("window.__v3PointerEvents||[]");
  const pointerModality=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');return {active:document.activeElement===b,focusVisible:b?.matches(':focus-visible')}})()");
- assert("real pointer activates Bluent Button exactly once",pointerAfter===enterBefore+2,{enterBefore,pointerAfter});
+ assert("real pointer activates Bluent Button exactly once",pointerSetup.connected&&!pointerSetup.disabled&&pointerBefore===enterBefore+1&&pointerAfter===enterBefore+2&&pointerEventEvidence.filter(e=>e.type==="click").length===1&&pointerEventEvidence.find(e=>e.type==="click")?.trusted,{enterBefore,pointerBefore,pointerAfter,pointerSetup,pointerEventEvidence});
  assert("real pointer does not masquerade as keyboard Button focus-visible",pointerModality.active&&pointerModality.focusVisible===false,pointerModality);
  // Keep the later viewport/contrast screenshot grid independent of
  // scroll introduced by the keyboard/pointer fixture.
@@ -474,7 +477,9 @@ try {
      BLUENT_V3_ZOOM_APP_URL:url,
      BLUENT_V3_ZOOM_EVIDENCE_DIR:dest,
      BLUENT_V3_BROWSER_NAME:browserName},
-    windowsHide:true,encoding:"utf8",timeout:180000,maxBuffer:1024*1024});
+    // The full browser matrix includes two native zoom profiles and scoped
+     // Windows process-tree cleanup; allow that bounded cleanup to finish.
+     windowsHide:true,encoding:"utf8",timeout:240000,maxBuffer:1024*1024});
   console.log(nativeZoomLog.trim());
   const zoom=JSON.parse(readFileSync(join(dest,"native-site-zoom-"+browserName+"-"+mode+".json"),"utf8"));
   for(const entry of zoom.results||[]){
