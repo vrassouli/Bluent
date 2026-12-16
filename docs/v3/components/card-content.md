@@ -17,7 +17,7 @@
 | Renderer tests | tests/RegexSampleGeneratorTest/CardContentRenderTests.cs |
 | Design/API contract | [CARDCONTENT-DESIGN-AND-API-CONTRACT.md](../design/CARDCONTENT-DESIGN-AND-API-CONTRACT.md) |
 | API/asset inventory | [CARDCONTENT-API-ASSET-INVENTORY.md](../design/CARDCONTENT-API-ASSET-INVENTORY.md) |
-| Migration | [M86](../design/MIGRATION-IMPACT-LEDGER.md) |
+| Migration | [M87](../design/MIGRATION-IMPACT-LEDGER.md) |
 | Evidence | [Issue #513 evidence](../quality/evidence/issue-513/README.md) |
 | Task Skill | [CardContent Skill](../../../.agents/skills/bluent-v3-cardcontent/SKILL.md) |
 

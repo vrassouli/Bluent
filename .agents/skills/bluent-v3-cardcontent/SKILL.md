@@ -10,7 +10,7 @@
 - API/asset inventory: ../../../docs/v3/design/CARDCONTENT-API-ASSET-INVENTORY.md
 - Parent Card contract: ../../../docs/v3/components/card.md and .agents/skills/bluent-v3-card/SKILL.md
 - Parent CardHeader: ../../../docs/v3/components/card-header.md
-- Migration: M86 in ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md
+- Migration: M87 in ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md
 - Evidence: ../../../docs/v3/quality/evidence/issue-513/README.md
 - Penpot: Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 107 (9496bca2-43d8-8054-8009-1a8fb6fb95b2), four editable boards and two native parent-context Variant Containers are listed in the design contract.
 - Source: src/Bluent.UI/Components/CardComponent/CardContent.razor(.cs)
@@ -55,4 +55,4 @@ Use the actual GitHub Project #5 status sequence Backlog → Ready → In progre
 
 ## Review status
 
-The product wrapper/API/CSS remains intentionally unchanged; the issue closes the missing independent component contract, demo, design, tests and migration documentation. Eleven focused HtmlRenderer/reflection tests have passed. The live Chrome/Edge x WebAssembly/production InteractiveServer matrix passed 96/96 assertions with zero runtime errors and zero failed network responses; four JSON reports and 16 screenshots are retained under docs/v3/quality/evidence. Demo.Pages and Demo.SSR Release builds have passed with warnings treated as errors. Native OS contrast-theme, physical touch-device and spoken AT testing are not claimed. The final solution Release build passes with 0 warnings/errors and all 833 solution tests pass; docs contract, Skill contract, 506 Markdown links, Sass and diff checks pass. Exact-head hosted PR CI remains before Review.
+The product wrapper/API/CSS remains intentionally unchanged; the issue closes the missing independent component contract, demo, design, tests and migration documentation. Eleven focused HtmlRenderer/reflection tests have passed. The live Chrome/Edge x WebAssembly/production InteractiveServer matrix passed 96/96 assertions with zero runtime errors and zero failed network responses; four JSON reports and 16 screenshots are retained under docs/v3/quality/evidence. Demo.Pages and Demo.SSR Release builds have passed with warnings treated as errors. Native OS contrast-theme, physical touch-device and spoken AT testing are not claimed. The final solution Release build passes with 0 warnings/errors and all 834 solution tests pass; docs contract, Skill contract, 510 Markdown links, Sass and diff checks pass. Exact-head hosted PR CI remains before Review.

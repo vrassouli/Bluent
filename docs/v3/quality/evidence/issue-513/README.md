@@ -53,10 +53,24 @@ Browser forced-colors, reduced-motion, and touch are browser-emulation results o
 
 ## Full-solution and hosted CI gates
 
-Confirmed on the current pre-commit task-branch tree: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed 833/833 with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 506 files, Sass passed and git diff --check passed. The exact-head hosted GitHub Actions are not yet recorded; append those results after PR creation.
+Confirmed on the current pre-commit task-branch tree: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed 834/834 with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 510 files, Sass passed and git diff --check passed. The exact-head hosted GitHub Actions are not yet recorded; append those results after PR creation.
 
 ## Delegated review and residual limits
 
 The source/API review found that the existing one-parameter presentational wrapper and parent .card-content CSS already implement the intended product contract. No product API, component CSS, JavaScript, package or static-asset change was justified. This issue adds discoverability, an independent design record, focused composition examples, tests and acceptance evidence.
 
 The Penpot boards are editable AI-authored engineering proposals, not independent human designer sign-off, final font approval or pixel-diff certification. Browser emulation and Chromium accessibility-tree inspection do not constitute native OS contrast themes or spoken screen-reader acceptance. Touch input was emulated, not tested on physical touch hardware.
+
+### Rebased compatibility rerun
+
+After rebasing `v3/issue-513-cardcontent` onto the then-current `origin/bluent-v3`, the generic compatibility runtime probe was rerun in all four browser/render-mode combinations. These tests complement, and are distinct from, the CardContent-specific 96/96 matrix above.
+
+| Browser | Render mode | Assertions | Errors | Native browser zoom |
+|---|---|---:|---:|---|
+| Chrome | InteractiveServer | **101/101** | 0 | 200%: 10/10; 400%: 10/10 |
+| Edge | InteractiveServer | **101/101** | 0 | 200%: 10/10; 400%: 10/10 |
+| Chrome | WebAssembly | **101/101** | 0 | 200%: 10/10; 400%: 10/10 |
+| Edge | WebAssembly | **101/101** | 0 | 200%: 10/10; 400%: 10/10 |
+| **Total** | **4 combinations** | **404/404** | **0** | **All cells passed** |
+
+Each combination retains the complete JSON report, native zoom JSON, browser screenshots and tile-layout evidence in `rebased-compatibility/{Browser}-{RenderMode}/`. All four JSON reports record 101 passing checks and zero errors. This rerun did not reproduce the earlier hosted Edge/InteractiveServer failure; the refreshed exact-head GitHub Actions run remains authoritative.

@@ -1,12 +1,12 @@
 # Issue #513 - delegated review record
 
-**Status:** implementation and local acceptance complete; exact-head hosted CI pending.
+**Status:** implementation and delegated AI review complete; local acceptance passes after rebasing onto current `bluent-v3`; exact-head hosted CI is pending.
 
 ## Findings and decisions
 
 | Severity | Finding | Decision / disposition |
 |---|---|---|
-| Informational | CardContent previously had only a parent family-level reference; standalone API and ownership boundaries were difficult to discover. | Added canonical reference, API/asset inventory, contract, task Skill and M86 migration entry. |
+| Informational | CardContent previously had only a parent family-level reference; standalone API and ownership boundaries were difficult to discover. | Added canonical reference, API/asset inventory, contract, task Skill and M87 migration entry. |
 | Informational | No focused standalone demo or independent renderer tests existed. | Added InteractiveAuto showcase, same shared content on production InteractiveServer, and eleven source-backed renderer/reflection tests. |
 | No product defect found | Existing wrapper forwards ChildContent/base attributes and renders a plain div.card-content; parent CSS supplies shrinkability and safe wrapping. | Keep product API/CSS/JS unchanged; do not invent a size/appearance or interactive API for a presentational slot. |
 | Fixed in verification | Initial assertions assumed default class names/literal Unicode serialization that differed from actual HtmlRenderer output. | Updated assertions to check source-backed parent classes, actual wrapper class and HTML-decoded content. |
@@ -31,4 +31,15 @@
 
 ## Remaining gates
 
-Full-solution Release build passed with 0 warnings/errors; all 833 solution tests pass with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 506-file Markdown link check, Sass and git diff checks pass. The only automated gate not yet exercised is exact-head GitHub Actions after PR creation. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.
+Full-solution Release build passed with 0 warnings/errors; all 834 solution tests pass with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 510-file Markdown link check, Sass and git diff checks pass. The prior hosted CI run had one Edge/InteractiveServer compatibility-cell failure. That failure was not reproduced after rebasing: the same live probe now passes in all four local Chrome/Edge × Server/WebAssembly cells at 101/101 each, with 0 errors. Exact-head hosted GitHub Actions after the updated push remain the final automated gate. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.
+
+## Post-rebase verification (2026-12-16)
+
+- Rebased the task branch onto the latest `origin/bluent-v3`. Preserved NavItem migration M85 and DrawingCanvas migration M86; renumbered the CardContent additive entry to M87 and updated all CardContent references.
+- Focused CardContent tests: **11/11**. Full Release solution build: **0 warnings / 0 errors**. Full Release solution tests: **834/834**, 0 failed, 0 skipped.
+- Docs contract: **0 findings**. Skill contract: **0 errors**. Markdown link check: **510 files**. Sass build and `git diff --check`: passed.
+- Re-ran the general compatibility runtime probe against the rebased tree: Chrome/Server **101/101**, Edge/Server **101/101**, Chrome/WebAssembly **101/101**, Edge/WebAssembly **101/101**; all four have **0 errors**. Browser zoom at 200% and 400% passed **10/10** for every cell, with no horizontal overflow. Full JSON and screenshot evidence is retained under `docs/v3/quality/evidence/issue-513/rebased-compatibility/`.
+- The previous hosted Edge/Server failure was in the generic Blazor compatibility fixture, not in CardContent. The failure did not reproduce in the four local post-rebase runs. This does not replace the exact-head hosted CI rerun.
+- CardContent-specific browser checks remain **96/96** across Chrome/Edge × WebAssembly/production InteractiveServer, with zero runtime errors and zero failed network responses.
+
+No native Windows Contrast Themes certification, physical-device touch test, spoken Narrator/NVDA/VoiceOver session, independent human designer sign-off or final font pixel-diff certification is claimed.
