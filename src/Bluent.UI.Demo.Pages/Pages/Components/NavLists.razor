@@ -43,6 +43,19 @@
             </div>
         </section>
 
+        <h3 class="mt-8">NavItem visual states</h3>
+        <p>NavItem owns its row state while NavList owns the navigation landmark and keyboard boundary. Compare the current destination, a regular route, a disabled destination and a group with a disabled current-route descendant. Focus the links with Tab to see focus independently from the persistent current-route indication.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <NavList aria-label="NavItem visual states">
+                <NavItem Text="Current page" Icon="@FluentIcons.Home" Href="/components/nav-lists" Match="NavLinkMatch.All" />
+                <NavItem Text="Regular destination" Icon="@FluentIcons.BookOpen" Href="/getting-started" />
+                <NavItem Text="Disabled destination" Icon="@FluentIcons.LockClosed" Href="/components/nav-lists" disabled />
+                <NavItem Text="Group with disabled current child" Icon="@FluentIcons.Folder" Expanded="true">
+                    <NavItem Text="Unavailable current route" Icon="@FluentIcons.LockClosed" Href="/components/nav-lists" Match="NavLinkMatch.All" disabled />
+                </NavItem>
+            </NavList>
+        </section>
+
         <h3 class="mt-8">Item actions</h3>
         <p><code>Options</code> renders beside the item's primary link or disclosure control. The action stays a separate focus stop and is not placed inside the link or disclosure button.</p>
         <section class="p-7 rounded-5 shadow-3">

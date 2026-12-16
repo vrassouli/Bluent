@@ -959,3 +959,12 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Add the focused /components/card-headers route with all slot combinations, an interactive child action, inherited Card variants, a Persian RTL composition and semantic ownership guidance. Add dedicated renderer/reflection tests, canonical API reference, design/API contract, API/asset inventory, task Skill and evidence record.
 - Design provenance: owned Penpot Bluent v3 Design System, page 105 (98b14eb3-7de9-80c9-8009-1a153519a1c1), three editable boards for anatomy/API, composition/context actions/theme, and RTL/focus/responsive/accessibility. These are AI-authored engineering proposals, not human designer sign-off or pixel-diff certification; Roboto is a temporary preview font.
 - Migration is additive documentation/demo discoverability and explicit composition guidance, not a public CLR API change. No stable Dev/main/2.x source, NuGet package, tag, deployment or release changes.
+
+
+## M85 — NavItem current-route and disabled-state contract (#518; in progress; unreleased)
+
+- Preserve the existing NavItem direct CLR parameters and types: `Text`, `Icon`, `Href`, `Match`, `ChildContent`, `Options`, `Expanded`, `ExpandedChanged` and `AutoCloseDrawer`; preserve inherited Bluent component/Tooltip surface. No new parameter, method, event, enum, package or JS module is introduced. `disabled` remains a native unmatched boolean attribute.
+- Re-evaluate current-route state when either `Href` or `Match` changes, including clearing the active state when Href is removed. Disabled matching destinations do not render current-route semantics or active-route visuals and do not mark an ancestor active.
+- Align current-route visual styling to the editable v3 design proposal using existing semantic brand background/foreground/stroke tokens; retain focus-visible as a separate outline. Disabled rows suppress hover/pressed feedback. Forced-colors and reduced-motion styles remain supported.
+- Add standalone NavItem API/design/asset records, a focused item state demo, focused renderer regressions and issue evidence. Compact density, list focus boundary, Escape, Drawer and route authority remain owned by NavList/Drawer/NavigationManager.
+- Migration is additive documentation and corrective visual/route-state behavior; no public CLR API migration is required. All work stays on the unreleased v3 task branch. Existing 2.x source, docs, assets, packages, tags and deployments remain untouched.

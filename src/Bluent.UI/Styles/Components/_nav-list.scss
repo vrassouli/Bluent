@@ -52,7 +52,15 @@
       &[hidden] { display: none !important; }
     }
 
-    &.active > .item { background-color: var(--colorBrandBackgroundSelected); color: var(--colorNeutralForegroundOnBrand); }
+    // The current destination uses a subtle brand surface and a persistent
+    // inset stroke. Focus remains a separate outline on the native control.
+    &.active > .item {
+      background-color: var(--colorBrandBackground2);
+      color: var(--colorBrandForeground2);
+      box-shadow: inset 0 0 0 1px var(--colorBrandStroke1);
+      > .primary > .content:hover, > .content:hover { background-color: var(--colorBrandBackground2Hover); }
+      > .primary > .content:active, > .content:active { background-color: var(--colorBrandBackground2Pressed); }
+    }
     &.active::before, &.has-active-descendant::before {
       position: absolute; top: 8px; bottom: 8px; inset-inline-start: 0; width: 3px; border-radius: var(--borderRadiusSmall); content: "";
     }
@@ -64,7 +72,14 @@
     &.has-active-descendant:not(.active) > .item > .primary > .content,
     &.has-active-descendant:not(.active) > .item > .content { color: var(--colorNeutralForeground2BrandSelected); font-weight: var(--fontWeightSemibold); }
     &.expanded > .item .expander { transform: rotate(90deg); }
-    &.disabled > .item { color: var(--colorNeutralForegroundDisabled); }
+    &.disabled > .item {
+      .content {
+        color: var(--colorNeutralForegroundDisabled);
+        cursor: default;
+      }
+      .content:hover, .content:active { background-color: transparent; }
+      .leading-icon .active-icon { color: var(--colorNeutralForegroundDisabled); }
+    }
   }
 
   &.compact {
@@ -92,7 +107,13 @@
 @media (forced-colors: active) {
   .bui-nav-list .bui-nav-item {
     .content:focus-visible, .disclosure-toggle:focus-visible { outline-color: Highlight; box-shadow: none; }
-    &.active > .item { border: 1px solid Highlight; }
+    &.active > .item {
+      background-color: Canvas;
+      color: CanvasText;
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+      box-shadow: none;
+    }
     &.active::before, &.has-active-descendant::before { background-color: Highlight; }
     .active-icon { color: currentColor; }
   }
@@ -109,7 +130,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bui-nav-list, .bui-nav-list .bui-nav-item .content, .bui-nav-list .bui-nav-item .text, .bui-nav-list .bui-nav-item .expander { transition-duration: 0.01ms; }
+  .bui-nav-list,
+  .bui-nav-list .bui-nav-item .content,
+  .bui-nav-list .bui-nav-item .disclosure-toggle,
+  .bui-nav-list .bui-nav-item .text,
+  .bui-nav-list .bui-nav-item .expander { transition-duration: 0.01ms; }
 }
 
 .nav-list-demo-action {
