@@ -1,6 +1,6 @@
 # WizardStep #521 — delegated AI review record
 
-> **Review date:** 2026-12-16 · **review type:** delegated AI engineering/design/accessibility review · **branch:** `v3/issue-521-wizard-step` · **target:** `bluent-v3` · **status:** local acceptance pass; hosted exact-head CI and PR acceptance pending.
+> **Review date:** 2026-12-16 · **review type:** delegated AI engineering/design/accessibility review · **branch:** `v3/issue-521-wizard-step` · **target:** `bluent-v3` · **status:** local acceptance pass after syncing the latest `bluent-v3` base; final exact-head hosted CI pending.
 
 ## Reviewed scope and sources
 
@@ -34,16 +34,18 @@ No public API expansion was approved or needed. The source exposes exactly five 
 - [x] Tooltip/common base lifecycle and unmatched `id`/`class`/`style`/data attributes reviewed.
 - [x] Light/dark/brand and appearance/size ownership checked against the existing parent `_wizard.scss`; the child intentionally adds no independent style surface.
 - [x] v2.x source/package/docs isolation preserved; no JS, npm, runtime dependency or public CLR API change.
-- [x] Canonical docs, design/API contract, API/asset inventory, task Skill, migration M89 and evidence README present.
+- [x] Canonical docs, design/API contract, API/asset inventory, task Skill, migration M90 and evidence README present.
 - [x] Actual Penpot board visually exported and corrected; implementation behavior compared with its structural/state/ownership intent.
 - [x] Browser runtime: Chrome 159 InteractiveServer **18/18** (SignalR WebSocket connected, including parent reduced-motion and forced-colors CSS checks); InteractiveWebAssembly **16/16** (last successful core matrix); total **34/34**. A later expanded WASM rerun was interrupted by the local Chrome target closing before its first transition; the previous 16/16 WASM report remains the valid evidence. Do not claim the two extra CSS assertions for WASM.
 - [x] Focused Wizard renderer tests **20/20**.
-- [x] Release solution build **0 warnings / 0 errors**; full test suite **841/841**.
-- [x] v3 docs contract 0 findings; Skill contract 0 errors; Markdown links checked in 518 files; public inventory audit 0 findings; `git diff --check` clean at time of run.
-- [ ] Hosted exact-head GitHub Actions after PR creation.
+- [x] Release solution build **0 warnings / 0 errors**; full test suite **842/842**.
+- [x] v3 docs contract 0 findings; Skill contract 0 errors; Markdown links checked in 524 files; public inventory audit 0 findings; `git diff --check` clean at time of run.
+- [x] Six hosted GitHub Actions workflows completed successfully on the pre-sync PR head `1c75443334487d58d9e3fefe9b23a30e43ac419e`: Baseline Quality Gate (run 49800488723), Real Compatibility Browsers (49800496069; all 40 jobs completed, 0 failed), Documentation Contract (49800502908), Skill Routing Contract (49800510397), Public Component Census (49800521138), and Local Package Boundary (49800526754). These runs are baseline evidence but are not exact-head evidence for the synced branch.
+- [x] Synced the then-current `bluent-v3` head `41a42985da7702c1d1c7e4209d866bef907d4f75` into the task branch with merge commit `ab366adb134dcfba72b58eb138c0dbd254aae649`; retained both #520 TreeItem and #521 WizardStep migration entries as M89 and M90. Post-sync Release build passed with 0 warnings/errors, Solution tests passed 842/842, focused Wizard tests 20/20, docs/Skill/public-inventory contracts passed, Markdown links passed across 524 files, Sass build passed, and `git diff --cached --check` was clean.
+- [ ] Final exact-head hosted CI on the post-sync PR commit.
 - [ ] Native Windows Contrast Themes and spoken screen-reader acceptance. These cannot be claimed from Chrome emulation / browser AX assertions alone.
 - [ ] Human designer sign-off or pixel-diff certification. Delegated AI review is not a human sign-off; Penpot board remains DRAFT.
 
 ## Remaining limitations / acceptance boundary
 
-Local implementation, source review, design artifact inspection, renderer/build suite and Chrome runtime checks are complete. The board is an engineering proposal aligned to the source-owned child semantics; it is deliberately not marked as human-approved or pixel-perfect. Native Windows forced-colors behavior and spoken AT were not run in this environment. A repeat expanded WASM run closed its Chrome target before interaction; retain the earlier successful 16/16 WASM evidence and the 18/18 Server evidence separately. Hosted CI will run only after the reviewable `bluent-v3` PR is pushed. The issue must remain in Review (not Done) until the PR is accepted and integrated into `bluent-v3`; no stable `Dev`/main merge or NuGet release is authorized by #521.
+Local implementation, source review, design artifact inspection, renderer/build suite and Chrome runtime checks are complete. The board is an engineering proposal aligned to the source-owned child semantics; it is deliberately not marked as human-approved or pixel-perfect. The six hosted workflows passed on the pre-sync task head; a fresh exact-head hosted run is required for the post-sync merge commit. Native Windows forced-colors behavior and spoken AT were not run in this environment. A repeat expanded WASM run closed its Chrome target before interaction; retain the earlier successful 16/16 WASM evidence and the 18/18 Server evidence separately. Hosted CI will run only after the reviewable `bluent-v3` PR is pushed. The issue must remain in Review (not Done) until the PR is accepted and integrated into `bluent-v3`; no stable `Dev`/main merge or NuGet release is authorized by #521.
