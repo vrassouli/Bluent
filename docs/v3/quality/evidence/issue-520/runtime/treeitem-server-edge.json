@@ -1,0 +1,152 @@
+{
+  "issue": 520,
+  "renderer": "Server",
+  "browser": "Edge",
+  "url": "http://127.0.0.1:49387/compatibility/tree-items-server",
+  "checks": [
+    {
+      "name": "five uniquely named Tree roots render",
+      "pass": true,
+      "detail": [
+        "TreeItem branch and leaf examples",
+        "Independent TreeItem checkboxes",
+        "Cascading TreeItem checkboxes",
+        "TreeItem native link examples",
+        "درخت نمونه برای زبان فارسی"
+      ]
+    },
+    {
+      "name": "each Tree has one roving Tab stop",
+      "pass": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "TreeItems expose hierarchy metadata",
+      "pass": true,
+      "detail": [
+        8,
+        3,
+        4,
+        2,
+        5
+      ]
+    },
+    {
+      "name": "nested TreeItem groups are present",
+      "pass": true
+    },
+    {
+      "name": "branch and leaf expansion semantics differ",
+      "pass": true
+    },
+    {
+      "name": "checkbox state exists only in checkbox trees",
+      "pass": true
+    },
+    {
+      "name": "no synthetic aria-selected is introduced",
+      "pass": true
+    },
+    {
+      "name": "ItemTemplate is rendered as presentational content",
+      "pass": true
+    },
+    {
+      "name": "native Href/Target are preserved",
+      "pass": true
+    },
+    {
+      "name": "RTL root is marked directionally",
+      "pass": true
+    },
+    {
+      "name": "Release notes click target is in the viewport",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "x": 418.5,
+        "y": 220.578125,
+        "rect": {
+          "left": 160.234375,
+          "top": 206.578125,
+          "width": 516.53125,
+          "height": 28
+        },
+        "hit": "<div class=\"item-content\">Release notes</div>",
+        "hitTest": true,
+        "status": "Activate Release notes to see the item callback."
+      }
+    },
+    {
+      "name": "TreeItem OnClick callback updates the live status",
+      "pass": true
+    },
+    {
+      "name": "Tree-owned Space toggles TreeItem checkbox state",
+      "pass": true,
+      "detail": {
+        "before": "mixed",
+        "after": "true"
+      }
+    },
+    {
+      "name": "320px layout has no document-level horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320,
+        "trees": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "forced-colors and reduced-motion media queries activate",
+      "pass": true,
+      "detail": {
+        "forced": true,
+        "reduced": true
+      }
+    },
+    {
+      "name": "Chromium accessibility tree exposes tree/treeitem roles",
+      "pass": true
+    },
+    {
+      "name": "InteractiveServer completed SignalR websocket handshake",
+      "pass": true,
+      "detail": [
+        {
+          "type": "websocket",
+          "status": 101
+        }
+      ]
+    },
+    {
+      "name": "no JavaScript exceptions, console errors or application HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "errors": [],
+  "signals": [
+    {
+      "type": "websocket",
+      "status": 101
+    }
+  ],
+  "screenshot": "D:\\projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-520\\runtime\\treeitem-server-edge.png",
+  "note": "Browser-emulated forced-colors is not native Windows Contrast Themes. Accessibility-tree roles are not spoken screen-reader acceptance."
+}

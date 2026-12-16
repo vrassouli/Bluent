@@ -1,4 +1,4 @@
-﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -988,3 +988,9 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Extend the existing /components/drawing-canvases consumer showcase with a named external Fit toolbar action and polite result status, enable the existing delete capability for keyboard editing, and reflow the inspector/canvas host at narrow widths. The fit operation itself remains the additive #503 FitToViewportAsync(double padding = 32) method and existing ResizeObserver implementation.
 - Add a focused consumer-contract regression for the public Fit method signature/default; retain the existing #488 renderer/lifecycle/keyboard tests and #503 fit geometry/disposal tests as the underlying implementation evidence.
 - Migration is documentation, demo, discovery and test coverage only. Existing 2.x source/docs/assets/packages, Dev, main, stable releases and deployments remain unchanged.
+## M87 — TreeItem independent child-component documentation and showcase (#520; in progress; unreleased)
+
+- Preserve the existing TreeItem direct parameters, types, defaults, cascades, read-only Items view, inherited base members and lifecycle. No CLR/API, JS, token, package or dependency change is introduced.
+- Add a standalone TreeItem reference, design/API contract, source/API/asset inventory and dedicated /components/tree-items showcase. TreeItem remains a child row inside Tree; the Tree root continues to own semantics, focus, keyboard navigation, hierarchy metadata and shared DnD context.
+- Add focused regression coverage for the row's safe consumer attributes and Tree-owned structural ARIA attributes; retain the existing Tree #477 tests and browser matrix as parent-family evidence, not proof of the new route.
+- Migration is additive documentation, design, discoverability, demo and tests. Existing 2.x source, docs, assets, NuGet packages, stable branches and deployments remain unchanged.

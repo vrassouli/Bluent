@@ -179,6 +179,47 @@ public sealed class TreeRenderSemanticsTests
     }
 
     [Test]
+    public async Task TreeItemForwardsAccessibleNameAndSafeAttributesButProtectsTreeOwnedSemantics()
+    {
+        var markup = await RenderTreeAsync((RenderFragment)(builder =>
+        {
+            builder.OpenComponent<TreeItem>(0);
+            builder.AddAttribute(1, nameof(TreeItem.Title), "Release branch");
+            builder.AddAttribute(2, nameof(TreeItem.AdditionalAttributes), new Dictionary<string, object>
+            {
+                ["aria-label"] = "Release branch item",
+                ["data-testid"] = "treeitem-release",
+                ["role"] = "button",
+                ["tabindex"] = "7",
+                ["aria-expanded"] = "false",
+                ["aria-level"] = "99",
+                ["aria-posinset"] = "99",
+                ["aria-setsize"] = "99",
+                ["aria-checked"] = "true"
+            });
+            builder.CloseComponent();
+        }));
+
+        var node = Regex.Match(markup, @"<li[^>]*role=""treeitem""[^>]*>");
+        Assert.Multiple(() =>
+        {
+            Assert.That(node.Success, Is.True);
+            Assert.That(node.Value, Does.Contain(@"aria-label=""Release branch item"""));
+            Assert.That(node.Value, Does.Contain(@"data-testid=""treeitem-release"""));
+            Assert.That(node.Value, Does.Contain(@"tabindex=""0"""));
+            Assert.That(node.Value, Does.Contain(@"aria-level=""1"""));
+            Assert.That(node.Value, Does.Contain(@"aria-posinset=""1"""));
+            Assert.That(node.Value, Does.Contain(@"aria-setsize=""1"""));
+            Assert.That(node.Value, Does.Not.Contain(@"role=""button"""));
+            Assert.That(node.Value, Does.Not.Contain(@"tabindex=""7"""));
+            Assert.That(node.Value, Does.Not.Contain(@"aria-expanded"));
+            Assert.That(node.Value, Does.Not.Contain(@"aria-level=""99"""));
+            Assert.That(node.Value, Does.Not.Contain(@"aria-posinset=""99"""));
+            Assert.That(node.Value, Does.Not.Contain(@"aria-setsize=""99"""));
+            Assert.That(node.Value, Does.Not.Contain(@"aria-checked"));
+        });
+    }
+    [Test]
     public void TreeAndTreeItemKeepTheExistingPublicParameterSurface()
     {
         Assert.Multiple(() =>
