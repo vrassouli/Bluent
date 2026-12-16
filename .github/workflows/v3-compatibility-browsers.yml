@@ -400,7 +400,7 @@ jobs:
       - name: Exercise NumericField in the real browser matrix
         shell: pwsh
         env:
-          BLUENT_NUMERIC_EVIDENCE_PATH: ${{ runner.temp }}\numericfield-evidence${{ matrix.browser }}-${{ matrix.render_mode }}.json
+          BLUENT_NUMERIC_EVIDENCE_PATH: ${{ runner.temp }}\numericfield-evidence\${{ matrix.browser }}-${{ matrix.render_mode }}.json
         run: |
           $evidenceDir = Join-Path $env:RUNNER_TEMP "numericfield-evidence"
           New-Item -ItemType Directory -Force -Path $evidenceDir | Out-Null

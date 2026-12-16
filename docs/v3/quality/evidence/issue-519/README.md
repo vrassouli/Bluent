@@ -9,7 +9,7 @@
 - Fix hover/pressed indicator feedback so it is driven by the full option wrapper, including the readable caption; set the disabled indicator cursor to default.
 - Fix narrow-layout wrapping by allowing the option wrapper to shrink within its parent and allowing the readable label to wrap long text. Preserve the 24px native input target and 16px indicator.
 - Expand the `/components/radios` showcase with inherited Class/Style, safe attributes, Tooltip, a long caption and a selected disabled option.
-- Add child-specific HtmlRenderer/API tests, source contract checker, canonical reference, design/API and asset inventory, task Skill and migration ledger M87.
+- Add child-specific HtmlRenderer/API tests, source contract checker, canonical reference, design/API and asset inventory, task Skill and migration ledger M88.
 
 ## Design provenance and review
 
@@ -32,7 +32,7 @@ The boards are recorded as **AI REVIEWED · SOURCE-ALIGNED**, based on source/AP
 | `check_v3_radiogroup_contract.py` | PASS |
 | `check_v3_docs_contract.py` | PASS; 0 findings |
 | `check_v3_skill_contract.py` | PASS; 0 errors, 7 Skills reviewed |
-| `check_markdown_links.py` | PASS; 509 Markdown files |
+| `check_markdown_links.py` | PASS; 514 Markdown files |
 
 The child tests assert the direct/inherited API boundary, absence of Radio Size/Appearance, safe native attribute ownership, wrapper Class/Style, input/label association and invariant-culture serialization of a decimal option value.
 
@@ -46,7 +46,7 @@ Final-source checks after the responsive CSS correction:
 - `dotnet build src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore -warnaserror` — 0 warnings / 0 errors.
 - `dotnet build src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Debug --no-restore -warnaserror` — 0 warnings / 0 errors.
 - `dotnet publish src/Bluent.UI.Demo.SSR/Bluent.UI.Demo.SSR.csproj --configuration Release --no-restore` — succeeded for production InteractiveServer probe.
-- Final full solution verification after the responsive CSS correction: Release build 0 warnings / 0 errors; full test suite 826/826 passed.
+- Final full solution verification after the responsive CSS correction: Release build 0 warnings / 0 errors; full test suite 837/837 passed after synchronizing the current `bluent-v3` base.
 
 ## Real-browser runtime evidence
 

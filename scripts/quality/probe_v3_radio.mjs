@@ -302,12 +302,16 @@ try {
             { hovered, pressed });
         await send("CSS.forcePseudoState", { nodeId: wrapperNode.nodeId, forcedPseudoClasses: [] });
         const labelSelector = `#radio-option-surface label.option-label[for="${pointerState.id}"]`;
-        await evaluate(`(() => { const label=document.querySelector(${JSON.stringify(labelSelector)}); if(!label) throw new Error('Radio option label not found'); label.click(); return true; })()`);
-        await poll(() => evaluate("document.querySelector('#radio-option-surface input[value=Email]')?.checked === true"));
+        // Use the same hit-tested CDP pointer path as a real user click. Calling
+        // label.click() toggles the native checked flag but does not consistently
+        // dispatch the trusted Blazor Server change event in every browser.
+        await click(labelSelector);
+        await poll(() => evaluate("document.querySelector('#radio-option-surface input[value=Email]')?.checked === true && " +
+            "document.querySelector('#radio-option-surface-help')?.textContent.includes('Email')"));
         const afterOptionClick = await evaluate("(() => ({checked:document.querySelector('#radio-option-surface input[value=Email]')?.checked, " +
             "status:document.querySelector('#radio-option-surface-help')?.textContent.trim()}))()");
-        check("native associated label activation updates the Radio value in Chrome", afterOptionClick.checked === true &&
-            afterOptionClick.status.includes("Email"), afterOptionClick);
+        check(`native associated label pointer activation updates the Radio value in ${browserLabel}`,
+            afterOptionClick.checked === true && afterOptionClick.status.includes("Email"), afterOptionClick);
 
         const inAppId = await evaluate("document.querySelector('#radio-option-surface input[value=InApp]')?.id");
         await evaluate(`document.getElementById(${JSON.stringify(inAppId)})?.focus()`);
