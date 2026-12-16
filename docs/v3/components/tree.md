@@ -1,14 +1,16 @@
-# Tree — Bluent v3 component reference
+# Tree â€” Bluent v3 component reference
 
-> **Unreleased · Issue #477 · task branch v3/issue-477-tree.** This v3 reference is for the isolated bluent-v3 program, not a released package. Released consumers must continue using the [2.x Tree reference](../../components/tree.md).
+> **Unreleased Â· Issue #477 Â· task branch v3/issue-477-tree.** This v3 reference is for the isolated bluent-v3 program, not a released package. Released consumers must continue using the [2.x Tree reference](../../components/tree.md).
 
 ## Identity and design
+
+The independently documented [TreeItem component reference](tree-item.md) covers the row API and states while preserving this page as the source of truth for the parent Tree keyboard, focus and hierarchy contract.
 
 - Package / namespace: Bluent.UI / Bluent.UI.Components.
 - Source: src/Bluent.UI/Components/TreeComponent/.
 - Issue: https://github.com/vrassouli/Bluent/issues/477
 - Owned Penpot file: Bluent v3 Design System, Page 86. Boards: anatomy/API f7ee29a8-1f36-8010-8008-15f1b0944167; states/theme/responsive f7ee29a8-1f36-8010-8008-15f1b659f783; keyboard/accessibility/RTL/lifecycle f7ee29a8-1f36-8010-8008-15f1bc701137.
-- Review marker: AI REVIEWED · DELEGATED. This records the agent's design/engineering review, not a human designer signature, pixel-diff certification or native OS/AT acceptance.
+- Review marker: AI REVIEWED Â· DELEGATED. This records the agent's design/engineering review, not a human designer signature, pixel-diff certification or native OS/AT acceptance.
 
 ## Purpose and semantics
 
@@ -139,4 +141,4 @@ Light/Dark, hover, focus-visible, checked/drag-over, browser-emulated forced-col
 - [Quality evidence and review](../quality/evidence/issue-477/README.md)
 - [Migration M64](../design/MIGRATION-IMPACT-LEDGER.md)
 
-The local Chrome/Edge × WebAssembly/production InteractiveServer matrix passes 98/98 assertions on 2026-12-12. The Server cells also verify active-node removal/focus restoration and SignalR WebSocket 101. Seven focused HtmlRenderer/API tests pass. Native Windows Contrast Themes, spoken screen-reader output, independent human design signature, pixel-diff certification and blanket WCAG certification are not claimed. The 2.x Tree reference remains authoritative.
+The local Chrome/Edge Ã— WebAssembly/production InteractiveServer matrix passes 98/98 assertions on 2026-12-12. The Server cells also verify active-node removal/focus restoration and SignalR WebSocket 101. Seven focused HtmlRenderer/API tests pass. Native Windows Contrast Themes, spoken screen-reader output, independent human design signature, pixel-diff certification and blanket WCAG certification are not claimed. The 2.x Tree reference remains authoritative.
