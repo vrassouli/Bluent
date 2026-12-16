@@ -3,9 +3,9 @@
   "component": "CardFooter",
   "browser": "Edge",
   "renderMode": "WebAssembly",
-  "url": "http://127.0.0.1:62535/components/card-footers",
+  "url": "http://127.0.0.1:62955/components/card-footers",
   "classification": "Live browser CDP verification. Forced-colors/reduced-motion and native OS contrast/spoken AT are not assessed by this probe.",
-  "generatedAt": "2026-12-16T09:52:02.780Z",
+  "generatedAt": "2026-12-16T12:32:15.963Z",
   "passed": 19,
   "failed": 0,
   "runtime": [],
@@ -157,7 +157,7 @@
           "tag": "BUTTON",
           "action": "cancel",
           "disabled": false,
-          "outer": "<button type=\"button\" data-card-footer-action=\"cancel\" id=\"fbdddeef\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Cancel</div></div></button>"
+          "outer": "<button type=\"button\" data-card-footer-action=\"cancel\" id=\"f2e121852\" class=\"bui-button \"><div class=\"text \" dir=\"auto\"><div>Cancel</div></div></button>"
         },
         "status": "Cancel: 2 · Saved: 2 · Published: 1",
         "active": "cancel",

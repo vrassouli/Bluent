@@ -2,7 +2,9 @@
 
 ## Scope reviewed
 
-CardFooter's existing source/API and parent-owned stylesheet were inspected. This issue keeps one direct ChildContent: RenderFragment? parameter, one plain .card-footer wrapper and the current flex/wrap/12px-gap contract. No component API, production style, JavaScript, localization, dependency or release asset was changed.
+CardFooter source/API and parent-owned stylesheet were inspected. It retains one direct ChildContent: RenderFragment? parameter, one plain .card-footer wrapper and the current flex/wrap/12px-gap contract. No component API, production style, JavaScript, localization, dependency or release asset was changed.
+
+The task branch was rebased onto current bluent-v3 after TreeItem #520 integrated. The migration ledger preserves Radio M88 and TreeItem M89, and records CardFooter as M90. Refreshed runtime evidence was run on application source revision 4c1f0ea179dfd39c6a78ca80a067bc26edfa73d1.
 
 ## Acceptance checklist
 
@@ -12,20 +14,23 @@ CardFooter's existing source/API and parent-owned stylesheet were inspected. Thi
 - [x] Parent size/appearance remain owned by Card.
 - [x] Four editable owned Penpot engineering boards created, exported and inspected.
 - [x] Dedicated InteractiveAuto showcase and production InteractiveServer probe compile.
-- [x] Chrome / Edge x WebAssembly / production InteractiveServer browser matrix passed 76/76 assertions.
-- [x] Actual desktop, Persian RTL and 320px viewport screenshots retained for each browser/render-mode pair. Browser CDP mouse clicks and browser-emulated touch taps invoke footer actions.
+- [x] Chrome / Edge x WebAssembly / production InteractiveServer CardFooter matrix passed 76/76; zero runtime errors.
+- [x] Desktop, Persian RTL and 320px screenshots retained for all four browser/render-mode pairs (12 PNGs).
 - [x] Full solution Release build passed with zero warnings and zero errors.
-- [x] Full solution test suite passed 844/844, zero skipped.
-- [x] v3 docs contract, Skill contract, Markdown links and git diff whitespace checks passed.
-- [ ] Exact-head hosted PR CI — to be verified before Review / merge.
+- [x] Full solution tests passed 845/845, zero skipped.
+- [x] Docs contract, Skill contract, Markdown links (524 files) and whitespace checks passed.
+- [x] Shared generic Edge / production InteractiveServer compatibility probe passed locally after rebase: 101/101, zero errors.
+- [x] Actual Chromium Edge per-site zoom passed at 200% and 400% (10/10 each), with zero overflow; JSON and nine PNG captures retained.
+- [ ] Fresh exact-head hosted PR CI — pending after pushing the rebased evidence commit.
 
 ## Findings and decisions
 
-- Initial focused test assertion expected a raw Persian string in HTML. HtmlRenderer correctly emitted numeric HTML entities. The assertion was corrected to HTML-decode the rendered output; no product code change was needed.
+- An initial focused test expected raw Persian text in HTML; HtmlRenderer correctly emitted numeric HTML entities. The assertion was corrected to HTML-decode output; no product code change was required.
 - Footer itself must not be focusable or receive a role. Child controls retain native focus and keyboard behavior.
-- The narrow responsive specimen was refined to demonstrate real wrapping in a constrained footer width; browser probes separately verify 320px viewport width and scrollWidth/clientWidth behavior.
-- The responsive Penpot board initially had several action label positions out of alignment. The board nodes were corrected and the exported board was re-inspected.
+- Narrow responsive specimen was refined to demonstrate wrapping; browser probes separately verify 320px viewport width and scrollWidth/clientWidth behavior.
+- Responsive Penpot board label positions were corrected and its export re-inspected.
+- Previous hosted CI on predecessor head 2fdd104eb480c6400a647c42312da79d4b1d2c06 failed the generic Edge / Server compatibility fixture. Root cause remains unestablished; the test was not weakened. The same generic Edge / production InteractiveServer probe now passes locally on rebased source (101/101), but only a fresh exact-head hosted run closes that gate.
 
 ## Evidence limitations
 
-The Penpot page is an editable engineering proposal, not a human designer sign-off. Chromium CDP/browser emulation is not native Windows Contrast Themes or physical touch-device testing (the touch probe is emulated); a DOM/AX check is not spoken assistive-technology testing. No human designer approval, pixel-diff certification or native AT result is claimed.
+Penpot boards are editable engineering proposals, not human designer sign-off. Browser CDP/emulation is not physical touch hardware or native Windows Contrast Themes. DOM/AX checks are not spoken assistive-technology testing. Native Chromium per-site zoom at 200%/400% was exercised, but is distinct from OS contrast and screen-reader acceptance. No human design approval, pixel-diff certification or native AT result is claimed.
