@@ -16,6 +16,8 @@
 - SCSS compilation passed. Dart Sass reports existing upstream `@import`, Bootstrap and global-function deprecations; no compilation errors.
 - v3 docs contract, Skill contract, Markdown link validation and `git diff --check` passed.
 
+- Compiled CLR contract: 140 component types, 863 declared properties and 204 methods; #524 adds exactly the two reviewed ListItem presentation properties. The compiled-contract Python regression suite passes 32/32.
+
 ## Real browser matrix
 
 | Browser | Hosting | Assertions | Result |
