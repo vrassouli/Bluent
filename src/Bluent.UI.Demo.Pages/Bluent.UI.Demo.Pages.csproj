@@ -44,6 +44,7 @@
       <AdditionalFiles Include="Pages\Components\ButtonGroups.razor" />
       <AdditionalFiles Include="Pages\Components\Calendars.razor" />
       <AdditionalFiles Include="Pages\Components\Cards.razor" />
+      <AdditionalFiles Include="Pages\Components\CardPreviews.razor" />
       <AdditionalFiles Include="Pages\Components\Charts.razor" />
       <AdditionalFiles Include="Pages\Components\Checkboxes.razor" />
       <AdditionalFiles Include="Pages\Components\Switches.razor" />

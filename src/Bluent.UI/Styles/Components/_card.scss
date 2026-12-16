@@ -116,6 +116,17 @@
     position: relative;
     min-inline-size: 0;
     margin-inline: calc(var(--bui-card-size) * -1);
+    overflow: hidden;
+
+    // Keep common media inside the preview bounds without imposing a crop or aspect ratio.
+    > img,
+    > picture > img,
+    > video,
+    > canvas,
+    > svg {
+      display: block;
+      max-inline-size: 100%;
+    }
 
     > .logo {
       position: absolute;
@@ -127,9 +138,10 @@
 
     &:first-child {
       margin-block-start: calc(var(--bui-card-size) * -1);
+      border-start-start-radius: var(--bui-card-border-radius);
+      border-start-end-radius: var(--bui-card-border-radius);
     }
   }
-
   > .card-footer {
     display: flex;
     min-inline-size: 0;
@@ -183,6 +195,10 @@
       block-size: 64px;
       margin-block: calc(var(--bui-card-size) * -1);
       margin-inline: calc(var(--bui-card-size) * -1) 0;
+      border-start-start-radius: var(--bui-card-border-radius);
+      border-start-end-radius: 0;
+      border-end-start-radius: var(--bui-card-border-radius);
+      border-end-end-radius: 0;
     }
   }
 
