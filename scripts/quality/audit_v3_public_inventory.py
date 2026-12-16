@@ -63,7 +63,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Charts', 'Dataset'): (509, 'src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor', 'markup'),
     ('Bluent.UI.Diagrams', 'DrawingCanvas'): (510, 'src/Bluent.UI.Demo.Pages/Pages/Components/DrawingCanvases.razor', 'markup'),
     ('Bluent.UI', 'BreadcrumbItem'): (511, 'src/Bluent.UI.Demo.Pages/Pages/Components/Breadcrumbs.razor', 'markup'),
-    ('Bluent.UI', 'CardHeader'): (512, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
+    ('Bluent.UI', 'CardHeader'): (512, 'src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaderShowcase.razor', 'markup'),
     ('Bluent.UI', 'CardContent'): (513, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
     ('Bluent.UI', 'CardFooter'): (514, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
     ('Bluent.UI', 'CardPreview'): (515, 'src/Bluent.UI.Demo.Pages/Pages/Components/Cards.razor', 'markup'),
@@ -108,6 +108,12 @@ NON_CONSUMER_COMPONENTS = {
     "HierarchyTreeItem": "Recursive renderer instantiated by HierarchyTreeBrowser; consumers use browser",
 }
 V3_ROUTE_OVERRIDES = {
+    ("Bluent.UI", "CardHeader"): {
+        "documentationRoute": "docs/v3/components/card-header.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
+        "skillRoute": ".agents/skills/bluent-v3-cardheader/SKILL.md",
+        "designRoute": "docs/v3/design/CARDHEADER-DESIGN-AND-API-CONTRACT.md",
+    },
     ("Bluent.UI.Utilities", "HierarchyTreeBrowser"): {
         "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
         "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor",

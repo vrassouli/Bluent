@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -963,3 +963,11 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 
 - Compiled CLR compatibility review: one additive public method (FitToViewportAsync(Double): Task<Boolean>) changes DrawingCanvas; zero component types, properties, prior methods, constructors, events or shared bases are removed/changed. IAsyncDisposable is separately reviewed/tested but not represented by the current compiled JSON schema. See DIAGRAM-API-MIGRATION-REVIEW-503.md.
 - Post-rebase with #508 already on bluent-v3: the combined Release inventory is 140 types / 860 properties / 204 methods. Relative to the updated target branch, #503 adds exactly one DrawingCanvas method and no properties/types/constructors/events. Full Release build 0 warnings/errors; solution tests 811/811; Fit 6/6; DataGrid 19/19; compiled contract regressions 30/30; Issue 418 additive API ledger regressions 8/8; Edge/WebAssembly responsive browser probe 12/12 after rebase.
+## M84 — CardHeader composition contract and task verification (#512; v3 implementation in progress; unreleased)
+
+- Preserve CardHeader's existing five direct parameters exactly: Image, Header, Description, Action and ContextualAction. No new consumer parameter, event, method, dependency, JavaScript module, localization resource or global token is added. Existing 2.x documentation, source and packages remain untouched.
+- Record the composition boundary: Image / Header / Description / Action are optional RenderFragment slots in that DOM order; ContextualAction only adds the existing contextual-action CSS class. Common Id/Class/Style/AdditionalAttributes and Tooltip behavior remain inherited. Id is computed from the unmatched root id attribute, not a declared CardHeader parameter.
+- Keep parent Card ownership for surface, Size, Appearance, interaction root, keyboard and focus semantics. If Action contains an independent interactive control, use a static/composite Card group; never nest child actions inside an interactive whole-card action, selectable Card or link. CardHeader itself remains presentational.
+- Add the focused /components/card-headers route with all slot combinations, an interactive child action, inherited Card variants, a Persian RTL composition and semantic ownership guidance. Add dedicated renderer/reflection tests, canonical API reference, design/API contract, API/asset inventory, task Skill and evidence record.
+- Design provenance: owned Penpot Bluent v3 Design System, page 105 (98b14eb3-7de9-80c9-8009-1a153519a1c1), three editable boards for anatomy/API, composition/context actions/theme, and RTL/focus/responsive/accessibility. These are AI-authored engineering proposals, not human designer sign-off or pixel-diff certification; Roboto is a temporary preview font.
+- Migration is additive documentation/demo discoverability and explicit composition guidance, not a public CLR API change. No stable Dev/main/2.x source, NuGet package, tag, deployment or release changes.
