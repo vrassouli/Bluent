@@ -34,12 +34,29 @@
         position: relative;
         display: inline-flex;
         align-items: center;
-        flex: 0 0 auto;
+        flex: 0 1 auto;
+        box-sizing: border-box;
         min-block-size: 24px;
-        min-inline-size: 24px;
+        min-inline-size: 0;
+        max-inline-size: 100%;
         color: var(--colorNeutralForeground3);
         cursor: pointer;
         vertical-align: middle;
+
+        // The input is visually transparent and only 24px wide. Drive pointer
+        // feedback from the option wrapper so hovering/pressing the text label
+        // produces the same indicator state as interacting with the circle.
+        &:hover > input:not(:disabled) + .indicator {
+            border-color: var(--colorNeutralStrokeAccessibleHover);
+        }
+
+        &:active > input:not(:disabled) + .indicator {
+            border-color: var(--colorNeutralStrokeAccessiblePressed);
+        }
+
+        > input:disabled + .indicator {
+            cursor: default;
+        }
 
         > input {
             position: absolute;
@@ -71,18 +88,6 @@
                     + label.option-label {
                         color: var(--colorNeutralForeground1);
                     }
-                }
-            }
-
-            &:hover:not(:disabled) {
-                + .indicator {
-                    border-color: var(--colorNeutralStrokeAccessibleHover);
-                }
-            }
-
-            &:active:not(:disabled) {
-                + .indicator {
-                    border-color: var(--colorNeutralStrokeAccessiblePressed);
                 }
             }
 
@@ -128,6 +133,9 @@
 
         > label.option-label {
             align-self: center;
+            min-inline-size: 0;
+            max-inline-size: calc(100% - 32px);
+            overflow-wrap: anywhere;
             margin-block-start: calc((16px - var(--lineHeightBase300)) / 2);
             padding: var(--spacingVerticalS) var(--spacingHorizontalXS);
             color: inherit;
