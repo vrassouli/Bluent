@@ -1,4 +1,4 @@
-# Issue #520 — Delegated AI review
+# Issue #520 â€” Delegated AI review
 
 ## Review result
 
@@ -57,4 +57,4 @@ The layout preserves Tree as the parent interaction owner; variants are componen
 
 ## Exact reviewed source revision
 
-The source implementation, docs and test result are committed in the task branch. The exact commit SHA is recorded in the task PR and the following evidence revision is documentation-only.
+The exact source implementation, demo, regression test and initial evidence revision reviewed are recorded at commit 4f4d6353dd02078407fe62122bbad8c0ccfb6121. This review record is a subsequent documentation-only update; it does not change the tested source revision.
