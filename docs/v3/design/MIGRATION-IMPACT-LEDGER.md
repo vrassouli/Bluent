@@ -1,4 +1,4 @@
-﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -988,7 +988,17 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Extend the existing /components/drawing-canvases consumer showcase with a named external Fit toolbar action and polite result status, enable the existing delete capability for keyboard editing, and reflow the inspector/canvas host at narrow widths. The fit operation itself remains the additive #503 FitToViewportAsync(double padding = 32) method and existing ResizeObserver implementation.
 - Add a focused consumer-contract regression for the public Fit method signature/default; retain the existing #488 renderer/lifecycle/keyboard tests and #503 fit geometry/disposal tests as the underlying implementation evidence.
 - Migration is documentation, demo, discovery and test coverage only. Existing 2.x source/docs/assets/packages, Dev, main, stable releases and deployments remain unchanged.
-## M87 — Radio child-option contract and pointer-state behavior (#519; v3 task in progress; unreleased)
+## M87 — CardContent slot documentation, composition demo and verification (#513; additive; unreleased)
+
+- Preserve the exact one-parameter public surface: ChildContent: RenderFragment?. Id, Class, Style, AdditionalAttributes and Tooltip members remain inherited. Do not add size, appearance, interaction, focus or empty-state parameters to the slot.
+- The parent Card owns size (Small/Medium/Large), appearance (Filled/FilledAlternative/Outline/Subtle), orientation, surface/theme/state, root ARIA role, focus and keyboard behavior. A static/composite Card may contain independently operable child controls; an active whole-card button/checkbox/link must not contain nested interactive descendants.
+- Keep CardContent as a plain div.card-content; omitted content remains an empty wrapper. Preserve caller fragment order, HTML/ARIA/data attributes, dir and lang. Existing parent CSS owns shrinkability and safe wrapping.
+- Add the standalone /components/card-contents InteractiveAuto showcase and reuse the same shared content in a production InteractiveServer compatibility probe. Add direct-parameter reflection and HtmlRenderer composition tests.
+- Design provenance: owned Bluent v3 Design System Penpot page 107, four editable engineering boards and two real parent-context Variant Containers. They represent parent Card values and do not create new CardContent variants. Record AI review, temporary Roboto preview font, and absence of human designer sign-off/pixel-diff as explicit boundaries.
+- Migration impact is additive discoverability and composition guidance only. No CLR API, CSS token, JavaScript, localization, package dependency or released 2.x source/asset/doc behavior changes. Existing 2.x consumer docs remain authoritative until a separate v3 release.
+- Verification and evidence: 11/11 focused renderer tests; 834/834 full Release solution tests; full Release solution build 0 warnings/errors; docs contract 0 findings, Skill contract 0 errors, 510 Markdown files link-checked, Sass and diff checks pass. The Chrome/Edge x WebAssembly/production InteractiveServer browser matrix passes 96/96 with 0 runtime/network errors. Reports/screenshots and review decisions are retained in docs/v3/quality/evidence/issue-513/README.md and docs/v3/quality/reviews/issue-513.md. The post-rebase local compatibility rerun passed 404/404 across Chrome/Edge × Server/WebAssembly; exact-head hosted CI and final v3 integration remain separate gates.
+
+## M88 — Radio child-option contract and pointer-state behavior (#519; v3 task in progress; unreleased)
 
 - Preserve the existing Radio<TValue> direct public parameters exactly: required typed Value and optional Label. Preserve inherited Id, Class, Style, AdditionalAttributes, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance and DisplayTooltipArrow. No Radio-specific Size/Appearance, ReadOnly, Required, standalone Name, Role or keyboard API is introduced.
 - Keep Radio as a native input[type=radio] option nested in RadioGroup<TValue>. The completed #436 parent remains the sole owner of fieldset/legend, shared name, InputBase binding, EditContext, validation, orientation and label position; browser-native same-name keyboard/focus behavior is not duplicated.

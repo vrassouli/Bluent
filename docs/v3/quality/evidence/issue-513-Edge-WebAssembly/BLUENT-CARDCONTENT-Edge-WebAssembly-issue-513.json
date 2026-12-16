@@ -1,0 +1,324 @@
+{
+  "issue": 513,
+  "component": "CardContent",
+  "browser": "Edge",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:61708/components/card-contents",
+  "classification": "Real browser CDP checks of the live app. This report does not claim native OS contrast-theme certification, physical touch-device validation or spoken assistive technology acceptance.",
+  "generatedAt": "2026-12-16T05:56:40.026Z",
+  "passed": 24,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Static Card owns the group semantics; CardContent is a plain wrapper",
+      "passed": true,
+      "details": {
+        "cardRole": "group",
+        "cardName": "Service request summary",
+        "bodyTag": "DIV",
+        "bodyClass": "card-content ",
+        "bodyRole": null,
+        "bodyTabIndex": null,
+        "buttonTag": "BUTTON",
+        "buttonText": "Open request",
+        "linkTag": "A",
+        "emptyExists": true,
+        "emptyText": ""
+      }
+    },
+    {
+      "name": "Rich body keeps its independent native Button and Link",
+      "passed": true,
+      "details": {
+        "cardRole": "group",
+        "cardName": "Service request summary",
+        "bodyTag": "DIV",
+        "bodyClass": "card-content ",
+        "bodyRole": null,
+        "bodyTabIndex": null,
+        "buttonTag": "BUTTON",
+        "buttonText": "Open request",
+        "linkTag": "A",
+        "emptyExists": true,
+        "emptyText": ""
+      }
+    },
+    {
+      "name": "Empty ChildContent remains an empty wrapper without placeholder content",
+      "passed": true,
+      "details": {
+        "cardRole": "group",
+        "cardName": "Service request summary",
+        "bodyTag": "DIV",
+        "bodyClass": "card-content ",
+        "bodyRole": null,
+        "bodyTabIndex": null,
+        "buttonTag": "BUTTON",
+        "buttonText": "Open request",
+        "linkTag": "A",
+        "emptyExists": true,
+        "emptyText": ""
+      }
+    },
+    {
+      "name": "Selectable parent owns checkbox semantics; CardContent stays presentational",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "checkbox",
+        "interaction": "checkbox",
+        "checked": "false",
+        "tabIndex": "0",
+        "bodyRole": null,
+        "bodyTabIndex": null
+      }
+    },
+    {
+      "name": "Link parent owns a native anchor and CardContent has no nested navigation semantics",
+      "passed": true,
+      "details": {
+        "tag": "A",
+        "href": "/components/cards",
+        "bodyTag": "DIV",
+        "bodyRole": null,
+        "bodyTabIndex": null
+      }
+    },
+    {
+      "name": "Disabled action state and focus exclusion belong to the Card root",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "button",
+        "disabled": "true",
+        "tabIndex": "-1",
+        "bodyRole": null,
+        "bodyDisabled": null,
+        "bodyTabIndex": null
+      }
+    },
+    {
+      "name": "Disabled link retains link identity without href or slot-owned state",
+      "passed": true,
+      "details": {
+        "tag": "DIV",
+        "role": "link",
+        "href": null,
+        "disabled": "true",
+        "tabIndex": "-1",
+        "bodyRole": null,
+        "bodyDisabled": null,
+        "bodyTabIndex": null
+      }
+    },
+    {
+      "name": "Browser accessibility tree exposes Card parent roles and accessible names",
+      "passed": true,
+      "details": {
+        "group": true,
+        "checkbox": true,
+        "link": true,
+        "disabledAction": true
+      }
+    },
+    {
+      "name": "Persian body preserves RTL direction and language",
+      "passed": true,
+      "details": {
+        "dir": "rtl",
+        "lang": "fa",
+        "computed": "rtl",
+        "text": "متن فارسی بدون تغییر ترتیب DOM و ترتیب صفحه‌کلید، مطابق جهت نوشتار بازجریان پیدا می‌کند."
+      }
+    },
+    {
+      "name": "CardContent inherits existing parent size and appearance variants",
+      "passed": true,
+      "details": [
+        "bui-card small w-100",
+        "bui-card filled-alternative w-100",
+        "bui-card large outline w-100",
+        "bui-card subtle w-100"
+      ]
+    },
+    {
+      "name": "Independent child Button invokes the Blazor callback",
+      "passed": true,
+      "details": {
+        "status": "Body action activated 1 time(s)."
+      }
+    },
+    {
+      "name": "Native child Button activates with Enter",
+      "passed": true,
+      "details": {
+        "status": "Body action activated 2 time(s)."
+      }
+    },
+    {
+      "name": "Native child Button activates with Space",
+      "passed": true,
+      "details": {
+        "status": "Body action activated 3 time(s)."
+      }
+    },
+    {
+      "name": "Pointer activation toggles the selectable parent and reports its state",
+      "passed": true,
+      "details": {
+        "checked": "true",
+        "status": "Selectable Card is selected."
+      }
+    },
+    {
+      "name": "Space keyboard activation toggles the Card checkbox parent",
+      "passed": true,
+      "details": {
+        "checked": "false",
+        "status": "Selectable Card is not selected."
+      }
+    },
+    {
+      "name": "Emulated touch activation toggles the Card checkbox parent",
+      "passed": true,
+      "details": {
+        "checked": "true",
+        "status": "Selectable Card is selected."
+      }
+    },
+    {
+      "name": "Disabled parent action never invokes its callback from a body click",
+      "passed": true,
+      "details": {
+        "before": "Disabled Card action has not been activated.",
+        "after": "Disabled Card action has not been activated."
+      }
+    },
+    {
+      "name": "Disabled link parent has no navigation action",
+      "passed": true,
+      "details": {
+        "currentPath": "/components/card-contents",
+        "disabledLinkPath": "/components/card-contents"
+      }
+    },
+    {
+      "name": "320px viewport wraps a long unbroken token without page overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320,
+        "rootWidth": 281,
+        "textScrollWidth": 281,
+        "textClientWidth": 281
+      }
+    },
+    {
+      "name": "Light/Dark parent Card surfaces follow the real Bluent theme token scopes",
+      "passed": true,
+      "details": [
+        {
+          "theme": "default-light",
+          "mode": "light",
+          "brand": "default",
+          "hostBackground": "#fff",
+          "brandLinkToken": "#18599b",
+          "cardBackground": "rgb(255, 255, 255)",
+          "cardColor": "rgb(36, 36, 36)",
+          "bodyColor": "rgb(36, 36, 36)",
+          "bodyBackground": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "theme": "default-dark",
+          "mode": "dark",
+          "brand": "default",
+          "hostBackground": "#292929",
+          "brandLinkToken": "#6793cf",
+          "cardBackground": "rgb(41, 41, 41)",
+          "cardColor": "rgb(255, 255, 255)",
+          "bodyColor": "rgb(255, 255, 255)",
+          "bodyBackground": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "theme": "excel-dark",
+          "mode": "dark",
+          "brand": "excel",
+          "hostBackground": "#292929",
+          "brandLinkToken": "#5b9f71",
+          "cardBackground": "rgb(41, 41, 41)",
+          "cardColor": "rgb(255, 255, 255)",
+          "bodyColor": "rgb(255, 255, 255)",
+          "bodyBackground": "rgba(0, 0, 0, 0)",
+          "brandLinkColor": "rgb(0, 0, 238)"
+        }
+      ]
+    },
+    {
+      "name": "Excel brand token scope changes the caller-owned link foreground while CardContent inherits the dark parent foreground",
+      "passed": true,
+      "details": [
+        {
+          "theme": "default-light",
+          "mode": "light",
+          "brand": "default",
+          "hostBackground": "#fff",
+          "brandLinkToken": "#18599b",
+          "cardBackground": "rgb(255, 255, 255)",
+          "cardColor": "rgb(36, 36, 36)",
+          "bodyColor": "rgb(36, 36, 36)",
+          "bodyBackground": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "theme": "default-dark",
+          "mode": "dark",
+          "brand": "default",
+          "hostBackground": "#292929",
+          "brandLinkToken": "#6793cf",
+          "cardBackground": "rgb(41, 41, 41)",
+          "cardColor": "rgb(255, 255, 255)",
+          "bodyColor": "rgb(255, 255, 255)",
+          "bodyBackground": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "theme": "excel-dark",
+          "mode": "dark",
+          "brand": "excel",
+          "hostBackground": "#292929",
+          "brandLinkToken": "#5b9f71",
+          "cardBackground": "rgb(41, 41, 41)",
+          "cardColor": "rgb(255, 255, 255)",
+          "bodyColor": "rgb(255, 255, 255)",
+          "bodyBackground": "rgba(0, 0, 0, 0)",
+          "brandLinkColor": "rgb(0, 0, 238)"
+        }
+      ]
+    },
+    {
+      "name": "Forced-colors uses system color roles and reduced motion disables Card transition",
+      "passed": true,
+      "details": {
+        "forced": true,
+        "reduced": true,
+        "cardBackground": "rgb(0, 0, 0)",
+        "cardColor": "rgb(255, 255, 255)",
+        "cardShadow": "none",
+        "cardTransition": "0s",
+        "buttonTransition": "0.1s",
+        "focusColor": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "No unhandled runtime or console errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network responses",
+      "passed": true,
+      "details": []
+    }
+  ]
+}
