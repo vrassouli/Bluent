@@ -69,6 +69,25 @@
             </div>
         </section>
 
+        <h2 class="h4 mt-5">Radio option styling and inherited Tooltip</h2>
+        <p class="text-secondary">
+            Each Radio keeps the same native geometry. Common Bluent styling, safe input attributes and Tooltip are inherited by the option.
+        </p>
+        <section class="p-4 rounded-4 shadow-2 d-grid gap-3">
+            <RadioGroup id="radio-option-surface" @bind-Value="_radioOptionSurface" Label="Notification channel"
+                        aria-describedby="radio-option-surface-help">
+                <Radio Value="@("Email")" Label="Email notifications"
+                       Class="radio-option-demo-highlight" Style="min-inline-size: 12rem"
+                       title="Email notification option" data-radio-kind="email" />
+                <Radio Value="@("InApp")" Label="In-app notifications with a longer description that wraps inside narrow layouts"
+                       Tooltip="Receive notifications in the application" data-radio-kind="in-app" />
+                <Radio Value="@("Archived")" Label="Archived channel (selected but disabled)" disabled />
+            </RadioGroup>
+            <p id="radio-option-surface-help" class="text-secondary small mb-0">
+                Selected channel: @_radioOptionSurface. Tooltip is attached to the native option input; the group remains responsible for naming and selection.
+            </p>
+        </section>
+
         <h2 class="h4 mt-5">Accessible name without a visible legend</h2>
         <section class="p-4 rounded-4 shadow-2">
             <RadioGroup id="radio-quiet-hours" @bind-Value="_quietHours"
@@ -135,6 +154,7 @@
 
 @code {
     private string _deliveryWindow = "Morning";
+    private string _radioOptionSurface = "Archived";
     private string _contactWindow = "Evening";
     private string _availability = "Available";
     private string _deliverySpeed = "Standard";
