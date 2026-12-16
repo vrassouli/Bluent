@@ -8,7 +8,7 @@
 - Canonical v3 reference: ../../../docs/v3/components/drawing-canvas.md
 - Design/API contract: ../../../docs/v3/design/DRAWING-CANVAS-DESIGN-AND-API-CONTRACT.md
 - Public API/asset inventory: ../../../docs/v3/design/DRAWING-CANVAS-API-ASSET-INVENTORY.md
-- Migration ledger: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M85
+- Migration ledger: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M86
 - Evidence: ../../../docs/v3/quality/evidence/issue-510/README.md
 - Parent family: Issue #488 / ../../../docs/v3/components/diagram.md
 - Fit behavior: Issue #503 / ../../../docs/v3/design/DIAGRAM-FIT-TO-VIEWPORT-DESIGN-AND-API-CONTRACT.md

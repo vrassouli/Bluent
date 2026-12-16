@@ -24,6 +24,12 @@ Owned Penpot file: **Bluent v3 Design System**, page 108, ID `9496bca2-43d8-8054
 
 These are editable AI-authored engineering proposal boards, not human designer sign-off or pixel-diff certification.
 
+## Base synchronization and exact-head verification
+
+- Merged the latest origin/bluent-v3 head 13698bff397a8d49186b78fe78b4a64e76975915 (PR #678 / NavItem #518) into the task branch. The NavItem migration record remains M85; DrawingCanvas is M86. No unresolved conflict remains.
+- On the synchronized merge candidate, dotnet build Bluent.sln --configuration Release --no-restore -warnaserror passed with **0 warnings / 0 errors**.
+- On the synchronized merge candidate, dotnet test Bluent.sln --configuration Release --no-build --no-restore passed **823/823 tests**.
+- Re-ran the dedicated Edge + Debug WebAssembly probe after base synchronization: **9/9 passed, 0 runtime exceptions**, and browser cleanup left 0 owned processes.
 ## Local verification
 
 | Gate | Command / method | Result |
@@ -36,7 +42,7 @@ These are editable AI-authored engineering proposal boards, not human designer s
 | Demo.Pages Release build | `dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj -c Release --no-restore -warnaserror` | **0 warnings / 0 errors** |
 | v3 docs contract | `python scripts/quality/check_v3_docs_contract.py` | **0 findings** |
 | v3 Skill contract | `python scripts/quality/check_v3_skill_contract.py` | **0 errors** |
-| Markdown links | `python scripts/quality/check_markdown_links.py` | **501 files checked; passed** |
+| Markdown links | `python scripts/quality/check_markdown_links.py` | **505 files checked; passed** |
 | Browser harness syntax | Node + PowerShell parser | **passed** |
 
 ## Live browser evidence
@@ -58,4 +64,4 @@ Reproducible runner: `scripts/quality/run_v3_drawingcanvas.ps1 -Browser Edge`; C
 - Touch input is not certified on a physical device.
 - Penpot boards are AI-authored engineering proposals; no independent human design approval or pixel-diff sign-off is claimed.
 - FitToViewport engine and JS interop belong to #503; #510 consumes the existing API. No public CLR API additions are planned in #510.
-- Exact-head hosted GitHub Actions and full solution Release build are recorded separately after PR creation.
+- Exact-head hosted GitHub Actions are re-run after the synchronized merge commit is pushed; use that run, not the previous pre-sync run, for final Review.

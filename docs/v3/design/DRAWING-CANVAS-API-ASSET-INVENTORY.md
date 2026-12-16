@@ -72,7 +72,7 @@ Inherited common Id, Class, Style and capture-unmatched AdditionalAttributes are
 - Boards: 9496bca2-43d8-8054-8009-1a985091827c, 9496bca2-43d8-8054-8009-1a98543c8a24, 9496bca2-43d8-8054-8009-1a985a427f3a, 9496bca2-43d8-8054-8009-1a995f8b43ad
 - Canonical reference: ../components/drawing-canvas.md
 - Design contract: DRAWING-CANVAS-DESIGN-AND-API-CONTRACT.md
-- Migration: MIGRATION-IMPACT-LEDGER.md, M85
+- Migration: MIGRATION-IMPACT-LEDGER.md, M86
 - Task Skill: ../../../.agents/skills/bluent-v3-drawing-canvas/SKILL.md
 
 There is no new public component parameter, method, event, enum, constructor or package dependency in #510. The external toolbar callback uses the existing FitToViewportAsync method supplied by #503. Existing released 2.x assets and consumer documentation remain unchanged.

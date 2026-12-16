@@ -3,8 +3,8 @@
   "branch": "v3/issue-510-drawing-canvas",
   "browser": "Microsoft Edge headless CDP",
   "renderMode": "Blazor WebAssembly Debug demo host",
-  "url": "http://127.0.0.1:54988/components/drawing-canvases",
-  "capturedAt": "2026-12-16T05:53:43.257Z",
+  "url": "http://127.0.0.1:58916/components/drawing-canvases",
+  "capturedAt": "2026-12-16T06:13:57.187Z",
   "checks": [
     {
       "name": "Standalone route renders a named, focusable SVG group and external Fit action",

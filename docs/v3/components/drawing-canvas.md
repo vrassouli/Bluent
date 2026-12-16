@@ -127,4 +127,4 @@ The component implements synchronous and asynchronous disposal. It unregisters a
 
 ## Compatibility and release boundary
 
-Issue #510 is a source-backed consumer contract, demo, documentation and regression-test slice. The public CLR API is unchanged. The unreleased v3 branch must not alter 2.x docs, NuGet packages, Dev, main, tags, releases or deployments. See the [migration entry M85](../design/MIGRATION-IMPACT-LEDGER.md).
+Issue #510 is a source-backed consumer contract, demo, documentation and regression-test slice. The public CLR API is unchanged. The unreleased v3 branch must not alter 2.x docs, NuGet packages, Dev, main, tags, releases or deployments. See the [migration entry M86](../design/MIGRATION-IMPACT-LEDGER.md).
