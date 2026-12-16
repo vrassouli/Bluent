@@ -56,6 +56,11 @@ All runs target `docs/v3/quality/evidence/issue-522/` and use a dedicated browse
 
 Reports: `webassembly-chrome.json`, `webassembly-msedge.json`, `server-chrome.json`, `server-msedge.json`; runner logs/screenshots are retained in `runtime/` where generated.
 
+## Exact-head verification after syncing the moving integration base
+
+- Task head: `fa6d76a43e7d6a371d07ad5d864328c2150b51b2` (includes latest `origin/bluent-v3` at `6ed8b2cb`; preserves CardFooter migration M90 and records ToolbarButton as M91).
+- The full Release build/test and docs gates above were rerun after this base synchronization: **13 projects / 0 warnings / 0 errors; 853/853 tests; Docs/Skill contracts pass; 528 Markdown files; public API inventory pass**.
+- The full browser matrix was rerun after synchronization on this task head. Latest reports: Chrome/Edge WebAssembly **27/27 each**; Chrome/Edge production InteractiveServer **29/29 each**. Total **112/112**, with no runtime/network errors, all size heights 24/32/40px, SignalR 101 and a live Save callback in both Server runs. Final runner logs are in `runtime/wasm-chrome-final.log`, `wasm-edge-final.log`, `server-chrome-final.log`, and `server-edge-final.log`.
 ## Final local verification — current implementation snapshot
 
 The final local source snapshot (including the ToolbarButton-specific Small/Large CSS modifiers and the independent default-Medium test) was revalidated after the earlier 846-test checkpoint:
@@ -64,10 +69,10 @@ The final local source snapshot (including the ToolbarButton-specific Small/Larg
 |---|---|
 | Focused `ToolbarRenderSemanticsTests` | **14/14 passed**. |
 | Full `Bluent.sln` Release build | **13 projects, 0 warnings, 0 errors**. |
-| Full `Bluent.sln` Release tests | **846/846 passed, 0 failed, 0 skipped**. |
+| Full `Bluent.sln` Release tests | **853/853 passed, 0 failed, 0 skipped**. |
 | v3 docs contract | Passed, 0 findings. |
 | v3 Skills contract | Passed, 7 files reviewed, 0 errors. |
-| Markdown links | 523 files checked, no broken links. |
+| Markdown links | 528 files checked, no broken links. |
 | Public API inventory | Passed (`66/66` family summary). |
 | `git diff --check` | Passed; only Git's expected LF→CRLF working-copy notices were emitted. |
 
