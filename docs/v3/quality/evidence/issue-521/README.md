@@ -1,6 +1,6 @@
 # WizardStep #521 — quality evidence
 
-> Task branch `v3/issue-521-wizard-step` · target `bluent-v3` · unreleased v3 development work.
+> Task branch `v3/issue-521-wizard-step` · target `bluent-v3` · [PR #684](https://github.com/vrassouli/Bluent/pull/684) · reviewed commit `5f8be44e0896bad247ff1a64d8707b44aaa5c263` · unreleased v3 development work.
 
 ## Scope
 

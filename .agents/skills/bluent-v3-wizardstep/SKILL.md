@@ -1,6 +1,6 @@
 # Bluent v3 WizardStep — Issue #521 task Skill (unreleased)
 
-> **Task-branch handoff.** Issue [#521](https://github.com/vrassouli/Bluent/issues/521); task branch `v3/issue-521-wizard-step` targets `bluent-v3`. This is not a released v3 consumer API. For released 2.x users, the existing [Wizard reference](../../../docs/components/wizard.md) remains authoritative.
+> **Task-branch handoff.** Issue [#521](https://github.com/vrassouli/Bluent/issues/521); [PR #684](https://github.com/vrassouli/Bluent/pull/684); reviewed commit `5f8be44e0896bad247ff1a64d8707b44aaa5c263`; task branch `v3/issue-521-wizard-step` targets `bluent-v3`. This is not a released v3 consumer API. For released 2.x users, the existing [Wizard reference](../../../docs/components/wizard.md) remains authoritative.
 
 ## Source of truth
 
