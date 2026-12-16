@@ -980,3 +980,11 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Align current-route visual styling to the editable v3 design proposal using existing semantic brand background/foreground/stroke tokens; retain focus-visible as a separate outline. Disabled rows suppress hover/pressed feedback. Forced-colors and reduced-motion styles remain supported.
 - Add standalone NavItem API/design/asset records, a focused item state demo, focused renderer regressions and issue evidence. Compact density, list focus boundary, Escape, Drawer and route authority remain owned by NavList/Drawer/NavigationManager.
 - Migration is additive documentation and corrective visual/route-state behavior; no public CLR API migration is required. All work stays on the unreleased v3 task branch. Existing 2.x source, docs, assets, packages, tags and deployments remain untouched.
+
+## M86 — DrawingCanvas standalone consumer contract and responsive composition (#510; v3 task in progress; unreleased)
+
+- Preserve the existing DrawingCanvas direct parameter, event, method and model surface. This issue adds no public CLR API or package dependency; it separates and documents the standalone consumer contract already implemented by #488.
+- Add an independently discoverable canonical DrawingCanvas reference, source/API/asset inventory, owned Penpot design/API contract, task Skill and acceptance evidence ledger. Keep Diagram's nested graph model (#488) and the Circle/Line/Rect primitive contract (#489) separately owned.
+- Extend the existing /components/drawing-canvases consumer showcase with a named external Fit toolbar action and polite result status, enable the existing delete capability for keyboard editing, and reflow the inspector/canvas host at narrow widths. The fit operation itself remains the additive #503 FitToViewportAsync(double padding = 32) method and existing ResizeObserver implementation.
+- Add a focused consumer-contract regression for the public Fit method signature/default; retain the existing #488 renderer/lifecycle/keyboard tests and #503 fit geometry/disposal tests as the underlying implementation evidence.
+- Migration is documentation, demo, discovery and test coverage only. Existing 2.x source/docs/assets/packages, Dev, main, stable releases and deployments remain unchanged.

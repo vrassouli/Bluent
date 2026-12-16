@@ -1,0 +1,40 @@
+.drawing-canvas-host {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+}
+
+.drawing-canvas-host ::deep .drawing-canvas-layout {
+    min-inline-size: 0;
+    min-block-size: 0;
+    align-items: stretch;
+}
+
+.drawing-canvas-host ::deep .drawing-canvas-inspector {
+    flex: 0 0 auto;
+    min-inline-size: 0;
+}
+
+.drawing-canvas-host ::deep .drawing-canvas-surface {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 20rem;
+    block-size: min(65vh, 40rem);
+}
+
+@media (max-width: 680px) {
+    .drawing-canvas-host ::deep .drawing-canvas-layout {
+        flex-direction: column !important;
+    }
+
+    .drawing-canvas-host ::deep .drawing-canvas-inspector {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .drawing-canvas-host ::deep .drawing-canvas-surface {
+        block-size: 55vh;
+        min-block-size: 20rem;
+    }
+}
