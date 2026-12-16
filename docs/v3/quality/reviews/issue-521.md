@@ -1,0 +1,49 @@
+# WizardStep #521 — delegated AI review record
+
+> **Review date:** 2026-12-16 · **review type:** delegated AI engineering/design/accessibility review · **branch:** `v3/issue-521-wizard-step` · **target:** `bluent-v3` · **status:** local acceptance pass; hosted exact-head CI and PR acceptance pending.
+
+## Reviewed scope and sources
+
+- Issue #521: independent WizardStep design and implementation.
+- Parent Wizard #479 is already implemented in `bluent-v3`; this child task does not reimplement parent progress, keyboard navigation or visual states.
+- Related #411 defect inventory was inspected. It has no direct WizardStep entry; general Wizard navigation concerns belong to #479.
+- Source reviewed: `WizardStep.razor(.cs)`, `Wizard.razor(.cs)`, `BluentUiComponentBase`, `BluentComponentBase`, `_wizard.scss`, the existing Wizard renderer suite, shared Wizard showcase, and separate InteractiveServer / InteractiveWebAssembly probe routes.
+- Design reviewed in owned Penpot file **Bluent v3 Design System**, page 89 (`051a1ecc-751a-80d6-8009-16cbed2a5118`), board `9496bca2-43d8-8054-8009-1ad68e97c17a`.
+
+## Findings and remediation
+
+| Severity | Finding | Decision / remediation | Result |
+| --- | --- | --- | --- |
+| High | A `WizardStep` outside its required `Wizard` throws during initialization; Blazor cleanup then called `DisposeAsync`, which previously dereferenced the missing parent and obscured the original contract error with a second failure. | Added `_registeredWithWizard`, set before awaiting parent registration, and unregister only after successful/partial registration when the parent still exists. Added tests for missing-parent rejection and real lifecycle unregister. | Fixed; regression covered. |
+| Medium | Eager/deferred child mounting and stable panel-shell behavior were only covered indirectly by parent tests. | Added a focused deferred panel test, independent child reference, dedicated Server/WASM composition fixtures and browser assertions for mount/unmount. | Fixed and verified. |
+| Medium | Demo validation originally threw from `OnNext` to demonstrate the callback gate; in InteractiveServer this terminates the circuit, preventing the rest of the scenario from running. | Changed the demo to keep `AllowNext` parent-owned from consumer state, and use a non-throwing `OnNext` callback once valid. No new WizardStep validation API was added. | Fixed; both runtime modes pass. |
+| Medium | The first Penpot export showed a blank board because child shapes used page coordinates without the board's page offset; the board also contained duplicated lower sections. | Shifted child shapes into the board's absolute page coordinates and removed duplicate section shapes. Re-exported and visually reviewed the actual editable board. Updated state labels so Current/Visited/Upcoming are parent progress markers, not child panel states. | Fixed; board exports visibly with 71 unique shapes. |
+| Low | A reusable shared probe component was unused after render-mode isolation required direct local markup in the Server and WASM assemblies. | Removed the unused shared fixture and corrected the inventory to point to the actual render-mode pages. Made the Playwright module path configurable rather than hardcoding a workstation path. | Fixed. |
+
+No public API expansion was approved or needed. The source exposes exactly five direct WizardStep parameters: `Title`, `ChildContent`, `DeferredLoading`, `Index`, and `IndexChanged`. The child inherits Bluent common/Tooltip members. It does not expose `Size`, `Density`, `Appearance`, `Disabled`, `Valid`, `Completed`, `Loading` or error/validation state. The design records this as a deliberate composition boundary rather than fabricating child variants.
+
+## Criteria checked
+
+- [x] Existing direct API and inherited parameter surface preserved; public inventory unchanged.
+- [x] Parent/child ownership recorded; parent Wizard remains sole owner of progress/navigation/focus movement.
+- [x] Stable `section[role=group]`, `aria-labelledby`, `tabindex=-1`, inactive `hidden` semantics source-checked and browser-checked.
+- [x] Deferred child mount/unmount while panel shell remains registered.
+- [x] `Title`, insertion/reindex callback, required parent and unregister disposal lifecycle covered.
+- [x] Consumer-owned validation and form state documented and demonstrated without child-specific API.
+- [x] Persian RTL child content, inherited direction, logical layout boundaries, 320px overflow behavior, parent theme inheritance, forced-colors CSS intent and reduced-motion CSS intent reviewed.
+- [x] Tooltip/common base lifecycle and unmatched `id`/`class`/`style`/data attributes reviewed.
+- [x] Light/dark/brand and appearance/size ownership checked against the existing parent `_wizard.scss`; the child intentionally adds no independent style surface.
+- [x] v2.x source/package/docs isolation preserved; no JS, npm, runtime dependency or public CLR API change.
+- [x] Canonical docs, design/API contract, API/asset inventory, task Skill, migration M89 and evidence README present.
+- [x] Actual Penpot board visually exported and corrected; implementation behavior compared with its structural/state/ownership intent.
+- [x] Browser runtime: Chrome 159 InteractiveServer **18/18** (SignalR WebSocket connected, including parent reduced-motion and forced-colors CSS checks); InteractiveWebAssembly **16/16** (last successful core matrix); total **34/34**. A later expanded WASM rerun was interrupted by the local Chrome target closing before its first transition; the previous 16/16 WASM report remains the valid evidence. Do not claim the two extra CSS assertions for WASM.
+- [x] Focused Wizard renderer tests **20/20**.
+- [x] Release solution build **0 warnings / 0 errors**; full test suite **841/841**.
+- [x] v3 docs contract 0 findings; Skill contract 0 errors; Markdown links checked in 518 files; public inventory audit 0 findings; `git diff --check` clean at time of run.
+- [ ] Hosted exact-head GitHub Actions after PR creation.
+- [ ] Native Windows Contrast Themes and spoken screen-reader acceptance. These cannot be claimed from Chrome emulation / browser AX assertions alone.
+- [ ] Human designer sign-off or pixel-diff certification. Delegated AI review is not a human sign-off; Penpot board remains DRAFT.
+
+## Remaining limitations / acceptance boundary
+
+Local implementation, source review, design artifact inspection, renderer/build suite and Chrome runtime checks are complete. The board is an engineering proposal aligned to the source-owned child semantics; it is deliberately not marked as human-approved or pixel-perfect. Native Windows forced-colors behavior and spoken AT were not run in this environment. A repeat expanded WASM run closed its Chrome target before interaction; retain the earlier successful 16/16 WASM evidence and the 18/18 Server evidence separately. Hosted CI will run only after the reviewable `bluent-v3` PR is pushed. The issue must remain in Review (not Done) until the PR is accepted and integrated into `bluent-v3`; no stable `Dev`/main merge or NuGet release is authorized by #521.
