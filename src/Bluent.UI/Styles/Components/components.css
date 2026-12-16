@@ -4668,9 +4668,8 @@
 .bui-nav-list .bui-nav-item .text {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
   transition: opacity var(--durationNormal) var(--curveEasyEaseMax), max-width var(--durationNormal) var(--curveEasyEaseMax);
 }
 .bui-nav-list .bui-nav-item .expander {
@@ -4732,8 +4731,15 @@
   display: none !important;
 }
 .bui-nav-list .bui-nav-item.active > .item {
-  background-color: var(--colorBrandBackgroundSelected);
-  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground2);
+  color: var(--colorBrandForeground2);
+  box-shadow: inset 0 0 0 1px var(--colorBrandStroke1);
+}
+.bui-nav-list .bui-nav-item.active > .item > .primary > .content:hover, .bui-nav-list .bui-nav-item.active > .item > .content:hover {
+  background-color: var(--colorBrandBackground2Hover);
+}
+.bui-nav-list .bui-nav-item.active > .item > .primary > .content:active, .bui-nav-list .bui-nav-item.active > .item > .content:active {
+  background-color: var(--colorBrandBackground2Pressed);
 }
 .bui-nav-list .bui-nav-item.active::before, .bui-nav-list .bui-nav-item.has-active-descendant::before {
   position: absolute;
@@ -4760,7 +4766,14 @@
 .bui-nav-list .bui-nav-item.expanded > .item .expander {
   transform: rotate(90deg);
 }
-.bui-nav-list .bui-nav-item.disabled > .item {
+.bui-nav-list .bui-nav-item.disabled > .item .content {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: default;
+}
+.bui-nav-list .bui-nav-item.disabled > .item .content:hover, .bui-nav-list .bui-nav-item.disabled > .item .content:active {
+  background-color: transparent;
+}
+.bui-nav-list .bui-nav-item.disabled > .item .leading-icon .active-icon {
   color: var(--colorNeutralForegroundDisabled);
 }
 .bui-nav-list.compact {
@@ -4805,7 +4818,11 @@
     box-shadow: none;
   }
   .bui-nav-list .bui-nav-item.active > .item {
-    border: 1px solid Highlight;
+    background-color: Canvas;
+    color: CanvasText;
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+    box-shadow: none;
   }
   .bui-nav-list .bui-nav-item.active::before, .bui-nav-list .bui-nav-item.has-active-descendant::before {
     background-color: Highlight;
@@ -4819,7 +4836,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bui-nav-list, .bui-nav-list .bui-nav-item .content, .bui-nav-list .bui-nav-item .text, .bui-nav-list .bui-nav-item .expander {
+  .bui-nav-list,
+  .bui-nav-list .bui-nav-item .content,
+  .bui-nav-list .bui-nav-item .disclosure-toggle,
+  .bui-nav-list .bui-nav-item .text,
+  .bui-nav-list .bui-nav-item .expander {
     transition-duration: 0.01ms;
   }
 }

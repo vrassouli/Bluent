@@ -8,6 +8,7 @@ namespace Bluent.UI.Components;
 public partial class NavItem
 {
     private string? _href;
+    private NavLinkMatch _match;
     private bool _isActive;
     private bool _lastExpanded;
     private bool _hasAppliedParameters;
@@ -54,7 +55,7 @@ public partial class NavItem
             !string.Equals(attribute.Key, "aria-expanded", StringComparison.OrdinalIgnoreCase) &&
             !string.Equals(attribute.Key, "aria-controls", StringComparison.OrdinalIgnoreCase));
     }
-    private bool HasActiveDescendant => _children.Any(child => child._isActive || child.HasActiveDescendant);
+    private bool HasActiveDescendant => _children.Any(child => !child.IsDisabled && (child._isActive || child.HasActiveDescendant));
 
     protected override void OnInitialized()
     {
@@ -66,9 +67,10 @@ public partial class NavItem
 
     protected override void OnParametersSet()
     {
-        if (_href != Href)
+        if (_href != Href || _match != Match)
         {
             _href = Href;
+            _match = Match;
             CheckLinkActiveState();
         }
 
@@ -112,10 +114,12 @@ public partial class NavItem
 
         yield return "bui-nav-item";
 
-        if (_isActive)
+        // A disabled destination is not the current interactive route. Keep
+        // its disabled presentation even when its Href matches the location.
+        if (_isActive && !IsDisabled)
             yield return "active";
 
-        if (HasActiveDescendant)
+        if (HasActiveDescendant && !IsDisabled)
             yield return "has-active-descendant";
 
         if (IsExpandable)
@@ -191,11 +195,13 @@ public partial class NavItem
 
     private void CheckLinkActiveState()
     {
-        if (!IsLink)
-            return;
+        // Recompute to false when Href is cleared. This also keeps the visual
+        // current-route state in sync when Match changes without changing Href.
+        var isActive = IsLink && UrlMatcher.ShouldMatch(
+            Match,
+            NavigationManager.Uri,
+            NavigationManager.ToAbsoluteUri(Href!).AbsoluteUri);
 
-        var hrefAbsolute = NavigationManager.ToAbsoluteUri(Href!).AbsoluteUri;
-        var isActive = UrlMatcher.ShouldMatch(Match, NavigationManager.Uri, hrefAbsolute);
         if (isActive == _isActive)
             return;
 

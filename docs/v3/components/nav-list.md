@@ -2,6 +2,10 @@
 
 > **Development-only, unreleased v3 task branch.** This record describes work on `v3/issue-466-navlist`, targeting `bluent-v3`. It does not change the released 2.x contract or imply a stable NuGet release. The existing [2.x NavList reference](../../components/nav-list.md) remains authoritative for released consumers.
 
+## Child component scope split
+
+NavItem now has an independent child-component implementation record under [Issue #518](nav-item.md). That task owns row-level route state, disabled/current visual treatment and item-level design/API evidence. This parent record continues to own NavList's root landmark, list composition, keyboard boundary, Escape handling, focus restoration and Drawer integration. The two scopes are independently tracked; completion of one does not imply completion of the other.
+
 ## Identity and maturity
 
 | Field | Value |
