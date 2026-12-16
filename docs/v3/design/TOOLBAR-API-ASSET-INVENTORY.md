@@ -16,9 +16,11 @@
 
 ## ToolbarButton direct parameters
 
-Text : string; MenuLabel : string?; Icon : IconDefinition?; TextClass : string; OnClick : EventCallback; Href : string?; Dropdown : RenderFragment?; ShowDropdownIndicator : bool; Toggled : bool?; ToggledChanged : EventCallback<bool>; DropdownPlacement : Placement (Bottom default); Appearance : ToolbarButtonAppearance (Default default).
+Text : string; MenuLabel : string?; Icon : IconDefinition?; TextClass : string; OnClick : EventCallback; Href : string?; Dropdown : RenderFragment?; ShowDropdownIndicator : bool; Toggled : bool?; ToggledChanged : EventCallback<bool>; DropdownPlacement : Placement (Bottom default); Appearance : ToolbarButtonAppearance (Default default); Size : ButtonSize (Medium default; added by #522).
 
-Toolbar and ToolbarDivider add no direct public parameters. Preserve inherited Bluent base/Tooltip members. This task adds no public parameters, enum members, events, callbacks, methods or constructors.
+Toolbar and ToolbarDivider continue to add no direct public parameters. ToolbarButton #522 adds only the per-command `Size : ButtonSize` parameter; all prior ToolbarButton parameters and enum values remain unchanged. Preserve inherited Bluent base/Tooltip members. No public Toolbar-root parameter, enum member, event, callback, method or constructor is added.
+
+See the independent [ToolbarButton #522 API/design inventory](TOOLBAR-BUTTON-API-ASSET-INVENTORY.md) for per-command Size. This is not a Toolbar root Size or Density parameter.
 
 ## Semantics and asset ownership
 

@@ -63,6 +63,87 @@ public sealed class ToolbarRenderSemanticsTests
     }
 
     [Test]
+    public async Task ToolbarButtonDefaultsToMediumButtonSize()
+    {
+        var markup = await RenderToolbarAsync(Orientation.Horizontal, new Dictionary<string, object?>
+        {
+            [nameof(Toolbar.ChildContent)] = SingleButton(text: "Save", menuLabel: "Save")
+        });
+
+        var buttonClass = Regex.Match(markup, @"<button[^>]*class=""([^""]*bui-toolbar-button[^""]*)""");
+
+        Assert.That(buttonClass.Success, Is.True);
+        Assert.That(buttonClass.Groups[1].Value, Does.Not.Match(@"\b(?:small|large)\b"));
+        Assert.That(new ToolbarButton().Size, Is.EqualTo(ButtonSize.Medium));
+    }
+    [TestCase(ButtonSize.Small, "small")]
+    [TestCase(ButtonSize.Medium, "medium")]
+    [TestCase(ButtonSize.Large, "large")]
+    public async Task ToolbarButtonForwardsItsSizeToThePrimaryButton(ButtonSize size, string expectedSize)
+    {
+        var markup = await RenderToolbarAsync(Orientation.Horizontal, new Dictionary<string, object?>
+        {
+            [nameof(Toolbar.ChildContent)] = SingleButton(text: "Save", menuLabel: "Save", size: size)
+        });
+
+        var buttonClass = Regex.Match(markup, @"<button[^>]*class=""([^""]*bui-toolbar-button[^""]*)""");
+
+        Assert.That(buttonClass.Success, Is.True, "ToolbarButton should render its primary shared Button representation.");
+        if (size == ButtonSize.Medium)
+            Assert.That(buttonClass.Groups[1].Value, Does.Not.Match(@"\b(?:small|large)\b"), "Medium is the default and should not add a size class.");
+        else
+            Assert.That(buttonClass.Groups[1].Value, Does.Match($@"\b{expectedSize}\b"));
+    }
+
+    [TestCase(ToolbarButtonAppearance.Default, "")]
+    [TestCase(ToolbarButtonAppearance.Primary, "primary")]
+    [TestCase(ToolbarButtonAppearance.Subtle, "subtle")]
+    public async Task ToolbarButtonKeepsAppearanceMappingWhenSizeIsExplicit(ToolbarButtonAppearance appearance, string expectedAppearance)
+    {
+        var markup = await RenderToolbarAsync(Orientation.Horizontal, new Dictionary<string, object?>
+        {
+            [nameof(Toolbar.ChildContent)] = SingleButton(
+                text: "Save",
+                menuLabel: "Save",
+                appearance: appearance,
+                size: ButtonSize.Large)
+        });
+
+        var buttonClass = Regex.Match(markup, @"<button[^>]*class=""([^""]*bui-toolbar-button[^""]*)""");
+
+        Assert.That(buttonClass.Success, Is.True);
+        Assert.That(buttonClass.Groups[1].Value, Does.Match(@"\blarge\b"));
+        if (string.IsNullOrEmpty(expectedAppearance))
+            Assert.That(buttonClass.Groups[1].Value, Does.Not.Match(@"\b(?:primary|subtle)\b"));
+        else
+            Assert.That(buttonClass.Groups[1].Value, Does.Match($@"\b{expectedAppearance}\b"));
+    }
+
+    [Test]
+    public async Task ToolbarButtonPreservesDisabledAndPressedStateWhenSizeIsForwarded()
+    {
+        var markup = await RenderToolbarAsync(Orientation.Horizontal, new Dictionary<string, object?>
+        {
+            [nameof(Toolbar.ChildContent)] = SingleButton(
+                text: "Grid",
+                menuLabel: "Grid",
+                attributes: new Dictionary<string, object> { ["disabled"] = true },
+                toggled: true,
+                size: ButtonSize.Small)
+        });
+
+        var button = Regex.Match(markup, @"<button[^>]*class=""([^""]*bui-toolbar-button[^""]*)""[^>]*>");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(button.Success, Is.True);
+            Assert.That(button.Value, Does.Contain("disabled"));
+            Assert.That(button.Value, Does.Contain(@"aria-pressed=""true"""));
+            Assert.That(button.Groups[1].Value, Does.Match(@"\bsmall\b"));
+        });
+    }
+
+    [Test]
     public async Task MenuLabelNamesIconOnlyPrimaryButtonWhenNoExplicitAccessibleNameExists()
     {
         var markup = await RenderToolbarAsync(Orientation.Horizontal, new Dictionary<string, object?>
@@ -112,7 +193,10 @@ public sealed class ToolbarRenderSemanticsTests
     private static RenderFragment SingleButton(
         string? text,
         string? menuLabel,
-        Dictionary<string, object>? attributes = null) => builder =>
+        Dictionary<string, object>? attributes = null,
+        ToolbarButtonAppearance appearance = ToolbarButtonAppearance.Default,
+        bool? toggled = null,
+        ButtonSize? size = null) => builder =>
     {
         builder.OpenComponent<ToolbarButton>(0);
         if (text is not null)
@@ -120,6 +204,11 @@ public sealed class ToolbarRenderSemanticsTests
         builder.AddAttribute(2, nameof(ToolbarButton.MenuLabel), menuLabel);
         if (attributes is not null)
             builder.AddAttribute(3, nameof(ToolbarButton.AdditionalAttributes), attributes);
+        builder.AddAttribute(4, nameof(ToolbarButton.Appearance), appearance);
+        if (toggled.HasValue)
+            builder.AddAttribute(5, nameof(ToolbarButton.Toggled), toggled);
+        if (size.HasValue)
+            builder.AddAttribute(6, nameof(ToolbarButton.Size), size.Value);
         builder.CloseComponent();
     };
     [Test]
@@ -132,7 +221,7 @@ public sealed class ToolbarRenderSemanticsTests
             Assert.That(GetDirectParameters(typeof(ToolbarButton)), Is.EqualTo(new[]
             {
                 "Appearance", "Dropdown", "DropdownPlacement", "Href", "Icon", "MenuLabel",
-                "OnClick", "ShowDropdownIndicator", "Text", "TextClass", "Toggled", "ToggledChanged"
+                "OnClick", "ShowDropdownIndicator", "Size", "Text", "TextClass", "Toggled", "ToggledChanged"
             }));
         });
     }

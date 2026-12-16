@@ -129,3 +129,8 @@ No new service registration, public event, global token, icon asset or package i
 ## Validation
 
 See [Issue #472 evidence](../quality/evidence/issue-472/README.md) for exact commands, local results and remaining checks. This page is source-backed documentation for an unreleased v3 task branch, not a claim that the wider #416 family acceptance checklist is complete.
+
+
+### ToolbarButton size boundary (#522)
+
+ToolbarButton `Size` applies only to its primary shared Button representation. If responsive Overflow moves the command into a MenuItem, that item uses the shared menu row sizing; the per-command ButtonSize is not forwarded into MenuItem.

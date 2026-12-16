@@ -37,6 +37,34 @@
         display: none;
     }
 
+    &.small {
+        font-size: var(--fontSizeBase200);
+        padding: 3px var(--spacingHorizontalS);
+        line-height: var(--lineHeightBase200);
+        font-weight: var(--fontWeightRegular);
+        min-width: 24px;
+
+        > .icon, > .active-icon, > .dropdown-icon, > .dropdown-active-icon {
+            font-size: 16px;
+            height: 16px;
+            width: 16px;
+        }
+    }
+
+    &.large {
+        font-size: var(--fontSizeBase400);
+        padding: 8px var(--spacingHorizontalL);
+        line-height: var(--lineHeightBase400);
+        font-weight: var(--fontWeightSemibold);
+        min-width: 40px;
+
+        > .icon, > .active-icon, > .dropdown-icon, > .dropdown-active-icon {
+            font-size: 22px;
+            height: 22px;
+            width: 22px;
+        }
+    }
+
     &.toggled {
         background-color: var(--colorNeutralBackground1Selected);
         color: var(--colorNeutralForeground1Selected);

@@ -31,7 +31,7 @@ OWNERSHIP FIX: TooltipContainer and TooltipSurface are in Bluent.UI/Components/T
 
 ## Compiled component API contract snapshot
 
-The independent .NET 10 metadata tool at scripts/quality/v3_compiled_inventory reads the Release binaries for all four component NuGet libraries **and Bluent.Core**. The canonical [public-component-contracts.json](public-component-contracts.json) snapshots **140 fully qualified public CLR types**, namespaces, base types, abstract flags, **860 declared public properties** (type, getter/setter, Blazor Parameter/CascadingParameter/EditorRequired/SupplyParameterFromQuery attributes), **203 declared public methods** (generic arity, parameter and return types), **139 declared public constructors**, **13 declared CLR events** (including DrawingCanvas pointer/keyboard and DiagramElement events) and currently no declared public fields. EventCallback-typed parameters are covered as ordinary properties.
+The independent .NET 10 metadata tool at scripts/quality/v3_compiled_inventory reads the Release binaries for all four component NuGet libraries **and Bluent.Core**. The canonical [public-component-contracts.json](public-component-contracts.json) snapshots **140 fully qualified public CLR types**, namespaces, base types, abstract flags, **861 declared public properties** (type, getter/setter, Blazor Parameter/CascadingParameter/EditorRequired/SupplyParameterFromQuery attributes), **204 declared public methods** (generic arity, parameter and return types), **139 declared public constructors**, **13 declared CLR events** (including DrawingCanvas pointer/keyboard and DiagramElement events) and currently no declared public fields. EventCallback-typed parameters are covered as ordinary properties.
 
 **Inherited Bluent-owned API is now guarded too:** the analyzer traverses component ancestry and records the actual declarations for **8 public shared component base classes**, including Bluent.Core.BluentComponentBase (public Class/Id/Style/AdditionalAttributes), BluentUiComponentBase (Tooltip and tooltip appearance/placement), generic BluentInputComponentBase and BluentFieldComponentBase, OverflowItemComponentBase and Chart.js bases. These declare **23 public properties** in the snapshot. A change to the shared Tooltip parameter or inherited Core Class parameter therefore fails the CI contract even when the concrete Button or Field source remains untouched. The snapshot stores *declarations and ancestor links*; it does not flatten inherited parameters into each of the 140 components, nor substitute generic type parameters. Framework/external base class changes are outside its scope.
 
@@ -155,3 +155,27 @@ A Release metadata candidate was generated separately and structurally compared 
 A Release metadata candidate was generated to a temporary path and structurally compared with the previous canonical contract before adoption. Exactly one component entry changed: Bluent.UI::Bluent.UI.Components.DataGridColumn<TItem>. It adds four Blazor parameters: Frozen (Boolean), Sortable (Boolean), SortDirection (DataGridSortDirection) and OnSort (EventCallback<DataGridSortDirection>). Existing Freezed remains a public parameter with its previous type and ParameterAttribute signature. The base type, all other column parameters, Dispose method, fields, constructor and events are unchanged. All other 139 component records, all eight shared Bluent-owned base contracts and the Scope map are identical.
 
 The cumulative compiled contract now records 860 declared component properties and 203 methods across 140 exported component types, 8 shared bases, 139 constructors and 13 CLR events. The new regression test test_datagridcolumn_508_additive_frozen_and_controlled_sort_api_is_recorded pins the exact 14-property column shape and cumulative totals; the compiled checker still rejects unreviewed drift. The candidate was compared before adoption and only the DataGridColumn record was copied into the canonical snapshot. This is an additive, unreleased v3 API change; stable 2.x binaries and docs remain unchanged.
+
+### Reviewed #522 ToolbarButton additive Size parameter — 2026-12-16
+
+A Release-metadata candidate was generated to a separate file with the repository-owned `V3CompiledInventory --write-contracts --contracts-path` command and structurally compared with the canonical snapshot before adoption. Exactly one existing component entry changed: `Bluent.UI::Bluent.UI.Components.ToolbarButton`. The only delta is one additive Blazor parameter:
+
+| Component | Property | Compiled signature |
+|---|---|---|
+| `ToolbarButton` | `Size` | `Bluent.UI.Components.ButtonSize | get=True set=True | ParameterAttribute` |
+
+The comparison found no added/removed component type and no other component entry, property, method, field, constructor, event, base type, abstract flag, shared-base declaration or Scope change. The exact ToolbarButton direct-property set remains the 12 prior parameters plus `Size`; the dedicated regression test pins all 13 names, the exact CLR type/ParameterAttribute signature, the existing base, constructor and empty method/field/event inventories. The separate renderer/API tests pin the default runtime value `ButtonSize.Medium` and Small/Medium/Large rendering.
+
+| Metric | Previous canonical | Reviewed candidate | Delta |
+|---|---:|---:|---:|
+| Exported component CLR types | 140 | 140 | 0 |
+| Declared public component properties | 860 | 861 | +1 |
+| Declared public component methods | 204 | 204 | 0 |
+| Shared Bluent-owned public bases | 8 | 8 | 0 |
+| Shared-base declared properties | 23 | 23 | 0 |
+| Public constructors | 139 | 139 | 0 |
+| CLR events | 13 | 13 | 0 |
+
+The new parameter is intentional and additive in unreleased v3. Its default remains `Medium`, so callers omitting it preserve the existing rendering. No existing member is removed or retyped, and no Toolbar-root parameter, enum, event, method or constructor changes. The design/API decision and compatibility boundary are recorded in [ToolbarButton #522 design/API contract](../design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md) and [migration M92](../design/MIGRATION-IMPACT-LEDGER.md). The canonical snapshot was updated only after the exact candidate diff was reviewed; no unrelated drift was accepted. Regression coverage is in `scripts/quality/test_v3_compiled_contract.py` and `scripts/quality/test_v3_issue418_additive_api_ledger.py`.
+
+This is an AI-performed metadata/compatibility review for Issue #522, not a human API council approval. It applies only to the unreleased `bluent-v3` line and does not change stable 2.x binaries or packages.

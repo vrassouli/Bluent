@@ -10,7 +10,7 @@
 | Bluent.UI.Components.OverflowItemComponentBase | public abstract class; inherits BluentUiComponentBase | Cascading RenderContext : OverflowRenderContext? and Overflow : Overflow; protected abstract primary/menu rendering methods. | src/Bluent.UI/Components/OverflowItemComponentBase.cs |
 | Bluent.UI.Components.OverflowComponent.OverflowRenderContext | public class | Public RenderOverflowMenuItem : bool { get; set; } and public OverflowRenderContext(bool renderOverflowItem) constructor; NextItemIndex() is internal. | src/Bluent.UI/Components/OverflowComponent/OverflowRenderContext.cs |
 | Bluent.UI.Components.Toolbar | Concrete host inheriting Overflow | No direct public parameter declared in the inspected partial; contextual trigger name More commands. | src/Bluent.UI/Components/ToolbarComponent/Toolbar.razor(.cs) |
-| Bluent.UI.Components.ToolbarButton | Concrete OverflowItemComponentBase consumer | Text, MenuLabel, Icon, TextClass, OnClick, Href, Dropdown, ShowDropdownIndicator, Toggled, ToggledChanged, DropdownPlacement, Appearance. | src/Bluent.UI/Components/ToolbarComponent/ToolbarButton.cs |
+| Bluent.UI.Components.ToolbarButton | Concrete OverflowItemComponentBase consumer | Text, MenuLabel, Icon, TextClass, OnClick, Href, Dropdown, ShowDropdownIndicator, Toggled, ToggledChanged, DropdownPlacement, Appearance, Size (primary Button only). | src/Bluent.UI/Components/ToolbarComponent/ToolbarButton.cs |
 | Bluent.UI.Components.ToolbarDivider | Concrete OverflowItemComponentBase consumer | No direct public parameters in source. | src/Bluent.UI/Components/ToolbarComponent/ToolbarDivider.cs |
 | Bluent.UI.Components.TabList | Concrete host inheriting Overflow | Appearance, Size, SelectedIndex, SelectedIndexChanged, OnTabAdded, EmptyContent; wrapper semantics and keyboard behavior remain host-owned. | src/Bluent.UI/Components/TabListComponent/TabList.razor.cs |
 | Bluent.UI.Components.Tab | Concrete OverflowItemComponentBase consumer | Text, MenuLabel, Icon, Href, Match, Data, DeferredLoading, OnClick, Orientation, ChildContent, Actions. | src/Bluent.UI/Components/TabListComponent/Tab.cs |
@@ -37,7 +37,7 @@ The table lists the overflow-facing direct API of the types in this composition.
 ## Events, binding and variant exclusions
 
 - Overflow declares no EventCallback, @bind value contract, selected/checked state, disabled state, direct Size, Appearance, Shape or density.
-- ToolbarButton owns its command event, link, dropdown and toggle API.
+- ToolbarButton owns its command event, link, dropdown, toggle and per-command primary Button Size API. Size is not applied to the Overflow MenuItem row.
 - TabList / Tab own selected tab state, item activation and panel behavior.
 - Button, Popover and MenuList own trigger/menu interaction primitives.
 - TabListKeyboardInterop owns panel-tab keyboard movement.
