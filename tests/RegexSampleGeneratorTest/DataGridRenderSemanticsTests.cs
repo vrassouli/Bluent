@@ -60,6 +60,22 @@ public sealed class DataGridRenderSemanticsTests
     }
 
     [Test]
+    public async Task SortableColumnRendersLocalizedNativeButtonAndControlledAriaSort()
+    {
+        var markup = await RenderDataGridAsync(Columns(sortable: true), ItemsProvider(),
+            new Dictionary<string, object?> { ["aria-label"] = "Orders" });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("bui-data-grid-sort-button"));
+            Assert.That(markup, Does.Contain("Sort Order ID in descending order"));
+            Assert.That(markup, Does.Contain("aria-sort"));
+            Assert.That(markup, Does.Contain("ascending"));
+            Assert.That(markup, Does.Contain("bui-data-grid-sort-indicator"));
+        });
+    }
+
+    [Test]
     public async Task EmptyProviderResultRendersStatusInsteadOfAnEmptyVirtualizer()
     {
         var providerCalls = 0;
@@ -135,13 +151,20 @@ public sealed class DataGridRenderSemanticsTests
         Assert.That(jsRuntime.Invocations, Is.Empty);
     }
 
-    private static RenderFragment Columns(bool frozenFirstColumn = true) => builder =>
+    private static RenderFragment Columns(bool frozenFirstColumn = true, bool sortable = false) => builder =>
     {
         var sequence = 0;
         builder.OpenComponent<DataGridColumn<Order>>(sequence++);
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Header), "Order ID");
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Width), 140d);
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Freezed), frozenFirstColumn);
+        if (sortable)
+        {
+            builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Sortable), true);
+            builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.SortDirection), DataGridSortDirection.Ascending);
+            builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.OnSort),
+                EventCallback.Factory.Create<DataGridSortDirection>(new object(), _ => Task.CompletedTask));
+        }
         builder.CloseComponent();
         builder.OpenComponent<DataGridColumn<Order>>(sequence++);
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Header), "Customer");
@@ -268,6 +291,9 @@ public sealed class DataGridRenderSemanticsTests
             {
                 "UnableToLoadRecords" => "Unable to load records.",
                 "NoRecordsToDisplay" => "No records to display.",
+                "SortColumnAscending" => "Sort {0} in ascending order",
+                "SortColumnDescending" => "Sort {0} in descending order",
+                "ClearColumnSort" => "Clear sorting for {0}",
                 _ => name
             },
             resourceNotFound: false);

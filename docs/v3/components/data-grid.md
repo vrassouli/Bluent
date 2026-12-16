@@ -43,14 +43,14 @@ The component also inherits its normal Bluent base members, including `Id`, `Cla
           RowSize="36"
           aria-label="Orders">
     <Columns>
-        <DataGridColumn TItem="Order" Header="Order ID" Field="x => x.Id" Width="140" Freezed />
+        <DataGridColumn TItem="Order" Header="Order ID" Field="x => x.Id" Width="140" Frozen />
         <DataGridColumn TItem="Order" Header="Customer" Field="x => x.Customer" Width="240" />
         <DataGridColumn TItem="Order" Header="Total" Field="x => x.Total" Width="120" />
     </Columns>
 </DataGrid>
 ~~~
 
-The complete public contract of `DataGridColumn<TItem>` belongs to [Issue #508](https://github.com/vrassouli/Bluent/issues/508). #474 consumes and integrates that contract but does not redefine it.
+The complete public contract of `DataGridColumn<TItem>` belongs to [Issue #508](https://github.com/vrassouli/Bluent/issues/508). #474 consumes and integrates that contract but does not redefine it. See the dedicated [DataGridColumn reference](data-grid-column.md) for parameters, frozen-column compatibility and controlled sorting.
 
 ## Data source and virtualization
 
@@ -91,7 +91,7 @@ This provides one logical provider request per virtualized range and keeps froze
 - `aria-busy` reflects an active provider request. Loading placeholders are hidden from assistive technology.
 - Empty results use a localized `role="status"` message. Provider failures use a localized `role="alert"` message and are logged.
 
-Do not infer sorting semantics: `aria-sort` is not emitted because the current DataGrid public API does not own sorting.
+Sortable columns expose a native, keyboard-operable button within the column header. The header reports `aria-sort` when its controlled `SortDirection` is ascending or descending. `OnSort` only requests the next direction; the consumer updates the provider/query and refreshes the grid. The DataGrid does not sort or mutate the data collection itself. See the dedicated [DataGridColumn reference](data-grid-column.md) for the complete column API and compatibility contract.
 
 ## Keyboard interaction
 

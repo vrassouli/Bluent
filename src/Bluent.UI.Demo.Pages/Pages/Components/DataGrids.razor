@@ -1,4 +1,4 @@
-﻿@page "/components/data-grids"
+@page "/components/data-grids"
 @using Bluent.UI.Demo.Pages.Components.ViewModels
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @namespace Bluent.UI.Demo.Pages.Components
@@ -9,19 +9,25 @@
                         Purpose="Present virtualized business records in defined columns, keep key columns visible, and compose custom cell content."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="ItemsProvider, Columns, RowSize, RefreshAsync, and DataGridColumn Field/Header/Width/Freezed."
+                        ApiSummary="ItemsProvider, Columns, RowSize, RefreshAsync, and DataGridColumn Field/Header/Width/Frozen/Sortable/SortDirection/OnSort."
                         SourcePath="DataGrids.razor"
                         Notes="This demo uses an in-memory ItemsProvider. The grid owns one virtualized row stream for frozen and scrollable columns; sorting, filtering, paging, and authorization remain data-source responsibilities." />
 
         <h3>Default</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <DataGrid ItemsProvider="LoadData"
+            <DataGrid @ref="_sortableGrid"
+                      ItemsProvider="LoadSortableData"
                       Style="height: 250px;"
                       aria-label="People records">
                 <Columns>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.LastName" Width="120" />
-                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Birthdate" Width="90" />
+                    <DataGridColumn TItem="DataGridSampleModel"
+                                    Field="x => x.Birthdate"
+                                    Width="90"
+                                    Sortable
+                                    SortDirection="@_birthdateSort"
+                                    OnSort="ChangeBirthdateSort" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Weight" Width="200" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Height" Width="200" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Nationality" Width="200" />
@@ -35,8 +41,8 @@
                       Style="height: 250px;"
                       aria-label="People records with frozen name columns">
                 <Columns>
-                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" Freezed />
-                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.LastName" Width="120" Freezed />
+                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" Frozen />
+                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.LastName" Width="120" Frozen />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Birthdate" Width="90" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Weight" Width="200" />
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Height" Width="200" />
@@ -51,7 +57,7 @@
                       Style="height: 250px;"
                       aria-label="People records with custom cell content">
                 <Columns>
-                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Header="Full name" Width="150" Freezed>
+                    <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Header="Full name" Width="150" Frozen>
                         <span>@context.FirstName @context.LastName</span>
                     </DataGridColumn>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.Birthdate" Header="Age" Width="110">
@@ -76,17 +82,34 @@
 
 @code {
     private readonly DataGridSampleModel[] _dataSource = DataGridSampleModel.LoadSample(1000).ToArray();
+    private DataGrid<DataGridSampleModel>? _sortableGrid;
+    private DataGridSortDirection _birthdateSort;
+
+    private async Task ChangeBirthdateSort(DataGridSortDirection direction)
+    {
+        _birthdateSort = direction;
+        if (_sortableGrid is not null)
+            await _sortableGrid.RefreshAsync();
+    }
 
     private ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadData(ItemsProviderRequest request)
     {
         request.CancellationToken.ThrowIfCancellationRequested();
+        var data = _dataSource.Skip(request.StartIndex).Take(request.Count).ToArray();
+        return ValueTask.FromResult(new ItemsProviderResult<DataGridSampleModel>(data, _dataSource.Length));
+    }
 
-        var data = _dataSource
-            .Skip(request.StartIndex)
-            .Take(request.Count)
-            .ToArray();
-
-        return ValueTask.FromResult(
-            new ItemsProviderResult<DataGridSampleModel>(data, _dataSource.Length));
+    private ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadSortableData(ItemsProviderRequest request)
+    {
+        request.CancellationToken.ThrowIfCancellationRequested();
+        IEnumerable<DataGridSampleModel> query = _dataSource;
+        query = _birthdateSort switch
+        {
+            DataGridSortDirection.Ascending => query.OrderBy(item => item.Birthdate),
+            DataGridSortDirection.Descending => query.OrderByDescending(item => item.Birthdate),
+            _ => query
+        };
+        var data = query.Skip(request.StartIndex).Take(request.Count).ToArray();
+        return ValueTask.FromResult(new ItemsProviderResult<DataGridSampleModel>(data, _dataSource.Length));
     }
 }

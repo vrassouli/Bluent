@@ -54,3 +54,24 @@ Following the exact comparison above, the canonical snapshot was regenerated usi
 The canonical snapshot diff contains exactly one added FitToViewportAsync method entry under DrawingCanvas. Fifteen existing aggregate method-count assertions were updated from 203 to 204, and a dedicated test now pins the exact new signature. The --check-contracts guard and the complete compiled-contract regression suite are rerun after regeneration.
 
 This is an AI-performed compatibility decision for issue #503; it is not a human API council approval, binary package-publishing test or independent human review.
+
+
+## Post-rebase confirmation against the current v3 base
+
+The target branch advanced after the original #503 snapshot comparison: PR #508 (DataGridColumn) was merged into bluent-v3 at commit 10c1f1d8. The PR branch was merged with that base and both additive API sets were retained. The current task branch also fixes the existing Issue 418 additive-ledger regression test's aggregate method count (203 to 204); that suite now passes 8/8.
+
+| Current comparison | Types | Properties | Methods | Constructors | Events |
+|---|---:|---:|---:|---:|---:|
+| bluent-v3 after #508, before #503 | 140 | 860 | 203 | 139 | 13 |
+| Combined #508 + #503 Release assemblies | 140 | 860 | 204 | 139 | 13 |
+| Delta attributable to #503 relative to the updated base | 0 | 0 | +1 | 0 | 0 |
+
+The four #508 DataGridColumn additions (Frozen, Sortable, SortDirection and OnSort) remain in the updated base snapshot. The #503 addition remains the only public component API delta contributed by this PR: FitToViewportAsync(Double): Task<Boolean> on DrawingCanvas. No type, property, constructor, event or shared-base changes are lost.
+
+Post-rebase validation on the combined source:
+- Full Bluent.sln Release build: 0 warnings, 0 errors.
+- Full solution tests: 811/811 passed.
+- FitToViewport focused tests: 6/6 passed.
+- DataGrid / DataGridColumn focused tests: 19/19 passed.
+- Compiled CLR contract guard: PASS, 140 types / 860 properties / 204 methods.
+- Compiled contract regression suite: 30/30 passed.

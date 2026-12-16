@@ -26,6 +26,7 @@
 
 - **Basic Shapes / Circle · Line · Rect (#489, implementation in progress; unreleased):** [canonical v3 reference](components/basic-shapes.md), [design/API contract](design/BASIC-SHAPES-DESIGN-AND-API-CONTRACT.md), [public API/asset inventory](design/BASIC-SHAPES-API-ASSET-INVENTORY.md), [quality evidence](quality/evidence/issue-489/README.md), and [task Skill](../../.agents/skills/bluent-v3-basic-shapes/SKILL.md). The source-backed primitive API remains unchanged; DrawingCanvas and ElementHost continue to own viewport, selection, keyboard and focus behavior through #488. The editable Penpot Page 102 has three engineering-draft boards; the new /components/basic-shapes route demonstrates every direct shape parameter and dynamic updates.
 
+- **DataGridColumn (#508, implementation and local AI review complete; exact-head hosted CI must run on the synchronized head; unreleased):** [canonical reference](components/data-grid-column.md), [design/API contract](design/DATAGRIDCOLUMN-DESIGN-AND-API-CONTRACT.md), [public API/asset inventory](design/DATAGRIDCOLUMN-API-ASSET-INVENTORY.md), migration M83, [quality evidence](quality/evidence/issue-508/README.md), and [task Skill](../../.agents/skills/bluent-v3-datagridcolumn/SKILL.md). The editable Penpot page 103 records the column anatomy, preserved API/defaults, controlled sorting states, RTL/responsive behavior and the #474 ownership boundary. The existing 2.x documentation remains authoritative for released packages.
 ## What is established, and what is not
 
 | Area | Evidence | Boundary |

@@ -14,7 +14,8 @@ The Public Component Census compiled-CLR guard first reported one deliberate met
 | Check | Result |
 | --- | --- |
 | Focused Fit geometry/API tests | **6/6 passed** |
-| Full RegexSampleGeneratorTest project | **798/798 passed** |
+| DataGrid / DataGridColumn focused tests after base merge | **19/19 passed** |
+| Full RegexSampleGeneratorTest project (after merging current #508 base) | **811/811 passed** |
 | Bluent.UI.Diagrams Release build | **0 warnings / 0 errors** |
 | Bluent.UI.Demo.Pages Release build | **0 warnings / 0 errors** |
 | Full Bluent.sln Release build (-m:1, warnings as errors) | **0 warnings / 0 errors** |
@@ -22,16 +23,21 @@ The Public Component Census compiled-CLR guard first reported one deliberate met
 | v3 docs contract | **0 findings** |
 | v3 Skill contract | **0 errors** |
 | Markdown link validation | **488 files checked** |
-| Compiled CLR contract guard | **140/140 types, 856 properties, 204 methods; passed** |
-| Compiled CLR contract regression suite | **28/28 passed** |
+| Compiled CLR contract guard (combined #508 + #503 head) | **140/140 types, 860 properties, 204 methods; passed** |
+| Compiled CLR contract regression suite (includes #508 and #503) | **30/30 passed** |
+| Issue 418 additive API ledger regressions after method-count update | **8/8 passed** |
 | Public API source inventory audit | **Passed** |
 | git diff --check | **Passed** |
 
 Focused cases: public API/default argument/async disposal, negative and positive geometry with stroke extents, fit centering and padding, nested diagram containers and boundary nodes, connector waypoint geometry, empty/unmeasurable/too-large content, and horizontal line geometry.
 
+## Post-rebase verification
+
+The current target branch includes PR #508 (DataGridColumn, base commit 10c1f1d8). The combined branch retains the four #508 DataGridColumn API properties and the single #503 FitToViewportAsync method. The current compiled baseline is 140 types, 860 properties and 204 methods. Relative to the updated bluent-v3 base, this PR adds one method and no component properties/types/constructors/events. The exact comparison and merge review are recorded in [DIAGRAM-API-MIGRATION-REVIEW-503.md](../../../design/DIAGRAM-API-MIGRATION-REVIEW-503.md).
+
 ## Browser/runtime acceptance
 
-**12/12 assertions passed** on 2026-12-16 (captured at 03:56 UTC) using Microsoft Edge headless CDP against the real Blazor WebAssembly Debug demo host (/components/diagrams). No runtime exceptions were observed.
+**12/12 assertions passed** on 2026-12-16 (captured at 04:05 UTC) after merging the current bluent-v3 base including #508 using Microsoft Edge headless CDP against the real Blazor WebAssembly Debug demo host (/components/diagrams). No runtime exceptions were observed.
 
 | Assertion | Result |
 | --- | --- |

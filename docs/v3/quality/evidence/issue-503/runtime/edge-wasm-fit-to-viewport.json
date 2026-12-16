@@ -4,7 +4,7 @@
   "browser": "Microsoft Edge headless CDP",
   "renderMode": "Blazor WebAssembly Debug demo host",
   "url": "http://127.0.0.1:5204/components/diagrams",
-  "capturedAt": "2026-12-16T03:56:50.660Z",
+  "capturedAt": "2026-12-16T04:05:20.030Z",
   "checks": [
     {
       "name": "Desktop 1440 full graph fits the SVG viewport with 40px inset",

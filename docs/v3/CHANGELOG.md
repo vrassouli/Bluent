@@ -7,7 +7,7 @@
 
 - Preserve the existing Circle, Line and Rect public component APIs and SVG semantics. The shared Diagram/DrawingCanvas/ElementHost behavior and dynamic model synchronization remain owned by #488; no duplicate infrastructure, public API or JavaScript is added here.
 - Add the interactive `/components/basic-shapes` showcase with 22 controls for the public direct parameters, including live geometry/style changes, plus responsive layout, RTL, Light/Dark and keyboard-focus coverage.
-- Add source-backed v3 component documentation, design/API and API/asset inventories, a task-specific Skill, regression coverage and migration record M82. Chart Dataset #509 remains M81; AccordionPanel #507 remains M80.
+- Add source-backed v3 component documentation, design/API and API/asset inventories, a task-specific Skill, regression coverage and migration record M83. Basic Shapes #489 is M82; Chart Dataset #509 remains M81; AccordionPanel #507 remains M80.
 - This is unreleased bluent-v3 development only. Stable 2.x documentation, sources, packages, Dev/main branches, releases and deployments are unchanged.
 
 ### MdiTab / MdiTabList (#492) — multi-document lifecycle and accessible tab actions

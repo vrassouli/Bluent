@@ -24,7 +24,7 @@ public partial class DataGridCell<TItem>
     {
         var classes = Column.GetClasses(Item).ToList();
 
-        if (Column.Freezed)
+        if (Column.IsFrozen)
             classes.Add("is-frozen");
 
         if (IsHeader)
@@ -40,7 +40,7 @@ public partial class DataGridCell<TItem>
     {
         var style = Column.GetStyle();
 
-        if (Column.Freezed)
+        if (Column.IsFrozen)
         {
             var offset = FrozenOffset.ToString(CultureInfo.InvariantCulture);
             style += ";inset-inline-start:" + offset + "px";
@@ -58,10 +58,34 @@ public partial class DataGridCell<TItem>
         {
             return builder =>
             {
-                builder.OpenElement(0, "div");
-                builder.AddAttribute(1, "class", GetContentClass());
-                builder.AddContent(2, Column.GetHeader());
-                builder.CloseElement();
+                if (Column.Sortable)
+                {
+                    builder.OpenElement(0, "button");
+                    builder.AddAttribute(1, "type", "button");
+                    builder.AddAttribute(2, "class", "bui-data-grid-sort-button");
+                    builder.AddAttribute(3, "aria-label", Column.GetSortButtonLabel());
+                    builder.AddAttribute(4, "onclick", EventCallback.Factory.Create(this, Column.RequestSortAsync));
+
+                    builder.OpenElement(5, "span");
+                    builder.AddAttribute(6, "class", GetContentClass());
+                    builder.AddContent(7, Column.GetHeader());
+                    builder.CloseElement();
+
+                    builder.OpenElement(8, "span");
+                    builder.AddAttribute(9, "class", "bui-data-grid-sort-indicator");
+                    builder.AddAttribute(10, "aria-hidden", "true");
+                    builder.AddContent(11, Column.GetSortIndicator());
+                    builder.CloseElement();
+
+                    builder.CloseElement();
+                }
+                else
+                {
+                    builder.OpenElement(0, "div");
+                    builder.AddAttribute(1, "class", GetContentClass());
+                    builder.AddContent(2, Column.GetHeader());
+                    builder.CloseElement();
+                }
             };
         }
 

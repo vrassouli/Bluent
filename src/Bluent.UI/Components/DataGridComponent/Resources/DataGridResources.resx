@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -6,4 +6,4 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="UnableToLoadRecords" xml:space="preserve"><value>Unable to load records.</value></data>
   <data name="NoRecordsToDisplay" xml:space="preserve"><value>No records to display.</value></data>
-</root>
+<data name="SortColumnAscending" xml:space="preserve"><value>Sort {0} in ascending order</value></data><data name="SortColumnDescending" xml:space="preserve"><value>Sort {0} in descending order</value></data><data name="ClearColumnSort" xml:space="preserve"><value>Clear sorting for {0}</value></data></root>
