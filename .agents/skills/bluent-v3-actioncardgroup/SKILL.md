@@ -7,7 +7,7 @@ Use this Skill when implementing, reviewing, documenting or debugging the indepe
 - Issue: https://github.com/vrassouli/Bluent/issues/525
 - Canonical component record: `docs/v3/components/action-card-group.md`
 - Design/API contract: `docs/v3/design/ACTIONCARDGROUP-DESIGN-AND-API-CONTRACT.md`
-- Migration impact: M93 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Migration impact: M94 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Owned Penpot file: Bluent v3 Design System, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 116 `a65f3fc3-f6d0-80b7-8009-1c5284484624`, boards `a65f3fc3-f6d0-80b7-8009-1c528481a768`, `a65f3fc3-f6d0-80b7-8009-1c52f554c10a`, `a65f3fc3-f6d0-80b7-8009-1c5312525638`.
 - Source: `src/Bluent.UI/Components/ActionCardComponent/ActionCardGroup.razor(.cs)`; style: `src/Bluent.UI/Styles/Components/_action-card-group.scss`.
 - Demo: `src/Bluent.UI.Demo.Pages/Pages/Components/ActionCardGroups.razor`; production Server probe: `src/Bluent.UI.Demo.SSR/Components/Pages/ActionCardGroupServerProbe.razor`.
