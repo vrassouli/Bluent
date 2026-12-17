@@ -79,7 +79,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI', 'ActionCardGroup'): (525, 'src/Bluent.UI.Demo.Pages/Pages/Components/ActionCards.razor', 'markup'),
     ('Bluent.UI', 'MenuDivider'): (526, 'src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor', 'markup'),
     ('Bluent.UI', 'MenuItemGroup'): (527, 'src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor', 'markup'),
-    ('Bluent.UI', 'ToolbarButtonItem'): (528, None, 'source-only'),
+    ('Bluent.UI', 'ToolbarButtonItem'): (528, 'src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonItems.razor', 'markup'),
     ('Bluent.UI', 'ToolbarDivider'): (529, 'src/Bluent.UI.Demo.Pages/Pages/Components/Diagrams.razor', 'markup'),
     ('Bluent.UI.Charts', 'Colors'): (530, 'src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor', 'markup'),
     ('Bluent.UI.Charts', 'Legend'): (531, 'docs/components/chart.md', 'markup'),
@@ -108,6 +108,12 @@ NON_CONSUMER_COMPONENTS = {
     "HierarchyTreeItem": "Recursive renderer instantiated by HierarchyTreeBrowser; consumers use browser",
 }
 V3_ROUTE_OVERRIDES = {
+    ("Bluent.UI", "ToolbarButtonItem"): {
+        "documentationRoute": "docs/v3/components/toolbar-button-item.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonItems.razor",
+        "skillRoute": ".agents/skills/bluent-v3-toolbarbuttonitem/SKILL.md",
+        "designRoute": "docs/v3/design/TOOLBAR-BUTTON-ITEM-DESIGN-AND-API-CONTRACT.md",
+    },
     ("Bluent.UI", "CardHeader"): {
         "documentationRoute": "docs/v3/components/card-header.md",
         "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",

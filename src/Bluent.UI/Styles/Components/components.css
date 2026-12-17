@@ -7725,6 +7725,39 @@ button.bui-tag:disabled {
   background-color: inherit;
 }
 
+.bui-toolbar-button:focus-visible {
+  outline: 2px solid var(--bui-button-focus-ring-color, var(--colorBrandBackground));
+  outline-offset: 2px;
+}
+
+[data-bui-theme=dark] .bui-toolbar-button:focus-visible {
+  outline-color: var(--bui-button-focus-ring-color, var(--colorBrandForeground2));
+}
+
+.bui-toolbar-button:disabled:focus-visible {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .bui-toolbar-button {
+    color: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+  .bui-toolbar-button:focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+  .bui-toolbar-button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bui-toolbar-button {
+    transition: none;
+  }
+}
 .toolbar-divider {
   box-sizing: border-box;
   display: flex;
