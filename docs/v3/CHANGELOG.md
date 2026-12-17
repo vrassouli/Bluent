@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### ActionCardGroup (#525) — independent public contract and showcase
+
+- Preserve the existing ChildContent-only CLR API and component-owned semantic group root; no new public parameter, enum, dependency, JS module or global token is added.
+- Add an independent group-focused showcase with native action/link/disclosure composition, a separate HeaderAction, caller ARIA/data attributes and Persian RTL.
+- Add the canonical v3 component reference, Fluent-aligned editable Penpot/API contract, source API/asset inventory, M93 migration note, focused renderer tests, task Skill and retained browser evidence. The new demo is also mounted in a production InteractiveServer compatibility route.
+- Published Chrome/Edge × WebAssembly/InteractiveServer local browser validation passes 48/48 assertions with zero runtime/network errors. This remains unreleased v3 work on the isolated task branch; existing stable 2.x source, docs, assets and packages are unchanged.
+
+
 ### DrawingCanvas (#510) — standalone consumer contract and responsive showcase
 
 - Preserve the existing DrawingCanvas public API and reuse the runtime implementation completed by #488; reuse FitToViewportAsync and viewport observation delivered by #503 / PR #677.

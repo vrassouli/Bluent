@@ -1,0 +1,57 @@
+@page "/components/action-card-groups"
+@namespace Bluent.UI.Demo.Pages.Components
+<PageTitle>ActionCardGroup | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12">
+    <ShowcaseHeader Title="ActionCardGroup" Purpose="Compose related ActionCards inside one named semantic group while each card retains its own native action, link and disclosure controls." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="ChildContent plus inherited Id, Class, Style, AdditionalAttributes and Tooltip members. The group owns role=group only; it does not own selection or keyboard navigation." SourcePath="ActionCardComponent/ActionCardGroup.razor" Notes="The group is a structural wrapper, not a whole-group click target. Child ActionCards own action emphasis, keyboard activation, disclosure and focus." />
+    <section class="mt-5">
+        <h2 class="h5">Stacked composition</h2>
+        <p class="text-muted">One shared surface and boundary; separators distinguish independent items. The wrapper itself is not tabbable.</p>
+        <div class="p-4 rounded-4" data-demo-action-card-group-surface>
+            <ActionCardGroup aria-label="Workspace settings" data-testid="action-card-group-primary">
+                <ActionCard Icon="@FluentIcons.PersonSettings" Title="Profile" Description="Manage your personal information and regional preferences" Href="/components/action-card-groups#profile-details"><ChildContent><p class="mb-0" id="profile-details">Profile details are managed independently from the surrounding group.</p></ChildContent></ActionCard>
+                <ActionCard Icon="@FluentIcons.ShieldCheckmark" Title="Security" Description="Review sign-in methods and account protection" OnClick="OpenSecurity" @bind-IsExpanded="_securityExpanded"><ChildContent><ul class="mb-0"><li>Review recovery options.</li><li>Check recent sign-in activity.</li></ul></ChildContent></ActionCard>
+                <ActionCard Icon="@FluentIcons.History" Title="Activity history" Description="Review recent changes in this workspace" OnClick="OpenActivity" />
+            </ActionCardGroup>
+        </div>
+        <p class="mt-3 mb-0 caption1" role="status" data-testid="action-card-group-feedback">@_feedback</p>
+    </section>
+    <section class="mt-5">
+        <h2 class="h5">Independent header action and disclosure</h2>
+        <p class="text-muted">HeaderAction remains a sibling of the primary action and disclosure control. The group does not intercept either interaction.</p>
+        <ActionCardGroup aria-label="Report settings" data-testid="action-card-group-header-action">
+            <ActionCard Icon="@FluentIcons.DocumentBulletList" Title="Monthly reports" Description="Run a report or expand the available report types" OnClick="OpenReports" @bind-IsExpanded="_reportsExpanded">
+                <HeaderAction><Button Size="ButtonSize.Small" Appearance="ButtonAppearance.Subtle" Text="Export" Icon="@FluentIcons.ArrowExport" aria-label="Export monthly reports" OnClick="ExportReports" /></HeaderAction>
+                <ChildContent><ul class="mb-0"><li>Operational summary</li><li>Usage and adoption</li><li>Audit history</li></ul></ChildContent>
+            </ActionCard>
+        </ActionCardGroup>
+    </section>
+    <section class="mt-5">
+        <h2 class="h5">Persian and RTL</h2>
+        <p class="text-muted">The visual layout follows the writing direction. DOM order and native Tab order are unchanged.</p>
+        <div dir="rtl" lang="fa-IR" class="p-4 rounded-4" data-demo-action-card-group-rtl>
+            <ActionCardGroup aria-label="تنظیمات فضای کاری" data-testid="action-card-group-rtl">
+                <ActionCard Title="پروفایل کاربری" Description="مدیریت اطلاعات و تنظیمات شخصی" Href="/components/action-card-groups#profile-details" />
+                <ActionCard Title="امنیت حساب" Description="روش‌های ورود و حفاظت حساب را بررسی کنید" OnClick="OpenSecurity" />
+                <ActionCard Title="تاریخچه فعالیت" Description="تغییرات اخیر فضای کاری را مشاهده کنید" OnClick="OpenActivity" />
+            </ActionCardGroup>
+        </div>
+    </section>
+    <section class="mt-5">
+        <h2 class="h5">Semantic boundary</h2>
+        <ul>
+            <li>The root always exposes <code>role="group"</code>; caller <code>aria-label</code> or <code>aria-labelledby</code> names it.</li>
+            <li>The group wrapper does not add a Tab stop, selection state, roving focus or arrow-key behavior.</li>
+            <li>ActionCard owns native button/link activation, disabled behavior and disclosure semantics.</li>
+            <li>Use a static group when composing multiple independent controls. Do not nest interactive controls inside another active control.</li>
+        </ul>
+    </section>
+</div>
+@code {
+    private bool _securityExpanded;
+    private bool _reportsExpanded;
+    private string _feedback = "No group child action selected.";
+    private Task OpenSecurity() { _feedback = "Security action activated."; return Task.CompletedTask; }
+    private Task OpenActivity() { _feedback = "Activity history action activated."; return Task.CompletedTask; }
+    private Task OpenReports() { _feedback = "Monthly reports action activated."; return Task.CompletedTask; }
+    private Task ExportReports() { _feedback = "Export header action activated."; return Task.CompletedTask; }
+}
