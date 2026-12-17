@@ -127,3 +127,12 @@ The exact task branch was rebased onto current `bluent-v3` commit `f3078dc6` aft
 Reviewed source tree: `b0bcd27f` (before the final evidence-only update). Post-rebase verification: focused Tab + TabList **15/15**; full Release build **0 warnings / 0 errors**; full solution tests **895/895**; quality-contract tests **56/56**; docs **0 findings**; Skills **7 reviewed / 0 errors**; Markdown links **550 / 0 broken**; public inventory **66/66**; inventory regression tests **20/20**; regenerated combined CSS contains TabList, CardPreview and ActionCardGroup styles; `git diff --check` passed.
 
 This is the delegated AI review and acceptance record, not a human designer signature or maintainer-authored review. Exact-head hosted CI must complete on the rewritten branch before merge. Native Windows Contrast Themes, independent human designer sign-off and spoken Narrator/NVDA/VoiceOver acceptance remain unclaimed. No Dev/main merge, NuGet publish, tag or deployment is part of this issue.
+
+
+## Final base refresh after ActionCardGroup closeout (2026-12-17)
+
+Rebased onto the `bluent-v3` closeout commit `856426939ca264f06a29a2106b499039465bf19a` from PR #693. The shared `docs/v3/README.md` conflict was resolved by preserving the closed/Done ActionCardGroup #525 record and the Tab #523 entry. Migration order remains ActionCardGroup M94, Tab M95. This update only adds the later integration-base documentation; Tab product source and its 11-parameter API were unchanged.
+
+Exact task source head: `d0944f7fae6d7aa142cd313fb6f4447fa40f5564`. Verification: Tab + TabList **15/15**; full Release build **0 warnings / 0 errors**; full solution tests **895/895**; quality contract **56/56**; docs **0 findings**; Skills **7 files / 0 errors**; Markdown **550 files / 0 broken**; API inventory **66/66**; inventory tests **20/20**; SCSS build passed; `git diff --check` passed. The combined stylesheet remains generated from sources and includes TabList, CardPreview and ActionCardGroup rules.
+
+This is an AI-performed technical/design/accessibility review, not a human design approval or formal human reviewer sign-off. Fresh exact-head hosted CI remains the final automated gate. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver sessions were not performed and are not claimed.

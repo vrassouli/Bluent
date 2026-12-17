@@ -97,3 +97,12 @@ Verified on the rebased source tree at `b0bcd27f`:
 - `git diff --check` passed.
 
 Fresh exact-head hosted CI is required for the rewritten task branch. The earlier green CI remains historical evidence for the previous head and is not substituted for the new run. Existing limitations remain: no independent human designer sign-off, native Windows Contrast Themes run or spoken screen-reader acceptance is claimed. The existing 2.x reference/packages and stable branches remain untouched.
+
+
+## Post-ActionCardGroup closeout rebase (2026-12-17)
+
+After ActionCardGroup #525 closeout PR #693 merged, `bluent-v3` advanced to `856426939ca264f06a29a2106b499039465bf19a`. The Tab task branch was rebased onto this exact base; the README conflict was resolved by retaining the current #525 closed/Done record and the Tab #523 entry. The current migration ledger keeps ActionCardGroup at **M94** and Tab at **M95**. No Tab implementation/API changes were required by this docs-only base update.
+
+Current reviewed task source head: `d0944f7fae6d7aa142cd313fb6f4447fa40f5564`. Local checks on this tree: focused Tab + TabList **15/15**; Release solution build **0 warnings / 0 errors**; full solution tests **895/895**; quality contract suite **56/56**; docs contract **0 findings**; Skills contract **7 reviewed files / 0 errors**; Markdown links **550 files / 0 broken**; public API inventory **66/66**; inventory regression tests **20/20**; SCSS build passed; `git diff --check` passed. The regenerated combined CSS retains TabList, CardPreview and ActionCardGroup styling.
+
+The latest task head still needs a fresh exact-head GitHub Actions run. Previous green hosted runs belong to earlier heads and are not substituted. The review remains AI-performed; no independent human designer sign-off, native Windows Contrast Themes session, or spoken screen-reader acceptance is claimed. No stable branch, released 2.x package, tag or deployment is changed.
