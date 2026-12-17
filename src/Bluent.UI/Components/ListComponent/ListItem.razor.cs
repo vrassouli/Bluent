@@ -18,6 +18,8 @@ public partial class ListItem
     [Parameter] public object? Data { get; set; }
     [Parameter] public string? Text { get; set; }
     [Parameter] public IconDefinition? Icon { get; set; }
+    [Parameter] public ListItemSize Size { get; set; } = ListItemSize.Medium;
+    [Parameter] public ListItemAppearance Appearance { get; set; } = ListItemAppearance.Standard;
     // [Parameter] public bool? Draggable { get; set; }
     // [Parameter] public Func<object> DragData { get; set; }
     [Parameter] public bool Selected { get; set; }
@@ -33,9 +35,15 @@ public partial class ListItem
     internal bool IsLink => !string.IsNullOrEmpty(Href);
 
     internal bool IsDisabledItem =>
-        AdditionalAttributes?.TryGetValue("disabled", out var value) == true &&
-        (value is true ||
-         string.Equals(Convert.ToString(value), "true", StringComparison.OrdinalIgnoreCase));
+        AdditionalAttributes?.Any(attribute =>
+            string.Equals(attribute.Key, "disabled", StringComparison.OrdinalIgnoreCase) &&
+            attribute.Value is not null &&
+            attribute.Value is not null && attribute.Value is not false) == true;
+
+    private IEnumerable<KeyValuePair<string, object>> NonButtonAttributes =>
+        AdditionalAttributes?.Where(attribute =>
+            !string.Equals(attribute.Key, "disabled", StringComparison.OrdinalIgnoreCase)) ??
+        Enumerable.Empty<KeyValuePair<string, object>>();
 
     private object GetItemId() =>
         AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("id", out var customId)
@@ -147,6 +155,12 @@ public partial class ListItem
 
         if (Selected)
             yield return "selected";
+
+        if (Size != ListItemSize.Medium)
+            yield return Size.ToString().ToLowerInvariant();
+
+        if (Appearance != ListItemAppearance.Standard)
+            yield return Appearance.ToString().ToLowerInvariant();
     }
 
     private async Task ClickHandler()
@@ -229,12 +243,21 @@ public partial class ListItem
     private void RenderLegacyItem(RenderTreeBuilder builder)
     {
         builder.OpenElement(0, GetItemTag());
-        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddMultipleAttributes(1, NonButtonAttributes);
         builder.AddAttribute(2, "id", GetItemId());
         builder.AddAttribute(3, "class", GetComponentClass());
         builder.AddAttribute(4, "style", Style);
         builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-        if (IsLink)
+        if (IsDisabledItem)
+        {
+            builder.AddAttribute(6, "aria-disabled", "true");
+            if (IsLink)
+            {
+                builder.AddAttribute(7, "role", "link");
+                builder.AddAttribute(8, "tabindex", -1);
+            }
+        }
+        if (IsLink && !IsDisabledItem)
             builder.AddAttribute(9, "href", Href);
 
         builder.OpenRegion(10);
@@ -262,7 +285,7 @@ public partial class ListItem
                 builder.OpenElement(3, "span");
                 builder.AddAttribute(4, "class", "bui-dropdown-option-check");
                 builder.AddAttribute(5, "aria-hidden", "true");
-                builder.AddContent(6, "✓");
+                builder.AddContent(6, "\u2713");
                 builder.CloseElement();
             }
         }
@@ -281,7 +304,7 @@ public partial class ListItem
     private void RenderSelectionItem(RenderTreeBuilder builder)
     {
         builder.OpenElement(0, "div");
-        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddMultipleAttributes(1, NonButtonAttributes);
         builder.AddAttribute(3, "id", GetItemId());
         builder.AddAttribute(4, "class", GetComponentClass());
         builder.AddAttribute(5, "style", Style);
@@ -304,7 +327,7 @@ public partial class ListItem
             {
                 builder.OpenElement(3, "span");
                 builder.AddAttribute(4, "class", "bui-list-option-check");
-                builder.AddContent(5, "✓");
+                builder.AddContent(5, "\u2713");
                 builder.CloseElement();
             }
 
@@ -318,17 +341,20 @@ public partial class ListItem
         builder.CloseRegion();
         builder.CloseElement();
     }
+
     private void RenderDataListStaticItem(RenderTreeBuilder builder)
     {
         builder.OpenElement(0, "div");
-        builder.AddMultipleAttributes(1, AdditionalAttributes);
+        builder.AddMultipleAttributes(1, NonButtonAttributes);
         builder.AddAttribute(2, "id", GetItemId());
         builder.AddAttribute(3, "class", GetComponentClass());
         builder.AddAttribute(4, "style", Style);
         builder.AddAttribute(5, "role", "listitem");
-        builder.AddContent(6, ItemContent);
+        builder.AddAttribute(6, "aria-disabled", IsDisabledItem ? "true" : null);
+        builder.AddContent(7, ItemContent);
         builder.CloseElement();
     }
+
     private void RenderPlainListItem(RenderTreeBuilder builder)
     {
         builder.OpenElement(0, "li");
@@ -339,13 +365,25 @@ public partial class ListItem
         if (IsLink)
         {
             builder.OpenElement(0, "a");
-            builder.AddMultipleAttributes(1, AdditionalAttributes);
+            builder.AddMultipleAttributes(1, NonButtonAttributes);
             builder.AddAttribute(2, "id", GetItemId());
             builder.AddAttribute(3, "class", "content");
-            builder.AddAttribute(4, "href", Href);
-            builder.AddAttribute(5, "aria-current", Selected ? "page" : null);
-            builder.AddAttribute(6, "onclick", EventCallback.Factory.Create(this, ClickHandler));
-            builder.AddContent(7, ItemContent);
+            builder.AddAttribute(4, "aria-current", Selected ? "page" : null);
+
+            if (IsDisabledItem)
+            {
+                // Keep the destination discoverable without leaving an active hyperlink.
+                builder.AddAttribute(5, "role", "link");
+                builder.AddAttribute(6, "aria-disabled", "true");
+                builder.AddAttribute(7, "tabindex", -1);
+            }
+            else
+            {
+                builder.AddAttribute(8, "href", Href);
+                builder.AddAttribute(9, "onclick", EventCallback.Factory.Create(this, ClickHandler));
+            }
+
+            builder.AddContent(10, ItemContent);
             builder.CloseElement();
         }
         else if (OnClick.HasDelegate)
@@ -362,10 +400,11 @@ public partial class ListItem
         else
         {
             builder.OpenElement(20, "div");
-            builder.AddMultipleAttributes(21, AdditionalAttributes);
+            builder.AddMultipleAttributes(21, NonButtonAttributes);
             builder.AddAttribute(22, "id", GetItemId());
             builder.AddAttribute(23, "class", "content");
-            builder.AddContent(24, ItemContent);
+            builder.AddAttribute(24, "aria-disabled", IsDisabledItem ? "true" : null);
+            builder.AddContent(25, ItemContent);
             builder.CloseElement();
         }
 

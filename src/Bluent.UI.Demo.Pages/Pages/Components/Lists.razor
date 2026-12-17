@@ -21,6 +21,28 @@
             </ItemsList>
         </section>
 
+        <h3>ListItem size and appearance</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ItemsList SelectionMode="SelectionMode.None" aria-label="List item size and appearance examples">
+                <ListItem Text="Small - Standard" Size="ListItemSize.Small" />
+                <ListItem Text="Medium - Standard" />
+                <ListItem Text="Large - Standard" Size="ListItemSize.Large" />
+                <ListItem Text="Small - Subtle" Size="ListItemSize.Small" Appearance="ListItemAppearance.Subtle" />
+                <ListItem Text="Medium - Subtle" Appearance="ListItemAppearance.Subtle" />
+                <ListItem Text="Large - Subtle" Size="ListItemSize.Large" Appearance="ListItemAppearance.Subtle" />
+                <ListItem Text="Small - Outlined" Size="ListItemSize.Small" Appearance="ListItemAppearance.Outlined" />
+                <ListItem Text="Medium - Outlined" Appearance="ListItemAppearance.Outlined" />
+                <ListItem Text="Large - Outlined" Size="ListItemSize.Large" Appearance="ListItemAppearance.Outlined" />
+                <ListItem Text="Disabled destination" Href="/components/lists" disabled />
+            </ItemsList>
+        </section>
+        <h3>Persian RTL navigation</h3>
+        <section class="p-7 rounded-5 shadow-3">
+            <ItemsList SelectionMode="SelectionMode.None" id="persian-list" aria-label="@("\u0641\u0647\u0631\u0633\u062A \u0646\u0645\u0648\u0646\u0647 \u0641\u0627\u0631\u0633\u06CC")" lang="fa" dir="rtl">
+                <ListItem Text="@("\u06AF\u0632\u0627\u0631\u0634\u200C\u0647\u0627\u06CC \u0645\u0627\u0644\u06CC")" Href="/reports" />
+                <ListItem Text="@("\u0627\u0633\u0646\u0627\u062F \u0627\u062E\u06CC\u0631")" Href="/reports" />
+            </ItemsList>
+        </section>
         <h3>Multiselect</h3>
         <section class="p-7 rounded-5 shadow-3">
             <ItemsList SelectionMode="SelectionMode.Multiple" SelectedItemsChanged="SelectedItemsChanged" aria-label="Choose categories">
@@ -147,7 +169,7 @@
 
         <h3>Data List</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <DataList TItem="DataGridSampleModel"
+            <DataList TItem="DataGridSampleModel" aria-label="People records"
                       Items="_dataSource"
                       @bind-SelectedData=_selectedDataListItems
                       SelectionMode="SelectionMode.Multiple"

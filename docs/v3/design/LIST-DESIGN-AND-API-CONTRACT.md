@@ -103,3 +103,17 @@ Evidence: [the zoom QA report](../quality/evidence/issue-468/zoom/edge-server-na
 The four-cell Chrome/Edge × WebAssembly/production InteractiveServer matrix is recorded in [the #468 browser evidence report](../quality/evidence/issue-468/README.md): 20/20 assertions passed in each cell. Renderer contract coverage is `ItemsListRenderSemanticsTests`. The browser probe uses Chromium DevTools Protocol to drive the real Blazor event handlers and capture DOM/AX diagnostics.
 
 Chromium forced-colors and reduced-motion are browser emulations, not native Windows Contrast Themes verification. Chromium accessibility-tree output is diagnostic, not spoken Narrator/NVDA/VoiceOver acceptance. A separate native Windows 11 High Contrast White run with headed Edge, Windows UI Automation and NVDA 2026.3.2 passed 7/7 checks. NVDA speech-event evidence covers the four exercised option names and native ArrowDown/Space paths only; other contrast palettes, Narrator, JAWS, VoiceOver and comprehensive spoken-content acceptance remain unverified. The issue-specific Figma fallback boards are editable and carry delegated AI technical review status. The original Penpot Page 85 remains Draft / Review Required while its MCP connection is unavailable. Do not infer independent human design approval or pixel-diff parity from the design boards or browser screenshots.
+
+## Issue #524 ListItem design provenance
+
+The independent ListItem design is in the owned Penpot file **Bluent v3 Design System**, Page 115 (`9496bca2-43d8-8054-8009-1b4ad16c4677`). Page 115 is marked AI REVIEWED.
+
+The page contains three editable issue-specific boards:
+
+- Anatomy, API and semantics: `9496bca2-43d8-8054-8009-1b4afedc2319`.
+- Size, appearance and state matrix: `9496bca2-43d8-8054-8009-1b4b6c814977`.
+- Keyboard, ARIA and RTL: `9496bca2-43d8-8054-8009-1b4b7051c635`.
+
+All three boards are marked **AI REVIEWED - DESIGN ACCEPTED (DELEGATED)** after source/API/behavior and browser-state review. This is an AI-performed design review, not an independent human designer signature or pixel-diff certification. This issue-specific Penpot page is separate from the existing #468 List design artifact on Page 85.
+
+The #524 API extension is intentionally narrow: `ListItemSize` and `ListItemAppearance` affect visual presentation only. `ItemsList` continues to own collection semantics, selection and keyboard behavior. Disabled remains a native HTML boolean attribute; no typed `Disabled` parameter is added. No density API, hierarchy, drag/drop, provider or virtualization behavior is introduced by this issue.
