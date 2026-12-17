@@ -33,8 +33,18 @@ Independent documentation, design, runnable demo and verification for the existi
 | Production static assets | Pass | Component CSS 200 / 210,211 bytes; app scoped CSS 200 / 250 bytes; computed Segoe UI styles confirmed |
 | Responsive / RTL spot check | Pass | Chrome viewport 320 × 800; Persian RTL section present and rendered |
 | Browser diagnostics | Pass | No console errors or page exceptions in the checked Chrome session |
-| Chrome/Edge WebAssembly matrix | Partial | Edge and WebAssembly cells not completed in this local session |
+| WebKit / macOS / production InteractiveServer D2-D5 | Pass | 35 assertions passed, 0 errors; job 154078273799 on run 49905269944; retained trace/screenshots/server diagnostics artifact linked below |
+| Hosted Chrome/Edge browser matrix | Pass | Exact-head PR CI: Chrome and Edge, Server and WebAssembly cells passed; local-only coverage remains narrower than hosted coverage |
 | Native contrast / physical touch / spoken AT | Not run | Not claimed |
-| Exact-head hosted PR CI | Pending | Required before Review |
+| Exact-head hosted PR CI | Pass | All required PR checks passed on `888b41fb461a7ec2d30d4923d8126f7e8245eb94`; see PR check links below |
 
 The first published-host attempt was invalid because the process used the repository directory as its content root. Re-running the published DLL from `C:\Temp\Bluent-515-publish` fixed static asset resolution; this was a test-host launch correction, not a product-code defect.
+
+
+## Exact-head hosted CI evidence
+
+- PR: [#690](https://github.com/vrassouli/Bluent/pull/690), reviewed head `888b41fb461a7ec2d30d4923d8126f7e8245eb94`.
+- The required exact-head PR checks all passed, including [Chrome/Edge browser compatibility matrix](https://github.com/vrassouli/Bluent/actions/runs/49905269708), [WebKit / macOS / InteractiveServer D2-D5](https://github.com/vrassouli/Bluent/actions/runs/49905269944), [baseline quality](https://github.com/vrassouli/Bluent/actions/runs/49905269744), [Component Lab](https://github.com/vrassouli/Bluent/actions/runs/49905269671), [interaction source](https://github.com/vrassouli/Bluent/actions/runs/49905269651), [Firefox portal](https://github.com/vrassouli/Bluent/actions/runs/49905269683), [local package boundary](https://github.com/vrassouli/Bluent/actions/runs/49905269682), [token contract](https://github.com/vrassouli/Bluent/actions/runs/49905269729), [Skill routing](https://github.com/vrassouli/Bluent/actions/runs/49905269721), and [documentation contract](https://github.com/vrassouli/Bluent/actions/runs/49905269637).
+- WebKit result: **35 passed, 0 errors** against the production-published InteractiveServer host on macOS. The workflow run is attempt 3; earlier orchestration attempts were cancelled before the probe step. [Retained WebKit artifact](https://github.com/vrassouli/Bluent/actions/runs/49905269944/artifacts/17083739254) (trace, screenshots and server diagnostics).
+- The WebKit D2-D5 probe validates shared Popover/Dialog/portal ownership, theme and RTL context, focus and route teardown behavior. It is shared platform evidence, not a CardPreview-specific visual parity test.
+- CI browser emulation and Chromium/WebKit accessibility inspection do not establish native operating-system contrast acceptance, physical-device touch acceptance, spoken screen-reader acceptance, pixel-diff certification or WCAG certification. These remain unclaimed.

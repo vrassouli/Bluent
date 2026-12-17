@@ -1,6 +1,6 @@
 # Issue #515 — delegated AI review record
 
-**Review status:** implementation and local acceptance checks complete; awaiting exact-head hosted PR CI and maintainer integration approval.
+**Review status:** delegated AI technical/design review and acceptance checks complete; exact-head hosted PR CI passed. Awaiting maintainer-authorized integration into `bluent-v3`.
 
 ## Reviewed scope
 
@@ -26,7 +26,7 @@
 | Resolved | HtmlRenderer emits Persian as numeric entities | Assertions cover actual serialized output |
 | Resolved | Preview had no clipping and common media could exceed inline bounds | Parent Card SCSS updated; compiled CSS and minified asset regenerated |
 | Resolved | First production probe was launched with repository root as content root, so published static-asset endpoints returned empty bodies | Re-launched from the publish directory; CSS endpoint returns 210,211 bytes and app scoped CSS 250 bytes; Chrome computed styles now resolve to Fluent/Segoe UI |
-| Open external | Exact-head hosted PR CI | Must pass before moving issue to Review |
+| Resolved | Exact-head hosted PR CI | All required checks passed on `888b41fb461a7ec2d30d4923d8126f7e8245eb94`; WebKit PR run attempt 3 passed 35/35 with 0 errors |
 
 ## Verification performed
 
@@ -38,10 +38,11 @@
 - Production-published InteractiveServer host: `/compatibility/card-preview-server` and `/components/card-previews` loaded in Chrome at 320 × 800. InteractiveServer ready marker present; computed body font resolves to Segoe UI; published component CSS served with 200 and 210,211 bytes; app scoped CSS served with 200 and 250 bytes; browser diagnostics had no console errors or page exceptions.
 - Persian RTL section rendered in the production showcase. The page includes vertical/horizontal parent layouts, Logo/media-only cases, Card size/appearance variants, and independent child actions.
 
+- Exact-head hosted PR CI on `888b41fb461a7ec2d30d4923d8126f7e8245eb94`: all required checks passed. Chrome/Edge Server and WebAssembly compatibility cells passed; hosted Firefox portal and WebKit macOS InteractiveServer D2-D5 passed. WebKit job 154078273799 (run 49905269944, attempt 3) passed **35/35 assertions, 0 errors** and uploaded [trace/screenshot/server-diagnostics artifact](https://github.com/vrassouli/Bluent/actions/runs/49905269944/artifacts/17083739254).
 ## Not claimed / remaining boundary
 
-- Edge and WebAssembly browser cells were not successfully exercised in this local session.
+- Edge and WebAssembly browser cells were not exercised in the local manual session; the exact-head hosted CI matrix separately passed Chrome/Edge × Server/WebAssembly. No local Edge/WASM run is claimed.
 - No native OS contrast-theme, physical touch-device or spoken screen-reader test is claimed.
 - Chromium semantic snapshot is not spoken assistive-technology acceptance.
 - Penpot is an editable engineering proposal; no independent human designer sign-off or pixel-diff certification is claimed.
-- Hosted exact-head CI and maintainer-approved merge into `bluent-v3` remain external workflow gates. Do not merge to Dev/main, publish NuGet, tag or deploy.
+- Maintainer-authorized integration into `bluent-v3` remains the remaining workflow gate; the task PR is kept open and unmerged. Do not merge to Dev/main, publish NuGet, tag or deploy.
