@@ -184,8 +184,8 @@
         ["Third"] = 3
     };
 
-    // Static prerender markup and the Blazor boot script can both exist before
-    // the WebAssembly renderer has attached its delegated event handlers. Only
+    // Static prerender markup can exist before the InteractiveServer circuit
+    // or WebAssembly renderer has attached its delegated event handlers. Only
     // advertise readiness after the first interactive render has completed.
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
