@@ -59,5 +59,50 @@ namespace Bluent.UI.Components.DropdownListComponent.Resources {
                 resourceCulture = value;
             }
         }
+
+/// <summary>
+        ///   Looks up a localized string similar to Clear filter.
+        /// </summary>
+        internal static string ClearFilter {
+            get {
+                return ResourceManager.GetString("ClearFilter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Filter options.
+        /// </summary>
+        internal static string FilterOptions {
+            get {
+                return ResourceManager.GetString("FilterOptions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Options.
+        /// </summary>
+        internal static string Options {
+            get {
+                return ResourceManager.GetString("Options", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        internal static string Search {
+            get {
+                return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select....
+        /// </summary>
+        internal static string Select___ {
+            get {
+                return ResourceManager.GetString("Select...", resourceCulture);
+            }
+        }
     }
 }
