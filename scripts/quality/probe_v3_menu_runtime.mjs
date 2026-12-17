@@ -220,6 +220,14 @@ const state = String.raw`(() => {
   const menu = surface?.querySelector('[role="menu"]') ?? null;
   const visible = !!surface && !surface.classList.contains('hidden') && surface.classList.contains('show');
   const items = menu ? [...menu.querySelectorAll('[role="menuitem"]')].filter(x => x.closest('[role="menu"]') === menu) : [];
+  const groups = menu ? [...menu.querySelectorAll('[role="group"]')].filter(x => x.closest('[role="menu"]') === menu).map(group => ({
+    id:group.id,
+    role:group.getAttribute('role'),
+    labelledBy:group.getAttribute('aria-labelledby'),
+    label:document.getElementById(group.getAttribute('aria-labelledby'))?.textContent?.trim() ?? null,
+    tabindex:group.getAttribute('tabindex'),
+    items:[...group.querySelectorAll('[role="menuitem"]')].filter(x => x.closest('[role="menu"]') === menu).map(x => x.textContent?.trim() ?? '')
+  })) : [];
   const active = document.activeElement;
   const rect = el => { const r = el?.getBoundingClientRect(); return r ? {x:r.x,y:r.y,width:r.width,height:r.height,top:r.top,right:r.right,bottom:r.bottom,left:r.left} : null; };
   return { triggerFound:!!trigger, triggerId:trigger?.id ?? null, triggerLabel:trigger?.getAttribute('aria-label') ?? trigger?.textContent?.trim() ?? null,
@@ -230,7 +238,7 @@ const state = String.raw`(() => {
     menuLabelledBy:menu?.getAttribute('aria-labelledby') ?? null, menuNameText:menu?.textContent?.trim() ?? '',
     triggerFocused:!!trigger && active === trigger, activeInside:!!menu && menu.contains(active),
     activeId:active?.id ?? null, activeTag:active?.tagName ?? null, activeConnected:active?.isConnected ?? false,
-    activeTabIndex:active instanceof HTMLElement ? active.tabIndex : null,
+    activeTabIndex:active instanceof HTMLElement ? active.tabIndex : null, groups,
     activeText:active?.textContent?.trim() ?? '', items:items.map(x=>({text:x.textContent?.trim() ?? '',tabIndex:x.getAttribute('tabindex')})),
     triggerBounds:rect(trigger), surfaceBounds:rect(surface), menuBounds:rect(menu),
     rtlDirection:menu ? getComputedStyle(menu).direction : null
@@ -355,6 +363,22 @@ try {
   check('pointer opens the detached Menu surface and updates aria-expanded', s.visible && s.expanded === 'true' && s.controlsExists && s.menuCount === 1, s);
   check('Menu root emits one semantic menu node with its caller accessible name', s.controlsExists && s.menuCount === 1 && s.menuRole === 'menu' && s.menuLabel === 'File commands', s);
   check('pointer-opened menu has a visible command list and moves focus into it', s.items.length >= 1 && s.activeInside, s);
+  check('MenuItemGroup emits two labelled semantic groups without becoming focus stops', s.groups.length === 2 && s.groups.every(g => g.role === 'group' && !!g.labelledBy && !!g.label && g.tabindex === null), s.groups);
+  check('grouped menu keeps every command in the parent keyboard sequence in rendered order', s.items.map(x => x.text).join('|') === 'New document|Open…|Save|Share link|Copy link|Help center' && s.groups[0].items.length === 3 && s.groups[1].items.length === 2, { items:s.items, groups:s.groups });
+  const documentGroupAx = await cdp.accessibleNode('#' + s.surfaceId + ' [data-testid="menuitemgroup-document"]', 'group');
+  check('browser accessibility tree exposes the visible Document group name', documentGroupAx.role === 'group' && documentGroupAx.name === 'Document' && !documentGroupAx.ignored, documentGroupAx);
+  for (const width of [390, 320]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height:900, deviceScaleFactor:1, mobile:false });
+    const narrowGroups = await cdp.evaluate('(() => { const surface = document.getElementById(' + JSON.stringify(s.surfaceId) + '); const menu = surface?.querySelector("[role=menu]"); const groups = menu ? [...menu.querySelectorAll("[role=group]")].filter(g => g.closest("[role=menu]") === menu).map(g => { const r = g.getBoundingClientRect(); return { left:r.left, right:r.right, width:r.width, labelled:!!document.getElementById(g.getAttribute("aria-labelledby")) }; }) : []; const r = surface?.getBoundingClientRect(); return { viewport:innerWidth, documentWidth:document.documentElement.scrollWidth, surface:r ? {left:r.left,right:r.right,width:r.width} : null, groups }; })()');
+    check('MenuItemGroup remains contained by its Menu surface at ' + width + 'px reflow', narrowGroups.viewport === width && !!narrowGroups.surface && narrowGroups.surface.width <= width + 1 && narrowGroups.groups.length === 2 && narrowGroups.groups.every(g => g.width > 0 && g.left >= narrowGroups.surface.left - 1 && g.right <= narrowGroups.surface.right + 1 && g.labelled), narrowGroups);
+  }
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width:1200, height:900, deviceScaleFactor:1, mobile:false });
+  const groupedTraversal = [];
+  for (let index = 0; index < 5; index++) {
+    await cdp.key('ArrowDown', 'ArrowDown', 40);
+    groupedTraversal.push(await cdp.evaluate('document.activeElement?.textContent?.trim() ?? null'));
+  }
+  check('ArrowDown crosses MenuItemGroup boundaries without focusing the group wrapper', groupedTraversal.join('|') === 'Open…|Save|Share link|Copy link|Help center' && (await cdp.evaluate('document.activeElement?.getAttribute("role")')) === 'menuitem', groupedTraversal);
   const fileMenuAX = await cdp.accessibleNode(`#${s.surfaceId} [role=\"menu\"]`, 'menu');
   check('browser accessibility tree computes the explicit File commands name', fileMenuAX.role === 'menu' && fileMenuAX.name === 'File commands' && !fileMenuAX.ignored, fileMenuAX);
   await cdp.screenshot('menu-open.png');
@@ -444,9 +468,10 @@ try {
   }
 
   await cdp.clickText('button', 'گزینه‌های سند');
-  const rtl = await poll(async () => cdp.evaluate(`(() => { const t=[...document.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='گزینه‌های سند'||x.textContent.trim()==='گزینه‌های سند');const id=t?.getAttribute('aria-controls'),surface=id&&document.getElementById(id),menu=surface?.querySelector('[role="menu"]');if(!surface||surface.classList.contains('hidden')||!surface.classList.contains('show'))return null;const a=t.getBoundingClientRect(),r=surface.getBoundingClientRect();return {expanded:t.getAttribute('aria-expanded'),label:menu?.getAttribute('aria-label'),dir:getComputedStyle(t).direction,surfaceDir:getComputedStyle(surface).direction,trigger:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},surface:{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};})()`), 'Persian RTL root menu opens');
+  const rtl = await poll(async () => cdp.evaluate(`(() => { const t=[...document.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')==='گزینه‌های سند'||x.textContent.trim()==='گزینه‌های سند');const id=t?.getAttribute('aria-controls'),surface=id&&document.getElementById(id),menu=surface?.querySelector('[role="menu"]');if(!surface||surface.classList.contains('hidden')||!surface.classList.contains('show'))return null;const a=t.getBoundingClientRect(),r=surface.getBoundingClientRect();return {expanded:t.getAttribute('aria-expanded'),label:menu?.getAttribute('aria-label'),dir:getComputedStyle(t).direction,surfaceDir:getComputedStyle(surface).direction,trigger:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},surface:{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height},groups:[...menu.querySelectorAll('[role="group"]')].filter(g=>g.closest('[role="menu"]')===menu).map(g=>({role:g.getAttribute('role'),labelledBy:g.getAttribute('aria-labelledby'),label:document.getElementById(g.getAttribute('aria-labelledby'))?.textContent?.trim()??null,dir:getComputedStyle(g).direction,items:[...g.querySelectorAll('[role="menuitem"]')].filter(x=>x.closest('[role="menu"]')===menu).length}))};})()`), 'Persian RTL root menu opens');
   check('Persian RTL Menu retains its caller accessible name', rtl.label === 'دستورهای سند' && rtl.expanded === 'true' && rtl.surface.width > 0 && rtl.surface.height > 0, rtl);
-  check('detached RTL Menu surface inherits the trigger writing direction', rtl.surfaceDir === rtl.dir && rtl.surfaceDir === 'rtl', rtl);
+   check('Persian RTL groups keep named semantics, RTL direction and child commands', rtl.groups.length === 2 && rtl.groups.every(g => g.role === 'group' && !!g.labelledBy && !!g.label && g.dir === 'rtl') && rtl.groups[0].items === 2 && rtl.groups[1].items === 1, rtl.groups);
+ check('detached RTL Menu surface inherits the trigger writing direction', rtl.surfaceDir === rtl.dir && rtl.surfaceDir === 'rtl', rtl);
   check('RTL BottomStart aligns the floating surface to the trigger logical start edge', Math.abs(rtl.surface.right - rtl.trigger.right) <= 8, rtl);
   await cdp.screenshot('menu-rtl-open.png');
   await cdp.key('Escape','Escape',27);
@@ -458,19 +483,20 @@ try {
   await cdp.evaluate(`document.documentElement.setAttribute('data-bui-theme','light')`);
   await cdp.click(triggerSel);
   const light = await waitState(visible, 'light theme open');
-  const lightStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),m=s?.querySelector('[role="menu"]');const c=getComputedStyle(s);return {background:c.backgroundColor,color:c.color,border:c.borderTopColor,shadow:c.boxShadow,theme:document.documentElement.getAttribute('data-bui-theme'),menuName:m?.getAttribute('aria-label')};})()`);
+  const lightStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),m=s?.querySelector('[role="menu"]');const c=getComputedStyle(s);return {background:c.backgroundColor,color:c.color,border:c.borderTopColor,shadow:c.boxShadow,theme:document.documentElement.getAttribute('data-bui-theme'),menuName:m?.getAttribute('aria-label'),groupHeading:(()=>{const h=s?.querySelector('.item-group > .title');const x=h&&getComputedStyle(h);return x?{color:x.color,fontWeight:x.fontWeight,background:x.backgroundColor}:null;})()};})()`);
   check('light theme keeps the root surface visible and named', light.visible && lightStyle.theme === 'light' && lightStyle.menuName === 'File commands', lightStyle);
   await cdp.screenshot('menu-light-open.png');
   await cdp.key('Escape','Escape',27); await waitState(hidden,'close Light menu');
   await cdp.evaluate(`document.documentElement.setAttribute('data-bui-theme','dark')`);
   await cdp.click(triggerSel);
   const dark = await waitState(visible, 'dark theme open');
-  const darkStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),m=s?.querySelector('[role="menu"]');const c=getComputedStyle(s);return {background:c.backgroundColor,color:c.color,border:c.borderTopColor,shadow:c.boxShadow,theme:document.documentElement.getAttribute('data-bui-theme'),menuName:m?.getAttribute('aria-label')};})()`);
+  const darkStyle = await cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='File actions'),s=t&&document.getElementById(t.getAttribute('aria-controls')),m=s?.querySelector('[role="menu"]');const c=getComputedStyle(s);return {background:c.backgroundColor,color:c.color,border:c.borderTopColor,shadow:c.boxShadow,theme:document.documentElement.getAttribute('data-bui-theme'),menuName:m?.getAttribute('aria-label'),groupHeading:(()=>{const h=s?.querySelector('.item-group > .title');const x=h&&getComputedStyle(h);return x?{color:x.color,fontWeight:x.fontWeight,background:x.backgroundColor}:null;})()};})()`);
   check('dark theme keeps the root surface visible and named', dark.visible && darkStyle.theme === 'dark' && darkStyle.menuName === 'File commands', darkStyle);
   if (nativeForcedColors)
     check('native High Contrast system palette overrides application light/dark colors', lightStyle.background === darkStyle.background && lightStyle.color === darkStyle.color, { light:lightStyle, dark:darkStyle });
   else
     check('light and dark root surface computed styles are distinct', lightStyle.background !== darkStyle.background || lightStyle.color !== darkStyle.color || lightStyle.border !== darkStyle.border, { light:lightStyle, dark:darkStyle });
+  check('MenuItemGroup title keeps semantic heading typography and theme-aware foreground', !!lightStyle.groupHeading && !!darkStyle.groupHeading && Number(lightStyle.groupHeading.fontWeight) >= 600 && Number(darkStyle.groupHeading.fontWeight) >= 600 && lightStyle.groupHeading.color !== darkStyle.groupHeading.color && lightStyle.groupHeading.background === 'rgba(0, 0, 0, 0)' && darkStyle.groupHeading.background === 'rgba(0, 0, 0, 0)', { light:lightStyle.groupHeading, dark:darkStyle.groupHeading });
   await cdp.screenshot('menu-dark-open.png');
   await cdp.key('Escape','Escape',27); await waitState(hidden,'close Dark menu');
 

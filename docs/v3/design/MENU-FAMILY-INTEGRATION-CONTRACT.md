@@ -6,13 +6,15 @@
 
 ## 1. Goal and ownership
 
-The Menu family is one user-facing composite with three independently owned component contracts. They must behave as one keyboard/accessibility tree, while implementation and acceptance remain traceable to their owning issues.
+The Menu family is one user-facing composite with independently owned root, list, item, separator and group component contracts. They must behave as one keyboard/accessibility tree, while implementation and acceptance remain traceable to their owning issues.
 
 | Owner | Component boundary | Owns | Must not absorb |
 | --- | --- | --- | --- |
 | [#461 Menu](https://github.com/vrassouli/Bluent/issues/461) | Root trigger and root surface | Existing Trigger, Items, Placement; root disclosure semantics; opening/closing the root surface; root Escape/focus-return and Tab exit; root accessible-name routing | MenuList sibling navigation, leaf/link/disabled item behavior, selection semantics, nested-item policy |
 | [#462 MenuList](https://github.com/vrassouli/Bluent/issues/462) | One semantic menu container | role=menu and accessible name; child registration/order; list-level focus entry and sibling movement; Home/End, ArrowUp/ArrowDown, typeahead and list-level focus policy | Root trigger lifecycle; leaf activation contract; submenu activation/ownership |
 | [#517 MenuItem](https://github.com/vrassouli/Bluent/issues/517) | One leaf, link, disabled entry, or submenu trigger | role=menuitem semantics; native link/leaf activation; disabled state; submenu trigger ARIA; open/close of its child submenu; item-level focus handoff and return | Root Menu lifecycle; sibling indexing/navigation policy; generic portal mechanics |
+| [#526 MenuDivider](https://github.com/vrassouli/Bluent/issues/526) | Decorative separator | Visual separation and aria-hidden output | Menuitem semantics, focus and grouping |
+| [#527 MenuItemGroup](https://github.com/vrassouli/Bluent/issues/527) | Structural command group | One named role=group wrapper with aria-labelledby pointing to the visible Title | Menuitem role, focus stop, selection, keyboard navigation or activation |
 | Shared Popover | Generic detached-surface infrastructure | Portal registration/rendering; positioning/collision; open-surface stack/registry; transition timing; generic outside dismissal; focus lifecycle primitives; direction propagation; JS interop disposal | Menu-specific role/selection rules and the policy deciding which menu key moves to which item |
 
 **Ownership rule:** an interaction can cross component boundaries, but its decision/policy has one owner. For example, #517 requests its submenu be opened; Popover performs portal/position/focus primitives; #462 remains responsible for sibling navigation within that submenu.
@@ -24,6 +26,8 @@ The current source paths are:
 - src/Bluent.UI/Components/MenuComponent/Menu.razor(.cs) — #461 root.
 - src/Bluent.UI/Components/MenuListComponent/MenuList.razor(.cs) — #462 list.
 - src/Bluent.UI/Components/MenuListComponent/MenuItem.razor(.cs) — #517 item.
+- src/Bluent.UI/Components/MenuListComponent/MenuItemGroup.razor(.cs) — #527 structural group.
+- src/Bluent.UI/Components/MenuListComponent/MenuDivider.cs — #526 visual separator.
 - src/Bluent.UI/Components/PopoverComponent/ and src/Bluent.UI.Scripts/src/Popover/Popover.ts — shared portal/runtime.
 
 The current direct component API observed in source is:
@@ -33,6 +37,8 @@ The current direct component API observed in source is:
 | Menu | Trigger (required RenderFragment), Items (required RenderFragment), Placement (defaults to Bottom) |
 | MenuList | ChildContent; internal child registration (Add / Remove) and icon/checkmark-column decisions |
 | MenuItem | Title (required), OnClick, ChildContent, Icon, Checked, Data, Href; inherited host attributes and Tooltip contract |
+| MenuDivider | No direct parameters; inherited host attributes and Tooltip contract |
+| MenuItemGroup | Title (required, EditorRequired), ChildContent (optional); inherited host attributes and Tooltip contract |
 
 Do not infer missing public members from the design proposal. Any API change must be source-backed, owned by the relevant issue, and accompanied by its own migration/evidence record.
 
@@ -101,7 +107,7 @@ Run the full matrix on the exact accepted PR heads; local spot checks are not a 
 | --- | --- | --- | --- | --- |
 | Public API / CLR baseline | Existing API preserved | Full source inventory | Full source inventory and migration decision | No accidental public API drift |
 | Semantic roles / names | Managed trigger disclosure; one named root menu | One named role=menu per list | Correct leaf/link/disabled/submenu role and ARIA | Nested tree has no duplicate/contradictory roles |
-| Keyboard | Root Enter/Space/ArrowDown/ArrowUp; Escape; Tab exit | ArrowUp/Down; Home/End; typeahead; direct-child order | Activation, disabled non-activation, submenu open/close | Deep nesting and direction-aware return |
+| Keyboard | Root Enter/Space/ArrowDown/ArrowUp; Escape; Tab exit | ArrowUp/Down; Home/End; typeahead; visible menuitem descendant order | Activation, disabled non-activation, submenu open/close | Deep nesting and direction-aware return |
 | Focus | Root entry, conditional Escape restore, no focus stealing | First/last entry and sibling traversal | Child entry and exact parent-item return | Escape unwinds one level at a time |
 | Direction / layout | Root logical placement | List reflow/overflow and RTL | Chevron and submenu placement/key mirroring | LTR and Persian RTL across nested levels |
 | Dismissal / lifecycle | Outside pointer, trigger unmount, disposal | Dynamic item add/remove | Item/submenu disposal and callbacks | Rapid open/close/reopen and Server rebind races |
@@ -119,7 +125,14 @@ Current GitHub workflow state (2026-12-07):
 
 The coordination document records but does not mutate issue status. Each component gets an isolated v3/issue-<number>-<topic> branch and a PR targeting bluent-v3. The family is integrated only after the individual component acceptance gates and the cross-family matrix pass. No merge to Dev/main, stable package publication, or release is authorized by this contract.
 
-## 8. References
+## MenuItemGroup (#527) structural contract
+
+- Each MenuItemGroup renders one `role="group"` wrapper labelled by its visible Title through `aria-labelledby`; the wrapper has no tabindex, event handler, menuitem role or independent selection/disabled state.
+- MenuList keyboard navigation includes MenuItemGroup descendants in the same parent sequence and rendered DOM order. The group heading is never a focus stop. Nested submenu items remain excluded by the nearest-menu boundary.
+- Preserve the two direct parameters only: required Title and optional ChildContent. Preserve inherited Id/Class/Style/AdditionalAttributes/Tooltip. Filter conflicting role/name/hidden/tabindex and interactive root attributes; pass safe data, direction, language and supplementary ARIA attributes.
+- See the [MenuItemGroup design/API contract](MENUITEMGROUP-DESIGN-AND-API-CONTRACT.md), [canonical component reference](../components/menu-item-group.md) and [migration M99](MIGRATION-IMPACT-LEDGER.md).
+
+## 9. References
 
 - [Issue #461 — Menu](https://github.com/vrassouli/Bluent/issues/461)
 - [Issue #462 — MenuList](https://github.com/vrassouli/Bluent/issues/462)

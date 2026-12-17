@@ -39,7 +39,7 @@ Caller attributes `role`, `id`, `class`, and `style` cannot override the compone
 
 ## Keyboard and focus behavior
 
-The active MenuList navigates only its own direct `role="menuitem"` descendants in current rendered DOM order. Nested submenu items are excluded from the parent sequence. Hidden, inert, `display:none`, and non-visible entries are excluded. The sequence is read from the live DOM rather than the private layout registry, so item registration order is not treated as the keyboard order.
+The active MenuList navigates its visible `role="menuitem"` descendants in current rendered DOM order when their nearest `role="menu"` ancestor is this list. Structural `MenuItemGroup` wrappers do not split or reorder this sequence and are not focus stops. Nested submenu items are excluded from the parent sequence. Hidden, inert, `display:none`, and non-visible entries are excluded. The sequence is read from the live DOM rather than the private layout registry, so item registration order is not treated as the keyboard order.
 
 | Key | Behavior |
 | --- | --- |
@@ -60,7 +60,7 @@ A detached menu surface copies the nearest scoped `lang` from its trigger contex
 
 ## Interactive example
 
-The runnable WebAssembly showcase is available at [`/components/menus#menulist-keyboard-showcase`](../../../src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor). It demonstrates a named command list, a disabled item that remains focusable but cannot activate, a separately named nested MenuList, and a live result region for leaf-command activation. The page also retains the MenuDivider and MenuItemGroup composition examples.
+The runnable WebAssembly showcase is available at [`/components/menus#menulist-keyboard-showcase`](../../../src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor). It demonstrates a named command list, a disabled item that remains focusable but cannot activate, a separately named nested MenuList, and a live result region for leaf-command activation. The page also retains the [MenuDivider](menu-divider.md) and [MenuItemGroup](menu-item-group.md) composition examples.
 
 The showcase was manually exercised in Chrome 158 on the Debug WebAssembly demo host at desktop (1200 × 757) and narrow (390 × 844) viewports. Pointer and keyboard checks covered disabled-item non-activation, Home/ArrowDown focus, typeahead, Enter activation, nested-menu naming/opening, and Escape focus restoration. The root menu and nested submenu remain within 320px, 390px and 1200px viewports in LTR and RTL. The nested submenu viewport matrix passed 60/60 assertions with 0px horizontal overflow on the merged #462 head; see the [#462 evidence ledger](../quality/evidence/issue-462/README.md). This smoke is not native Windows Contrast Themes, spoken assistive technology or pixel-diff evidence.
 
@@ -73,17 +73,17 @@ Keyboard focus uses a 2px `:focus-visible` outline with the existing Button focu
 ## Ownership boundaries
 
 - [Menu #461](https://github.com/vrassouli/Bluent/issues/461) owns root trigger disclosure, root open/close, root placement and lifecycle.
-- **MenuList #462** owns the semantic list name and direct-child navigation/typeahead policy.
+- **MenuList #462** owns the semantic list name and ordered visible menuitem descendant sequence. Group wrappers are transparent to navigation; the nearest-menu boundary excludes nested submenu descendants.
 - [MenuItem #517](https://github.com/vrassouli/Bluent/issues/517) owns item ARIA, activation/non-activation, link behavior and submenu trigger state/handoff. Its accepted API contract preserves `Title`, `OnClick`, `ChildContent`, `Icon`, `Checked`, `Data` and `Href`; `Checked` remains visual-only and `Data` remains metadata passthrough. Implementation is in progress on `v3/issue-517-menuitem`.
 - Popover owns detached surfaces, placement/collision, open-surface stack, generic dismissal, shared focus/lifecycle mechanics and interop disposal.
-- MenuDivider #526 and MenuItemGroup #527 own their separator/group semantics; they are not menuitem focus targets.
+- [MenuDivider #526](menu-divider.md) owns decorative separator semantics. [MenuItemGroup #527](menu-item-group.md) owns a named `role="group"` wrapper labelled by its visible Title. Neither wrapper is a menuitem or focus target; grouped MenuItems remain in the parent MenuList sequence.
 
 `MenuItem.Checked` is accepted as a visual checkmark marker only. It does not create checkbox/radio semantics or `aria-checked`; any checkable/radio API requires a separate product decision. See the [MenuItem #517 contract](../design/MENUITEM-DESIGN-AND-API-CONTRACT.md).
 
 ## Design, migration and verification
 
-The delegated design decision is recorded in the [MenuList design/API contract](../design/MENULIST-DESIGN-AND-API-CONTRACT.md). Editable Penpot boards are in the owned **Bluent v3 Design System** file, page **15 · Bluent native control drafts**: anatomy/API `6b3b1721-c479-8045-8009-0f0804fbaed7`, visual states/composition `6b3b1721-c479-8045-8009-0f083fe9f268`, keyboard/accessibility/RTL `6b3b1721-c479-8045-8009-0f085ae34f89`. All three boards are labelled **DESIGN ACCEPTED** under the maintainer's standing delegation; this is not third-party human sign-off or pixel-diff certification.
+The delegated design decision is recorded in the [MenuList design/API contract](../design/MENULIST-DESIGN-AND-API-CONTRACT.md). The separately owned [MenuItemGroup design/API contract](../design/MENUITEMGROUP-DESIGN-AND-API-CONTRACT.md) records the named-group and keyboard-sequence boundary; its editable engineering boards are on Penpot page 119. Editable Penpot boards are in the owned **Bluent v3 Design System** file, page **15 · Bluent native control drafts**: anatomy/API `6b3b1721-c479-8045-8009-0f0804fbaed7`, visual states/composition `6b3b1721-c479-8045-8009-0f083fe9f268`, keyboard/accessibility/RTL `6b3b1721-c479-8045-8009-0f085ae34f89`. All three boards are labelled **DESIGN ACCEPTED** under the maintainer's standing delegation; this is not third-party human sign-off or pixel-diff certification.
 
-Migration impact is recorded in [M50](../design/MIGRATION-IMPACT-LEDGER.md). No direct public CLR parameter change is intended. The intentional v3 behavior change is that disabled menu items participate in navigation but cannot activate. The released 2.x contract remains authoritative for released packages.
+Migration impact for MenuList is recorded in [M50](../design/MIGRATION-IMPACT-LEDGER.md); MenuItemGroup has a separate additive entry in [M99](../design/MIGRATION-IMPACT-LEDGER.md). No direct public CLR parameter change is intended. The intentional v3 behavior change is that disabled menu items participate in navigation but cannot activate. The released 2.x contract remains authoritative for released packages.
 
 Current local evidence and remaining limits are in the [#462 evidence ledger](../quality/evidence/issue-462/README.md). The focused Chrome Production-host probe currently passes 152/152 assertions across InteractiveServer and InteractiveWebAssembly (76 each). It covers the managed Button dropdown, disabled focus/non-activation, Persian aliases, NFC labels, nested submenu interactions, repeated-character and multi-character typeahead, the 700ms buffer reset, live DOM order after Blazor child insert/reorder/remove, and focus-visible styling in default/dark/browser-emulated forced-colors themes. It is not the complete Edge/consumer matrix. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, a pixel-diff baseline and every host composition are not claimed. Exact-head hosted CI remains a separate PR gate.

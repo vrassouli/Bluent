@@ -1,0 +1,2395 @@
+{
+  "issue": 461,
+  "secondaryIssue": 526,
+  "scope": "Menu root only; MenuList #462 and MenuItem #517 are separate ownership.",
+  "mode": "SERVER",
+  "browser": "chrome",
+  "platform": "win32-x64",
+  "node": "v24.19.0",
+  "timestamp": "2026-12-17T22:27:32.789Z",
+  "checks": [
+    {
+      "name": "MenuDivider renders a decorative aria-hidden node with no role, tabindex or event attributes",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "listRole": "menu",
+        "direction": "rtl",
+        "ariaHidden": "true",
+        "role": null,
+        "tabindex": null,
+        "contentEditable": null,
+        "eventAttributes": [],
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "marginStart": "8px",
+        "marginEnd": "8px",
+        "dividerWidth": 128,
+        "listWidth": 128,
+        "directMenuItems": 2,
+        "dividerIsMenuItem": false
+      }
+    },
+    {
+      "name": "MenuDivider is excluded from the direct MenuList menuitem sequence",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "listRole": "menu",
+        "direction": "rtl",
+        "ariaHidden": "true",
+        "role": null,
+        "tabindex": null,
+        "contentEditable": null,
+        "eventAttributes": [],
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "marginStart": "8px",
+        "marginEnd": "8px",
+        "dividerWidth": 128,
+        "listWidth": 128,
+        "directMenuItems": 2,
+        "dividerIsMenuItem": false
+      }
+    },
+    {
+      "name": "MenuDivider uses logical block border and expected block spacing",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "listRole": "menu",
+        "direction": "rtl",
+        "ariaHidden": "true",
+        "role": null,
+        "tabindex": null,
+        "contentEditable": null,
+        "eventAttributes": [],
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "marginStart": "8px",
+        "marginEnd": "8px",
+        "dividerWidth": 128,
+        "listWidth": 128,
+        "directMenuItems": 2,
+        "dividerIsMenuItem": false
+      }
+    },
+    {
+      "name": "MenuDivider respects the Persian RTL menu inline axis",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "listRole": "menu",
+        "direction": "rtl",
+        "ariaHidden": "true",
+        "role": null,
+        "tabindex": null,
+        "contentEditable": null,
+        "eventAttributes": [],
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "marginStart": "8px",
+        "marginEnd": "8px",
+        "dividerWidth": 128,
+        "listWidth": 128,
+        "directMenuItems": 2,
+        "dividerIsMenuItem": false
+      }
+    },
+    {
+      "name": "MenuDivider cannot become a browser focus stop",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "activeIsDivider": false,
+        "tabindex": null
+      }
+    },
+    {
+      "name": "MenuDivider stays within MenuList at a 320px viewport",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "viewport": 320,
+        "documentWidth": 305,
+        "listWidth": 128,
+        "dividerWidth": 128
+      }
+    },
+    {
+      "name": "MenuDivider retains a visible system border under forced-colors emulation",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "active": true,
+        "color": "rgb(255, 255, 255)",
+        "style": "solid",
+        "width": "1px"
+      }
+    },
+    {
+      "name": "default managed trigger exposes its menu disclosure relationship",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        MenuDivider · decorative RTL composition\n        \n                This Persian right-to-left list includes a decorative visual divider. The divider is hidden from the accessibility tree and is not an item in the MenuList keyboard sequence. Use MenuItemGroup for a meaningful group heading.\n            \n            باز کردن\n                \n                راهنما\n            \n                Last command: None\n        MenuList keyboard navigation and nested lists\n        \n                Open the menu and use ArrowUp / ArrowDown to move through this list, including disabled commands and the disabled submenu trigger. The checked-looking command is a visual marker only; the link remains a native anchor.\n                Home and End move to the first and last item; printable characters use typeahead. The nested list has\n                its own navigation sequence, and Escape returns to its parent item.\n            \n            Project commands\n            \n                Last command: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\nDocument\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help centerOpen overview\n                    Disabled command\n                    Pinned command\n                    Open MenuItem reference\n                    Unavailable options\n                \n                    More options\n                \n                    Review historyFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsاسناد\n    ایجاد سند جدید\n                        باز کردن سند\n                    اشتراک‌گذاری\n    ارسال پیوندUnavailable child commandArchive project\n                            Copy project link",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "menuBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "pointer opens the detached Menu surface and updates aria-expanded",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.35125732421875,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.35125732421875,
+          "right": 668.8125,
+          "bottom": 564.3512573242188,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.35125732421875,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.35125732421875,
+          "right": 659.8125,
+          "bottom": 555.3512573242188,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Menu root emits one semantic menu node with its caller accessible name",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.35125732421875,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.35125732421875,
+          "right": 668.8125,
+          "bottom": 564.3512573242188,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.35125732421875,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.35125732421875,
+          "right": 659.8125,
+          "bottom": 555.3512573242188,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "pointer-opened menu has a visible command list and moves focus into it",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.35125732421875,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.35125732421875,
+          "right": 668.8125,
+          "bottom": 564.3512573242188,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.35125732421875,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.35125732421875,
+          "right": 659.8125,
+          "bottom": 555.3512573242188,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "MenuItemGroup emits two labelled semantic groups without becoming focus stops",
+      "pass": true,
+      "observed": [
+        {
+          "id": "file-document-group",
+          "role": "group",
+          "labelledBy": "file-document-group-title",
+          "label": "Document",
+          "tabindex": null,
+          "items": [
+            "New document",
+            "Open…",
+            "Save"
+          ]
+        },
+        {
+          "id": "file-organize-group",
+          "role": "group",
+          "labelledBy": "file-organize-group-title",
+          "label": "Organize",
+          "tabindex": null,
+          "items": [
+            "Share link",
+            "Copy link"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grouped menu keeps every command in the parent keyboard sequence in rendered order",
+      "pass": true,
+      "observed": {
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "browser accessibility tree exposes the visible Document group name",
+      "pass": true,
+      "observed": {
+        "role": "group",
+        "name": "Document",
+        "ignored": false
+      }
+    },
+    {
+      "name": "MenuItemGroup remains contained by its Menu surface at 390px reflow",
+      "pass": true,
+      "observed": {
+        "viewport": 390,
+        "documentWidth": 669,
+        "surface": {
+          "left": 516.171875,
+          "right": 668.8125,
+          "width": 152.640625
+        },
+        "groups": [
+          {
+            "left": 525.171875,
+            "right": 659.8125,
+            "width": 134.640625,
+            "labelled": true
+          },
+          {
+            "left": 525.171875,
+            "right": 659.8125,
+            "width": 134.640625,
+            "labelled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "MenuItemGroup remains contained by its Menu surface at 320px reflow",
+      "pass": true,
+      "observed": {
+        "viewport": 320,
+        "documentWidth": 669,
+        "surface": {
+          "left": 516.171875,
+          "right": 668.8125,
+          "width": 152.640625
+        },
+        "groups": [
+          {
+            "left": 525.171875,
+            "right": 659.8125,
+            "width": 134.640625,
+            "labelled": true
+          },
+          {
+            "left": 525.171875,
+            "right": 659.8125,
+            "width": 134.640625,
+            "labelled": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArrowDown crosses MenuItemGroup boundaries without focusing the group wrapper",
+      "pass": true,
+      "observed": [
+        "Open…",
+        "Save",
+        "Share link",
+        "Copy link",
+        "Help center"
+      ]
+    },
+    {
+      "name": "browser accessibility tree computes the explicit File commands name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "File commands",
+        "ignored": false
+      }
+    },
+    {
+      "name": "Escape closes root surface and restores trigger focus",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f66eca99d",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.58282470703125,
+          "width": 152.640625,
+          "height": 289,
+          "top": 267.58282470703125,
+          "right": 668.8125,
+          "bottom": 556.5828247070312,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.58282470703125,
+          "width": 134.640625,
+          "height": 271,
+          "top": 276.58282470703125,
+          "right": 659.8125,
+          "bottom": 547.5828247070312,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Enter opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.419189453125,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.419189453125,
+          "right": 668.8125,
+          "bottom": 564.419189453125,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.419189453125,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.419189453125,
+          "right": 659.8125,
+          "bottom": 555.419189453125,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Enter chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 6
+      }
+    },
+    {
+      "name": "Enter menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f66eca99d",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.32855224609375,
+          "width": 152.640625,
+          "height": 289,
+          "top": 267.32855224609375,
+          "right": 668.8125,
+          "bottom": 556.3285522460938,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.32855224609375,
+          "width": 134.640625,
+          "height": 271,
+          "top": 276.32855224609375,
+          "right": 659.8125,
+          "bottom": 547.3285522460938,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Space opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.3291015625,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.3291015625,
+          "right": 668.8125,
+          "bottom": 564.3291015625,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.3291015625,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.3291015625,
+          "right": 659.8125,
+          "bottom": 555.3291015625,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Space chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 6
+      }
+    },
+    {
+      "name": "Space menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f66eca99d",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.0277404785156,
+          "width": 152.640625,
+          "height": 288.9999694824219,
+          "top": 267.0277404785156,
+          "right": 668.8125,
+          "bottom": 556.0277099609375,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.0277404785156,
+          "width": 134.640625,
+          "height": 270.9999694824219,
+          "top": 276.0277404785156,
+          "right": 659.8125,
+          "bottom": 547.0277099609375,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowDown opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "fc3aabb6",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "New document",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.21820068359375,
+          "width": 152.640625,
+          "height": 289,
+          "top": 275.21820068359375,
+          "right": 668.8125,
+          "bottom": 564.2182006835938,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.21820068359375,
+          "width": 134.640625,
+          "height": 271,
+          "top": 284.21820068359375,
+          "right": 659.8125,
+          "bottom": 555.2182006835938,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowDown chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 0,
+        "itemCount": 6
+      }
+    },
+    {
+      "name": "ArrowDown menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f66eca99d",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.1868896484375,
+          "width": 152.640625,
+          "height": 289,
+          "top": 267.1868896484375,
+          "right": 668.8125,
+          "bottom": 556.1868896484375,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.1868896484375,
+          "width": 134.640625,
+          "height": 271,
+          "top": 276.1868896484375,
+          "right": 659.8125,
+          "bottom": 547.1868896484375,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowUp opens root menu from focused trigger",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": true,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": true,
+        "activeId": "f1e137952",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "Help center",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 275.2795104980469,
+          "width": 152.640625,
+          "height": 289.0000305175781,
+          "top": 275.2795104980469,
+          "right": 668.8125,
+          "bottom": 564.279541015625,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 284.2795104980469,
+          "width": 134.640625,
+          "height": 271.0000305175781,
+          "top": 284.2795104980469,
+          "right": 659.8125,
+          "bottom": 555.279541015625,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "ArrowUp chooses the expected initial item",
+      "pass": true,
+      "observed": {
+        "activeIndex": 5,
+        "itemCount": 6
+      }
+    },
+    {
+      "name": "ArrowUp menu can be dismissed with Escape",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": true,
+        "activeInside": false,
+        "activeId": "f66eca99d",
+        "activeTag": "BUTTON",
+        "activeConnected": true,
+        "activeTabIndex": 0,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "File actions",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.2830810546875,
+          "width": 152.640625,
+          "height": 289,
+          "top": 267.2830810546875,
+          "right": 668.8125,
+          "bottom": 556.2830810546875,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.2830810546875,
+          "width": 134.640625,
+          "height": 271,
+          "top": 276.2830810546875,
+          "right": 659.8125,
+          "bottom": 547.2830810546875,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "Tab dismisses root menu without trapping focus",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "",
+        "activeTag": "BODY",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "Menu\n        \n            Menu connects a trigger to a floating surface of commands. It owns the trigger disclosure,\n            surface naming, placement and open/close lifecycle. MenuList and MenuItem behavior is covered\n            by their own component issues.\n        \n\n        Default placement\n        File actions\n            Last action: None\n\n        MenuDivider · decorative RTL composition\n        \n                This Persian right-to-left list includes a decorative visual divider. The divider is hidden from the accessibility tree and is not an item in the MenuList keyboard sequence. Use MenuItemGroup for a meaningful group heading.\n            \n            باز کردن\n                \n                راهنما\n            \n                Last command: None\n        MenuList keyboard navigation and nested lists\n        \n                Open the menu and use ArrowUp / ArrowDown to move through this list, including disabled commands and the disabled submenu trigger. The checked-looking command is a visual marker only; the link remains a native anchor.\n                Home and End move to the first and last item; printable characters use typeahead. The nested list has\n                its own navigation sequence, and Escape returns to its parent item.\n            \n            Project commands\n            \n                Last command: None\n\n        Placement variants\n        Bottom start\n            Top end\n            Right start\n\n        Accessible name fallback\n        More actions\n            When neither aria-label nor aria-labelledby is supplied, the MenuList receives the fallback accessible name “Menu”.\n\n        Custom trigger and accessible naming\n        Account commands\n            \n            The trigger receives menu disclosure semantics, and the floating surface is named by the visible label above.\n\n        Persian and RTL placement\n        گزینه‌های سند\n\n\nDocument\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help centerOpen overview\n                    Disabled command\n                    Pinned command\n                    Open MenuItem reference\n                    Unavailable options\n                \n                    More options\n                \n                    Review historyFirst command\n                    Second commandFirst command\n                    Second commandFirst command\n                    Second commandRefreshProfile\n                    Settingsاسناد\n    ایجاد سند جدید\n                        باز کردن سند\n                    اشتراک‌گذاری\n    ارسال پیوندUnavailable child commandArchive project\n                            Copy project link",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": 238.25,
+          "width": 688,
+          "height": 32,
+          "top": 238.25,
+          "right": 936.5,
+          "bottom": 270.25,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": 267.3126525878906,
+          "width": 152.640625,
+          "height": 288.9999694824219,
+          "top": 267.3126525878906,
+          "right": 668.8125,
+          "bottom": 556.3126220703125,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 276.3126525878906,
+          "width": 134.640625,
+          "height": 270.9999694824219,
+          "top": 276.3126525878906,
+          "right": 659.8125,
+          "bottom": 547.3126220703125,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "outside pointer closes the root surface",
+      "pass": true,
+      "observed": {
+        "triggerFound": true,
+        "triggerId": "f66eca99d",
+        "triggerLabel": "File actions",
+        "hasPopup": "menu",
+        "expanded": "false",
+        "controls": "f66eca99d_surface",
+        "controlsExists": true,
+        "surfaceId": "f66eca99d_surface",
+        "visible": false,
+        "menuCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands",
+        "menuLabelledBy": null,
+        "menuNameText": "Document\n    New document\n                        Open…\n                        Save\n                    Organize\n    Share link\n                        Copy link\n                    \n                    Help center",
+        "triggerFocused": false,
+        "activeInside": false,
+        "activeId": "fc29b063",
+        "activeTag": "DIV",
+        "activeConnected": true,
+        "activeTabIndex": -1,
+        "groups": [
+          {
+            "id": "file-document-group",
+            "role": "group",
+            "labelledBy": "file-document-group-title",
+            "label": "Document",
+            "tabindex": null,
+            "items": [
+              "New document",
+              "Open…",
+              "Save"
+            ]
+          },
+          {
+            "id": "file-organize-group",
+            "role": "group",
+            "labelledBy": "file-organize-group-title",
+            "label": "Organize",
+            "tabindex": null,
+            "items": [
+              "Share link",
+              "Copy link"
+            ]
+          }
+        ],
+        "activeText": "First command",
+        "items": [
+          {
+            "text": "New document",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Open…",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Save",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Share link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Copy link",
+            "tabIndex": "-1"
+          },
+          {
+            "text": "Help center",
+            "tabIndex": "-1"
+          }
+        ],
+        "triggerBounds": {
+          "x": 248.5,
+          "y": -245.75,
+          "width": 688,
+          "height": 32,
+          "top": -245.75,
+          "right": 936.5,
+          "bottom": -213.75,
+          "left": 248.5
+        },
+        "surfaceBounds": {
+          "x": 516.171875,
+          "y": -4.429781913757324,
+          "width": 152.640625,
+          "height": 289,
+          "top": -4.429781913757324,
+          "right": 668.8125,
+          "bottom": 284.5702180862427,
+          "left": 516.171875
+        },
+        "menuBounds": {
+          "x": 525.171875,
+          "y": 4.570218086242676,
+          "width": 134.640625,
+          "height": 271,
+          "top": 4.570218086242676,
+          "right": 659.8125,
+          "bottom": 275.5702180862427,
+          "left": 525.171875
+        },
+        "rtlDirection": "ltr"
+      }
+    },
+    {
+      "name": "custom icon trigger keeps its own accessible name and Menu uses aria-labelledby",
+      "pass": true,
+      "observed": {
+        "triggerName": "Account options",
+        "hasPopup": "menu",
+        "expanded": "true",
+        "menuCount": 1,
+        "role": "menu",
+        "label": null,
+        "labelledBy": "custom-menu-label",
+        "labelText": "Account commands",
+        "surfaceId": "f30b3ef42_surface"
+      }
+    },
+    {
+      "name": "browser accessibility tree computes the aria-labelledby Account commands name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "Account commands",
+        "ignored": false
+      }
+    },
+    {
+      "name": "MenuList uses the fallback accessible name when caller naming is absent",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "menuCount": 1,
+        "role": "menu",
+        "label": "Menu",
+        "labelledBy": null,
+        "surfaceId": "f57625564_surface"
+      }
+    },
+    {
+      "name": "browser accessibility tree computes the fallback Menu name",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "Menu",
+        "ignored": false
+      }
+    },
+    {
+      "name": "Bottom start uses visible bottom placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f66a882b9",
+        "controls": "f66a882b9_surface",
+        "surfaceId": "f66a882b9_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 248.5,
+          "right": 355.015625,
+          "top": 434.375,
+          "bottom": 466.375
+        },
+        "surface": {
+          "left": 248.5,
+          "right": 394.5,
+          "top": 470.4747619628906,
+          "bottom": 554.4747314453125,
+          "width": 146,
+          "height": 83.99996948242188
+        },
+        "positionClass": [
+          "bottom-start"
+        ]
+      }
+    },
+    {
+      "name": "Top end uses visible top placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f6b8981bc",
+        "controls": "f6b8981bc_surface",
+        "surfaceId": "f6b8981bc_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 367.015625,
+          "right": 463.015625,
+          "top": 434.375,
+          "bottom": 466.375
+        },
+        "surface": {
+          "left": 317.015625,
+          "right": 463.015625,
+          "top": 345.9710998535156,
+          "bottom": 429.9710998535156,
+          "width": 146,
+          "height": 84
+        },
+        "positionClass": [
+          "top-end"
+        ]
+      }
+    },
+    {
+      "name": "Right start uses visible right placement",
+      "pass": true,
+      "observed": {
+        "triggerId": "f43dcde8e",
+        "controls": "f43dcde8e_surface",
+        "surfaceId": "f43dcde8e_surface",
+        "expanded": "true",
+        "trigger": {
+          "left": 475.015625,
+          "right": 571.015625,
+          "top": 434.375,
+          "bottom": 466.375
+        },
+        "surface": {
+          "left": 575.6818237304688,
+          "right": 721.6818237304688,
+          "top": 434.375,
+          "bottom": 518.375,
+          "width": 146,
+          "height": 84
+        },
+        "positionClass": [
+          "right-start"
+        ]
+      }
+    },
+    {
+      "name": "Persian RTL Menu retains its caller accessible name",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 803.5,
+          "right": 936.5,
+          "top": 779.5,
+          "bottom": 811.5
+        },
+        "surface": {
+          "left": 790.5,
+          "right": 936.5,
+          "top": 592.3992309570312,
+          "bottom": 772.3992309570312,
+          "width": 146,
+          "height": 180
+        },
+        "groups": [
+          {
+            "role": "group",
+            "labelledBy": "persian-documents-group-title",
+            "label": "اسناد",
+            "dir": "rtl",
+            "items": 2
+          },
+          {
+            "role": "group",
+            "labelledBy": "persian-sharing-group-title",
+            "label": "اشتراک‌گذاری",
+            "dir": "rtl",
+            "items": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Persian RTL groups keep named semantics, RTL direction and child commands",
+      "pass": true,
+      "observed": [
+        {
+          "role": "group",
+          "labelledBy": "persian-documents-group-title",
+          "label": "اسناد",
+          "dir": "rtl",
+          "items": 2
+        },
+        {
+          "role": "group",
+          "labelledBy": "persian-sharing-group-title",
+          "label": "اشتراک‌گذاری",
+          "dir": "rtl",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "name": "detached RTL Menu surface inherits the trigger writing direction",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 803.5,
+          "right": 936.5,
+          "top": 779.5,
+          "bottom": 811.5
+        },
+        "surface": {
+          "left": 790.5,
+          "right": 936.5,
+          "top": 592.3992309570312,
+          "bottom": 772.3992309570312,
+          "width": 146,
+          "height": 180
+        },
+        "groups": [
+          {
+            "role": "group",
+            "labelledBy": "persian-documents-group-title",
+            "label": "اسناد",
+            "dir": "rtl",
+            "items": 2
+          },
+          {
+            "role": "group",
+            "labelledBy": "persian-sharing-group-title",
+            "label": "اشتراک‌گذاری",
+            "dir": "rtl",
+            "items": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL BottomStart aligns the floating surface to the trigger logical start edge",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "label": "دستورهای سند",
+        "dir": "rtl",
+        "surfaceDir": "rtl",
+        "trigger": {
+          "left": 803.5,
+          "right": 936.5,
+          "top": 779.5,
+          "bottom": 811.5
+        },
+        "surface": {
+          "left": 790.5,
+          "right": 936.5,
+          "top": 592.3992309570312,
+          "bottom": 772.3992309570312,
+          "width": 146,
+          "height": 180
+        },
+        "groups": [
+          {
+            "role": "group",
+            "labelledBy": "persian-documents-group-title",
+            "label": "اسناد",
+            "dir": "rtl",
+            "items": 2
+          },
+          {
+            "role": "group",
+            "labelledBy": "persian-sharing-group-title",
+            "label": "اشتراک‌گذاری",
+            "dir": "rtl",
+            "items": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "light theme keeps the root surface visible and named",
+      "pass": true,
+      "observed": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(36, 36, 36)",
+        "border": "rgba(0, 0, 0, 0)",
+        "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 8px 16px 0px",
+        "theme": "light",
+        "menuName": "File commands",
+        "groupHeading": {
+          "color": "rgb(97, 97, 97)",
+          "fontWeight": "600",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "dark theme keeps the root surface visible and named",
+      "pass": true,
+      "observed": {
+        "background": "rgb(41, 41, 41)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "shadow": "rgba(0, 0, 0, 0.24) 0px 0px 2px 0px, rgba(0, 0, 0, 0.28) 0px 8px 16px 0px",
+        "theme": "dark",
+        "menuName": "File commands",
+        "groupHeading": {
+          "color": "rgb(173, 173, 173)",
+          "fontWeight": "600",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "light and dark root surface computed styles are distinct",
+      "pass": true,
+      "observed": {
+        "light": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(36, 36, 36)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 8px 16px 0px",
+          "theme": "light",
+          "menuName": "File commands",
+          "groupHeading": {
+            "color": "rgb(97, 97, 97)",
+            "fontWeight": "600",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        },
+        "dark": {
+          "background": "rgb(41, 41, 41)",
+          "color": "rgb(255, 255, 255)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "rgba(0, 0, 0, 0.24) 0px 0px 2px 0px, rgba(0, 0, 0, 0.28) 0px 8px 16px 0px",
+          "theme": "dark",
+          "menuName": "File commands",
+          "groupHeading": {
+            "color": "rgb(173, 173, 173)",
+            "fontWeight": "600",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        }
+      }
+    },
+    {
+      "name": "MenuItemGroup title keeps semantic heading typography and theme-aware foreground",
+      "pass": true,
+      "observed": {
+        "light": {
+          "color": "rgb(97, 97, 97)",
+          "fontWeight": "600",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "dark": {
+          "color": "rgb(173, 173, 173)",
+          "fontWeight": "600",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "browser forced-colors emulation preserves a visible single semantic Menu surface",
+      "pass": true,
+      "observed": {
+        "media": true,
+        "background": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(255, 255, 255)",
+        "outline": "rgb(255, 255, 255)",
+        "forcedColorAdjust": "auto",
+        "menuCount": 1
+      }
+    },
+    {
+      "name": "open Menu retains one named semantic menu and managed trigger disclosure",
+      "pass": true,
+      "observed": {
+        "trigger": {
+          "role": "button",
+          "hasPopup": "menu",
+          "expanded": "true",
+          "controls": "f66eca99d_surface"
+        },
+        "surfaceCount": 1,
+        "menuRole": "menu",
+        "menuLabel": "File commands"
+      }
+    },
+    {
+      "name": "no browser JavaScript exceptions during Menu root checks",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no browser console errors from application resources",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no failed application network requests during Menu root checks",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "Popover disclosure remains expanded when rebind occurs during opening",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
+    },
+    {
+      "name": "Popover disclosure remains collapsed when KeepSurface rebind occurs during closing transition",
+      "pass": true,
+      "observed": {
+        "initiallyCollapsed": true,
+        "openingRebindExpanded": true,
+        "closingRebindCollapsed": true
+      }
+    }
+  ],
+  "exceptions": [],
+  "nativeForcedColors": false,
+  "hostUrl": "http://127.0.0.1:53479",
+  "url": "http://127.0.0.1:53479/compatibility/menus-server",
+  "runtimeExceptions": [],
+  "consoleErrors": [],
+  "networkErrors": [],
+  "ignoredDevelopmentTooling404s": [],
+  "summary": {
+    "passed": 55,
+    "failed": 0,
+    "screenshots": [
+      "menu-open.png",
+      "menu-rtl-open.png",
+      "menu-light-open.png",
+      "menu-dark-open.png",
+      "menu-forced-colors-open.png"
+    ]
+  }
+}
