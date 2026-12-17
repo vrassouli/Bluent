@@ -118,3 +118,12 @@ Verified against source head `fb25e3a8ad1206985fb9123985414875ebb0c31f`:
 - The preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` passed the full hosted Compatibility Browsers matrix (30 jobs; 26 success, four documented skips, zero failures). That success confirms the readiness-race correction but is not substituted for fresh CI on the new CardPreview-rebased head.
 
 No Tab source/API regression was identified during this rebase. Remaining external limitations are unchanged: there is no human designer sign-off, native OS contrast session or spoken AT session. The current rebased PR head must pass its newly triggered hosted checks before CI acceptance is considered complete.
+
+
+## Post-ActionCardGroup #525 integration rebase (2026-12-17)
+
+The exact task branch was rebased onto current `bluent-v3` commit `f3078dc6` after ActionCardGroup #525 integrated. The rebase initially exposed two expected documentation-only conflicts: `docs/v3/README.md` and `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`. Both resolutions retain the full ActionCardGroup #525 entry and the Tab #523 entry. The migration ledger now assigns ActionCardGroup **M94** and Tab **M95**. The Tab API/source did not need a behavior change; the only generated asset refreshed after the combined Sass build was the shipped minified stylesheet.
+
+Reviewed source tree: `b0bcd27f` (before the final evidence-only update). Post-rebase verification: focused Tab + TabList **15/15**; full Release build **0 warnings / 0 errors**; full solution tests **895/895**; quality-contract tests **56/56**; docs **0 findings**; Skills **7 reviewed / 0 errors**; Markdown links **550 / 0 broken**; public inventory **66/66**; inventory regression tests **20/20**; regenerated combined CSS contains TabList, CardPreview and ActionCardGroup styles; `git diff --check` passed.
+
+This is the delegated AI review and acceptance record, not a human designer signature or maintainer-authored review. Exact-head hosted CI must complete on the rewritten branch before merge. Native Windows Contrast Themes, independent human designer sign-off and spoken Narrator/NVDA/VoiceOver acceptance remain unclaimed. No Dev/main merge, NuGet publish, tag or deployment is part of this issue.

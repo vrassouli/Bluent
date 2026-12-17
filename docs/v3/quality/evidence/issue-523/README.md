@@ -1,6 +1,6 @@
 # Issue #523 — Tab evidence
 
-> Work in progress · task branch `v3/issue-523-tab` · unreleased.
+> Review complete after the latest integration rebase · task branch `v3/issue-523-tab` · unreleased. Exact-head hosted CI is being rerun after the rebase; merge remains pending.
 
 ## Scope
 
@@ -80,3 +80,20 @@ The task branch was rebased again after CardPreview #515 landed on `bluent-v3` a
 - Exact-head hosted Compatibility Browsers run for the preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` completed successfully (30 jobs: 26 success, 4 matrix skips, 0 failures). The current rebased head must receive fresh hosted CI; the previous run is not represented as exact-head acceptance.
 
 The minified stylesheet is rebuilt from the combined source, not copied from either side of the merge. No changes to the public Tab API or Tab behavior were needed to accommodate CardPreview. Human design approval, native Windows Contrast Themes and spoken screen-reader acceptance remain unclaimed.
+
+
+## Post-ActionCardGroup #525 rebase and final local verification (2026-12-17)
+
+The task branch was rebased onto the latest `bluent-v3` integration head `f3078dc6` (ActionCardGroup #525). Two shared documentation conflicts were resolved by preserving both component entries in `docs/v3/README.md` and both migration records in `MIGRATION-IMPACT-LEDGER.md`. ActionCardGroup retains migration **M94**; Tab is now **M95**. The source/API implementation for Tab did not require changes during this rebase.
+
+Verified on the rebased source tree at `b0bcd27f`:
+
+- Focused Tab + TabList renderer tests: **15/15 passed**.
+- Full solution Release build with warnings as errors: **0 warnings / 0 errors**.
+- Full solution Release tests: **895/895 passed** (including the new ActionCardGroup base tests).
+- Quality-gate contract suite: **56/56 passed**; docs contract: **0 findings**; Skills contract: **7 files / 0 errors**; Markdown links: **550 files / 0 broken**.
+- Public API inventory: **66/66**; inventory regression tests: **20/20 passed**.
+- SCSS rebuilt and the shipped minified CSS regenerated. The output contains TabList (`.bui-tab-list`), CardPreview (`.card-preview`) and ActionCardGroup (`.bui-action-card-group`) styles together.
+- `git diff --check` passed.
+
+Fresh exact-head hosted CI is required for the rewritten task branch. The earlier green CI remains historical evidence for the previous head and is not substituted for the new run. Existing limitations remain: no independent human designer sign-off, native Windows Contrast Themes run or spoken screen-reader acceptance is claimed. The existing 2.x reference/packages and stable branches remain untouched.
