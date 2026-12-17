@@ -52,7 +52,7 @@ Verified on this task branch:
 - `scripts/quality/audit_v3_public_inventory.py --check`: passed, 140 source candidates / 66 retrieval families.
 - Node probe syntax check, PowerShell runner parse and `git diff --check`: passed.
 
-- Full `Bluent.sln` Release build with `-warnaserror`: 0 warnings / 0 errors.\r\n- Full Release solution tests: 891/891 passed; 0 failed / 0 skipped.\r\n- Markdown local-link validation: 545 files checked, no broken local links.
+- Full `Bluent.sln` Release build with `-warnaserror`: 0 warnings / 0 errors.\r\n- Full Release solution tests: 895/895 passed; 0 failed / 0 skipped.\r\n- Markdown local-link validation: 545 files checked, no broken local links.
 
 ## Evidence boundaries
 
@@ -64,3 +64,8 @@ Verified on this task branch:
 ## Design provenance
 
 Owned Penpot file **Bluent v3 Design System**, page 117. The editable anatomy/API, parent variants, accessibility/responsive, and size/orientation boards are listed in [the design/API contract](../../../design/CARDFLOATINGACTION-DESIGN-AND-API-CONTRACT.md).
+
+- Full `Bluent.sln` Release build with `-warnaserror`: 0 warnings / 0 errors.
+- Full Release solution tests: 895/895 passed; 0 failed / 0 skipped.
+- Markdown local-link validation: 545 files checked, no broken local links.
+- Pre-rebase hosted CI on `da847229dba32e0b53b1ea19f7dafb7b89cb9e82`: 52 successful checks, 4 intentionally skipped, 0 remaining failures after retries. Button RTL and LabelInfo startup failures both passed when rerun.\r\n- Rebased candidate HEAD `0fbbdf5f2d5e61ad1ee96b6cc49e27bac44fe9a0` includes target `bluent-v3` commit `f3078dc6a0a5c73ba26f8272c7b2f9d6411eb184`; full Release build passed with 0 warnings/errors and tests passed 895/895 locally. Hosted exact-head CI for the rebased commit must be re-run.

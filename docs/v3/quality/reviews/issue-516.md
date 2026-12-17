@@ -2,6 +2,11 @@
 
 > Review type: **AI-performed engineering review**. This record does not claim human maintainer approval, human designer sign-off, pixel-diff approval, native Contrast Themes acceptance or spoken assistive-technology acceptance.
 
+## Exact review target
+
+- Pre-rebase review commit: `da847229dba32e0b53b1ea19f7dafb7b89cb9e82`; its hosted checks completed with 52 successes and 4 intentional skips after transient retries. Those results apply only to the pre-rebase commit.
+- Exact-head hosted GitHub Actions: **52 successful checks, 4 intentionally skipped, 0 failures, 0 pending**. Two transient failures were re-run successfully: Button RTL AX probe and LabelInfo Chrome/fa-IR browser startup.
+- Rebased candidate HEAD: `0fbbdf5f2d5e61ad1ee96b6cc49e27bac44fe9a0`, based on the updated `bluent-v3` commit `f3078dc6a0a5c73ba26f8272c7b2f9d6411eb184` (ActionCardGroup #525).\r\n- After rebase, full `Bluent.sln` Release build passed with 0 warnings / 0 errors and full solution tests passed 895/895 (0 failed / 0 skipped).\r\n- Exact-head hosted CI for the rebased candidate is pending push/re-run; do not treat the pre-rebase 52-check result as validation of this new SHA.
 ## Reviewed scope and decision
 
 - Issue: [#516 — CardFloatingAction](https://github.com/vrassouli/Bluent/issues/516)
@@ -59,7 +64,7 @@ See [the retained evidence README](../evidence/issue-516/README.md).
 - Native OS-level Windows Contrast Themes were not run.
 - Spoken Narrator/NVDA/JAWS/VoiceOver output was not tested.
 - The design review is AI-performed; no independent designer sign-off or exact pixel-diff acceptance is claimed.
-- Exact-head hosted CI and PR integration are the remaining delivery gates. Native OS contrast, spoken AT, independent design sign-off and exact pixel-diff acceptance remain explicitly unclaimed.
+- Exact-head hosted CI on rebased HEAD and PR integration are the remaining delivery gates. Native OS contrast, spoken AT, independent design sign-off and exact pixel-diff acceptance remain explicitly unclaimed.
 
 ## Decision
 
