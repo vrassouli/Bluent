@@ -1,0 +1,94 @@
+.card-floating-action-page {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 70rem;
+    min-inline-size: 0;
+    margin-inline: auto;
+}
+
+.card-floating-action-demo-section {
+    display: grid;
+    gap: .75rem;
+    min-inline-size: 0;
+}
+
+.card-floating-action-demo-section > h2,
+.card-floating-action-demo-section > p {
+    margin-block: 0;
+}
+
+.card-floating-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+.card-floating-action-grid > * {
+    min-inline-size: 0;
+}
+
+.card-floating-action-status {
+    margin: 0;
+    color: var(--colorNeutralForeground2);
+    font-size: .875rem;
+}
+
+.card-floating-action-preview {
+    display: grid;
+    min-block-size: 9rem;
+    gap: .75rem;
+    align-content: center;
+    padding: 1.5rem;
+    background: #EAF2F9;
+    color: #174B78;
+    font-weight: 700;
+}
+
+.card-floating-action-preview-lines {
+    display: grid;
+    gap: .4rem;
+}
+
+.card-floating-action-preview-lines > i {
+    display: block;
+    inline-size: 80%;
+    block-size: .35rem;
+    border-radius: 999px;
+    background: #B8CCDE;
+}
+
+.card-floating-action-preview-lines > i:nth-child(2) {
+    inline-size: 64%;
+}
+
+.card-floating-action-preview-lines > i:nth-child(3) {
+    inline-size: 72%;
+}
+
+.card-floating-action-horizontal-preview {
+    display: grid;
+    inline-size: 64px;
+    block-size: 64px;
+    place-items: center;
+    border-radius: .5rem;
+    background: #E8F2FA;
+    color: #0F6CBD;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.card-floating-action-page ul {
+    margin-block: .5rem 0;
+    padding-inline-start: 1.25rem;
+}
+
+.card-floating-action-page li + li {
+    margin-block-start: .45rem;
+}
+
+@media (max-width: 36rem) {
+    .card-floating-action-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

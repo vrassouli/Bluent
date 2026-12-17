@@ -1,4 +1,4 @@
-﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -1079,6 +1079,7 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 
 **Evidence:** docs/v3/quality/evidence/issue-523/README.md and REVIEW.md. Focused tests, full-solution test/build evidence and exact-head hosted PR workflows are recorded; Chrome / Server passed 101/101 checks.
 
+
 ## M96 — MenuDivider decorative semantics and independent component contract (#526; v3 task in progress; unreleased)
 
 - Preserve the public `MenuDivider` class and its no-direct-parameter API. Inherited `Id`, `Class`, `Style`, safe unmatched attributes and Tooltip-family parameters remain available; no new CLR API, enum, package dependency, JS module, localization resource or global token is introduced.
@@ -1086,3 +1087,13 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Use logical `inline-size`, `margin-block` and `border-block-end`, preserving `strokeWidthThin` / `colorNeutralStroke2` and system `CanvasText` in forced-colors.
 - Add Persian RTL showcase, focused rendering/API tests, canonical component reference, design/API contract, task Skill, evidence ledger and Penpot page 118 design boards.
 - Additive v3-only render/CSS hardening, tests, demo and docs. Existing 2.x source/docs/assets, Dev/main, stable NuGet packages, tags, deployments and releases remain unchanged.
+
+## M97 — CardFloatingAction independent composition and verification (#516; additive; unreleased)
+
+- Preserve the existing one-parameter public surface: `ChildContent : RenderFragment?`, default null. Keep inherited Id, Class, Style, AdditionalAttributes and Tooltip members. No child-specific Size, Appearance, Orientation, Offset, Position, interaction, role, tab-stop, keyboard or ARIA state API is introduced.
+- Keep one plain `div.card-floating-action`; omitted/empty content remains an empty wrapper. The child owns only wrapper composition. The parent Card owns the relative positioning context, absolute top/logical-end 4px placement, z-index, size, appearance, orientation, surface, radius, theme and root interaction semantics.
+- A Card with independently operable floating actions must use the static/composite group mode. Do not nest independent controls inside a whole-card OnClick action, selectable Card or link Card. The actual child Button/Link owns its accessible name, native role, focus, keyboard/pointer/touch and disabled/pressed behavior.
+- Preserve caller DOM/keyboard order. Logical inline-end mirrors the physical corner in RTL without reversing the fragment. Keep the floating action persistent rather than hover-only for keyboard and touch discoverability.
+- Add the dedicated `/components/card-floating-actions` InteractiveAuto showcase, production `/compatibility/card-floating-action-server` probe, focused renderer/API tests, canonical component reference, Penpot design/API contract, source/asset inventory, task Skill and retained evidence. Existing parent Card behavior and CSS remain authoritative; add no private token, JavaScript, localization asset, package dependency or runtime component behavior.
+- Design provenance: owned Penpot Bluent v3 Design System page 117, issue #516, with four editable boards for anatomy/API, parent variants/placement, interaction/accessibility/responsive, and size/orientation/precise offsets. These are AI-authored engineering proposals, not independent human designer sign-off or pixel-diff certification.
+- Migration is additive documentation, test, demo and discoverability coverage; no public CLR API migration is required. Existing 2.x source/docs/assets, stable Dev/main branches, tags, NuGet packages, releases and deployments remain unchanged.

@@ -15,6 +15,7 @@
         <p><a href="/components/card-headers">Explore the focused CardHeader composition and behavior samples.</a></p>
         <p><a href="/components/card-contents">Explore the focused CardContent body composition and behavior samples.</a></p>
         <p><a href="/components/card-previews">Explore the focused CardPreview media, logo, clipping and layout samples.</a></p>
+        <p><a href="/components/card-floating-actions">Explore the focused CardFloatingAction overlay and interaction samples.</a></p>
 
         <section>
             <h2>Composition</h2>
@@ -23,7 +24,7 @@
                 The root remains a static group so each contained control keeps its own focus and keyboard behavior.
             </p>
             <Card Class="w-100" data-card-demo="composite" aria-label="Elvia Atkins document card">
-                <CardHeader ContextualAction>
+                <CardHeader>
                     <Image>
                         <svg viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Elvia Atkins avatar"><circle cx="22" cy="22" r="22" fill="#DCEBFA" /><text x="22" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="#0F6CBD">EA</text></svg>
                     </Image>
@@ -31,11 +32,6 @@
                         <strong>Elvia Atkins</strong> mentioned you
                     </Header>
                     <Description>5h ago · About us - Overview</Description>
-                    <Action>
-                        <Button Icon="@FluentIcons.MoreHorizontal"
-                                Appearance="ButtonAppearance.Transparent"
-                                aria-label="More actions for Elvia's update" data-card-demo-child="more" />
-                    </Action>
                 </CardHeader>
                 <CardPreview>
                     <ChildContent>
