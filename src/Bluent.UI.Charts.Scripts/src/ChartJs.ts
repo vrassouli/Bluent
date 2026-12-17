@@ -5,6 +5,8 @@ type RuntimeDataset = Record<string, unknown>;
 type RuntimeOptions = Record<string, any>;
 
 export class ChartJs {
+    private static readonly instances = new Map<string, ChartJs>();
+
     private readonly _id: string;
     private _chart?: Chart;
     private _canvas?: HTMLCanvasElement;
@@ -26,6 +28,7 @@ export class ChartJs {
         }
 
         this.destroy();
+        ChartJs.instances.set(this._id, this);
         this._canvas = canvas;
         this._currentConfig = config;
         this._chart = new Chart(canvas, this.applyTheme(config, canvas));
@@ -131,7 +134,45 @@ export class ChartJs {
         const sourceOptions = (config.options ?? {}) as RuntimeOptions;
         const sourcePlugins = sourceOptions.plugins ?? {};
         const colorsPluginEnabled = sourcePlugins.colors?.enabled === true;
+        const hasColorDefinition = (descriptor: RuntimeOptions | undefined): boolean =>
+            !!descriptor && (Boolean(descriptor.borderColor) || Boolean(descriptor.backgroundColor));
+        const chartDefaults = Chart.defaults as unknown as RuntimeOptions;
+        const hasExplicitColors =
+            (config.data.datasets ?? []).some(dataset => hasColorDefinition(dataset as unknown as RuntimeOptions)) ||
+            hasColorDefinition(sourceOptions) ||
+            Object.values((sourceOptions.elements ?? {}) as RuntimeOptions)
+                .some(element => hasColorDefinition(element as RuntimeOptions)) ||
+            chartDefaults.borderColor !== "rgba(0,0,0,0.1)" ||
+            chartDefaults.backgroundColor !== "rgba(0,0,0,0.1)";
+        const shouldUseThemeColors = colorsPluginEnabled && !hasExplicitColors;
 
+        const withOpacity = (color: string, opacity: number): string => {
+            const scratch = document.createElement("canvas");
+            const context = scratch.getContext("2d");
+            if (!context) return color;
+
+            context.fillStyle = color;
+            const normalized = context.fillStyle;
+            const hex = /^#([0-9a-f]{6})$/i.exec(normalized);
+            if (hex) {
+                const value = hex[1];
+                const red = Number.parseInt(value.slice(0, 2), 16);
+                const green = Number.parseInt(value.slice(2, 4), 16);
+                const blue = Number.parseInt(value.slice(4, 6), 16);
+                return "rgba(" + red + ", " + green + ", " + blue + ", " + opacity + ")";
+            }
+
+            const rgb = /^rgb[(] *([0-9]+) *, *([0-9]+) *, *([0-9]+) *[)]$/i.exec(normalized);
+            if (rgb) {
+                return "rgba(" + rgb[1] + ", " + rgb[2] + ", " + rgb[3] + ", " + opacity + ")";
+            }
+
+            const rgba = /^rgba[(](.+), *[0-9.]+ *[)]$/i.exec(normalized);
+            return rgba ? "rgba(" + rgba[1] + ", " + opacity + ")" : normalized;
+        };
+        const translucentPalette = palette.map(color => withOpacity(color, 0.5));
+
+        let automaticColorIndex = 0;
         const data = {
             ...config.data,
             datasets: (config.data.datasets ?? []).map((dataset, index) => {
@@ -140,11 +181,30 @@ export class ChartJs {
                 const type = String(source.type ?? config.type ?? "bar");
                 const seriesColor = palette[index % palette.length];
 
-                // The opt-in Chart.js Colors plugin owns automatic palette
-                // assignment when <Colors /> is present. Do not pre-populate
-                // dataset colours in that mode, otherwise its default
-                // forceOverride=false contract would make it a no-op.
-                if (!colorsPluginEnabled) {
+                if (colorsPluginEnabled) {
+                    // The built-in Chart.js Colors plugin uses a fixed RGB
+                    // palette. Resolve the same opt-in behavior from this
+                    // canvas instead, so each chart follows its own Fluent
+                    // theme and forced-colors context. Its forceOverride=false
+                    // rule is retained: any explicit color definition wins.
+                    if (shouldUseThemeColors) {
+                        if (["pie", "doughnut", "polarArea"].includes(type)) {
+                            const values = Array.isArray(source.data) ? source.data : [];
+                            next.backgroundColor = values.map(() => {
+                                const color = palette[automaticColorIndex++ % palette.length];
+                                return type === "polarArea" ? translucentPalette[(automaticColorIndex - 1) % palette.length] : color;
+                            });
+                        } else {
+                            const automaticSeriesColor = palette[automaticColorIndex++ % palette.length];
+                            if (source.borderColor === undefined) {
+                                next.borderColor = automaticSeriesColor;
+                            }
+                            if (source.backgroundColor === undefined) {
+                                next.backgroundColor = translucentPalette[(automaticColorIndex - 1) % palette.length];
+                            }
+                        }
+                    }
+                } else {
                     if (source.borderColor === undefined) {
                         next.borderColor = seriesColor;
                     }
@@ -575,9 +635,17 @@ export class ChartJs {
         this._chart = undefined;
         this._canvas = undefined;
         this._currentConfig = undefined;
+
+        if (ChartJs.instances.get(this._id) === this) {
+            ChartJs.instances.delete(this._id);
+        }
     }
 
     public static create(dotNetRef: unknown, id: string): ChartJs {
-        return new ChartJs(dotNetRef, id);
+        ChartJs.instances.get(id)?.destroy();
+
+        const instance = new ChartJs(dotNetRef, id);
+        ChartJs.instances.set(id, instance);
+        return instance;
     }
 }
