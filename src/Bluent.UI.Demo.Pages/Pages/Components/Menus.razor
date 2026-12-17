@@ -29,6 +29,20 @@
             <div aria-live="polite">Last action: @_lastMenuAction</div>
         </section>
 
+        <h3 class="mt-8">MenuDivider · decorative RTL composition</h3>
+        <section id="menudivider-rtl-showcase" class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <p class="mb-0">
+                This Persian right-to-left list includes a decorative visual divider. The divider is hidden from the accessibility tree and is not an item in the MenuList keyboard sequence. Use MenuItemGroup for a meaningful group heading.
+            </p>
+            <MenuList dir="rtl" aria-label="دستورات سند" data-testid="menudivider-rtl-list">
+                <MenuItem Title="باز کردن" OnClick="@(() => RecordMenuListAction("باز کردن"))" data-testid="menudivider-rtl-open" />
+                <MenuDivider Class="demo-menudivider-rtl" Style="margin-block: 8px" title="Visual separator" data-testid="menudivider-rtl" />
+                <MenuItem Title="راهنما" OnClick="@(() => RecordMenuListAction("راهنما"))" data-testid="menudivider-rtl-help" />
+            </MenuList>
+            <p class="mb-0" role="status" aria-live="polite" data-testid="menudivider-rtl-result">
+                Last command: @_lastMenuListAction
+            </p>
+        </section>
         <h3 class="mt-8">MenuList keyboard navigation and nested lists</h3>
         <section id="menulist-keyboard-showcase" class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
             <p class="mb-0">

@@ -8,7 +8,7 @@
 - Canonical reference: `docs/v3/components/card-floating-action.md`
 - Design/API contract: `docs/v3/design/CARDFLOATINGACTION-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/CARDFLOATINGACTION-API-ASSET-INVENTORY.md`
-- Migration: M96 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Migration: M97 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Penpot: owned **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 117 (`a65f3fc3-f6d0-80b7-8009-1c7a97b52148`); four editable board IDs are in the design/API contract.
 - Source: `src/Bluent.UI/Components/CardComponent/CardFloatingAction.razor(.cs)`
 - Parent positioning: `src/Bluent.UI/Styles/Components/_card.scss`

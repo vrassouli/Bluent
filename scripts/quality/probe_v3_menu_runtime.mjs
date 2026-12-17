@@ -25,7 +25,7 @@ const browserPath = engine === 'chrome'
 if (!existsSync(browserPath)) throw new Error(`${engine} executable not found: ${browserPath}`);
 
 const work = mkdtempSync(join(tmpdir(), 'bluent-v3-menu-461-'));
-const output = join(work, 'evidence');
+const output = process.env.BLUENT_MENU_EVIDENCE_DIR ? resolve(process.env.BLUENT_MENU_EVIDENCE_DIR) : join(work, 'evidence');
 mkdirSync(output, { recursive: true });
 const checks = [];
 const exceptions = [];
@@ -36,6 +36,7 @@ let port;
 let hostUrl;
 const report = {
   issue: 461,
+  secondaryIssue: 526,
   scope: 'Menu root only; MenuList #462 and MenuItem #517 are separate ownership.',
   mode,
   browser: engine,
@@ -313,6 +314,35 @@ try {
     return result === true;
   }, mode === 'SERVER' ? 'InteractiveServer circuit ready marker' : 'Blazor WebAssembly Menu page mount', 90000);
 
+  // Issue #526: inspect the real MenuDivider composition on the same route.
+  const dividerState = await cdp.evaluate(`(() => {
+    const host=document.getElementById('menudivider-rtl-showcase');
+    const list=host?.querySelector('[data-testid="menudivider-rtl-list"]');
+    const divider=list?.querySelector('[data-testid="menudivider-rtl"]');
+    if(!host||!list||!divider)return {found:false};
+    const style=getComputedStyle(divider),dr=divider.getBoundingClientRect(),lr=list.getBoundingClientRect();
+    return {found:true,listRole:list.getAttribute('role'),direction:getComputedStyle(list).direction,
+      ariaHidden:divider.getAttribute('aria-hidden'),role:divider.getAttribute('role'),tabindex:divider.getAttribute('tabindex'),
+      contentEditable:divider.getAttribute('contenteditable'),eventAttributes:divider.getAttributeNames().filter(n=>n.toLowerCase().startsWith('on')),
+      borderStyle:style.borderBlockEndStyle,borderWidth:style.borderBlockEndWidth,marginStart:style.marginBlockStart,marginEnd:style.marginBlockEnd,
+      dividerWidth:dr.width,listWidth:lr.width,directMenuItems:[...list.children].filter(x=>x.getAttribute('role')==='menuitem').length,
+      dividerIsMenuItem:divider.getAttribute('role')==='menuitem'};
+  })()`);
+  check('MenuDivider renders a decorative aria-hidden node with no role, tabindex or event attributes',dividerState.found&&dividerState.ariaHidden==='true'&&!dividerState.role&&!dividerState.tabindex&&!dividerState.contentEditable&&dividerState.eventAttributes.length===0&&!dividerState.dividerIsMenuItem,dividerState);
+  check('MenuDivider is excluded from the direct MenuList menuitem sequence',dividerState.found&&dividerState.listRole==='menu'&&dividerState.directMenuItems===2,dividerState);
+  check('MenuDivider uses logical block border and expected block spacing',dividerState.found&&dividerState.borderStyle==='solid'&&Number.parseFloat(dividerState.borderWidth)>0&&dividerState.marginStart==='8px'&&dividerState.marginEnd==='8px',dividerState);
+  check('MenuDivider respects the Persian RTL menu inline axis',dividerState.found&&dividerState.direction==='rtl'&&dividerState.dividerWidth>0&&dividerState.dividerWidth<=dividerState.listWidth+1,dividerState);
+  const focusCheck=await cdp.evaluate(`(()=>{const d=document.querySelector('[data-testid="menudivider-rtl"]');if(!d)return {found:false};d.focus();return {found:true,activeIsDivider:document.activeElement===d,tabindex:d.getAttribute('tabindex')};})()`);
+  check('MenuDivider cannot become a browser focus stop',focusCheck.found&&!focusCheck.activeIsDivider&&focusCheck.tabindex===null,focusCheck);
+  await cdp.screenshot('menudivider-rtl.png');
+  await cdp.send('Emulation.setDeviceMetricsOverride',{width:320,height:900,deviceScaleFactor:1,mobile:false});
+  const narrowDivider=await cdp.evaluate(`(()=>{const h=document.getElementById('menudivider-rtl-showcase'),l=h?.querySelector('[data-testid="menudivider-rtl-list"]'),d=l?.querySelector('[data-testid="menudivider-rtl"]');if(!h||!l||!d)return {found:false};return {found:true,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,listWidth:l.getBoundingClientRect().width,dividerWidth:d.getBoundingClientRect().width};})()`);
+  check('MenuDivider stays within MenuList at a 320px viewport',narrowDivider.found&&narrowDivider.viewport===320&&narrowDivider.documentWidth<=321&&narrowDivider.dividerWidth<=narrowDivider.listWidth+1,narrowDivider);
+  await cdp.send('Emulation.setDeviceMetricsOverride',{width:1200,height:900,deviceScaleFactor:1,mobile:false});
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'}]});
+  const forcedDivider=await cdp.evaluate(`(()=>{const d=document.querySelector('[data-testid="menudivider-rtl"]');if(!d)return {found:false};const s=getComputedStyle(d);return {found:true,active:matchMedia('(forced-colors: active)').matches,color:s.borderBlockEndColor,style:s.borderBlockEndStyle,width:s.borderBlockEndWidth};})()`);
+  check('MenuDivider retains a visible system border under forced-colors emulation',forcedDivider.found&&forcedDivider.active&&forcedDivider.style==='solid'&&Number.parseFloat(forcedDivider.width)>0&&forcedDivider.color!=='rgba(0, 0, 0, 0)',forcedDivider);
+  await cdp.send('Emulation.setEmulatedMedia',{features:[]});
   const triggerId = await cdp.evaluate(`(() => [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'File actions')?.id ?? null)()`);
   if (!triggerId) throw new Error('File actions managed Button trigger has no stable DOM id.');
   triggerSel = `#${triggerId.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`)}`;
@@ -363,6 +393,7 @@ try {
   // Outside pointer dismisses without restoring focus to the trigger.
   await cdp.click(triggerSel);
   await waitState(visible, 'reopen for outside pointer dismissal');
+  if (!process.env.BLUENT_526_ONLY) {
   await cdp.clickText('button', 'Top end');
   s = await waitState(hidden, 'outside pointer closes root menu');
   check('outside pointer closes the root surface', !s.visible && s.expanded === 'false', s);
@@ -420,6 +451,8 @@ try {
   await cdp.screenshot('menu-rtl-open.png');
   await cdp.key('Escape','Escape',27);
   await poll(async () => cdp.evaluate(`(() => {const t=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='گزینه‌های سند');const s=t?.getAttribute('aria-controls')&&document.getElementById(t.getAttribute('aria-controls'));return !!t&&t.getAttribute('aria-expanded')==='false'&&(!s||s.classList.contains('hidden'));})()`), 'close Persian RTL menu');
+
+  }
 
   // Light/Dark and forced-colors are browser-emulated presentation checks only.
   await cdp.evaluate(`document.documentElement.setAttribute('data-bui-theme','light')`);

@@ -1079,7 +1079,16 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 
 **Evidence:** docs/v3/quality/evidence/issue-523/README.md and REVIEW.md. Focused tests, full-solution test/build evidence and exact-head hosted PR workflows are recorded; Chrome / Server passed 101/101 checks.
 
-## M96 — CardFloatingAction independent composition and verification (#516; additive; unreleased)
+
+## M96 — MenuDivider decorative semantics and independent component contract (#526; v3 task in progress; unreleased)
+
+- Preserve the public `MenuDivider` class and its no-direct-parameter API. Inherited `Id`, `Class`, `Style`, safe unmatched attributes and Tooltip-family parameters remain available; no new CLR API, enum, package dependency, JS module, localization resource or global token is introduced.
+- Render the divider as a visual-only `div[aria-hidden="true"]`; filter structural/interactive unmatched attributes (`role`, `tabindex`, `aria-hidden`, `contenteditable`, `accesskey`, and `on*`). `MenuList` remains the sole navigation owner; `MenuItemGroup` owns named group semantics; Toolbar's primary `ToolbarDivider` behavior is unchanged.
+- Use logical `inline-size`, `margin-block` and `border-block-end`, preserving `strokeWidthThin` / `colorNeutralStroke2` and system `CanvasText` in forced-colors.
+- Add Persian RTL showcase, focused rendering/API tests, canonical component reference, design/API contract, task Skill, evidence ledger and Penpot page 118 design boards.
+- Additive v3-only render/CSS hardening, tests, demo and docs. Existing 2.x source/docs/assets, Dev/main, stable NuGet packages, tags, deployments and releases remain unchanged.
+
+## M97 — CardFloatingAction independent composition and verification (#516; additive; unreleased)
 
 - Preserve the existing one-parameter public surface: `ChildContent : RenderFragment?`, default null. Keep inherited Id, Class, Style, AdditionalAttributes and Tooltip members. No child-specific Size, Appearance, Orientation, Offset, Position, interaction, role, tab-stop, keyboard or ARIA state API is introduced.
 - Keep one plain `div.card-floating-action`; omitted/empty content remains an empty wrapper. The child owns only wrapper composition. The parent Card owns the relative positioning context, absolute top/logical-end 4px placement, z-index, size, appearance, orientation, surface, radius, theme and root interaction semantics.

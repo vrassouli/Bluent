@@ -63,7 +63,7 @@ References: [Fluent 2 Card usage](https://fluent2.microsoft.design/components/we
 
 ## Migration and compatibility
 
-M96 is additive documentation, design discovery, renderer tests and showcase coverage. CardFloatingAction keeps its existing one-parameter CLR API; no enum, JavaScript module, localization resource, design token, package dependency or package ID is added.
+M97 is additive documentation, design discovery, renderer tests and showcase coverage. CardFloatingAction keeps its existing one-parameter CLR API; no enum, JavaScript module, localization resource, design token, package dependency or package ID is added.
 
 All changes remain on the isolated v3 task branch and integrate into `bluent-v3` only. Existing 2.x source, documentation, assets, stable branches, NuGet packages, tags and deployments remain untouched.
 
