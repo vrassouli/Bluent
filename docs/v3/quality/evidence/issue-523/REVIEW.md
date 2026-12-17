@@ -33,14 +33,14 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 ## Verification results
 
 - Focused Tab + TabList renderer tests: 15/15 passed (7 dedicated Tab contract tests plus the existing parent suite).
-- Full solution tests: 864/864 passed.
+- Full solution tests on original pre-#524 base: 864/864 passed.
 - Full solution Release build: 0 warnings, 0 errors.
 - Demo.Pages Release, Demo WebAssembly Debug and Demo.SSR Release builds: 0 warnings, 0 errors.
 - TypeScript build passed.
 - SCSS build passed with existing Sass/Bootstrap deprecation warnings only.
 - v3 docs contract: 0 findings.
 - Skill contract: 7 task Skills checked, 0 findings.
-- Markdown links: 537 files, 0 broken local links.
+- Markdown links on original pre-#524 base: 537 files, 0 broken local links.
 - Public inventory: 66/66 passed.
 - git diff --check passed.
 - Manual Chrome CDP checks: no runtime/console errors or failed application HTTP responses in the retained report.
@@ -60,6 +60,14 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 - All 12 workflow runs for the PR head completed successfully. The compatibility workflow has no failed jobs in its latest attempt; Chrome / Server final job `154078890164` passed **101/101 checks, 0 errors**.
 - An earlier attempt on a newer hosted runner image failed in shared Blazor Server compatibility checks; a targeted rerun of the same merge commit on the older runner image passed completely. This correlates the failure with runner-image/browser environment variation, but does not isolate Chrome as the sole cause. No #523 product source change was needed.
 - The CI follow-up is documented in PR #689 conversation comment `7785186116`.
+
+## Post-rebase validation (2026-12-17)
+
+- Task branch rebased onto `bluent-v3` commit `708b167977e213061b40e647a85e2b592c04c5de` (#524 ListItem); the Tab migration entry was preserved alongside the ListItem ledger entry.
+- Exact rebased head before this evidence update: `30c06ca09c7d8860d5e47b44ea90d8508c3f18a0`.
+- Rebuilt combined SCSS and minified component CSS; Bluent.UI Release build passed with 0 warnings/errors. Full solution Release build passed with 0 warnings/errors; full solution tests passed **879/879**.
+- TypeScript build passed; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; Markdown links 540 files / 0 broken; `git diff --check` passed.
+- Exact-head hosted CI must be rerun for the rebased branch; the earlier green 12-workflow result was for the prior head `a56b0535a37f7e1756018464d0e0353b63a8d97c`, not this rebased head.
 
 ## Remaining evidence limitations
 
