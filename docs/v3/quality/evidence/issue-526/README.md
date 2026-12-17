@@ -18,7 +18,7 @@ The stylesheet uses `inline-size`, `margin-block` and `border-block-end`, existi
 | Check | Result |
 | --- | --- |
 | Focused `MenuDividerRenderSemanticsTests` | **3/3 passed** |
-| Full Release solution test suite | **898/898 passed** |
+| Full Release solution test suite | **905/905 passed** |
 | Release `Bluent.UI` build, `-warnaserror` | **0 warnings, 0 errors** |
 | Release `Bluent.UI.Demo.Pages` build, `-warnaserror` | **0 warnings, 0 errors** |
 | Release `Bluent.sln` build, `-warnaserror` | **0 warnings, 0 errors** |
@@ -30,7 +30,7 @@ The stylesheet uses `inline-size`, `margin-block` and `border-block-end`, existi
 
 ## Browser/runtime evidence
 
-After integrating the current `bluent-v3` base (including Tab #523), the production-published InteractiveServer route and WebAssembly route were exercised again with CDP on both installed browsers. Each run executed 36 assertions with no failures (144/144 total). The seven #526-specific assertions passed in every run:
+After integrating the current `bluent-v3` base (including Tab #523 and CardFloatingAction #516), the production-published InteractiveServer route and WebAssembly route were exercised again with CDP on both installed browsers. Each run executed 36 assertions with no failures (144/144 total). The seven #526-specific assertions passed in every run:
 
 1. Decorative `aria-hidden="true"` node; no role, tabindex, contenteditable or event attributes.
 2. Divider excluded from the direct MenuList `role="menuitem"` sequence.
@@ -56,7 +56,7 @@ Each run retains `menudivider-rtl.png` plus Light, Dark, forced-colors and defau
 - Browser DOM/AX observations and keyboard focus probes are not spoken assistive-technology verification; **Narrator, NVDA and VoiceOver were not run**.
 - Penpot boards are editable AI-authored engineering design artifacts, not human designer sign-off or pixel-diff certification.
 - The four browser probes initially left temporary profiles locked. Only the four exact Bluent probe-owned profiles and their associated Chrome/Edge processes were terminated/removed; a follow-up check confirmed all four directories absent and zero remaining matching browser processes.
-- Exact merge commit SHA and hosted PR CI status are recorded in the review record after the final branch update is pushed.
+- Latest local integration merge commit: `5b9878e60c0d8e2c673b7f4547b00fbf253665eb` (parents: prior #526 merge `3df27fe920dd83c254dd622e443b58c20eafeeef` and `bluent-v3` base `8fae69481a1eabd6e5d18244e4bdaf2330f2ee3c`). Hosted PR CI remains pending until this exact head is pushed and its workflows complete.
 
 ## Delegated review record
 

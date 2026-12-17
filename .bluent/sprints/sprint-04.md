@@ -2,7 +2,7 @@
 
 - GitHub Project #5 Status: **In progress**; task branch `v3/issue-526-menudivider` is based on `bluent-v3` and targets that integration branch only.
 - Owned Penpot page 118 contains three editable #526 boards (anatomy/API, visual states/composition, accessibility/keyboard/RTL). The design records a decorative-only divider; logical grouping remains with #527.
-- Source emits `aria-hidden="true"` and filters structural/interactive unmatched attributes; logical CSS preserves existing tokens and adds forced-colors `CanvasText`. Focused HtmlRenderer/API tests: 3/3. Full Release suite after Tab #523 base integration: 898/898. Release solution/UI/Demo.Pages builds: 0 warnings, 0 errors. Chrome/Edge × WASM/production InteractiveServer: 36/36 each (144/144).
+- Source emits `aria-hidden="true"` and filters structural/interactive unmatched attributes; logical CSS preserves existing tokens and adds forced-colors `CanvasText`. Focused HtmlRenderer/API tests: 3/3. Full Release suite after Tab #523 and CardFloatingAction #516 base integration: 905/905. Release solution/UI/Demo.Pages builds: 0 warnings, 0 errors. Chrome/Edge × WASM/production InteractiveServer: 36/36 each (144/144).
 - Canonical reference, contract, task Skill, M96 migration entry, changelog and evidence are recorded. Browser checks use forced-colors emulation; native OS contrast and spoken AT are not claimed. Keep Status In progress until exact-head hosted CI/PR review are ready.
 ## 2026-12-09 Shared Popover first-open race — MenuList #462
 
