@@ -80,3 +80,25 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 ## Release boundary
 
 Keep the PR targeted to bluent-v3. Do not merge into Dev, main or any 2.x release branch; do not publish or deploy. Keep Project #5 at Review only while a reviewable PR and evidence are available; move to Done only after accepted merge into bluent-v3.
+
+## Current-head CI harness investigation and correction (2026-12-17)
+
+The rebased task head's `Bluent v3 Real Compatibility Browsers` workflow failed only in the shared `Edge / Server` job. A targeted retry also failed in the generic first Button callback probe, before the probe reached Tab-specific checks. The failure was not reproduced in the locally published InteractiveServer host: the Button callback and TextField two-way binding worked there.
+
+Source inspection found a readiness race in `scripts/quality/probe_v3_compatibility_runtime.mjs`: it treated server-rendered prerender markup as proof that the InteractiveServer circuit / WebAssembly renderer was ready, and retried synthetic `HTMLElement.click()` before checking the existing interactive marker. `CompatibilityProbe.razor` already sets `data-bluent-compatibility-interactive="true"` after first `OnAfterRenderAsync`; the probe now waits for that marker. It scrolls the exact Button into view, validates `elementFromPoint` resolves to that Button, performs one trusted CDP pointer click and asserts exactly one trusted click + one state increment. The quality contract now has two fail-closed negative tests for missing readiness and missing trusted pointer evidence. No Tab product API or implementation source changed as a result.
+
+Corrected local validation:
+
+- Tab + TabList renderer tests: **15/15**.
+- Full Release solution build: **0 warnings / 0 errors**.
+- Full solution tests: **879/879**.
+- Quality-gate contract: **56/56**, including the two new negative tests.
+- Docs contract: **0 findings**; Skills contract: **7 files / 0 errors**; Markdown links: **540 / 0 broken**.
+- TypeScript and SCSS builds passed; whitespace check passed.
+- Actual Chrome / InteractiveServer compatibility probe: **81/81, 0 errors**.
+- Actual Chrome / WebAssembly compatibility probe: **81/81, 0 errors**.
+- Dedicated TabList browser probe: **35/35, 0 failures**. The probe used the actual `/components/tablists` local WebAssembly route and real CDP pointer interactions; evidence was directed to `/tmp` so the parent #465 tracked evidence was not changed.
+
+The two 81-check local compatibility runs omitted only the Windows-specific persisted-site-zoom cleanup segment; GitHub's Windows matrix remains responsible for that native subtest and Edge. Local macOS forced-colors emulation is not native Windows Contrast Themes or spoken AT. No independent human review or designer sign-off is claimed.
+
+**Decision:** no Tab implementation blocker was found. The shared compatibility harness race has been corrected and verified locally in both renderer modes. The exact pushed PR head must pass the hosted matrix before this review evidence can be called fully CI-complete. This remains an AI-performed review, not maintainer merge approval.

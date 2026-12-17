@@ -42,3 +42,25 @@ The exact PR head has green hosted workflows. The Chrome / Server retry passed a
 ## Limitations and truthfulness
 
 HtmlRenderer tests and Release compilation are not browser focus/visual verification. Browser-emulated forced-colors is not native Windows Contrast Themes. Chromium accessibility-tree inspection is not spoken Narrator/NVDA/VoiceOver acceptance. No human designer sign-off, independent reviewer or pixel-diff result is claimed. Browser-emulated forced-colors does not prove native Windows Contrast Themes, and no spoken screen-reader acceptance is claimed.
+
+## Current-head verification and CI harness correction (2026-12-17)
+
+The previous current-head Compatibility Browsers workflow (`50044504721`) completed with `failure`: only `Edge / Server` failed, including on a targeted retry. The retry did not establish a Tab component defect. It failed in the first generic Button callback probe, before any Tab-specific assertion, while other render-mode/browser jobs passed.
+
+The shared fixture already exposes `data-bluent-compatibility-interactive="true"` only after its first `OnAfterRenderAsync`. The browser probe had waited only for server-rendered prerender markup and then repeatedly called synthetic `HTMLElement.click()`. This allowed the first event to be dispatched before the InteractiveServer circuit had attached handlers. The probe is now fail-closed: it waits for the interactive-render marker, scrolls the fixture Button into view, hit-tests the exact pointer target, dispatches one real CDP pointer click, and requires exactly one trusted click event plus exactly one component-state increment. New negative quality-contract tests reject removal of the readiness wait or trusted pointer evidence. The fixture comment now correctly covers both InteractiveServer and WebAssembly.
+
+Local verification on the corrected working tree:
+
+- Focused Tab + TabList renderer tests: **15/15 passed**.
+- Full Release solution build with warnings as errors: **0 warnings, 0 errors**.
+- Full solution Release tests: **879/879 passed**.
+- v3 quality-gate contract: PASS; its Python regression suite: **56/56 passed**.
+- v3 docs contract: **0 findings**; Skills contract: **7 reviewed files, 0 errors**; Markdown links: **540 files, 0 broken**.
+- TypeScript and SCSS builds passed; `git diff --check` passed.
+- Corrected real-browser Compatibility probe in Chrome / InteractiveServer: **81/81 checks, 0 errors**.
+- Corrected real-browser Compatibility probe in Chrome / WebAssembly: **81/81 checks, 0 errors**.
+- Dedicated TabList real-browser probe on `/components/tablists`: **35/35 assertions passed, 0 failures**, including real CDP pointer activation of the overflow trigger and MenuItem, focus restoration, reciprocal ARIA/panel relationships, keyboard navigation, RTL, disabled skipping and 320px overflow.
+
+The two local generic compatibility runs used a temporary probe copy that omitted only the Windows-specific native persisted-site-zoom cleanup subtest; the committed Windows CI workflow still runs its complete native zoom contract. These Chrome runs are local macOS evidence, not an Edge result. Browser-emulated forced-colors remains distinct from native Windows Contrast Themes. No spoken screen-reader session or human designer sign-off is claimed.
+
+The GitHub exact-head Windows/Edge + Chrome matrix must be checked after this correction is pushed; no prior failure or previous-head green run is presented as current-head acceptance.

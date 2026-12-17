@@ -96,6 +96,26 @@ class V3QualityContractTests(unittest.TestCase):
                  "branches: [bluent-v3]\n    paths: [src/**]",1),
                  BROWSER_PROBE.read_text(encoding="utf-8-sig"))
 
+    def test_first_compatibility_interaction_waits_for_interactive_renderer(self):
+        source=BROWSER_PROBE.read_text(encoding="utf-8-sig")
+        check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),source)
+        altered=source.replace(
+            "document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'",
+            "true",1)
+        with self.assertRaisesRegex(QualityContractError,"first interactive render"):
+            check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),altered)
+
+    def test_first_compatibility_callback_uses_one_trusted_pointer_click(self):
+        source=BROWSER_PROBE.read_text(encoding="utf-8-sig")
+        check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),source)
+        prefix,rest=source.split("const nativeTextKeys=",1)
+        altered=prefix.replace("Input.dispatchMouseEvent","Runtime.evaluate") + "const nativeTextKeys=" + rest
+        with self.assertRaisesRegex(QualityContractError,"trusted pointer click"):
+            check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),altered)
+        altered=prefix.replace("window.__v3InitialButtonClicks","window.__missingInitialClickEvidence") + "const nativeTextKeys=" + rest
+        with self.assertRaisesRegex(QualityContractError,"trusted pointer click"):
+            check_browser_contract(BROWSERS.read_text(encoding="utf-8-sig"),altered)
+
     def test_browser_job_requires_both_engines_and_render_modes(self):
         current=BROWSERS.read_text(encoding="utf-8-sig")
         with self.assertRaisesRegex(QualityContractError,"browser matrix"):
