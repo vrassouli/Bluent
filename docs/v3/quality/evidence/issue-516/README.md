@@ -41,13 +41,13 @@ The captures cover desktop geometry, keyboard focus, Persian RTL, 320px, browser
 
 - Focused CardFloatingActionRenderTests: 7/7.
 - Full Bluent.sln Release build after rebasing: 0 warnings / 0 errors with warnings treated as errors.
-- Full Release solution tests after rebasing: 895/895, 0 failed / 0 skipped.
+- Full Release solution tests after rebasing: 902/902, 0 failed / 0 skipped after rebase onto the Tab #523 base.
 - Release builds for Bluent.UI, Demo.Pages and Demo.SSR: each 0 warnings / 0 errors.
 - Sass build: passed.
 - v3 docs contract: 0 findings.
 - v3 Skill contract: 7 reviewed files, 0 errors.
 - Public inventory audit: 140 source candidates / 66 retrieval families.
-- Markdown links: 550 files were checked at the latest successful run before final README cleanup; rerun after final README changes.
+- Markdown links: 555 files checked, no broken local links.
 - Node probe syntax, PowerShell runner parse and git diff --check: passed.
 
 ## Hosted CI history

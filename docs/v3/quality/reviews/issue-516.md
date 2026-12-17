@@ -8,7 +8,7 @@
 - PR: [#692](https://github.com/vrassouli/Bluent/pull/692), targeting bluent-v3 only.
 - Task branch: v3/issue-516-cardfloatingaction.
 - Local candidate at this review checkpoint: cd157e5cd362277b7ae58477a6a188cca39c96f0.
-- Rebased target base: 856426939ca264f06a29a2106b499039465bf19a (ActionCardGroup #525 closeout).
+- Latest target base after rebase: `24cded29cbc7db182905406aeb7330c0d05c545c` (Tab #523 PR #689), on top of ActionCardGroup #525 closeout.
 - Pre-rebase hosted CI on da847229dba32e0b53b1ea19f7dafb7b89cb9e82: 52 successful checks, 4 intentional skips, 0 remaining failures after transient retries. Those results apply only to that pre-rebase SHA.
 - Hosted CI must be rerun for the final rebased candidate after the branch is pushed.
 
@@ -43,7 +43,7 @@ No production Card, CardHeader or CardFloatingAction source/CSS behavior was mod
 
 - Focused CardFloatingActionRenderTests: 7/7 passed.
 - Full Release solution build after rebasing onto current bluent-v3: 0 warnings / 0 errors with warnings treated as errors.
-- Full Release solution tests after rebasing: 895/895 passed, 0 failed / 0 skipped.
+- Full Release solution tests after rebasing: 902/902 passed, 0 failed / 0 skipped after the latest #523 rebase.
 - Sass build, v3 docs contract, v3 Skill contract, public inventory audit and Markdown local-link checks passed at recorded checkpoints; Markdown links must be rerun after final cleanup.
 - Local browser matrix: Chrome/Edge × WebAssembly/production InteractiveServer, 48/48 assertions, zero runtime errors and zero failed network responses. Six screenshots and a JSON report are retained for each mode. Component/demo source was unchanged by the later documentation-only rebase.
 - Earlier pre-rebase hosted CI: 52 successes, 4 intentional skips, 0 remaining failures after retries. Current rebased HEAD still requires its own hosted CI run.
