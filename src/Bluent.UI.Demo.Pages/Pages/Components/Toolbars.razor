@@ -12,32 +12,31 @@
 
         <h3>ToolbarButton appearances and command sizes</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <p>Size is selected per command and defaults to Medium. The same three appearances are available at every size. Resize the toolbars below to move commands into the existing Overflow menu.</p>
+            <p>Size is selected per command and defaults to Medium. The same three appearances are available at every size. Resize the toolbar below to move commands into its existing Overflow menu.</p>
 
             <h5>Small</h5>
             <Toolbar aria-label="Small toolbar button examples" Class="my-3 shadow-2">
-                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" Size="ButtonSize.Small" />
-                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Primary" />
-                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Subtle" />
+                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" Size="ButtonSize.Small" OnClick="@(() => SetMessage("Small default"))" />
+                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Small primary"))" />
+                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Size="ButtonSize.Small" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Small subtle"))" />
             </Toolbar>
 
             <h5>Medium · default</h5>
             <Toolbar aria-label="Medium toolbar button examples" Class="my-3 shadow-2">
-                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" />
-                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Appearance="ToolbarButtonAppearance.Primary" />
-                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Appearance="ToolbarButtonAppearance.Subtle" />
+                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" OnClick="@(() => SetMessage("Medium default"))" />
+                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Medium primary"))" />
+                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Medium subtle"))" />
             </Toolbar>
 
             <h5>Large</h5>
             <Toolbar aria-label="Large toolbar button examples" Class="my-3 shadow-2">
-                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" Size="ButtonSize.Large" />
-                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Size="ButtonSize.Large" Appearance="ToolbarButtonAppearance.Primary" />
-                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Size="ButtonSize.Large" Appearance="ToolbarButtonAppearance.Subtle" />
+                <ToolbarButton Text="Default" Icon="@FluentIcons.FolderOpen" Size="ButtonSize.Large" OnClick="@(() => SetMessage("Large default"))" />
+                <ToolbarButton Text="Primary" Icon="@FluentIcons.Save" Size="ButtonSize.Large" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Large primary"))" />
+                <ToolbarButton Text="Subtle" Icon="@FluentIcons.Cut" Size="ButtonSize.Large" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Large subtle"))" />
             </Toolbar>
 
             <p class="text-muted">Size applies to the primary Button representation. When an item moves into Overflow it becomes a MenuItem and uses the menu's shared row sizing; the Toolbar itself has no Size or Density parameter.</p>
         </section>
-
         <h3>Horizontal · responsive overflow and command states</h3>
         <section class="p-7 rounded-5 shadow-3">
             <div class="d-flex flex-wrap align-items-center gap-3">
