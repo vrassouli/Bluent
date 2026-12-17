@@ -2,9 +2,9 @@
 
 **Review type:** AI-performed source, API, design-contract, accessibility and delivery review.
 **Branch:** `v3/issue-528-toolbar-button-item` → `bluent-v3`
-**Validated task head:** `3f88ac37931442bc9597fc6eb87982fcd857dcb7` (rebased on the latest `origin/bluent-v3`).
+**Validated task head:** `123344cd2899a90a5ef719654013e320f27f58a2` (rebased on the latest `origin/bluent-v3`).
 
-**Status:** Local implementation and delegated AI review complete; push, PR, exact-head hosted CI and merge remain pending.
+**Status:** Local implementation and delegated AI review complete; PR #697 is open and hosted exact-head CI is running. Merge remains pending.
 
 ## Scope and evidence reviewed
 

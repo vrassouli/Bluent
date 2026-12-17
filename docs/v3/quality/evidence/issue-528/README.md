@@ -2,8 +2,8 @@
 
 **Task branch:** `v3/issue-528-toolbar-button-item`
 **Target:** `bluent-v3`
-**Project #5:** In progress
-**Final local commit:** `3f88ac37931442bc9597fc6eb87982fcd857dcb7` (rebased onto the latest `origin/bluent-v3` at validation time)
+**Project #5:** Review
+**Final local commit:** `123344cd2899a90a5ef719654013e320f27f58a2` (rebased onto the latest `origin/bluent-v3` at validation time)
 **Package:** `Bluent.UI`
 **Component:** `Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem`
 
@@ -28,7 +28,7 @@ This is unreleased v3 work. Existing 2.x packages and consumer documentation rem
 
 ## Verification
 
-**Validated task head:** `3f88ac37931442bc9597fc6eb87982fcd857dcb7` (one local commit ahead of `origin/bluent-v3`; push/PR and hosted exact-head CI have not yet run).
+**Validated task head:** `123344cd2899a90a5ef719654013e320f27f58a2` (exact PR head; branch pushed and PR #697 opened; hosted exact-head CI is running).
 
 | Check | Result |
 |---|---:|
