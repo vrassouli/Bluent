@@ -93,3 +93,6 @@ The public parameters and component signatures are preserved. The rendered panel
 The current task head `4916d47db38cfeff0d920270318929b3072ebdd5` was also exercised on Windows 11 Pro build 28000 with Edge 158.0.4370.61. Native Windows High Contrast Black and White each passed 35/35 assertions with no DevTools forced-colors emulation; the operating-system state was restored and read back after each run. See the detailed JSON reports and paired PNGs under `docs/v3/quality/evidence/issue-465/`.
 
 Live NVDA 2026.3.2 speech-engine output was captured during native Windows UI Automation of the TabList and its Overflow menu. The transcript confirms tab-group and item names, ordinal positions/selected state, `More tabs` as a menu button, the popup `menu`, and selection of the hidden `Conditions` tab. This verifies NVDA speech generation and emitted announcements; the test host had no audio output device, so physical audible playback is not claimed. The exact procedure and boundaries are recorded in the evidence README and `windows-edge-nvda-tablist-report.json`.
+
+
+The declarative child item has its own [Tab child component reference](tab.md); TabList remains the owner of collection selection, keyboard/ARIA and overflow.

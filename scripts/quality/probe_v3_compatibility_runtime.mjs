@@ -182,16 +182,28 @@ try {
  cdp=new CDP(target.webSocketDebuggerUrl);
  await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");
  await cdp.send("Page.navigate",{url});
- await until(()=>cdp.js("(()=>{const p=document.querySelector('[data-testid=observed-renderer]');return !!(p&&p.textContent.includes('"+(mode==="Server"?"Server":"WebAssembly")+"')&&document.querySelector('#compatibility-input'));})()"),"Blazor mounted",90000);
+ await until(()=>cdp.js("(()=>{const p=document.querySelector('[data-testid=observed-renderer]');return !!(p&&p.textContent.includes('"+(mode==="Server"?"Server":"WebAssembly")+"')&&document.querySelector('#compatibility-input'));})()"),"Blazor prerender mounted",90000);
+ // Static prerender markup is visible before an InteractiveServer circuit or
+ // WebAssembly renderer has attached its delegated event handlers. Never send
+ // input until the fixture's first interactive OnAfterRender has completed.
+ await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+  "interactive Blazor renderer ready",90000);
  const initial=await cdp.js("(()=>({mode:document.querySelector('[data-testid=observed-renderer]')?.textContent,button:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('Increment')),hasLabel:!!document.querySelector('label[for=compatibility-input]')}))()");
  assert("real renderer and Button",initial.mode?.includes(mode==="WASM"?"WebAssembly":mode)&&initial.button,initial);
+ await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
+ await wait(120);
+ const initialPointer=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');if(!b)return null;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;window.__v3InitialButtonClicks=[];b.addEventListener('click',e=>window.__v3InitialButtonClicks.push({trusted:e.isTrusted,detail:e.detail,button:e.button}),{capture:true});const target=document.elementFromPoint(x,y);return {x,y,hit:target?.closest('button')===b,disabled:b.disabled,connected:b.isConnected,viewport:{width:innerWidth,height:innerHeight},target:target?.tagName||null};})()");
+ assert("initial real pointer hit test targets Increment",initialPointer?.hit===true&&!initialPointer?.disabled&&initialPointer?.connected===true,initialPointer);
+ if(!initialPointer?.hit||initialPointer.disabled||!initialPointer.connected)throw Error("Unsafe initial Button pointer target");
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:initialPointer.x,y:initialPointer.y});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",buttons:1,x:initialPointer.x,y:initialPointer.y,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",buttons:0,x:initialPointer.x,y:initialPointer.y,clickCount:1});
  const clicked=await until(async()=>{
-  const count=await cdp.js("document.querySelector('[data-testid=event-count]')?.textContent||''");
-  if(count.includes("1"))return true;
-  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Increment'));b.click();return true;})()");
-  return await cdp.js("document.querySelector('[data-testid=event-count]')?.textContent.includes('1')");
- },"real Blazor button callback",30000);
- assert("click changed real component state",clicked);
+  const evidence=await cdp.js("(()=>({count:Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]??-1),clicks:window.__v3InitialButtonClicks||[]}))()");
+  return evidence.count===1&&evidence.clicks.length===1&&evidence.clicks[0].trusted===true?evidence:null;
+ },"initial real pointer Blazor callback",30000);
+ assert("trusted pointer click updates real Blazor component state exactly once",
+  clicked?.count===1&&clicked?.clicks?.length===1&&clicked?.clicks?.[0]?.trusted===true,clicked);
  const inputSetup=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();x.setSelectionRange(0,x.value.length);window.__v3InputEvents=[];x.addEventListener('input',e=>window.__v3InputEvents.push({trusted:e.isTrusted,inputType:e.inputType,bubbles:e.bubbles,composed:e.composed,cancelable:e.cancelable,data:e.data,value:x.value}),{capture:true});return {focused:document.activeElement===x,initial:x.value}})()");
  const nativeTextKeys=[
   {key:"v",code:"KeyV",vk:86,text:"v"},

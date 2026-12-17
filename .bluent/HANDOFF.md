@@ -2,8 +2,8 @@
 
 - GitHub Project #5 Status: **In progress**. Isolated branch: `v3/issue-526-menudivider` from `bluent-v3`; no Dev/main/stable/2.x source, package, release or deployment changes.
 - Design-first work exists in the owned Bluent v3 Design System Penpot file, page 118, with three editable boards for anatomy/API, visual states/composition, and accessibility/keyboard/RTL. Ownership boundary: decorative MenuDivider versus semantic MenuItemGroup #527; MenuList #462 owns navigation.
-- Implemented `aria-hidden="true"`, filtering of role/tabindex/aria-hidden/contenteditable/accesskey/event attributes, logical layout/token styles and forced-colors system border. Added focused renderer/API tests (3/3), Persian RTL demo, full Release validation, and Chrome/Edge × WebAssembly/production InteractiveServer browser matrix (36/36 per cell; 144/144).
-- Canonical reference, design/API contract, task Skill, M95 migration, changelog, and browser evidence ledger are present. Browser forced-colors is emulated; native Windows Contrast Themes and spoken screen-reader verification are not claimed. Exact-head hosted CI and delegated final review remain before Review/merge.
+- Implemented `aria-hidden="true"`, filtering of role/tabindex/aria-hidden/contenteditable/accesskey/event attributes, logical layout/token styles and forced-colors system border. Added focused renderer/API tests (3/3), Persian RTL demo, full Release validation (898/898), and Chrome/Edge × WebAssembly/production InteractiveServer browser matrix (36/36 per cell; 144/144).
+- Canonical reference, design/API contract, task Skill, M96 migration, changelog, and browser evidence ledger are present. Browser forced-colors is emulated; native Windows Contrast Themes and spoken screen-reader verification are not claimed. Exact-head hosted CI and delegated final review remain before Review/merge.
 ## 2026-12-14 HierarchyTreeBrowser #491 — implementation checkpoint
 
 - Issue #491 / GitHub Project #5 Status: **In progress**. Isolated branch: `v3/issue-491-hierarchy` from current `bluent-v3`; PR target will be `bluent-v3` only. No `Dev`, `main`, stable/2.x source, package, release or deployment changes.

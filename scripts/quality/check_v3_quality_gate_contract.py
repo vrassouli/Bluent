@@ -101,6 +101,18 @@ def check_browser_contract(workflow:str, probe:str)->None:
                  "ratio>=4.5","headingBox"):
         need(term in probe,"real theme host contrast and viewport geometry required: "+term)
     need("compatibility-link" in probe, "link contrast must target the exact compatibility fixture link")
+    # SSR content can be present before the interactive renderer has attached
+    # event handlers. The first callback check must wait for the explicit
+    # OnAfterRender readiness marker and use one trusted CDP pointer click.
+    initial_interaction=probe.split("const nativeTextKeys=",1)[0]
+    need("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'" in initial_interaction
+         and "interactive Blazor renderer ready" in initial_interaction,
+         "browser probe must wait for the first interactive render before input")
+    need("Input.dispatchMouseEvent" in initial_interaction
+         and "initial real pointer Blazor callback" in initial_interaction
+         and "window.__v3InitialButtonClicks" in initial_interaction
+         and "b.click()" not in initial_interaction,
+         "first callback check must use one trusted pointer click, not synthetic DOM click")
     for term in ("linkRatio>=4.5","compatibility link text to host contrast",
                  "multiline mobile heading does not overlap",
                  "rows.every((row,i)=>i===0||row.top>=rows[i-1].bottom-.8)",

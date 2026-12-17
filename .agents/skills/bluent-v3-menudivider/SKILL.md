@@ -1,4 +1,4 @@
-﻿# Bluent v3 MenuDivider — implementation Skill (#526)
+# Bluent v3 MenuDivider — implementation Skill (#526)
 
 > Task-branch guidance only. `MenuDivider` v3 is unreleased. Released consumers must continue using the existing 2.x reference until v3 is released. Work only on `v3/issue-526-menudivider`; PR base is `bluent-v3`.
 
@@ -7,7 +7,7 @@
 - Issue: https://github.com/vrassouli/Bluent/issues/526
 - Canonical reference: `docs/v3/components/menu-divider.md`
 - Design/API contract: `docs/v3/design/MENUDIVIDER-DESIGN-AND-API-CONTRACT.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M95
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md` — M96
 - Evidence: `docs/v3/quality/evidence/issue-526/README.md`
 - Source: `src/Bluent.UI/Components/MenuListComponent/MenuDivider.cs`
 - Styles: `src/Bluent.UI/Styles/Components/_menu-list.scss`

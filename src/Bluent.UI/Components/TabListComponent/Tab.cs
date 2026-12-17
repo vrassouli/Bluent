@@ -20,7 +20,6 @@ public class Tab : OverflowItemComponentBase
     [Parameter] public RenderFragment? Actions { get; set; }
     [CascadingParameter] public Popover? Popover { get; set; }
     
-    private Guid _id = Guid.NewGuid();
     private int _overflowItemIndex = -1;
 
     protected override void OnInitialized()

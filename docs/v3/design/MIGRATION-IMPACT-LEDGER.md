@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -1068,7 +1068,18 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Add the independent /components/action-card-groups consumer showcase, production-published InteractiveServer compatibility route, focused source/API/renderer coverage, canonical component reference, editable Penpot design/API contract, source/API/asset inventory and task Skill. The owned Penpot Page 116 boards cover anatomy/API, responsive/density/Persian RTL, and states/accessibility/acceptance.
 - Retain the vertical seamless stack, shared boundary/surface and inter-card separators. Do not introduce speculative Orientation/Gap/Size/Density APIs or global tokens. Verify current overflow:clip against first/last child focus indicators in a real browser before accepting its focus behavior. RTL must affect visual inline layout only; preserve DOM and keyboard order.
 - Migration impact is additive consumer discoverability, standalone documentation/demo and test coverage. Existing ActionCardGroup markup and public CLR API remain unchanged. No stable Dev/main/2.x source, documentation, assets, NuGet package, tag, deployment or release changes.
-## M95 — MenuDivider decorative semantics and independent component contract (#526; v3 task in progress; unreleased)
+
+## M95 — Tab child contract (Issue #523)
+
+**Status:** Review · task branch v3/issue-523-tab · PR #689 targets bluent-v3.
+
+**Impact:** No new public CLR parameter, service, enum, JS module, token or package dependency. Existing Tab direct parameters and parent TabList behavior are preserved. Adds a dedicated v3 child-component reference, source/API inventory, design contract, Penpot artifact, demo route, API/renderer tests and task Skill. No change is made to the existing 2.x consumer documentation or released package assets.
+
+**Compatibility:** Source/API-compatible. Tab remains a child of TabList; no standalone behavior is introduced. Route Href remains native anchor navigation; panel children retain parent-owned selection, ARIA and keyboard behavior; Actions are sibling controls.
+
+**Evidence:** docs/v3/quality/evidence/issue-523/README.md and REVIEW.md. Focused tests, full-solution test/build evidence and exact-head hosted PR workflows are recorded; Chrome / Server passed 101/101 checks.
+
+## M96 — MenuDivider decorative semantics and independent component contract (#526; v3 task in progress; unreleased)
 
 - Preserve the public `MenuDivider` class and its no-direct-parameter API. Inherited `Id`, `Class`, `Style`, safe unmatched attributes and Tooltip-family parameters remain available; no new CLR API, enum, package dependency, JS module, localization resource or global token is introduced.
 - Render the divider as a visual-only `div[aria-hidden="true"]`; filter structural/interactive unmatched attributes (`role`, `tabindex`, `aria-hidden`, `contenteditable`, `accesskey`, and `on*`). `MenuList` remains the sole navigation owner; `MenuItemGroup` owns named group semantics; Toolbar's primary `ToolbarDivider` behavior is unchanged.

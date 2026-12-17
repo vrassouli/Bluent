@@ -82,6 +82,8 @@
       <AdditionalFiles Include="Pages\Components\Stacks.razor" />
       <AdditionalFiles Include="Pages\Components\SubComponents\TreeViewItemRenderer.razor" />
       <AdditionalFiles Include="Pages\Components\TabLists.razor" />
+      <AdditionalFiles Include="Pages\Components\Tabs.razor" />
+      <AdditionalFiles Include="Pages\Components\TabShowcase.razor" />
       <AdditionalFiles Include="Pages\Components\Tags.razor" />
       <AdditionalFiles Include="Pages\Components\Toasts.razor" />
       <AdditionalFiles Include="Pages\Components\ToastsComponents\CustomToastComponent.razor" />

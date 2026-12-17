@@ -75,4 +75,4 @@ The `/components/menus` showcase retains the existing Menu/Overflow composition 
 
 ## Design, compatibility and verification
 
-See the [MenuDivider design/API contract](../design/MENUDIVIDER-DESIGN-AND-API-CONTRACT.md), [migration M95](../design/MIGRATION-IMPACT-LEDGER.md), and [issue #526 evidence ledger](../quality/evidence/issue-526/README.md). The work is isolated to the v3 task branch; it does not change the released 2.x source, docs, package, or assets.
+See the [MenuDivider design/API contract](../design/MENUDIVIDER-DESIGN-AND-API-CONTRACT.md), [migration M96](../design/MIGRATION-IMPACT-LEDGER.md), and [issue #526 evidence ledger](../quality/evidence/issue-526/README.md). The work is isolated to the v3 task branch; it does not change the released 2.x source, docs, package, or assets.

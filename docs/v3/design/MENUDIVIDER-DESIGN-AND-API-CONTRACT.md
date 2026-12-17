@@ -6,7 +6,7 @@
 - Task branch: `v3/issue-526-menudivider` → `bluent-v3`
 - Canonical reference: [MenuDivider v3](../components/menu-divider.md)
 - Evidence: [issue #526 evidence ledger](../quality/evidence/issue-526/README.md)
-- Migration: [M95](MIGRATION-IMPACT-LEDGER.md)
+- Migration: [M96](MIGRATION-IMPACT-LEDGER.md)
 - Source: `src/Bluent.UI/Components/MenuListComponent/MenuDivider.cs`
 - Styles: `src/Bluent.UI/Styles/Components/_menu-list.scss`
 - Demo: `src/Bluent.UI.Demo.Pages/Pages/Components/Menus.razor`

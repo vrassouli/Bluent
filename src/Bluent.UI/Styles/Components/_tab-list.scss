@@ -454,3 +454,26 @@
     bottom: 0;
     pointer-events: none;
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item,
+    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item-container > .tab-item {
+        &,
+        &::before,
+        &::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    .bui-tab-list > .header > .bui-overflow > .overflow-items > .tab-item-container::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .bui-tab-list > .panels > .tab-panel {
+        animation: none !important;
+        transition: none !important;
+    }
+}
