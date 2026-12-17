@@ -2003,6 +2003,15 @@
   position: relative;
   min-inline-size: 0;
   margin-inline: calc(var(--bui-card-size) * -1);
+  overflow: hidden;
+}
+.bui-card > .card-preview > img,
+.bui-card > .card-preview > picture > img,
+.bui-card > .card-preview > video,
+.bui-card > .card-preview > canvas,
+.bui-card > .card-preview > svg {
+  display: block;
+  max-inline-size: 100%;
 }
 .bui-card > .card-preview > .logo {
   position: absolute;
@@ -2013,6 +2022,8 @@
 }
 .bui-card > .card-preview:first-child {
   margin-block-start: calc(var(--bui-card-size) * -1);
+  border-start-start-radius: var(--bui-card-border-radius);
+  border-start-end-radius: var(--bui-card-border-radius);
 }
 .bui-card > .card-footer {
   display: flex;
@@ -2060,6 +2071,10 @@
   block-size: 64px;
   margin-block: calc(var(--bui-card-size) * -1);
   margin-inline: calc(var(--bui-card-size) * -1) 0;
+  border-start-start-radius: var(--bui-card-border-radius);
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--bui-card-border-radius);
+  border-end-end-radius: 0;
 }
 .bui-card.small {
   --bui-card-border-radius: var(--borderRadiusSmall);

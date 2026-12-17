@@ -1049,3 +1049,13 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Disabled remains an unmatched native HTML boolean attribute; no typed `Disabled` parameter is added. Disabled navigation removes its active `href`, exposes `role=link` and `aria-disabled=true`, and cannot invoke the action callback.
 - The new enums and parameters exist only on the isolated `v3/issue-524-listitem` branch and are not part of released 2.x packages. No stable source, package, release or deployment is changed.
 - Design source: owned Penpot Page 115, issue #524, with editable anatomy/API, size/appearance/state, and keyboard/ARIA/RTL boards. See the [List design contract](LIST-DESIGN-AND-API-CONTRACT.md).
+## M93 — CardPreview independent composition contract and media clipping (#515; additive; unreleased)
+
+- Preserve the existing two direct nullable parameters: ChildContent: RenderFragment? and Logo: RenderFragment?. Preserve inherited Bluent component/Tooltip members. No public CLR API, enum, JavaScript module, localization resource, token family, package or dependency is added.
+- Keep CardPreview as one presentational div.card-preview; render ChildContent before the optional div.logo. Keep image alternative text and decorative Logo semantics consumer-owned.
+- Keep Card ownership for outer border, radius, shadow, surface, Size, Appearance, Orientation, theme, focus, role, keyboard, disabled, selection and link behavior. Do not add a Preview-specific focus or interaction model.
+- Clip preview overflow within the media viewport and constrain common direct media elements to the available inline size. Do not impose aspect ratio, object-fit, crop location or vertical media height. Preserve the parent Card's horizontal 64 × 64px Preview slot and the existing 32 × 32px Logo with 12px logical inset.
+- Add a dedicated /components/card-previews InteractiveAuto showcase and reuse the same shared content in /compatibility/card-preview-server for production InteractiveServer checks. Demonstrate vertical/horizontal, media+Logo, media-only, Logo-only, parent variants and Persian RTL.
+- Add focused API/HtmlRenderer regression coverage, canonical reference, design/API contract, API/asset inventory, task Skill, evidence/review records and editable owned Penpot page 114.
+- The historical #411 finding is parent Card / ActionCard clickable/selectable non-link semantics; it does not identify a separate CardPreview defect. Parent semantics stay owned by Card and are tested in #452 and the #515 parent-context suite.
+- Migration is additive component documentation/demo discoverability plus CSS-only preview fit/clipping. Existing 2.x source, docs, assets, packages, Dev/main branches, tags, deployments and releases remain unchanged.
