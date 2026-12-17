@@ -40,6 +40,10 @@
 | Public API inventory | Passed; 66 APIs, check mode |
 | `git diff --check` | Passed |
 
+## Hosted pull-request checks
+
+Implementation commit `7971c9274e6a415bf6dead7439e654dbfd5bc687` was tested by the exact-head GitHub Actions run. PR #696 reports **54 passed, 4 skipped by workflow conditions, 0 failed, 0 pending**. The four skipped checks were conditional workflow cases, not failed or waived required Colors checks.
+
 ## Browser evidence
 
 The refreshed browser matrix passed **108/108 assertions** across Chrome and Edge:
@@ -57,7 +61,7 @@ The lifecycle regression found during production testing is addressed: Chart mem
 
 ## Remaining acceptance boundaries
 
-- Exact-head hosted GitHub Actions must pass on the PR head before the task is considered ready for merge.
+- Exact-head hosted GitHub Actions passed on implementation commit `7971c9274e6a415bf6dead7439e654dbfd5bc687` (54 pass, 4 conditional skips, no failures/pending).
 - Browser-emulated Forced Colors is not native Windows Contrast Themes. No native OS contrast-theme session or spoken Narrator/NVDA/VoiceOver test was performed.
 - Penpot page 119 and its boards are AI-authored engineering design proposals. No independent human designer sign-off or pixel-diff certification is claimed.
 - No stable 2.x package, NuGet publication, tag, deployment, or merge into `Dev`/`main` is part of this task.
