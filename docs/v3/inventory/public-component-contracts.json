@@ -1823,6 +1823,7 @@
       "IsAbstract": false,
       "Properties": {
         "AccordionPanel": "Bluent.UI.Components.AccordionPanel | get=True set=True | CascadingParameterAttribute",
+        "Appearance": "Bluent.UI.Components.ListItemAppearance | get=True set=True | ParameterAttribute",
         "ChildContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
         "Data": "Object | get=True set=True | ParameterAttribute",
         "DndContext": "Bluent.UI.Components.DndContext | get=True set=True | CascadingParameterAttribute",
@@ -1833,6 +1834,7 @@
         "OnClick": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",
         "Selected": "Boolean | get=True set=True | ParameterAttribute",
         "SelectedChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CBoolean\u003E | get=True set=True | ParameterAttribute",
+        "Size": "Bluent.UI.Components.ListItemSize | get=True set=True | ParameterAttribute",
         "Text": "String | get=True set=True | ParameterAttribute"
       },
       "Methods": [

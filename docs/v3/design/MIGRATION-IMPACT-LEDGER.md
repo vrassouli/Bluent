@@ -1042,6 +1042,13 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Preserve Button-owned native disabled/link/toggle/tooltip/focus behavior and Toolbar-owned keyboard/roving-focus/RTL behavior. Overflow, Popover, MenuList and MenuItem retain their existing measurement, popup, traversal and menuitem/visual-Checked semantics. No new token, JS, package or localization resource is introduced; existing ToolbarButton `_toolbar-button.scss` receives only Small/Large modifiers.
 - Add independent ToolbarButton API/design docs, public and Overflow inventories, task Skill, renderer/API regression tests, the three-appearance × three-size `/components/toolbars` showcase matrix and retained issue evidence.
 - Migration is additive in unreleased v3; consumers may opt into Small/Large per item and need no change when Size is omitted. Existing 2.x source/docs/assets/packages, Dev/main, stable tags and deployments remain unchanged.
+
+## ListItem #524 task-branch implementation delta (2026-12-16; unreleased)
+
+- `ListItem` adds `ListItemSize` (`Small`, `Medium`, `Large`; default `Medium`) and `ListItemAppearance` (`Standard`, `Subtle`, `Outlined`; default `Standard`). These are additive, presentation-only parameters; existing selection, navigation, callback, and HTML-attribute behavior remains intact.
+- Disabled remains an unmatched native HTML boolean attribute; no typed `Disabled` parameter is added. Disabled navigation removes its active `href`, exposes `role=link` and `aria-disabled=true`, and cannot invoke the action callback.
+- The new enums and parameters exist only on the isolated `v3/issue-524-listitem` branch and are not part of released 2.x packages. No stable source, package, release or deployment is changed.
+- Design source: owned Penpot Page 115, issue #524, with editable anatomy/API, size/appearance/state, and keyboard/ARIA/RTL boards. See the [List design contract](LIST-DESIGN-AND-API-CONTRACT.md).
 ## M93 — CardPreview independent composition contract and media clipping (#515; additive; unreleased)
 
 - Preserve the existing two direct nullable parameters: ChildContent: RenderFragment? and Logo: RenderFragment?. Preserve inherited Bluent component/Tooltip members. No public CLR API, enum, JavaScript module, localization resource, token family, package or dependency is added.
