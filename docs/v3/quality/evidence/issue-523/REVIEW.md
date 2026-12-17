@@ -102,3 +102,19 @@ Corrected local validation:
 The two 81-check local compatibility runs omitted only the Windows-specific persisted-site-zoom cleanup segment; GitHub's Windows matrix remains responsible for that native subtest and Edge. Local macOS forced-colors emulation is not native Windows Contrast Themes or spoken AT. No independent human review or designer sign-off is claimed.
 
 **Decision:** no Tab implementation blocker was found. The shared compatibility harness race has been corrected and verified locally in both renderer modes. The exact pushed PR head must pass the hosted matrix before this review evidence can be called fully CI-complete. This remains an AI-performed review, not maintainer merge approval.
+
+## Post-CardPreview base rebase and verification (2026-12-17)
+
+The task branch was rebased onto the latest integration base containing CardPreview #515 (`06f0fde2580ddfa9cfce50d19888305c192b06ca`), preserving the existing ListItem #524 base and CardPreview additions. Resolve the shared docs/index conflicts by retaining both component entries. The migration ledger uses M93 for CardPreview and M94 for Tab. The combined SCSS and packaged minified CSS were regenerated via the standard Bluent.UI build pipeline; both `.bui-tab-list` (115 minified selector matches) and `.card-preview` (9 matches) are present in the shipped asset.
+
+Verified against source head `fb25e3a8ad1206985fb9123985414875ebb0c31f`:
+
+- Focused Tab + TabList renderer tests **15/15**.
+- Full Release solution build **0 warnings / 0 errors**.
+- Full Release solution tests **891/891**.
+- Quality contract regression suite **56/56**; docs contract **0 findings**; Skills contract **7 files / 0 errors**; Markdown links **545 / 0 broken**; public inventory **66/66**.
+- TypeScript, SCSS and `git diff --check` passed.
+- Dedicated TabList real-browser probe rerun after this rebase in Chrome/WebAssembly: **35/35 assertions, 0 failures**, against the actual `/components/tablists` route; retained JSON evidence is under `/tmp/bluent-523-tablist-runtime-rebased` (temporary probe script removed).
+- The preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` passed the full hosted Compatibility Browsers matrix (30 jobs; 26 success, four documented skips, zero failures). That success confirms the readiness-race correction but is not substituted for fresh CI on the new CardPreview-rebased head.
+
+No Tab source/API regression was identified during this rebase. Remaining external limitations are unchanged: there is no human designer sign-off, native OS contrast session or spoken AT session. The current rebased PR head must pass its newly triggered hosted checks before CI acceptance is considered complete.

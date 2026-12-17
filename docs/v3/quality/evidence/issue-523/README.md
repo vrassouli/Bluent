@@ -64,3 +64,19 @@ Local verification on the corrected working tree:
 The two local generic compatibility runs used a temporary probe copy that omitted only the Windows-specific native persisted-site-zoom cleanup subtest; the committed Windows CI workflow still runs its complete native zoom contract. These Chrome runs are local macOS evidence, not an Edge result. Browser-emulated forced-colors remains distinct from native Windows Contrast Themes. No spoken screen-reader session or human designer sign-off is claimed.
 
 The GitHub exact-head Windows/Edge + Chrome matrix must be checked after this correction is pushed; no prior failure or previous-head green run is presented as current-head acceptance.
+
+## Post-CardPreview base rebase and verification (2026-12-17)
+
+The task branch was rebased again after CardPreview #515 landed on `bluent-v3` as `06f0fde2580ddfa9cfce50d19888305c192b06ca`, retaining the earlier ListItem #524 base. The rebase preserved both components' documentation and implementation records. The migration ledger now assigns CardPreview **M93** and Tab **M94**; Component Router, v3 README, Skills index and source CSS retain both components.
+
+- Rebased source head before this evidence-only update: `fb25e3a8ad1206985fb9123985414875ebb0c31f`; `origin/bluent-v3` is an ancestor of this head and the worktree is clean.
+- Rebuilt SCSS and the Bluent.UI Release target, which regenerated the shipped minified stylesheet. The final compiled and minified files contain both `.bui-tab-list` styles (115 selectors in minified output) and `.card-preview` styles (9 selectors).
+- Focused Tab + TabList tests: **15/15 passed**.
+- Full solution Release build with warnings as errors: **0 warnings / 0 errors**.
+- Full solution Release tests: **891/891 passed** (includes the #515/#524 base additions).
+- Quality-gate contract: **56/56 passed**; docs contract **0 findings**; Skills contract **7 reviewed / 0 errors**; local Markdown links **545 files / 0 broken**; public inventory check **66/66**.
+- TypeScript and SCSS builds passed; `git diff --check` passed.
+- Dedicated TabList real-browser probe rerun after this rebase in Chrome/WebAssembly: **35/35 assertions, 0 failures**, against the actual `/components/tablists` route; retained JSON evidence is under `/tmp/bluent-523-tablist-runtime-rebased` (temporary probe script removed).
+- Exact-head hosted Compatibility Browsers run for the preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` completed successfully (30 jobs: 26 success, 4 matrix skips, 0 failures). The current rebased head must receive fresh hosted CI; the previous run is not represented as exact-head acceptance.
+
+The minified stylesheet is rebuilt from the combined source, not copied from either side of the merge. No changes to the public Tab API or Tab behavior were needed to accommodate CardPreview. Human design approval, native Windows Contrast Themes and spoken screen-reader acceptance remain unclaimed.
