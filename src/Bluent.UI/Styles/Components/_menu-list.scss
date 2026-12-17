@@ -129,11 +129,9 @@
     }
 
     .menu-divider {
-        width: auto;
-        margin: 4px 0;
-        border-bottom-color: var(--colorNeutralStroke2);
-        border-bottom-width: var(--strokeWidthThin);
-        border-bottom-style: solid;
+        inline-size: 100%;
+        margin-block: 4px;
+        border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
     }
 
     .item-group {
@@ -169,5 +167,9 @@
     .bui-menu-list .menu-item:focus-visible {
         outline-color: Highlight;
         box-shadow: none;
+    }
+
+    .bui-menu-list .menu-divider {
+        border-block-end-color: CanvasText;
     }
 }

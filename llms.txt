@@ -241,6 +241,14 @@ RangeSlider #443 is a Bluent-specific two-thumb extension using ValueRange<TValu
 - Existing released 2.x documentation remains authoritative until a v3 release.
 
 
+## MenuDivider v3 implementation (#526; in progress, unreleased)
+
+- Canonical reference: docs/v3/components/menu-divider.md
+- Design/API contract: docs/v3/design/MENUDIVIDER-DESIGN-AND-API-CONTRACT.md
+- Migration: M95 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md
+- Evidence: docs/v3/quality/evidence/issue-526/README.md
+- Skill: .agents/skills/bluent-v3-menudivider/SKILL.md
+- Branch: v3/issue-526-menudivider → bluent-v3. Owned Penpot page 118. MenuDivider is decorative and aria-hidden; MenuItemGroup owns named grouping and MenuList owns navigation. Existing 2.x reference remains authoritative for released consumers.
 ## MenuList v3 implementation (#462; in progress, unreleased)
 - Canonical component reference: docs/v3/components/menu-list.md
 - Design/API and ownership: docs/v3/design/MENULIST-DESIGN-AND-API-CONTRACT.md and docs/v3/design/MENU-FAMILY-INTEGRATION-CONTRACT.md
