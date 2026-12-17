@@ -6,7 +6,7 @@ AI-performed engineering, design and accessibility review · unreleased v3 task 
 
 Reviewed the #523 working tree against the current Tab and TabList source, parent issue #465, Fluent 2/WAI-ARIA adaptations, theme tokens, Bluent architecture, source-backed API, Penpot assets, tests, builds, demo and v3 documentation.
 
-**Decision: no blocking source-level finding remains; the task is ready to enter PR Review after the branch is pushed and a PR is created.** This is an AI-performed review, not human or designer sign-off. It is not merge or release approval.
+**Decision: no blocking source-level finding remains; implementation, delegated AI review, exact-head PR workflows and retained evidence are complete for the Review gate.** This is an AI-performed review, not human or designer sign-off. It is not merge or release approval.
 
 - Branch: v3/issue-523-tab
 - Target: bluent-v3
@@ -52,7 +52,14 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 | None — blocking | No source/API/architecture blocking defect found in reviewed scope. | None required. |
 | Informational | Experimental standalone probe could not load its temporary WASM host's blazor.boot.json (404). | Incomplete probe and error artifact removed; not counted as evidence. Manual CDP checks used the actual Development WebAssembly host. |
 | Informational | SCSS build emits pre-existing Sass/Bootstrap deprecation warnings. | No unrelated Bootstrap migration mixed into #523. |
-| Residual external | Hosted exact-head CI has not yet run because the PR is not created/pushed. | Check hosted PR workflows after push. |
+| External acceptance | No human designer sign-off, native OS contrast session or spoken screen-reader acceptance is claimed. | These remain explicitly disclosed limitations; they are not represented as completed tests. |
+
+## Hosted PR CI follow-up (2026-12-17)
+
+- Exact PR head: `a56b0535a37f7e1756018464d0e0353b63a8d97c`; merge-base compatibility host commit: `29cd9978271056bb924ef9cc94460871c10ebf3d`.
+- All 12 workflow runs for the PR head completed successfully. The compatibility workflow has no failed jobs in its latest attempt; Chrome / Server final job `154078890164` passed **101/101 checks, 0 errors**.
+- An earlier attempt on a newer hosted runner image failed in shared Blazor Server compatibility checks; a targeted rerun of the same merge commit on the older runner image passed completely. This correlates the failure with runner-image/browser environment variation, but does not isolate Chrome as the sole cause. No #523 product source change was needed.
+- The CI follow-up is documented in PR #689 conversation comment `7785186116`.
 
 ## Remaining evidence limitations
 
