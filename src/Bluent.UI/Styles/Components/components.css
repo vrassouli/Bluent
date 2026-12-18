@@ -7800,6 +7800,15 @@ button.bui-tag:disabled {
   border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
 }
 
+@media (forced-colors: active) {
+  .toolbar-divider.horizontal::before,
+  .toolbar-divider.horizontal::after,
+  .toolbar-divider.vertical::before,
+  .toolbar-divider.vertical::after {
+    border-inline-end-color: CanvasText;
+    border-block-end-color: CanvasText;
+  }
+}
 .bui-tooltip {
   z-index: var(--zIndexTooltip);
   width: max-content;

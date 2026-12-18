@@ -125,6 +125,7 @@ The maintained [inventory](https://github.com/vrassouli/Bluent/blob/Dev/docs/com
 ## Bluent v3 isolated design work (not released)
 
 - [ToolbarButtons v3 (#493, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-buttons.md): source-compatible Save/Undo/Redo helpers, CommandManager reset/save-point state tracking, renderer-safe subscriptions, tooltip-based icon-only naming, and a dedicated editor showcase. Unreleased; legacy 2.x reference remains authoritative.
+- [ToolbarDivider v3 (#529, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-divider.md): empty direct API; primary semantic separator; Overflow adapts to decorative MenuDivider; inherited attribute forwarding. Unreleased; existing 2.x reference remains authoritative.
 - [ToolbarButtonItem v3 (#528, in progress)](https://github.com/vrassouli/Bluent/blob/bluent-v3/docs/v3/components/toolbar-button-item.md): retained standalone compatibility component, distinct from the modern ToolbarButton/Toolbar/Overflow API; documents three render paths, MenuLabel accessible-name fallback, split-trigger ID ownership and native disabled propagation. Showcase: /components/toolbar-button-items. Unreleased; 2.x docs remain authoritative.
 
 

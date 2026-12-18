@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### ToolbarDivider (#529) — inherited API routing and semantic separator contract
+
+- Preserve the no-direct-parameter public API. Forward inherited Id/Class/Style and safe attributes to the primary separator; protect component-owned role/orientation/focus semantics.
+- Keep Overflow rendering delegated to decorative MenuDivider and avoid reusing the primary consumer ID in the overflow representation.
+- Add owned Penpot Page 121 design boards, standalone reference/API inventory, migration M101, focused primary/overflow renderer tests and toolbar demo examples.
+- Add browser-emulated forced-colors CanvasText border fallback. This is unreleased v3 work; existing 2.x source/docs/assets/packages remain unchanged.
+
+
 ### ActionCardGroup (#525) — independent public contract and showcase
 
 - Preserve the existing ChildContent-only CLR API and component-owned semantic group root; no new public parameter, enum, dependency, JS module or global token is added.

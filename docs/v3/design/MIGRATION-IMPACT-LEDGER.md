@@ -1136,3 +1136,11 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Reuse the existing Charts live-composition and Dynamic Chart Builder demos, which already exercise show/hide and Top/Right/Bottom/Left changes. No duplicate demo or public API is required.
 - The historical #411 dynamic Legend parameter gap is addressed by the current v3 OnParametersSet replacement path; #531 adds direct regression coverage. This issue does not change the released 2.x implementation.
 - Migration impact is additive documentation/discoverability and regression coverage only. Existing 2.x sources, docs, assets, packages, Dev/main, tags, deployments and releases remain unchanged.
+
+## M102 — ToolbarDivider inherited-attribute routing and independent component contract (#529; additive; unreleased)
+
+- Preserve the public `ToolbarDivider` type and its empty direct-parameter surface; do not add orientation, size, label, disabled, callback, selection or keyboard API. Existing cascading Overflow orientation/render-mode contracts remain authoritative.
+- Forward inherited `Id`, `Class`, `Style` and safe `AdditionalAttributes` to the primary Toolbar separator. Keep `role="separator"` and perpendicular `aria-orientation` component-owned; filter structural/focus/editability/accesskey/event-handler overrides.
+- Keep overflow rendering delegated to the existing decorative `MenuDivider` contract (`aria-hidden="true"`), forward safe styling/metadata and avoid duplicating the primary consumer ID. Toolbar, Overflow, Popover and MenuList ownership is unchanged.
+- Add forced-colors `CanvasText` border styling, dedicated canonical reference/design/API and asset inventory, independent Penpot page 121 boards, task Skill, toolbar demo coverage, focused renderer regressions and retained evidence.
+- Migration is additive inherited-attribute rendering correction, documentation, design, demo and regression coverage. No new public CLR parameter, token, JS module, service, package, font/icon/image or localization asset is added. Existing 2.x source/docs/assets/packages, Dev/main, tags, deployments and releases remain unchanged.
