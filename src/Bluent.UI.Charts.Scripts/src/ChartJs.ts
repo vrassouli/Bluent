@@ -245,7 +245,7 @@ export class ChartJs {
             const plugin = sourcePlugins[pluginName];
             if (plugin !== false) {
                 plugins[pluginName] = {
-                    color: foreground,
+                    color: pluginName === "subtitle" ? secondary : foreground,
                     ...(plugin ?? {})
                 };
             }

@@ -20,7 +20,7 @@
             <p>Change the child parameters and series order. The existing Chart.js instance is updated without replacing the canvas.</p>
             <Chart role="img" aria-label="Monthly revenue chart showing actual, forecast and target values in thousands of dollars.">
                 <Title Text="@_chartTitle" />
-                <Subtitle Text="@_lineSubTitle" Size="14" />
+                <Subtitle Text="@_lineSubTitle" Display="@_showSubtitle" Family="@_subtitleFamily" Size="@_subtitleSize" Weight="@_subtitleWeight" Style="@_subtitleStyle" Bottom="@_subtitleBottom" Left="@_subtitleLeft" Right="@_subtitleRight" Top="@_subtitleTop" />
                 <Legend Position="@_legendPosition" Display="@_showLegend" />
                 <Tooltip Enabled="@_showTooltip" />
                 <XScale Text="@_xAxisTitle" Display="@_showXAxis" />
@@ -79,6 +79,7 @@
                 <Button Text="Update data" OnClick="UpdateData" />
                 <Button Text="@(_reverseSeriesOrder ? "Restore series order" : "Reverse series order")" OnClick="ToggleSeriesOrder" />
                 <Button Text="@(_showLegend ? "Hide legend" : "Show legend")" OnClick="ToggleLegend" />
+                <Button Text="@(_showSubtitle ? "Hide subtitle" : "Show subtitle")" OnClick="ToggleSubtitle" />
                 <Button Text="@(_showTooltip ? "Disable tooltip" : "Enable tooltip")" OnClick="ToggleTooltip" />
                 <Button Text="@(_showXAxis ? "Hide X scale" : "Show X scale")" OnClick="ToggleXAxis" />
                 <Button Text="@(_showYAxis ? "Hide Y scale" : "Show Y scale")" OnClick="ToggleYAxis" />
@@ -132,6 +133,7 @@
                 <Chart role="img" aria-label="Dark theme chart showing monthly revenue">
                     <Colors />
                     <Title Text="Revenue · Dark theme" />
+                    <Subtitle Text="Actual and forecast values · USD thousands" Size="13" Weight="400" Bottom="4" />
                     <Legend Position="Position.Bottom" />
                     <Tooltip />
                     <XScale Text="Month" />
@@ -145,6 +147,7 @@
                 <Chart role="img" aria-label="نمودار درآمد ماهانه">
                     <Colors />
                     <Title Text="روند درآمد ماهانه" />
+                    <Subtitle Text="مقادیر واقعی و پیش‌بینی‌شده · هزار دلار" Size="13" Weight="400" Bottom="4" />
                     <Legend Position="Position.Bottom" />
                     <Tooltip />
                     <XScale Text="ماه" />
@@ -382,6 +385,15 @@
 
     private string _chartTitle = "Revenue performance";
     private string _lineSubTitle = "Actual, forecast and target · USD thousands";
+    private bool _showSubtitle = true;
+    private string _subtitleFamily = "Segoe UI";
+    private int _subtitleSize = 14;
+    private string _subtitleWeight = "400";
+    private string _subtitleStyle = "normal";
+    private int? _subtitleBottom = 4;
+    private int? _subtitleLeft = null;
+    private int? _subtitleRight = null;
+    private int? _subtitleTop = 2;
     private string _xAxisTitle = "Month";
     private string _yAxisTitle = "Revenue";
     private Position _legendPosition = Position.Bottom;
@@ -490,6 +502,7 @@
     }
     private void ToggleSeriesOrder() => _reverseSeriesOrder = !_reverseSeriesOrder;
     private void ToggleLegend() => _showLegend = !_showLegend;
+    private void ToggleSubtitle() => _showSubtitle = !_showSubtitle;
     private void ToggleTooltip() => _showTooltip = !_showTooltip;
     private void ToggleXAxis() => _showXAxis = !_showXAxis;
     private void ToggleYAxis() => _showYAxis = !_showYAxis;
