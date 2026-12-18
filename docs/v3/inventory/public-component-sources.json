@@ -2783,7 +2783,7 @@
       "family": "Hierarchy",
       "componentIssue": 539,
       "verification": "source-candidate",
-      "consumerExample": "docs/v3/components/hierarchy-item-browser.md",
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyItemBrowsers.razor",
       "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
