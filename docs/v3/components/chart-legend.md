@@ -14,7 +14,7 @@ The parent Chart owns the canvas and Chart.js instance, plugin serialization and
 - Parent: Chart composition, Issue #486
 - API/design contract: ../design/CHART-LEGEND-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: ../design/CHART-LEGEND-API-ASSET-INVENTORY.md
-- Migration: M100 in ../design/MIGRATION-IMPACT-LEDGER.md
+- Migration: M101 in ../design/MIGRATION-IMPACT-LEDGER.md
 - Demo: src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor
 - Tests: tests/RegexSampleGeneratorTest/ChartLegendRenderSemanticsTests.cs
 - Evidence: ../quality/evidence/issue-531/README.md

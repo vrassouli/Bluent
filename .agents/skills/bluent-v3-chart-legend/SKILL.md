@@ -11,7 +11,7 @@
 - API/asset inventory: docs/v3/design/CHART-LEGEND-API-ASSET-INVENTORY.md.
 - Evidence: docs/v3/quality/evidence/issue-531/README.md.
 - Review record: docs/v3/quality/reviews/issue-531.md.
-- Migration: M100 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md.
+- Migration: M101 in docs/v3/design/MIGRATION-IMPACT-LEDGER.md.
 - Owned Penpot Page 120: 82f1b79f-7e4f-80f1-8009-1d44a7f7d6e1.
 - Boards: anatomy/API 82f1b79f-7e4f-80f1-8009-1d452ed1c106; states/lifecycle 82f1b79f-7e4f-80f1-8009-1d453246715f; accessibility/RTL/responsive 82f1b79f-7e4f-80f1-8009-1d45397db61a.
 

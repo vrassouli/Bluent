@@ -1,6 +1,6 @@
 # Issue #527 — MenuItemGroup evidence
 
-**Status:** AI-performed technical, design, accessibility and acceptance review complete; exact-head hosted CI is tracked on PR #695 targeting bluent-v3; unreleased. Live workflow state is tracked in the actual Status field of Bluent Project #5.
+**Status:** Merged into unreleased `bluent-v3` via PR #695 as `f63807a59540e612ce706520a317322db0ae3405` on 2026-12-18. Issue #527 is closed; Bluent Project #5 Status is Done. Exact reviewed head `bf891a1379353f106ea4cc86896ff8f06f18225a` passed hosted CI: 12/12 workflows, 63 successful checks, 4 intentional skips, 0 failures and 0 pending.
 
 ## Scope and decisions
 
