@@ -130,7 +130,7 @@ The coordination document records but does not mutate issue status. Each compone
 - Each MenuItemGroup renders one `role="group"` wrapper labelled by its visible Title through `aria-labelledby`; the wrapper has no tabindex, event handler, menuitem role or independent selection/disabled state.
 - MenuList keyboard navigation includes MenuItemGroup descendants in the same parent sequence and rendered DOM order. The group heading is never a focus stop. Nested submenu items remain excluded by the nearest-menu boundary.
 - Preserve the two direct parameters only: required Title and optional ChildContent. Preserve inherited Id/Class/Style/AdditionalAttributes/Tooltip. Filter conflicting role/name/hidden/tabindex and interactive root attributes; pass safe data, direction, language and supplementary ARIA attributes.
-- See the [MenuItemGroup design/API contract](MENUITEMGROUP-DESIGN-AND-API-CONTRACT.md), [canonical component reference](../components/menu-item-group.md) and [migration M99](MIGRATION-IMPACT-LEDGER.md).
+- See the [MenuItemGroup design/API contract](MENUITEMGROUP-DESIGN-AND-API-CONTRACT.md), [canonical component reference](../components/menu-item-group.md) and [migration M100](MIGRATION-IMPACT-LEDGER.md).
 
 ## 9. References
 

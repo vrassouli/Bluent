@@ -60,7 +60,7 @@ Reviewed the component diff, inherited base-component identity/attribute behavio
 - **RTL / localization:** PASS for the rendered Persian demo. The consumer-provided Farsi titles are exposed as group names; both groups retain computed RTL direction and their expected child counts. No internal English-only string/resource was introduced.
 - **Responsive group layout:** PASS for 390px and 320px. The group wrappers stay within the available Menu surface and preserve their title association and descendants.
 - **Themes / visual treatment:** PASS for the existing theme contract. Group headings retain semibold typography and theme-aware foreground in Light/Dark. The component adds no private theme values, transitions or focus styling.
-- **Build / tests / repository gates:** PASS. Release solution build succeeded with 0 warnings/0 errors; solution tests 914/914; focused MenuItemGroup tests 4/4; Demo.Pages and Demo.SSR Release builds succeeded; docs contract 0 findings; Skills contract 7 reviewed files/0 errors; Markdown link validation 568 files; inventory check passed; git diff --check passed.
+- **Build / tests / repository gates:** PASS. Release solution build succeeded with 0 warnings/0 errors; solution tests 924/924; focused MenuItemGroup tests 4/4; Demo.Pages and Demo.SSR Release builds succeeded; docs contract 0 findings; Skills contract 7 reviewed files/0 errors; Markdown link validation 573 files; inventory check passed; git diff --check passed.
 - **Real browser:** PASS. Chrome WebAssembly 55/55 and Chrome production-published InteractiveServer 55/55. Each retained five screenshots and a raw JSON report under browser/.
 - **Severity:** No unresolved blocking finding in MenuItemGroup scope.
 
