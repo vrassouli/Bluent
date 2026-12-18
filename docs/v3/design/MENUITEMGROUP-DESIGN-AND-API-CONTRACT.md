@@ -1,6 +1,6 @@
 # MenuItemGroup — Design and API contract (#527)
 
-**State:** AI-performed design/API/accessibility review complete; exact-head hosted CI passed on PR #695 targeting bluent-v3; unreleased. This is an engineering design and verification record, not human designer sign-off or pixel-diff certification.
+**State:** AI-performed design/API/accessibility review complete; merged into unreleased `bluent-v3` via PR #695 as `f63807a59540e612ce706520a317322db0ae3405` (2026-12-18). Exact-head hosted CI passed 12/12 workflows. This is an engineering design and verification record, not human designer sign-off or pixel-diff certification.
 
 ## Ownership
 

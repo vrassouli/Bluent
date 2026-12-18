@@ -57,4 +57,4 @@ node scripts/quality/probe_v3_menu_runtime.mjs WASM chrome
 node scripts/quality/probe_v3_menu_runtime.mjs Server chrome
 ```
 
-Keep work on `v3/issue-527-menuitemgroup`, PR base `bluent-v3`; do not merge into Dev/main, publish stable packages, deploy or release.
+Issue #527 is complete and merged into unreleased `bluent-v3` via PR #695 (`f63807a59540e612ce706520a317322db0ae3405`). The original task branch was deleted. Follow-up changes require a new scoped issue/branch targeting `bluent-v3`; do not merge into Dev/main, publish stable packages, deploy or release.
