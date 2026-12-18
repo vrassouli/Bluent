@@ -10,6 +10,7 @@ internal sealed class ChartJsInterop : IAsyncDisposable
 {
     private readonly IChartJsHost _host;
     private readonly Lazy<Task<IJSObjectReference>> _moduleTask;
+    private readonly Lazy<Task<IJSObjectReference>> _chartTask;
     private IJSObjectReference? _module;
     private IJSObjectReference? _reference;
     private DotNetObjectReference<IChartJsHost>? _hostReference;
@@ -24,6 +25,7 @@ internal sealed class ChartJsInterop : IAsyncDisposable
             jsRuntime.InvokeAsync<IJSObjectReference>(
                 "import",
                 "./_content/Bluent.UI.Charts/bluent.ui.charts.js").AsTask());
+        _chartTask = new(CreateChartAsync);
     }
 
     public async ValueTask DisposeAsync()
@@ -83,12 +85,13 @@ internal sealed class ChartJsInterop : IAsyncDisposable
 
     public async Task DestroyAsync()
     {
-        if (_reference is null)
+        if (!_chartTask.IsValueCreated)
         {
             return;
         }
 
-        await _reference.InvokeVoidAsync("destroy");
+        var chart = await _chartTask.Value;
+        await chart.InvokeVoidAsync("destroy");
     }
 
     public async Task UpdateAsync(ChartConfig config)
@@ -105,19 +108,13 @@ internal sealed class ChartJsInterop : IAsyncDisposable
         await chart.InvokeVoidAsync("update", config);
     }
 
-    private async Task<IJSObjectReference> GetChartAsync()
+    private Task<IJSObjectReference> GetChartAsync() => _chartTask.Value;
+
+    private async Task<IJSObjectReference> CreateChartAsync()
     {
-        if (_module is null)
-        {
-            _module = await _moduleTask.Value;
-        }
-
-        if (_reference is null)
-        {
-            _reference = await _module.InvokeAsync<IJSObjectReference>(
-                "ChartJs.create", HostReference, _host.Id);
-        }
-
+        _module = await _moduleTask.Value;
+        _reference = await _module.InvokeAsync<IJSObjectReference>(
+            "ChartJs.create", HostReference, _host.Id);
         return _reference;
     }
 }

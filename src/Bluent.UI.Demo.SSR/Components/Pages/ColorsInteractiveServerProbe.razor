@@ -1,0 +1,94 @@
+@page "/compatibility/colors-server"
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Interactive.Client.Layout.CompatibilityLayout
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<section class="p-6">
+    <h1>Colors InteractiveServer compatibility probe</h1>
+    <p>Automatic Fluent palette · actual / forecast / target</p>
+    <Chart role="img"
+           aria-label="InteractiveServer automatic Fluent Colors chart showing actual, forecast and target values."
+           aria-describedby="colors-server-description">
+        <Colors />
+        <Title Text="Server automatic palette" />
+        <Legend Position="Position.Bottom" />
+        <XScale Text="Month" />
+        <YScale Text="Revenue" />
+        <Dataset ChartType="ChartType.Bar" Data="_actual" Label="Actual" BorderWidth="2" BorderRadius="4" />
+        <Dataset ChartType="ChartType.Line" Data="_forecast" Label="Forecast" Smooth />
+        <Dataset ChartType="ChartType.Line" Data="_target" Label="Target" Smooth />
+    </Chart>
+    <p id="colors-server-description">Companion data table for the chart values.</p>
+    <table id="colors-server-table" aria-describedby="colors-server-description">
+        <caption>Monthly revenue · USD thousands</caption>
+        <thead>
+            <tr><th scope="col">Month</th><th scope="col">Actual</th><th scope="col">Forecast</th><th scope="col">Target</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var month in _months)
+            {
+                <tr>
+                    <th scope="row">@month</th>
+                    <td>@_actual[month].ToString("N1", CultureInfo.InvariantCulture)</td>
+                    <td>@_forecast[month].ToString("N1", CultureInfo.InvariantCulture)</td>
+                    <td>@_target[month].ToString("N1", CultureInfo.InvariantCulture)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <Button Text="Update server series" OnClick="UpdateData" AdditionalAttributes="@UpdateButtonAttributes" />
+    <p id="colors-server-update" aria-live="polite">Server data · revision @_revision</p>
+    <div id="colors-server-ready"
+         data-ready="@(_interactiveReady ? "true" : "false")"
+         data-revision="@_revision"
+         hidden></div>
+</section>
+
+@code {
+    private static readonly string[] _months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+
+    private Dictionary<string, double> _actual = new()
+    {
+        ["Jan"] = 8.2, ["Feb"] = 9.5, ["Mar"] = 7.8,
+        ["Apr"] = 11.2, ["May"] = 10.4, ["Jun"] = 12.6
+    };
+
+    private Dictionary<string, double> _forecast = new()
+    {
+        ["Jan"] = 7.9, ["Feb"] = 8.8, ["Mar"] = 8.7,
+        ["Apr"] = 9.6, ["May"] = 11.1, ["Jun"] = 11.8
+    };
+
+    private Dictionary<string, double> _target = new()
+    {
+        ["Jan"] = 8.0, ["Feb"] = 9.2, ["Mar"] = 9.0,
+        ["Apr"] = 10.4, ["May"] = 11.0, ["Jun"] = 12.0
+    };
+
+    private readonly Dictionary<string, object> UpdateButtonAttributes = new() { ["data-colors-server-update"] = "true" };
+
+    private int _revision;
+    private bool _interactiveReady;
+
+    private void UpdateData()
+    {
+        _revision++;
+        var delta = _revision;
+        _actual = _months.ToDictionary(month => month, month => 8.0 + Array.IndexOf(_months, month) + delta);
+        _forecast = _months.ToDictionary(month => month, month => 7.5 + Array.IndexOf(_months, month) + delta);
+        _target = _months.ToDictionary(month => month, month => 9.0 + Array.IndexOf(_months, month) + delta);
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

@@ -37,6 +37,8 @@ public abstract class ChartJs : BluentComponentBase
 public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
 {
     private ChartJsInterop _interop = default!;
+    private Task? _initializationTask;
+    private bool _isInitialized;
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
     // [Parameter] public IEnumerable<string>? Labels { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -97,13 +99,21 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
+        // Interactive render modes can prerender the component before JS is
+        // available. Track successful JS initialization explicitly instead
+        // of assuming the first interactive callback always maps to
+        // firstRender=true for the component instance.
+        if (!_isInitialized)
         {
-            await _interop.InitializeAsync(BuildConfig());
+            // Cache the in-flight initialization before awaiting it. A render can
+            // re-enter this callback while JS module import/object creation is
+            // still pending; only one initial Chart.js setup may own the canvas.
+            _initializationTask ??= _interop.InitializeAsync(BuildConfig());
+            await _initializationTask;
+            _isInitialized = true;
         }
         else
         {
-            //await _interop.DestroyAsync();
             await _interop.UpdateAsync(BuildConfig());
         }
 
@@ -112,8 +122,23 @@ public class Chart : ChartJs, IChartJsHost, IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        if (_interop != null!)
-            await _interop.DisposeAsync();
+        try
+        {
+            // Do not dispose the JS chart object while its first initialization
+            // call is still using it. This matters when a chart is removed during
+            // an InteractiveServer render/hydration cycle.
+            if (_initializationTask is not null)
+                await _initializationTask;
+        }
+        catch (JSDisconnectedException)
+        {
+            // The browser circuit has already ended; JS resources are gone with it.
+        }
+        finally
+        {
+            if (_interop != null!)
+                await _interop.DisposeAsync();
+        }
     }
 
 

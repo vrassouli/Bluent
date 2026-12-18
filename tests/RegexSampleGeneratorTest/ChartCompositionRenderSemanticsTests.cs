@@ -107,7 +107,9 @@ public sealed class ChartCompositionRenderSemanticsTests
             var reverseStart = demo.IndexOf("@if (_reverseSeriesOrder)", StringComparison.Ordinal);
             var elseStart = demo.IndexOf("else", reverseStart, StringComparison.Ordinal);
             var reverseBranch = demo[reverseStart..elseStart];
-            var normalBranch = demo[elseStart..];
+            var firstChartEnd = demo.IndexOf("</Chart>", elseStart, StringComparison.Ordinal);
+            Assert.That(firstChartEnd, Is.GreaterThan(elseStart));
+            var normalBranch = demo[elseStart..firstChartEnd];
             var targetLabel = @"Label=""Target""";
             var forecastLabel = @"Label=""Forecast""";
             var actualLabel = @"Label=""Actual""";

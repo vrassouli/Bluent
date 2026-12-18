@@ -58,6 +58,10 @@ ChartType includes Bar, Line, Pie, Doughnut, PolarArea, Radar and Scatter. Posit
 - An RTL host keeps its data/category order and uses RTL legend/tooltip text direction; LTR is the default for LTR hosts.
 - The existing Colors component and Chart.js plugin remain compatible; the plugin does not force-replace explicit dataset colours.
 
+## Independent Colors child contract
+
+The parameterless `Colors` child is documented independently under [Colors v3 (#530)](colors.md), with its own [design/API contract](../design/COLORS-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/COLORS-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-530/README.md). It only opts into Chart.js automatic dataset coloring; it does not own the canvas, palette tokens, RTL, accessibility, keyboard behavior, sizing or animation. Chart remains the single owner of those parent-level concerns. See [migration M98](../design/MIGRATION-IMPACT-LEDGER.md).
+
 ## Accessibility boundary
 
 A canvas does not expose its plotted data as a semantic HTML table. Consumers should provide a concise accessible name/description through the inherited AdditionalAttributes surface (for example role=img and aria-label) and an equivalent HTML data table or textual summary for important values. The demo shows both.
