@@ -21,6 +21,18 @@ POPOVER = {
     "SurfaceAriaLabel": "String | get=True set=True | ParameterAttribute",
     "SurfaceAriaLabelledBy": "String | get=True set=True | ParameterAttribute",
 }
+HIERARCHY_ITEM_BROWSER = {
+    "BackButtonTitle": "String | get=True set=True | ParameterAttribute",
+    "DeleteButtonTitle": "String | get=True set=True | ParameterAttribute",
+    "ForwardButtonTitle": "String | get=True set=True | ParameterAttribute",
+    "ItemsListTitle": "String | get=True set=True | ParameterAttribute",
+    "NavigationTreeTitle": "String | get=True set=True | ParameterAttribute",
+    "NewItemNameLabel": "String | get=True set=True | ParameterAttribute",
+    "PathNavigationTitle": "String | get=True set=True | ParameterAttribute",
+    "RenameButtonTitle": "String | get=True set=True | ParameterAttribute",
+    "RenameItemNameLabel": "String | get=True set=True | ParameterAttribute",
+    "UpButtonTitle": "String | get=True set=True | ParameterAttribute",
+}
 METHODS = {
     "DismissOnEscape():Void | generic=0",
     "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
@@ -49,6 +61,13 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         self.assertIn("[CascadingParameter]",popover)
         self.assertIn("DismissOnEscape()",dialog)
         self.assertIn("DisposeAsync()",dialog)
+    def test_hierarchy_item_browser_localization_parameters_are_additive(self):
+        component = self.payload["Components"]["Bluent.UI.Utilities::Bluent.UI.Utilities.HierarchyItemBrowser"]
+        properties = component["Properties"]
+        for name, signature in HIERARCHY_ITEM_BROWSER.items():
+            self.assertEqual(properties[name], signature)
+        self.assertEqual(len(HIERARCHY_ITEM_BROWSER), 10)
+
     def test_compiled_snapshot_counts_and_base_types(self):
         # Repo-wide compiled counts include the approved additive #474 grid contract.
         types=self.payload["Components"]
@@ -95,10 +114,10 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
             "String | get=True set=True | ParameterAttribute",
         )
         # SplitPanel #480 adds eight nullable MinSize parameters; DockPanel #482 adds DockModeChanged; PropertyEditor #483 adds seven renderer helper properties. The #418-specific Dialog/Popover contracts above remain unchanged.
-        # #507 later adds the independent AccordionPanel.Disabled parameter; keep
-        # the cumulative canonical snapshot at 863 while #418's own component
-        # deltas above remain unchanged.
-        self.assertEqual(property_count, 863)
+        # #507 adds AccordionPanel.Disabled; #539 adds ten localized public
+        # HierarchyItemBrowser parameters. Keep the prior additive baseline
+        # explicit and pin the child issue delta independently above.
+        self.assertEqual(property_count, 863 + len(HIERARCHY_ITEM_BROWSER))
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 204)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
