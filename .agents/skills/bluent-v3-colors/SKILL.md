@@ -1,6 +1,6 @@
 # Bluent v3 Colors — Issue #530 task Skill
 
-Use this Skill only for the isolated Colors child work in Issue #530 on `v3/issue-530-colors`, targeting `bluent-v3`. The component is unreleased v3 work. Existing 2.x Chart/Gauge documentation remains authoritative for released consumers.
+> **Completed and integrated into unreleased `bluent-v3`.** PR [#696](https://github.com/vrassouli/Bluent/pull/696) was squash-merged as `37b5677855b7018157797cb3f046f96927aab435` from reviewed head `d76ff320626f161b369d66958424691d3c150783`; Issue #530 is closed and Project #5 Status is **Done**. Task branch `v3/issue-530-colors` has been deleted. Existing 2.x Chart/Gauge documentation remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -54,4 +54,4 @@ Also run the full Release solution build/test, `npm audit`, refreshed chart gall
 
 ## Branch and release boundary
 
-All source, generated JS, demo, docs, tests, Skill and evidence remain on `v3/issue-530-colors` targeting `bluent-v3`. Do not merge into `Dev`, `main` or stable 2.x; do not publish stable NuGet packages, tags or deployments. Advance the real Project #5 Status to Review only when PR/evidence/CI are ready; Done only after accepted merge into `bluent-v3`.
+All source, generated JS, demo, docs, tests, Skill and evidence are integrated into `bluent-v3` by PR #696 (merge commit `37b5677855b7018157797cb3f046f96927aab435`). The task branch `v3/issue-530-colors` was deleted after merge. Issue #530 is closed and Project #5 Status is Done. This remains unreleased v3 work: do not merge into `Dev`/`main`, publish stable NuGet packages, create release tags or deploy.
