@@ -3,7 +3,7 @@
 **Task branch:** `v3/issue-528-toolbar-button-item`
 **Target:** `bluent-v3`
 **Project #5:** Review
-**Core implementation validation commit:** `3687b70bf80fc03643db1145d797b2a972ea757c` (rebased onto the latest `origin/bluent-v3`; the generated Component Lab queue was synchronized in a follow-up commit).
+**Core implementation validation commit:** `db34a26d` (rebased onto the latest `origin/bluent-v3`; the generated Component Lab queue was synchronized in a follow-up commit).
 **Package:** `Bluent.UI`
 **Component:** `Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem`
 
@@ -29,13 +29,13 @@ This is unreleased v3 work. Existing 2.x packages and consumer documentation rem
 
 ## Verification
 
-**Core source/runtime validation:** commit `3687b70bf80fc03643db1145d797b2a972ea757c`. The generated Component Lab queue was subsequently synchronized from canonical inventory; hosted exact-head CI is rerunning on the follow-up commit.
+**Core source/runtime validation:** commit `db34a26d`. The generated Component Lab queue was subsequently synchronized from canonical inventory; hosted exact-head CI is rerunning on the follow-up commit.
 
 | Check | Result |
 |---|---:|
 | Focused `ToolbarButtonItemContractTests` | 10/10 passed |
 | Full `Bluent.sln` Release build (`-warnaserror`) | Passed |
-| Full solution test suite, Release, no build | 915/915 passed; 0 failed; 0 skipped |
+| Full solution test suite, Release, no build | 920/920 passed; 0 failed; 0 skipped |
 | `audit_v3_public_inventory.py --check` | Passed |
 | `test_v3_public_inventory.py` | 20/20 passed |
 | Bluent.UI Release build | Passed |
@@ -51,7 +51,7 @@ This is unreleased v3 work. Existing 2.x packages and consumer documentation rem
 | Design artifact | `toolbar-button-item-penpot.svg` (exported from the owned Page 113 board) |
 | Native OS contrast / spoken assistive technology | Not tested |
 
-On the validated task head, the full Release solution build passed with 0 warnings / 0 errors and all 915 solution tests passed. The Release InteractiveServer host also built with 0 warnings / 0 errors. The docs contract, Skill contract, Markdown-link check, public inventory audit and 20 inventory unit tests all passed. Sass regenerated successfully; its output contains existing deprecation warnings for legacy `@import` / Bootstrap Sass, but no compilation errors.
+On the validated task head, the full Release solution build passed with 0 warnings / 0 errors and all 920 solution tests passed. The Release InteractiveServer host also built with 0 warnings / 0 errors. The docs contract (0 findings), Skill contract (7 reviewed files / 0 errors), Markdown-link check (569 files), Component Lab 66-family queue/source contract, public inventory audit and 20 inventory unit tests all passed on the rebased task tree. Sass regenerated successfully; its output contains existing deprecation warnings for legacy `@import` / Bootstrap Sass, but no compilation errors.
 
 ## Remaining acceptance boundaries
 
