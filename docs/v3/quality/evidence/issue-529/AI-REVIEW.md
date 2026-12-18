@@ -16,8 +16,8 @@
 2. **Primary separator semantics — fixed and focused-tested.** Component-owned `role="separator"` and perpendicular `aria-orientation` cannot be overridden by unmatched attributes. Divider has no tabindex or key handler.
 3. **Tooltip lifecycle — fixed and focused-tested.** The inherited base registers tooltip triggers after render. Since ToolbarDivider exists in both primary and menu render contexts, the overflow instance now skips tooltip registration and cannot create/destroy a duplicate trigger under the primary Id. The primary representation retains the inherited tooltip behavior.
 4. **Overflow ID/semantics — fixed and focused-tested.** The consumer Id remains on the primary element and is not reused on the simultaneous MenuDivider. MenuDivider remains decorative (`aria-hidden="true"`), not a menuitem or toolbar separator.
-5. **RTL/theme/accessibility — CSS and docs reviewed; browser verification pending.** Existing logical properties/tokens remain; forced-colors border uses system `CanvasText`. Real browser and native accessibility limits remain listed in the evidence README.
-6. **API compatibility — no direct public CLR parameter added.** Orientation and render mode continue to come from existing cascades.
+5. **RTL/theme/accessibility — primary runtime checks completed in Chrome; native evidence remains limited.** Existing logical properties/tokens remain; forced-colors border uses system `CanvasText`. Chrome verified horizontal/vertical and overflow behavior, Light/LTR and Dark/RTL in Debug WASM, plus production InteractiveServer overflow. Edge and Firefox/WebKit run in hosted PR jobs; native Contrast Themes and spoken AT remain unverified.
+6. **API compatibility — no direct public CLR parameter added.** Orientation and render mode continue to come from existing cascades. The first implementation pass temporarily exposed `GetClasses()` as a declared public override; the compiled CLR inventory correctly rejected that drift. The override was removed and the CSS class is now assembled internally in the render tree. The final compiled inventory passes without changing the frozen public contract.
 
 ## Browser/runtime evidence
 
@@ -28,6 +28,7 @@
 ## Local evidence
 
 - Focused tests: 5/5.
+- Compiled CLR public inventory: PASS; zero contract drift after removing the temporary public override.
 - Sass compilation: pass, with existing repository Sass/Bootstrap deprecation warnings.
 - `git diff --check`: pass.
 

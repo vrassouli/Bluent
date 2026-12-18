@@ -17,18 +17,24 @@ The boards are editable engineering proposals, created and visually inspected un
 - Existing Toolbar/ToolbarButtons renderer baseline: 18/18 passed before implementation.
 - `ToolbarDividerRenderSemanticsTests`: 5/5 passed (primary inherited attribute forwarding; horizontal/vertical separator orientation; filtering structural/interactive attributes; decorative MenuDivider overflow mapping and non-reused primary ID; tooltip registration stays on the primary representation).
 - Sass build: `npm run build:scss --prefix src/Bluent.UI` completed successfully; Dart Sass emitted existing `@import`/Bootstrap deprecation warnings, no compilation error.
+- Compiled CLR inventory: `dotnet run --project scripts/quality/v3_compiled_inventory/V3CompiledInventory.csproj -c Release -- . --check-contracts` — PASS; 140 public CLR types, 8 shared owned bases, 863 declared component properties and 23 shared inherited-base property declarations; zero drift.
 - `git diff --check`: pass.
 
-## Pending verification
+## Completed verification
 
-- Release build: `Bluent.UI`.
-- Release build: `Bluent.UI.Demo.Pages`.
-- Full Release solution build and complete test suite.
-- Docs contract, Skill contract, Markdown links, compiled public API inventory.
-- Chrome × Debug WebAssembly and Chrome × Release-published InteractiveServer verified on the real `/components/toolbars` and `/compatibility/toolbars-server` demos. At 500px width, the custom divider moves into the open Overflow menu between Format and Cut: the primary node is hidden, the menu node is visible as a generic decorative 1px element, and it is not a menuitem or `role=separator`. Light/LTR and Dark/RTL were inspected in WebAssembly; the production InteractiveServer menu path was separately verified with a live WebSocket and no browser network/console errors.
-- Edge browser coverage remains pending; this MacBook browser session exposed Chrome only. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, WCAG certification, and forced-colors media emulation were not run. The CSS fallback uses system `CanvasText`, but that is source/build evidence only.
-- Chrome local browser matrix: PASS for Debug WebAssembly and Release-published InteractiveServer; Edge browser matrix: not available in the connected MacBook session.
-- Exact-head hosted PR CI: pending until the PR is pushed.
+- Release solution build with `-warnaserror`: 0 warnings, 0 errors.
+- Full Release suite: 940/940 passed; focused `ToolbarDividerRenderSemanticsTests`: 5/5 passed.
+- `Bluent.UI` and `Demo.Pages` Release builds: 0 warnings/errors.
+- Sass build passed (existing upstream Bootstrap/Sass deprecation warnings only).
+- v3 docs and Skills contracts passed; 585 Markdown files link-checked; public candidate inventory 66/66 unchanged.
+- Compiled CLR inventory passed with zero drift: 140 public types, 8 shared owned bases, 863 declared component properties and 23 shared inherited-base property declarations.
+- Chrome + Debug WebAssembly and Chrome + production-published InteractiveServer verified. At 500px, the primary separator hides and the visible MenuDivider appears between Format and Cut as a generic 1px decorative element. Light/LTR and Dark/RTL inspected.
+
+## Remaining hosted verification
+
+- Exact-head hosted PR workflows are rerunning after the CLR inventory correction. The previous PR head's Public Component Census correctly rejected the temporary public `GetClasses()` override; it was removed and verified locally with the compiled inventory command.
+- Edge browser matrix and Firefox/WebKit portal checks are delegated to GitHub Actions; the connected MacBook browser host exposed Chrome only.
+- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, WCAG certification and browser forced-colors media emulation were not performed. CSS `CanvasText` is source/build evidence only.
 
 ## Explicit evidence boundaries
 

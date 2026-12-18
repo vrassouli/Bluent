@@ -5,11 +5,6 @@ namespace Bluent.UI.Components;
 
 public class ToolbarDivider : OverflowItemComponentBase
 {
-    public override IEnumerable<string> GetClasses()
-    {
-        yield return "toolbar-divider";
-    }
-
     protected override void OnAfterRender(bool firstRender)
     {
         // The overflow representation is decorative MenuDivider, not a tooltip trigger.
@@ -28,7 +23,12 @@ public class ToolbarDivider : OverflowItemComponentBase
         builder.OpenElement(0, "div");
         builder.AddMultipleAttributes(1, GetPrimaryAdditionalAttributes());
         builder.AddAttribute(2, "id", Id);
-        builder.AddAttribute(3, "class", $"{GetComponentClass().Trim()} {orientation.ToString().Kebaberize()}");
+        builder.AddAttribute(3, "class", string.Join(' ', new[]
+        {
+            "toolbar-divider",
+            Class,
+            orientation.ToString().Kebaberize()
+        }.Where(value => !string.IsNullOrWhiteSpace(value))));
         builder.AddAttribute(4, "style", GetComponentStyle());
         builder.AddAttribute(5, "role", "separator");
         builder.AddAttribute(6, "aria-orientation", separatorOrientation);
