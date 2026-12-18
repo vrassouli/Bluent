@@ -33,6 +33,9 @@ class LabelContractTests(unittest.TestCase):
     def test_info_action_cannot_be_nested_inside_label(self):
         self._check_mutation('razor','</label>\n        <Popover','<Popover')
 
+    def test_info_popover_must_enable_accessible_trigger_state(self):
+        self._check_mutation('razor', 'AccessibleTriggerState="true"', 'AccessibleTriggerState="false"')
+
     def test_required_marker_must_remain_hidden_from_accessibility_tree(self):
         self._check_mutation('razor','aria-hidden="true"','aria-hidden="false"')
 
