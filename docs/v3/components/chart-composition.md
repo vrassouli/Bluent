@@ -25,7 +25,7 @@
 |---|---|
 | Chart | ChildContent. Renders an HTML canvas and owns its Chart.js instance. Inherits the Bluent component attributes surface. |
 | Dataset<TKey,TValue> | Required Data (IEnumerable<KeyValuePair<TKey,TValue>>); ChartType (Bar default); Label; BorderColor; BackgroundColor; BorderWidth; BorderRadius; BorderSkipped; Smooth; FillTarget. |
-| Legend | Position (Bottom default); Display (true default). |
+| [Legend](chart-legend.md) | Position (Bottom default); Display (true default); one Legend child per Chart. |
 | Title | Display; required Text; Family; Size; Weight; Style; Bottom; Left; Right; Top. |
 | Subtitle | Same direct parameter set as Title. |
 | Tooltip | Enabled (true default). |
@@ -45,7 +45,7 @@ ChartType includes Bar, Line, Pie, Doughnut, PolarArea, Radar and Scatter. Posit
 - Blazor child order determines the emitted dataset order after dynamic child reordering.
 - JavaScript reuses a Chart.js dataset object when chart type and a usable label match. Unlabelled or duplicate-label datasets use positional fallback because the current public API has no stable dataset key. This issue does not add one.
 - Empty category labels and removed datasets are applied as actual updates.
-- Removing or changing a Legend, Tooltip or Scale child replaces its registered configuration instead of leaving stale options behind.
+- Removing or changing a Legend, Tooltip or Scale child replaces its registered configuration instead of leaving stale options behind. See the [Chart Legend reference](chart-legend.md) for its two-parameter API, one-child-per-Chart constraint and #411 regression coverage.
 
 ## Chart.js and Fluent theme behavior
 
