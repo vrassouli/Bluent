@@ -2783,14 +2783,14 @@
       "family": "Hierarchy",
       "componentIssue": 539,
       "verification": "source-candidate",
-      "consumerExample": "docs/components/hierarchy-utilities.md",
-      "evidenceKind": "documented-type",
+      "consumerExample": "docs/v3/components/hierarchy-item-browser.md",
+      "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
-      "documentationRoute": "docs/components/hierarchy-utilities.md",
-      "demoRoute": "pending-per-component-demo",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/hierarchy-item-browser.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyItemBrowsers.razor",
+      "skillRoute": ".agents/skills/bluent-v3-hierarchy-itembrowser/SKILL.md",
+      "designRoute": "docs/v3/design/HIERARCHY-ITEM-BROWSER-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI.Utilities",

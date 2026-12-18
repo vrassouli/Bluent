@@ -21,7 +21,7 @@ PACKAGES = {
     "Bluent.UI.Diagrams": "src/Bluent.UI.Diagrams/Components",
     "Bluent.UI.Utilities": "src/Bluent.UI.Utilities",
 }
-# Existing #428–#493 are FAMILY tasks, not a promise that one family = one tag.
+# Existing #428â€“#493 are FAMILY tasks, not a promise that one family = one tag.
 FAMILIES = (
     "Button Icon Label Link TextField NumericField Checkbox Switch RadioGroup "
     "SelectField DateField TimeField MaskedField OtpField Slider RangeSlider "
@@ -91,7 +91,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Diagrams', 'Line'): (537, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Diagrams', 'Rect'): (538, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Utilities', 'AppBusyIndicator'): (490, 'src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor', 'markup'),
-    ('Bluent.UI.Utilities', 'HierarchyItemBrowser'): (539, 'docs/components/hierarchy-utilities.md', 'documented-type'),
+    ('Bluent.UI.Utilities', 'HierarchyItemBrowser'): (539, 'docs/v3/components/hierarchy-item-browser.md', 'markup'),
     ('Bluent.UI.Utilities', 'HierarchyTreeBrowser'): (491, 'src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor', 'markup'),
     ('Bluent.UI.Utilities', 'MdiTabList'): (540, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiWorkspace.razor', 'markup'),
     ('Bluent.UI.Utilities', 'MdiTabToolbarItem'): (541, 'src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiWorkspace.razor', 'markup'),
@@ -119,6 +119,12 @@ V3_ROUTE_OVERRIDES = {
         "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/CardHeaders.razor",
         "skillRoute": ".agents/skills/bluent-v3-cardheader/SKILL.md",
         "designRoute": "docs/v3/design/CARDHEADER-DESIGN-AND-API-CONTRACT.md",
+    },
+    ("Bluent.UI.Utilities", "HierarchyItemBrowser"): {
+        "documentationRoute": "docs/v3/components/hierarchy-item-browser.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyItemBrowsers.razor",
+        "skillRoute": ".agents/skills/bluent-v3-hierarchy-itembrowser/SKILL.md",
+        "designRoute": "docs/v3/design/HIERARCHY-ITEM-BROWSER-DESIGN-AND-API-CONTRACT.md",
     },
     ("Bluent.UI.Utilities", "HierarchyTreeBrowser"): {
         "documentationRoute": "docs/v3/components/hierarchy-tree-browser.md",
