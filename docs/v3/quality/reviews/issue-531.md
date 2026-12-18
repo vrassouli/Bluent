@@ -5,6 +5,7 @@ Issue: #531 - Legend
 Task branch: v3/issue-531-legend
 Target branch: bluent-v3
 Review state: local implementation and acceptance gates complete; exact-head hosted PR CI pending.
+Implementation/test evidence commit: 4283ce7640bf033db10fdf10a3e404f2e124fe16.
 
 ## Source and public contract
 
