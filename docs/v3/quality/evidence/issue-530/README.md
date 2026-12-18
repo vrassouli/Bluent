@@ -1,6 +1,6 @@
 # Issue #530 — Colors quality evidence
 
-> Task branch `v3/issue-530-colors` → PR target `bluent-v3`. Unreleased v3 work only.
+> **Completed and integrated into unreleased `bluent-v3`.** PR [#696](https://github.com/vrassouli/Bluent/pull/696) was squash-merged as `37b5677855b7018157797cb3f046f96927aab435` from reviewed head `d76ff320626f161b369d66958424691d3c150783`. Issue #530 is closed, Project #5 Status is Done, and the task branch was deleted. No stable 2.x release is implied.
 
 ## Scope and design provenance
 
@@ -42,7 +42,7 @@
 
 ## Hosted pull-request checks
 
-Implementation commit `7971c9274e6a415bf6dead7439e654dbfd5bc687` was tested by the exact-head GitHub Actions run. PR #696 reports **54 passed, 4 skipped by workflow conditions, 0 failed, 0 pending**. The four skipped checks were conditional workflow cases, not failed or waived required Colors checks.
+Implementation commit `7971c9274e6a415bf6dead7439e654dbfd5bc687` was tested by the exact-head GitHub Actions run. PR #696 reports **54 passed, 4 skipped by workflow conditions, 0 failed, 0 pending**. The four skipped checks were conditional workflow cases, not failed or waived required Colors checks. PR #696 was squash-merged into `bluent-v3` as `37b5677855b7018157797cb3f046f96927aab435`; Issue #530 closed and Project #5 Status set to Done.
 
 ## Browser evidence
 
@@ -61,7 +61,7 @@ The lifecycle regression found during production testing is addressed: Chart mem
 
 ## Remaining acceptance boundaries
 
-- Exact-head hosted GitHub Actions passed on implementation commit `7971c9274e6a415bf6dead7439e654dbfd5bc687` (54 pass, 4 conditional skips, no failures/pending).
+- Exact-head hosted GitHub Actions passed on reviewed PR head `d76ff320626f161b369d66958424691d3c150783` (54 pass, 4 conditional skips, no failures/pending). The reviewed change was integrated by PR #696 as merge commit `37b5677855b7018157797cb3f046f96927aab435`.
 - Browser-emulated Forced Colors is not native Windows Contrast Themes. No native OS contrast-theme session or spoken Narrator/NVDA/VoiceOver test was performed.
 - Penpot page 119 and its boards are AI-authored engineering design proposals. No independent human designer sign-off or pixel-diff certification is claimed.
 - No stable 2.x package, NuGet publication, tag, deployment, or merge into `Dev`/`main` is part of this task.
