@@ -26,6 +26,7 @@ def check_label_contract(root: Path) -> None:
         '<label for="@GetPropertyName()" @attributes="AdditionalAttributes" id="@Id" class="@GetComponentClass()" style="@Style">',
         '<span class="bui-label-with-info">',
         'data-bui-label-info-trigger="true"',
+        '<Popover AccessibleTriggerState="true" Placement="Placement.TopStart"',
         'role="note" tabindex="-1"',
         'aria-hidden="true">@RequiredSymbol</span>'), 'Label.razor')
     if razor.count('<label ') != 2:
