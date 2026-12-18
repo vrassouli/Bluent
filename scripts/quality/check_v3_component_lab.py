@@ -1015,6 +1015,8 @@ def check() -> int:
     assert '<Containers />' in server, "InteractiveServer Lab must host Popover/Tooltip in the same interactive render boundary"
     assert 'data-lab-interactive=' in source and 'OnAfterRenderAsync' in source
     assert 'BLUENT_V3_LAB_MODE' in probe and "renderMode==='Server'" in probe
+    assert "const fullQueueTimeout=renderMode==='Server'?30000:12000;" in probe, 'restoring all 66 queue rows needs a bounded Server-aware render timeout'
+    assert 'Timed out restoring the full 66-family queue in' in probe, 'queue reset timeout must retain state diagnostics'
     assert '[ValidateSet("WebAssembly", "Server")]' in owner
     assert '-Mode Server' in notes and '## Verified pilot: InteractiveServer' in notes
     assert all("Server" in entry["renderModesVerified"][i] for entry in data["families"] for i in (2,3))

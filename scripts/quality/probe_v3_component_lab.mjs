@@ -1308,7 +1308,15 @@ check('sixth TextField copyable Razor includes native states, transforms, addons
  check('disabled Bluent Button cannot receive native focus',disabledButton?.disabled===true&&disabledButton?.focusStayedElsewhere===true,disabledButton);
 
  await js("(()=>{const el=document.querySelector('#lab-queue-search');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,'');el.dispatchEvent(new Event('input',{bubbles:true}));})()");
- await poll(()=>js("document.querySelectorAll('.lab-queue-row').length===66"),12000);
+  // Re-expanding the full 66-row queue is a heavier InteractiveServer render than the one-row filters above.
+  // Give Server a separate bounded render window; keep the faster WebAssembly threshold unchanged.
+  const fullQueueTimeout=renderMode==='Server'?30000:12000;
+  try {
+   await poll(() => js("document.querySelectorAll('.lab-queue-row').length===66"),fullQueueTimeout);
+  } catch(error) {
+   const queueState=await js("(() => ({search:document.getElementById('lab-queue-search')?.value,rows:document.querySelectorAll('.lab-queue-row').length,count:document.querySelector('.lab-queue-count')?.textContent?.trim()}))()");
+   throw Error(`Timed out restoring the full 66-family queue in ${renderMode}: ${JSON.stringify(queueState)}; ${error.message}`);
+  }
  await send('Emulation.setDeviceMetricsOverride',{width:320,height:760,deviceScaleFactor:1,mobile:false});
  const queuedMobile=await js("(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,rows:document.querySelectorAll('.lab-queue-row').length}))()");
  check('full 66-family queue reflows without document overflow at 320px',

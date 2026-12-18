@@ -1,4 +1,4 @@
-﻿@page "/components/menus"
+@page "/components/menus"
 @namespace Bluent.UI.Demo.Pages.Components
 
 <div class="p-5 py-md-10 px-md-12">
@@ -17,10 +17,14 @@
                     <Button Text="File actions" Icon="@FluentIcons.Document" />
                 </Trigger>
                 <Items>
-                    <MenuItemGroup Title="Document">
+                    <MenuItemGroup Title="Document" Class="demo-document-group" Style="margin-block: 0" id="file-document-group" data-testid="menuitemgroup-document">
                         <MenuItem Title="New document" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => RecordAction("New document"))" />
                         <MenuItem Title="Open…" Icon="@FluentIcons.FolderOpen" OnClick="@(() => RecordAction("Open"))" />
                         <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => RecordAction("Save"))" />
+                    </MenuItemGroup>
+                    <MenuItemGroup Title="Organize" id="file-organize-group" data-testid="menuitemgroup-organize">
+                        <MenuItem Title="Share link" OnClick="@(() => RecordAction("Share link"))" data-testid="menuitemgroup-share" />
+                        <MenuItem Title="Copy link" OnClick="@(() => RecordAction("Copy link"))" data-testid="menuitemgroup-copy" />
                     </MenuItemGroup>
                     <MenuDivider />
                     <MenuItem Title="Help center" OnClick="@(() => RecordAction("Help"))" />
@@ -153,8 +157,13 @@
             <Menu Placement="Placement.BottomStart" aria-label="دستورهای سند">
                 <Trigger><Button Text="گزینه‌های سند" Icon="@FluentIcons.Document" /></Trigger>
                 <Items>
-                    <MenuItem Title="ایجاد سند جدید" OnClick="@(() => RecordAction("ایجاد سند جدید"))" />
-                    <MenuItem Title="باز کردن سند" OnClick="@(() => RecordAction("باز کردن سند"))" />
+                    <MenuItemGroup Title="اسناد" id="persian-documents-group" data-testid="menuitemgroup-persian-documents" dir="rtl" lang="fa">
+                        <MenuItem Title="ایجاد سند جدید" OnClick="@(() => RecordAction("ایجاد سند جدید"))" />
+                        <MenuItem Title="باز کردن سند" OnClick="@(() => RecordAction("باز کردن سند"))" />
+                    </MenuItemGroup>
+                    <MenuItemGroup Title="اشتراک‌گذاری" id="persian-sharing-group" data-testid="menuitemgroup-persian-sharing" dir="rtl" lang="fa">
+                        <MenuItem Title="ارسال پیوند" OnClick="@(() => RecordAction("ارسال پیوند"))" />
+                    </MenuItemGroup>
                 </Items>
             </Menu>
         </section>

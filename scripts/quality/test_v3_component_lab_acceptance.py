@@ -21,6 +21,11 @@ class ComponentLabPlatformAcceptanceTests(unittest.TestCase):
             ROOT / "src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor"
         ).read_text(encoding="utf-8-sig")
 
+    def test_full_queue_reset_has_server_aware_timeout_and_diagnostics(self) -> None:
+        probe = (ROOT / "scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
+        self.assertIn("const fullQueueTimeout=renderMode==='Server'?30000:12000;", probe)
+        self.assertIn("Timed out restoring the full 66-family queue in", probe)
+
     def test_app_busy_issue_evidence_is_separate_from_representative_pilot_count(self) -> None:
         entry = next(x for x in self.queue["families"] if x["family"] == "AppBusyIndicator")
         task = entry["taskEvidence"]
