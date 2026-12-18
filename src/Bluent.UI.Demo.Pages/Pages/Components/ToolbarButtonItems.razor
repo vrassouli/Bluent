@@ -1,0 +1,161 @@
+@page "/components/toolbar-button-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components.ToolbarComponent
+
+<PageTitle>ToolbarButtonItem | Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="ToolbarButtonItem"
+                        Purpose="Show the standalone legacy toolbar command API that remains available for compatibility. It is not a ToolbarButton overflow item and does not inherit Toolbar roving focus or responsive overflow behavior."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components.ToolbarComponent"
+                        ApiSummary="Text, MenuLabel, Icon, OnClick, Dropdown, Appearance. Inherits Id, Class, Style, AdditionalAttributes and the five Tooltip settings."
+                        SourcePath="ToolbarComponent/ToolbarButtonItem.razor"
+                        Notes="MenuLabel is retained on the public API but unused by the current markup. Icon-only commands need an explicit aria-label / aria-labelledby. Dropdown is generic Popover content, not automatically a MenuList." />
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">Simple commands</h2>
+            <p class="text-secondary">A native button with an optional icon, visible text and command callback.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <ToolbarButtonItem Text="Save" Icon="@FluentIcons.Save" Appearance="ToolbarButtonAppearance.Primary" Tooltip="Save document" OnClick="@(() => SetMessage("Saved"))" />
+                <ToolbarButtonItem Text="Open" Icon="@FluentIcons.FolderOpen" Tooltip="Open a document" OnClick="@(() => SetMessage("Open requested"))" />
+                <ToolbarButtonItem Text="More details" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Details requested"))" />
+                <ToolbarButtonItem Text="Disabled" disabled="true" />
+            </div>
+            <p class="small text-secondary mt-3 mb-0" role="status" aria-live="polite">@_message</p>
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">Inherited styling and tooltip API</h2>
+            <p class="text-secondary">Class and Style are inherited from the visual component base. TooltipContent overrides text content; placement, appearance and arrow are inherited settings.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <ToolbarButtonItem Text="Help" Icon="@FluentIcons.QuestionCircle" Class="fw-semibold text-decoration-underline" Style="margin-inline-start: 4px" TooltipPlacement="Placement.Bottom" TooltipAppearance="PopoverAppearance.Brand" DisplayTooltipArrow OnClick="@(() => SetMessage("Help requested"))">
+                    <TooltipContent>
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <i class="icon-ic_fluent_info_20_filled" aria-hidden="true"></i>
+                            <span>Custom tooltip content for the legacy toolbar command.</span>
+                        </span>
+                    </TooltipContent>
+                </ToolbarButtonItem>
+            </div>
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">Dropdown-only commands</h2>
+            <p class="text-secondary">With Dropdown and no OnClick delegate, the visible button is the Popover trigger.</p>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <ToolbarButtonItem Text="Insert" Icon="@FluentIcons.Add" Appearance="ToolbarButtonAppearance.Default">
+                    <Dropdown>
+                        <div class="p-3 d-flex flex-column gap-2">
+                            <strong>Insert options</strong>
+                            <Button Text="New row" Appearance="ButtonAppearance.Subtle" OnClick="@(() => SetMessage("New row selected"))" />
+                            <Button Text="New column" Appearance="ButtonAppearance.Subtle" OnClick="@(() => SetMessage("New column selected"))" />
+                        </div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+                <ToolbarButtonItem Text="Actions" Appearance="ToolbarButtonAppearance.Primary">
+                    <Dropdown>
+                        <div class="p-3"><span>Generic popup content; choose MenuList explicitly when menu semantics are required.</span></div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+            </div>
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">Split commands</h2>
+            <p class="text-secondary">A primary command button and a separate trailing Popover trigger. Their DOM IDs are intentionally independent.</p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <ToolbarButtonItem Text="Publish" id="toolbar-button-item-publish-trigger" Appearance="ToolbarButtonAppearance.Primary" OnClick="@(() => SetMessage("Published"))">
+                    <Dropdown>
+                        <div class="p-3 d-flex flex-column gap-2">
+                            <strong>Publish options</strong>
+                            <Button Text="Schedule" Appearance="ButtonAppearance.Subtle" OnClick="@(() => SetMessage("Scheduled"))" />
+                            <Button Text="Save as draft" Appearance="ButtonAppearance.Subtle" OnClick="@(() => SetMessage("Draft saved"))" />
+                        </div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+                <ToolbarButtonItem Text="Locked publish" id="toolbar-button-item-disabled-split" disabled="true" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("This disabled command must not run"))">
+                    <Dropdown>
+                        <div class="p-3">Disabled split options</div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+                <ToolbarButtonItem Text="Export" Appearance="ToolbarButtonAppearance.Subtle" OnClick="@(() => SetMessage("Exported"))">
+                    <Dropdown>
+                        <div class="p-3"><Button Text="Export as PDF" OnClick="@(() => SetMessage("PDF export requested"))" /></div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+            </div>
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">Appearance coverage</h2>
+            <p class="text-secondary">Each appearance is shown in all three render modes: Simple, Dropdown-only and Split.</p>
+            @foreach (var appearance in Appearances)
+            {
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                    <strong class="small" style="min-width: 6rem">@appearance</strong>
+                    <ToolbarButtonItem Text="Run" Appearance="@appearance" OnClick="@(() => SetMessage($"{appearance} simple command"))" />
+                    <ToolbarButtonItem Text="Insert" Appearance="@appearance">
+                        <Dropdown>
+                            <div class="p-3">@appearance dropdown content</div>
+                        </Dropdown>
+                    </ToolbarButtonItem>
+                    <ToolbarButtonItem Text="Publish" MenuLabel="Publish options" Appearance="@appearance" OnClick="@(() => SetMessage($"{appearance} split command"))">
+                        <Dropdown>
+                            <div class="p-3">@appearance split options</div>
+                        </Dropdown>
+                    </ToolbarButtonItem>
+                </div>
+            }
+        </section>
+
+        <section class="p-4 p-md-5 rounded-4 shadow-2 mb-5">
+            <h2 class="h5 mb-2">RTL and icon-only naming</h2>
+            <p class="text-secondary">MenuLabel is retained on the public API but has no rendered effect in this component. Supply aria-label / aria-labelledby explicitly for icon-only commands.</p>
+            <div dir="rtl" class="d-flex flex-wrap align-items-center gap-2">
+                <ToolbarButtonItem Text="ذخیره" Icon="@FluentIcons.Save" Appearance="ToolbarButtonAppearance.Primary" Tooltip="ذخیره سند" OnClick="@(() => SetMessage("سند ذخیره شد"))" />
+                <ToolbarButtonItem Text="" Icon="@FluentIcons.MoreHorizontal" aria-label="باز کردن کنش‌ها" Tooltip="کنش‌های بیشتر" OnClick="@(() => SetMessage("کنش‌های بیشتر"))" />
+                <ToolbarButtonItem Text="درج" Icon="@FluentIcons.Add" MenuLabel="باز کردن منوی درج">
+                    <Dropdown>
+                        <div class="p-3">گزینه‌های درج</div>
+                    </Dropdown>
+                </ToolbarButtonItem>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h5">Minimal usage</h2>
+            <pre class="p-3 rounded-3 bg-body-tertiary"><code>&lt;ToolbarButtonItem Text="Save"
+                   Icon="@@FluentIcons.Save"
+                   Appearance="ToolbarButtonAppearance.Primary"
+                   Tooltip="Save document"
+                   OnClick="@@SaveAsync" /&gt;
+
+&lt;ToolbarButtonItem Text="Publish" OnClick="@@PublishAsync"&gt;
+    &lt;Dropdown&gt;
+        &lt;MenuList&gt;...&lt;/MenuList&gt;
+    &lt;/Dropdown&gt;
+&lt;/ToolbarButtonItem&gt;</code></pre>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h5">Ownership and compatibility</h2>
+            <ul>
+                <li><code>ToolbarButtonItem</code> is a standalone public component. It is not a child of the v3 <code>Toolbar</code> and is not measured or moved by responsive <code>Overflow</code>.</li>
+                <li><code>Toolbar</code> owns roving focus and toolbar arrow-key navigation; this component keeps native button Tab / Enter / Space behavior.</li>
+                <li><code>Popover</code> owns placement, dismissal and focus restoration. Generic dropdown content does not automatically gain <code>menu</code> roles or arrow-key navigation.</li>
+                <li><code>MenuLabel</code> remains on the public CLR API, but the current markup does not consume it. Provide <code>aria-label</code> or <code>aria-labelledby</code> explicitly for icon-only commands.</li>
+                <li>In split mode, the supplied <code>id</code> belongs to the dropdown trigger (Popover/Tooltip owner); it is not duplicated on the primary command button.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private string _message = "Choose a command to see its callback.";
+
+    private static IReadOnlyList<ToolbarButtonAppearance> Appearances => Enum.GetValues<ToolbarButtonAppearance>();
+
+    private void SetMessage(string message) => _message = message;
+}

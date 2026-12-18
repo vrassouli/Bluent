@@ -46,7 +46,7 @@ else if (!OnClick.HasDelegate)
 else
 {
     <div class="bui-toolbar-button-group">
-        <button @attributes=AdditionalAttributes class="@GetComponentClass()" style="@Style" @onclick="OnClick">
+        <button @attributes=GetPrimaryActionAttributes() class="@GetComponentClass()" style="@Style" @onclick="OnClick">
             @if (Icon.HasValue)
             {
                 @if (Icon.Value.Filled.HasValue)
@@ -62,7 +62,7 @@ else
         </button>
         <Popover @ref=_popover Placement="Placement.BottomEnd" DisplayArrow="false">
             <Trigger>
-                <button class="@GetComponentClass() dropdown-button" id="@Id" disabled="@IsDisabled">
+                <button class="@GetComponentClass() dropdown-button" id="@Id" disabled="@IsDropdownTriggerDisabled">
                     <Icon Value="@FluentIcons.ChevronDown" Variant="IconVariant.Filled" Class="dropdown-icon" />
                 </button>
             </Trigger>

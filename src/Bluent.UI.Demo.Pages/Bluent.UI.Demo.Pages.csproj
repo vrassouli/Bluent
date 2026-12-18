@@ -88,6 +88,7 @@
       <AdditionalFiles Include="Pages\Components\Toasts.razor" />
       <AdditionalFiles Include="Pages\Components\ToastsComponents\CustomToastComponent.razor" />
       <AdditionalFiles Include="Pages\Components\Toolbars.razor" />
+      <AdditionalFiles Include="Pages\Components\ToolbarButtonItems.razor" />
       <AdditionalFiles Include="Pages\Components\Tooltips.razor" />
       <AdditionalFiles Include="Pages\Components\Trees.razor" />
       <AdditionalFiles Include="Pages\Components\Wizards.razor" />

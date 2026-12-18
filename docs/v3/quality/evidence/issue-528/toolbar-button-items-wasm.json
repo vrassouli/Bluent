@@ -1,0 +1,117 @@
+{
+  "browser": "Chrome Headless",
+  "renderMode": "Debug WebAssembly",
+  "route": "http://127.0.0.1:5020/components/toolbar-button-items",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "WASM route hydrates without fatal Blazor error",
+      "pass": true,
+      "details": {
+        "title": "ToolbarButtonItem | Bluent",
+        "count": 27,
+        "idCount": 1,
+        "group": [
+          {
+            "id": "",
+            "disabled": false
+          },
+          {
+            "id": "toolbar-button-item-publish-trigger",
+            "disabled": false
+          }
+        ],
+        "locked": true,
+        "simpleDisabled": true,
+        "fatal": false
+      }
+    },
+    {
+      "name": "Split id is unique and only on trailing trigger",
+      "pass": true
+    },
+    {
+      "name": "Disabled propagates to both split buttons and simple native button",
+      "pass": true
+    },
+    {
+      "name": "All appearances cover all render modes",
+      "pass": true,
+      "details": [
+        {
+          "name": "Default",
+          "buttons": 4
+        },
+        {
+          "name": "Primary",
+          "buttons": 4
+        },
+        {
+          "name": "Subtle",
+          "buttons": 4
+        }
+      ]
+    },
+    {
+      "name": "Simple command callback executes",
+      "pass": true
+    },
+    {
+      "name": "Dropdown-only trigger opens detached Popover",
+      "pass": true
+    },
+    {
+      "name": "Dropdown content action callback executes",
+      "pass": true
+    },
+    {
+      "name": "Escape dismisses Popover",
+      "pass": true
+    },
+    {
+      "name": "Split primary command callback executes",
+      "pass": true
+    },
+    {
+      "name": "Split trigger opens its dropdown",
+      "pass": true
+    },
+    {
+      "name": "Split nested action callback executes",
+      "pass": true
+    },
+    {
+      "name": "320px closed page has no horizontal overflow",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "html": 320,
+        "body": 320,
+        "visible": 0
+      }
+    },
+    {
+      "name": "320px dropdown opens without extending the document viewport",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "html": 320,
+        "body": 320,
+        "surface": [
+          {
+            "left": 18,
+            "right": 161.1875,
+            "width": 143.1875
+          }
+        ]
+      }
+    },
+    {
+      "name": "No unhandled JavaScript exceptions or unexpected HTTP/network failures",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "signals": []
+}

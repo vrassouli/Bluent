@@ -1,0 +1,89 @@
+{
+  "browser": "Chrome Headless",
+  "runtime": "Release InteractiveServer",
+  "route": "http://127.0.0.1:5191/compatibility/toolbar-button-items-server",
+  "checks": [
+    {
+      "name": "InteractiveServer hydrates over SignalR; all rendered controls use both CSS hooks",
+      "pass": true,
+      "details": {
+        "webSocketHandshake": true,
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "true",
+        "buttons": 28,
+        "dualClass": 28,
+        "splitTrigger": 1,
+        "disabledSplit": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "split ID is unique on trigger and disabled state is mirrored",
+      "pass": true,
+      "details": {
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "true",
+        "buttons": 28,
+        "dualClass": 28,
+        "splitTrigger": 1,
+        "disabledSplit": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "simple native command invokes its InteractiveServer callback",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "split trailing control opens its independent Popover",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "split dropdown action reaches its InteractiveServer callback",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "dropdown-only command opens its Popover",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "dropdown-only child action reaches its InteractiveServer callback",
+      "pass": true,
+      "details": {}
+    },
+    {
+      "name": "generic Dropdown opens without falsely claiming menu semantics",
+      "pass": true,
+      "details": {
+        "menuRoles": 0,
+        "triggerRole": null,
+        "visibleSurface": [
+          "Generic popup content; choose MenuList explicitly when menu semantics are required."
+        ]
+      }
+    }
+  ],
+  "signals": [],
+  "webSocketHandshake": true,
+  "finalUi": {
+    "route": "http://127.0.0.1:5191/compatibility/toolbar-button-items-server",
+    "initialButtons": 28,
+    "webSocketHandshake": true,
+    "statuses": [
+      "Saved",
+      "Scheduled",
+      "New row selected"
+    ],
+    "notes": "InteractiveServer callback checks use browser DOM activation through the real Blazor handlers and SignalR circuit. Native OS themes / spoken AT are not claimed."
+  },
+  "passed": 8,
+  "total": 8
+}
