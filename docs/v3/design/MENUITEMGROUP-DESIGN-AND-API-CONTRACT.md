@@ -1,6 +1,6 @@
 # MenuItemGroup — Design and API contract (#527)
 
-**State:** v3 task-branch implementation in progress. This is an engineering design and verification record, not human design sign-off or pixel-diff certification.
+**State:** AI-performed design/API/accessibility review complete; exact-head hosted CI passed on PR #695 targeting bluent-v3; unreleased. This is an engineering design and verification record, not human designer sign-off or pixel-diff certification.
 
 ## Ownership
 

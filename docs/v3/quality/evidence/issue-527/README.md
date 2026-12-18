@@ -1,6 +1,6 @@
 # Issue #527 — MenuItemGroup evidence
 
-**Status:** implementation in progress on `v3/issue-527-menuitemgroup`; unreleased. This ledger is updated as validation is performed. It is not a claim that all acceptance gates have passed.
+**Status:** AI-performed technical, design, accessibility and acceptance review complete; exact-head hosted CI is tracked on PR #695 targeting bluent-v3; unreleased. Live workflow state is tracked in the actual Status field of Bluent Project #5.
 
 ## Scope and decisions
 
@@ -26,9 +26,14 @@ These are editable issue-specific engineering design artifacts, not human design
 
 - `MenuItemGroupRenderSemanticsTests`: **4/4 passed** (Release, no restore). Covers named group rendering, title relationship, safe/conflicting unmatched attrs, unchanged direct API and empty ChildContent.
 - Demo changes add two English groups to File actions and two Persian groups to the RTL placement sample.
-- Browser checks are complete in Chrome for both InteractiveWebAssembly and InteractiveServer (52/52 each); raw reports and screenshots are retained under browser/.
-- Release solution build and tests, Demo.Pages/SSR builds, docs/Skill/inventory/link checks and local runtime checks have passed. Exact-head hosted CI remains pending until the task branch is pushed.
+- Browser checks are complete in Chrome for both InteractiveWebAssembly and production-published InteractiveServer (55/55 each); raw reports and screenshots are retained under browser/.
+- Release solution build and tests, Demo.Pages/SSR builds, docs/Skill/inventory/link checks and local runtime checks have passed on the rebased task branch. Exact-head hosted CI must be read from PR #695 for its current head SHA; results from the pre-rebase implementation head are not substituted.
 
+## Feature/API demo coverage
+
+The source/API inventory contains a feature-to-demo checklist for every MenuItemGroup-owned capability, including the direct Title / optional ChildContent parameters, inherited identity/styling/safe attributes, semantic naming, keyboard ownership, Persian RTL, Light/Dark, forced-colors, responsive containment and intentionally non-applicable focus/motion states. It records inherited Tooltip-family behavior as unchanged base behavior, not a new group feature. The live showcase demonstrates inherited Class/Style alongside Id, data-testid, and explicit Persian dir/lang.
+
+See [the auditable API/asset/demo coverage inventory](../../../design/MENUITEMGROUP-API-ASSET-INVENTORY.md#feature--api-to-demo-coverage-checklist).
 ## Review notes
 
 AI-performed technical and design review is complete for the checks documented below. No human designer sign-off, spoken assistive-technology result or native Windows Contrast Themes result is claimed.
@@ -55,7 +60,7 @@ Reviewed the component diff, inherited base-component identity/attribute behavio
 - **RTL / localization:** PASS for the rendered Persian demo. The consumer-provided Farsi titles are exposed as group names; both groups retain computed RTL direction and their expected child counts. No internal English-only string/resource was introduced.
 - **Responsive group layout:** PASS for 390px and 320px. The group wrappers stay within the available Menu surface and preserve their title association and descendants.
 - **Themes / visual treatment:** PASS for the existing theme contract. Group headings retain semibold typography and theme-aware foreground in Light/Dark. The component adds no private theme values, transitions or focus styling.
-- **Build / tests / repository gates:** PASS. Release solution build succeeded with 0 warnings/0 errors; solution tests 909/909; focused MenuItemGroup tests 4/4; Demo.Pages and Demo.SSR Release builds succeeded; docs contract 0 findings; Skills contract 7 reviewed files/0 errors; Markdown link validation 563 files; inventory check passed; git diff --check passed.
+- **Build / tests / repository gates:** PASS. Release solution build succeeded with 0 warnings/0 errors; solution tests 914/914; focused MenuItemGroup tests 4/4; Demo.Pages and Demo.SSR Release builds succeeded; docs contract 0 findings; Skills contract 7 reviewed files/0 errors; Markdown link validation 568 files; inventory check passed; git diff --check passed.
 - **Real browser:** PASS. Chrome WebAssembly 55/55 and Chrome production-published InteractiveServer 55/55. Each retained five screenshots and a raw JSON report under browser/.
 - **Severity:** No unresolved blocking finding in MenuItemGroup scope.
 
