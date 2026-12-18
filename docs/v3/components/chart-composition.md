@@ -58,6 +58,10 @@ ChartType includes Bar, Line, Pie, Doughnut, PolarArea, Radar and Scatter. Posit
 - An RTL host keeps its data/category order and uses RTL legend/tooltip text direction; LTR is the default for LTR hosts.
 - The existing Colors component and Chart.js plugin remain compatible; the plugin does not force-replace explicit dataset colours.
 
+## Independent Subtitle child contract
+
+The Subtitle child is documented independently under [Chart Subtitle v3 (#532)](chart-subtitle.md), with its own [design/API contract](../design/CHART-SUBTITLE-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/CHART-SUBTITLE-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-532/README.md). It configures Chart.js supporting text below the title; it adds no independent DOM/focus/ARIA widget surface. Chart remains the single owner of canvas accessibility, keyboard navigation, RTL direction, theme and responsive sizing. See [migration M103](../design/MIGRATION-IMPACT-LEDGER.md).
+
 ## Independent Colors child contract
 
 The parameterless `Colors` child is documented independently under [Colors v3 (#530)](colors.md), with its own [design/API contract](../design/COLORS-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/COLORS-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-530/README.md). It only opts into Chart.js automatic dataset coloring; it does not own the canvas, palette tokens, RTL, accessibility, keyboard behavior, sizing or animation. Chart remains the single owner of those parent-level concerns. See [migration M98](../design/MIGRATION-IMPACT-LEDGER.md).

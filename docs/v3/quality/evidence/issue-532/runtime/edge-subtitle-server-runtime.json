@@ -1,0 +1,166 @@
+{
+  "issue": 532,
+  "mode": "Production InteractiveServer",
+  "browser": "Microsoft Edge (headless CDP)",
+  "base": "http://127.0.0.1:62109",
+  "route": "/compatibility/chart-subtitle-server",
+  "capturedAt": "2026-12-18T19:18:52.130Z",
+  "checks": [
+    {
+      "name": "InteractiveServer route initializes the Chart.js canvas",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer subtitle chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "subtitle-server-description f4cb6dc4e-chart-keyboard-help f4cb6dc4e-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "Chart retains accessible name, focus stop and keyboard description",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer subtitle chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "subtitle-server-description f4cb6dc4e-chart-keyboard-help f4cb6dc4e-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "consumer supplies a semantic three-column data table",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer subtitle chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "subtitle-server-description f4cb6dc4e-chart-keyboard-help f4cb6dc4e-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "Subtitle starts visible with its initial text",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer subtitle chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "subtitle-server-description f4cb6dc4e-chart-keyboard-help f4cb6dc4e-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "subtitle visibility toggles off through the live server parameter",
+      "passed": true,
+      "detail": {
+        "toggleHidden": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "input text changes update Subtitle through InteractiveServer",
+      "passed": true,
+      "detail": {
+        "textSet": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "subtitle toggles back on after text update",
+      "passed": true,
+      "detail": {
+        "toggleShown": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "subtitle remains canvas-only without a duplicate semantic text node",
+      "passed": true,
+      "detail": {
+        "visible": "true",
+        "text": "Persian subtitle · revised live text",
+        "canvas": {
+          "width": 1064,
+          "height": 532,
+          "tabIndex": 0
+        },
+        "tableRows": 6,
+        "duplicateSubtitleText": 0
+      }
+    },
+    {
+      "name": "production page established a SignalR circuit",
+      "passed": true,
+      "detail": {
+        "signalR": true,
+        "handshake": 101
+      }
+    },
+    {
+      "name": "no console, exception or HTTP errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-532\\runtime\\edge-subtitle-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-532\\runtime\\edge-subtitle-server-hidden.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-532\\runtime\\edge-subtitle-server-updated.png"
+  ],
+  "final": {
+    "visible": "true",
+    "text": "Persian subtitle · revised live text",
+    "canvas": {
+      "width": 1064,
+      "height": 532,
+      "tabIndex": 0
+    },
+    "tableRows": 6,
+    "duplicateSubtitleText": 0
+  },
+  "finishedAt": "2026-12-18T19:18:56.505Z",
+  "passed": 10,
+  "failed": 0
+}
