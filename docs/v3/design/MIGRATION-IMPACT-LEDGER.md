@@ -1126,3 +1126,13 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 - Reuse existing .item-group > .title styling. Add no new tokens, styles, motion, JS or localization resources. RTL changes logical presentation only; DOM and keyboard order remain unchanged.
 - Add the standalone canonical reference, design/API contract, source/API inventory, task Skill, Menu family contract update, English and Persian RTL showcase specimens, focused renderer/API tests, real-browser group/keyboard proof and retained evidence. Owned Penpot Page 119 contains editable anatomy/API, visual-state/theme and accessibility/keyboard/RTL boards.
 - Migration impact is additive semantics, discoverability, docs, demo and tests; existing source-backed consumer parameters remain intact. All v3 edits stay isolated on v3/issue-527-menuitemgroup targeting bluent-v3. Existing 2.x source/docs/assets, Dev/main branches, stable NuGet packages, tags, deployments and releases remain unchanged.
+
+## M100 - Chart Legend standalone child contract and regression coverage (#531; additive; unreleased)
+
+- Preserve existing public Legend surface exactly: Position (default Bottom) and Display (default true). No new CLR member, enum, callback, token, CSS, JavaScript, localization, service or package dependency.
+- Keep Legend as a configuration-only Chart child. Chart remains the sole owner of canvas, Chart.js lifecycle, plugin update, keyboard/live-region, data alternative, RTL, theme, contrast/motion and responsive resize.
+- Document one Legend child per Chart because ChartOptions stores plugins by unique legend key. Parameter changes replace the registered plugin; Dispose unregisters it. When Display is false, nullable Position is omitted from plugin options.
+- Add independent child reference, API/asset inventory, design/API contract, task Skill, editable Penpot engineering boards on Page 120, focused plugin/parameter/disposal tests and retained AI review/evidence.
+- Reuse the existing Charts live-composition and Dynamic Chart Builder demos, which already exercise show/hide and Top/Right/Bottom/Left changes. No duplicate demo or public API is required.
+- The historical #411 dynamic Legend parameter gap is addressed by the current v3 OnParametersSet replacement path; #531 adds direct regression coverage. This issue does not change the released 2.x implementation.
+- Migration impact is additive documentation/discoverability and regression coverage only. Existing 2.x sources, docs, assets, packages, Dev/main, tags, deployments and releases remain unchanged.
