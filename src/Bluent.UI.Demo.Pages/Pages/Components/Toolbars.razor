@@ -98,7 +98,11 @@
                                Icon="@FluentIcons.TextBold"
                                Toggled="@_formatActive"
                                ToggledChanged="OnFormatChanged" />
-                <ToolbarDivider />
+                <ToolbarDivider id="document-toolbar-divider"
+                                Class="consumer-divider"
+                                Style="margin-inline: 4px"
+                                title="Document command boundary"
+                                data-testid="document-toolbar-divider" />
                 <ToolbarButton MenuLabel="Cut"
                                Icon="@FluentIcons.Cut"
                                Appearance="ToolbarButtonAppearance.Subtle"
@@ -158,7 +162,9 @@
                 <ToolbarButton MenuLabel="Cut" Icon="@FluentIcons.Cut" Tooltip="Cut" Appearance="ToolbarButtonAppearance.Subtle" />
                 <ToolbarButton MenuLabel="Copy" Icon="@FluentIcons.Copy" Tooltip="Copy" Appearance="ToolbarButtonAppearance.Subtle" />
                 <ToolbarButton MenuLabel="Paste" Icon="@FluentIcons.ClipboardPaste" Tooltip="Paste" Appearance="ToolbarButtonAppearance.Subtle" />
-                <ToolbarDivider />
+                <ToolbarDivider Class="vertical-divider-example"
+                                title="Vertical toolbar section boundary"
+                                data-testid="vertical-toolbar-divider" />
                 <ToolbarButton Text="Quick Actions" />
             </Toolbar>
             <p class="text-muted">
