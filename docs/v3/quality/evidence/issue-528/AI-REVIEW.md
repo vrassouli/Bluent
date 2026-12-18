@@ -2,9 +2,9 @@
 
 **Review type:** AI-performed source, API, design-contract, accessibility and delivery review.
 **Branch:** `v3/issue-528-toolbar-button-item` → `bluent-v3`
-**Validated task head:** `123344cd2899a90a5ef719654013e320f27f58a2` (rebased on the latest `origin/bluent-v3`).
+**Core implementation validation:** commit `db34a26d` (rebased onto the latest `origin/bluent-v3`; the generated Component Lab queue was synchronized in a follow-up commit).
 
-**Status:** Local implementation and delegated AI review complete; PR #697 is open and hosted exact-head CI is running. Merge remains pending.
+**Status:** Local implementation and delegated AI review complete; PR #697 is open. Hosted exact-head CI is rerunning after the canonical Component Lab queue was regenerated from inventory. Merge remains pending.
 
 ## Scope and evidence reviewed
 
@@ -13,6 +13,7 @@
 - Inspected the related #411 history; it contains no independent `ToolbarButtonItem` regression beyond the task's need to preserve its compatibility surface.
 - Reviewed the owned Penpot file **Bluent v3 Design System**, page 113 (`a65f3fc3-f6d0-80b7-8009-1caa201f0e50`), board `a65f3fc3-f6d0-80b7-8009-1caa203ad97d`. Retained export: `toolbar-button-item-penpot.svg`.
 - Reviewed canonical component docs, design/API contract, public API/asset inventory, migration M99, demo, task Skill, source inventory and test evidence.
+- Regenerated `docs/v3/quality/COMPONENT-LAB-FAMILY-QUEUE.json` from canonical inventory after the reference and demo made two more Toolbar-family evidence paths discoverable. The 66/18/16 counts and all acceptance flags remain unchanged; the Component Lab source/queue contract now passes.
 
 ## Findings and remediation
 
@@ -54,7 +55,7 @@
 - Chrome Headless Debug WebAssembly focus/style/accessibility probe: 8/8 passed, no console/exception signals.
 - Chrome Headless Release InteractiveServer probe: 8/8 passed, no console/exception/HTTP error signals; SignalR handshake 101.
 
-Hosted exact-head CI remains to be run after push. The final local commit SHA is recorded above.
+Hosted exact-head CI must pass on the queue-sync follow-up commit before merge.
 
 ## Review limitations
 

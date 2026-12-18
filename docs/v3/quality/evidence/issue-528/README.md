@@ -3,7 +3,7 @@
 **Task branch:** `v3/issue-528-toolbar-button-item`
 **Target:** `bluent-v3`
 **Project #5:** Review
-**Final local commit:** `123344cd2899a90a5ef719654013e320f27f58a2` (rebased onto the latest `origin/bluent-v3` at validation time)
+**Core implementation validation commit:** `3687b70bf80fc03643db1145d797b2a972ea757c` (rebased onto the latest `origin/bluent-v3`; the generated Component Lab queue was synchronized in a follow-up commit).
 **Package:** `Bluent.UI`
 **Component:** `Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem`
 
@@ -25,10 +25,11 @@ This is unreleased v3 work. Existing 2.x packages and consumer documentation rem
 - A dedicated `/components/toolbar-button-items` showcase demonstrates all six direct parameters, the inherited `Id` / `Class` / `Style` / `AdditionalAttributes` and Tooltip settings, all three appearances across all three render modes, command callbacks, disabled state, Persian RTL and explicit caller naming for an icon-only button.
 - A local InteractiveServer probe route is provided at `/compatibility/toolbar-button-items-server`.
 - The editable engineering proposal is in the owned Penpot file **Bluent v3 Design System**, page 113 (`a65f3fc3-f6d0-80b7-8009-1caa201f0e50`), board `a65f3fc3-f6d0-80b7-8009-1caa203ad97d`. Its inspectable SVG export is retained as `toolbar-button-item-penpot.svg`. It is AI-authored and remains an engineering draft; no independent human design sign-off or pixel-diff approval is claimed.
+- The #528 public-source inventory adds the canonical reference and dedicated showcase to the Toolbar-family source evidence. The official 66-family Component Lab queue was regenerated; only the `existingDocumentationFiles` and `existingConsumerExampleFiles` for Toolbar #473 changed. The queue remains 66 families, 18 representative pilots, 16 browser-backed specimens and zero accepted families. `check_v3_component_lab.py`, the queue generator check and public inventory audit passed after regeneration.
 
 ## Verification
 
-**Validated task head:** `123344cd2899a90a5ef719654013e320f27f58a2` (exact PR head; branch pushed and PR #697 opened; hosted exact-head CI is running).
+**Core source/runtime validation:** commit `3687b70bf80fc03643db1145d797b2a972ea757c`. The generated Component Lab queue was subsequently synchronized from canonical inventory; hosted exact-head CI is rerunning on the follow-up commit.
 
 | Check | Result |
 |---|---:|
@@ -54,6 +55,6 @@ On the validated task head, the full Release solution build passed with 0 warnin
 
 ## Remaining acceptance boundaries
 
-- The 14/14 WebAssembly interaction probe and 8/8 focus/accessibility probe are local Chrome Headless Debug evidence. The 8/8 Release InteractiveServer probe is on the final task head and records a successful SignalR handshake plus all three interaction paths. Edge was not run. Hosted exact-head CI is still required after push.
+- The 14/14 WebAssembly interaction probe and 8/8 focus/accessibility probe are local Chrome Headless Debug evidence. The 8/8 Release InteractiveServer probe records a successful SignalR handshake plus all three interaction paths. Edge was not run. Hosted exact-head CI must pass on the follow-up queue-sync commit.
 - The Penpot Page 113 board has an inspectable retained SVG export and has been reviewed against the source/API/interaction contract. It remains an AI engineering draft; independent human design sign-off and pixel-diff certification are not claimed.
 - Native Windows Contrast Themes and spoken screen-reader output were not exercised. Browser Forced Colors is emulation, not native OS validation.

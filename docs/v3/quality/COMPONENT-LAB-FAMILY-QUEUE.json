@@ -955,10 +955,12 @@
         "src/Bluent.UI/Components/ToolbarComponent/ToolbarDivider.cs"
       ],
       "existingDocumentationFiles": [
-        "docs/components/toolbar.md"
+        "docs/components/toolbar.md",
+        "docs/v3/components/toolbar-button-item.md"
       ],
       "existingConsumerExampleFiles": [
-        "src/Bluent.UI.Demo.Pages/Pages/Components/Diagrams.razor"
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Diagrams.razor",
+        "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonItems.razor"
       ],
       "scenarioId": null,
       "scenarioEvidence": "no_component_lab_scenario",
