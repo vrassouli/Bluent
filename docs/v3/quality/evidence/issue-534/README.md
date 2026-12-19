@@ -4,6 +4,12 @@
 
 ## Source and design
 
+- PR: https://github.com/vrassouli/Bluent/pull/710 (base `bluent-v3`).
+- Rebased implementation commit: `bbaafe96dbccbf4800d7a9812ade5207d871d68f`; base includes `604d5b7f` (#543).
+
+- PR: https://github.com/vrassouli/Bluent/pull/710 (base `bluent-v3`).
+- Rebased implementation commit: `bbaafe96dbccbf4800d7a9812ade5207d871d68f`; base includes `604d5b7f` (#543).
+
 - Issue: https://github.com/vrassouli/Bluent/issues/534
 - Parent Chart composition: #486 (closed); historical dynamic-config finding: #411.
 - Task branch: `v3/issue-534-tooltip`, based on `bluent-v3`.
@@ -39,10 +45,10 @@
 | Demo.Pages Release build, `-warnaserror` | Passed; 0 warnings / 0 errors |
 | TypeScript/Vite production build | Passed |
 | Full `Bluent.sln` Release build, `-warnaserror` | Passed; 0 warnings / 0 errors |
-| Full `Bluent.sln` Release test suite | **984 passed / 0 failed / 0 skipped** |
+| Full `Bluent.sln` Release test suite | **990 passed / 0 failed / 0 skipped** |
 | v3 docs contract | Passed |
 | v3 Skill contract | Passed; 7 Skills |
-| Markdown links | Passed; 609 files checked |
+| Markdown links | Passed; 614 files checked |
 | Public API inventory | Passed; no new public parameter/API |
 | `git diff --check` | Passed |
 | Edge WebAssembly Chart gallery | **46 passed / 0 failed**, no browser exceptions, console errors or failed network requests |

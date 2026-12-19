@@ -4,6 +4,12 @@
 
 ## Review scope and source of truth
 
+- PR: https://github.com/vrassouli/Bluent/pull/710, targeting `bluent-v3`.
+- Rebased implementation commit: `bbaafe96dbccbf4800d7a9812ade5207d871d68f` (includes base update `604d5b7f` / #543).
+
+- PR: https://github.com/vrassouli/Bluent/pull/710, targeting `bluent-v3`.
+- Rebased implementation commit: `bbaafe96dbccbf4800d7a9812ade5207d871d68f` (includes base update `604d5b7f` / #543).
+
 - Issue: https://github.com/vrassouli/Bluent/issues/534
 - Parent: #486; historical dynamic Tooltip configuration risk: #411.
 - Branch: `v3/issue-534-tooltip` → target `bluent-v3`.
@@ -45,7 +51,7 @@ No blocking issue-specific code/runtime defect remains within this task's scope.
 - Charts and Demo.Pages Release builds with `-warnaserror` — passed; zero warnings/errors.
 - TypeScript/Vite production build — passed.
 - `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror` — passed; zero warnings/errors.
-- `dotnet test Bluent.sln --configuration Release --no-build --no-restore` — **984 passed / 0 failed / 0 skipped**.
+- `dotnet test Bluent.sln --configuration Release --no-build --no-restore` — **990 passed / 0 failed / 0 skipped**.
 - v3 docs contract — passed; Skill contract — 7 Skills passed; Markdown links — 609 files passed; public API inventory — passed; `git diff --check` — passed.
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_tooltip_gallery.ps1` — **46 passed / 0 failed**. Three direct Tooltip runtime checks assert the actual live module instance: initial `enabled=true`; after disable, incoming and Chart.js runtime `enabled=false`; after re-enable, incoming and runtime `enabled=true`; adapter and Chart.js instance identities remain unchanged. The probe also targets the main composition Chart by its accessible label.
 - PR exact-head hosted CI matrix — pending.
