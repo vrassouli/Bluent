@@ -26,6 +26,18 @@ public abstract class ChartJs : BluentComponentBase
 
     internal void Add(ChartScale scale)
     {
+        var existing = ScalesList.FirstOrDefault(candidate =>
+            string.Equals(candidate.Key, scale.Key, StringComparison.Ordinal));
+
+        if (existing is not null)
+        {
+            if (ReferenceEquals(existing, scale))
+                return;
+
+            throw new InvalidOperationException(
+                $"A Chart can contain only one scale child for the '{scale.Key}' axis.");
+        }
+
         ScalesList.Add(scale);
     }
 

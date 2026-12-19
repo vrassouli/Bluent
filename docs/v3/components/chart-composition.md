@@ -29,7 +29,7 @@
 | Title | Display; required Text; Family; Size; Weight; Style; Bottom; Left; Right; Top. |
 | Subtitle | Same direct parameter set as Title. |
 | [Tooltip](chart-tooltip.md) | Enabled (true default); one Tooltip child per Chart; updates the registered Chart.js tooltip plugin in place. |
-| XScale / YScale | Inherit Display (true default) and Text from Scale. |
+| [XScale](chart-x-scale.md) / YScale | Inherit Display (true default) and Text from Scale; update the registered ChartScale in place, one child per axis key. XScale configures Chart.js key x; Scatter still supplies X/Y point values through Dataset. |
 | Colors | No direct parameters; registers the existing Chart.js Colors plugin. |
 | Gauge | Separate SVG meter component; see the boundary below. |
 
@@ -45,7 +45,7 @@ ChartType includes Bar, Line, Pie, Doughnut, PolarArea, Radar and Scatter. Posit
 - Blazor child order determines the emitted dataset order after dynamic child reordering.
 - JavaScript reuses a Chart.js dataset object when chart type and a usable label match. Unlabelled or duplicate-label datasets use positional fallback because the current public API has no stable dataset key. This issue does not add one.
 - Empty category labels and removed datasets are applied as actual updates.
-- Removing or changing a Legend, Tooltip or Scale child replaces its registered configuration instead of leaving stale options behind. See the [Chart Legend reference](chart-legend.md) for its two-parameter API, one-child-per-Chart constraint and #411 regression coverage; see the [Chart Tooltip reference](chart-tooltip.md) for its one-parameter Enabled API, in-place live update and disposal contract.
+- Legend replaces its registered plugin configuration on parameter changes. Title, Subtitle, Tooltip and Scale children update their existing registered configuration in place; Scale preserves the same ChartScale instance while Display and Text change. Removing a child unregisters its configuration. Each Chart permits one child for each Chart.js plugin/axis key. See the [Chart Legend reference](chart-legend.md) for its two-parameter API, one-child-per-Chart constraint and #411 regression coverage; see the [Chart Tooltip reference](chart-tooltip.md) for its one-parameter Enabled API, in-place live update and disposal contract.
 
 ## Chart.js and Fluent theme behavior
 
