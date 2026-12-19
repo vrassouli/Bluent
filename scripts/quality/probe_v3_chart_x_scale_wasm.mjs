@@ -12,13 +12,13 @@ if(!browserPath) throw new Error("Missing browser executable path");
 const profile=await mkdtemp(join(tmpdir(),"bluent-v3-535-xscale-wasm-"));
 const evidenceDir=process.env.BLUENT_XSCALE_EVIDENCE_DIR||join(process.cwd(),"docs","v3","quality","evidence","issue-535","runtime","wasm");
 await mkdir(evidenceDir,{recursive:true});
-const checks=[],errors=[],pending=new Map(),urls=new Map();
+const checks=[],assertionFailures=[],browserErrors=[],pending=new Map(),urls=new Map();
 let browser,socket,sequence=0,handshake=null,signalR=false;
 
 function check(name,passed,detail=null){
   checks.push({name,passed:!!passed,detail});
   console.log((passed?"PASS ":"FAIL ")+name);
-  if(!passed) errors.push({kind:"assertion",name,detail});
+  if(!passed){ assertionFailures.push({kind:"assertion",name,detail}); console.log("DETAIL "+name+" "+JSON.stringify(detail)); }
 }
 function send(method,params={}){
   return new Promise((resolve,reject)=>{
@@ -65,7 +65,7 @@ async function readScaleRuntime(){
   ].join("");
   return evaluate(expression);
 }
-const report={issue:535,mode:"Production InteractiveWebAssembly",browser:browserName+" (headless CDP)",base,route,capturedAt:new Date().toISOString(),checks,errors,screenshots:[]};
+const report={issue:535,mode:"Production InteractiveWebAssembly",browser:browserName+" (headless CDP)",base,route,capturedAt:new Date().toISOString(),checks,errors:browserErrors,assertionFailures,screenshots:[]};
 
 try{
   browser=spawn(browserPath,[
@@ -94,12 +94,12 @@ try{
     if(message.method==="Network.requestWillBeSent") urls.set(message.params.requestId,message.params.request?.url||"");
     if(message.method==="Network.webSocketCreated"&&String(message.params.url).includes("/_blazor")) signalR=true;
     if(message.method==="Network.webSocketHandshakeResponseReceived") handshake=message.params.response?.status??null;
-    if(message.method==="Runtime.exceptionThrown") errors.push({kind:"exception",text:message.params?.exceptionDetails?.text});
-    if(message.method==="Runtime.consoleAPICalled"&&message.params?.type==="error") errors.push({kind:"console",text:(message.params.args||[]).map(item=>item.value||item.description||"").join(" ")});
-    if(message.method==="Network.responseReceived"&&message.params.response?.status>=400) errors.push({kind:"http",status:message.params.response.status,url:message.params.response.url});
+    if(message.method==="Runtime.exceptionThrown") browserErrors.push({kind:"exception",text:message.params?.exceptionDetails?.text});
+    if(message.method==="Runtime.consoleAPICalled"&&message.params?.type==="error") browserErrors.push({kind:"console",text:(message.params.args||[]).map(item=>item.value||item.description||"").join(" ")});
+    if(message.method==="Network.responseReceived"&&message.params.response?.status>=400) browserErrors.push({kind:"http",status:message.params.response.status,url:message.params.response.url});
     if(message.method==="Network.loadingFailed"&&!String(message.params?.errorText||"").includes("ERR_ABORTED")){
       const url=urls.get(message.params.requestId)||"";
-      if(!url.includes("hot-reload-settings.json")) errors.push({kind:"network",url,text:message.params.errorText});
+      if(!url.includes("hot-reload-settings.json")) browserErrors.push({kind:"network",url,text:message.params.errorText});
     }
   });
 
@@ -144,10 +144,10 @@ try{
   check("narrow viewport keeps the Chart canvas within its host",narrow.canvas<=narrow.parent+1&&narrow.body<=narrow.viewport+1,narrow);
   report.screenshots.push(await screenshot("narrow-320"));
 
-  check("no browser console, exception or HTTP errors",errors.length===0,errors);
+  check("no browser console, exception or HTTP errors",browserErrors.length===0,browserErrors.slice());
   report.final={initial:initialRuntime,hidden:hiddenRuntime,changed:changedRuntime,restored:restoredRuntime,narrow};
 }catch(error){
-  errors.push({kind:"fatal",text:String(error?.stack||error)});
+  browserErrors.push({kind:"fatal",text:String(error?.stack||error)});
 }finally{
   try{socket?.close();}catch{}
   try{if(browser&&browser.exitCode===null)browser.kill();}catch{}
@@ -155,9 +155,11 @@ try{
   report.finishedAt=new Date().toISOString();
   report.passed=checks.filter(item=>item.passed).length;
   report.failed=checks.filter(item=>!item.passed).length;
+  report.assertionFailures=assertionFailures;
+  report.errors=browserErrors;
   const path=join(evidenceDir,browserName.toLowerCase()+"-xscale-wasm-runtime.json");
   await writeFile(path,JSON.stringify(report,null,2)+"\n","utf8");
   await rm(profile,{recursive:true,force:true}).catch(()=>{});
-  console.log(JSON.stringify({report:path,passed:report.passed,failed:report.failed,errors:errors.length},null,2));
+  console.log(JSON.stringify({report:path,passed:report.passed,failed:report.failed,browserErrors:browserErrors.length,assertionFailures:assertionFailures.length},null,2));
 }
-if(errors.length)process.exitCode=1;
+if(browserErrors.length||assertionFailures.length)process.exitCode=1;
