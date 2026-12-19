@@ -1034,7 +1034,11 @@ jobs:
           Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs' (Join-Path $bundleDirectory 'bluent.ui.charts.umd.cjs')
           $generated = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js')
           $shipped = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js')
-          if ($generated -cne $shipped) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset.' }
+          $crlf = [string][char]13 + [char]10
+          $lf = [string][char]10
+          $generatedNormalized = $generated.Replace($crlf, $lf)
+          $shippedNormalized = $shipped.Replace($crlf, $lf)
+          if ($generatedNormalized -cne $shippedNormalized) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset beyond line-ending differences.' }
           node --check src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs
