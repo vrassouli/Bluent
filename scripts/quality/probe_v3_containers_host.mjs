@@ -199,6 +199,36 @@ try {
   assert("Success Toast title and message are visible",toast.visibleTitle&&toast.message,toast);
   assert("Toast is announced through a live region",toast.liveHasTitle,toast.liveText);
 
+  const keyboardTarget=await cdp.evaluate('(() => {'+
+    'const button=[...document.querySelectorAll("button")].find(x=>(x.innerText||"").includes("Show a success Toast"));'+
+    'window.__containersKeyboardClicks=[];'+
+    'button?.addEventListener("click",event=>window.__containersKeyboardClicks.push({trusted:event.isTrusted,detail:event.detail}),{capture:true});'+
+    'button?.focus({preventScroll:true});'+
+    'return {found:!!button,tag:button?.tagName||null,tabIndex:button?.tabIndex??-1,focused:document.activeElement===button};'+
+  '})()');
+  assert("Toast trigger is focusable as a native button",keyboardTarget.found&&keyboardTarget.tag==="BUTTON"&&keyboardTarget.tabIndex>=0&&keyboardTarget.focused,keyboardTarget);
+  if(!keyboardTarget.focused) throw new Error("Toast trigger did not receive native keyboard focus.");
+
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",text:"\r",unmodifiedText:"\r",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+  const enterActivation=await waitFor(async()=>{
+    const state=await cdp.evaluate(toastExpression);
+    const count=Number(state.counter.match(/Clicks:\s*(\d+)/)?.[1]??-1);
+    const clicks=await cdp.evaluate("window.__containersKeyboardClicks||[]");
+    return count===2&&clicks.length===1&&clicks[0].trusted===true?{...state,count,clicks}:null;
+  },"native Enter key activates Toast trigger",20000);
+  assert("Keyboard Enter invokes the Toast callback exactly once",enterActivation.count===2&&enterActivation.clicks.length===1&&enterActivation.clicks[0].trusted===true,enterActivation);
+
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:" ",code:"Space",text:" ",unmodifiedText:" ",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+  const spaceActivation=await waitFor(async()=>{
+    const state=await cdp.evaluate(toastExpression);
+    const count=Number(state.counter.match(/Clicks:\s*(\d+)/)?.[1]??-1);
+    const clicks=await cdp.evaluate("window.__containersKeyboardClicks||[]");
+    return count===3&&clicks.length===2&&clicks.every(click=>click.trusted===true)?{...state,count,clicks}:null;
+  },"native Space key activates Toast trigger",20000);
+  assert("Keyboard Space invokes the Toast callback exactly once",spaceActivation.count===3&&spaceActivation.clicks.length===2&&spaceActivation.clicks.every(click=>click.trusted===true),spaceActivation);
+
   const base="containers-"+browserName.toLowerCase()+"-"+mode.toLowerCase();
   report.screenshots=[];
   report.screenshots.push(await screenshot(base+"-desktop"));
