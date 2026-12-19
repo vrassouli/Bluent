@@ -9699,7 +9699,7 @@ class Gt {
   }
   ensureKeyboardAccessibility(t) {
     const e = t.parentElement, n = document.getElementById(this._id + "-chart-keyboard-help"), s = document.getElementById(this._id + "-chart-keyboard-status");
-    if (this._keyboardCleanup && n?.parentElement === e && s?.parentElement === e) {
+    if (this._keyboardCleanup && e && n && s && n.parentElement === e && s.parentElement === e) {
       t.hasAttribute("tabindex") || (t.tabIndex = 0), t.hasAttribute("aria-keyshortcuts") || t.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
       const o = (t.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
       o.includes(n.id) || o.push(n.id), o.includes(s.id) || o.push(s.id), t.setAttribute("aria-describedby", o.join(" "));
