@@ -31,6 +31,7 @@ Keep inherited Display : bool = true and Text : string? = null. Chart is the req
 - A non-empty axis title is updated in place; empty/null omits the optional title. Dispose unregisters once and is idempotent.
 - Reject a second XScale on one Chart because Chart.js scale keys are unique. YScale retains key y and shares the lifecycle.
 - Chart owns canvas, Chart.js update/disposal, naming, keyboard/focus, active point/live region, semantic data alternative, theme, RTL, responsive sizing, Forced Colors and Reduced Motion.
+- The Chart.js adapter must reconcile JS-owned tabindex, aria-keyshortcuts, keyboard help and live status nodes after each configuration update. Reconciliation is idempotent (no duplicate listeners/nodes) and preserves the current keyboard point. This is required because InteractiveWebAssembly rerenders can remove JS-owned canvas attributes even while the Chart.js instance remains alive.
 
 ## Data and direction
 
@@ -44,6 +45,9 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --con
 dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ChartCompositionRenderSemanticsTests
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_x_scale_server.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_x_scale_wasm.ps1 -Browser Edge
+npm ci --prefix src/Bluent.UI.Charts.Scripts --no-audit --no-fund
+npm run build --prefix src/Bluent.UI.Charts.Scripts
+# Verify generated dist/bluent.ui.charts.js equals the shipped wwwroot bundle; node --check both ESM and UMD bundles.
 dotnet build src/Bluent.UI.Charts/Bluent.UI.Charts.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
 npm run build --prefix src/Bluent.UI.Charts.Scripts
@@ -55,7 +59,7 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 git diff --check
 ~~~
 
-The production InteractiveServer and WebAssembly probes independently verify adapter input and actual Chart.js options.scales.x across initial, hidden, changed-title and restored states on the same adapter/chart. Both Persian RTL fixtures check computed canvas direction, keyboard/accessibility ownership, numeric point order, Persian semantic table and narrow sizing. The hosted XScale WebAssembly job runs in Chrome and Edge. Browser-emulated preferences are not native OS/AT acceptance.
+The production InteractiveServer and WebAssembly probes independently verify adapter input and actual Chart.js options.scales.x across initial, hidden, changed-title and restored states on the same adapter/chart. Both Persian RTL fixtures check computed canvas direction, keyboard/accessibility ownership, numeric point order, Persian semantic table and narrow sizing. The hosted XScale WebAssembly job runs in Chrome and Edge; each passes 11/11 direct assertions. The hosted Chrome job also runs the TypeScript/Vite build and checks that the generated ESM bundle exactly matches the shipped static web asset. Browser-emulated preferences are not native OS/AT acceptance.
 
 ## Release boundary
 

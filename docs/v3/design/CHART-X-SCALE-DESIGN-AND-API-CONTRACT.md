@@ -33,7 +33,7 @@ This addresses the stale dynamic Scale configuration risk from #411 while preser
 - Dataset children and Chart own category keys/order; XScale does not introduce a second sort.
 - Scatter uses existing ChartType.Scatter and ScatterData<TX,TY> pairs. Chart.js determines numeric scale behavior from the dataset; XScale only configures the x-axis presentation.
 - RTL does not reverse numeric observations or category order. Do not invent unsupported axis rtl/textDirection settings.
-- XScale creates no DOM, ARIA widget, focus, keyboard or pointer model. Chart owns accessible naming, keyboard point navigation, live announcements and semantic data alternatives.
+- XScale creates no DOM, ARIA widget, focus, keyboard or pointer model. Chart owns accessible naming, keyboard point navigation, live announcements and semantic data alternatives. The parent Chart.js adapter re-establishes the JS-owned canvas keyboard metadata and hidden help/status nodes after configuration rerenders; it must do so idempotently and retain the active selection so InteractiveWebAssembly cannot lose keyboard access.
 - Chart owns Fluent theme roles, responsive sizing, Forced Colors and Reduced Motion. No XScale-only CSS, JS, tokens, localization or dependency.
 
-Acceptance compares Scale/XScale/YScale/ChartScale/Chart and the existing Chart.js adapter against both Page 128 boards, then verifies the exact production InteractiveServer runtime path. Browser emulation is not native OS/AT acceptance.
+Acceptance compares Scale/XScale/YScale/ChartScale/Chart and the existing Chart.js adapter against both Page 128 boards, then verifies the production InteractiveServer and InteractiveWebAssembly runtime paths. Dedicated Chrome and Edge WebAssembly probes pass 11/11 each, including keyboard metadata after rerenders, live same-instance scale updates, RTL, numeric order and responsive sizing. Browser emulation is not native OS/AT acceptance.

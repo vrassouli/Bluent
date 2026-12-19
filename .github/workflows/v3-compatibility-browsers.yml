@@ -1019,6 +1019,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Restore Chart.js runtime build dependencies
+        if: matrix.browser == 'Chrome'
+        run: npm ci --prefix src/Bluent.UI.Charts.Scripts --no-audit --no-fund
+      - name: Build TypeScript runtime and verify shipped static asset parity
+        if: matrix.browser == 'Chrome'
+        shell: pwsh
+        run: |
+          npm run build --prefix src/Bluent.UI.Charts.Scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $generated = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js')
+          $shipped = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js')
+          if ($generated -cne $shipped) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset.' }
+          node --check src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Validate the dedicated XScale WebAssembly probe
         run: node --check scripts/quality/probe_v3_chart_x_scale_wasm.mjs
       - name: Restore solution
