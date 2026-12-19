@@ -72,4 +72,4 @@ Selected/unselected tab surfaces, compact sibling actions, visible focus and dis
 - Canonical MDI reference: ../components/mdi-tabs.md
 - MDI base contract (#492): MDITAB-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: MDITAB-API-ASSET-INVENTORY.md
-- Migration M107: MIGRATION-IMPACT-LEDGER.md
+- Migration M108: MIGRATION-IMPACT-LEDGER.md

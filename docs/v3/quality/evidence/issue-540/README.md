@@ -16,9 +16,9 @@
 - [x] Public API reflection test confirms additive opt-in API and legacy defaults.
 - [x] Focused MDI/TabList tests: **17/17**.
 - [x] Full Release solution build: **PASS, 0 warnings / 0 errors**.
-- [x] Full Release solution tests after rebasing on the current v3 head: **977/977**.
+- [x] Full Release solution tests after rebasing on the current v3 head: **983/983**.
 - [x] JS and SCSS builds; Utilities, Demo Pages, SSR and InteractiveWebAssembly Release builds all pass with warnings-as-errors.
-- [x] v3 docs/Skill contracts (0 findings/errors), Markdown link audit (607 files), public API inventory (66 rows), and `git diff --check`.
+- [x] v3 docs/Skill contracts (0 findings/errors), Markdown link audit (612 files), public API inventory (66 rows), and `git diff --check`.
 - [x] Production InteractiveServer / Chrome: **28/28**, zero runtime errors and zero HTTP failures.
 - [x] Production InteractiveWebAssembly / Chrome: **28/28**, zero runtime errors and zero HTTP failures.
 - [x] 12-cycle open/close lifecycle soak (3 warm-up, 9 measured) on both renderers.
@@ -40,12 +40,12 @@ Both final Chrome reports identify task source commit `b83777df62aa8b123b5708aa7
 
 ## Migration ledger
 
-The current `bluent-v3` ledger has unique, sequential entries: M103 (#532), M104 (#533), M105 (#539), M106 (#542), and **M107 (#540)**. The M107 record is additive and explicitly documents the no-drag implementation decision.
+The current `bluent-v3` ledger has unique, sequential entries: M103 (#532), M104 (#533), M105 (#539), M106 (#542), M107 (#543), and **M108 (#540)**. The M108 record is additive and explicitly documents the no-drag implementation decision.
 
 ## Branch / PR / release boundary
 
 - Task branch: `v3/issue-540-mditablist-reorder`.
-- Rebased integration base: `bluent-v3` head `6f82d1d5bc78e86e3654133cc60f66f220144673`; the #540 migration entry is M107, following intervening M103–M106 entries.
+- Rebased integration base: `bluent-v3` head `604d5b7fe5f3e617c40299442b95b121d338e274`; the #540 migration entry is M108, following intervening M103–M107 entries.
 - PR: [#708 — feat(mdi): add accessible tab reordering](https://github.com/vrassouli/Bluent/pull/708), targeting `bluent-v3`.
 - No changes to `Dev`, `main`, stable branches or released 2.x assets.
 - No issue closure or Done transition until the refreshed PR is accepted and merged into `bluent-v3`.

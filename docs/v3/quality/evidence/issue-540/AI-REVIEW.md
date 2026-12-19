@@ -6,7 +6,7 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 
 - Task branch: `v3/issue-540-mditablist-reorder`
 - Integration base / PR target: `bluent-v3`
-- Rebased onto current `bluent-v3` head: `6f82d1d5bc78e86e3654133cc60f66f220144673` (includes the intervening #532, #533, #539 and #542 merges); #540 migration entry is M107.
+- Rebased onto current `bluent-v3` head: `604d5b7fe5f3e617c40299442b95b121d338e274` (includes the intervening #532, #533, #539 and #542 merges); #540 migration entry is M108.
 - Task implementation commit used for the final production browser runs: `b83777df62aa8b123b5708aa72207a1d893b9d67`.
 - Production InteractiveServer / Chrome: 28/28 passed, captured 2026-12-19T06:49:45.476Z.
 - Production InteractiveWebAssembly / Chrome: 28/28 passed, captured 2026-12-19T06:50:44.032Z.
@@ -75,7 +75,7 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 2. **More-menu MDI context:** the original MDI cascade only surrounded the tab fragment, while More content renders in a Popover subtree. Moved the cascading `MdiTabList` value around the full TabList so More clones resolve the same parent and stable TabId.
 3. **Selected-document synchronization:** MdiTab reports selection by stable TabId; move controls resolve the currently selected document identity rather than persisting a positional index.
 4. **Controlled order in demo:** demo host stores the immutable `TabOrderChanged` snapshot and feeds it back through `TabOrder`.
-5. **Unreliable pointer drag:** native drag and subsequent pointer-event attempts did not establish a verifiable browser gesture. Removed the nonfunctional handle and handlers; updated component docs, migration M106, Skill and Penpot to mark drag as deferred. Accessible Move buttons are the complete shipped interaction.
+5. **Unreliable pointer drag:** native drag and subsequent pointer-event attempts did not establish a verifiable browser gesture. Removed the nonfunctional handle and handlers; updated component docs, migration M108, Skill and Penpot to mark drag as deferred. Accessible Move buttons are the complete shipped interaction.
 6. **WASM probe layout:** WebAssembly host has no server-shell sidebar element. The harness treats an absent sidebar as already isolated; the latest WASM run passed all 28 assertions.
 
 ## Remaining limitations
