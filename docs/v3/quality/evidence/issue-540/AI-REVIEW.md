@@ -6,9 +6,11 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 
 - Task branch: `v3/issue-540-mditablist-reorder`
 - Integration base / PR target: `bluent-v3`
-- Browser report base HEAD: `83b359784d7803d9b6f06d595b302c4dd3b51b52` (identifies the base checkout at capture time, not a committed task revision; task source was uncommitted during the captures).
-- Production InteractiveServer / Chrome: 28/28 passed, captured 2026-12-19T05:33:15.011Z.
-- Production InteractiveWebAssembly / Chrome: 28/28 passed, captured 2026-12-19T05:43:10.432Z.
+- Rebased onto current `bluent-v3` head: `70cb723b` (includes the intervening #532, #539 and #533 merges); #540 migration entry is M106.
+- Task implementation commit used for the final production browser runs: `19c26f25cdcbb44dc8c8eaf8b679478cdf76de0a`.
+- Production InteractiveServer / Chrome: 28/28 passed, captured 2026-12-19T06:49:45.476Z.
+- Production InteractiveWebAssembly / Chrome: 28/28 passed, captured 2026-12-19T06:50:44.032Z.
+- Both browser reports identify the task implementation commit above in their `sourceCommit` field.
 - Browser: Google Chrome 159.0.8154.112, headless via DevTools Protocol.
 - Viewports: 1440×1000 and 320×900.
 - Runtime/console/HTTP errors: none in either report.
@@ -46,7 +48,7 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 - Updated More/overflow and reduced-motion notes to match the shipped behavior.
 - Exported and visually inspected the updated anatomy/API board. The AI review found the revised layout and control placement consistent with the source markup. This remains an AI review, not independent designer sign-off.
 
-## Final automated verification — 2026-12-19
+## Final automated verification — 2026-12-19, after rebase
 
 | Check | Final result |
 |---|---|
@@ -58,10 +60,10 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 | Demo InteractiveWebAssembly client Release build, warnings as errors | PASS, 0 warnings / 0 errors |
 | Full solution Release build, warnings as errors | PASS, 0 warnings / 0 errors |
 | Focused MDI/TabList tests | 17/17 PASS |
-| Full solution tests | 944/944 PASS |
+| Full solution tests | 972/972 PASS |
 | v3 docs contract | PASS, 0 findings |
 | v3 Skills contract | PASS, 7 reviewed files, 0 errors |
-| Markdown links | PASS, 588 files |
+| Markdown links | PASS, 602 files |
 | Public API inventory | PASS, 66 API rows |
 | `git diff --check` | PASS |
 | Production InteractiveServer / Chrome | 28/28 PASS |
@@ -73,8 +75,8 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 2. **More-menu MDI context:** the original MDI cascade only surrounded the tab fragment, while More content renders in a Popover subtree. Moved the cascading `MdiTabList` value around the full TabList so More clones resolve the same parent and stable TabId.
 3. **Selected-document synchronization:** MdiTab reports selection by stable TabId; move controls resolve the currently selected document identity rather than persisting a positional index.
 4. **Controlled order in demo:** demo host stores the immutable `TabOrderChanged` snapshot and feeds it back through `TabOrder`.
-5. **Unreliable pointer drag:** native drag and subsequent pointer-event attempts did not establish a verifiable browser gesture. Removed the nonfunctional handle and handlers; updated component docs, migration, Skill and Penpot to mark drag as deferred. Accessible Move buttons are the complete shipped interaction.
-6. **WASM probe layout:** WebAssembly host has no server-shell sidebar element. The harness treats an absent sidebar as already isolated; its second WASM run passed all 28 assertions.
+5. **Unreliable pointer drag:** native drag and subsequent pointer-event attempts did not establish a verifiable browser gesture. Removed the nonfunctional handle and handlers; updated component docs, migration M106, Skill and Penpot to mark drag as deferred. Accessible Move buttons are the complete shipped interaction.
+6. **WASM probe layout:** WebAssembly host has no server-shell sidebar element. The harness treats an absent sidebar as already isolated; the latest WASM run passed all 28 assertions.
 
 ## Remaining limitations
 
@@ -84,12 +86,13 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 
 ## Source snapshot hashing
 
-The source snapshot SHA-256 below covers all modified and untracked task files, excluding `docs/v3/quality/evidence/issue-540/` to avoid self-reference. It uniquely identifies the reviewed pre-commit working-tree source and docs. Browser report `sourceCommit` fields refer only to the base HEAD shown above, not to the task source SHA.
+The source snapshot SHA-256 below covers the task branch diff against the rebased `bluent-v3` base plus the two final metadata cross-reference updates, excluding `docs/v3/quality/evidence/issue-540/` to avoid self-reference. It uniquely identifies the reviewed working-tree source/docs snapshot.
 
-- workingTreeSourceSha256: `e4d5e5472af949bae945aa3789345ac34e589d65b2d730f4ead691ed3fdef628`
+- workingTreeSourceSha256: `0163ee6a750d87c1ed78a9a9963241000ba73f7fd30bae691b9d69e22102862e`
 
 ## Delivery state
 
-- Source commit / push / PR: pending at time this review file was last updated.
-- Project #5 Status remains `In progress` until the PR is pushed and ready for review.
-- Do not mark Done or close #540 until the PR is accepted and merged into `bluent-v3`.
+- Task implementation commit is `19c26f25cdcbb44dc8c8eaf8b679478cdf76de0a`; final evidence and cross-reference metadata are being committed on the same PR branch.
+- PR #708 targets `bluent-v3`; its rebase has been resolved locally and will be force-pushed with lease.
+- Project #5 Status remains `In progress` until the refreshed PR is ready for review.
+- Do not mark Done or close #540 until PR acceptance and merge into `bluent-v3`.
