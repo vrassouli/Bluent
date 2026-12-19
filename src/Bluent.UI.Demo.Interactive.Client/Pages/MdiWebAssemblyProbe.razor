@@ -1,0 +1,25 @@
+@page "/compatibility/mdi-wasm"
+@rendermode InteractiveWebAssembly
+@layout Bluent.UI.Demo.Pages.Layout.MdiInteractiveLayout
+@using Bluent.UI.Demo.Pages.Pages.Mdi
+
+<PageTitle>MdiTabList WebAssembly probe</PageTitle>
+
+<div data-testid="mdi-wasm-interactive-ready" data-ready="@(_ready ? "true" : "false")">
+    <MdiWorkspace />
+</div>
+
+@code {
+    private bool _ready;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ready = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

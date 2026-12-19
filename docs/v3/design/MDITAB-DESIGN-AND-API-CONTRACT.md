@@ -65,6 +65,10 @@ The shared `Tab.Actions` slot previously rendered inside the native tab control.
 
 This scoped shared-primitive adjustment is required for correct MDI semantics and does not change the public `Tab`/`TabList` API. Existing tabs without `Actions` retain the original direct-child structure.
 
+## Issue #540 reorder extension
+
+The dedicated component extension is specified in [MDI reorder design/API contract](MDITAB-REORDER-DESIGN-AND-API-CONTRACT.md), Penpot page 101. It adds opt-in ordering by stable TabId, host-controlled TabOrder / TabOrderChanged and accessible Move earlier/later actions; pointer drag/drop is deferred from #540. Shared TabList registration order is synchronized internally through Tab.Data; its public API and keyboard/focus ownership remain unchanged.
+
 ## Review boundaries
 
 - HtmlRenderer and source tests verify rendered structure and public contract, not actual screen-reader speech.

@@ -1,9 +1,10 @@
-using Bluent.Core;
+﻿using Bluent.Core;
 using Bluent.UI.Components;
 using Bluent.UI.Utilities.Abstractions;
 using Bluent.UI.Components.OverflowComponent;
 using Bluent.UI.Utilities.Resources;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Localization;
 
 namespace Bluent.UI.Utilities;
@@ -48,6 +49,7 @@ public partial class MdiTab : IDisposable
 
     private string CloseTabAccessibleName => Localizer["CloseTab", Title].Value;
     private IconDefinition? Icon => Document?.Icon;
+    private Task OnTabClick() => Parent?.SelectTabAsync(TabId) ?? Task.CompletedTask;
 
     protected override void OnInitialized()
     {

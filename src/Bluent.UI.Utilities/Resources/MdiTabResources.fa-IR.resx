@@ -6,4 +6,10 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="OpeningDocument" xml:space="preserve"><value>در حال باز کردن سند…</value></data>
   <data name="CloseTab" xml:space="preserve"><value>بستن {0}</value></data>
+  <data name="ReorderDocumentTabs" xml:space="preserve"><value>مرتب‌سازی زبانه‌های سند</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>انتقال به قبل</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>انتقال به بعد</value></data>
+  <data name="MoveTabEarlier" xml:space="preserve"><value>انتقال {0} به قبل</value></data>
+  <data name="MoveTabLater" xml:space="preserve"><value>انتقال {0} به بعد</value></data>
+  <data name="DocumentTabMoved" xml:space="preserve"><value>{0} به جایگاه {1} از {2} منتقل شد.</value></data>
 </root>

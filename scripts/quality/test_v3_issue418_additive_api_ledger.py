@@ -33,6 +33,7 @@ HIERARCHY_ITEM_BROWSER = {
     "RenameItemNameLabel": "String | get=True set=True | ParameterAttribute",
     "UpButtonTitle": "String | get=True set=True | ParameterAttribute",
 }
+MDI_TAB_LIST_540_PROPERTY_COUNT = 3  # Reorderable, TabOrder, TabOrderChanged
 METHODS = {
     "DismissOnEscape():Void | generic=0",
     "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
@@ -115,9 +116,12 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         )
         # SplitPanel #480 adds eight nullable MinSize parameters; DockPanel #482 adds DockModeChanged; PropertyEditor #483 adds seven renderer helper properties. The #418-specific Dialog/Popover contracts above remain unchanged.
         # #507 adds AccordionPanel.Disabled; #539 adds ten localized public
-        # HierarchyItemBrowser parameters. Keep the prior additive baseline
-        # explicit and pin the child issue delta independently above.
-        self.assertEqual(property_count, 863 + len(HIERARCHY_ITEM_BROWSER))
+        # HierarchyItemBrowser parameters; #540 adds three opt-in MdiTabList
+        # reorder parameters. Keep each additive issue delta explicit above.
+        self.assertEqual(
+            property_count,
+            863 + len(HIERARCHY_ITEM_BROWSER) + MDI_TAB_LIST_540_PROPERTY_COUNT,
+        )
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
         self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 204)
         self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)

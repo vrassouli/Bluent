@@ -64,6 +64,7 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="RegexSampleGeneratorTest" />
+        <InternalsVisibleTo Include="Bluent.UI.Utilities" />
     </ItemGroup>
 
     <ItemGroup>

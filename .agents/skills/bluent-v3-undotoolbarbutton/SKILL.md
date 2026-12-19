@@ -8,7 +8,7 @@
 - Canonical reference: docs/v3/components/undo-toolbar-button.md
 - Design/API contract: docs/v3/design/UNDOTOOLBARBUTTON-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: docs/v3/design/UNDOTOOLBARBUTTON-API-ASSET-INVENTORY.md
-- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M106
+- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M107
 - Evidence: docs/v3/quality/evidence/issue-543/README.md
 - Review: docs/v3/quality/reviews/issue-543.md
 - Owned Penpot file: Bluent v3 Design System, Page 126; exact board IDs are recorded in the design/API contract.
