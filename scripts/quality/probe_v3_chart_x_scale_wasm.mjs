@@ -40,7 +40,7 @@ async function waitFor(fn,ms,label){
 }
 async function screenshot(label){
   const result=await send("Page.captureScreenshot",{format:"png",fromSurface:true});
-  const path=join(evidenceDir,"edge-xscale-wasm-"+label+".png");
+  const path=join(evidenceDir,"${browserName.toLowerCase()}-xscale-wasm-"+label+".png");
   await writeFile(path,Buffer.from(result.data,"base64"));
   return path;
 }
@@ -121,19 +121,19 @@ try{
   check("numeric Scatter points retain their original X order",JSON.stringify(initialRuntime.points.map(p=>p.x))===JSON.stringify([3,5,10,12,16]),initialRuntime.points);
 
   const toggleHidden=await click("#xscale-wasm-toggle");
-  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.visible==='false'"),20000,"server x-axis hidden");
+  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.visible==='false'"),20000,"WebAssembly x-axis hidden");
   const hiddenRuntime=await waitFor(async()=>{const x=await readScaleRuntime();return x?.actualDisplay===false&&x?.incomingDisplay===false?x:null;},15000,"live Chart.js axis hidden");
   check("Display=false reaches the live Chart.js x scale without replacing Chart",toggleHidden&&hiddenRuntime.sameAdapter&&hiddenRuntime.sameChart&&hiddenRuntime.actualDisplay===false,hiddenRuntime);
   report.screenshots.push(await screenshot("hidden"));
 
   const textSet=await evaluate("(()=>{const input=document.querySelector('#xscale-wasm-text');if(!input)return false;const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set;if(!setter)return false;setter.call(input,'اندازه‌گیری · عنوان زنده');input.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
-  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.text==='اندازه‌گیری · عنوان زنده'"),20000,"server XScale title update");
+  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.text==='اندازه‌گیری · عنوان زنده'"),20000,"WebAssembly XScale title update");
   const changedRuntime=await waitFor(async()=>{const x=await readScaleRuntime();return x?.actualTitle==="اندازه‌گیری · عنوان زنده"&&x?.incomingTitle==="اندازه‌گیری · عنوان زنده"?x:null;},15000,"live Chart.js axis title update");
   check("Text update reaches adapter and live Chart.js x-axis title in place",textSet&&changedRuntime.sameAdapter&&changedRuntime.sameChart&&changedRuntime.actualDisplay===false,changedRuntime);
   report.screenshots.push(await screenshot("updated-title"));
 
   const toggleShown=await click("#xscale-wasm-toggle");
-  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.visible==='true'"),20000,"server x-axis restored");
+  await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.visible==='true'"),20000,"WebAssembly x-axis restored");
   const restoredRuntime=await waitFor(async()=>{const x=await readScaleRuntime();return x?.actualDisplay===true&&x?.incomingDisplay===true?x:null;},15000,"live Chart.js axis restored");
   check("Display=true restores the axis on the original Chart.js instance",toggleShown&&restoredRuntime.sameAdapter&&restoredRuntime.sameChart&&restoredRuntime.actualTitle==="اندازه‌گیری · عنوان زنده",restoredRuntime);
   check("page is hydrated by the WebAssembly renderer",initial.renderer==="WebAssembly"&&initial.ready==="true",initial);
@@ -155,7 +155,7 @@ try{
   report.finishedAt=new Date().toISOString();
   report.passed=checks.filter(item=>item.passed).length;
   report.failed=checks.filter(item=>!item.passed).length;
-  const path=join(evidenceDir,"edge-xscale-wasm-runtime.json");
+  const path=join(evidenceDir,"${browserName.toLowerCase()}-xscale-wasm-runtime.json");
   await writeFile(path,JSON.stringify(report,null,2)+"\n","utf8");
   await rm(profile,{recursive:true,force:true}).catch(()=>{});
   console.log(JSON.stringify({report:path,passed:report.passed,failed:report.failed,errors:errors.length},null,2));
