@@ -120,3 +120,10 @@ The old 2.x reference and assets are not edited. See migration entry M78 in the 
 - Retained results and limitations: [Issue #493 evidence](../quality/evidence/issue-493/README.md)
 
 This component reference makes no blanket WCAG claim and does not imply native Windows Contrast Themes or spoken screen-reader output were tested unless those exact results are recorded in the evidence file.
+
+## Independent component references
+
+The family behavior is documented here; each member also has a focused API and acceptance reference:
+
+- [UndoToolbarButton](undo-toolbar-button.md) - Issue #543.
+- [RedoToolbarButton](redo-toolbar-button.md) - Issue #542.

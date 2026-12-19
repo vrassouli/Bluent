@@ -1,0 +1,268 @@
+{
+  "issue": 543,
+  "browser": "Chrome",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hosting": "Production-published Bluent.UI.Demo.SSR; InteractiveAuto page",
+  "url": "http://127.0.0.1:60870/components/undo-toolbar-buttons",
+  "desktopViewport": {
+    "width": 1024,
+    "height": 900,
+    "scrollWidth": 1009
+  },
+  "mobileViewport": {
+    "width": 320,
+    "height": 800,
+    "scrollWidth": 320
+  },
+  "checks": [
+    {
+      "name": "Initial empty history renders native disabled Undo",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "The document history is empty. Add an edit to enable Undo.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Icon-only Persian Undo has a localized accessible name",
+      "pass": true,
+      "detail": "واگرد آخرین تغییر"
+    },
+    {
+      "name": "LTR and RTL toolbars keep accessible names and RTL direction",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Document edit actions",
+          "direction": "ltr",
+          "buttons": [
+            {
+              "label": "Undo",
+              "name": null,
+              "disabled": true,
+              "tabIndex": -1
+            },
+            {
+              "label": "",
+              "name": "More commands",
+              "disabled": false,
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "name": "عملیات ویرایش سند",
+          "direction": "rtl",
+          "buttons": [
+            {
+              "label": "",
+              "name": "واگرد آخرین تغییر",
+              "disabled": true,
+              "tabIndex": -1
+            },
+            {
+              "label": "",
+              "name": "More commands",
+              "disabled": false,
+              "tabIndex": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Do(command) enables Undo",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "history": 1,
+        "undoDisabled": false,
+        "status": "Added an edit to Quarterly forecast. Undo is now available.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "SetSavePoint preserves undo availability",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "history": 1,
+        "undoDisabled": false,
+        "status": "Recorded a save point for Quarterly forecast. Undo remains available while history exists.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Undo restores previous value and disables the final history item",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Quarterly forecast: Undo unavailable.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Undo stays enabled while an older completed command remains",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "history": 1,
+        "undoDisabled": false,
+        "status": "Quarterly forecast: Undo available.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Reset clears history and refreshes native disabled state",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Cleared the history for Quarterly forecast.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Switch document changes active manager",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Switched to Budget proposal; its command history is independent.",
+        "title": "Budget proposal"
+      }
+    },
+    {
+      "name": "Second document has independent undo history",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Budget proposal: Undo unavailable.",
+        "title": "Budget proposal"
+      }
+    },
+    {
+      "name": "Switching back restores the first document's history",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Switched to Quarterly forecast; its command history is independent.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Toolbar owns a sequential Tab stop for Undo",
+      "pass": true,
+      "detail": {
+        "focused": true,
+        "disabled": false,
+        "tabIndex": 0
+      }
+    },
+    {
+      "name": "Native Space activation invokes Undo",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "history": 0,
+        "undoDisabled": true,
+        "status": "Quarterly forecast: Undo unavailable.",
+        "title": "Quarterly forecast"
+      }
+    },
+    {
+      "name": "Native Enter activation invokes Undo",
+      "pass": true,
+      "detail": {
+        "state": {
+          "value": 0,
+          "history": 0,
+          "undoDisabled": true,
+          "status": "Quarterly forecast: Undo unavailable.",
+          "title": "Quarterly forecast"
+        },
+        "events": [
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "code": "Enter",
+            "target": "BUTTON"
+          },
+          {
+            "type": "click",
+            "target": "Undo"
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "code": "Enter",
+            "target": "BUTTON"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Light and Dark themes resolve shared button focus tokens",
+      "pass": true,
+      "detail": {
+        "light": "rgb(18, 103, 180)",
+        "dark": "rgb(103, 144, 207)"
+      }
+    },
+    {
+      "name": "Browser forced-colors emulation is active",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(63, 242, 63)"
+      }
+    },
+    {
+      "name": "Browser reduced-motion emulation is active",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "320px viewport has no document horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "height": 800,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "No browser console exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No HTTP or network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "httpErrors": [],
+  "result": "PASS",
+  "limitations": [
+    "InteractiveAuto was exercised on the Production-published SSR host; separately forced WebAssembly-only and InteractiveServer-only runs are not claimed.",
+    "Forced-colors and reduced-motion were browser media emulations; native Windows Contrast Themes were not tested.",
+    "Keyboard events and DOM semantics were exercised in Chromium; spoken screen-reader output and physical touch-device behavior were not independently tested."
+  ]
+}
