@@ -85,8 +85,8 @@ Disposing Containers releases only its host lease. Its child components dispose 
 
 | Hosting mode | Status | Notes |
 | --- | --- | --- |
-| Interactive Server | Production-published runtime verified in Chrome and Edge for Issue #544 | The issue probe verified the real callback, Toast/live-region output, keyboard activation and 320px overflow behavior. |
-| Interactive WebAssembly | Production-published runtime verified in Chrome and Edge for Issue #544 | The issue probe verified the real callback, Toast/live-region output, keyboard activation and 320px overflow behavior. |
+| Interactive Server | Production-published runtime verified in Chrome and Edge for Issue #544 | The issue probe verified the real callback, Toast/live-region output, keyboard activation, LTR/RTL placement, reduced-motion and browser-emulated forced-colors behavior, and 320px overflow. |
+| Interactive WebAssembly | Production-published runtime verified in Chrome and Edge for Issue #544 | The issue probe verified the real callback, Toast/live-region output, keyboard activation, LTR/RTL placement, reduced-motion and browser-emulated forced-colors behavior, and 320px overflow. |
 | Interactive Auto | Not independently runtime-verified here | Validate the effective interactive renderer and its service scope in the consuming app. |
 | Static SSR only | Limited | Static markup does not provide an interactive renderer for service-driven overlays or their JS-dependent behavior. |
 | Prerender followed by interactivity | Verified by the production-published InteractiveServer/WASM probes | Treat prerender and the attached interactive renderer as distinct lifetimes/scopes; the host belongs in the active interactive scope. |
@@ -136,4 +136,4 @@ The interfaces are designed for consumers to request overlays. Current host subs
 - Demo: /components/containers, src/Bluent.UI.Demo.Pages/Pages/Components/ContainersShowcase.razor
 - Tests: tests/RegexSampleGeneratorTest/ContainersHostTests.cs
 - Verification date: 2026-12-19
-- Runtime/browser evidence: see docs/v3/quality/evidence/issue-544/README.md and its retained four-cell Chrome/Edge × Server/WASM evidence. The final exact-head hosted CI is tracked in PR #712.
+- Runtime/browser evidence: see docs/v3/quality/evidence/issue-544/README.md and its retained four-cell Chrome/Edge × Server/WASM evidence (17 assertions per cell, including RTL/reduced-motion/browser-emulated forced-colors). The final exact-head hosted CI is tracked in PR #712.

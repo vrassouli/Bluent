@@ -18,12 +18,13 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Full Release solution tests at implementation checkpoint: 984/984.
 - [x] Docs contract, Skill contract, 614 Markdown links and `git diff --check` pass.
 - [x] Dedicated InteractiveServer and WebAssembly probe sources compile in their real hosting projects.
-- [x] Production-published local Chrome/Edge × InteractiveServer/WebAssembly: 4/4 cells, 56/56 assertions, zero runtime exceptions.
-- [x] Actual pointer callback, visible Toast title/message, stable polite live-region content, native Button focusability, trusted Enter/Space activation and 320px no-overflow verified in each of the four local cells.
+- [x] Production-published local Chrome/Edge × InteractiveServer/WebAssembly: 4/4 cells, 68/68 assertions, zero runtime exceptions.
+- [x] Actual pointer callback, visible Toast title/message, stable polite live-region content, native Button focusability, trusted Enter/Space activation, RTL logical placement/animation, reduced-motion duration, browser-emulated forced-colors system surface, and 320px no-overflow verified in each of the four local cells.
 - [x] Test-owned Chrome/Edge process cleanup verified in all four cells (`terminated=3 remaining=0`); final process scan found zero remaining test-profile browser processes.
 - [x] Hosted Chrome/Edge × Server/WASM matrix passed on earlier code heads (runs 50489582047 and 50490703258); exact latest head remains a separate gate.
 - [ ] Exact-final-head hosted PR CI, including all four dedicated Containers browser cells.
-- [ ] RTL visual, Light/Dark visual parity, reduced-motion and forced-colors runtime/visual review.
+- [x] RTL logical placement/slide direction, reduced-motion animation duration and browser-emulated forced-colors system colors verified in all four browser/render-mode cells; corresponding PNG evidence retained.
+- [ ] Light/Dark pixel parity; native Windows Contrast Themes; spoken assistive-technology output; exhaustive Tab-order/focus-ring behavior; physical touch hardware.
 - [ ] Full Tab-order/focus-ring review, native OS contrast theme and spoken assistive-technology checks. Do not claim these without performing them.
 
 ## Findings and decisions
@@ -38,8 +39,8 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 
 ## Evidence provenance
 
-- Local runtime source commit: `2d57297d4842fd7899dab5d63f434e1432f58f3b`.
-- Local reports and screenshots: `docs/v3/quality/evidence/issue-544/runtime/local/` (four JSON, eight PNG; JSON contains SHA-256 hashes and cleanup result).
+- Local runtime source commit: `1a5a321ac7914f5569dcb1d85656c35616e6dcf7`.
+- Local reports and screenshots: `docs/v3/quality/evidence/issue-544/runtime/local/` (four JSON, twenty PNG; JSON contains SHA-256 hashes, 17 checks and cleanup result).
 - Hosted runs: [50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047) and [50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258), each completed 30/30 jobs successfully and included all four dedicated Containers cells.
 - Exact final-head run is dispatched after this evidence/review documentation commit; its result is recorded in PR #712 and the PR conversation update.
 - Design artifact: Penpot file **Bluent v3 Design System**, page 127 — Containers Host & DI Contract (three editable boards). This is AI-performed design/source review, not human designer sign-off or pixel-diff certification.

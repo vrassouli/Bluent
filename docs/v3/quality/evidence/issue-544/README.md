@@ -36,20 +36,20 @@ Both dedicated interactive probe projects (`Bluent.UI.Demo.Interactive.Client` a
 
 ## Local production-published runtime matrix
 
-Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, with real installed Chrome and Edge, at probe/source commit `2d57297d4842fd7899dab5d63f434e1432f58f3b` on `v3/issue-544-containers`.
+Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, with real installed Chrome and Edge, at probe/source commit `1a5a321ac7914f5569dcb1d85656c35616e6dcf7` on `v3/issue-544-containers`.
 
-**4/4 browser/render-mode cells passed; 56/56 assertions passed; zero runtime exceptions; zero failed checks.** Each cell passed 14/14 assertions.
+**4/4 browser/render-mode cells passed; 68/68 assertions passed; zero runtime exceptions; zero failed checks.** Each cell passed 17/17 assertions.
 
 | Browser | Render mode | Result | Retained evidence |
 | --- | --- | --- | --- |
-| Chrome | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-server.json) · [desktop PNG](runtime/local/containers-vhd-pc4-chrome-server-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-chrome-server-320px.png) |
-| Chrome | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-wasm.json) · [desktop PNG](runtime/local/containers-vhd-pc4-chrome-wasm-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-chrome-wasm-320px.png) |
-| Edge | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [desktop PNG](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
-| Edge | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [desktop PNG](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
+| Chrome | InteractiveServer | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-chrome-server.json) · [RTL](runtime/local/containers-vhd-pc4-chrome-server-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-chrome-server-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-chrome-server-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-chrome-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-server-320px.png) |
+| Chrome | InteractiveWebAssembly | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-chrome-wasm.json) · [RTL](runtime/local/containers-vhd-pc4-chrome-wasm-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-chrome-wasm-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-chrome-wasm-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-chrome-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-wasm-320px.png) |
+| Edge | InteractiveServer | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [RTL](runtime/local/containers-vhd-pc4-edge-server-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-edge-server-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-edge-server-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
+| Edge | InteractiveWebAssembly | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [RTL](runtime/local/containers-vhd-pc4-edge-wasm-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-edge-wasm-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-edge-wasm-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
 
 Every local JSON report records the exact source SHA/ref, every assertion, both screenshot dimensions/byte counts/SHA-256 hashes, and scoped process cleanup. Each cleanup reports `terminated=3 remaining=0`; a post-run process scan found **zero** remaining Chrome/Edge processes belonging to the unique `bluent-v3-containers-544-*` test profile. Cleanup is restricted to those owned test processes; the normal browser profile is never targeted.
 
-The 14 assertions per cell cover Production publish assets and HTTP 200, interactive renderer attachment, an actual pointer input invoking the Blazor callback exactly once, visible Toast title/message, polite live-region content, native Button focusability, trusted Enter activation, trusted Space activation, 320px no-horizontal-overflow, and no uncaught browser runtime exception.
+The 17 assertions per cell cover Production publish assets and HTTP 200, interactive renderer attachment, an actual pointer input invoking the Blazor callback exactly once, visible Toast title/message, polite live-region content, native Button focusability, trusted Enter activation, trusted Space activation, mirrored LTR/RTL Toast placement and direction-aware slide animation, reduced-motion animation duration of at most 1ms, forced-colors system foreground/background/border with no shadow, 320px no-horizontal-overflow, and no uncaught browser runtime exception.
 
 ## Hosted browser matrix
 
@@ -66,7 +66,7 @@ Run [50491923016](https://github.com/vrassouli/Bluent/actions/runs/50491923016) 
 
 Verified by the issue-specific probe: the service-created Toast is visible; its title/message are present in the stable polite live region; the trigger is a native focusable Button; trusted pointer, Enter and Space inputs activate the callback; and the tested surface has no horizontal overflow at 320px.
 
-Not claimed as verified: spoken screen-reader output (NVDA/Narrator/VoiceOver), native Windows Contrast Themes, exhaustive Tab-order/focus-ring behavior, RTL visual parity, Light/Dark pixel parity, reduced-motion visual behavior, forced-colors visual acceptance, or physical touch hardware. The Toast stylesheet contains logical start/end placement, RTL slide-direction rules, a reduced-motion rule and system-color forced-colors rules; source inspection is not a substitute for runtime/OS acceptance of those modes.
+Verified by browser-emulated runtime checks in Chrome and Edge across both render modes: RTL logical placement and direction-aware slide animation, reduced-motion duration, and forced-colors system surface/border/foreground behavior. The screenshots are browser-emulated evidence, not native OS contrast certification. Not claimed as verified: spoken screen-reader output (NVDA/Narrator/VoiceOver), native Windows Contrast Themes, exhaustive Tab-order/focus-ring behavior, Light/Dark pixel parity, or physical touch hardware.
 
 ## Review and release boundary
 
