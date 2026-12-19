@@ -26,7 +26,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [ ] Native OS contrast and spoken assistive-technology checks (not claimed unless actually run).
 - [ ] Exact-head hosted PR CI, including the dedicated Containers browser assertions.
 
-- [x] VHD-PC4 local Production-published Chrome/Edge Ã— InteractiveServer/WebAssembly matrix: 4/4 cells, 56/56 assertions, zero runtime exceptions; all four JSON reports and eight desktop/320px PNGs are retained in the issue Evidence directory at source commit `10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06`.
+- [x] VHD-PC4 local Production-published Chrome/Edge Ã— InteractiveServer/WebAssembly matrix: 4/4 cells, 56/56 assertions, zero runtime exceptions; scoped browser/host cleanup returned `remaining=0` in all four runs; all four JSON reports and eight desktop/320px PNGs are retained in the issue Evidence directory at source commit `2d57297d4842fd7899dab5d63f434e1432f58f3b`.
 
 ## Findings and decisions
 

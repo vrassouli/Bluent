@@ -46,7 +46,7 @@ Keep Issue #544 and Project #5 in **In progress** until the runtime evidence and
 
 ## Local production-published runtime matrix — 2026-12-19
 
-Executed on VHD-PC4 against the Production-published Demo.SSR host, at source commit `10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06` (task ref `v3/issue-544-containers`). Each cell passed **14/14 assertions**; total **4/4 browser/render-mode cells, 56/56 assertions, zero failed checks, zero uncaught runtime exceptions**.
+Executed on VHD-PC4 against the Production-published Demo.SSR host, at source commit `2d57297d4842fd7899dab5d63f434e1432f58f3b` (task ref `v3/issue-544-containers`). Each cell passed **14/14 assertions**; total **4/4 browser/render-mode cells, 56/56 assertions, zero failed checks, zero uncaught runtime exceptions, and verified process cleanup (`remaining=0` in each report)**.
 
 | Browser | Render mode | Result | Evidence |
 | --- | --- | --- | --- |

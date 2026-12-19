@@ -1,11 +1,11 @@
 {
   "issue": 544,
-  "commit": "10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06",
+  "commit": "2d57297d4842fd7899dab5d63f434e1432f58f3b",
   "headRef": "v3/issue-544-containers",
   "browser": "VHD-PC4-Chrome",
   "renderMode": "Server",
   "route": "/compatibility/containers-server",
-  "startedAt": "2026-12-19T13:01:55.467Z",
+  "startedAt": "2026-12-19T13:13:16.777Z",
   "checks": [
     {
       "name": "Production publish contains Blazor runtime",
@@ -15,7 +15,7 @@
     {
       "name": "Production route returns HTTP 200",
       "pass": true,
-      "details": "http://127.0.0.1:51891/compatibility/containers-server"
+      "details": "http://127.0.0.1:56352/compatibility/containers-server"
     },
     {
       "name": "Interactive renderer attached",
@@ -152,14 +152,18 @@
   "exceptions": [],
   "result": "pass",
   "screenshots": [
-    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-chrome-server-desktop.png",
-    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-chrome-server-320px.png"
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-cleanup-matrix\\containers-vhd-pc4-chrome-server-desktop.png",
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-cleanup-matrix\\containers-vhd-pc4-chrome-server-320px.png"
   ],
-  "completedAt": "2026-12-19T13:02:05.147Z",
+  "completedAt": "2026-12-19T13:13:35.761Z",
   "errors": [],
-  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:51891\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-ef8Ngz\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
+  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:56352\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-HqTsch\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
   "browserLog": "",
-  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; real installed browser",
+  "cleanup": {
+    "supported": true,
+    "output": "terminated=3 remaining=0"
+  },
+  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; real installed browser; owned process cleanup verified",
   "screenshotEvidence": [
     {
       "file": "containers-vhd-pc4-chrome-server-desktop.png",
