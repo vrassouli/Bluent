@@ -1,0 +1,82 @@
+@page "/compatibility/chart-x-scale-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+@using System.Globalization
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<section class="p-6">
+    <h1>XScale WebAssembly probe</h1>
+    <p>Live X-axis title and visibility updates on the same ChartScale and Chart.js instance.</p>
+
+    <Chart dir="rtl" role="img"
+           aria-label="InteractiveWebAssembly scatter plot of numeric measurement points."
+           aria-describedby="xscale-wasm-description">
+        <Title Text="Measurement scatter" />
+        <XScale Text="@_xScaleText" Display="@_xScaleVisible" />
+        <YScale Text="Observed value" />
+        <Dataset ChartType="ChartType.Scatter" Data="@_measurements" Label="Measurements" />
+    </Chart>
+
+    <p id="xscale-wasm-description">جدول زیر متن جایگزین معنایی نقاط عددی نمودار است.</p>
+    <table id="xscale-wasm-table" aria-describedby="xscale-wasm-description">
+        <caption>مقادیر عددی اندازه‌گیری و مشاهده</caption>
+        <thead>
+            <tr><th scope="col">اندازه‌گیری (X)</th><th scope="col">مقدار مشاهده‌شده (Y)</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var point in _measurements)
+            {
+                <tr>
+                    <th scope="row">@point.Value.X</th>
+                    <td>@point.Value.Y.ToString("N1", CultureInfo.InvariantCulture)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" id="xscale-wasm-toggle" @onclick="ToggleXAxis">
+            @(_xScaleVisible ? "Hide X axis" : "Show X axis")
+        </button>
+    </div>
+    <label for="xscale-wasm-text">عنوان محور X</label>
+    <input id="xscale-wasm-text" @bind="_xScaleText" @bind:event="oninput" />
+
+    <p id="xscale-wasm-state"
+       data-ready="@(_interactiveReady ? "true" : "false")"
+       data-renderer="@(OperatingSystem.IsBrowser() ? "WebAssembly" : "Server")"
+       data-visible="@(_xScaleVisible ? "true" : "false")"
+       data-text="@_xScaleText"
+       aria-live="polite">
+        X axis @(_xScaleVisible ? "visible" : "hidden") · @_xScaleText
+    </p>
+</section>
+
+@code {
+    private Dictionary<int, ScatterData<int, double>> _measurements = new()
+    {
+        [3] = new(3, 10.0),
+        [5] = new(5, 7.5),
+        [10] = new(10, 3.0),
+        [12] = new(12, 6.2),
+        [16] = new(16, 8.4)
+    };
+
+    private string _xScaleText = "اندازه‌گیری";
+    private bool _xScaleVisible = true;
+    private bool _interactiveReady;
+
+    private void ToggleXAxis() => _xScaleVisible = !_xScaleVisible;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

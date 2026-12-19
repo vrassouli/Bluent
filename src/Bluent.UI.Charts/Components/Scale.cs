@@ -17,29 +17,39 @@ public abstract class Scale : ComponentBase, IDisposable
         _key = key;
     }
 
+    protected override void OnInitialized()
+    {
+        EnsureChartParent();
+
+        var scale = new ChartScale(_key, Display, Text);
+        Chart.Add(scale);
+        _scale = scale;
+
+        base.OnInitialized();
+    }
+
     protected override void OnParametersSet()
     {
-        if (Chart is null)
-        {
-            throw new InvalidOperationException($"{GetType().Name} should be nested in a Chart component.");
-        }
-
-        if (_scale is not null)
-        {
-            Chart.Remove(_scale);
-        }
-
-        _scale = new ChartScale(_key, Display, Text);
-        Chart.Add(_scale);
+        EnsureChartParent();
+        _scale?.Update(Display, Text);
         base.OnParametersSet();
     }
 
     public void Dispose()
     {
-        if (_scale is not null)
+        if (_scale is null)
+            return;
+
+        Chart?.Remove(_scale);
+        _scale = null;
+    }
+
+    private void EnsureChartParent()
+    {
+        if (Chart is null)
         {
-            Chart.Remove(_scale);
-            _scale = null;
+            throw new InvalidOperationException(
+                $"{GetType().Name} should be nested in a Chart component.");
         }
     }
 }
