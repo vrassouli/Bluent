@@ -80,7 +80,7 @@ export class ChartJs {
         const help = document.getElementById(this._id + "-chart-keyboard-help");
         const status = document.getElementById(this._id + "-chart-keyboard-status");
 
-        if (this._keyboardCleanup && help?.parentElement === parent && status?.parentElement === parent) {
+        if (this._keyboardCleanup && parent && help && status && help.parentElement === parent && status.parentElement === parent) {
             if (!canvas.hasAttribute("tabindex")) canvas.tabIndex = 0;
             if (!canvas.hasAttribute("aria-keyshortcuts")) {
                 canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
