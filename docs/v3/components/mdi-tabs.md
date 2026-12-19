@@ -134,6 +134,10 @@ When TabOrder is null, MDI maintains the moved order for the current component s
 | `Document` | `IMdiDocument?` | Renders the active document's `DocumentToolbarDivider` and `DocumentToolbarCommand` items. |
 | `DisposeAsync()` | `ValueTask` | Detaches document command and MDI state notifications. |
 
+`MdiTabToolbarItem` preserves the order of `Document.Items`. A `DocumentToolbarDivider` is rendered through the shared `ToolbarDivider`; a `DocumentToolbarCommand` is rendered through the shared `ToolbarButton`, including its icon, optional text, tooltip, async callback and `CanExecute` disabled state. For an icon-only command, a non-whitespace `Text` is the preferred `MenuLabel`; otherwise `Tooltip` supplies the accessible name for the primary button and the title used by the More-menu item. `Tooltip` is still passed separately to the shared Tooltip behavior. When both `Text` and `Tooltip` are empty, the component cannot invent a meaningful label, so provide a localized Tooltip for icon-only commands. This is a private rendering refinement; it adds no public MDI parameter or command member.
+
+`Toolbar` remains the owner of toolbar semantics and keyboard/focus navigation. `ToolbarButton` owns the primary button and More-menu command semantics; `Overflow`, `Popover` and `MenuList` retain their existing measurement, popup and menu-navigation responsibilities. MDI does not add a parallel keyboard or overflow implementation.
+
 ### Document and service abstractions
 
 | Type | Member | Contract |
@@ -215,6 +219,9 @@ The additive reorder API, implementation ownership, state matrix and Penpot prov
 - Focused renderer tests: `tests/RegexSampleGeneratorTest/TabListRenderSemanticsTests.cs` and `MdiTabRenderSemanticsTests.cs`.
 - Design/API contract: [MdiTab design and API contract](../design/MDITAB-DESIGN-AND-API-CONTRACT.md).
 - API/asset inventory: [MdiTab public API and asset inventory](../design/MDITAB-API-ASSET-INVENTORY.md).
-- Retained test record: [Issue #492 evidence](../quality/evidence/issue-492/README.md).
+- #541 design/API contract: [MdiTabToolbarItem design and API contract](../design/MDITABTOOLBARITEM-DESIGN-AND-API-CONTRACT.md).
+- #541 API/asset inventory: [MdiTabToolbarItem API and asset inventory](../design/MDITABTOOLBARITEM-API-ASSET-INVENTORY.md).
+- #541 Penpot design: [MdiTabToolbarItem · Page 102](https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=e930738c-cbbf-8074-8009-1edf254ce230).
+- Retained test record: [Issue #492 evidence](../quality/evidence/issue-492/README.md) and [Issue #541 evidence](../quality/evidence/issue-541/README.md).
 
 This is unreleased v3 work. Existing 2.x documentation, source and packages remain unchanged.
