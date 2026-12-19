@@ -14,6 +14,9 @@ public partial class MdiTabToolbarItem : IAsyncDisposable
     [Parameter] public IMdiDocument? Document { get; set; }
     [Inject] private IMdiService MdiService { get; set; } = default!;
 
+    private static string? GetMenuLabel(DocumentToolbarCommand command) =>
+        !string.IsNullOrWhiteSpace(command.Text) ? command.Text : command.Tooltip;
+
     protected override void OnInitialized()
     {
         _serviceEvents = MdiService as IMdiServiceEvents;

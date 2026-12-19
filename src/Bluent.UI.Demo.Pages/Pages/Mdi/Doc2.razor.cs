@@ -26,7 +26,7 @@ public partial class Doc2 : IMdiDocument, IDisposable
         [
             new DocumentToolbarCommand(FluentIcons.AddCircle, OnIncreaseValue)
             {
-                Text = "Increase",
+                Text = null,
                 Tooltip = "Increase Value",
                 CanExecute = CanIncreaseValue
             },

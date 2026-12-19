@@ -14,6 +14,7 @@
         {
             <ToolbarButton Icon="@cmd.Icon"
                            Text="@cmd.Text"
+                           MenuLabel="@GetMenuLabel(cmd)"
                            Tooltip="@cmd.Tooltip"
                            OnClick="() => cmd.OnClick.Invoke()"
                            disabled="@(!cmd.CanExecute.Invoke())"/>
