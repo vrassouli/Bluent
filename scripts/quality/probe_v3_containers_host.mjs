@@ -21,7 +21,7 @@ const work = mkdtempSync(join(tmpdir(), "bluent-v3-containers-544-"));
 const evidenceDir = resolve(process.env.BLUENT_CONTAINERS_EVIDENCE_DIR || join(root, "artifacts/containers-host-evidence"));
 mkdirSync(evidenceDir, { recursive: true });
 
-const report = { issue:544, browser:browserName, renderMode:mode, route, startedAt:new Date().toISOString(), checks:[], exceptions:[], result:"running" };
+const report = { issue:544, commit:process.env.GITHUB_SHA||"local", headRef:process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||null, browser:browserName, renderMode:mode, route, startedAt:new Date().toISOString(), checks:[], exceptions:[], result:"running" };
 const errors = [];
 let host, browser, cdp;
 
