@@ -11,7 +11,7 @@
 - Family contract: `docs/v3/components/toolbar-buttons.md`
 - Parent ToolbarButton: `docs/v3/components/toolbar-button.md`
 - Parent Toolbar: `docs/v3/components/toolbar.md`
-- Migration: M105 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
+- Migration: M106 in `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`
 - Penpot: Bluent v3 Design System, page 124, ID `0d68bf3d-d0b1-80ec-8009-1e7abb47400c`; boards `0d68bf3d-d0b1-80ec-8009-1e7abb7aad63`, `0d68bf3d-d0b1-80ec-8009-1e7abd59dccb`, `0d68bf3d-d0b1-80ec-8009-1e7ac151091d`.
 - Source: `src/Bluent.UI.Utilities/ToolbarButtons/RedoToolbarButton.razor`
 - Demo: `/components/redo-toolbar-buttons`; source `src/Bluent.UI.Demo.Pages/Pages/Components/RedoToolbarButtons.razor`

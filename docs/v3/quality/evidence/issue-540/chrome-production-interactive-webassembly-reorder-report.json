@@ -1,6 +1,6 @@
 {
   "issue": 540,
-  "sourceCommit": "19c26f25cdcbb44dc8c8eaf8b679478cdf76de0a",
+  "sourceCommit": "b83777df62aa8b123b5708aa72207a1d893b9d67",
   "browser": "Chrome headless via DevTools Protocol",
   "mode": "Release-published InteractiveWebAssembly; ASPNETCORE_ENVIRONMENT=Production",
   "route": "/compatibility/mdi-wasm",
@@ -32,8 +32,8 @@
       "name": "Two same-type documents get distinct stable tab elements",
       "pass": true,
       "detail": [
-        "fd52326",
-        "f3c33b0e7"
+        "f42f97434",
+        "f261ecfab"
       ]
     },
     {
@@ -46,8 +46,8 @@
       "pass": true,
       "detail": [
         "doc1_id",
-        "f7d12efa7",
-        "f50f2d732",
+        "f62383a49",
+        "f6e50784d",
         "parameterized-doc"
       ]
     },
@@ -67,9 +67,9 @@
       "detail": {
         "expected": "doc1_id",
         "afterMove": [
-          "f7d12efa7",
+          "f62383a49",
           "doc1_id",
-          "f50f2d732",
+          "f6e50784d",
           "parameterized-doc"
         ],
         "moveLaterButtonState": {
@@ -85,18 +85,18 @@
       "detail": {
         "originalOrder": [
           "doc1_id",
-          "f7d12efa7",
-          "f50f2d732",
+          "f62383a49",
+          "f6e50784d",
           "parameterized-doc"
         ],
         "afterMove": [
-          "f7d12efa7",
+          "f62383a49",
           "doc1_id",
-          "f50f2d732",
+          "f6e50784d",
           "parameterized-doc"
         ],
-        "selectedBeforeMove": "fd52326",
-        "selectedAfterMove": "fd52326"
+        "selectedBeforeMove": "f42f97434",
+        "selectedAfterMove": "f42f97434"
       }
     },
     {
@@ -108,9 +108,9 @@
       "name": "Controlled TabOrder survives an unrelated parent rerender",
       "pass": true,
       "detail": [
-        "f7d12efa7",
+        "f62383a49",
         "doc1_id",
-        "f50f2d732",
+        "f6e50784d",
         "parameterized-doc"
       ]
     },
@@ -185,21 +185,21 @@
               "width": 152.8125,
               "display": "flex",
               "text": "Document 1",
-              "html": "<div class=\"tab-item-container\"><button type=\"button\" data-mdi-tab-id=\"doc1_id\" id=\"fd5232"
+              "html": "<div class=\"tab-item-container\"><button type=\"button\" data-mdi-tab-id=\"doc1_id\" id=\"f42f97"
             },
             {
               "class": "tab-item-container overflowing",
               "width": 0,
               "display": "none",
               "text": "Document 1",
-              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f7d12ef"
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f62383a"
             },
             {
               "class": "tab-item-container overflowing",
               "width": 0,
               "display": "none",
               "text": "Document 2",
-              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f50f2d7"
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f6e5078"
             },
             {
               "class": "tab-item-container overflowing",
@@ -234,25 +234,25 @@
         ],
         "tabs": [
           {
-            "id": "fd52326",
+            "id": "f42f97434",
             "text": "Document 1",
             "rect": 126.8125,
             "display": "flex"
           },
           {
-            "id": "f3c33b0e7",
+            "id": "f261ecfab",
             "text": "Document 1",
             "rect": 0,
             "display": "flex"
           },
           {
-            "id": "f6c258668",
+            "id": "f3fbd3357",
             "text": "Document 2",
             "rect": 0,
             "display": "flex"
           },
           {
-            "id": "f665fb7d1",
+            "id": "f1e765bb0",
             "text": "Parameterized document · revision 1*",
             "rect": 0,
             "display": "flex"
@@ -278,20 +278,20 @@
         "expanded": "true",
         "menuText": "Opening document…\nOpening document…\nOpening document…*",
         "triggerDiagnostic": {
-          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f645b9f03\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f645b9f03_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f993b7e5\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3754fe33\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f74bfa452\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f74bfa452_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f6b8279a2\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f7c2b6af\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
           "rect": {
             "x": 268,
             "y": 628.75,
             "width": 32,
             "height": 32
           },
-          "centerHit": "<i aria-hidden=\"true\" id=\"f3754fe33\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i>",
+          "centerHit": "<i aria-hidden=\"true\" id=\"f7c2b6af\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i>",
           "centerHitIsTrigger": true,
           "disabled": false,
           "expanded": "false",
           "haspopup": "menu",
-          "controls": "f645b9f03_surface",
-          "surface": "<div id=\"f645b9f03_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f645b9f03\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f3af3b204\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"doc1_id\" id=\"f1d5cf92\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f7d12efa7\" id=\"f5d181051\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f50f2d732\" id=\"f27a58631\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"parameterized-doc\" id=\"f2913ab6d\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…*</div></div></div><!--!--><div class=\"arrow\"></div></div>",
+          "controls": "f74bfa452_surface",
+          "surface": "<div id=\"f74bfa452_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f74bfa452\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f6d0e5ce5\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"doc1_id\" id=\"f6c065ebc\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f62383a49\" id=\"f3bed2185\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f6e50784d\" id=\"f139ed05c\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"parameterized-doc\" id=\"fb1a2f04\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…*</div></div></div><!--!--><div class=\"arrow\"></div></div>",
           "pointerEvents": "auto",
           "zIndex": "auto"
         }
@@ -321,7 +321,7 @@
       "name": "More menu selection resolves the stable source tab",
       "pass": true,
       "detail": {
-        "selectedFromMore": "f7d12efa7",
+        "selectedFromMore": "f62383a49",
         "selectedIndexFromMore": 1,
         "firstMoreItemPoint": {
           "x": 213.3984375,
@@ -348,18 +348,18 @@
       "detail": {
         "orderBeforeMoreSelection": [
           "doc1_id",
-          "f7d12efa7",
-          "f50f2d732",
+          "f62383a49",
+          "f6e50784d",
           "parameterized-doc"
         ],
         "orderAfterMoreMove": [
-          "f7d12efa7",
+          "f62383a49",
           "doc1_id",
-          "f50f2d732",
+          "f6e50784d",
           "parameterized-doc"
         ],
-        "selectedFromMore": "f7d12efa7",
-        "selectedAfterMoreMove": "f7d12efa7",
+        "selectedFromMore": "f62383a49",
+        "selectedAfterMoreMove": "f62383a49",
         "selectedIndexFromMore": 1,
         "moreMoveActions": [
           {
@@ -396,7 +396,7 @@
         "moreMoveClickPoint": {
           "x": 68,
           "y": 566.75,
-          "html": "<button type=\"button\" aria-label=\"Move Document 1 earlier\" id=\"f314a366b\" class=\"bui-button subtle small \"><div class=\"text \" dir=\"auto\"><div>Move earlier</div></div></button>",
+          "html": "<button type=\"button\" aria-label=\"Move Document 1 earlier\" id=\"f53dc0a8e\" class=\"bui-button subtle small \"><div class=\"text \" dir=\"auto\"><div>Move earlier</div></div></button>",
           "hitTag": "DIV",
           "hitText": "Move earlier",
           "hitHtml": "<div>Move earlier</div>",
@@ -413,8 +413,8 @@
           "focusedBefore": true
         },
         "focusState": {
-          "selectedId": "f3c33b0e7",
-          "focusedId": "f3c33b0e7",
+          "selectedId": "f261ecfab",
+          "focusedId": "f261ecfab",
           "selectedText": "Document 1",
           "activeRole": "tab",
           "restored": true
@@ -431,18 +431,18 @@
         "baseline": {
           "tabs": 3,
           "nodes": 270,
-          "heap": 5597070
+          "heap": 5598933
         },
         "after": {
           "tabs": 3,
           "nodes": 271,
-          "heap": 5831160
+          "heap": 5840200
         },
         "durationMs": {
-          "min": 549,
-          "median": 580,
-          "p95": 633,
-          "max": 633
+          "min": 557,
+          "median": 562,
+          "p95": 625,
+          "max": 625
         }
       }
     },
@@ -455,5 +455,5 @@
   "runtimeErrors": [],
   "passed": 28,
   "failed": 0,
-  "capturedAt": "2026-12-19T06:50:44.032Z"
+  "capturedAt": "2026-12-19T06:58:20.411Z"
 }

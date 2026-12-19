@@ -6,8 +6,8 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 
 - Task branch: `v3/issue-540-mditablist-reorder`
 - Integration base / PR target: `bluent-v3`
-- Rebased onto current `bluent-v3` head: `70cb723b` (includes the intervening #532, #539 and #533 merges); #540 migration entry is M106.
-- Task implementation commit used for the final production browser runs: `19c26f25cdcbb44dc8c8eaf8b679478cdf76de0a`.
+- Rebased onto current `bluent-v3` head: `6f82d1d5bc78e86e3654133cc60f66f220144673` (includes the intervening #532, #533, #539 and #542 merges); #540 migration entry is M107.
+- Task implementation commit used for the final production browser runs: `b83777df62aa8b123b5708aa72207a1d893b9d67`.
 - Production InteractiveServer / Chrome: 28/28 passed, captured 2026-12-19T06:49:45.476Z.
 - Production InteractiveWebAssembly / Chrome: 28/28 passed, captured 2026-12-19T06:50:44.032Z.
 - Both browser reports identify the task implementation commit above in their `sourceCommit` field.
@@ -60,10 +60,10 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 | Demo InteractiveWebAssembly client Release build, warnings as errors | PASS, 0 warnings / 0 errors |
 | Full solution Release build, warnings as errors | PASS, 0 warnings / 0 errors |
 | Focused MDI/TabList tests | 17/17 PASS |
-| Full solution tests | 972/972 PASS |
+| Full solution tests | 977/977 PASS |
 | v3 docs contract | PASS, 0 findings |
 | v3 Skills contract | PASS, 7 reviewed files, 0 errors |
-| Markdown links | PASS, 602 files |
+| Markdown links | PASS, 607 files |
 | Public API inventory | PASS, 66 API rows |
 | `git diff --check` | PASS |
 | Production InteractiveServer / Chrome | 28/28 PASS |
@@ -86,13 +86,13 @@ Review type: AI-performed source, API, accessibility, design and runtime review.
 
 ## Source snapshot hashing
 
-The source snapshot SHA-256 below covers the task branch diff against the rebased `bluent-v3` base plus the two final metadata cross-reference updates, excluding `docs/v3/quality/evidence/issue-540/` to avoid self-reference. It uniquely identifies the reviewed working-tree source/docs snapshot.
+The source snapshot SHA-256 below covers the task branch diff against the rebased `bluent-v3` base plus current metadata cross-reference updates, excluding `docs/v3/quality/evidence/issue-540/` to avoid self-reference. It uniquely identifies the reviewed working-tree source/docs snapshot.
 
-- workingTreeSourceSha256: `0163ee6a750d87c1ed78a9a9963241000ba73f7fd30bae691b9d69e22102862e`
+- workingTreeSourceSha256: `a78ba233221c24a446aefaabe488addf10984db28c14e55e14d05e6f270f7256`
 
 ## Delivery state
 
-- Task implementation commit is `19c26f25cdcbb44dc8c8eaf8b679478cdf76de0a`; final evidence and cross-reference metadata are being committed on the same PR branch.
+- Task implementation commit is `b83777df62aa8b123b5708aa72207a1d893b9d67`; the final evidence snapshot records the exact implementation source commit; subsequent evidence-only commits do not change product source.
 - PR #708 targets `bluent-v3`; its rebase has been resolved locally and will be force-pushed with lease.
 - Project #5 Status remains `In progress` until the refreshed PR is ready for review.
 - Do not mark Done or close #540 until PR acceptance and merge into `bluent-v3`.
