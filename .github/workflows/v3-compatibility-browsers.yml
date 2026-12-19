@@ -1002,7 +1002,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-xscale-webassembly-535:
+  xscale-webassembly-535:
     name: "XScale #535 / ${{ matrix.browser }} / WebAssembly"
     if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-535-xscale'
     runs-on: windows-latest
