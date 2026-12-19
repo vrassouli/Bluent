@@ -17,6 +17,7 @@ XScale is a configuration-only child of Chart. It configures the existing Chart.
 - Demo: /components/charts, Charts.razor; live axis editor in DynamicChartBuilder.razor
 - Tests: tests/RegexSampleGeneratorTest/XScaleRenderSemanticsTests.cs
 - InteractiveServer probe: /compatibility/chart-x-scale-server
+- InteractiveWebAssembly probe: /compatibility/chart-x-scale-wasm
 - Evidence/review: ../quality/evidence/issue-535/README.md and ../quality/reviews/issue-535.md
 - Task Skill: .agents/skills/bluent-v3-chart-x-scale/SKILL.md
 
@@ -75,4 +76,4 @@ XScale adds no DOM, CSS/Sass, JS export/module, token, localization resource, fo
 
 ## Verification boundary
 
-XScaleRenderSemanticsTests covers unchanged API/defaults, X key/JSON shape, in-place Display/Text updates, title omission/restoration, duplicate axis, missing parent, disposal, no independent DOM/focus and sibling YScale. The production InteractiveServer probe checks the actual adapter input and Chart.js options.scales.x through live title/visibility changes while retaining adapter/chart identity. Browser-emulated preferences are not native OS validation; Chromium accessibility inspection is not spoken assistive-technology acceptance.
+XScaleRenderSemanticsTests covers unchanged API/defaults, X key/JSON shape, in-place Display/Text updates, title omission/restoration, duplicate axis, missing parent, disposal, no independent DOM/focus and sibling YScale. The production InteractiveServer and WebAssembly probes each check the actual adapter input and Chart.js options.scales.x through live title/visibility changes while retaining adapter/chart identity. The WebAssembly route asserts that it is hydrated by the browser renderer, not merely server-prerendered. Browser-emulated preferences are not native OS validation; Chromium accessibility inspection is not spoken assistive-technology acceptance.
