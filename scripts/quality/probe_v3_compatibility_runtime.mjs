@@ -523,4 +523,21 @@ finally{
  console.log("Blazor "+mode+" "+browserName+": "+checks.filter(x=>x.pass).length+"/"+checks.length+" checks, "+errors.length+" errors");
  for(const error of errors)console.error("FAIL",error);
 }
+// Issue #544: reuse this existing, base-branch PR-triggered Chrome/Edge x Server/WASM matrix.
+// GITHUB_HEAD_REF is populated only for pull_request runs; keep every other PR unchanged.
+const issue544Run = process.env.GITHUB_HEAD_REF === "v3/issue-544-containers" || process.env.GITHUB_REF_NAME === "v3/issue-544-containers";
+if(issue544Run) {
+ try {
+  const containersOutput=execFileSync(process.execPath,
+   ["scripts/quality/probe_v3_containers_host.mjs"],
+   {cwd:root,env:{...process.env,
+     BLUENT_CONTAINERS_EVIDENCE_DIR:join(dest,"containers-host")},
+    windowsHide:true,encoding:"utf8",timeout:420000,maxBuffer:4*1024*1024});
+  console.log(containersOutput.trim());
+ }catch(e){
+  const detail=(String(e.stdout||"")+"\\n"+String(e.stderr||e.message)).slice(-8000);
+  errors.push("Containers host dedicated browser acceptance failed: "+detail);
+  console.error("FAIL Containers host dedicated browser acceptance:",detail);
+ }
+}
 if(errors.length)process.exitCode=1;
