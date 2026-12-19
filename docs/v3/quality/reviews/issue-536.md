@@ -16,7 +16,7 @@ Implementation, local validation and delegated technical/design review complete.
 
 - No public API defect found in the existing YScale source. The task is to document and independently verify its contract, not to add unnecessary axis properties.
 - Existing XScale #535 tests provide shared lifecycle coverage and one YScale smoke case; they did not independently cover duplicate-y, optional-title restoration, x/y sibling coexistence, or YScale's no-standalone-DOM contract. The new 12-test YScale suite closes those gaps.
-- No blocking API, runtime, RTL, serialization, responsive, or keyboard/ARIA ownership finding remains in the tests run for this issue.
+- No blocking API, runtime, RTL, serialization, responsive, or keyboard/ARIA ownership finding remains in the tests run for this issue. The new YScale canonical reference was added to the Chart consumer-example census; regenerated `COMPONENT-LAB-FAMILY-QUEUE.json` with the official generator, preserving 66/66 issue mappings and zero component-completion claims; `check_v3_component_lab.py` now passes locally.
 
 ## Validation log
 
@@ -26,7 +26,7 @@ Implementation, local validation and delegated technical/design review complete.
 - Production InteractiveWebAssembly Edge: **13/13 passed**, zero assertion/browser errors.
 - Full Release solution build: **0 warnings / 0 errors** (includes Charts, Demo.Pages and Demo.SSR).
 - Full Release solution tests: **1,019/1,019 passed**.
-- v3 docs contract: **0 findings**; Skill contract: **7 reviewed / 0 errors**; Markdown links: **627 files**; public inventory: **140 candidates / 66 retrieval families**; `git diff --check`: passed.
+- v3 docs contract: **0 findings**; Skill contract: **7 reviewed / 0 errors**; Markdown links: **631 files**; public inventory: **140 candidates / 66 retrieval families**; `git diff --check`: passed.
 - Exact-head hosted CI: pending PR.
 
 ## Residual limitations

@@ -34,8 +34,8 @@ The probes verify initial and updated `Chart.js options.scales.y`, stable adapte
 - Focused YScale tests: **12/12 passed**.
 - v3 docs contract: **0 findings**.
 - Skills contract: **7 reviewed / 0 errors**.
-- Markdown link check: **627 files**.
-- Public inventory check: **140 candidates / 66 retrieval families**.
+- Markdown link check: **631 files**.
+- Public inventory check: **140 candidates / 66 retrieval families**; regenerated the canonical Component Lab family queue so Chart #486 references the new YScale consumer document without changing the 66-family count or acceptance state.
 - `git diff --check`: passed.
 
 ## Release / accessibility limits
