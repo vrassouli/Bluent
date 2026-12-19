@@ -107,7 +107,7 @@ try{
   await send("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false});
   await send("Page.navigate",{url:base+route});
   await waitFor(()=>evaluate("document.readyState==='complete'"),20000,"document ready");
-  await waitFor(()=>evaluate("document.querySelector('h1')?.textContent?.includes('XScale InteractiveWebAssembly')===true"),60000,"probe page rendered");
+  await waitFor(()=>evaluate("document.querySelector('h1')?.textContent?.includes('XScale WebAssembly')===true"),60000,"probe page rendered");
   await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.ready==='true'&&document.querySelector('#xscale-wasm-state')?.dataset.renderer==='WebAssembly'&&document.querySelector('canvas')?.width>0&&document.querySelector('canvas')?.height>0"),90000,"interactive chart ready");
 
   const initial=await evaluate("(()=>{const c=document.querySelector('canvas'),s=document.querySelector('#xscale-wasm-state');return{canvasCount:document.querySelectorAll('canvas').length,role:c?.getAttribute('role'),label:c?.getAttribute('aria-label'),tabIndex:c?.tabIndex,shortcuts:c?.getAttribute('aria-keyshortcuts'),describedBy:c?.getAttribute('aria-describedby'),direction:getComputedStyle(c).direction,ready:s?.dataset.ready,renderer:s?.dataset.renderer,visible:s?.dataset.visible,text:s?.dataset.text,tableRows:document.querySelectorAll('#xscale-wasm-table tbody tr').length,tableHeaders:[...document.querySelectorAll('#xscale-wasm-table thead th')].map(x=>x.textContent.trim())};})()");
