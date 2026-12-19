@@ -1,0 +1,147 @@
+{
+  "issue": 542,
+  "browser": "Microsoft Edge",
+  "hosting": "Release-published Bluent.UI.Demo.SSR; Production; InteractiveAuto route",
+  "url": "https://localhost:7181/components/redo-toolbar-buttons",
+  "desktopViewport": {
+    "width": 1024,
+    "height": 900,
+    "scrollWidth": 1009
+  },
+  "mobileViewport": {
+    "width": 320,
+    "scrollWidth": 320
+  },
+  "checks": [
+    {
+      "name": "Initial native disabled state",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": true,
+        "status": "The document history is empty. Add an edit, then Undo to enable Redo.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Persian icon-only accessible name",
+      "pass": true,
+      "detail": "انجام دوباره آخرین تغییر"
+    },
+    {
+      "name": "Do enables Undo only",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": true,
+        "status": "Added an edit to Quarterly forecast. Undo it to enable Redo.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Undo enables Redo",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": false,
+        "status": "Quarterly forecast: Undo unavailable · Redo available.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Redo replays and consumes stack",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": true,
+        "status": "Quarterly forecast: Undo available · Redo unavailable.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "New Do clears the redo stack",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": true,
+        "status": "Added an edit to Quarterly forecast. Undo it to enable Redo.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Reset clears both stacks and refreshes the parent",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": true,
+        "status": "Cleared the history for Quarterly forecast.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Switches to separate CommandManager",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": true,
+        "status": "Switched to Budget proposal; its command history is independent.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Replacement manager independently supports Redo",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": false,
+        "status": "Budget proposal: Undo unavailable · Redo available.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "Switch back restores first manager state",
+      "pass": true,
+      "detail": {
+        "value": 0,
+        "undoDisabled": true,
+        "redoDisabled": true,
+        "status": "Switched to Quarterly forecast; its command history is independent.",
+        "rtlName": "انجام دوباره آخرین تغییر"
+      }
+    },
+    {
+      "name": "320px mobile width has no document horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "No console exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No HTTP or network failures",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "httpErrors": [],
+  "result": "PASS",
+  "limitations": [
+    "No separately forced WebAssembly-only and InteractiveServer-only run is claimed.",
+    "Native Windows contrast themes and spoken screen-reader output were not exercised.",
+    "A separate interactive keyboard traversal matrix was not run."
+  ]
+}

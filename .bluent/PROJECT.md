@@ -1,3 +1,9 @@
+## 2026-12-19 RedoToolbarButton #542 — implementation in progress
+
+- GitHub Project #5 Status: **In progress**; isolated task worktree/branch v3/issue-542-redotoolbarbutton is based on bluent-v3 and targets that branch only. The original VHD-PC4 checkout's unrelated #531 local changes remain untouched.
+- Owned Penpot Page 124 contains three editable #542 engineering boards covering API/anatomy, CommandManager redo availability and lifecycle, and accessibility/RTL/inherited themes.
+- The existing three-parameter RedoToolbarButton API and CommandManager event/activation contract are preserved. Added a standalone v3 reference, design/API contract, API inventory, M105, task Skill, focused renderer regressions, and a dedicated editor-history demo with document-manager switching and Persian RTL icon-only action.
+- Focused renderer tests passed 5/5; Release solution build passed with 0 warnings/errors and 963/963 tests. Documentation/Skill contracts, 599 Markdown links, inventory check and diff check passed. Production-published SSR InteractiveAuto browser verification passed in Chrome and Edge; Edge CDP report (13/13), desktop/mobile screenshots, and runtime limitations are retained under docs/v3/quality/evidence/issue-542/runtime/. Exact-head hosted CI remains pending after PR publication; keep Project #5 In Progress until that gate passes. No stable Dev/main/2.x, NuGet, release or deployment changes.
 ## 2026-12-14 Bluent v3 HierarchyTreeBrowser #491 — implementation in progress
 
 - GitHub Project #5 Status is **In progress**. Task branch `v3/issue-491-hierarchy` is based on `bluent-v3`; all PR work targets `bluent-v3` only. Stable `Dev`/`main` and v2.x source/packages/releases/deployments remain unchanged.
