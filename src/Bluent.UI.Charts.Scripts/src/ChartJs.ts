@@ -72,6 +72,30 @@ export class ChartJs {
 
         chart.update();
         this.keepKeyboardSelectionInRange();
+        if (this._canvas) this.ensureKeyboardAccessibility(this._canvas);
+    }
+
+    private ensureKeyboardAccessibility(canvas: HTMLCanvasElement): void {
+        const parent = canvas.parentElement;
+        const help = document.getElementById(this._id + "-chart-keyboard-help");
+        const status = document.getElementById(this._id + "-chart-keyboard-status");
+
+        if (this._keyboardCleanup && help?.parentElement === parent && status?.parentElement === parent) {
+            if (!canvas.hasAttribute("tabindex")) canvas.tabIndex = 0;
+            if (!canvas.hasAttribute("aria-keyshortcuts")) {
+                canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
+            }
+
+            const descriptionIds = (canvas.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+            if (!descriptionIds.includes(help.id)) descriptionIds.push(help.id);
+            if (!descriptionIds.includes(status.id)) descriptionIds.push(status.id);
+            canvas.setAttribute("aria-describedby", descriptionIds.join(" "));
+            return;
+        }
+
+        this._keyboardCleanup?.();
+        this._keyboardCleanup = undefined;
+        this.bindKeyboardAccessibility(canvas);
     }
 
     /**
@@ -506,7 +530,11 @@ export class ChartJs {
         // A canvas can receive focus before the Blazor interop module finishes
         // initializing. In that case the focus event has already passed.
         if (document.activeElement === canvas) {
-            onFocus();
+            if (this._selectedDatasetIndex >= 0 && this._selectedDataIndex >= 0) {
+                announce(this._selectedDatasetIndex, this._selectedDataIndex);
+            } else {
+                onFocus();
+            }
         }
 
         this._keyboardCleanup = () => {
