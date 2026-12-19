@@ -30,3 +30,7 @@ Only after the component's API and design have been independently verified, copy
 ## Finish rule
 
 For each v3 contribution: identify the correct issue/branch, record design IDs, build/runtime outcomes and unknowns, route the component to its actual canonical docs, preserve compatibility unless an API break is explicitly approved, and never mark a task Done until its accepted PR merges into `bluent-v3` under [workflow](../../../docs/v3/ISSUE-WORKFLOW.md).
+
+## Containers issue #544 routing
+
+For the shared consumer-facing overlay host, read the [Containers task Skill](../bluent-v3-containers/SKILL.md) and [canonical v3 reference](../../../docs/v3/components/containers.md). Keep a single host per active interactive DI scope; this experimental work is unreleased and must not replace 2.x consumer guidance.

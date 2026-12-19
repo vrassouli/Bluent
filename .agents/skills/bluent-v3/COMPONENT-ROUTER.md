@@ -106,3 +106,7 @@ For the isolated Overflow composition task, read [the task Skill](../bluent-v3-o
 
 
 **ToolbarDivider example: #529** is In progress on `v3/issue-529-toolbar-divider`, targeting `bluent-v3`. Use the [ToolbarDivider task Skill](../bluent-v3-toolbar-divider/SKILL.md), [canonical v3 reference](../../../docs/v3/components/toolbar-divider.md), [design/API contract](../../../docs/v3/design/TOOLBARDIVIDER-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/TOOLBARDIVIDER-API-ASSET-INVENTORY.md). The component has no direct parameters; primary Toolbar semantics and decorative MenuDivider overflow semantics remain distinct. The existing 2.x reference remains authoritative for released consumers.
+
+## Containers host example: #544
+
+For the shared overlay host, use the [Containers task Skill](../bluent-v3-containers/SKILL.md), [canonical component reference](../../../docs/v3/components/containers.md), [design/API contract](../../../docs/v3/design/CONTAINERS-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/CONTAINERS-API-ASSET-INVENTORY.md). Containers is a parameterless composition root for five internal hosts; place one in the active interactive layout per DI scope. The scoped internal lease rejects duplicates and is released on disposal. Service interfaces are consumer request APIs, not verified custom host plug-in contracts. Static SSR alone does not provide an interactive overlay host. This work is isolated to v3/issue-544-containers, remains unreleased, and does not change the 2.x consumer contract.

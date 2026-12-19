@@ -1,0 +1,43 @@
+# Issue #544 — evidence
+
+## Branch and design artifact
+
+- Task branch: v3/issue-544-containers, based on origin/bluent-v3.
+- Penpot file: **Bluent v3 Design System**, page 127 — Containers Host & DI Contract.
+- Three native editable boards cover host composition, DI/render mode, and lifecycle/accessibility. These are AI-authored engineering/design proposals, not independent human designer sign-off or pixel-diff certification.
+- The current implementation preserves the parameterless public component and adds an internal per-scope host lease.
+
+## Code and test evidence — 2026-12-19
+
+- Focused command: dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ContainersHostTests
+- Focused result: **5 passed, 0 failed**.
+- Full Release build: dotnet build Bluent.sln --configuration Release --no-restore -warnaserror — **0 warnings, 0 errors**.
+- Full tests: dotnet test Bluent.sln --configuration Release --no-build --no-restore — **984 passed, 0 failed, 0 skipped**.
+- Docs contract: PASS, 0 findings.
+- Skill contract: PASS, 7 reviewed files, 0 errors.
+- Markdown links: 614 Markdown files checked, PASS.
+- git diff --check: PASS.
+- Both dedicated interactive probe projects (Demo.Interactive.Client and Demo.SSR) built in Release with 0 warnings/errors. The probes are in the Client additional assembly, use CompatibilityLayout (which has no global Containers host), and each mount one host in the page's interactive render boundary.
+- Production publish of Demo.SSR completed and includes the _framework/blazor.web.js runtime asset.
+
+## Browser/runtime evidence and limitation
+
+- Production-published SSR requests for /compatibility/containers-server, /compatibility/server (the pre-existing official fixture), and /compatibility/popover-server returned HTTP 200. Their HTML contains standard Blazor Server component boundary markers; the runtime JS and linked CSS assets returned HTTP 200.
+- The browser automation session displayed both the #544 probe and the existing official InteractiveServer compatibility probe. However, clicks issued through the connected browser driver did not update the official probe's existing event counter either; the new #544 counter likewise remained unchanged.
+- The production server logs showed no /_blazor negotiate/WebSocket request from that browser session. Browser diagnostics returned no console errors, so there is no evidence of a client exception; the interactive circuit handshake itself was not observed.
+- Therefore **actual InteractiveServer event dispatch and Toast rendering are not accepted as passed**. This limitation is shared by the official control route in the same browser session, so it is not attributed to the Containers implementation.
+- The WebAssembly probe compiles, but its interactive runtime has not been proven in a browser session.
+- No keyboard/focus, RTL, 320px visual, Light/Dark, reduced-motion, browser forced-colors, native Windows Contrast Theme, spoken screen-reader, or physical-device acceptance is claimed for this task. These remain separate gates.
+
+## Delegated AI review record
+
+The source/API, one-host-per-scope guard, DI lifetime, child host ownership, disposal, docs, migration, Skills, demo and focused renderer tests have been reviewed. The one-host invariant is tested for duplicate mount, independent scopes and remount after disposal. Review is AI-performed; no human design approval or assistive-technology result is implied.
+
+## Open acceptance gates
+
+1. Obtain a working interactive browser session that completes the /_blazor handshake, then prove click-count increment and Toast render on production InteractiveServer.
+2. Prove the same event/Toast behavior on InteractiveWebAssembly.
+3. Complete child-surface visual/accessibility review where relevant and retain exact artifacts.
+4. Exact-head hosted PR CI.
+
+Keep Issue #544 and Project #5 in **In progress** until the runtime evidence and exact-head CI gates are resolved.

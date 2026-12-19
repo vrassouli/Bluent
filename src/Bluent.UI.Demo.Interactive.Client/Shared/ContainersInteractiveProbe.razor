@@ -1,0 +1,50 @@
+﻿@using Bluent.UI.Services.Abstractions
+@using Microsoft.JSInterop
+@inject IToastService ToastService
+@inject IJSRuntime JSRuntime
+
+<section class="p-5">
+    <h1>Containers host — @Mode</h1>
+    <p>The active interactive page owns one Containers host. This page sends a Toast request through the scoped service.</p>
+    <Button Text="Show a success Toast"
+            Appearance="ButtonAppearance.Primary"
+            OnClick="ShowToast"
+            data-testid="containers-probe-toast" />
+    <p data-testid="containers-probe-click-count" role="status">Clicks: @_clickCount</p>
+    <p data-testid="containers-probe-ready" role="status">
+        @(_isInteractive ? $"{Mode} interactive renderer ready" : "Waiting for interactive renderer")
+    </p>
+</section>
+
+@code {
+    [Parameter]
+    public string Mode { get; set; } = "Interactive";
+
+    private int _clickCount;
+    private bool _isInteractive;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        await JSRuntime.InvokeVoidAsync(
+            "document.documentElement.setAttribute",
+            "data-bluent-containers-interactive",
+            "true");
+
+        _isInteractive = true;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void ShowToast()
+    {
+        _clickCount++;
+        _ = ToastService.ShowAsync("Containers host is active", config => config
+            .SetMessage($"The shared Toast host rendered this {Mode} notification.")
+            .SetIntend(ToastIntend.Success)
+            .SetDuration(null));
+    }
+}
