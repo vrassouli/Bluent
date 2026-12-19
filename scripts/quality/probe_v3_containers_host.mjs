@@ -251,8 +251,48 @@ try {
   },"native Space key activates Toast trigger",20000);
   assert("Keyboard Space invokes the Toast callback exactly once",spaceActivation.count===3&&spaceActivation.clicks.length===2&&spaceActivation.clicks.every(click=>click.trusted===true),spaceActivation);
 
+  const extendedScreenshots=[];
+  const evidenceBase="containers-"+browserName.toLowerCase()+"-"+mode.toLowerCase();
+
+  // Let the 200ms entry animation settle before measuring its final logical edge.
+  await new Promise(resolve=>setTimeout(resolve,450));
+  const rtlState=await cdp.evaluate('(async () => {'+
+    'const html=document.documentElement,body=document.body;'+
+    'const stack=[...document.querySelectorAll(".bui-toast-stack")].find(node=>node.querySelector(".bui-toast"));'+
+    'const toast=stack?.querySelector(".bui-toast");'+
+    'if(!stack||!toast)return {found:false};'+
+    'const previous={html:html.getAttribute("dir"),body:body.getAttribute("dir")};'+
+    'const snapshot=async direction=>{html.setAttribute("dir",direction);body.setAttribute("dir",direction);'+
+    'await Promise.all(toast.getAnimations().map(animation=>animation.finished.catch(()=>undefined)));'+
+    'const rect=toast.getBoundingClientRect(),viewport=innerWidth;'+
+    'const placement=[...stack.classList].find(name=>/^(top|bottom)-(start|end|center)$/.test(name))||"unknown";'+
+    'const animation=getComputedStyle(toast).animationName;'+
+    'const expected=placement.endsWith("-end")?(direction==="rtl"?"slide-in-left":"slide-in-right"):'+
+      'placement.endsWith("-start")?(direction==="rtl"?"slide-in-right":"slide-in-left"):null;'+
+    'const edgeOffset=placement.endsWith("-end")?(direction==="rtl"?rect.left:viewport-rect.right):'+
+      'placement.endsWith("-start")?(direction==="rtl"?viewport-rect.right:rect.left):Math.abs((rect.left+rect.right)/2-viewport/2);'+
+    'return {direction,placement,edgeOffset,animation,expected,animationPass:expected?animation.includes(expected):!animation.includes("slide-in-"),rect:{left:rect.left,right:rect.right},viewport};};'+
+    'return {found:true,previous,ltr:await snapshot("ltr"),rtl:await snapshot("rtl")};'+
+  '})()');
+  assert("Toast stack mirrors logical placement and slide direction in RTL",rtlState.found&&rtlState.ltr.edgeOffset>=12&&rtlState.ltr.edgeOffset<=36&&rtlState.rtl.edgeOffset>=12&&rtlState.rtl.edgeOffset<=36&&(rtlState.ltr.rect.left+rtlState.ltr.rect.right)/2>rtlState.ltr.viewport/2&&(rtlState.rtl.rect.left+rtlState.rtl.rect.right)/2<rtlState.rtl.viewport/2&&rtlState.ltr.animationPass&&rtlState.rtl.animationPass,rtlState);
+  extendedScreenshots.push(await screenshot(evidenceBase+"-rtl"));
+  await cdp.evaluate('(()=>{const h='+JSON.stringify(rtlState.previous?.html??null)+',b='+JSON.stringify(rtlState.previous?.body??null)+';'+
+    'if(h===null)document.documentElement.removeAttribute("dir");else document.documentElement.setAttribute("dir",h);'+
+    'if(b===null)document.body.removeAttribute("dir");else document.body.setAttribute("dir",b);})()');
+
+  await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  const reducedMotion=await cdp.evaluate('(()=>{const toast=document.querySelector(".bui-toast");const raw=getComputedStyle(toast).animationDuration.split(",")[0].trim();const value=parseFloat(raw);const milliseconds=raw.endsWith("ms")?value:value*1000;return {matches:matchMedia("(prefers-reduced-motion: reduce)").matches,raw,milliseconds};})()');
+  assert("Reduced-motion media query limits Toast animation to at most 1ms",reducedMotion.matches&&reducedMotion.milliseconds<=1.1,reducedMotion);
+  extendedScreenshots.push(await screenshot(evidenceBase+"-reduced-motion"));
+
+  await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"active"}]});
+  const forcedColors=await cdp.evaluate('(()=>{const toast=document.querySelector(".bui-toast"),content=toast?.querySelector(".content");if(!toast||!content)return {found:false};const toastStyle=getComputedStyle(toast),style=getComputedStyle(content);const opaque=value=>value!=="transparent"&&!/^rgba\\(.+,\\s*0\\)$/.test(value);return {found:true,matches:matchMedia("(forced-colors: active)").matches,shadow:toastStyle.boxShadow,color:style.color,background:style.backgroundColor,border:style.borderColor,opaqueBackground:opaque(style.backgroundColor),opaqueBorder:opaque(style.borderColor)};})()');
+  assert("Forced-colors media query applies system-color Toast surface without shadow",forcedColors.found&&forcedColors.matches&&forcedColors.shadow==="none"&&forcedColors.opaqueBackground&&forcedColors.opaqueBorder&&forcedColors.color!=="transparent",forcedColors);
+  extendedScreenshots.push(await screenshot(evidenceBase+"-forced-colors"));
+  await cdp.send("Emulation.setEmulatedMedia",{features:[]});
+
   const base="containers-"+browserName.toLowerCase()+"-"+mode.toLowerCase();
-  report.screenshots=[];
+  report.screenshots=[...extendedScreenshots];
   report.screenshots.push(await screenshot(base+"-desktop"));
   await cdp.send("Emulation.setDeviceMetricsOverride",{width:320,height:800,deviceScaleFactor:1,mobile:true});
   const mobile=await cdp.evaluate('(()=>({viewport:document.documentElement.clientWidth,'+
