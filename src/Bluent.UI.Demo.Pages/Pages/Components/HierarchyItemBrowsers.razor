@@ -1,0 +1,210 @@
+@page "/components/hierarchy-item-browsers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Utilities
+
+<PageTitle>Hierarchy Item Browser — Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-90 m-auto">
+        <ShowcaseHeader Title="Hierarchy Item Browser"
+                        Purpose="Browse path-backed folders and files, select an existing item or propose a new name, and delegate optional create, rename and delete operations to the host application."
+                        Package="Bluent.UI.Utilities"
+                        Namespace="Bluent.UI.Utilities"
+                        ApiSummary="GetHierarchyItems, MustExist, DefaultFileName, OnSelect, OnCancel, OnCreateRootItem, OnRenameItem, OnDeleteItem and RefreshAsync."
+                        SourcePath="HierarchyItemBrowsers.razor"
+                        Notes="The browser owns path navigation and transient selection. The host owns storage, authorization and callback outcomes. The embedded HierarchyTreeBrowser remains the owner of tree semantics and keyboard behavior." />
+
+        <section class="p-6 rounded-5 shadow-3 mb-5">
+            <div class="d-flex flex-wrap gap-4 align-items-center mb-4">
+                <label class="d-flex gap-2 align-items-center">
+                    <input type="checkbox" @bind="_mustExist" />
+                    Select existing items only
+                </label>
+                <Button Text="Add sample file" Appearance="ButtonAppearance.Outline" OnClick="AddSampleFileAsync" />
+                <Button Text="Refresh browser" Appearance="ButtonAppearance.Primary" OnClick="RefreshAsync" />
+            </div>
+
+            <HierarchyItemBrowser @ref="_browser"
+                                  GetHierarchyItems="ReadItemsAsync"
+                                  MustExist="_mustExist"
+                                  DefaultFileName="@_defaultFileName"
+                                  OnSelect="OnSelect"
+                                  OnCancel="OnCancel"
+                                  OnCreateRootItem="CreateFolderAsync"
+                                  OnRenameItem="RenameItemAsync"
+                                  OnDeleteItem="DeleteItemAsync"
+                                  EmptyMessage="This location is empty."
+                                  LabelTitle="File name"
+                                  SelectButtonTitle="Use this name"
+                                  CancelButtonTitle="Cancel"
+                                  CreateButtonTitle="New folder"
+                                  RootTitle="Workspace"
+                                  BackButtonTitle="Back"
+                                  ForwardButtonTitle="Forward"
+                                  UpButtonTitle="Up one level"
+                                  RenameButtonTitle="Rename item"
+                                  DeleteButtonTitle="Delete item"
+                                  NavigationTreeTitle="Folder locations"
+                                  PathNavigationTitle="Current folder path"
+                                  ItemsListTitle="Files and folders"
+                                  NewItemNameLabel="New folder name"
+                                  RenameItemNameLabel="New item name"
+                                  aria-label="File and folder browser"
+                                  data-testid="hierarchy-item-browser-demo" />
+
+            <div class="mt-4 p-3 rounded-3 bg-2" aria-live="polite">
+                <p class="mb-1">@_lastAction</p>
+                <small class="text-muted">Provider requests: @_providerReads</small>
+            </div>
+        </section>
+
+        <h3>Persian RTL</h3>
+        <section class="p-5 rounded-5 shadow-3 mb-5" dir="rtl">
+            <HierarchyItemBrowser GetHierarchyItems="ReadItemsAsync"
+                                  MustExist="true"
+                                  OnSelect="OnSelect"
+                                  RootTitle="فضای کاری"
+                                  LabelTitle="نام فایل"
+                                  SelectButtonTitle="انتخاب"
+                                  CancelButtonTitle="انصراف"
+                                  CreateButtonTitle="پوشه جدید"
+                                  EmptyMessage="موردی برای نمایش وجود ندارد."
+                                  BackButtonTitle="بازگشت"
+                                  ForwardButtonTitle="جلو"
+                                  UpButtonTitle="یک سطح بالاتر"
+                                  NavigationTreeTitle="مسیر پوشه‌ها"
+                                  PathNavigationTitle="مسیر جاری"
+                                  ItemsListTitle="فایل‌ها و پوشه‌ها"
+                                  RenameButtonTitle="تغییر نام"
+                                  DeleteButtonTitle="حذف"
+                                  aria-label="مرورگر فایل و پوشه" />
+        </section>
+
+        <h3>What this example demonstrates</h3>
+        <section class="p-6 rounded-5 shadow-3">
+            <ul class="mb-0">
+                <li>A null provider path requests the root collection; nested paths use slash-separated segments.</li>
+                <li><code>MustExist</code> uses ordinal, case-insensitive name matching for both existing and new-name validation.</li>
+                <li>Single-click selects an item; double-click opens a folder or confirms a file.</li>
+                <li>Create, rename and delete controls appear only when their matching callback is supplied. The callback owns persistence and authorization.</li>
+                <li>Keyboard focus is separate from selection. The embedded Tree owns hierarchy semantics and arrow-key navigation; file rows use native buttons.</li>
+                <li>Use <code>RefreshAsync()</code> after external data changes. Provider failures remain subject to the host application's error-boundary policy.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private HierarchyItemBrowser? _browser;
+    private bool _mustExist = true;
+    private int _providerReads;
+    private string? _defaultFileName = "API contract.md";
+    private string _lastAction = "Choose an existing file or enter a new name.";
+
+    private readonly Dictionary<string, List<HierarchyItem>> _paths = new(StringComparer.Ordinal)
+    {
+        [""] = [ new HierarchyRootItem("Engineering"), new HierarchyRootItem("Operations"), new HierarchyItem("Shared runbook") ],
+        ["Engineering"] = [ new HierarchyRootItem("Platform"), new HierarchyRootItem("Experience"), new HierarchyItem("Architecture overview") ],
+        ["Engineering/Platform"] = [ new HierarchyItem("API contract.md"), new HierarchyItem("Deployment checklist.md"), new HierarchyItem("Service map.pdf") ],
+        ["Engineering/Experience"] = [ new HierarchyItem("Design system.fig"), new HierarchyItem("Accessibility review.md") ],
+        ["Operations"] = [ new HierarchyRootItem("Monitoring"), new HierarchyRootItem("Incident response") ],
+        ["Operations/Monitoring"] = [ new HierarchyItem("Service health dashboard"), new HierarchyItem("Alert catalogue.md") ],
+        ["Operations/Incident response"] = [ new HierarchyItem("On-call handbook.md"), new HierarchyItem("Escalation matrix.xlsx") ]
+    };
+
+    private async ValueTask<List<HierarchyItem>> ReadItemsAsync(string? path)
+    {
+        _providerReads++;
+        await Task.Delay(25);
+        return _paths.TryGetValue(path ?? string.Empty, out var items) ? items.ToList() : [];
+    }
+
+    private Task OnSelect(HierarchyItemSelection selection)
+    {
+        _defaultFileName = selection.Name;
+        _lastAction = $"Selected {selection.FullPath}.";
+        return Task.CompletedTask;
+    }
+
+    private Task OnCancel()
+    {
+        _lastAction = "Selection cancelled.";
+        return Task.CompletedTask;
+    }
+
+    private Task CreateFolderAsync(HierarchyPathSelection selection)
+    {
+        var fullPath = Normalize(selection.Path);
+        var (parent, name) = SplitPath(fullPath);
+        if (string.IsNullOrWhiteSpace(name)) return Task.CompletedTask;
+        var parentItems = GetItems(parent);
+        if (parentItems.All(item => !string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase)))
+            parentItems.Add(new HierarchyRootItem(name));
+        _paths.TryAdd(fullPath, []);
+        _lastAction = $"Created folder {fullPath}.";
+        return Task.CompletedTask;
+    }
+
+    private Task RenameItemAsync((HierarchyPathSelection item, string name) request)
+    {
+        var oldFullPath = request.item is HierarchyItemSelection leaf ? Combine(leaf.Path, leaf.Name) : Normalize(request.item.Path);
+        var (parent, oldName) = SplitPath(oldFullPath);
+        var item = GetItems(parent).FirstOrDefault(candidate => string.Equals(candidate.Name, oldName, StringComparison.OrdinalIgnoreCase));
+        if (item is null || string.IsNullOrWhiteSpace(request.name)) return Task.CompletedTask;
+        item.Name = request.name;
+        if (item is HierarchyRootItem) RenameDescendantPaths(oldFullPath, Combine(parent, request.name));
+        _lastAction = $"Renamed {oldFullPath} to {request.name}.";
+        return Task.CompletedTask;
+    }
+
+    private Task DeleteItemAsync(HierarchyPathSelection selection)
+    {
+        var fullPath = selection is HierarchyItemSelection leaf ? Combine(leaf.Path, leaf.Name) : Normalize(selection.Path);
+        var (parent, name) = SplitPath(fullPath);
+        GetItems(parent).RemoveAll(item => string.Equals(item.Name, name, StringComparison.OrdinalIgnoreCase));
+        foreach (var key in _paths.Keys.Where(key => key == fullPath || key.StartsWith(fullPath + "/", StringComparison.Ordinal)).ToArray()) _paths.Remove(key);
+        _lastAction = $"Deleted {fullPath}.";
+        return Task.CompletedTask;
+    }
+
+    private void RenameDescendantPaths(string oldPrefix, string newPrefix)
+    {
+        foreach (var key in _paths.Keys.Where(key => key.StartsWith(oldPrefix + "/", StringComparison.Ordinal)).ToArray())
+        {
+            var replacement = newPrefix + key[oldPrefix.Length..];
+            var children = _paths[key];
+            _paths.Remove(key);
+            _paths[replacement] = children;
+        }
+        if (_paths.Remove(oldPrefix, out var movedChildren)) _paths[newPrefix] = movedChildren;
+    }
+
+    private async Task AddSampleFileAsync()
+    {
+        var items = GetItems("Engineering/Platform");
+        if (items.All(item => item.Name != "Architecture decision record.md")) items.Add(new HierarchyItem("Architecture decision record.md"));
+        _lastAction = "Added a file to Engineering/Platform; refresh to load it.";
+        if (_browser is not null) await _browser.RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        if (_browser is not null) await _browser.RefreshAsync();
+        _lastAction = "Reloaded the current path and location tree.";
+    }
+
+    private List<HierarchyItem> GetItems(string? path)
+    {
+        var key = Normalize(path);
+        if (!_paths.TryGetValue(key, out var items)) { items = []; _paths[key] = items; }
+        return items;
+    }
+
+    private static string Normalize(string? path) => string.Join('/', (path ?? string.Empty).Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries));
+    private static string Combine(string? parent, string name) => string.IsNullOrEmpty(Normalize(parent)) ? name : $"{Normalize(parent)}/{name}";
+    private static (string? Parent, string Name) SplitPath(string path)
+    {
+        var index = path.LastIndexOf('/');
+        return index < 0 ? (null, path) : (path[..index], path[(index + 1)..]);
+    }
+}
