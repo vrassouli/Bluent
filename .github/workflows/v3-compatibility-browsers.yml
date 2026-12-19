@@ -1028,6 +1028,10 @@ jobs:
         run: |
           npm run build --prefix src/Bluent.UI.Charts.Scripts
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bundleDirectory = Join-Path $env:RUNNER_TEMP "xscale-chartjs-build"
+          New-Item -ItemType Directory -Force -Path $bundleDirectory | Out-Null
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js' (Join-Path $bundleDirectory 'bluent.ui.charts.js')
+          Copy-Item 'src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.umd.cjs' (Join-Path $bundleDirectory 'bluent.ui.charts.umd.cjs')
           $generated = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts.Scripts/dist/bluent.ui.charts.js')
           $shipped = [System.IO.File]::ReadAllText('src/Bluent.UI.Charts/wwwroot/bluent.ui.charts.js')
           if ($generated -cne $shipped) { throw 'Generated Chart.js ESM bundle differs from the shipped Bluent.UI.Charts static web asset.' }
@@ -1063,5 +1067,13 @@ jobs:
         with:
           name: xscale-535-${{ matrix.browser }}-wasm-${{ github.sha }}
           path: ${{ runner.temp }}/xscale-wasm-${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve generated Chart.js bundles for ESM/static parity remediation
+        if: always() && matrix.browser == 'Chrome'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xscale-535-chartjs-build-${{ github.sha }}
+          path: ${{ runner.temp }}/xscale-chartjs-build/*
           if-no-files-found: error
           retention-days: 7
