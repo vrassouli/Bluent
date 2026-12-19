@@ -15,6 +15,9 @@
 | `MdiTabList` | `TabChanged : EventCallback<IMdiTab?>` | `MdiTabList.razor.cs` | Existing selection callback; preserve. |
 | `MdiTabList` | `Class : string?` | `MdiTabList.razor.cs` | Existing optional class; preserve default. |
 | `MdiTabList` | `EmptyContent : RenderFragment?` | `MdiTabList.razor.cs` | Existing empty-state slot; preserve. |
+| `MdiTabList` | `Reorderable : bool = false` | `MdiTabList.razor.cs` | #540 additive opt-in; default preserves legacy order. |
+| `MdiTabList` | `TabOrder : IReadOnlyList<string>?` | `MdiTabList.razor.cs` | #540 controlled stable-ID ordering; null retains local session order. |
+| `MdiTabList` | `TabOrderChanged : EventCallback<IReadOnlyList<string>>` | `MdiTabList.razor.cs` | #540 emits immutable ID snapshot after successful move; host owns persistence. |
 | `MdiTabList` | `Add(IMdiTab)`, `Remove(IMdiTab)`, `CloseTab(IMdiTab)` | `MdiTabList.razor.cs` | Existing public methods; preserve signatures and correlate by document ID. |
 | `MdiTabList` | `DisposeAsync()` | `MdiTabList.razor.cs` | Existing lifecycle method; detach notifications and deactivate active document. |
 | `MdiTabToolbarItem` | `Document : IMdiDocument?` | `MdiTabToolbarItem.razor.cs` | Existing document toolbar projection; preserve. |
@@ -39,8 +42,8 @@
 
 | Resource | Purpose |
 |---|---|
-| `Resources/MdiTabResources.resx` | English opening placeholder and named close action. |
-| `Resources/MdiTabResources.fa-IR.resx` | Persian opening placeholder and named close action. |
+| `Resources/MdiTabResources.resx` | English opening placeholder, named close action and #540 reorder labels/status. |
+| `Resources/MdiTabResources.fa-IR.resx` | Persian opening placeholder, named close action and #540 reorder labels/status. |
 | `Resources/MdiTabResources.cs` | Typed resource marker for `IStringLocalizer`. |
 
 ## Internal implementation assets
@@ -49,6 +52,9 @@
 |---|---|
 | `MdiTab/MdiTab.razor(.cs)` | Shared Tab composition, dynamic document rendering, dirty title, close action, command event subscription and disposal. |
 | `MdiTab/MdiTabList.razor(.cs)` | Service event subscription, open-document collection, ID-based tab correlation, selection/activation and close transitions. |
+| `MdiTab/MdiTabOrder.cs` | Pure internal ordering helper: requested TabId ranks, duplicate/unknown ID handling and opening-sequence fallback. |
+| `MdiTab/MdiTabList.razor.css` | Scoped reorder action layout and theme-safe native-button focus treatment. |
+| `src/Bluent.UI/Components/TabListComponent/TabList.razor.cs` | Internal ReorderItemsByData synchronizes registered Tab and TabListTabItem sequences; no public TabList API. |
 | `MdiTab/MdiTabToolbarItem.razor(.cs)` | Document toolbar projection; service notification subscription is established once, manager subscription tracks its exact instance, and both detach on disposal/replacement. |
 | `Services/IMdiServiceEvents.cs` | Internal event contract implemented by built-in MdiService. |
 | `MdiTab/MdiTabIdentity.cs` | Internal, `TabId`-based selection key shared semantically by the primary tab and its duplicated More-menu render. |
@@ -63,4 +69,4 @@
 
 ## External dependencies and exclusions
 
-No new NuGet or npm package, public JS interop API, public theme token, MDI-specific keyboard engine, document storage provider, route synchronization or persistence layer is introduced. Existing `Bluent.UI`, Blazor, shared TabList, Overflow, Popover, MenuList, Button, CommandManager and application document component contracts remain the dependencies/owners.
+No new NuGet or npm package, public JS interop API, public theme token, MDI-specific keyboard engine, document storage provider, route synchronization or persistence layer is introduced. #540 adds only the three MdiTabList parameters; shared TabList gains internal friend-assembly coordination, not public API. Existing `Bluent.UI`, Blazor, shared TabList, Overflow, Popover, MenuList, Button, CommandManager and application document component contracts remain the dependencies/owners.

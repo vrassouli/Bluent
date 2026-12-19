@@ -15,11 +15,15 @@ public partial class MdiWorkspace : ComponentBase
     private int _commandManagerGeneration;
     private string _theme = "light";
     private bool _rtl;
+    private bool _reorderable = true;
+    private IReadOnlyList<string>? _tabOrder;
 
     [Inject] private IMdiService MdiService { get; set; } = default!;
 
     private void ToggleTheme() => _theme = _theme == "dark" ? "light" : "dark";
     private void ToggleDirection() => _rtl = !_rtl;
+    private void ToggleReordering() => _reorderable = !_reorderable;
+    private void ResetTabOrder() => _tabOrder = Array.Empty<string>();
 
     private void OpenDoc1() => MdiService.OpenDocument<Doc1>(id: "doc1_id");
     private void OpenNewDoc1() => MdiService.OpenDocument<Doc1>();
@@ -75,4 +79,10 @@ public partial class MdiWorkspace : ComponentBase
     }
 
     private void OnTabChanged(IMdiTab? tab) => _tab = tab;
+
+    private Task OnTabOrderChanged(IReadOnlyList<string> order)
+    {
+        _tabOrder = order.ToArray();
+        return Task.CompletedTask;
+    }
 }

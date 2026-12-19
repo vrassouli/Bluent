@@ -152,6 +152,28 @@ public sealed class MdiTabRenderSemanticsTests
     }
 
     [Test]
+    public void MdiTabListExposesOptInControlledStableTabOrderWithoutChangingExistingDefaults()
+    {
+        var list = new MdiTabList();
+        var parameterProperties = typeof(MdiTabList)
+            .GetProperties(BindingFlags.Instance | BindingFlags.Public)
+            .Where(property => property.GetCustomAttribute<Microsoft.AspNetCore.Components.ParameterAttribute>() is not null)
+            .ToDictionary(property => property.Name, StringComparer.Ordinal);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(parameterProperties[nameof(MdiTabList.Reorderable)].PropertyType, Is.EqualTo(typeof(bool)));
+            Assert.That(parameterProperties[nameof(MdiTabList.TabOrder)].PropertyType, Is.EqualTo(typeof(IReadOnlyList<string>)));
+            Assert.That(parameterProperties[nameof(MdiTabList.TabOrderChanged)].PropertyType, Is.EqualTo(typeof(Microsoft.AspNetCore.Components.EventCallback<IReadOnlyList<string>>)));
+            Assert.That(list.Reorderable, Is.False);
+            Assert.That(list.TabOrder, Is.Null);
+            Assert.That(parameterProperties.Keys, Does.Contain(nameof(MdiTabList.TabChanged)));
+            Assert.That(parameterProperties.Keys, Does.Contain(nameof(MdiTabList.EmptyContent)));
+            Assert.That(parameterProperties.Keys, Does.Contain(nameof(MdiTabList.Class)));
+        });
+    }
+
+    [Test]
     public void DisposeIsSafeAndIdempotentWhenNoTabListIsCascaded()
     {
         var tab = new MdiTab();

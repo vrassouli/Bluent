@@ -3,17 +3,31 @@
 @using Bluent.UI.Utilities
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 
-<div class="container-fluid py-3" data-bui-theme="@_theme" dir="@(_rtl ? "rtl" : "ltr")"
+<div class="container-fluid py-3"
+     data-bui-theme="@_theme" dir="@(_rtl ? "rtl" : "ltr")"
      style="background-color: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);">
     <h3>Multi-document workspace</h3>
     <p class="text-secondary mb-3">
         Each document keeps its own component state and command history. Reopen the fixed-ID sample to select its existing tab, or create multiple independent documents.
     </p>
 
-    <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Workspace theme and direction">
+    <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Workspace theme, direction and tab ordering">
         <Button Text="@($"Theme: {_theme}")" Icon="@FluentIcons.Desktop" Appearance="ButtonAppearance.Subtle" OnClick="ToggleTheme" />
         <Button Text="@($"Direction: {(_rtl ? "RTL" : "LTR")}")" Icon="@FluentIcons.Settings" Appearance="ButtonAppearance.Subtle" OnClick="ToggleDirection" />
+        <Button Text="@($"Reordering: {(_reorderable ? "Enabled" : "Disabled")}")"
+                Icon="@FluentIcons.ReOrder"
+                Appearance="ButtonAppearance.Subtle"
+                aria-pressed="@_reorderable"
+                OnClick="ToggleReordering" />
+        <Button Text="Reset tab order"
+                Icon="@FluentIcons.ArrowReset"
+                Appearance="ButtonAppearance.Subtle"
+                OnClick="ResetTabOrder" />
     </div>
+    <p class="small text-secondary mb-3">
+        When reordering is enabled, drag a tab or select it and use the Move earlier/later controls above the strip.
+        The host binds the ordered TabId list so the workspace order can be restored.
+    </p>
 
     <Toolbar>
         <ToolbarButton Text="Open Document 1" Icon="@FluentIcons.FolderOpen" OnClick="OpenDoc1" />
@@ -42,7 +56,11 @@
         </div>
     }
 
-    <MdiTabList TabChanged="OnTabChanged" Class="h-100 overflow-auto mdi-document-tabs" />
+    <MdiTabList TabChanged="OnTabChanged"
+                Reorderable="@_reorderable"
+                TabOrder="_tabOrder"
+                TabOrderChanged="OnTabOrderChanged"
+                Class="h-100 overflow-auto mdi-document-tabs" />
 </div>
 
 <Containers />
