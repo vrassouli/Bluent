@@ -2,7 +2,7 @@
 
 ## Review status
 
-Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed. PR: [#714](https://github.com/vrassouli/Bluent/pull/714), target `bluent-v3`. Initial implementation commit: `733c240f1b176b2c4a5f89942ed45b44d6712d57`; final evidence-record update is included in the subsequent PR head. Exact-head hosted CI and final integration remain pending. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
+Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed. PR: [#714](https://github.com/vrassouli/Bluent/pull/714), target `bluent-v3`. Exact reviewed PR head: `22ab9e61f1dac9abde028ba4818f6c6aaf12b3e1` (branch `v3/issue-536-yscale`, base `bluent-v3` at `2c2ad004ef3506863b68bcf45e2af1acbf0e0956`). Hosted exact-head checks are all green: compatibility browser matrix, both YScale Chrome/Edge WebAssembly jobs, Component Lab Pilot (4/4 browser/render modes), Release Quality Gate, docs, skills, public inventory, package boundary and baseline browser jobs. PR merge state: CLEAN / MERGEABLE. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
 
 ## Reviewed scope
 
@@ -27,7 +27,7 @@ Implementation, local validation and delegated technical/design review complete.
 - Full Release solution build: **0 warnings / 0 errors** (includes Charts, Demo.Pages and Demo.SSR).
 - Full Release solution tests: **1,019/1,019 passed**.
 - v3 docs contract: **0 findings**; Skill contract: **7 reviewed / 0 errors**; Markdown links: **631 files**; public inventory: **140 candidates / 66 retrieval families**; `git diff --check`: passed.
-- Exact-head hosted CI: pending PR.
+- Exact-head hosted CI (head `22ab9e61f1dac9abde028ba4818f6c6aaf12b3e1`): all required PR checks **SUCCESS**; YScale Edge/Chrome WebAssembly jobs SUCCESS; Component Lab four modes SUCCESS; Release Quality Gate, docs, skills, public inventory, local package boundary, browser baseline, Firefox and WebKit jobs SUCCESS.
 
 ## Residual limitations
 
