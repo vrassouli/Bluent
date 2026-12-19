@@ -1,0 +1,413 @@
+{
+  "issue": 535,
+  "mode": "Production InteractiveServer",
+  "browser": "Microsoft Edge (headless CDP)",
+  "base": "http://127.0.0.1:56097",
+  "route": "/compatibility/chart-x-scale-server",
+  "capturedAt": "2026-12-19T10:14:18.374Z",
+  "checks": [
+    {
+      "name": "InteractiveServer initializes one accessible Chart.js canvas",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer scatter plot of numeric measurement points.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "direction": "rtl",
+        "ready": "true",
+        "visible": "true",
+        "text": "اندازه‌گیری",
+        "tableRows": 5,
+        "tableHeaders": [
+          "اندازه‌گیری (X)",
+          "مقدار مشاهده‌شده (Y)"
+        ]
+      }
+    },
+    {
+      "name": "consumer supplies the semantic five-point X/Y table",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer scatter plot of numeric measurement points.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "direction": "rtl",
+        "ready": "true",
+        "visible": "true",
+        "text": "اندازه‌گیری",
+        "tableRows": 5,
+        "tableHeaders": [
+          "اندازه‌گیری (X)",
+          "مقدار مشاهده‌شده (Y)"
+        ]
+      }
+    },
+    {
+      "name": "Chart retains keyboard navigation, accessible naming and Persian RTL direction",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "InteractiveServer scatter plot of numeric measurement points.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "direction": "rtl",
+        "ready": "true",
+        "visible": "true",
+        "text": "اندازه‌گیری",
+        "tableRows": 5,
+        "tableHeaders": [
+          "اندازه‌گیری (X)",
+          "مقدار مشاهده‌شده (Y)"
+        ]
+      }
+    },
+    {
+      "name": "initial x-scale options reach the live Chart.js instance",
+      "passed": true,
+      "detail": {
+        "hasAdapter": true,
+        "hasChart": true,
+        "incomingDisplay": true,
+        "incomingTitle": "اندازه‌گیری",
+        "actualDisplay": true,
+        "actualTitle": "اندازه‌گیری",
+        "sameAdapter": true,
+        "sameChart": true,
+        "points": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 7.5
+          },
+          {
+            "x": 10,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 6.2
+          },
+          {
+            "x": 16,
+            "y": 8.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "numeric Scatter points retain their original X order",
+      "passed": true,
+      "detail": [
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 7.5
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 6.2
+        },
+        {
+          "x": 16,
+          "y": 8.4
+        }
+      ]
+    },
+    {
+      "name": "Display=false reaches the live Chart.js x scale without replacing Chart",
+      "passed": true,
+      "detail": {
+        "hasAdapter": true,
+        "hasChart": true,
+        "incomingDisplay": false,
+        "incomingTitle": "اندازه‌گیری",
+        "actualDisplay": false,
+        "actualTitle": "اندازه‌گیری",
+        "sameAdapter": true,
+        "sameChart": true,
+        "points": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 7.5
+          },
+          {
+            "x": 10,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 6.2
+          },
+          {
+            "x": 16,
+            "y": 8.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Text update reaches adapter and live Chart.js x-axis title in place",
+      "passed": true,
+      "detail": {
+        "hasAdapter": true,
+        "hasChart": true,
+        "incomingDisplay": false,
+        "incomingTitle": "اندازه‌گیری · عنوان زنده",
+        "actualDisplay": false,
+        "actualTitle": "اندازه‌گیری · عنوان زنده",
+        "sameAdapter": true,
+        "sameChart": true,
+        "points": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 7.5
+          },
+          {
+            "x": 10,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 6.2
+          },
+          {
+            "x": 16,
+            "y": 8.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Display=true restores the axis on the original Chart.js instance",
+      "passed": true,
+      "detail": {
+        "hasAdapter": true,
+        "hasChart": true,
+        "incomingDisplay": true,
+        "incomingTitle": "اندازه‌گیری · عنوان زنده",
+        "actualDisplay": true,
+        "actualTitle": "اندازه‌گیری · عنوان زنده",
+        "sameAdapter": true,
+        "sameChart": true,
+        "points": [
+          {
+            "x": 3,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 7.5
+          },
+          {
+            "x": 10,
+            "y": 3
+          },
+          {
+            "x": 12,
+            "y": 6.2
+          },
+          {
+            "x": 16,
+            "y": 8.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "production page establishes a SignalR circuit",
+      "passed": true,
+      "detail": {
+        "signalR": true,
+        "handshake": 101
+      }
+    },
+    {
+      "name": "narrow viewport keeps the Chart canvas within its host",
+      "passed": true,
+      "detail": {
+        "canvas": 239.40625,
+        "parent": 239.40625,
+        "body": 305,
+        "viewport": 320
+      }
+    },
+    {
+      "name": "no browser console, exception or HTTP errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-535\\runtime\\edge-xscale-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-535\\runtime\\edge-xscale-server-hidden.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-535\\runtime\\edge-xscale-server-updated-title.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-535\\runtime\\edge-xscale-server-restored.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-535\\runtime\\edge-xscale-server-narrow-320.png"
+  ],
+  "final": {
+    "initial": {
+      "hasAdapter": true,
+      "hasChart": true,
+      "incomingDisplay": true,
+      "incomingTitle": "اندازه‌گیری",
+      "actualDisplay": true,
+      "actualTitle": "اندازه‌گیری",
+      "sameAdapter": true,
+      "sameChart": true,
+      "points": [
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 7.5
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 6.2
+        },
+        {
+          "x": 16,
+          "y": 8.4
+        }
+      ]
+    },
+    "hidden": {
+      "hasAdapter": true,
+      "hasChart": true,
+      "incomingDisplay": false,
+      "incomingTitle": "اندازه‌گیری",
+      "actualDisplay": false,
+      "actualTitle": "اندازه‌گیری",
+      "sameAdapter": true,
+      "sameChart": true,
+      "points": [
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 7.5
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 6.2
+        },
+        {
+          "x": 16,
+          "y": 8.4
+        }
+      ]
+    },
+    "changed": {
+      "hasAdapter": true,
+      "hasChart": true,
+      "incomingDisplay": false,
+      "incomingTitle": "اندازه‌گیری · عنوان زنده",
+      "actualDisplay": false,
+      "actualTitle": "اندازه‌گیری · عنوان زنده",
+      "sameAdapter": true,
+      "sameChart": true,
+      "points": [
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 7.5
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 6.2
+        },
+        {
+          "x": 16,
+          "y": 8.4
+        }
+      ]
+    },
+    "restored": {
+      "hasAdapter": true,
+      "hasChart": true,
+      "incomingDisplay": true,
+      "incomingTitle": "اندازه‌گیری · عنوان زنده",
+      "actualDisplay": true,
+      "actualTitle": "اندازه‌گیری · عنوان زنده",
+      "sameAdapter": true,
+      "sameChart": true,
+      "points": [
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 7.5
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 6.2
+        },
+        {
+          "x": 16,
+          "y": 8.4
+        }
+      ]
+    },
+    "narrow": {
+      "canvas": 239.40625,
+      "parent": 239.40625,
+      "body": 305,
+      "viewport": 320
+    }
+  },
+  "finishedAt": "2026-12-19T10:14:22.689Z",
+  "passed": 11,
+  "failed": 0
+}
