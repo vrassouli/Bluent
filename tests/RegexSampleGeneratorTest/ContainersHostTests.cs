@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Bluent.UI.Components;
 using Bluent.UI.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -23,6 +23,28 @@ public sealed class ContainersHostTests
             .ToArray();
 
         Assert.That(parameters, Is.Empty);
+        Assert.That(typeof(Containers).GetInterfaces(), Does.Contain(typeof(IDisposable)));
+        Assert.That(
+            typeof(Containers).GetMethod("Dispose", BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly),
+            Is.Null,
+            "Lifecycle disposal must remain an explicit IDisposable implementation, not a new public CLR API.");
+    }
+
+    [Test]
+    public void InteractivePortalLabUsesOneHostInsideItsOwnInteractiveLayout()
+    {
+        var repositoryRoot = FindRepositoryRoot();
+        var page = File.ReadAllText(Path.Combine(repositoryRoot,
+            "src/Bluent.UI.Demo.SSR/Components/Pages/V3InteractivePortalLab.razor"));
+        var layout = File.ReadAllText(Path.Combine(repositoryRoot,
+            "src/Bluent.UI.Demo.SSR/Components/V3InteractivePortalLabLayout.razor"));
+        var sharedLayout = File.ReadAllText(Path.Combine(repositoryRoot,
+            "src/Bluent.UI.Demo.Pages/Layout/MainLayout.razor"));
+
+        Assert.That(page, Does.Contain("@layout V3InteractivePortalLabLayout"));
+        Assert.That(page.Split("<Containers", StringSplitOptions.None).Length - 1, Is.EqualTo(1));
+        Assert.That(layout, Does.Not.Contain("<Containers"));
+        Assert.That(sharedLayout, Does.Contain("<Containers"));
     }
 
     [Test]
@@ -107,6 +129,19 @@ public sealed class ContainersHostTests
 
         Assert.That(exception!.Message, Does.Contain("Only one <Containers /> host"));
         Assert.That(exception.Message, Does.Contain("interactive Bluent DI scope"));
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory);
+             directory is not null;
+             directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "Bluent.sln")))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate Bluent.sln from the test output directory.");
     }
 
     private static ServiceCollection CreateServices()

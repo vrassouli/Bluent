@@ -1,4 +1,4 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits ComponentBase
 @inject ContainersHostRegistry HostRegistry
 @implements IDisposable
@@ -17,7 +17,7 @@
         _hostLease = HostRegistry.Acquire();
     }
 
-    public void Dispose()
+    void IDisposable.Dispose()
     {
         Interlocked.Exchange(ref _hostLease, null)?.Dispose();
     }

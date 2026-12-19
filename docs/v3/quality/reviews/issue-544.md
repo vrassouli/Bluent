@@ -15,7 +15,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Internal scoped registry, duplicate-host fail-fast and idempotent lease implemented.
 - [x] Focused renderer tests: 5/5.
 - [x] Full Release solution build at implementation checkpoint: 0 warnings / 0 errors.
-- [x] Full Release solution tests at implementation checkpoint: 984/984; after base sync with Chart XScale (#535), full Release solution tests: 1,012/1,012.
+- [x] Full Release solution tests at implementation checkpoint: 984/984; after base sync with Chart XScale (#535): 1,012/1,012; after the API/Portal Lab fixes: **1,013/1,013**.
 - [x] Docs contract, Skill contract, 627 Markdown links and `git diff --check` pass.
 - [x] Dedicated InteractiveServer and WebAssembly probe sources compile in their real hosting projects.
 - [x] Production-published local Chrome/Edge × InteractiveServer/WebAssembly: 4/4 cells, 68/68 assertions, zero runtime exceptions.
@@ -26,6 +26,12 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [ ] Exact-final-head hosted PR CI, including all four dedicated Containers browser cells.
 - [x] RTL logical placement/slide direction, reduced-motion animation duration and browser-emulated forced-colors system colors verified in all four browser/render-mode cells; corresponding PNG evidence retained.
 - [ ] Light/Dark pixel parity; native Windows Contrast Themes; spoken assistive-technology output; exhaustive Tab-order/focus-ring behavior; physical touch hardware.
+
+## Final API and render-mode regression fixes
+
+- The compiled CLR inventory guard found that a public `Dispose()` on the Razor component would unintentionally add a consumer-visible method. The implementation now uses an explicit `IDisposable.Dispose()`; the frozen public API snapshot remains unchanged. A focused regression assertion checks that `IDisposable` is implemented without a new public declared `Dispose` method.
+- The Firefox/WebKit Portal Lab smoke workflows exposed a duplicate host because the InteractiveServer page inherited the shared `MainLayout` host while also mounting a route-local host. The route now selects its own hostless `V3InteractivePortalLabLayout` and keeps exactly one route-local `Containers` inside the InteractiveServer page. A source regression test pins this boundary.
+- A Release/Production-published SSR smoke test returned HTTP 200 for `/v3/interactive-portal-lab` and verified the expected page/Blazor markers.
 
 ## Findings and decisions
 
@@ -39,7 +45,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 
 ## Evidence provenance
 
-- Local runtime source commit: `a8e9234522767a6ed976b388d3868399746e5788` (after syncing latest `bluent-v3` XScale #535 base).
+- Local runtime source commit: `a8e9234522767a6ed976b388d3868399746e5788` (after syncing latest `bluent-v3` XScale #535 base); final API/Portal Lab fixes are validated locally and will be hosted-verified on the new PR head.
 - Local reports and screenshots: `docs/v3/quality/evidence/issue-544/runtime/local/` (four JSON, twenty PNG; JSON contains SHA-256 hashes, 17 checks and cleanup result).
 - Hosted runs: [50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047) and [50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258), each completed 30/30 jobs successfully and included all four dedicated Containers cells.
 - Superseded run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) was dispatched against `f3592a21` and cancelled during the newer base sync; no job failed. A fresh exact-final-head run will follow this evidence/review documentation commit.

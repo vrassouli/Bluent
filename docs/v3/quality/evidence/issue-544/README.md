@@ -32,7 +32,9 @@ The initial implementation checkpoint (`5e7b6ab4c46a06905b41b74f4d0b1e87a55ce29`
 - Markdown links: 614 Markdown files, PASS.
 - `git diff --check`: PASS.
 
-After synchronizing with Chart XScale (#535), the merged task worktree was revalidated: npm Charts TypeScript/Vite production build PASS; `ContainersHostTests` 5/5; `XScaleRenderSemanticsTests` 13/13; full Release solution build 0 warnings/0 errors; full Release solution tests **1,012/1,012**; docs contract 0 findings; Skill contract 7 files/0 errors; 627 Markdown files link-checked; both browser probes pass Node syntax and `git diff --check`. Containers now owns Migration Ledger entry M111 (XScale is M110).
+After the final API/lifecycle review, `Containers` implements `IDisposable` explicitly; the compiled CLR inventory snapshot is unchanged (no new public `Dispose()` method). The experimental SSR Portal Lab now selects a hostless layout and mounts exactly one route-local `<Containers />` within its InteractiveServer island, avoiding the shared MainLayout host. A Release/Production-published SSR smoke test returned HTTP 200 for `/v3/interactive-portal-lab` with expected page and Blazor markers.
+
+After synchronizing with Chart XScale (#535), the merged task worktree was revalidated: npm Charts TypeScript/Vite production build PASS; `ContainersHostTests` 6/6; `XScaleRenderSemanticsTests` 13/13; full Release solution build 0 warnings/0 errors; full Release solution tests **1,013/1,013**; docs contract 0 findings; Skill contract 7 files/0 errors; 627 Markdown files link-checked; both browser probes pass Node syntax and `git diff --check`. Containers now owns Migration Ledger entry M111 (XScale is M110).
 
 Both dedicated interactive probe projects (`Bluent.UI.Demo.Interactive.Client` and `Bluent.UI.Demo.SSR`) build in Release. The probes use `CompatibilityLayout`, which deliberately has no global `Containers` host, and mount one host inside the interactive page boundary.
 
