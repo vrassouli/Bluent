@@ -28,7 +28,7 @@
 | [Legend](chart-legend.md) | Position (Bottom default); Display (true default); one Legend child per Chart. |
 | Title | Display; required Text; Family; Size; Weight; Style; Bottom; Left; Right; Top. |
 | Subtitle | Same direct parameter set as Title. |
-| Tooltip | Enabled (true default). |
+| [Tooltip](chart-tooltip.md) | Enabled (true default); one Tooltip child per Chart; updates the registered Chart.js tooltip plugin in place. |
 | XScale / YScale | Inherit Display (true default) and Text from Scale. |
 | Colors | No direct parameters; registers the existing Chart.js Colors plugin. |
 | Gauge | Separate SVG meter component; see the boundary below. |
@@ -45,7 +45,7 @@ ChartType includes Bar, Line, Pie, Doughnut, PolarArea, Radar and Scatter. Posit
 - Blazor child order determines the emitted dataset order after dynamic child reordering.
 - JavaScript reuses a Chart.js dataset object when chart type and a usable label match. Unlabelled or duplicate-label datasets use positional fallback because the current public API has no stable dataset key. This issue does not add one.
 - Empty category labels and removed datasets are applied as actual updates.
-- Removing or changing a Legend, Tooltip or Scale child replaces its registered configuration instead of leaving stale options behind. See the [Chart Legend reference](chart-legend.md) for its two-parameter API, one-child-per-Chart constraint and #411 regression coverage.
+- Removing or changing a Legend, Tooltip or Scale child replaces its registered configuration instead of leaving stale options behind. See the [Chart Legend reference](chart-legend.md) for its two-parameter API, one-child-per-Chart constraint and #411 regression coverage; see the [Chart Tooltip reference](chart-tooltip.md) for its one-parameter Enabled API, in-place live update and disposal contract.
 
 ## Chart.js and Fluent theme behavior
 
@@ -66,6 +66,10 @@ The `Title` child is documented independently under [Chart Title v3 (#533)](char
 
 The Subtitle child is documented independently under [Chart Subtitle v3 (#532)](chart-subtitle.md), with its own [design/API contract](../design/CHART-SUBTITLE-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/CHART-SUBTITLE-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-532/README.md). It configures Chart.js supporting text below the title; it adds no independent DOM/focus/ARIA widget surface. Chart remains the single owner of canvas accessibility, keyboard navigation, RTL direction, theme and responsive sizing. See [migration M103](../design/MIGRATION-IMPACT-LEDGER.md).
 
+## Independent Tooltip child contract
+
+The `Tooltip` child is documented independently under [Chart Tooltip v3 (#534)](chart-tooltip.md), with its own [design/API contract](../design/CHART-TOOLTIP-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/CHART-TOOLTIP-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-534/README.md). It configures the built-in Chart.js tooltip painted into the canvas and preserves the existing single `Enabled` parameter and `ChartTooltipPlugin` JSON shape. Parameter changes mutate the registered plugin in place; safe disposal removes it. It introduces no tooltip DOM, role, focus stop or keyboard model. Chart owns the canvas, active keyboard point/live region, data alternative, theme, RTL and responsive sizing. See [migration M108](../design/MIGRATION-IMPACT-LEDGER.md).
+
 ## Independent Colors child contract
 
 The parameterless `Colors` child is documented independently under [Colors v3 (#530)](colors.md), with its own [design/API contract](../design/COLORS-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/COLORS-API-ASSET-INVENTORY.md) and [evidence](../quality/evidence/issue-530/README.md). It only opts into Chart.js automatic dataset coloring; it does not own the canvas, palette tokens, RTL, accessibility, keyboard behavior, sizing or animation. Chart remains the single owner of those parent-level concerns. See [migration M98](../design/MIGRATION-IMPACT-LEDGER.md).
@@ -77,7 +81,6 @@ A canvas does not expose its plotted data as a semantic HTML table. Consumers sh
 The chart canvas is keyboard-operable without adding a public component parameter: it joins the Tab order, announces the first point on focus, uses ArrowLeft/ArrowRight to move between points (reversed in RTL), ArrowUp/ArrowDown to change series, Home/End to jump to the first/last point, and Escape to clear the active point. The currently selected series/category/value is announced in a polite live region; Chart.js also displays its active tooltip.
 
 Points are not emitted as separate semantic DOM controls. The local Edge runtime verifies DOM state, keyboard event handling and live-region text, but does not establish spoken Narrator/NVDA/VoiceOver output, native assistive-technology acceptance or blanket WCAG conformance.
-
 
 ## Demo companion-data view
 
