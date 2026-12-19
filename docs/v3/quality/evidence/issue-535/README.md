@@ -36,19 +36,20 @@
 | Docs/Skill/Markdown checks | Passed; 622 Markdown files checked, no findings. |
 | Public API inventory | Audit --check passed (140 source candidates / 66 families); 20 inventory tests passed. |
 | Production InteractiveServer Edge/CDP runtime | 11 passed / 0 failed; Persian RTL, same-instance live changes, data order, keyboard, 320px and zero runtime/network errors. |
-| Dedicated production InteractiveWebAssembly runtime — Chrome | 11 passed / 0 failed; actual WebAssembly hydration, keyboard metadata, live XScale, Persian RTL, numeric point order and 320px layout. |
-| Dedicated production InteractiveWebAssembly runtime — Edge | 11 passed / 0 failed; same acceptance and no console/HTTP/network errors. |
-| Hosted compatibility workflow (run 50484499935, head a0bfaf82) | 38 successful jobs, 0 failures, 5 conditionally skipped, 0 pending; includes the two XScale WASM jobs. |
+| Dedicated production InteractiveWebAssembly runtime — Chrome | 12 passed / 0 failed; actual WebAssembly hydration, keyboard metadata recovery after simulated host DOM reconciliation, live XScale, Persian RTL, numeric point order and 320px layout. |
+| Dedicated production InteractiveWebAssembly runtime — Edge | 12 passed / 0 failed; same recovery and live XScale acceptance, with no console/HTTP/network errors. |
+| Hosted compatibility workflow (run 50491300904, PR head 23bb6557) | 38 successful jobs, 0 failures, 5 conditionally skipped, 0 pending; both exact-head XScale WASM jobs and the Chrome Vite/ESM parity gate passed. |
 | Full Release solution build | Passed; 0 warnings / 0 errors. |
 | Full Release solution tests | 1,007 passed / 0 failed / 0 skipped. |
 | node --check for runtime probe | Passed. |
 
 ## Production InteractiveWebAssembly runtime
 
-The dedicated production WebAssembly probes ran on 2026-12-19 against implementation commit a0bfaf827272760da7b6dbcf96a2c75d02514a4f. Chrome job 155773514027 and Edge job 155773514181 each passed 11/11 assertions (0 browser errors, 0 assertion failures). The browser reports confirm renderer=WebAssembly, role=img, tabindex=0, aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape", and aria-describedby referencing the Persian semantic description plus generated keyboard help/status nodes. The same Chart adapter and Chart.js instance survive Display true → false → true and live title changes from "اندازه‌گیری" to "اندازه‌گیری · عنوان زنده". Numeric Scatter X values remain [3, 5, 10, 12, 16]. The 320px viewport has body width 305px and a 239.4px canvas inside its 239.4px host. Both reports record no console, HTTP, network or runtime errors.
+The dedicated production WebAssembly probes ran on 2026-12-19 against the final adapter implementation in commit c42ae5cff8196fced57f3d7e5154b03aa9616c31; the PR head includes the Windows line-ending-safe parity gate at 23bb6557a38088724f45ac56a50832af4c54c899. Hosted workflow run 50491300904 executed Chrome job 155794395672 and Edge job 155794395644; both passed 12/12 assertions (0 browser errors, 0 assertion failures). The probe deliberately removes tabindex, aria-keyshortcuts and the keyboard help/status nodes; the observer restores them once and links them through aria-describedby without duplicate nodes or MutationObserver feedback. The browser reports confirm renderer=WebAssembly, role=img, tabindex=0, aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape", and aria-describedby referencing the Persian semantic description plus generated keyboard help/status nodes. The same Chart adapter and Chart.js instance survive Display true → false → true and live title changes from "اندازه‌گیری" to "اندازه‌گیری · عنوان زنده". Numeric Scatter X values remain [3, 5, 10, 12, 16]. The 320px viewport has body width 305px and a 239.4px canvas inside its 239.4px host. Both reports record no console, HTTP, network or runtime errors.
 
-- Chrome evidence artifact: https://github.com/vrassouli/Bluent/actions/runs/50484499935/artifacts/17308044597
-- Edge evidence artifact: https://github.com/vrassouli/Bluent/actions/runs/50484499935/artifacts/17308403176
+- Chrome evidence artifact: https://github.com/vrassouli/Bluent/actions/runs/50491300904/artifacts/17311730280
+- Edge evidence artifact: https://github.com/vrassouli/Bluent/actions/runs/50491300904/artifacts/17311232060
+- Vite/static ESM parity artifact: https://github.com/vrassouli/Bluent/actions/runs/50491300904/artifacts/17310604239
 
 ## Production InteractiveServer runtime
 

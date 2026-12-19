@@ -59,7 +59,7 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 git diff --check
 ~~~
 
-The production InteractiveServer and WebAssembly probes independently verify adapter input and actual Chart.js options.scales.x across initial, hidden, changed-title and restored states on the same adapter/chart. Both Persian RTL fixtures check computed canvas direction, keyboard/accessibility ownership, numeric point order, Persian semantic table and narrow sizing. The hosted XScale WebAssembly job runs in Chrome and Edge; each passes 11/11 direct assertions. The hosted Chrome job also runs the TypeScript/Vite build and checks that the generated ESM bundle exactly matches the shipped static web asset. Browser-emulated preferences are not native OS/AT acceptance.
+The production InteractiveServer and WebAssembly probes independently verify adapter input and actual Chart.js options.scales.x across initial, hidden, changed-title and restored states on the same adapter/chart. Both Persian RTL fixtures check computed canvas direction, keyboard/accessibility ownership, numeric point order, Persian semantic table and narrow sizing. The hosted XScale WebAssembly job runs in Chrome and Edge; each passes 12/12 direct assertions, including deliberate DOM reconciliation and keyboard metadata recovery. The hosted Chrome job also runs the TypeScript/Vite build and checks that the generated ESM bundle exactly matches the shipped static web asset. Browser-emulated preferences are not native OS/AT acceptance.
 
 ## Release boundary
 
