@@ -1397,6 +1397,7 @@
       ],
       "existingConsumerExampleFiles": [
         "docs/components/chart.md",
+        "docs/v3/components/chart-y-scale.md",
         "src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor"
       ],
       "scenarioId": null,

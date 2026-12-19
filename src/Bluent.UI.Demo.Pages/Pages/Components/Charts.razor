@@ -260,12 +260,13 @@
             </Chart>
 
             <h4>Scatter</h4>
-            <Chart role="img" aria-label="Scatter plot of measurement points">
+            <Chart role="img" aria-label="Scatter plot of measurement points" aria-describedby="scatter-y-scale-description">
                 <Title Text="Measurement scatter" />
                 <XScale Text="Measurement" />
                 <YScale Text="Observed value" />
                 <Dataset ChartType="ChartType.Scatter" Data="_scatter" Label="Measurements" />
             </Chart>
+            <p id="scatter-y-scale-description">Y is a numeric vertical axis: larger values appear nearer the top. RTL changes text flow; it does not invert the numeric Y domain or reorder source points.</p>
         </section>
 
         <h3>Dataset key alignment</h3>

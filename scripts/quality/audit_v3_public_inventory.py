@@ -87,7 +87,7 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI.Charts', 'Title'): (533, 'docs/components/chart.md', 'markup'),
     ('Bluent.UI.Charts', 'Tooltip'): (534, 'src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor', 'markup'),
     ('Bluent.UI.Charts', 'XScale'): (535, 'src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor', 'markup'),
-    ('Bluent.UI.Charts', 'YScale'): (536, 'docs/components/chart.md', 'markup'),
+    ('Bluent.UI.Charts', 'YScale'): (536, 'docs/v3/components/chart-y-scale.md', 'markup'),
     ('Bluent.UI.Diagrams', 'Line'): (537, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Diagrams', 'Rect'): (538, 'docs/components/diagram-shapes.md', 'markup'),
     ('Bluent.UI.Utilities', 'AppBusyIndicator'): (490, 'src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor', 'markup'),
