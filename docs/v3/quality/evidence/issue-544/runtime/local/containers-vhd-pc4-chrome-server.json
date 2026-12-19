@@ -1,11 +1,11 @@
 {
   "issue": 544,
-  "commit": "1a5a321ac7914f5569dcb1d85656c35616e6dcf7",
+  "commit": "a8e9234522767a6ed976b388d3868399746e5788",
   "headRef": "v3/issue-544-containers",
   "browser": "VHD-PC4-Chrome",
   "renderMode": "Server",
   "route": "/compatibility/containers-server",
-  "startedAt": "2026-12-19T14:16:05.011Z",
+  "startedAt": "2026-12-19T14:26:48.179Z",
   "checks": [
     {
       "name": "Production publish contains Blazor runtime",
@@ -15,7 +15,7 @@
     {
       "name": "Production route returns HTTP 200",
       "pass": true,
-      "details": "http://127.0.0.1:55504/compatibility/containers-server"
+      "details": "http://127.0.0.1:58202/compatibility/containers-server"
     },
     {
       "name": "Interactive renderer attached",
@@ -218,15 +218,15 @@
     "containers-vhd-pc4-chrome-server-desktop.png",
     "containers-vhd-pc4-chrome-server-320px.png"
   ],
-  "completedAt": "2026-12-19T14:16:16.651Z",
+  "completedAt": "2026-12-19T14:27:05.571Z",
   "errors": [],
-  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:55504\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-c31B5C\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
+  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:58202\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-Ql36tu\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
   "browserLog": "",
   "cleanup": {
     "supported": true,
-    "output": "terminated=3 remaining=0"
+    "output": "terminated=4 remaining=0"
   },
-  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; installed Chrome/Edge; browser-emulated RTL/reduced-motion/forced-colors; owned process cleanup verified",
+  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; installed Chrome/Edge; browser-emulated RTL/reduced-motion/forced-colors; owned process cleanup verified; after sync with bluent-v3 XScale (#535)",
   "screenshotEvidence": [
     {
       "file": "containers-vhd-pc4-chrome-server-rtl.png",
@@ -237,31 +237,31 @@
     },
     {
       "file": "containers-vhd-pc4-chrome-server-reduced-motion.png",
-      "width": 764,
+      "width": 749,
       "height": 445,
-      "bytes": 29888,
-      "sha256": "75c78e4542b25511a66ad96d8982929f357dca88031d4db8e5a0223693c69bce"
+      "bytes": 29372,
+      "sha256": "a1720429fe28a907df8627d92923e7bdc5f277381dfcd918862545e0bb56a6b9"
     },
     {
       "file": "containers-vhd-pc4-chrome-server-forced-colors.png",
       "width": 749,
       "height": 445,
-      "bytes": 24550,
-      "sha256": "69c09f88159f7aa30d177eef298960f6d89d80f69627049b6743b5f378dcdb0e"
+      "bytes": 24283,
+      "sha256": "532a4641c5cbc39057e72713f70ebc8d76a1cb3e316cd488bf316c578a0360f8"
     },
     {
       "file": "containers-vhd-pc4-chrome-server-desktop.png",
       "width": 764,
       "height": 445,
-      "bytes": 30618,
-      "sha256": "3823001c14cff82f8f75999de74bb40ecf5381c2fdeff336ce904e9a4b84cba8"
+      "bytes": 30362,
+      "sha256": "97ed28102440a00fb516f581cf1359148490480408c771a6e44cd8d37d8c4009"
     },
     {
       "file": "containers-vhd-pc4-chrome-server-320px.png",
       "width": 320,
       "height": 816,
-      "bytes": 30434,
-      "sha256": "9211b2d4493d4e5ea711bdbd984e4cc6eecc31234a95e40e4743dbe5de77c168"
+      "bytes": 30219,
+      "sha256": "a297eb3c05527b2d7a5b4f3d9b16413a8a379b3b4d92b4502d09bdbf818e6b7f"
     }
   ],
   "evidenceFiles": [

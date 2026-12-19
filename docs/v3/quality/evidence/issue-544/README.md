@@ -32,11 +32,13 @@ The initial implementation checkpoint (`5e7b6ab4c46a06905b41b74f4d0b1e87a55ce29`
 - Markdown links: 614 Markdown files, PASS.
 - `git diff --check`: PASS.
 
+After synchronizing with Chart XScale (#535), the merged task worktree was revalidated: npm Charts TypeScript/Vite production build PASS; `ContainersHostTests` 5/5; `XScaleRenderSemanticsTests` 13/13; full Release solution build 0 warnings/0 errors; full Release solution tests **1,012/1,012**; docs contract 0 findings; Skill contract 7 files/0 errors; 627 Markdown files link-checked; both browser probes pass Node syntax and `git diff --check`. Containers now owns Migration Ledger entry M111 (XScale is M110).
+
 Both dedicated interactive probe projects (`Bluent.UI.Demo.Interactive.Client` and `Bluent.UI.Demo.SSR`) build in Release. The probes use `CompatibilityLayout`, which deliberately has no global `Containers` host, and mount one host inside the interactive page boundary.
 
 ## Local production-published runtime matrix
 
-Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, with real installed Chrome and Edge, at probe/source commit `1a5a321ac7914f5569dcb1d85656c35616e6dcf7` on `v3/issue-544-containers`.
+Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, with real installed Chrome and Edge, at probe/source commit `a8e9234522767a6ed976b388d3868399746e5788` on `v3/issue-544-containers`.
 
 **4/4 browser/render-mode cells passed; 68/68 assertions passed; zero runtime exceptions; zero failed checks.** Each cell passed 17/17 assertions.
 
@@ -47,7 +49,7 @@ Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, 
 | Edge | InteractiveServer | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [RTL](runtime/local/containers-vhd-pc4-edge-server-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-edge-server-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-edge-server-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
 | Edge | InteractiveWebAssembly | PASS 17/17 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [RTL](runtime/local/containers-vhd-pc4-edge-wasm-rtl.png) · [reduced motion](runtime/local/containers-vhd-pc4-edge-wasm-reduced-motion.png) · [forced colors](runtime/local/containers-vhd-pc4-edge-wasm-forced-colors.png) · [desktop](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
 
-Every local JSON report records the exact source SHA/ref, every assertion, both screenshot dimensions/byte counts/SHA-256 hashes, and scoped process cleanup. Each cleanup reports `terminated=3 remaining=0`; a post-run process scan found **zero** remaining Chrome/Edge processes belonging to the unique `bluent-v3-containers-544-*` test profile. Cleanup is restricted to those owned test processes; the normal browser profile is never targeted.
+Every local JSON report records the exact source SHA/ref, every assertion, both screenshot dimensions/byte counts/SHA-256 hashes, and scoped process cleanup. Each cleanup reports `terminated=3` or `terminated=4` with `remaining=0`; a post-run process scan found **zero** remaining Chrome/Edge processes belonging to the unique `bluent-v3-containers-544-*` test profile. Cleanup is restricted to those owned test processes; the normal browser profile is never targeted.
 
 The 17 assertions per cell cover Production publish assets and HTTP 200, interactive renderer attachment, an actual pointer input invoking the Blazor callback exactly once, visible Toast title/message, polite live-region content, native Button focusability, trusted Enter activation, trusted Space activation, mirrored LTR/RTL Toast placement and direction-aware slide animation, reduced-motion animation duration of at most 1ms, forced-colors system foreground/background/border with no shadow, 320px no-horizontal-overflow, and no uncaught browser runtime exception.
 
@@ -60,7 +62,7 @@ Previously completed hosted runs:
 - [Run 50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047): **30/30 jobs successful**, including all four dedicated Containers browser/render-mode cells for the initial probe version.
 - [Run 50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258): **30/30 jobs successful**, including all four Chrome/Edge × Server/WASM cells with the 14-assertion keyboard-enhanced probe.
 
-Run [50491923016](https://github.com/vrassouli/Bluent/actions/runs/50491923016) was dispatched against PR head `c8f079c4c6d7b11efa31a11c6d94f62fc8ce7caa`. This documentation refresh changes only the evidence/reference text; the exact final head will be re-run after this commit and recorded in PR #712.
+Run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) ran against the superseded pre-base-sync head `f3592a21` and was cancelled when the branch was synchronized with the newer XScale (#535) base. It had no failed jobs; the interrupted browser cells are superseded by the complete local 4/4 matrix on merge commit `a8e92345`. A fresh hosted run will be dispatched against the exact final documentation head after this evidence update is committed.
 
 ## Accessibility and visual acceptance boundaries
 
