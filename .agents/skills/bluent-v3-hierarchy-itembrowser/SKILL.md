@@ -1,6 +1,6 @@
 # Bluent v3 HierarchyItemBrowser — Issue #539
 
-> Active, unreleased v3 task branch: `v3/issue-539-hierarchy-item-browser` → `bluent-v3`. Use this Skill when implementing, reviewing or debugging the standalone file-browser composition. It is separate from the location-tree component in #491. The legacy 2.x docs and package remain authoritative for released consumers.
+> Implemented and merged into `bluent-v3` via PR #705 on 2026-12-19 (merge commit `1392bf3db16df7616f36ef289fe049f92b1d4101`). Issue #539 is closed. This is unreleased v3 work, not a 2.x package release. Use this Skill as the post-merge reference for the standalone file-browser composition; it is separate from the location-tree component in #491.
 
 ## Sources of truth
 
@@ -8,7 +8,7 @@
 - Canonical reference: `docs/v3/components/hierarchy-item-browser.md`
 - Design/API contract: `docs/v3/design/HIERARCHY-ITEM-BROWSER-DESIGN-AND-API-CONTRACT.md`
 - Source/API inventory: `docs/v3/design/HIERARCHY-ITEM-BROWSER-API-ASSET-INVENTORY.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M104
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M105
 - Evidence: `docs/v3/quality/evidence/issue-539/README.md`
 - Owned Penpot: **Bluent v3 Design System**, Page 123 `0d7c2902-eb0f-8016-8009-1dc124ea528a`; anatomy `0d7c2902-eb0f-8016-8009-1dc12502e980`; state matrix `0d7c2902-eb0f-8016-8009-1dc1b01824ac`; accessibility/keyboard `0d7c2902-eb0f-8016-8009-1dc1b412e861`. These are AI-authored engineering boards, not human sign-off or pixel-diff certification.
 - Parent location tree: `src/Bluent.UI.Utilities/Hierarchy/HierarchyTreeBrowser.razor(.cs)` and `.agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md`
@@ -47,4 +47,4 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 git diff --check
 ```
 
-Before Review, run the focused and full solution tests plus Chrome/Edge WebAssembly and production InteractiveServer interaction/reflow evidence where supported. Record native Windows Contrast Themes, physical touch and spoken assistive technology only when actually tested. Keep all work on `v3/issue-539-hierarchy-item-browser`; PR base is `bluent-v3`. Never merge into `Dev`, `main` or stable 2.x; do not publish or deploy packages.
+Post-merge reference: PR #705 is merged into `bluent-v3` as `1392bf3db16df7616f36ef289fe049f92b1d4101` and Issue #539 is closed. Native Windows Contrast Themes, physical touch and spoken assistive technology should only be claimed where separately evidenced. No merge into `Dev`/`main`, stable 2.x release, NuGet publish or deployment is implied.

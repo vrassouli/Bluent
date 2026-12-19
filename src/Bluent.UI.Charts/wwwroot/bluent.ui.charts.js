@@ -9768,7 +9768,7 @@ class Gt {
     for (const A of ["title", "subtitle"]) {
       const k = v[A];
       k !== !1 && (G[A] = {
-        color: a,
+        color: A === "subtitle" ? l : a,
         ...k ?? {}
       });
     }
