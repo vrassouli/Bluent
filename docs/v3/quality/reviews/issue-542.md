@@ -4,6 +4,7 @@
 **Review type:** AI-performed engineering, API, design, runtime and accessibility review
 **Target branch:** bluent-v3
 **Status:** Local implementation acceptance checks passed; hosted exact-head CI / PR acceptance pending.
+**Reviewed implementation and local-evidence commit:** 64d1f508f59e8607e9424fac6e8b65d9a39a8000
 
 ## Scope reviewed
 
