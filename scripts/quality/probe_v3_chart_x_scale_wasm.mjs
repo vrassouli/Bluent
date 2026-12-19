@@ -40,7 +40,7 @@ async function waitFor(fn,ms,label){
 }
 async function screenshot(label){
   const result=await send("Page.captureScreenshot",{format:"png",fromSurface:true});
-  const path=join(evidenceDir,"${browserName.toLowerCase()}-xscale-wasm-"+label+".png");
+  const path=join(evidenceDir,browserName.toLowerCase()+"-xscale-wasm-"+label+".png");
   await writeFile(path,Buffer.from(result.data,"base64"));
   return path;
 }
@@ -155,7 +155,7 @@ try{
   report.finishedAt=new Date().toISOString();
   report.passed=checks.filter(item=>item.passed).length;
   report.failed=checks.filter(item=>!item.passed).length;
-  const path=join(evidenceDir,"${browserName.toLowerCase()}-xscale-wasm-runtime.json");
+  const path=join(evidenceDir,browserName.toLowerCase()+"-xscale-wasm-runtime.json");
   await writeFile(path,JSON.stringify(report,null,2)+"\n","utf8");
   await rm(profile,{recursive:true,force:true}).catch(()=>{});
   console.log(JSON.stringify({report:path,passed:report.passed,failed:report.failed,errors:errors.length},null,2));
