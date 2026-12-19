@@ -1,0 +1,183 @@
+{
+  "issue": 544,
+  "commit": "10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06",
+  "headRef": "v3/issue-544-containers",
+  "browser": "VHD-PC4-Chrome",
+  "renderMode": "Server",
+  "route": "/compatibility/containers-server",
+  "startedAt": "2026-12-19T13:01:55.467Z",
+  "checks": [
+    {
+      "name": "Production publish contains Blazor runtime",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Production route returns HTTP 200",
+      "pass": true,
+      "details": "http://127.0.0.1:51891/compatibility/containers-server"
+    },
+    {
+      "name": "Interactive renderer attached",
+      "pass": true,
+      "details": {
+        "mode": "Server",
+        "route": "/compatibility/containers-server"
+      }
+    },
+    {
+      "name": "Toast trigger is present and enabled",
+      "pass": true,
+      "details": {
+        "found": true,
+        "disabled": false,
+        "counter": "Clicks: 0",
+        "x": 128.2578125,
+        "y": 176.046875,
+        "width": 159.421875,
+        "height": 32,
+        "hit": true
+      }
+    },
+    {
+      "name": "Initial click count is zero",
+      "pass": true,
+      "details": "Clicks: 0"
+    },
+    {
+      "name": "Pointer target is the actual Toast trigger",
+      "pass": true,
+      "details": {
+        "found": true,
+        "disabled": false,
+        "counter": "Clicks: 0",
+        "x": 128.2578125,
+        "y": 176.046875,
+        "width": 159.421875,
+        "height": 32,
+        "hit": true
+      }
+    },
+    {
+      "name": "Blazor click callback fires exactly once",
+      "pass": true,
+      "details": "Clicks: 1"
+    },
+    {
+      "name": "Success Toast title and message are visible",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 1",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 1 | Interactive Server interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  |  | ",
+        "liveHasTitle": true,
+        "count": 1
+      }
+    },
+    {
+      "name": "Toast is announced through a live region",
+      "pass": true,
+      "details": "Clicks: 1 | Interactive Server interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  |  | "
+    },
+    {
+      "name": "Toast trigger is focusable as a native button",
+      "pass": true,
+      "details": {
+        "found": true,
+        "tag": "BUTTON",
+        "tabIndex": 0,
+        "focused": true
+      }
+    },
+    {
+      "name": "Keyboard Enter invokes the Toast callback exactly once",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 2",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 2 | Interactive Server interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  | ",
+        "liveHasTitle": true,
+        "count": 2,
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Keyboard Space invokes the Toast callback exactly once",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 3",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 3 | Interactive Server interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive Server notification. | ",
+        "liveHasTitle": true,
+        "count": 3,
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 0
+          },
+          {
+            "trusted": true,
+            "detail": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal overflow",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "toastVisible": true
+      }
+    },
+    {
+      "name": "No uncaught browser runtime exceptions",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "exceptions": [],
+  "result": "pass",
+  "screenshots": [
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-chrome-server-desktop.png",
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-chrome-server-320px.png"
+  ],
+  "completedAt": "2026-12-19T13:02:05.147Z",
+  "errors": [],
+  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:51891\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-ef8Ngz\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
+  "browserLog": "",
+  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; real installed browser",
+  "screenshotEvidence": [
+    {
+      "file": "containers-vhd-pc4-chrome-server-desktop.png",
+      "width": 749,
+      "height": 445,
+      "bytes": 29378,
+      "sha256": "80517e5c961b3997dfd7ad6261879e3379367f91eae24c9dc5f4e11a6840a48d"
+    },
+    {
+      "file": "containers-vhd-pc4-chrome-server-320px.png",
+      "width": 320,
+      "height": 816,
+      "bytes": 30252,
+      "sha256": "ff6f537fe535fef28e3177a2dae1501c836835204235707fd727fac64ecf5d13"
+    }
+  ],
+  "evidenceFiles": [
+    "containers-vhd-pc4-chrome-server-desktop.png",
+    "containers-vhd-pc4-chrome-server-320px.png"
+  ]
+}

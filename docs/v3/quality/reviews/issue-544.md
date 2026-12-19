@@ -1,4 +1,4 @@
-# Issue #544 — delegated AI review record
+# Issue #544 Ã¢â‚¬â€ delegated AI review record
 
 ## Scope
 
@@ -18,12 +18,15 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Full Release solution tests: 984/984.
 - [x] Docs contract, Skill contract, 614 Markdown links and diff check pass.
 - [x] Dedicated InteractiveServer and WebAssembly probe sources compile in their real hosting projects.
-- [x] Production Containers probe wired to the existing base-branch Chrome/Edge × Server/WASM compatibility matrix, with an exact PR-head/manual-dispatch ref guard and retained artifacts; execution remains pending.
-- [ ] Production InteractiveServer circuit handshake and event/Toast behavior.
-- [ ] InteractiveWebAssembly runtime event/Toast behavior.
-- [ ] Keyboard/focus/RTL/320px/Light-Dark/reduced-motion/forced-colors visual/accessibility review.
+- [x] Production Containers probe wired to the existing base-branch Chrome/Edge Ãƒâ€” Server/WASM compatibility matrix, with an exact PR-head/manual-dispatch ref guard and retained artifacts; execution remains pending.
+- [x] Local production-published InteractiveServer behavior in Chrome and Edge (28/28 assertions total, including native Enter/Space activation); hosted exact-head CI remains a separate gate.
+- [x] Local production-published InteractiveWebAssembly event/Toast behavior in Chrome and Edge (28/28 assertions total, including native Enter/Space activation); hosted exact-head CI remains a separate gate.
+- [x] Native Button focusability and trusted Enter/Space activation; 320px no-overflow verified across Chrome/Edge × Server/WASM (56/56 assertions).
+- [ ] RTL, Light/Dark, reduced-motion and forced-colors visual/accessibility review; full Tab-order/focus-ring, native OS contrast and spoken assistive-technology checks remain unclaimed.
 - [ ] Native OS contrast and spoken assistive-technology checks (not claimed unless actually run).
-- [ ] Exact-head hosted PR CI.
+- [ ] Exact-head hosted PR CI, including the dedicated Containers browser assertions.
+
+- [x] VHD-PC4 local Production-published Chrome/Edge Ã— InteractiveServer/WebAssembly matrix: 4/4 cells, 56/56 assertions, zero runtime exceptions; all four JSON reports and eight desktop/320px PNGs are retained in the issue Evidence directory at source commit `10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06`.
 
 ## Findings and decisions
 

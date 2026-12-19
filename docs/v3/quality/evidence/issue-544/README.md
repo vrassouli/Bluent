@@ -43,3 +43,16 @@ The source/API, one-host-per-scope guard, DI lifetime, child host ownership, dis
 4. Exact-head hosted PR CI.
 
 Keep Issue #544 and Project #5 in **In progress** until the runtime evidence and exact-head CI gates are resolved.
+
+## Local production-published runtime matrix — 2026-12-19
+
+Executed on VHD-PC4 against the Production-published Demo.SSR host, at source commit `10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06` (task ref `v3/issue-544-containers`). Each cell passed **14/14 assertions**; total **4/4 browser/render-mode cells, 56/56 assertions, zero failed checks, zero uncaught runtime exceptions**.
+
+| Browser | Render mode | Result | Evidence |
+| --- | --- | --- | --- |
+| Chrome | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-server.json) · [desktop](runtime/local/containers-vhd-pc4-chrome-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-server-320px.png) |
+| Chrome | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-wasm.json) · [desktop](runtime/local/containers-vhd-pc4-chrome-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-wasm-320px.png) |
+| Edge | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [desktop](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
+| Edge | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [desktop](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
+
+Each cell verifies production publish assets and HTTP 200, attached interactive renderer, a real pointer click reaching the Blazor callback exactly once, visible Toast title/message, polite live-region announcement, native Button focusability, trusted Enter and Space activation (each exactly once), 320px no-horizontal-overflow, and no uncaught browser runtime exception. These are local installed-browser results, not hosted CI, spoken screen-reader acceptance, native Windows contrast, RTL, full Tab-order/focus-ring, or theme acceptance.

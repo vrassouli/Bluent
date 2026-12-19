@@ -1,0 +1,183 @@
+{
+  "issue": 544,
+  "commit": "10a8d9a8bc55f26ad7a4e3b050c5e4eaffb2ad06",
+  "headRef": "v3/issue-544-containers",
+  "browser": "VHD-PC4-Edge",
+  "renderMode": "WASM",
+  "route": "/compatibility/containers-webassembly",
+  "startedAt": "2026-12-19T13:02:30.238Z",
+  "checks": [
+    {
+      "name": "Production publish contains Blazor runtime",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Production route returns HTTP 200",
+      "pass": true,
+      "details": "http://127.0.0.1:60980/compatibility/containers-webassembly"
+    },
+    {
+      "name": "Interactive renderer attached",
+      "pass": true,
+      "details": {
+        "mode": "WASM",
+        "route": "/compatibility/containers-webassembly"
+      }
+    },
+    {
+      "name": "Toast trigger is present and enabled",
+      "pass": true,
+      "details": {
+        "found": true,
+        "disabled": false,
+        "counter": "Clicks: 0",
+        "x": 127.9453125,
+        "y": 175.734375,
+        "width": 159.421875,
+        "height": 32,
+        "hit": true
+      }
+    },
+    {
+      "name": "Initial click count is zero",
+      "pass": true,
+      "details": "Clicks: 0"
+    },
+    {
+      "name": "Pointer target is the actual Toast trigger",
+      "pass": true,
+      "details": {
+        "found": true,
+        "disabled": false,
+        "counter": "Clicks: 0",
+        "x": 127.9453125,
+        "y": 175.734375,
+        "width": 159.421875,
+        "height": 32,
+        "hit": true
+      }
+    },
+    {
+      "name": "Blazor click callback fires exactly once",
+      "pass": true,
+      "details": "Clicks: 1"
+    },
+    {
+      "name": "Success Toast title and message are visible",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 1",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 1 | Interactive WebAssembly interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  |  | ",
+        "liveHasTitle": true,
+        "count": 1
+      }
+    },
+    {
+      "name": "Toast is announced through a live region",
+      "pass": true,
+      "details": "Clicks: 1 | Interactive WebAssembly interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  |  | "
+    },
+    {
+      "name": "Toast trigger is focusable as a native button",
+      "pass": true,
+      "details": {
+        "found": true,
+        "tag": "BUTTON",
+        "tabIndex": 0,
+        "focused": true
+      }
+    },
+    {
+      "name": "Keyboard Enter invokes the Toast callback exactly once",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 2",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 2 | Interactive WebAssembly interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  | ",
+        "liveHasTitle": true,
+        "count": 2,
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Keyboard Space invokes the Toast callback exactly once",
+      "pass": true,
+      "details": {
+        "counter": "Clicks: 3",
+        "title": true,
+        "message": true,
+        "visibleTitle": true,
+        "liveText": "Clicks: 3 | Interactive WebAssembly interactive renderer ready |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. |  | Containers host is active\nThe shared Toast host rendered this Interactive WebAssembly notification. | ",
+        "liveHasTitle": true,
+        "count": 3,
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 0
+          },
+          {
+            "trusted": true,
+            "detail": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no horizontal overflow",
+      "pass": true,
+      "details": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304,
+        "toastVisible": true
+      }
+    },
+    {
+      "name": "No uncaught browser runtime exceptions",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "exceptions": [],
+  "result": "pass",
+  "screenshots": [
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-edge-wasm-desktop.png",
+    "C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-544-keyboard-evidence\\containers-vhd-pc4-edge-wasm-320px.png"
+  ],
+  "completedAt": "2026-12-19T13:02:45.262Z",
+  "errors": [],
+  "hostLog": "info: Microsoft.Hosting.Lifetime[14]\r\n      Now listening on: http://127.0.0.1:60980\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Application started. Press Ctrl+C to shut down.\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Hosting environment: Production\r\ninfo: Microsoft.Hosting.Lifetime[0]\r\n      Content root path: C:\\Users\\Vahid\\AppData\\Local\\Temp\\bluent-v3-containers-544-rPOPn8\\published\r\nwarn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]\r\n      Failed to determine the https port for redirect.\r\n",
+  "browserLog": "",
+  "executionEnvironment": "Local VHD-PC4; Production-published Demo.SSR; real installed browser",
+  "screenshotEvidence": [
+    {
+      "file": "containers-vhd-pc4-edge-wasm-desktop.png",
+      "width": 741,
+      "height": 457,
+      "bytes": 31229,
+      "sha256": "856c76881f2a519b9f2690ed9d2832265d0d5dcb44fe81aaf5de9bb8f3c4b7ed"
+    },
+    {
+      "file": "containers-vhd-pc4-edge-wasm-320px.png",
+      "width": 320,
+      "height": 816,
+      "bytes": 32671,
+      "sha256": "06e8f9dc7a235a86a38345a243d44d8b387ba54acc912736ec26fa73157c74cf"
+    }
+  ],
+  "evidenceFiles": [
+    "containers-vhd-pc4-edge-wasm-desktop.png",
+    "containers-vhd-pc4-edge-wasm-320px.png"
+  ]
+}
