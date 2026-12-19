@@ -14,7 +14,7 @@
 - X-axis sibling: [XScale](chart-x-scale.md)
 - Design: [YScale design/API contract](../design/CHART-Y-SCALE-DESIGN-AND-API-CONTRACT.md)
 - Inventory: [YScale API/asset inventory](../design/CHART-Y-SCALE-API-ASSET-INVENTORY.md)
-- Migration: M112
+- Migration: M113
 - Demo: `/components/charts`, `Charts.razor`; live axis editor in `DynamicChartBuilder.razor`
 - Tests: `tests/RegexSampleGeneratorTest/YScaleRenderSemanticsTests.cs`
 - InteractiveServer probe: `/compatibility/chart-y-scale-server`

@@ -1,0 +1,84 @@
+﻿@page "/components/containers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Services.Abstractions
+@inject IToastService ToastService
+
+<PageTitle>Containers | Bluent</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="Containers"
+                        Purpose="Provide one shared rendering host for service-driven Dialog, Drawer, Popover, Tooltip and Toast surfaces in an interactive Bluent application."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="Containers is a parameterless composition root; consumers request surfaces through the public overlay service interfaces."
+                        SourcePath="Containers.razor"
+                        Notes="This page uses the Containers instance already mounted by the active demo layout. It deliberately does not render another host." />
+
+        <h3>Register once, render once</h3>
+        <section class="p-5 rounded-5 shadow-3">
+            <p>
+                Register Bluent services in the app's service collection. The default Scoped lifetime keeps
+                the services and their interactive host aligned to the same DI scope.
+            </p>
+            <pre><code>builder.Services.AddBluentUI();</code></pre>
+            <p>
+                Add one Containers component to the active interactive root layout, not to every
+                route or page:
+            </p>
+            <pre><code>&#64;using Bluent.UI.Components
+
+&lt;main&gt;
+    &#64;Body
+&lt;/main&gt;
+
+&lt;Containers /&gt;</code></pre>
+            <p class="mb-0">
+                A second host in the same DI scope now fails fast with a diagnostic exception. Disposing the
+                current host releases its internal lease so another root can mount when the layout changes.
+            </p>
+        </section>
+
+        <h3 class="mt-6">Try the shared host</h3>
+        <section class="p-5 rounded-5 shadow-3">
+            <p>
+                This Toast request is sent through IToastService. The visible notification is
+                rendered by the Toast host already composed by the layout.
+            </p>
+            <Button Text="Show a success Toast" Appearance="ButtonAppearance.Primary" OnClick="ShowToast" />
+        </section>
+
+        <h3 class="mt-6">Explore each hosted surface</h3>
+        <section class="p-5 rounded-5 shadow-3">
+            <ul>
+                <li><a href="/components/dialogs">Dialogs and message boxes</a> — request a dialog through IDialogService.</li>
+                <li><a href="/components/drawers">Drawers</a> — request a drawer through IDrawerService.</li>
+                <li><a href="/components/popovers">Popovers</a> — explore trigger/surface placement and dismissal.</li>
+                <li><a href="/components/tooltips">Tooltips</a> — inspect non-interactive descriptions and placement.</li>
+                <li><a href="/components/toasts">Toasts</a> — inspect intent, placement, live announcements and dismissal.</li>
+            </ul>
+        </section>
+
+        <h3 class="mt-6">Ownership and hosting boundaries</h3>
+        <section class="p-5 rounded-5 shadow-3">
+            <ul>
+                <li>Containers introduces no role, name, tab stop, keyboard model or live region of its own.</li>
+                <li>Each child host owns its own service subscriptions, pending requests, JS work and disposal.</li>
+                <li>The corresponding Dialog, Drawer, Popover, Tooltip and Toast surface owns its semantics, focus and accessibility behavior.</li>
+                <li>Static SSR by itself is not interactive; service-driven surfaces need an attached interactive renderer.</li>
+                <li>Use one host in each independent interactive DI scope. Do not nest a host inside another host's overlay content.</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+@code {
+    private async Task ShowToast()
+    {
+        await ToastService.ShowAsync(
+            "Containers host is active",
+            config => config
+                .SetMessage("The shared Toast host rendered this notification.")
+                .SetIntend(ToastIntend.Success));
+    }
+}

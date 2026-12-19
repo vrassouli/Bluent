@@ -1219,9 +1219,16 @@ The Charts showcase adds X/Y labels to its numeric Scatter sample; the existing 
 - Add the issue-specific editable Penpot Page 102 boards, canonical MDI reference updates, component design/API contract, API/asset inventory, task Skill and retained AI review/evidence. The boards are AI-authored engineering/design drafts, not human designer sign-off or pixel-diff certification.
 - Migration is additive discoverability, accessibility-label projection, demo, docs and regression coverage only. Existing 2.x source/docs/assets/packages, `Dev`/`main`, stable tags, deployments and releases remain unchanged.
 
+## M112 — Containers shared overlay host, DI scope and duplicate-host enforcement (#544; additive; unreleased)
 
+- Preserve the public Bluent.UI.Components.Containers composition component as parameterless infrastructure. It composes exactly DialogContainer, DrawerContainer, PopoverContainer, TooltipContainer and ToastContainer; do not add a generic overlay slot, parameters, public registry or wrapper-level widget semantics.
+- Keep AddBluentUI(ServiceLifetime lifetime = Scoped) and its existing public signature. The default Scoped lifetime is the supported overlay host arrangement because callers and child hosts must observe the same scoped service instances.
+- Add an internal scoped ContainersHostRegistry and idempotent host lease. Enforce one mounted host per DI scope with a diagnostic duplicate-host exception; release the lease on disposal so replacement interactive roots can mount. The guard does not own child service requests or JS lifetimes.
+- Document one-host placement in the active interactive layout, static SSR limitations, concrete host/service extension boundary, and each child surface's semantic/accessibility ownership. Add the dedicated Containers reference, source/API inventory, design contract, task Skill, discoverable Demo route, focused regression tests and retained evidence.
+- Migration is additive v3 consumer guidance and internal runtime guard behavior. Existing single-host consumers remain source-compatible; consumers that mount multiple hosts in one scope now receive an explicit fail-fast error and must consolidate to one. No new public API, package, CSS, JS asset, localization resource or design token is introduced.
+- Keep v2.x sources/docs/assets, stable Dev/main branches, NuGet packages, tags, deployments and releases unchanged. The v3 implementation remains unreleased and isolated to v3/issue-544-containers.
 
-## M112 — Chart YScale vertical axis contract and evidence (#536; additive; unreleased)
+## M113 — Chart YScale vertical axis contract and evidence (#536; additive; unreleased)
 
 Preserves the existing YScale public API inherited from Scale (`Display : bool = true`, `Text : string? = null`) and its Chart.js scale key `y`. Documents the component's configuration-only ownership boundary and the shared Scale lifecycle delivered with XScale #535: one registration, in-place Display/title updates, optional-title removal/restoration, duplicate-key rejection and idempotent disposal. No public parameter, constructor/getter, JSON option shape, asset, token, localization resource or package dependency is added.
 

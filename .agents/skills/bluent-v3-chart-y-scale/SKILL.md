@@ -10,7 +10,7 @@
 - Canonical reference: `docs/v3/components/chart-y-scale.md`
 - Design/API: `docs/v3/design/CHART-Y-SCALE-DESIGN-AND-API-CONTRACT.md`
 - Inventory: `docs/v3/design/CHART-Y-SCALE-API-ASSET-INVENTORY.md`
-- Migration: M112
+- Migration: M113
 - Penpot: Bluent v3 Design System, Page 129; Board A `e930738c-cbbf-8074-8009-1ef245231d9f`, Board B `e930738c-cbbf-8074-8009-1ef2bb25b19b`.
 - Source: `src/Bluent.UI.Charts/Components/YScale.cs`, `Scale.cs`, `ChartJs/ChartScale.cs`.
 - Parent/runtime: `src/Bluent.UI.Charts/Components/Chart.cs`, `src/Bluent.UI.Charts/ChartJs/ChartJs.cs`, `src/Bluent.UI.Charts.Scripts/src/ChartJs.ts`.
