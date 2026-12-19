@@ -1577,11 +1577,11 @@
         "src/Bluent.UI.Utilities/Hierarchy/HierarchyTreeBrowser.razor"
       ],
       "existingDocumentationFiles": [
-        "docs/components/hierarchy-utilities.md",
+        "docs/v3/components/hierarchy-item-browser.md",
         "docs/v3/components/hierarchy-tree-browser.md"
       ],
       "existingConsumerExampleFiles": [
-        "docs/components/hierarchy-utilities.md",
+        "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyItemBrowsers.razor",
         "src/Bluent.UI.Demo.Pages/Pages/Components/HierarchyTreeBrowsers.razor"
       ],
       "scenarioId": null,

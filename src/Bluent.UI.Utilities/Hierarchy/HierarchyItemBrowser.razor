@@ -1,4 +1,5 @@
 @using Bluent.UI.Components
+@using Microsoft.AspNetCore.Components.Web
 @inherits Bluent.Core.BluentComponentBase
 @namespace Bluent.UI.Utilities
 
@@ -6,34 +7,37 @@
      id="@Id"
      class="@GetComponentClass()"
      style="@Style">
-    <div class="d-flex align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
         <ButtonGroup>
-            <Button Tooltip="Back"
+            <Button Tooltip="@BackButtonTitle"
+                    aria-label="@BackButtonTitle"
                     Icon="@FluentIcons.ArrowLeft"
                     Size="ButtonSize.Small"
                     OnClick="OnGoBack"
-                    disabled="@(!CanGoBack)"/>
-            <Button Tooltip="Forward"
+                    disabled="@(!CanGoBack)" />
+            <Button Tooltip="@ForwardButtonTitle"
+                    aria-label="@ForwardButtonTitle"
                     Icon="@FluentIcons.ArrowRight"
                     Size="ButtonSize.Small"
                     OnClick="OnGoForward"
-                    disabled="@(!CanGoForward)"/>
-            <Button Tooltip="Up"
+                    disabled="@(!CanGoForward)" />
+            <Button Tooltip="@UpButtonTitle"
+                    aria-label="@UpButtonTitle"
                     Icon="@FluentIcons.ArrowUp"
                     Size="ButtonSize.Small"
                     OnClick="OnGoUp"
-                    disabled="@(!CanGoUp)"/>
+                    disabled="@(!CanGoUp)" />
         </ButtonGroup>
 
         <SelectField TValue="int"
                      Value="_selectedSegmentIndex"
                      ValueExpression="() => _selectedSegmentIndex"
                      ValueChanged="SelectedSegmentChanged"
-                     Size="FieldSize.Small">
-            @foreach (var segment in PathSegments)
+                     Size="FieldSize.Small"
+                     aria-label="@PathNavigationTitle">
+            @for (var index = 0; index < PathSegments.Count; index++)
             {
-                var index = PathSegments.IndexOf(segment);
-                <option value="@(index)" selected="@(index == PathSegments.Count - 1)">@segment</option>
+                <option value="@index" selected="@(index == _selectedSegmentIndex)">@PathSegments[index]</option>
             }
         </SelectField>
 
@@ -44,24 +48,24 @@
             <Button Text="@CreateButtonTitle"
                     Icon="@FluentIcons.Add"
                     Size="ButtonSize.Small"
-                    OnClick="CreateNewRootItem"/>
+                    OnClick="CreateNewRootItem" />
         }
     </div>
-    <div class="d-flex flex-fill gap-3 overflow-auto border">
-        <div class="overflow-auto border-end flex-shrink-0" style="width: 180px;">
+    <div class="d-flex flex-fill flex-wrap gap-3 overflow-auto border">
+        <div class="overflow-auto border-end flex-shrink-0" style="width: 180px; max-width: 100%;">
             <HierarchyTreeBrowser @ref="_tree"
                                   GetHierarchyItems="GetHierarchyItems"
                                   RootItemIcon="@RootItemIcon"
                                   RootItemExpandedIcon="@RootItemExpandedIcon"
                                   ItemIcon="@ItemIcon"
                                   RootOnly
-                                  OnPathSelected="OpenPathAsync">
-            </HierarchyTreeBrowser>
+                                  OnPathSelected="OpenPathAsync"
+                                  aria-label="@NavigationTreeTitle" />
         </div>
-        <div class="flex-fill d-flex overflow-auto ps-0 p-3">
+        <div class="flex-fill d-flex overflow-auto ps-0 p-3" style="min-width: 0; flex: 1 1 28rem;" role="region" aria-label="@ItemsListTitle">
             @if (FilteredItems is null || !FilteredItems.Any())
             {
-                <div class="p-5">
+                <div class="p-5" role="status" aria-live="polite">
                     @EmptyMessage
                 </div>
             }
@@ -72,15 +76,16 @@
                     {
                         <ListItem Selected="IsSelected(item)">
                             <div class="d-flex gap-3 align-items-center overflow-auto w-100">
-                                <Icon Value="@GetIcon(item)" Class="fs-4"/>
+                                <Icon Value="@GetIcon(item)" Class="fs-4" aria-hidden="true" />
                                 @if (_newItem == item)
                                 {
                                     <TextField TValue="string?"
                                                Value="@_newItem.Name"
                                                ValueExpression="() => _newItem.Name"
                                                ValueChanged="OnNewItemRenamed"
+                                               aria-label="@NewItemNameLabel"
                                                GainFocus
-                                               Class="flex-fill"/>
+                                               Class="flex-fill" />
                                 }
                                 else if (_renameItem == item)
                                 {
@@ -88,18 +93,22 @@
                                                Value="@_renameItem.Name"
                                                ValueExpression="() => _renameItem.Name"
                                                ValueChanged="OnItemRenamed"
+                                               aria-label="@RenameItemNameLabel"
                                                GainFocus
-                                               Class="flex-fill"/>
+                                               Class="flex-fill" />
                                 }
                                 else
                                 {
-                                    <button type="button"
-                                            class="hierarchy-item-select text-truncate flex-fill"
-                                            aria-pressed="@(IsSelected(item) ? "true" : "false")"
-                                            @onclick="() => ItemSelectionChanged(item, true)"
-                                            @ondblclick="() => HandleItemDoubleClick(item)">
-                                        @item.Name
-                                    </button>
+                                    <div class="flex-fill" @onclick="(MouseEventArgs args) => HandleItemClick(item, args)">
+                                        <Button Text="@item.Name"
+                                                Appearance="ButtonAppearance.Subtle"
+                                                Size="ButtonSize.Medium"
+                                                TextClass="text-truncate"
+                                                Class="w-100 text-start"
+                                                Style="min-width: 0; justify-content: flex-start;"
+                                                aria-pressed="@(IsSelected(item) ? "true" : "false")"
+                                                OnClick="() => ItemSelectionChanged(item, true)" />
+                                    </div>
 
                                     @if (OnRenameItem.HasDelegate || OnDeleteItem.HasDelegate)
                                     {
@@ -107,15 +116,19 @@
                                             @if (OnRenameItem.HasDelegate)
                                             {
                                                 <Button Icon="@FluentIcons.Edit"
+                                                        Tooltip="@RenameButtonTitle"
+                                                        aria-label="@RenameButtonTitle"
                                                         Size="ButtonSize.Small"
-                                                        OnClick="() => Rename(item)"/>
+                                                        OnClick="() => Rename(item)" />
                                             }
 
                                             @if (OnDeleteItem.HasDelegate)
                                             {
                                                 <Button Icon="@FluentIcons.Delete"
+                                                        Tooltip="@DeleteButtonTitle"
+                                                        aria-label="@DeleteButtonTitle"
                                                         Size="ButtonSize.Small"
-                                                        OnClick="() => Delete(item)"/>
+                                                        OnClick="() => Delete(item)" />
                                             }
                                         </ButtonGroup>
                                     }
@@ -127,25 +140,28 @@
             }
         </div>
     </div>
-    <div class="d-flex gap-3 align-items-center">
-        <Label Text="@LabelTitle"/>
+    <div class="d-flex gap-3 align-items-center flex-wrap">
+        <Label Text="@LabelTitle" />
 
         <TextField TValue="string?"
                    Value="@SelectedItemName"
                    ValueExpression="() => SelectedItemName"
                    ValueChanged="OnItemNameChanged"
                    BindValueEvent="oninput"
+                   aria-label="@LabelTitle"
                    Class="flex-fill"
-                   GainFocus/>
+                   Style="min-width: 0;"
+                   GainFocus />
 
         <Button Text="@SelectButtonTitle"
+                aria-label="@SelectButtonTitle"
                 Appearance="ButtonAppearance.Primary"
                 OnClick="HandleSelectClick"
-                disabled="@(!CanSelect)"/>
+                disabled="@(!CanSelect)" />
 
         @if (!HideCancel)
         {
-            <Button Text="@CancelButtonTitle" OnClick="HandleCancelClick"/>
+            <Button Text="@CancelButtonTitle" OnClick="HandleCancelClick" />
         }
     </div>
 </div>
