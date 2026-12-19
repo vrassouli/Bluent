@@ -1,0 +1,465 @@
+{
+  "issue": 540,
+  "sourceCommit": "2780fd048520a661f71c23bd40bf4a072ba0ad62",
+  "browser": "Chrome headless via DevTools Protocol",
+  "mode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
+  "route": "/compatibility/mdi-server",
+  "viewports": [
+    "1440x1000",
+    "320x900"
+  ],
+  "checks": [
+    {
+      "name": "Production-published MDI runtime renders acceptance route and interactive readiness marker",
+      "pass": true,
+      "detail": {
+        "route": "/compatibility/mdi-server",
+        "runtimeMode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
+        "environment": "Production"
+      }
+    },
+    {
+      "name": "Fixed-ID document opens and is selected through an interactive Blazor event",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening same fixed ID selects existing tab, no duplicate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Two same-type documents get distinct stable tab elements",
+      "pass": true,
+      "detail": [
+        "f6725de47",
+        "f70e8b2d6"
+      ]
+    },
+    {
+      "name": "Four separate documents remain concurrently open",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reorder is opt-in and enabled in the MDI demo",
+      "pass": true,
+      "detail": [
+        "doc1_id",
+        "f607f4487",
+        "fcc0b4f0",
+        "parameterized-doc"
+      ]
+    },
+    {
+      "name": "Reorderable=false removes move actions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Move earlier is disabled at the first-tab boundary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Move later updates TabId order",
+      "pass": true,
+      "detail": {
+        "expected": "doc1_id",
+        "afterMove": [
+          "f607f4487",
+          "doc1_id",
+          "fcc0b4f0",
+          "parameterized-doc"
+        ],
+        "moveLaterButtonState": {
+          "disabled": false,
+          "label": "Move Document 1 later",
+          "text": "Move later"
+        }
+      }
+    },
+    {
+      "name": "Move later reorders by TabId and preserves selection",
+      "pass": true,
+      "detail": {
+        "originalOrder": [
+          "doc1_id",
+          "f607f4487",
+          "fcc0b4f0",
+          "parameterized-doc"
+        ],
+        "afterMove": [
+          "f607f4487",
+          "doc1_id",
+          "fcc0b4f0",
+          "parameterized-doc"
+        ],
+        "selectedBeforeMove": "f6725de47",
+        "selectedAfterMove": "f6725de47"
+      }
+    },
+    {
+      "name": "Committed move is announced in the polite status region",
+      "pass": true,
+      "detail": "Moved Document 1 to position 2 of 4."
+    },
+    {
+      "name": "Controlled TabOrder survives an unrelated parent rerender",
+      "pass": true,
+      "detail": [
+        "f607f4487",
+        "doc1_id",
+        "fcc0b4f0",
+        "parameterized-doc"
+      ]
+    },
+    {
+      "name": "Move earlier returns the selected document to its original position",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Move earlier/later are named native buttons outside the semantic tablist",
+      "pass": true,
+      "detail": {
+        "groupRole": "group",
+        "outsideTabList": true,
+        "buttonCount": 2,
+        "named": true,
+        "nativeButtons": true,
+        "boundaryState": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "name": "Reset tab order restores opening order",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic parameter update propagates to open document",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Manager replacement preserves document instance state",
+      "pass": true,
+      "detail": {
+        "countBefore": "4",
+        "countAfterSwap": "4"
+      }
+    },
+    {
+      "name": "Document command still works after manager replacement",
+      "pass": true,
+      "detail": {
+        "countAfterSwap": "4",
+        "countAfterCommand": "5"
+      }
+    },
+    {
+      "name": "320px viewport keeps tab items in More without document horizontal scroll",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "documentWidth": 320,
+        "clientWidth": 320,
+        "host": {
+          "width": 280,
+          "scrollWidth": 280
+        },
+        "overflow": {
+          "width": 280,
+          "scrollWidth": 280
+        },
+        "items": {
+          "width": 248,
+          "scrollWidth": 248,
+          "count": 4,
+          "children": [
+            {
+              "class": "tab-item-container",
+              "width": 152.8125,
+              "display": "flex",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container\"><button type=\"button\" data-mdi-tab-id=\"doc1_id\" id=\"f6725d"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f607f44"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 2",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"fcc0b4f"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Parameterized document · revision 1*",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"paramet"
+            }
+          ]
+        },
+        "trigger": {
+          "display": "flex",
+          "visible": true,
+          "label": "More tabs"
+        },
+        "overflowing": [
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 1",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 2",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Parameterized document · revision 1*",
+            "display": "none"
+          }
+        ],
+        "tabs": [
+          {
+            "id": "f6725de47",
+            "text": "Document 1",
+            "rect": 126.8125,
+            "display": "flex"
+          },
+          {
+            "id": "f70e8b2d6",
+            "text": "Document 1",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f3f454873",
+            "text": "Document 2",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f4e29d906",
+            "text": "Parameterized document · revision 1*",
+            "rect": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
+      "name": "More tabs trigger is keyboard focusable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "More tabs menu exposes overflowed document tabs",
+      "pass": true,
+      "detail": {
+        "items": [
+          "Opening document…",
+          "Opening document…",
+          "Opening document…",
+          "Opening document…*"
+        ],
+        "expanded": "true",
+        "menuText": "Opening document…\nOpening document…\nOpening document…*",
+        "triggerDiagnostic": {
+          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f507d194d\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f507d194d_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f56333e03\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f3f0f8564\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "rect": {
+            "x": 268,
+            "y": 752.75,
+            "width": 32,
+            "height": 32
+          },
+          "centerHit": "<i aria-hidden=\"true\" id=\"f3f0f8564\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i>",
+          "centerHitIsTrigger": true,
+          "disabled": false,
+          "expanded": "false",
+          "haspopup": "menu",
+          "controls": "f507d194d_surface",
+          "surface": "<div id=\"f507d194d_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f507d194d\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f259cc370\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"doc1_id\" id=\"f5937d26a\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f607f4487\" id=\"f24ee5ba2\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"fcc0b4f0\" id=\"ff3ed66\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"parameterized-doc\" id=\"f534f01c6\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…*</div></div></div><!--!--><div class=\"arrow\"></div></div>",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      }
+    },
+    {
+      "name": "Escape dismisses More tabs menu and restores focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Demo sidebar is isolated from the 320px MDI overflow probe",
+      "pass": true,
+      "detail": {
+        "sidebarState": {
+          "found": true,
+          "expanded": true,
+          "width": 262.390625
+        },
+        "sidebarIsolation": {
+          "found": true,
+          "display": "none"
+        },
+        "sidebarAfterCollapse": {
+          "expanded": true,
+          "compact": false,
+          "width": 0,
+          "sidebarDisplay": "none"
+        }
+      }
+    },
+    {
+      "name": "More menu selection resolves the stable source tab",
+      "pass": true,
+      "detail": {
+        "selectedFromMore": "f607f4487",
+        "selectedIndexFromMore": 1,
+        "firstMoreItemPoint": {
+          "x": 213.3984375,
+          "y": 653.1800537109375,
+          "text": "Opening document…"
+        },
+        "moreMoveActions": [
+          {
+            "text": "Move earlier",
+            "disabled": false,
+            "label": "Move Document 1 earlier"
+          },
+          {
+            "text": "Move later",
+            "disabled": false,
+            "label": "Move Document 1 later"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A document selected from More remains reorderable",
+      "pass": true,
+      "detail": {
+        "orderBeforeMoreSelection": [
+          "doc1_id",
+          "f607f4487",
+          "fcc0b4f0",
+          "parameterized-doc"
+        ],
+        "orderAfterMoreMove": [
+          "f607f4487",
+          "doc1_id",
+          "fcc0b4f0",
+          "parameterized-doc"
+        ],
+        "selectedFromMore": "f607f4487",
+        "selectedAfterMoreMove": "f607f4487",
+        "selectedIndexFromMore": 1,
+        "moreMoveActions": [
+          {
+            "text": "Move earlier",
+            "disabled": false,
+            "label": "Move Document 1 earlier"
+          },
+          {
+            "text": "Move later",
+            "disabled": false,
+            "label": "Move Document 1 later"
+          }
+        ],
+        "actionsAfterMoreMove": [
+          {
+            "text": "Move earlier",
+            "disabled": false,
+            "label": "Move Document 1 earlier"
+          },
+          {
+            "text": "Move later",
+            "disabled": false,
+            "label": "Move Document 1 later"
+          }
+        ],
+        "statusAfterMoreMove": "Moved Document 1 to position 1 of 4.",
+        "moveActionHit": {
+          "hitTag": "DIV",
+          "hitText": "Move earlier",
+          "isTarget": true,
+          "activation": "pointer",
+          "focused": false
+        },
+        "moreMoveClickPoint": {
+          "x": 68,
+          "y": 514.75,
+          "html": "<button type=\"button\" aria-label=\"Move Document 1 earlier\" id=\"f4edfa92\" class=\"bui-button subtle small \"><div class=\"text \" dir=\"auto\"><div>Move earlier</div></div></button>",
+          "hitTag": "DIV",
+          "hitText": "Move earlier",
+          "hitHtml": "<div>Move earlier</div>",
+          "isTarget": true
+        }
+      }
+    },
+    {
+      "name": "Closing active tab restores DOM focus to newly selected tab",
+      "pass": true,
+      "detail": {
+        "closeState": {
+          "label": "Close Document 1",
+          "focusedBefore": true
+        },
+        "focusState": {
+          "selectedId": "f70e8b2d6",
+          "focusedId": "f70e8b2d6",
+          "selectedText": "Document 1",
+          "activeRole": "tab",
+          "restored": true
+        }
+      }
+    },
+    {
+      "name": "12-cycle production open/close soak returns to stable tab and DOM counts",
+      "pass": true,
+      "detail": {
+        "cycles": 12,
+        "measuredCycles": 9,
+        "warmupCycles": 3,
+        "baseline": {
+          "tabs": 3,
+          "nodes": 702,
+          "heap": 2417641
+        },
+        "after": {
+          "tabs": 3,
+          "nodes": 703,
+          "heap": 2572214
+        },
+        "durationMs": {
+          "min": 760,
+          "median": 780,
+          "p95": 809,
+          "max": 809
+        }
+      }
+    },
+    {
+      "name": "No uncaught JS, console, or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "passed": 28,
+  "failed": 0,
+  "capturedAt": "2026-12-19T08:56:38.319Z"
+}

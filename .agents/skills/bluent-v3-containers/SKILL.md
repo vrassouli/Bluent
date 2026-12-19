@@ -8,7 +8,7 @@
 - Canonical reference: ../../../docs/v3/components/containers.md
 - Design/API contract: ../../../docs/v3/design/CONTAINERS-DESIGN-AND-API-CONTRACT.md
 - API/asset inventory: ../../../docs/v3/design/CONTAINERS-API-ASSET-INVENTORY.md
-- Migration: M107 in ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md
+- Migration: M110 in ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md
 - Penpot: Bluent v3 Design System, page 127, 0d68bf3d-d0b1-80ec-8009-1e9aecc89aa0; boards 0d68bf3d-d0b1-80ec-8009-1e9aecfa1d33, 0d68bf3d-d0b1-80ec-8009-1e9aeed719cb, 0d68bf3d-d0b1-80ec-8009-1e9af014eb6f. Editable AI-authored engineering design proposal, not independent human sign-off.
 - Source: src/Bluent.UI/Components/ContainersComponent/
 - DI registration: src/Bluent.UI/Extensions/ServiceCollectionExtensions.cs

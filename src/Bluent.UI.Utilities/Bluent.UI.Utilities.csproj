@@ -29,6 +29,10 @@
     </ItemGroup>
 
     <ItemGroup>
+      <InternalsVisibleTo Include="RegexSampleGeneratorTest" />
+    </ItemGroup>
+
+    <ItemGroup>
       <Folder Include="wwwroot\" />
     </ItemGroup>
 

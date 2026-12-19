@@ -3,12 +3,27 @@ using Microsoft.AspNetCore.Components;
 
 namespace Bluent.UI.Charts.Components;
 
+/// <summary>
+/// Configures the native Chart.js canvas tooltip for a parent <see cref="Chart"/>.
+/// </summary>
 public class Tooltip : ComponentBase, IDisposable
 {
-    private ChartPlugin? _plugin;
+    private ChartTooltipPlugin? _plugin;
 
     [CascadingParameter] public ChartJs Chart { get; set; } = default!;
     [Parameter] public bool Enabled { get; set; } = true;
+
+    protected override void OnInitialized()
+    {
+        if (Chart is null)
+        {
+            throw new InvalidOperationException($"{nameof(Tooltip)} should be nested in a Chart component.");
+        }
+
+        _plugin = new ChartTooltipPlugin(Enabled);
+        Chart.Add(_plugin);
+        base.OnInitialized();
+    }
 
     protected override void OnParametersSet()
     {
@@ -19,20 +34,20 @@ public class Tooltip : ComponentBase, IDisposable
 
         if (_plugin is not null)
         {
-            Chart.Remove(_plugin);
+            _plugin.Enabled = Enabled;
         }
 
-        _plugin = new ChartTooltipPlugin(Enabled);
-        Chart.Add(_plugin);
         base.OnParametersSet();
     }
 
     public void Dispose()
     {
-        if (_plugin is not null)
+        if (_plugin is null)
         {
-            Chart.Remove(_plugin);
-            _plugin = null;
+            return;
         }
+
+        Chart?.Remove(_plugin);
+        _plugin = null;
     }
 }

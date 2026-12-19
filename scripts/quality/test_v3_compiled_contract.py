@@ -34,7 +34,17 @@ HIERARCHY_ITEM_BROWSER_539_PROPERTIES = {
     "RenameItemNameLabel": "String | get=True set=True | ParameterAttribute",
     "UpButtonTitle": "String | get=True set=True | ParameterAttribute",
 }
-CURRENT_PUBLIC_PROPERTY_COUNT = 863 + len(HIERARCHY_ITEM_BROWSER_539_PROPERTIES)
+# Issue #540 adds three opt-in MdiTabList reorder parameters to the CLR contract.
+MDI_TAB_LIST_540_PROPERTIES = {
+    "Reorderable": "Boolean | get=True set=True | ParameterAttribute",
+    "TabOrder": "System.Collections.Generic.IReadOnlyList" + chr(96) + "1<String> | get=True set=True | ParameterAttribute",
+    "TabOrderChanged": "Microsoft.AspNetCore.Components.EventCallback" + chr(96) + "1<System.Collections.Generic.IReadOnlyList" + chr(96) + "1<String>> | get=True set=True | ParameterAttribute",
+}
+CURRENT_PUBLIC_PROPERTY_COUNT = (
+    863
+    + len(HIERARCHY_ITEM_BROWSER_539_PROPERTIES)
+    + len(MDI_TAB_LIST_540_PROPERTIES)
+)
 
 
 class CompiledContractTests(unittest.TestCase):
@@ -52,6 +62,37 @@ class CompiledContractTests(unittest.TestCase):
         for name, signature in HIERARCHY_ITEM_BROWSER_539_PROPERTIES.items():
             self.assertEqual(properties[name], signature)
         self.assertEqual(len(HIERARCHY_ITEM_BROWSER_539_PROPERTIES), 10)
+        self.assertEqual(
+            sum(len(c["Properties"]) for c in payload["Components"].values()),
+            CURRENT_PUBLIC_PROPERTY_COUNT,
+        )
+
+
+    def test_mditablist_540_additive_stable_id_reorder_parameters_are_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        key = "Bluent.UI.Utilities::Bluent.UI.Utilities.MdiTabList"
+        component = payload["Components"][key]
+
+        self.assertEqual(component["BaseType"], "Microsoft.AspNetCore.Components.ComponentBase")
+        self.assertFalse(component["IsAbstract"])
+        self.assertEqual(component["Properties"], {
+            "Class": "String | get=True set=True | ParameterAttribute",
+            "EmptyContent": "Microsoft.AspNetCore.Components.RenderFragment | get=True set=True | ParameterAttribute",
+            **MDI_TAB_LIST_540_PROPERTIES,
+            "TabChanged": "Microsoft.AspNetCore.Components.EventCallback" + chr(96)
+                + "1<Bluent.UI.Utilities.Abstractions.IMdiTab> | get=True set=True | ParameterAttribute",
+        })
+        self.assertEqual(component["Methods"], [
+            "Add(Bluent.UI.Utilities.Abstractions.IMdiTab):Void | generic=0",
+            "CloseTab(Bluent.UI.Utilities.Abstractions.IMdiTab):System.Threading.Tasks.Task | generic=0",
+            "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
+            "Remove(Bluent.UI.Utilities.Abstractions.IMdiTab):Void | generic=0",
+        ])
+        self.assertEqual(component["Constructors"], ["()"])
+        self.assertEqual(component["Fields"], {})
+        self.assertEqual(component["Events"], {})
+        self.assertEqual(len(payload["Components"]), 140)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
         self.assertEqual(
             sum(len(c["Properties"]) for c in payload["Components"].values()),
             CURRENT_PUBLIC_PROPERTY_COUNT,

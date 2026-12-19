@@ -76,7 +76,6 @@ The host opens documents through the injected service and composes the list and 
 Use a stable `id` when reopening should select an existing document rather than creating a second tab. Omit it to create a new document identity. `MdiService.CloseDocument(id)` closes by identity and is useful for application-level close commands; the tab's own close action uses the same list lifecycle.
 
 ## Public API
-
 ### `MdiTabList`
 
 | Member | Type | Contract |
@@ -84,10 +83,35 @@ Use a stable `id` when reopening should select an existing document rather than 
 | `TabChanged` | `EventCallback<IMdiTab?>` | Notifies the host when the active document changes; `null` means no active document. |
 | `Class` | `string?` | Host class; defaults to `h-100 overflow-auto`. |
 | `EmptyContent` | `RenderFragment?` | Optional content when there are no open documents. |
+| `Reorderable` | `bool` (default `false`) | Opts into document-tab reordering. When false, existing behavior is preserved. |
+| `TabOrder` | `IReadOnlyList<string>?` | Optional controlled order by stable TabId. Null retains the current session order; unlisted open documents append by opening sequence. |
+| `TabOrderChanged` | `EventCallback<IReadOnlyList<string>>` | Emits one immutable TabId snapshot after a committed move. Pair with @bind-TabOrder to persist/restore order in the host. |
 | `Add(IMdiTab)` | `void` | Public component-registration method retained for compatibility; normal consumers should open documents through `IMdiService`. |
 | `Remove(IMdiTab)` | `void` | Public component-registration method retained for compatibility. |
 | `CloseTab(IMdiTab)` | `Task` | Closes the specified document through the owning list. |
 | `DisposeAsync()` | `ValueTask` | Detaches service notifications and deactivates the active document during teardown. |
+#### Controlled reorder and persistence
+
+Reordering is opt-in. The default Reorderable=false preserves the existing experience. When enabled, the list shows named Move earlier / Move later actions outside the semantic tablist. These native buttons are the supported reorder interaction in #540; pointer drag is a future design exploration and is not implemented in this release. The buttons operate on the currently selected document, so a document selected from the shared More menu can still be moved.
+
+~~~razor
+<MdiTabList TabChanged="OnTabChanged"
+            Reorderable="true"
+            @bind-TabOrder="_documentTabOrder" />
+~~~
+
+~~~csharp
+private IReadOnlyList<string>? _documentTabOrder;
+~~~
+
+TabOrder uses TabId, never a tab index. When a caller supplies a non-null order, it is authoritative: duplicate IDs use their first occurrence, unknown IDs are ignored, and open documents not listed are appended by opening sequence. TabOrderChanged receives one immutable snapshot after a successful move. The host must feed that value back (normally through @bind-TabOrder) to keep a controlled order across parent renders and sessions. The host owns durable storage; MDI does not persist data or write to browser storage.
+
+When TabOrder is null, MDI maintains the moved order for the current component session and still raises TabOrderChanged for a host that handles the callback explicitly. Reordering preserves the selected TabId; it does not activate/deactivate the document or change the active-document callback. Resetting to an empty order restores opening sequence.
+
+
+
+
+
 
 ### `MdiTab`
 
@@ -130,6 +154,9 @@ The `OpenDocument<TComponent>` parameter dictionary is `Dictionary<string, objec
 ## Selection, close and lifecycle behavior
 
 - The list correlates live component instances to open documents by `TabId`, not by assuming the two registration lists always share the same index.
+- Reordering changes the open-document collection and shared TabList item registries together, using the existing family-scoped Tab.Data identity. The shared TabList API is unchanged.
+- A move preserves the selected TabId and captured document instance. It does not call OnActivated(), OnDeactivated() or TabChanged; those remain selection transitions only.
+- Shared TabList remains the sole owner of roving focus and arrow-key navigation. MDI Move earlier/later controls are ordinary sibling buttons outside role=tablist; Tab and Shift+Tab remain untrapped. No pointer-drag interaction is exposed by the #540 implementation.
 - Opening a new ID selects the new document. Opening an existing ID selects that document instead of adding a duplicate.
 - Changing the active tab calls `OnDeactivated()` on the previous document, notifies `TabChanged`, then calls `OnActivated()` on the new document.
 - Closing an inactive document retains the active document. Closing the active document selects a valid adjacent document when one remains; closing the final document clears the active selection.
@@ -143,6 +170,8 @@ The `OpenDocument<TComponent>` parameter dictionary is `Dictionary<string, objec
 `MdiTabList` composes the existing `TabList` and `Overflow` components. Those shared primitives remain the owners of tab roles, selected state, roving focus, keyboard navigation, overflow measurement and overflow-menu focus behavior. MDI does not add a competing keyboard manager or popup.
 
 The `Tab.Actions` region is rendered as a sibling of the native tab button, rather than as an interactive descendant of it. MDI's close button therefore has its own focus stop and a localized accessible name (`Close {document title}`). The wrapper is measured as one overflow item so the tab and close action move together into the More menu. When a focused close action is removed with its document, the shared TabList keyboard helper restores focus to the selected tab; ordinary Tab and Shift+Tab navigation is not trapped.
+
+When reordering is enabled, the list exposes a labelled group of localized Move earlier/later buttons before the tab strip. Each action names the selected document, is disabled at its boundary, and remains available when the selected tab is represented in the shared More menu. After a committed move, a polite status message announces the document title and its new position. The reorder actions are ordinary native buttons, and shared TabList remains the sole tab keyboard manager. Pointer drag/drop is explicitly deferred from #540; the Penpot board records it as a future exploration, not a shipped interaction. Forced-colors preserves the visible action focus using system colors; reduced-motion introduces no reorder animation.
 
 The More-menu render is a second presentation of each tab, not a second document instance. MDI supplies a family-scoped internal identity record derived from `TabId` through the existing `Tab.Data` parameter. The shared TabList uses that identity to select the original tab instance when an overflow menu item is activated; it does not depend on the clone's render-local index or create a second dynamic document component.
 
@@ -172,6 +201,10 @@ Native Windows High Contrast Black **was** verified in headed Edge against the P
 - A component passed as `ComponentType` must accept the `CommandManager` parameter and implement `IMdiDocument`; the list does not validate or persist consumer-specific document data.
 - `DocumentToolbarCommand.CanExecute` is evaluated when the toolbar refreshes. The document should call `TabItemStateHasChanged()` when toolbar state changes outside the command-manager events.
 - `TabItemStateHasChanged()` also requests a parent-list render so mutable supplied parameters and a replacement `CommandManager` are passed through to the dynamic document. `MdiTab` rebinds its manager subscriptions when the resolved instance changes; the document component remains responsible for moving its own subscriptions in `OnParametersSet`.
+
+## Issue #540 reorder contract
+
+The additive reorder API, implementation ownership, state matrix and Penpot provenance are documented in the [MDI reorder design/API contract](../design/MDITAB-REORDER-DESIGN-AND-API-CONTRACT.md). The editable design is on Penpot page 101 of Bluent v3 Design System.
 
 ## Related sources
 

@@ -168,6 +168,59 @@ public partial class TabList : IAsyncDisposable
 
     internal void RequestOverflowCheck() => CheckOverflow();
 
+    /// <summary>
+    /// Reorders the registered tab and overflow-item instances by their stable Data identity.
+    /// The order list is supplied by a composing component; this keeps shared TabList free of
+    /// knowledge about MDI or any particular identity type.
+    /// </summary>
+    internal void ReorderItemsByData(IReadOnlyList<object> orderedData)
+    {
+        if (orderedData.Count < 2)
+            return;
+
+        var order = new Dictionary<object, int>();
+        for (var index = 0; index < orderedData.Count; index++)
+            order.TryAdd(orderedData[index], index);
+
+        var tabsChanged = ReorderByData(_tabs, tab => tab.Data, order);
+        var itemsChanged = ReorderByData(_tabItems, item => item.Data, order);
+
+        if (tabsChanged || itemsChanged)
+            CheckOverflow();
+    }
+
+    private static bool ReorderByData<T>(
+        List<T> items,
+        Func<T, object?> getData,
+        IReadOnlyDictionary<object, int> order)
+    {
+        if (items.Count < 2)
+            return false;
+
+        var reordered = items
+            .Select((item, index) =>
+            {
+                var data = getData(item);
+                var rank = data is not null && order.TryGetValue(data, out var position)
+                    ? position
+                    : int.MaxValue;
+                return (item, index, rank);
+            })
+            .OrderBy(entry => entry.rank)
+            .ThenBy(entry => entry.index)
+            .Select(entry => entry.item)
+            .ToArray();
+
+        var unchanged = items.Count == reordered.Length &&
+            items.Where((item, index) => ReferenceEquals(item, reordered[index])).Count() == items.Count;
+        if (unchanged)
+            return false;
+
+        items.Clear();
+        items.AddRange(reordered);
+        return true;
+    }
+
     internal void Add(Tab tab)
     {
         if (!_tabs.Contains(tab))

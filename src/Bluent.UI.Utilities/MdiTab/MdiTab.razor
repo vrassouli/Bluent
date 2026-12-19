@@ -5,17 +5,19 @@
 <Tab Text="@Title"
      Icon="@Icon"
      Data="@OverflowIdentity"
-     Class="@Class">
+     Class="@Class"
+     data-mdi-tab-id="@TabId"
+     OnClick="OnTabClick">
     <Actions>
         <Button Icon="@FluentIcons.Dismiss"
                 Size="ButtonSize.Small"
                 Appearance="ButtonAppearance.Subtle"
                 aria-label="@CloseTabAccessibleName"
-                OnClick="CloseTab"/>
+                OnClick="CloseTab" />
     </Actions>
     <ChildContent>
         <BluentDynamicComponent Type="ComponentType"
                                 Parameters="GetParameters()"
-                                OnComponentCaptured="OnComponentCaptured"/>
+                                OnComponentCaptured="OnComponentCaptured" />
     </ChildContent>
 </Tab>

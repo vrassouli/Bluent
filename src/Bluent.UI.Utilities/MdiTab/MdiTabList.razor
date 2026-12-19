@@ -1,21 +1,44 @@
 @using Bluent.UI.Components
 @namespace Bluent.UI.Utilities
-<TabList SelectedIndex="_selectedIndex"
-         SelectedIndexChanged="OnSelectedIndexChanged"
-         OnTabAdded="OnTabAdded"
-         Class="@Class"
-         EmptyContent="EmptyContent">
-    @if (_openDocuments.Any())
+
+<div class="bui-mdi-tab-list">
+    @if (ShowReorderControls)
     {
-        <CascadingValue Value="this">
-            @foreach (var item in _openDocuments)
-            {
-                <MdiTab ComponentType="item.ComponentType"
-                        TabId="@item.Id"
-                        CommandManager="item.CommandManager"
-                        Parameters="item.Parameters"
-                        @key="item"/>
-            }
-        </CascadingValue>
+        <div class="mdi-tab-order-actions" role="group" aria-label="@Localizer["ReorderDocumentTabs"]">
+            <Button Text="@Localizer["MoveEarlier"]"
+                    Size="ButtonSize.Small"
+                    Appearance="ButtonAppearance.Subtle"
+                    aria-label="@GetMoveEarlierAccessibleName()"
+                    disabled="@(!CanMoveSelectedTabEarlier)"
+                    OnClick="MoveSelectedTabEarlierAsync" />
+            <Button Text="@Localizer["MoveLater"]"
+                    Size="ButtonSize.Small"
+                    Appearance="ButtonAppearance.Subtle"
+                    aria-label="@GetMoveLaterAccessibleName()"
+                    disabled="@(!CanMoveSelectedTabLater)"
+                    OnClick="MoveSelectedTabLaterAsync" />
+        </div>
+        <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">@_reorderAnnouncement</span>
     }
-</TabList>
+
+    <CascadingValue Value="this">
+        <TabList @ref="_tabList"
+                 SelectedIndex="_selectedIndex"
+                 SelectedIndexChanged="OnSelectedIndexChanged"
+                 OnTabAdded="OnTabAdded"
+                 Class="@Class"
+                 EmptyContent="EmptyContent">
+            @if (_openDocuments.Any())
+            {
+                @foreach (var item in _openDocuments)
+                {
+                    <MdiTab ComponentType="item.ComponentType"
+                            TabId="@item.Id"
+                            CommandManager="item.CommandManager"
+                            Parameters="item.Parameters"
+                            @key="item" />
+                }
+            }
+        </TabList>
+    </CascadingValue>
+</div>

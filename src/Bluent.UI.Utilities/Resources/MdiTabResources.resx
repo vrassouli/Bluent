@@ -6,4 +6,10 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="OpeningDocument" xml:space="preserve"><value>Opening document…</value></data>
   <data name="CloseTab" xml:space="preserve"><value>Close {0}</value></data>
+  <data name="ReorderDocumentTabs" xml:space="preserve"><value>Reorder document tabs</value></data>
+  <data name="MoveEarlier" xml:space="preserve"><value>Move earlier</value></data>
+  <data name="MoveLater" xml:space="preserve"><value>Move later</value></data>
+  <data name="MoveTabEarlier" xml:space="preserve"><value>Move {0} earlier</value></data>
+  <data name="MoveTabLater" xml:space="preserve"><value>Move {0} later</value></data>
+  <data name="DocumentTabMoved" xml:space="preserve"><value>Moved {0} to position {1} of {2}.</value></data>
 </root>
