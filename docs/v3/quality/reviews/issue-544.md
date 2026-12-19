@@ -18,6 +18,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Full Release solution tests: 984/984.
 - [x] Docs contract, Skill contract, 614 Markdown links and diff check pass.
 - [x] Dedicated InteractiveServer and WebAssembly probe sources compile in their real hosting projects.
+- [x] Production Containers probe wired to the existing base-branch Chrome/Edge × Server/WASM compatibility matrix, with an exact branch guard and retained artifacts; execution remains pending.
 - [ ] Production InteractiveServer circuit handshake and event/Toast behavior.
 - [ ] InteractiveWebAssembly runtime event/Toast behavior.
 - [ ] Keyboard/focus/RTL/320px/Light-Dark/reduced-motion/forced-colors visual/accessibility review.
@@ -32,6 +33,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - Public service interfaces are consumer request APIs, not proven custom renderer replacement points.
 - Static SSR alone is not an interactive service-driven overlay host.
 - The production browser session returned HTTP 200 and standard Blazor Server markers, but its /_blazor handshake was not observed. The same browser driver could not dispatch events on the existing official InteractiveServer control route either. This is recorded as an environment/browser-session limitation, not a passing runtime result and not a Containers-specific defect.
+- The initial standalone workflow was removed after confirming it could not be dispatched while existing only on the task branch. The dedicated Containers probe now runs conditionally inside the already established base-branch compatibility workflow; this wiring still requires exact-head execution and must not be counted as a pass.
 
 ## Review identity and limits
 
