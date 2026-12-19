@@ -2,7 +2,7 @@
   "issue": 542,
   "browser": "Microsoft Edge",
   "hosting": "Release-published Bluent.UI.Demo.SSR; Production; InteractiveAuto route",
-  "url": "https://localhost:7181/components/redo-toolbar-buttons",
+  "url": "https://localhost:7182/components/redo-toolbar-buttons",
   "desktopViewport": {
     "width": 1024,
     "height": 900,
@@ -21,13 +21,13 @@
         "undoDisabled": true,
         "redoDisabled": true,
         "status": "The document history is empty. Add an edit, then Undo to enable Redo.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
       "name": "Persian icon-only accessible name",
       "pass": true,
-      "detail": "انجام دوباره آخرین تغییر"
+      "detail": "واگرد آخرین تغییر"
     },
     {
       "name": "Do enables Undo only",
@@ -37,7 +37,7 @@
         "undoDisabled": false,
         "redoDisabled": true,
         "status": "Added an edit to Quarterly forecast. Undo it to enable Redo.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -48,7 +48,7 @@
         "undoDisabled": true,
         "redoDisabled": false,
         "status": "Quarterly forecast: Undo unavailable · Redo available.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -59,7 +59,7 @@
         "undoDisabled": false,
         "redoDisabled": true,
         "status": "Quarterly forecast: Undo available · Redo unavailable.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -70,7 +70,7 @@
         "undoDisabled": false,
         "redoDisabled": true,
         "status": "Added an edit to Quarterly forecast. Undo it to enable Redo.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -81,7 +81,7 @@
         "undoDisabled": true,
         "redoDisabled": true,
         "status": "Cleared the history for Quarterly forecast.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -92,7 +92,7 @@
         "undoDisabled": true,
         "redoDisabled": true,
         "status": "Switched to Budget proposal; its command history is independent.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -103,7 +103,7 @@
         "undoDisabled": true,
         "redoDisabled": false,
         "status": "Budget proposal: Undo unavailable · Redo available.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
     },
     {
@@ -114,8 +114,159 @@
         "undoDisabled": true,
         "redoDisabled": true,
         "status": "Switched to Quarterly forecast; its command history is independent.",
-        "rtlName": "انجام دوباره آخرین تغییر"
+        "rtlName": "واگرد آخرین تغییر"
       }
+    },
+    {
+      "name": "Two adjacent history commands are available for keyboard navigation",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": false,
+        "status": "Quarterly forecast: Undo available · Redo available.",
+        "rtlName": "واگرد آخرین تغییر"
+      }
+    },
+    {
+      "name": "LTR Toolbar is named and exposes a single sequential Tab stop",
+      "pass": true,
+      "detail": {
+        "role": "toolbar",
+        "name": "Document history actions",
+        "undoTab": 0,
+        "redoTab": -1
+      }
+    },
+    {
+      "name": "LTR ArrowRight advances focus to Redo",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Keyboard navigation displays the shared 2px focus-visible ring",
+      "pass": true,
+      "detail": {
+        "tag": "BUTTON",
+        "name": "Redo",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(18, 103, 180)"
+      }
+    },
+    {
+      "name": "LTR ArrowLeft returns focus to Undo",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Toolbar End selects the last enabled command",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Toolbar Home selects the first enabled command",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Native Space activates the focused Redo button",
+      "pass": true,
+      "detail": {
+        "value": 2,
+        "undoDisabled": false,
+        "redoDisabled": true,
+        "status": "Quarterly forecast: Undo available · Redo unavailable.",
+        "rtlName": "واگرد آخرین تغییر"
+      }
+    },
+    {
+      "name": "Shared ToolbarButton focus tokens resolve differently in Light and Dark themes",
+      "pass": true,
+      "detail": {
+        "lightTheme": {
+          "outline": "rgb(18, 103, 180)",
+          "focusVisible": true,
+          "theme": "light"
+        },
+        "darkTheme": {
+          "outline": "rgb(103, 144, 207)",
+          "focusVisible": true,
+          "theme": "dark"
+        }
+      }
+    },
+    {
+      "name": "Forced-colors browser emulation activates shared system-color styling",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "background": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(26, 235, 255)"
+      }
+    },
+    {
+      "name": "Reduced-motion browser emulation removes ToolbarButton transitions",
+      "pass": true,
+      "detail": {
+        "matches": true,
+        "transition": "0s"
+      }
+    },
+    {
+      "name": "Undo and Redo are both enabled for the RTL toolbar",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": false,
+        "status": "Quarterly forecast: Undo available · Redo available.",
+        "rtlName": "واگرد آخرین تغییر"
+      }
+    },
+    {
+      "name": "RTL actions are both enabled and named",
+      "pass": true,
+      "detail": {
+        "value": 1,
+        "undoDisabled": false,
+        "redoDisabled": false,
+        "status": "Quarterly forecast: Undo available · Redo available.",
+        "rtlName": "واگرد آخرین تغییر"
+      }
+    },
+    {
+      "name": "Persian RTL toolbar exposes names and direction-aware focus ownership",
+      "pass": true,
+      "detail": {
+        "role": "toolbar",
+        "name": "عملیات تاریخچه سند",
+        "direction": "rtl",
+        "buttons": [
+          {
+            "name": "واگرد آخرین تغییر",
+            "disabled": false,
+            "tabIndex": 0
+          },
+          {
+            "name": "انجام دوباره آخرین تغییر",
+            "disabled": false,
+            "tabIndex": -1
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTL ArrowLeft advances visually from Undo to Redo",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "RTL ArrowRight moves visually back to Undo",
+      "pass": true,
+      "detail": true
     },
     {
       "name": "320px mobile width has no document horizontal overflow",
@@ -140,8 +291,7 @@
   "httpErrors": [],
   "result": "PASS",
   "limitations": [
-    "No separately forced WebAssembly-only and InteractiveServer-only run is claimed.",
-    "Native Windows contrast themes and spoken screen-reader output were not exercised.",
-    "A separate interactive keyboard traversal matrix was not run."
+    "Keyboard traversal was exercised on the published InteractiveAuto SSR host; a separately forced WASM-only versus InteractiveServer-only matrix was not run.",
+    "Native Windows Contrast Themes beyond browser forced-colors emulation, physical touch-device behavior and spoken screen-reader output were not exercised."
   ]
 }

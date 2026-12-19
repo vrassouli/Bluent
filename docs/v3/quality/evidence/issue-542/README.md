@@ -38,15 +38,18 @@ The component's existing three-parameter CLR surface remains unchanged. Focused 
 
 The Production-published Bluent.UI.Demo.SSR host served /components/redo-toolbar-buttons with the page's InteractiveAuto render mode.
 
-**Microsoft Edge 159.0.4402.70 — automated CDP probe, 13/13 passed**
+**Microsoft Edge 159.0.4402.70 — automated CDP probe, 29/29 passed**
 
 - Initial native disabled state and Persian icon-only accessible name.
 - Add command → Undo enabled; Undo → value restored and Redo enabled; Redo → value reapplied and Redo disabled.
 - New command clears the old redo stack.
 - Reset clears both stacks and refreshes the parent page.
 - Switching between two documents follows their independent CommandManager instances; switching back restores the original manager's own state.
-- Desktop viewport 1024 × 900; document scroll width 1009px.
-- Mobile viewport 320 × 800; document scroll width 320px, with no horizontal document overflow.
+- LTR toolbar: named role, one sequential Tab stop, ArrowLeft/ArrowRight, Home/End, native Space activation and the shared 2px focus-visible ring.
+- RTL Persian toolbar: two icon-only actions have localized accessible names; ArrowLeft advances Undo → Redo and ArrowRight returns Redo → Undo.
+- Light/Dark: the focused ToolbarButton uses distinct shared focus-ring tokens in both modes.
+- Forced-colors browser emulation activates shared system-color styling; reduced-motion emulation removes the ToolbarButton transition.
+- Desktop viewport 1024 × 900; document scroll width 1009px. Mobile viewport 320 × 800; document scroll width 320px, with no horizontal overflow.
 - No browser console exceptions or HTTP/network failures.
 
 Retained runtime files:
@@ -65,8 +68,9 @@ These runs validate the Production-published SSR host and InteractiveAuto behavi
 ## Remaining validation boundaries
 
 - A separately forced WebAssembly-only versus InteractiveServer-only run was not performed.
-- A dedicated arrow-key/roving-focus traversal matrix was not run; navigation remains owned by the shared Toolbar.
-- Native Windows high-contrast/forced-colors themes, reduced-motion preference, physical touch-device behavior and spoken screen-reader output were not independently exercised.
+- The forced-colors and reduced-motion checks use browser media emulation; native Windows Contrast Themes were not exercised.
+- A separately forced WebAssembly-only versus InteractiveServer-only host matrix was not run.
+- Physical touch-device behavior and spoken screen-reader output were not independently exercised.
 - Hosted exact-head PR CI is pending.
 
 Browser-emulated forced-colors or accessibility-tree inspection must not be described as native OS contrast-theme or spoken assistive-technology acceptance.

@@ -70,6 +70,8 @@
             </p>
             <div dir="rtl">
                 <Toolbar aria-label="عملیات تاریخچه سند">
+                    <UndoToolbarButton CommandManager="@_activeDocument.CommandManager"
+                                       Tooltip="واگرد آخرین تغییر" />
                     <RedoToolbarButton CommandManager="@_activeDocument.CommandManager"
                                        Tooltip="انجام دوباره آخرین تغییر" />
                 </Toolbar>

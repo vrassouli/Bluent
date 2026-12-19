@@ -56,7 +56,7 @@ dotnet build Bluent.sln -c Release --no-restore -warnaserror
 dotnet test Bluent.sln -c Release --no-build
 ~~~
 
-Run the focused script against a Release-published SSR host, for example: node scripts/quality/probe_v3_redotoolbarbutton.mjs https://localhost:7181/components/redo-toolbar-buttons, with BLUENT_V3_BROWSER_PATH set to Chrome or Edge. The probe retains a JSON report and desktop/mobile screenshots. Check enabled/disabled transitions, manager replacement, Text/Tooltip naming, Persian RTL and 320px reflow. Run the broader Chrome/Edge × WebAssembly/InteractiveServer matrix when available. Distinguish browser forced-colors emulation from native OS contrast themes and browser accessibility-tree inspection from spoken screen-reader output. Do not claim tests that were not run.
+Run the focused script against a Release-published SSR host, for example: node scripts/quality/probe_v3_redotoolbarbutton.mjs https://localhost:7181/components/redo-toolbar-buttons, with BLUENT_V3_BROWSER_PATH set to Chrome or Edge. The probe retains a JSON report and desktop/mobile screenshots. It checks enabled/disabled transitions, manager replacement, Text/Tooltip naming, LTR/RTL ArrowLeft/ArrowRight, Home/End, Space, roving Tab stop, focus-visible ring, Light/Dark focus tokens, forced-colors and reduced-motion browser emulation, and 320px reflow. Run the broader Chrome/Edge × WebAssembly/InteractiveServer matrix when available. Distinguish browser forced-colors emulation from native OS contrast themes and browser accessibility-tree inspection from spoken screen-reader output. Do not claim tests that were not run.
 
 ## Review boundary
 

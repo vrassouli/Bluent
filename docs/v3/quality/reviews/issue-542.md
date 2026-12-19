@@ -39,7 +39,7 @@ No blocking source/API, rendering, stale-subscription, disabled-state, or access
 | Markdown links | 599 files checked |
 | Public API inventory | 140 source candidates; 66 retrieval families; check mode passed |
 | Diff whitespace check | Passed |
-| Edge 159.0.4402.70 production SSR / InteractiveAuto | 13/13 assertions; 0 console exceptions; 0 HTTP/network failures |
+| Edge 159.0.4402.70 production SSR / InteractiveAuto | 29/29 assertions: LTR/RTL keyboard navigation, Home/End, Space, Tab stop, focus ring, Light/Dark tokens, forced-colors and reduced-motion emulation, 320px layout; 0 console/network errors |
 | Chrome 159.0.8154.108 production SSR / InteractiveAuto | Add/Undo/Redo/new Do/Reset/document switching, live state and Persian name manually verified |
 | 320px mobile layout | Edge document scroll width 320px; Chrome controls inspected at 320px |
 | Hosted exact-head CI | Pending after PR publication |
@@ -48,6 +48,6 @@ No blocking source/API, rendering, stale-subscription, disabled-state, or access
 
 The retained Edge report and screenshots live under docs/v3/quality/evidence/issue-542/runtime/. The design source and its exact page/board IDs are linked from the canonical design/API contract.
 
-The browser runs exercise a Production-published SSR host using InteractiveAuto; they do not assert a separately forced WebAssembly-only and InteractiveServer-only matrix. A dedicated keyboard roving-focus traversal matrix, native Windows contrast themes, reduced-motion preference, physical touch-device behavior and spoken screen-reader output were not independently exercised. No human designer sign-off, pixel-diff certification or native assistive-technology result is claimed.
+The browser runs exercise a Production-published SSR host using InteractiveAuto; Edge covers LTR/RTL keyboard navigation, Home/End, Space, Tab stop and focus-visible behavior, plus browser-emulated forced-colors and reduced-motion. They do not assert a separately forced WebAssembly-only and InteractiveServer-only matrix. Native Windows Contrast Themes, physical touch-device behavior and spoken screen-reader output were not independently exercised. No human designer sign-off, pixel-diff certification or native assistive-technology result is claimed.
 
 Review is recorded as AI-performed. Do not move Project #5 to Review until the bluent-v3 PR exists, retained evidence is committed, and hosted checks for the exact PR head are available and green. Do not move to Done until the PR is accepted and merged into bluent-v3.
