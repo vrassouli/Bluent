@@ -525,7 +525,8 @@ finally{
 }
 // Issue #544: reuse this existing, base-branch PR-triggered Chrome/Edge x Server/WASM matrix.
 // GITHUB_HEAD_REF is populated only for pull_request runs; keep every other PR unchanged.
-if(process.env.GITHUB_HEAD_REF === "v3/issue-544-containers") {
+const issue544Run = process.env.GITHUB_HEAD_REF === "v3/issue-544-containers" || process.env.GITHUB_REF_NAME === "v3/issue-544-containers";
+if(issue544Run) {
  try {
   const containersOutput=execFileSync(process.execPath,
    ["scripts/quality/probe_v3_containers_host.mjs"],
