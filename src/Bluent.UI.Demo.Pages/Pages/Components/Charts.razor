@@ -18,8 +18,8 @@
         <h3>Live composition</h3>
         <section class="p-7 rounded-5 shadow-3">
             <p>Change the child parameters and series order. The existing Chart.js instance is updated without replacing the canvas.</p>
-            <Chart role="img" aria-label="Monthly revenue chart showing actual, forecast and target values in thousands of dollars.">
-                <Title Text="@_chartTitle" />
+            <Chart role="img" aria-label="@($"{_chartTitle}. Monthly revenue chart showing actual, forecast and target values in thousands of dollars.")">
+                <Title Text="@_chartTitle" Display="@_showTitle" Family="@_titleFamily" Size="@_titleSize" Weight="@_titleWeight" Style="@_titleStyle" Bottom="@_titleBottom" Left="@_titleLeft" Right="@_titleRight" Top="@_titleTop" />
                 <Subtitle Text="@_lineSubTitle" Display="@_showSubtitle" Family="@_subtitleFamily" Size="@_subtitleSize" Weight="@_subtitleWeight" Style="@_subtitleStyle" Bottom="@_subtitleBottom" Left="@_subtitleLeft" Right="@_subtitleRight" Top="@_subtitleTop" />
                 <Legend Position="@_legendPosition" Display="@_showLegend" />
                 <Tooltip Enabled="@_showTooltip" />
@@ -79,6 +79,7 @@
                 <Button Text="Update data" OnClick="UpdateData" />
                 <Button Text="@(_reverseSeriesOrder ? "Restore series order" : "Reverse series order")" OnClick="ToggleSeriesOrder" />
                 <Button Text="@(_showLegend ? "Hide legend" : "Show legend")" OnClick="ToggleLegend" />
+                <Button Text="@(_showTitle ? "Hide title" : "Show title")" OnClick="ToggleTitle" />
                 <Button Text="@(_showSubtitle ? "Hide subtitle" : "Show subtitle")" OnClick="ToggleSubtitle" />
                 <Button Text="@(_showTooltip ? "Disable tooltip" : "Enable tooltip")" OnClick="ToggleTooltip" />
                 <Button Text="@(_showXAxis ? "Hide X scale" : "Show X scale")" OnClick="ToggleXAxis" />
@@ -88,6 +89,14 @@
 
             <div class="mt-4">
                 <TextField @bind-Value="_chartTitle" />
+                <TextField @bind-Value="_titleFamily" />
+                <TextField @bind-Value="_titleWeight" />
+                <TextField @bind-Value="_titleStyle" />
+                <label class="form-label">Title size <input class="form-control" type="number" min="1" @bind="_titleSize" /></label>
+                <label class="form-label">Title bottom padding <input class="form-control" type="number" @bind="_titleBottom" /></label>
+                <label class="form-label">Title top padding <input class="form-control" type="number" @bind="_titleTop" /></label>
+                <label class="form-label">Title left padding <input class="form-control" type="number" @bind="_titleLeft" /></label>
+                <label class="form-label">Title right padding <input class="form-control" type="number" @bind="_titleRight" /></label>
                 <TextField @bind-Value="_lineSubTitle" />
                 <TextField @bind-Value="_xAxisTitle" />
                 <TextField @bind-Value="_yAxisTitle" />
@@ -384,6 +393,15 @@
     };
 
     private string _chartTitle = "Revenue performance";
+    private bool _showTitle = true;
+    private string _titleFamily = "Segoe UI";
+    private int _titleSize = 20;
+    private string _titleWeight = "600";
+    private string _titleStyle = "normal";
+    private int? _titleBottom = 10;
+    private int? _titleLeft;
+    private int? _titleRight;
+    private int? _titleTop = 4;
     private string _lineSubTitle = "Actual, forecast and target · USD thousands";
     private bool _showSubtitle = true;
     private string _subtitleFamily = "Segoe UI";
@@ -502,6 +520,7 @@
     }
     private void ToggleSeriesOrder() => _reverseSeriesOrder = !_reverseSeriesOrder;
     private void ToggleLegend() => _showLegend = !_showLegend;
+    private void ToggleTitle() => _showTitle = !_showTitle;
     private void ToggleSubtitle() => _showSubtitle = !_showSubtitle;
     private void ToggleTooltip() => _showTooltip = !_showTooltip;
     private void ToggleXAxis() => _showXAxis = !_showXAxis;

@@ -1,0 +1,174 @@
+{
+  "issue": 533,
+  "mode": "Production InteractiveServer",
+  "browser": "Microsoft Edge (headless CDP)",
+  "base": "http://127.0.0.1:59715",
+  "route": "/compatibility/chart-title-server",
+  "capturedAt": "2026-12-19T05:48:21.715Z",
+  "checks": [
+    {
+      "name": "InteractiveServer route initializes the Chart.js canvas",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "Chart retains accessible name, focus stop and keyboard description",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "consumer supplies a semantic three-column data table",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "Title starts visible with its initial text",
+      "passed": true,
+      "detail": {
+        "canvasCount": 1,
+        "role": "img",
+        "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
+        "tabIndex": 0,
+        "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
+        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "ready": "true",
+        "visible": "true",
+        "text": "Actual and forecast values · USD thousands",
+        "tableRows": 6,
+        "tableHeaders": [
+          "Month",
+          "Actual",
+          "Forecast"
+        ]
+      }
+    },
+    {
+      "name": "title visibility toggles off through the live server parameter",
+      "passed": true,
+      "detail": {
+        "toggleHidden": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "InteractiveServer receives title text changes while the title is hidden",
+      "passed": true,
+      "detail": {
+        "textSet": true,
+        "canvasRemainsHidden": true
+      }
+    },
+    {
+      "name": "showing the title paints the latest InteractiveServer text",
+      "passed": true,
+      "detail": {
+        "toggleShown": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "input text edits redraw the visible Title through InteractiveServer",
+      "passed": true,
+      "detail": {
+        "visibleTextSet": true,
+        "canvasChanged": true
+      }
+    },
+    {
+      "name": "title remains canvas-only without a duplicate semantic text node",
+      "passed": true,
+      "detail": {
+        "visible": "true",
+        "text": "Persian title · live edit while visible",
+        "canvas": {
+          "width": 1064,
+          "height": 532,
+          "tabIndex": 0
+        },
+        "tableRows": 6,
+        "duplicateTitleText": 0
+      }
+    },
+    {
+      "name": "production page established a SignalR circuit",
+      "passed": true,
+      "detail": {
+        "signalR": true,
+        "handshake": 101
+      }
+    },
+    {
+      "name": "no console, exception or HTTP errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-533\\runtime\\edge-title-server-initial.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-533\\runtime\\edge-title-server-hidden.png",
+    "C:\\Projects\\Bluent\\docs\\v3\\quality\\evidence\\issue-533\\runtime\\edge-title-server-updated.png"
+  ],
+  "final": {
+    "visible": "true",
+    "text": "Persian title · live edit while visible",
+    "canvas": {
+      "width": 1064,
+      "height": 532,
+      "tabIndex": 0
+    },
+    "tableRows": 6,
+    "duplicateTitleText": 0
+  },
+  "finishedAt": "2026-12-19T05:48:26.169Z",
+  "passed": 11,
+  "failed": 0
+}
