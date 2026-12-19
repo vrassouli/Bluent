@@ -1001,3 +1001,51 @@ jobs:
           path: docs/v3/quality/evidence/issue-543/runtime/*
           if-no-files-found: error
           retention-days: 7
+
+xscale-webassembly-535:
+    name: "XScale #535 / ${{ matrix.browser }} / WebAssembly"
+    if: github.event_name == 'pull_request' && github.head_ref == 'v3/issue-535-xscale'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [Chrome, Edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate the dedicated XScale WebAssembly probe
+        run: node --check scripts/quality/probe_v3_chart_x_scale_wasm.mjs
+      - name: Restore solution
+        run: dotnet restore Bluent.sln --nologo
+      - name: Select real installed browser
+        shell: pwsh
+        run: |
+          if ("${{ matrix.browser }}" -eq "Chrome") {
+            $candidates = @('C:\Program Files\Google\Chrome\Application\chrome.exe','C:\Program Files (x86)\Google\Chrome\Application\chrome.exe')
+          } else {
+            $candidates = @('C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','C:\Program Files\Microsoft\Edge\Application\msedge.exe')
+          }
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "Requested browser not installed: ${{ matrix.browser }}" }
+          "BLUENT_CHART_BROWSER_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run dedicated live XScale WebAssembly acceptance
+        shell: pwsh
+        run: |
+          $evidenceDirectory = Join-Path $env:RUNNER_TEMP "xscale-wasm-${{ matrix.browser }}"
+          New-Item -ItemType Directory -Force -Path $evidenceDirectory | Out-Null
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_chart_x_scale_wasm.ps1 -Browser "${{ matrix.browser }}" -EvidenceDirectory $evidenceDirectory
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve XScale WebAssembly JSON, screenshots and host logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xscale-535-${{ matrix.browser }}-wasm-${{ github.sha }}
+          path: ${{ runner.temp }}/xscale-wasm-${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 7
