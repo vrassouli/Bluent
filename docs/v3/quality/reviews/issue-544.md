@@ -18,7 +18,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Full Release solution tests: 984/984.
 - [x] Docs contract, Skill contract, 614 Markdown links and diff check pass.
 - [x] Dedicated InteractiveServer and WebAssembly probe sources compile in their real hosting projects.
-- [x] Production Containers probe wired to the existing base-branch Chrome/Edge × Server/WASM compatibility matrix, with an exact branch guard and retained artifacts; execution remains pending.
+- [x] Production Containers probe wired to the existing base-branch Chrome/Edge × Server/WASM compatibility matrix, with an exact PR-head/manual-dispatch ref guard and retained artifacts; execution remains pending.
 - [ ] Production InteractiveServer circuit handshake and event/Toast behavior.
 - [ ] InteractiveWebAssembly runtime event/Toast behavior.
 - [ ] Keyboard/focus/RTL/320px/Light-Dark/reduced-motion/forced-colors visual/accessibility review.
