@@ -2,9 +2,9 @@
   "issue": 533,
   "mode": "Production InteractiveServer",
   "browser": "Microsoft Edge (headless CDP)",
-  "base": "http://127.0.0.1:59715",
+  "base": "http://127.0.0.1:61735",
   "route": "/compatibility/chart-title-server",
-  "capturedAt": "2026-12-19T05:48:21.715Z",
+  "capturedAt": "2026-12-19T06:10:32.157Z",
   "checks": [
     {
       "name": "InteractiveServer route initializes the Chart.js canvas",
@@ -15,7 +15,7 @@
         "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "describedBy": "title-server-description f671074c7-chart-keyboard-help f671074c7-chart-keyboard-status",
         "ready": "true",
         "visible": "true",
         "text": "Actual and forecast values · USD thousands",
@@ -36,7 +36,7 @@
         "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "describedBy": "title-server-description f671074c7-chart-keyboard-help f671074c7-chart-keyboard-status",
         "ready": "true",
         "visible": "true",
         "text": "Actual and forecast values · USD thousands",
@@ -57,7 +57,7 @@
         "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "describedBy": "title-server-description f671074c7-chart-keyboard-help f671074c7-chart-keyboard-status",
         "ready": "true",
         "visible": "true",
         "text": "Actual and forecast values · USD thousands",
@@ -78,7 +78,7 @@
         "label": "Actual and forecast values · USD thousands. InteractiveServer chart showing actual and forecast monthly revenue.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "title-server-description f24b94d0d-chart-keyboard-help f24b94d0d-chart-keyboard-status",
+        "describedBy": "title-server-description f671074c7-chart-keyboard-help f671074c7-chart-keyboard-status",
         "ready": "true",
         "visible": "true",
         "text": "Actual and forecast values · USD thousands",
@@ -168,7 +168,7 @@
     "tableRows": 6,
     "duplicateTitleText": 0
   },
-  "finishedAt": "2026-12-19T05:48:26.169Z",
+  "finishedAt": "2026-12-19T06:10:36.515Z",
   "passed": 11,
   "failed": 0
 }
