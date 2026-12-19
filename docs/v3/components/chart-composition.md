@@ -29,7 +29,7 @@
 | Title | Display; required Text; Family; Size; Weight; Style; Bottom; Left; Right; Top. |
 | Subtitle | Same direct parameter set as Title. |
 | [Tooltip](chart-tooltip.md) | Enabled (true default); one Tooltip child per Chart; updates the registered Chart.js tooltip plugin in place. |
-| [XScale](chart-x-scale.md) / YScale | Inherit Display (true default) and Text from Scale; update the registered ChartScale in place, one child per axis key. XScale configures Chart.js key x; Scatter still supplies X/Y point values through Dataset. |
+| [XScale](chart-x-scale.md) / [YScale](chart-y-scale.md) | Inherit Display (true default) and Text from Scale; update the registered ChartScale in place, one child per axis key. XScale configures Chart.js key x; YScale configures key y. Scatter still supplies X/Y point values through Dataset. |
 | Colors | No direct parameters; registers the existing Chart.js Colors plugin. |
 | Gauge | Separate SVG meter component; see the boundary below. |
 

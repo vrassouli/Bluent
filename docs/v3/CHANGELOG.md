@@ -315,3 +315,9 @@
 - Add an independently discoverable TreeItem reference, design/API contract, API/asset inventory, task Skill and issue evidence. The owned Penpot page 110 contains editable anatomy, state/theme/responsive, and keyboard/ARIA/lifecycle boards plus native row-state variants.
 - Add /components/tree-items with branch/leaf, template, native link, checkbox-mode and Persian RTL examples; add focused TreeItem attribute/API regression coverage. Do not introduce a standalone treeitem widget, new selection model, provider, virtualization, density API, keyboard handler, JS module or new public parameter.
 - Record migration M87. This is unreleased bluent-v3 work only; stable Dev/main, existing 2.x source/docs/assets, packages, tags and deployments remain unchanged.
+
+## Unreleased — Issue #536 YScale
+
+- Document the existing vertical value-axis child and its inherited Display/Text API without adding a new public parameter or changing the ChartScale serialized contract.
+- Add focused YScale regression/render tests for key `y`, same-instance updates, title omission/restoration, duplicate-key rejection, X/Y coexistence, disposal and the no-standalone-DOM boundary.
+- Add an owned Penpot YScale design, independent API/asset inventory, Persian RTL/numeric Scatter demo notes and production InteractiveServer/WebAssembly verification.
