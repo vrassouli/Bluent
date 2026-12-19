@@ -109,12 +109,18 @@ try{
   await waitFor(()=>evaluate("document.readyState==='complete'"),20000,"document ready");
   await waitFor(()=>evaluate("document.querySelector('h1')?.textContent?.includes('XScale WebAssembly')===true"),60000,"probe page rendered");
   await waitFor(()=>evaluate("document.querySelector('#xscale-wasm-state')?.dataset.ready==='true'&&document.querySelector('#xscale-wasm-state')?.dataset.renderer==='WebAssembly'&&document.querySelector('canvas')?.width>0&&document.querySelector('canvas')?.height>0"),90000,"interactive chart ready");
+  await waitFor(() => evaluate("(() => { const c=document.querySelector('canvas'); if(!c)return false; const h=document.getElementById(c.id+'-chart-keyboard-help'); const s=document.getElementById(c.id+'-chart-keyboard-status'); const ids=(c.getAttribute('aria-describedby')||'').split(' ').filter(Boolean); return c.tabIndex===0 && (c.getAttribute('aria-keyshortcuts')||'').includes('ArrowRight') && !!h && !!s && ids.includes(h.id) && ids.includes(s.id); })()"), 5000, "keyboard metadata after WebAssembly hydration");
 
   const initial=await evaluate("(()=>{const c=document.querySelector('canvas'),s=document.querySelector('#xscale-wasm-state');return{canvasCount:document.querySelectorAll('canvas').length,role:c?.getAttribute('role'),label:c?.getAttribute('aria-label'),tabIndex:c?.tabIndex,shortcuts:c?.getAttribute('aria-keyshortcuts'),describedBy:c?.getAttribute('aria-describedby'),direction:getComputedStyle(c).direction,ready:s?.dataset.ready,renderer:s?.dataset.renderer,visible:s?.dataset.visible,text:s?.dataset.text,tableRows:document.querySelectorAll('#xscale-wasm-table tbody tr').length,tableHeaders:[...document.querySelectorAll('#xscale-wasm-table thead th')].map(x=>x.textContent.trim())};})()");
   check("InteractiveWebAssembly initializes one accessible Chart.js canvas",initial.canvasCount===1&&initial.ready==="true"&&initial.role==="img"&&initial.tabIndex===0&&!!initial.describedBy,initial);
   check("consumer supplies the semantic five-point X/Y table",initial.tableRows===5&&JSON.stringify(initial.tableHeaders)===JSON.stringify(["اندازه‌گیری (X)","مقدار مشاهده‌شده (Y)"]),initial);
   check("Chart retains keyboard navigation, accessible naming and Persian RTL direction",initial.label?.includes("numeric measurement")&&initial.shortcuts?.includes("ArrowRight")&&initial.direction==="rtl",initial);
   report.screenshots.push(await screenshot("initial"));
+
+  await evaluate("(() => { const canvas=document.querySelector('canvas'); if(!canvas)return false; canvas.setAttribute('tabindex','-1'); canvas.removeAttribute('aria-keyshortcuts'); document.getElementById(canvas.id+'-chart-keyboard-help')?.remove(); document.getElementById(canvas.id+'-chart-keyboard-status')?.remove(); return true; })()");
+  const recoveredKeyboard = await waitFor(() => evaluate("(() => { const canvas=document.querySelector('canvas'); if(!canvas)return null; const help=document.getElementById(canvas.id+'-chart-keyboard-help'); const status=document.getElementById(canvas.id+'-chart-keyboard-status'); const describedBy=(canvas.getAttribute('aria-describedby')||'').split(' ').filter(Boolean); if(canvas.tabIndex!==0 || !(canvas.getAttribute('aria-keyshortcuts')||'').includes('ArrowRight') || !help || !status || !describedBy.includes(help.id) || !describedBy.includes(status.id)) return null; return {tabIndex:canvas.tabIndex,shortcuts:canvas.getAttribute('aria-keyshortcuts'),helpCount:document.querySelectorAll('#'+CSS.escape(help.id)).length,statusCount:document.querySelectorAll('#'+CSS.escape(status.id)).length,describedBy}; })()"), 5000, "Chart restores keyboard semantics after host DOM reconciliation");
+  check("Chart restores keyboard semantics after host DOM reconciliation", recoveredKeyboard.tabIndex===0 && recoveredKeyboard.helpCount===1 && recoveredKeyboard.statusCount===1, recoveredKeyboard);
+  report.screenshots.push(await screenshot("keyboard-recovered"));
 
   const initialRuntime=await waitFor(async()=>{const x=await readScaleRuntime();return x?.hasChart&&x?.actualTitle==="اندازه‌گیری"?x:null;},15000,"initial Chart.js XScale runtime");
   check("initial x-scale options reach the live Chart.js instance",initialRuntime.incomingDisplay===true&&initialRuntime.actualDisplay===true&&initialRuntime.incomingTitle==="اندازه‌گیری"&&initialRuntime.actualTitle==="اندازه‌گیری",initialRuntime);
@@ -145,7 +151,7 @@ try{
   report.screenshots.push(await screenshot("narrow-320"));
 
   check("no browser console, exception or HTTP errors",browserErrors.length===0,browserErrors.slice());
-  report.final={initial:initialRuntime,hidden:hiddenRuntime,changed:changedRuntime,restored:restoredRuntime,narrow};
+  report.final={initial:initialRuntime,keyboardRecovery:recoveredKeyboard,hidden:hiddenRuntime,changed:changedRuntime,restored:restoredRuntime,narrow};
 }catch(error){
   browserErrors.push({kind:"fatal",text:String(error?.stack||error)});
 }finally{

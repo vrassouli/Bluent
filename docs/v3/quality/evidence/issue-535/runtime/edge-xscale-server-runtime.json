@@ -2,9 +2,9 @@
   "issue": 535,
   "mode": "Production InteractiveServer",
   "browser": "Microsoft Edge (headless CDP)",
-  "base": "http://127.0.0.1:56097",
+  "base": "http://127.0.0.1:57120",
   "route": "/compatibility/chart-x-scale-server",
-  "capturedAt": "2026-12-19T10:14:18.374Z",
+  "capturedAt": "2026-12-19T13:05:09.310Z",
   "checks": [
     {
       "name": "InteractiveServer initializes one accessible Chart.js canvas",
@@ -15,7 +15,7 @@
         "label": "InteractiveServer scatter plot of numeric measurement points.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "describedBy": "xscale-server-description f14828db7-chart-keyboard-help f14828db7-chart-keyboard-status",
         "direction": "rtl",
         "ready": "true",
         "visible": "true",
@@ -36,7 +36,7 @@
         "label": "InteractiveServer scatter plot of numeric measurement points.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "describedBy": "xscale-server-description f14828db7-chart-keyboard-help f14828db7-chart-keyboard-status",
         "direction": "rtl",
         "ready": "true",
         "visible": "true",
@@ -57,7 +57,7 @@
         "label": "InteractiveServer scatter plot of numeric measurement points.",
         "tabIndex": 0,
         "shortcuts": "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape",
-        "describedBy": "xscale-server-description f2c45653d-chart-keyboard-help f2c45653d-chart-keyboard-status",
+        "describedBy": "xscale-server-description f14828db7-chart-keyboard-help f14828db7-chart-keyboard-status",
         "direction": "rtl",
         "ready": "true",
         "visible": "true",
@@ -407,7 +407,7 @@
       "viewport": 320
     }
   },
-  "finishedAt": "2026-12-19T10:14:22.689Z",
+  "finishedAt": "2026-12-19T13:05:14.143Z",
   "passed": 11,
   "failed": 0
 }

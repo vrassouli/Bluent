@@ -12,6 +12,7 @@ export class ChartJs {
     private _canvas?: HTMLCanvasElement;
     private _currentConfig?: ChartConfiguration;
     private _themeObserver?: MutationObserver;
+    private _keyboardObserver?: MutationObserver;
     private readonly _mediaQueries: MediaQueryList[] = [];
     private _keyboardCleanup?: () => void;
     private _selectedDatasetIndex = -1;
@@ -34,6 +35,7 @@ export class ChartJs {
         this._chart = new Chart(canvas, this.applyTheme(config, canvas));
         this.observeThemeChanges(canvas);
         this.bindKeyboardAccessibility(canvas);
+        this.observeKeyboardAccessibility(canvas);
     }
 
     public update(config: ChartConfiguration): void {
@@ -81,23 +83,58 @@ export class ChartJs {
         const status = document.getElementById(this._id + "-chart-keyboard-status");
 
         if (this._keyboardCleanup && parent && help && status && help.parentElement === parent && status.parentElement === parent) {
-            if (!canvas.hasAttribute("tabindex")) canvas.tabIndex = 0;
-            if (!canvas.hasAttribute("aria-keyshortcuts")) {
+            if (!canvas.hasAttribute("tabindex") || Number.parseInt(canvas.getAttribute("tabindex") ?? "", 10) < 0) {
+                canvas.tabIndex = 0;
+            }
+            if (!(canvas.getAttribute("aria-keyshortcuts") || "").trim()) {
                 canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
             }
 
             const descriptionIds = (canvas.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
             if (!descriptionIds.includes(help.id)) descriptionIds.push(help.id);
             if (!descriptionIds.includes(status.id)) descriptionIds.push(status.id);
-            canvas.setAttribute("aria-describedby", descriptionIds.join(" "));
+            const nextDescribedBy = descriptionIds.join(" ");
+            if (canvas.getAttribute("aria-describedby") !== nextDescribedBy) {
+                canvas.setAttribute("aria-describedby", nextDescribedBy);
+            }
             return;
         }
 
         this._keyboardCleanup?.();
         this._keyboardCleanup = undefined;
         this.bindKeyboardAccessibility(canvas);
+        this.observeKeyboardAccessibility(canvas);
     }
 
+    private observeKeyboardAccessibility(canvas: HTMLCanvasElement): void {
+        this._keyboardObserver?.disconnect();
+
+        if (typeof MutationObserver === "undefined") return;
+
+        const parent = canvas.parentElement;
+        if (!parent) return;
+
+        const observer = new MutationObserver(() => {
+            if (!canvas.isConnected) return;
+
+            if (canvas.parentElement !== parent) {
+                this.observeKeyboardAccessibility(canvas);
+            }
+
+            this.ensureKeyboardAccessibility(canvas);
+        });
+
+        // Blazor can reconcile the canvas attributes and its sibling hidden
+        // help/status nodes after interactive WebAssembly hydration. Watch only
+        // accessibility attributes and the canvas' immediate parent so
+        // unrelated Chart.js layout mutations do not trigger this repair.
+        observer.observe(canvas, {
+            attributes: true,
+            attributeFilter: ["tabindex", "aria-keyshortcuts", "aria-describedby"]
+        });
+        observer.observe(parent, { childList: true });
+        this._keyboardObserver = observer;
+    }
     /**
      * Resolve Bluent Fluent 2 CSS tokens at the canvas. Explicit Chart.js
      * options and dataset colors override these per-instance theme defaults.
@@ -423,8 +460,10 @@ export class ChartJs {
         const previousTabIndex = canvas.getAttribute("tabindex");
         const previousShortcuts = canvas.getAttribute("aria-keyshortcuts");
         const previousDescribedBy = canvas.getAttribute("aria-describedby");
-        if (!canvas.hasAttribute("tabindex")) canvas.tabIndex = 0;
-        if (!canvas.hasAttribute("aria-keyshortcuts")) {
+        if (!canvas.hasAttribute("tabindex") || Number.parseInt(canvas.getAttribute("tabindex") ?? "", 10) < 0) {
+                canvas.tabIndex = 0;
+            }
+        if (!(canvas.getAttribute("aria-keyshortcuts") || "").trim()) {
             canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
         }
         const descriptionIds = (previousDescribedBy || "").split(" ").filter(Boolean);
@@ -647,6 +686,8 @@ export class ChartJs {
     }
 
     public destroy(): void {
+        this._keyboardObserver?.disconnect();
+        this._keyboardObserver = undefined;
         this._keyboardCleanup?.();
         this._keyboardCleanup = undefined;
         this._selectedDatasetIndex = -1;
