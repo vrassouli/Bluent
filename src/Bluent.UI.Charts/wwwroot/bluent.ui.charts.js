@@ -9695,7 +9695,17 @@ class Gt {
       ...n,
       plugins: n.plugins ?? {},
       scales: n.scales ?? {}
-    }), t.plugins !== void 0 && (e.config.plugins = t.plugins ? [...t.plugins] : []), e.update(), this.keepKeyboardSelectionInRange();
+    }), t.plugins !== void 0 && (e.config.plugins = t.plugins ? [...t.plugins] : []), e.update(), this.keepKeyboardSelectionInRange(), this._canvas && this.ensureKeyboardAccessibility(this._canvas);
+  }
+  ensureKeyboardAccessibility(t) {
+    const e = t.parentElement, n = document.getElementById(this._id + "-chart-keyboard-help"), s = document.getElementById(this._id + "-chart-keyboard-status");
+    if (this._keyboardCleanup && n?.parentElement === e && s?.parentElement === e) {
+      t.hasAttribute("tabindex") || (t.tabIndex = 0), t.hasAttribute("aria-keyshortcuts") || t.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End Escape");
+      const o = (t.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+      o.includes(n.id) || o.push(n.id), o.includes(s.id) || o.push(s.id), t.setAttribute("aria-describedby", o.join(" "));
+      return;
+    }
+    this._keyboardCleanup?.(), this._keyboardCleanup = void 0, n?.remove(), s?.remove(), this.bindKeyboardAccessibility(t);
   }
   /**
    * Resolve Bluent Fluent 2 CSS tokens at the canvas. Explicit Chart.js
@@ -9909,7 +9919,7 @@ class Gt {
         }
       }
     };
-    t.addEventListener("focusin", g), t.addEventListener("keydown", p), document.activeElement === t && g(), this._keyboardCleanup = () => {
+    t.addEventListener("focusin", g), t.addEventListener("keydown", p), document.activeElement === t && (this._selectedDatasetIndex >= 0 && this._selectedDataIndex >= 0 ? u(this._selectedDatasetIndex, this._selectedDataIndex) : g()), this._keyboardCleanup = () => {
       t.removeEventListener("focusin", g), t.removeEventListener("keydown", p), n.remove(), s.remove(), l === null ? t.removeAttribute("tabindex") : t.setAttribute("tabindex", l), c === null ? t.removeAttribute("aria-keyshortcuts") : t.setAttribute("aria-keyshortcuts", c), h === null ? t.removeAttribute("aria-describedby") : t.setAttribute("aria-describedby", h);
     };
   }
