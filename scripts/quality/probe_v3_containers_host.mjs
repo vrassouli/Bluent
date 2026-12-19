@@ -38,13 +38,35 @@ function start(command, args, cwd, env) {
   child.on("error",error=>{child.spawnError=String(error);child.tail=tailText(child.tail,"SPAWN ERROR: "+String(error));});
   return child;
 }
-function stopTree(child) {
-  if (!child || child.exitCode !== null) return;
-  try {
-    if (process.platform === "win32" && child.pid) execFileSync("taskkill.exe",["/PID",String(child.pid),"/T","/F"],{windowsHide:true,stdio:"ignore",timeout:15000});
-    else child.kill("SIGTERM");
-  } catch { try { child.kill("SIGKILL"); } catch {} }
+function cleanupOwnedProcesses() {
+  if(process.platform!=="win32") {
+    for(const child of [browser,host]) {
+      if(child&&child.exitCode===null) { try { child.kill("SIGTERM"); } catch {} }
+    }
+    return {supported:false,platform:process.platform};
+  }
+  if(host?.pid&&host.exitCode===null) {
+    try { execFileSync("taskkill.exe",["/PID",String(host.pid),"/T","/F"],{windowsHide:true,stdio:"ignore",timeout:15000}); } catch {}
+  }
+  const script=[
+    "$root=$env:BLUENT_V3_CONTAINERS_544_OWNED_ROOT",
+    "if(-not $root -or $root.IndexOf('bluent-v3-containers-544-') -lt 0){throw 'Refusing cleanup outside the unique Containers #544 test directory'}",
+    "$names=@('chrome.exe','msedge.exe')",
+    "$owned=@(Get-CimInstance Win32_Process | Where-Object { $names -contains $_.Name -and $_.CommandLine -and $_.CommandLine.IndexOf($root,[StringComparison]::OrdinalIgnoreCase) -ge 0 })",
+    "$terminated=0",
+    "foreach($item in $owned){try{Stop-Process -Id $item.ProcessId -Force -ErrorAction Stop;$terminated++}catch{}}",
+    "Start-Sleep -Milliseconds 300",
+    "$remaining=@(Get-CimInstance Win32_Process | Where-Object { $names -contains $_.Name -and $_.CommandLine -and $_.CommandLine.IndexOf($root,[StringComparison]::OrdinalIgnoreCase) -ge 0 })",
+    "Write-Output ('terminated=' + $terminated + ' remaining=' + $remaining.Count)",
+    "if($remaining.Count -gt 0){exit 17}"
+  ].join("\n");
+  const output=execFileSync("powershell.exe",["-NoProfile","-NonInteractive","-Command",script],{
+    env:{...process.env,BLUENT_V3_CONTAINERS_544_OWNED_ROOT:work},
+    windowsHide:true,encoding:"utf8",timeout:25000
+  });
+  return {supported:true,output:output.trim()};
 }
+
 async function waitFor(action,label,timeoutMs=90000) {
   const deadline=Date.now()+timeoutMs;
   let last="";
@@ -250,8 +272,14 @@ try {
   if(host) report.hostLog=host.tail;
   if(browser) report.browserLog=browser.tail;
   cdp?.close();
-  stopTree(browser);
-  stopTree(host);
+  try {
+    report.cleanup=cleanupOwnedProcesses();
+  } catch(error) {
+    report.cleanup={supported:process.platform==="win32",error:String(error?.stack||error).slice(-2200)};
+    errors.push("Owned test process cleanup failed: "+String(error?.message||error));
+    report.result="fail";
+  }
+  report.errors=errors;
   const filename="containers-"+browserName.toLowerCase()+"-"+mode.toLowerCase()+".json";
   const evidencePath=join(evidenceDir,filename);
   writeFileSync(evidencePath,JSON.stringify(report,null,2)+"\n");
