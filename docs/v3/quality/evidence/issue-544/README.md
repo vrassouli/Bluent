@@ -1,58 +1,73 @@
-# Issue #544 — evidence
+# Issue #544 — Containers evidence
 
-## Branch and design artifact
+## Scope and branch
 
-- Task branch: v3/issue-544-containers, based on origin/bluent-v3.
-- Penpot file: **Bluent v3 Design System**, page 127 — Containers Host & DI Contract.
-- Three native editable boards cover host composition, DI/render mode, and lifecycle/accessibility. These are AI-authored engineering/design proposals, not independent human designer sign-off or pixel-diff certification.
-- The current implementation preserves the parameterless public component and adds an internal per-scope host lease.
+- Issue: https://github.com/vrassouli/Bluent/issues/544
+- Task branch: `v3/issue-544-containers`
+- Pull request: https://github.com/vrassouli/Bluent/pull/712 (base: `bluent-v3`; draft until the v3 review/integration gate is satisfied)
+- Public component: `Bluent.UI.Components.Containers` in `Bluent.UI`.
 
-## Code and test evidence — 2026-12-19
+This task preserves the parameterless public composition host for Dialog, Drawer, Popover, Tooltip and Toast. An internal scoped, idempotent lease enforces one mounted `Containers` host per interactive DI scope. The public `AddBluentUI(ServiceLifetime lifetime = Scoped)` signature is unchanged; Scoped remains the documented supported shared-host lifetime.
 
-- Focused command: dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~ContainersHostTests
-- Focused result: **5 passed, 0 failed**.
-- Full Release build: dotnet build Bluent.sln --configuration Release --no-restore -warnaserror — **0 warnings, 0 errors**.
-- Full tests: dotnet test Bluent.sln --configuration Release --no-build --no-restore — **984 passed, 0 failed, 0 skipped**.
+## Design artifact
+
+Owned Penpot file **Bluent v3 Design System**, page 127 — Containers Host & DI Contract:
+
+- Page: `0d68bf3d-d0b1-80ec-8009-1e9aecc89aa0`
+- Host composition board: `0d68bf3d-d0b1-80ec-8009-1e9aecfa1d33`
+- DI/render-mode board: `0d68bf3d-d0b1-80ec-8009-1e9aeed719cb`
+- Lifecycle/accessibility board: `0d68bf3d-d0b1-80ec-8009-1e9af014eb6f`
+
+These are editable AI-authored engineering/design proposals, not independent human designer sign-off or pixel-diff certification.
+
+## Code and automated test evidence
+
+The initial implementation checkpoint (`5e7b6ab4c46a06905b41b74f4d0b1e87a55ce29`) recorded:
+
+- Focused `ContainersHostTests`: **5 passed, 0 failed**.
+- Full Release solution build: **0 warnings, 0 errors**.
+- Full Release solution tests: **984 passed, 0 failed, 0 skipped**.
 - Docs contract: PASS, 0 findings.
 - Skill contract: PASS, 7 reviewed files, 0 errors.
-- Markdown links: 614 Markdown files checked, PASS.
-- git diff --check: PASS.
-- Both dedicated interactive probe projects (Demo.Interactive.Client and Demo.SSR) built in Release with 0 warnings/errors. The probes are in the Client additional assembly, use CompatibilityLayout (which has no global Containers host), and each mount one host in the page's interactive render boundary.
-- Production publish of Demo.SSR completed and includes the _framework/blazor.web.js runtime asset.
+- Markdown links: 614 Markdown files, PASS.
+- `git diff --check`: PASS.
 
-## Browser/runtime evidence and limitation
+Both dedicated interactive probe projects (`Bluent.UI.Demo.Interactive.Client` and `Bluent.UI.Demo.SSR`) build in Release. The probes use `CompatibilityLayout`, which deliberately has no global `Containers` host, and mount one host inside the interactive page boundary.
 
-- The #544 production browser probe (`scripts/quality/probe_v3_containers_host.mjs`) is now invoked conditionally by the already active `.github/workflows/v3-compatibility-browsers.yml` matrix. The hook is in `scripts/quality/probe_v3_compatibility_runtime.mjs` and runs only when either the PR head ref (`GITHUB_HEAD_REF`) or the manual-dispatch ref (`GITHUB_REF_NAME`) is `v3/issue-544-containers`; it inherits the real Chrome/Edge × Server/WASM matrix and its artifact upload. The short-lived standalone workflow file was removed because GitHub only accepts `workflow_dispatch` for workflows present on the repository default branch. This wiring is not a test result: all four exact-head cells still need to run.
+## Local production-published runtime matrix
 
-- Production-published SSR requests for /compatibility/containers-server, /compatibility/server (the pre-existing official fixture), and /compatibility/popover-server returned HTTP 200. Their HTML contains standard Blazor Server component boundary markers; the runtime JS and linked CSS assets returned HTTP 200.
-- The browser automation session displayed both the #544 probe and the existing official InteractiveServer compatibility probe. However, clicks issued through the connected browser driver did not update the official probe's existing event counter either; the new #544 counter likewise remained unchanged.
-- The production server logs showed no /_blazor negotiate/WebSocket request from that browser session. Browser diagnostics returned no console errors, so there is no evidence of a client exception; the interactive circuit handshake itself was not observed.
-- Therefore **actual InteractiveServer event dispatch and Toast rendering are not accepted as passed**. This limitation is shared by the official control route in the same browser session, so it is not attributed to the Containers implementation.
-- The WebAssembly probe compiles, but its interactive runtime has not been proven in a browser session.
-- No keyboard/focus, RTL, 320px visual, Light/Dark, reduced-motion, browser forced-colors, native Windows Contrast Theme, spoken screen-reader, or physical-device acceptance is claimed for this task. These remain separate gates.
+Executed on VHD-PC4 against the Production-published `Bluent.UI.Demo.SSR` host, with real installed Chrome and Edge, at probe/source commit `2d57297d4842fd7899dab5d63f434e1432f58f3b` on `v3/issue-544-containers`.
 
-## Delegated AI review record
+**4/4 browser/render-mode cells passed; 56/56 assertions passed; zero runtime exceptions; zero failed checks.** Each cell passed 14/14 assertions.
 
-The source/API, one-host-per-scope guard, DI lifetime, child host ownership, disposal, docs, migration, Skills, demo and focused renderer tests have been reviewed. The one-host invariant is tested for duplicate mount, independent scopes and remount after disposal. Review is AI-performed; no human design approval or assistive-technology result is implied.
-
-## Open acceptance gates
-
-1. Obtain a working interactive browser session that completes the /_blazor handshake, then prove click-count increment and Toast render on production InteractiveServer.
-2. Prove the same event/Toast behavior on InteractiveWebAssembly.
-3. Complete child-surface visual/accessibility review where relevant and retain exact artifacts.
-4. Exact-head hosted PR CI.
-
-Keep Issue #544 and Project #5 in **In progress** until the runtime evidence and exact-head CI gates are resolved.
-
-## Local production-published runtime matrix — 2026-12-19
-
-Executed on VHD-PC4 against the Production-published Demo.SSR host, at source commit `2d57297d4842fd7899dab5d63f434e1432f58f3b` (task ref `v3/issue-544-containers`). Each cell passed **14/14 assertions**; total **4/4 browser/render-mode cells, 56/56 assertions, zero failed checks, zero uncaught runtime exceptions, and verified process cleanup (`remaining=0` in each report)**.
-
-| Browser | Render mode | Result | Evidence |
+| Browser | Render mode | Result | Retained evidence |
 | --- | --- | --- | --- |
-| Chrome | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-server.json) · [desktop](runtime/local/containers-vhd-pc4-chrome-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-server-320px.png) |
-| Chrome | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-wasm.json) · [desktop](runtime/local/containers-vhd-pc4-chrome-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-chrome-wasm-320px.png) |
-| Edge | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [desktop](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
-| Edge | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [desktop](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
+| Chrome | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-server.json) · [desktop PNG](runtime/local/containers-vhd-pc4-chrome-server-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-chrome-server-320px.png) |
+| Chrome | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-chrome-wasm.json) · [desktop PNG](runtime/local/containers-vhd-pc4-chrome-wasm-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-chrome-wasm-320px.png) |
+| Edge | InteractiveServer | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-server.json) · [desktop PNG](runtime/local/containers-vhd-pc4-edge-server-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-edge-server-320px.png) |
+| Edge | InteractiveWebAssembly | PASS 14/14 | [JSON](runtime/local/containers-vhd-pc4-edge-wasm.json) · [desktop PNG](runtime/local/containers-vhd-pc4-edge-wasm-desktop.png) · [320px PNG](runtime/local/containers-vhd-pc4-edge-wasm-320px.png) |
 
-Each cell verifies production publish assets and HTTP 200, attached interactive renderer, a real pointer click reaching the Blazor callback exactly once, visible Toast title/message, polite live-region announcement, native Button focusability, trusted Enter and Space activation (each exactly once), 320px no-horizontal-overflow, and no uncaught browser runtime exception. These are local installed-browser results, not hosted CI, spoken screen-reader acceptance, native Windows contrast, RTL, full Tab-order/focus-ring, or theme acceptance.
+Every local JSON report records the exact source SHA/ref, every assertion, both screenshot dimensions/byte counts/SHA-256 hashes, and scoped process cleanup. Each cleanup reports `terminated=3 remaining=0`; a post-run process scan found **zero** remaining Chrome/Edge processes belonging to the unique `bluent-v3-containers-544-*` test profile. Cleanup is restricted to those owned test processes; the normal browser profile is never targeted.
+
+The 14 assertions per cell cover Production publish assets and HTTP 200, interactive renderer attachment, an actual pointer input invoking the Blazor callback exactly once, visible Toast title/message, polite live-region content, native Button focusability, trusted Enter activation, trusted Space activation, 320px no-horizontal-overflow, and no uncaught browser runtime exception.
+
+## Hosted browser matrix
+
+The dedicated Containers probe is conditionally invoked by the existing base-branch workflow `.github/workflows/v3-compatibility-browsers.yml`, through `scripts/quality/probe_v3_compatibility_runtime.mjs`. It runs only when the PR head ref or manual-dispatch ref is exactly `v3/issue-544-containers`. It reuses the established Chrome/Edge × Server/WASM jobs and their retained artifact upload; unrelated PRs do not run this issue-specific probe. The short-lived standalone workflow was removed because a `workflow_dispatch` workflow must exist on the repository default branch to be dispatchable.
+
+Previously completed hosted runs:
+
+- [Run 50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047): **30/30 jobs successful**, including all four dedicated Containers browser/render-mode cells for the initial probe version.
+- [Run 50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258): **30/30 jobs successful**, including all four Chrome/Edge × Server/WASM cells with the 14-assertion keyboard-enhanced probe.
+
+Run [50491923016](https://github.com/vrassouli/Bluent/actions/runs/50491923016) was dispatched against PR head `c8f079c4c6d7b11efa31a11c6d94f62fc8ce7caa`. This documentation refresh changes only the evidence/reference text; the exact final head will be re-run after this commit and recorded in PR #712.
+
+## Accessibility and visual acceptance boundaries
+
+Verified by the issue-specific probe: the service-created Toast is visible; its title/message are present in the stable polite live region; the trigger is a native focusable Button; trusted pointer, Enter and Space inputs activate the callback; and the tested surface has no horizontal overflow at 320px.
+
+Not claimed as verified: spoken screen-reader output (NVDA/Narrator/VoiceOver), native Windows Contrast Themes, exhaustive Tab-order/focus-ring behavior, RTL visual parity, Light/Dark pixel parity, reduced-motion visual behavior, forced-colors visual acceptance, or physical touch hardware. The Toast stylesheet contains logical start/end placement, RTL slide-direction rules, a reduced-motion rule and system-color forced-colors rules; source inspection is not a substitute for runtime/OS acceptance of those modes.
+
+## Review and release boundary
+
+The delegated source/API/lifecycle/design review and implementation tests are recorded in [the review record](../../reviews/issue-544.md). The design artifact is AI-authored; no human designer approval is implied. Keep Issue #544 and Project #5 **In progress** until the final exact-head hosted CI and remaining applicable acceptance criteria are resolved. Do not merge, publish, deploy, or modify stable/2.x branches as part of this issue.
