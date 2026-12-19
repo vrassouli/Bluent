@@ -38,6 +38,10 @@
 
 `MdiService` is the built-in internal implementation registered by `AddBluentUtilities()`. `IMdiServiceEvents` is a new **internal-only** interface that exposes its three notification events to the UI components; it adds no public extension contract or CLR API. `MdiTabIdentity` is an internal record keyed by `TabId` and is used only as the existing `Tab.Data` value so a duplicated Overflow menu presentation can locate the corresponding primary tab without colliding with consumer-owned data values.
 
+## Issue #541 — MdiTabToolbarItem projection refinement
+
+`MdiTabToolbarItem` keeps the exact public `Document : IMdiDocument?` parameter and existing `DisposeAsync()` contract. #541 adds no public CLR member. The private command projection derives the shared `ToolbarButton.MenuLabel` from visible command `Text`, falling back to `Tooltip` when `Text` is null/blank. The shared ToolbarButton uses that value for icon-only primary accessible naming and the More-menu `MenuItem.Title`; Tooltip remains independently supplied to the shared Tooltip behavior. The implementation and focused regression coverage are recorded in `MDITABTOOLBARITEM-API-ASSET-INVENTORY.md` and `docs/v3/quality/evidence/issue-541/README.md`.
+
 ## Localization resources
 
 | Resource | Purpose |
