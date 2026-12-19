@@ -2,7 +2,7 @@
 
 ## Review status
 
-Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed; exact-head hosted CI and final PR integration remain pending. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
+Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed. PR: [#714](https://github.com/vrassouli/Bluent/pull/714), target `bluent-v3`. Initial implementation commit: `733c240f1b176b2c4a5f89942ed45b44d6712d57`; final evidence-record update is included in the subsequent PR head. Exact-head hosted CI and final integration remain pending. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
 
 ## Reviewed scope
 
