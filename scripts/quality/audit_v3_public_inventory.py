@@ -101,13 +101,19 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI', 'DockBar'): (545, 'src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor', 'markup'),
     ('Bluent.UI', 'DockContainer'): (546, 'src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor', 'markup'),
     ('Bluent.UI', 'DrawerContent'): (547, 'src/Bluent.UI.Demo.Pages/Pages/Components/Drawers.razor', 'markup'),
-    ('Bluent.UI', 'MasterContainer'): (548, None, 'source-only'),
+    ('Bluent.UI', 'MasterContainer'): (548, 'src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor', 'markup'),
 }
 NON_CONSUMER_COMPONENTS = {
     "TabListTabItem": "Renderer instantiated from public Tab via RenderTreeBuilder; no consumer tag examples",
     "HierarchyTreeItem": "Recursive renderer instantiated by HierarchyTreeBrowser; consumers use browser",
 }
 V3_ROUTE_OVERRIDES = {
+    ("Bluent.UI", "MasterContainer"): {
+        "documentationRoute": "docs/v3/components/master-container.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor",
+        "skillRoute": ".agents/skills/bluent-v3-mastercontainer/SKILL.md",
+        "designRoute": "docs/v3/design/MASTERCONTAINER-DESIGN-AND-API-CONTRACT.md",
+    },
     ("Bluent.UI", "ToolbarButtonItem"): {
         "documentationRoute": "docs/v3/components/toolbar-button-item.md",
         "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonItems.razor",
