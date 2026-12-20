@@ -7,7 +7,7 @@
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "jsVersion": "15.9.128.73"
   },
-  "base": "http://127.0.0.1:61434",
+  "base": "http://127.0.0.1:52000",
   "route": "/compatibility/dock-panels-server",
   "initial": {
     "ready": "true",
@@ -833,14 +833,14 @@
       "detail": {
         "clicked": true,
         "text": "Floating",
-        "score": 64520.71297669411,
+        "score": 64521.89124776423,
         "trigger": {
           "x": 560.5,
           "y": 1321.765625
         },
         "item": {
           "x": 560.5,
-          "y": 1067.75634765625
+          "y": 1067.7540283203125
         }
       }
     },
@@ -860,14 +860,14 @@
       "detail": {
         "clicked": true,
         "text": "Pinned",
-        "score": 82750.45483549032,
+        "score": 86853.1156574199,
         "trigger": {
           "x": 424.5,
           "y": 1321.765625
         },
         "item": {
           "x": 424.5,
-          "y": 1034.1018371582031
+          "y": 1027.0570983886719
         }
       }
     },
@@ -1043,7 +1043,7 @@
         "offenders": [
           {
             "tag": "DIV",
-            "id": "f51c078ac",
+            "id": "f46ec4855",
             "className": "bui-split-panel bui-split-panel dock-demo-split",
             "left": 39,
             "right": 336,
@@ -1055,7 +1055,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-start-panel",
+            "id": "f46ec4855-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 63,
             "right": 336,
@@ -1067,7 +1067,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-startside-panel",
+            "id": "f46ec4855-startside-panel",
             "className": "split-panel startside-panel ",
             "left": 288,
             "right": 336,
@@ -1079,7 +1079,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1f17112b",
+            "id": "f4b1b1951",
             "className": "bui-dock-bar vertical dock-demo-rail",
             "left": 288,
             "right": 336,
@@ -1091,7 +1091,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-endside-panel",
+            "id": "f46ec4855-endside-panel",
             "className": "split-panel endside-panel ",
             "left": 240,
             "right": 336,
@@ -1103,7 +1103,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f401928be",
+            "id": "f75a87661",
             "className": "bui-dock-bar vertical dock-demo-inspector-rail",
             "left": 240,
             "right": 336,
@@ -1115,7 +1115,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-bottom-panel",
+            "id": "f46ec4855-bottom-panel",
             "className": "split-panel bottom-panel resizable",
             "left": 39,
             "right": 336,
@@ -1139,7 +1139,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f5700b1de",
+            "id": "f2881b059",
             "className": "bui-dock-bar border-bottom p-1",
             "left": 39,
             "right": 336,
@@ -1151,7 +1151,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f50b9415b",
+            "id": "f4b9b3a45",
             "className": "bui-split-panel dock-demo-independent-split",
             "left": 41,
             "right": 334,
@@ -1163,7 +1163,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f50b9415b-startside-panel",
+            "id": "f4b9b3a45-startside-panel",
             "className": "split-panel startside-panel ",
             "left": 286,
             "right": 334,
@@ -1175,7 +1175,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f764ee42d",
+            "id": "f59bf9775",
             "className": "bui-dock-bar vertical dock-demo-rotated-bar dock-demo-rail",
             "left": 286,
             "right": 334,
@@ -1187,7 +1187,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1a35aea2-start-panel",
+            "id": "f442ffc84-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 25,
             "right": 326,
@@ -1199,7 +1199,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f6fe8b17d-start-panel",
+            "id": "f2926916a-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 25,
             "right": 326,
@@ -1211,7 +1211,7 @@
           },
           {
             "tag": "I",
-            "id": "f431bcc2c",
+            "id": "f1297a0a",
             "className": "bui-icon icon-ic_fluent_history_20_filled active-icon",
             "left": 301,
             "right": 321,
@@ -1223,7 +1223,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f50b9415b-start-panel",
+            "id": "f4b9b3a45-start-panel",
             "className": "split-panel start-panel resizable",
             "left": -34,
             "right": 286,
@@ -1246,7 +1246,7 @@
         "offenders": [
           {
             "tag": "DIV",
-            "id": "f51c078ac",
+            "id": "f46ec4855",
             "className": "bui-split-panel bui-split-panel dock-demo-split",
             "left": 36,
             "right": 269,
@@ -1258,7 +1258,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-start-panel",
+            "id": "f46ec4855-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 60,
             "right": 269,
@@ -1270,7 +1270,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-startside-panel",
+            "id": "f46ec4855-startside-panel",
             "className": "split-panel startside-panel ",
             "left": 221,
             "right": 269,
@@ -1282,7 +1282,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1f17112b",
+            "id": "f4b1b1951",
             "className": "bui-dock-bar vertical dock-demo-rail",
             "left": 221,
             "right": 269,
@@ -1294,7 +1294,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-endside-panel",
+            "id": "f46ec4855-endside-panel",
             "className": "split-panel endside-panel ",
             "left": 173,
             "right": 269,
@@ -1306,7 +1306,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f401928be",
+            "id": "f75a87661",
             "className": "bui-dock-bar vertical dock-demo-inspector-rail",
             "left": 173,
             "right": 269,
@@ -1318,7 +1318,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f51c078ac-bottom-panel",
+            "id": "f46ec4855-bottom-panel",
             "className": "split-panel bottom-panel resizable",
             "left": 36,
             "right": 269,
@@ -1342,7 +1342,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f5700b1de",
+            "id": "f2881b059",
             "className": "bui-dock-bar border-bottom p-1",
             "left": 36,
             "right": 269,
@@ -1378,7 +1378,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f50b9415b",
+            "id": "f4b9b3a45",
             "className": "bui-split-panel dock-demo-independent-split",
             "left": 38,
             "right": 267,
@@ -1390,7 +1390,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f50b9415b-startside-panel",
+            "id": "f4b9b3a45-startside-panel",
             "className": "split-panel startside-panel ",
             "left": 219,
             "right": 267,
@@ -1402,7 +1402,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f764ee42d",
+            "id": "f59bf9775",
             "className": "bui-dock-bar vertical dock-demo-rotated-bar dock-demo-rail",
             "left": 219,
             "right": 267,
@@ -1426,7 +1426,7 @@
           },
           {
             "tag": "DIV",
-            "id": "f1a35aea2-start-panel",
+            "id": "f442ffc84-start-panel",
             "className": "split-panel start-panel resizable",
             "left": 22,
             "right": 259,

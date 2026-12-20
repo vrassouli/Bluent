@@ -1,6 +1,6 @@
 # DockPanel #663 — delivery evidence
 
-**Implementation state:** complete on `v3/issue-663-dockpanel-layout`; expanded acceptance implementation commit `6dd82d6e1d4e32d948cb95f9b458ffdc07dc853e`; isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
+**Implementation state:** complete on `v3/issue-663-dockpanel-layout`; expanded acceptance implementation commit `8caf95162026d462888fff56a6fa22531380b85e`; isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
 
 ## Design artifact
 
@@ -18,7 +18,7 @@ This is an editable AI-authored engineering proposal. It is labelled **DRAFT**; 
 - DockContainer now participates in available flex space (`flex: 1 1 auto`) while retaining zero minimum inline/block sizes and its existing docked `block-size: 100%` behavior.
 - The showcase now puts the Navigation DockBar in `StartSide` and the Inspector DockBar in `EndSide`; their DockContainers stay in `Start` / `End`. Floating overlays therefore remain inside their content region without obscuring persistent adjacent rails.
 - The narrow demo layout explicitly orders all six regions and keeps the side rails responsive. The Explorer content now contains a real nested `nested-tools` DockBar/Container and its two `DockPanel` registrations; another `rotated-actions` DockName is hosted by an independent SplitPanel with its own rail and Center region.
-- No DockPanel, DockBar, DockContainer, SplitPanel, service or public token API was changed. No v2.x asset, package, tag or deployment was changed.
+- The task branch is rebased onto the current `bluent-v3` head, including #725's built-in DockContainer title foreground token for Dark-theme contrast. No DockPanel, DockBar, DockContainer, SplitPanel, service or public token API was changed by #663. No v2.x asset, package, tag or deployment was changed.
 
 ## Production browser verification
 
@@ -62,7 +62,7 @@ Screenshots include `chrome-dockpanel-initial.png`, `chrome-dockpanel-end-floati
 | Full Release solution tests | **1,080 passed, 0 failed, 0 skipped** |
 | v3 docs contract | Passed; 0 findings |
 | v3 Skills contract | Passed; 8 reviewed files, 0 errors |
-| Markdown links | 664 files checked |
+| Markdown links | 666 files checked |
 | Public API inventory (`audit_v3_public_inventory.py --check`) | Passed; 66 retrieval families |
 | Python regression guard / Node probe syntax / `git diff --check` | Passed |
 
