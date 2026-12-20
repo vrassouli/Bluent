@@ -76,4 +76,4 @@ The focused child Button receives focus and its Space activation is verified in 
 
 ## Review notes
 
-This is an AI-performed engineering review. No DockBar runtime API was added or changed; the task adds API/consumer documentation, design/API inventory, migration/Skill routing, a rotated consumer demo, renderer assertions and retained browser evidence. Any product behavior change beyond the accepted scope should be a separately approved issue.
+This is an AI-performed engineering review; the detailed criteria, findings, limitations and exact implementation commit are recorded in the delegated review at ../../reviews/issue-545.md. No DockBar runtime API was added or changed; the task adds API/consumer documentation, design/API inventory, migration/Skill routing, a rotated consumer demo, renderer assertions and retained browser evidence. Any product behavior change beyond the accepted scope should be a separately approved issue.
