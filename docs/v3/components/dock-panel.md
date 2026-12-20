@@ -51,6 +51,14 @@ The root is a role=group; the application supplies an accessible group name thro
 | DockMode | DockMode | Pinned | Initial/parent-controlled mode. |
 | DockModeChanged | EventCallback<DockMode> | default | Change notification; enables @bind-DockMode. |
 
+#### Compiled DockContainer parameter surface
+
+The compiled public type is **Bluent.UI.Components.DockContainer** in **Bluent.UI**. Its only direct Blazor parameters are DockName : string (EditorRequired), DefaultSize : int = 150, DockMode : DockMode = Pinned and DockModeChanged : EventCallback<DockMode> (the standard @bind-DockMode callback).
+
+It inherits eight common parameters: AdditionalAttributes (captures unmatched HTML attributes, including id), Class, Style, Tooltip, TooltipContent, TooltipPlacement = Top, TooltipAppearance = Default and DisplayTooltipArrow = false. These are inherited from Bluent.Core.BluentComponentBase and BluentUiComponentBase, not declared by DockContainer itself.
+
+The public Id property is computed (provided through unmatched id or generated), not a component parameter. SplitPanel is a cascading parameter supplied by its containing SplitPanel composition. Pointer callbacks are JS interop entry points, not extra consumer parameters. See the [compiled API/asset inventory](../design/DOCKPANEL-API-ASSET-INVENTORY.md#compiled-clr-consumer-surface-issue-546) and [#546 Penpot API map](https://penpot.matemcp.com/?screen=workspace&team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=d4e4783c-f3fd-80a3-8009-1fcaf672f447).
+
 DockMode currently contains Pinned and Floating.
 
 Representative composition:

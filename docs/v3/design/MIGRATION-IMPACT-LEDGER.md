@@ -1257,3 +1257,13 @@ Adds independently focused YScale API/renderer tests, a vertical numeric-axis de
 - **Lifecycle:** the unused MediaQuery observer/private breakpoint mirror and unused _openDetails mirror were removed. Responsive behavior remains owned by the existing Drawer and CSS. The OnClose callback Task is now propagated and awaited by Drawer close completion.
 - **Consumer guidance:** OpenDetails remains a controlled request; set it false when OnClose runs. DrawerHeader is a visible content heading, not an accessible name for the Drawer surface. The host still owns semantics, content, data and a reachable dismissal path on compact screens.
 - **Release boundary:** v3 only on v3/issue-548-mastercontainer targeting bluent-v3; no Dev/main/2.x, NuGet, release or deployment changes.
+
+## M117 — DockContainer public API inventory and regression guard (#546; no runtime/API change; unreleased)
+
+- Preserve the compiled public CLR type Bluent.UI.Components.DockContainer in assembly Bluent.UI, with exactly four direct component parameters: DockName (EditorRequired), DefaultSize = 150, DockMode = Pinned, and DockModeChanged : EventCallback<DockMode>. Preserve all eight inherited common parameters from BluentComponentBase/BluentUiComponentBase.
+- Keep computed Id distinct from a [Parameter]; it consumes unmatched id or generates a value. Keep SplitPanel as a [CascadingParameter]. JS-invokable pointer callbacks remain interop plumbing, not new consumer callbacks.
+- Add compiled-CLR reflection regression tests, update the canonical DockPanel reference, full API/asset inventory and task-matched DockContainer Skill. Reuse the existing /components/dock-panels showcase, InteractiveServer/WebAssembly fixtures, service/runtime behavior and family browser probe; do not duplicate the demo or reimplement the component.
+- Owned Penpot Bluent v3 Design System Page 135 (#546) provides two editable engineering/API boards. It is DRAFT and AI-authored; it is not human designer sign-off or pixel-diff certification.
+- No one-to-one Fluent 2 DockContainer component is claimed. Fluent 2 remains a reference for composition primitives; IDockService owns named dock state, SplitPanel owns geometry/resize, Button owns native action semantics, and Popover/MenuList own the More menu.
+- No DockContainer-specific public-name collision was identified in the existing negative compile-control scan; unmatched HTML attributes remain intentionally accepted. No new negative fixture, public member, package, asset, token or localization entry is added.
+- Migration is documentation/API inventory/test coverage only. Existing 2.x APIs/docs/assets/packages, Dev/main, stable tags, deployments and releases remain unchanged; v3 remains unreleased and isolated to bluent-v3.

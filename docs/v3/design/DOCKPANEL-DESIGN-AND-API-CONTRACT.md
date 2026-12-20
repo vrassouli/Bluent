@@ -60,6 +60,19 @@ Preserve the source-backed direct parameters of DockPanel, DockBar and the exist
 
 DockAreaUpdateEventArgs retains the pre-existing single-string constructor and gains an additive nullable DockMode property plus a two-argument constructor. The new value is populated by the existing PanelDockModeChanged event. No new method is added to IDockService, avoiding an unnecessary requirement on consumer-supplied service implementations.
 
+## DockContainer consumer inventory addendum (#546)
+
+The dedicated editable API/consumer map is in the authoritative **Bluent v3 Design System** Penpot file:
+
+- Page 135: **135 · DockContainer public API & consumer contract · #546 · DRAFT**
+- Page ID: **d4e4783c-f3fd-80a3-8009-1fcaf672f447**
+- Board 01 — Public API & consumer-facing anatomy: **d4e4783c-f3fd-80a3-8009-1fcaf680f366**
+- Board 02 — Ownership, states & acceptance: **d4e4783c-f3fd-80a3-8009-1fcaf8724460**
+- [Open the editable Penpot page](https://penpot.matemcp.com/?screen=workspace&team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=d4e4783c-f3fd-80a3-8009-1fcaf672f447)
+
+This is an issue-specific engineering/API map, not a new visual feature proposal. It records the four direct and eight inherited parameters, computed Id, cascading SplitPanel, service/region/control ownership and render/lifecycle boundaries. Both boards are editable DRAFT artifacts; their existence is not human designer sign-off or pixel-diff certification.
+
+Fluent 2 is a reference for composed primitives and visual/interaction principles, not a one-to-one DockContainer API. DockContainer remains a Bluent-specific composition over IDockService and SplitPanel, with existing Button and Popover/MenuList primitives owning their respective control behavior. Issue #546 adds no runtime UI behavior or component parameter; see the [compiled consumer surface](DOCKPANEL-API-ASSET-INVENTORY.md#compiled-clr-consumer-surface-issue-546).
 Existing 2.x docs and packages remain untouched. This v3 task is only on v3/issue-482-dockpanel and integrates into bluent-v3 through its own PR.
 
 ## Acceptance boundaries
