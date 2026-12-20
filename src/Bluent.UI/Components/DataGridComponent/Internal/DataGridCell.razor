@@ -6,6 +6,7 @@
      role="@(IsHeader ? "columnheader" : "gridcell")"
      aria-colindex="@(ColumnIndex + 1)"
      aria-sort="@(IsHeader ? Column.GetAriaSortValue() : null)"
-     tabindex="-1">
+     tabindex="-1"
+     @onclick="HandlePointerActivationAsync">
     @GetContent()
 </div>

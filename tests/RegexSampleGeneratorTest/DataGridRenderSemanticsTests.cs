@@ -1,6 +1,7 @@
 using System.Reflection;
 using Bluent.Core;
 using Bluent.UI.Components;
+using Bluent.UI.Components.DataGridComponent.Internal;
 using Bluent.UI.Components.DataGridComponent.Resources;
 using Bluent.UI.Extensions;
 using Microsoft.AspNetCore.Components;
@@ -57,6 +58,101 @@ public sealed class DataGridRenderSemanticsTests
             Assert.That(markup, Does.Contain("Order ID"));
             Assert.That(markup, Does.Contain("Customer"));
         });
+    }
+
+    [Test]
+    public async Task DataCellsDoNotStartActiveBeforeTheGridIsActivated()
+    {
+        var (markup, _) = await RenderAndLoadProviderAsync(ItemsProvider(), Columns());
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Not.Contain("is-active"));
+            Assert.That(markup, Does.Not.Contain("aria-activedescendant="));
+        });
+    }
+
+    [Test]
+    public async Task PointerActivationMovesTheActiveCellAndActiveDescendantToScrollableCell()
+    {
+        var (markup, _) = await RenderAndLoadProviderAsync(ItemsProvider(), Columns(), async grid =>
+        {
+            var handler = typeof(DataGrid<Order>).GetMethod("HandleCellPointerActivationAsync",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(handler, Is.Not.Null);
+            await (Task)handler!.Invoke(grid, new object[] { (1, 1) })!;
+        });
+
+        var activeDescendant = markup.Split("aria-activedescendant=\"", 2)[1].Split('\"', 2)[0];
+        Assert.Multiple(() =>
+        {
+            Assert.That(activeDescendant, Does.EndWith("cell-1-1"));
+        });
+    }
+
+    [Test]
+    public async Task PointerActivationMovesTheActiveCellToFrozenColumn()
+    {
+        var (markup, _) = await RenderAndLoadProviderAsync(ItemsProvider(),
+            Columns(frozenFirstColumn: false, frozenSecondColumn: true), async grid =>
+        {
+            var handler = typeof(DataGrid<Order>).GetMethod("HandleCellPointerActivationAsync",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(handler, Is.Not.Null);
+            await (Task)handler!.Invoke(grid, new object[] { (1, 0) })!;
+        });
+
+        var activeDescendant = markup.Split("aria-activedescendant=\"", 2)[1].Split('\"', 2)[0];
+        Assert.Multiple(() =>
+        {
+            Assert.That(activeDescendant, Does.EndWith("cell-1-0"));
+        });
+    }
+
+    [Test]
+    public async Task DataGridRowAppliesTheActiveClassToExactlyOneCellInVisualFrozenColumnOrder()
+    {
+        var markup = await RenderDataGridRowAsync(activeRowIndex: 1, activeColumnIndex: 0);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(CountOccurrences(markup, "is-active"), Is.EqualTo(1));
+            Assert.That(markup, Does.Contain("id=\"orders-cell-1-0\" class=\"cell is-frozen is-active\""));
+            Assert.That(markup, Does.Contain("id=\"orders-cell-1-1\" class=\"cell\""));
+        });
+    }
+
+    [Test]
+    public async Task GridFocusInitializesTheActiveCellCoordinatesToTheFirstCell()
+    {
+        await RenderAndLoadProviderAsync(ItemsProvider(), Columns(), async grid =>
+        {
+            var handler = typeof(DataGrid<Order>).GetMethod("HandleGridFocus",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(handler, Is.Not.Null);
+            handler!.Invoke(grid, new object[] { new FocusEventArgs() });
+
+            var fields = typeof(DataGrid<Order>);
+            Assert.Multiple(() =>
+            {
+                Assert.That(fields.GetField("_hasActiveCell", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(grid), Is.EqualTo(true));
+                Assert.That(fields.GetField("_activeRowIndex", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(grid), Is.EqualTo(0));
+                Assert.That(fields.GetField("_activeColumnIndex", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(grid), Is.EqualTo(0));
+            });
+            await Task.CompletedTask;
+        });
+    }
+
+    [Test]
+    public async Task KeyboardNavigationEstablishesAnActiveCellWhenNoneExists()
+    {
+        var (markup, _) = await RenderAndLoadProviderAsync(ItemsProvider(), Columns(), async grid =>
+        {
+            await grid.HandleGridKeyDownAsync("ArrowRight", isRtl: false, pageSize: 1, ctrlKey: false);
+        });
+
+        var activeDescendant = markup.Split("aria-activedescendant=\"", 2)[1].Split('\"', 2)[0];
+        Assert.That(activeDescendant, Does.EndWith("cell-0-1"));
     }
 
     [Test]
@@ -151,7 +247,10 @@ public sealed class DataGridRenderSemanticsTests
         Assert.That(jsRuntime.Invocations, Is.Empty);
     }
 
-    private static RenderFragment Columns(bool frozenFirstColumn = true, bool sortable = false) => builder =>
+    private static RenderFragment Columns(
+        bool frozenFirstColumn = true,
+        bool sortable = false,
+        bool frozenSecondColumn = false) => builder =>
     {
         var sequence = 0;
         builder.OpenComponent<DataGridColumn<Order>>(sequence++);
@@ -169,7 +268,7 @@ public sealed class DataGridRenderSemanticsTests
         builder.OpenComponent<DataGridColumn<Order>>(sequence++);
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Header), "Customer");
         builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Width), 240d);
-        builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Freezed), false);
+        builder.AddAttribute(sequence++, nameof(DataGridColumn<Order>.Freezed), frozenSecondColumn);
         builder.CloseComponent();
     };
 
@@ -180,7 +279,9 @@ public sealed class DataGridRenderSemanticsTests
     };
 
     private static async Task<(string Markup, int ProviderCalls)> RenderAndLoadProviderAsync(
-        ItemsProviderDelegate<Order> itemsProvider, RenderFragment columns)
+        ItemsProviderDelegate<Order> itemsProvider,
+        RenderFragment columns,
+        Func<DataGrid<Order>, Task>? afterLoad = null)
     {
         var providerCalls = 0;
         ItemsProviderDelegate<Order> countingProvider = request =>
@@ -213,10 +314,50 @@ public sealed class DataGridRenderSemanticsTests
             var pending = (ValueTask<ItemsProviderResult<Order>>)loadMethod!.Invoke(grid, new object[] { request })!;
             await pending;
             await root.QuiescenceTask;
+
+            if (afterLoad is not null)
+            {
+                await afterLoad(grid!);
+                typeof(ComponentBase).GetMethod("StateHasChanged", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(grid, null);
+            }
+
+            await root.QuiescenceTask;
             markup = root.ToHtmlString();
         });
 
         return (markup, providerCalls);
+    }
+
+    private static async Task<string> RenderDataGridRowAsync(int activeRowIndex, int activeColumnIndex)
+    {
+        var services = CreateServices(new TestJsRuntime());
+        await using var serviceProvider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(serviceProvider, serviceProvider.GetRequiredService<ILoggerFactory>());
+
+#pragma warning disable BL0005 // These parameter objects are passed to DataGridRow, not rendered as standalone components.
+        var scrollableColumn = new DataGridColumn<Order> { Header = "Customer", Width = 240 };
+        var frozenColumn = new DataGridColumn<Order> { Header = "Order ID", Width = 140, Frozen = true };
+#pragma warning restore BL0005
+        var parameters = new Dictionary<string, object?>
+        {
+            [nameof(DataGridRow<Order>.Columns)] = new[] { scrollableColumn, frozenColumn },
+            [nameof(DataGridRow<Order>.Item)] = new Order("ORD-1042", "Contoso"),
+            [nameof(DataGridRow<Order>.GridId)] = "orders",
+            [nameof(DataGridRow<Order>.RowIndex)] = 1,
+            [nameof(DataGridRow<Order>.ActiveRowIndex)] = activeRowIndex,
+            [nameof(DataGridRow<Order>.ActiveColumnIndex)] = activeColumnIndex
+        };
+
+        var markup = string.Empty;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var component = await renderer.RenderComponentAsync<DataGridRow<Order>>(ParameterView.FromDictionary(parameters));
+            await component.QuiescenceTask;
+            markup = component.ToHtmlString();
+        });
+
+        return markup;
     }
 
     private static async Task<string> RenderDataGridAsync(

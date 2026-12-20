@@ -8,6 +8,7 @@ export class DataGrid {
     private _scrollSync: ScrollSync | null = null;
 
     private readonly _onKeyDown = (event: KeyboardEvent) => this.handleKeyDown(event);
+    private readonly _onClick = (event: MouseEvent) => this.handleCellClick(event);
 
     constructor(dotNetRef: any, id: string) {
         this._dotNetRef = dotNetRef;
@@ -36,6 +37,29 @@ export class DataGrid {
             { syncHorizontal: true, syncVertical: false });
 
         root.addEventListener("keydown", this._onKeyDown);
+        root.addEventListener("click", this._onClick);
+    }
+
+    private handleCellClick(event: MouseEvent): void {
+        const target = event.target;
+        const root = this._element;
+        if (!(target instanceof Element) || !root)
+            return;
+
+        const cell = target.closest<HTMLElement>("[role='gridcell']");
+        if (!cell || !root.contains(cell))
+            return;
+
+        // Keep focus on controls embedded in a cell. Plain cell clicks focus
+        // the one grid tab stop; Blazor then updates the active descendant.
+        const interactiveTarget = target.closest(
+            "a, button, input, textarea, select, [contenteditable='true'], " +
+            "[role='button'], [role='combobox'], [role='link'], [tabindex]:not([tabindex='-1'])");
+        if (interactiveTarget && interactiveTarget !== cell && cell.contains(interactiveTarget))
+            return;
+
+        if (document.activeElement !== root)
+            root.focus();
     }
 
     private handleKeyDown(event: KeyboardEvent): void {
@@ -99,6 +123,7 @@ export class DataGrid {
 
     dispose(): void {
         this._element?.removeEventListener("keydown", this._onKeyDown);
+        this._element?.removeEventListener("click", this._onClick);
         this._scrollSync?.dispose();
         this._scrollSync = null;
         this._contentRowGroups = null;

@@ -2,6 +2,7 @@ using Bluent.UI.Components.DataGridComponent.Resources;
 using Bluent.UI.Interops;
 using Bluent.UI.Interops.Abstractions;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
@@ -24,6 +25,8 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
     private int? _totalItemCount;
     private int _activeRowIndex;
     private int _activeColumnIndex;
+    private bool _hasActiveCell;
+    private bool _isGridFocused;
     private int _requestVersion;
     private bool _isLoading;
     private bool _disposed;
@@ -109,9 +112,37 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
         _totalItemCount is int total ? total + 1 : null;
 
     private string? GetActiveDescendant() =>
-        _totalItemCount > 0 && _columns.Count > 0
+        _hasActiveCell && _totalItemCount > 0 && _columns.Count > 0
             ? Id + "-cell-" + _activeRowIndex + "-" + _activeColumnIndex
             : null;
+
+    private void HandleGridFocus(FocusEventArgs _)
+    {
+        _isGridFocused = true;
+
+        if (!_hasActiveCell && _totalItemCount is > 0 && _columns.Count > 0)
+            SetActiveCell(0, 0);
+    }
+
+    private void HandleGridBlur(FocusEventArgs _) => _isGridFocused = false;
+
+    internal Task HandleCellPointerActivationAsync((int RowIndex, int ColumnIndex) cell)
+    {
+        if (_disposed || _totalItemCount is not int total || total <= 0 ||
+            cell.RowIndex < 0 || cell.RowIndex >= total ||
+            cell.ColumnIndex < 0 || cell.ColumnIndex >= _columns.Count)
+            return Task.CompletedTask;
+
+        SetActiveCell(cell.RowIndex, cell.ColumnIndex);
+        return Task.CompletedTask;
+    }
+
+    private void SetActiveCell(int rowIndex, int columnIndex)
+    {
+        _activeRowIndex = rowIndex;
+        _activeColumnIndex = columnIndex;
+        _hasActiveCell = true;
+    }
 
     private int GetRowIndex(TItem item) =>
         _rowIndexes.TryGetValue(item, out var rowIndex) ? rowIndex.Value : 0;
@@ -155,6 +186,9 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
 
                 if (_totalItemCount > 0 && _activeRowIndex >= _totalItemCount)
                     _activeRowIndex = _totalItemCount.Value - 1;
+
+                if (_isGridFocused && !_hasActiveCell && _totalItemCount > 0 && _columns.Count > 0)
+                    SetActiveCell(0, 0);
 
                 if (!_disposed)
                     await InvokeAsync(StateHasChanged);
@@ -214,8 +248,8 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
 
         var lastRow = total - 1;
         var lastColumn = _columns.Count - 1;
-        var nextRow = _activeRowIndex;
-        var nextColumn = _activeColumnIndex;
+        var nextRow = _hasActiveCell ? _activeRowIndex : 0;
+        var nextColumn = _hasActiveCell ? _activeColumnIndex : 0;
         var handled = true;
 
         switch (key)
@@ -260,8 +294,7 @@ public partial class DataGrid<TItem> : IDataGridEventHandler, IAsyncDisposable
         if (!handled)
             return;
 
-        _activeRowIndex = Math.Clamp(nextRow, 0, lastRow);
-        _activeColumnIndex = Math.Clamp(nextColumn, 0, lastColumn);
+        SetActiveCell(Math.Clamp(nextRow, 0, lastRow), Math.Clamp(nextColumn, 0, lastColumn));
 
         if (_interop is not null)
             await _interop.ScrollToRowAsync(_activeRowIndex, EffectiveRowSize);

@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Microsoft.AspNetCore.Components.Web.Virtualization
 @using Bluent.UI.Components.DataGridComponent.Internal
 @namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
@@ -6,7 +6,6 @@
 
 <CascadingValue Value="this" IsFixed>
     @Columns
-</CascadingValue>
 
 <div @attributes="AdditionalAttributes"
      id="@Id"
@@ -14,6 +13,8 @@
      style="@GetGridStyle()"
      role="grid"
      tabindex="0"
+     @onfocus="HandleGridFocus"
+     @onblur="HandleGridBlur"
      aria-colcount="@_columns.Count"
      aria-rowcount="@GetAriaRowCount()"
      aria-activedescendant="@GetActiveDescendant()"
@@ -54,7 +55,7 @@
                                      Item="item"
                                      GridId="@Id"
                                      RowIndex="@GetRowIndex(item)"
-                                     ActiveRowIndex="_activeRowIndex"
+                                     ActiveRowIndex="@(_hasActiveCell ? _activeRowIndex : -1)"
                                      ActiveColumnIndex="_activeColumnIndex" />
                     </ItemContent>
                     <Placeholder>
@@ -72,3 +73,4 @@
         }
     </div>
 </div>
+</CascadingValue>
