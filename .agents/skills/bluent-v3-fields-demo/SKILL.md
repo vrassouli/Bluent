@@ -67,6 +67,8 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 
 python3 scripts/quality/check_v3_numericfield_contract.py
 python3 -m unittest discover -s scripts/quality -p test_v3_numericfield_contract.py -v
+python3 scripts/quality/check_v3_component_lab.py
+python3 -m unittest discover -s scripts/quality -p test_v3_component_lab_acceptance.py -v
 python3 scripts/quality/check_v3_docs_contract.py
 python3 scripts/quality/check_v3_skill_contract.py
 python3 scripts/quality/check_markdown_links.py

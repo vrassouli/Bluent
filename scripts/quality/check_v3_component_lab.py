@@ -332,7 +332,7 @@ def check() -> int:
         assert gate in probe_text, "missing actual Slider browser gate: "+gate
     assert data["families"][14]["id"] == "otp"
     assert data["families"][14]["classification"] == "representative_only"
-    assert data["families"][14]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][14]["existingDemoRoute"] == "/components/otp-fields"
     assert set(data["families"][14]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "BindValueEvent", "Length", "Password", "AutoSubmit"
     }
@@ -364,7 +364,7 @@ def check() -> int:
     # the actual v3 product redesign #432 remains Backlog.
     assert data["families"][13]["id"] == "masked"
     assert data["families"][13]["classification"] == "representative_only"
-    assert data["families"][13]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][13]["existingDemoRoute"] == "/components/masked-fields"
     assert set(data["families"][13]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "Mask", "AsciiDigits", "disabled"
     }
@@ -383,7 +383,7 @@ def check() -> int:
     assert mask_queue["scenarioId"]=="maskedfield-regex-ascii-disabled"
     assert data["families"][12]["id"] == "timefield"
     assert data["families"][12]["classification"] == "representative_only"
-    assert data["families"][12]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][12]["existingDemoRoute"] == "/components/time-fields"
     assert set(data["families"][12]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "Culture", "Seconds", "disabled"
     }
@@ -414,7 +414,7 @@ def check() -> int:
         assert gate in (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
     assert data["families"][11]["id"] == "datefield"
     assert data["families"][11]["classification"] == "representative_only"
-    assert data["families"][11]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][11]["existingDemoRoute"] == "/components/date-fields"
     assert set(data["families"][11]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "ValueExpression", "EditContext", "Culture",
         "Mode", "DateClass", "Max", "Min", "DisplayCalendar",
@@ -452,7 +452,7 @@ def check() -> int:
         assert gate in (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
     assert data["families"][10]["id"] == "selectfield"
     assert data["families"][10]["classification"] == "representative_only"
-    assert data["families"][10]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][10]["existingDemoRoute"] == "/components/select-fields"
     assert set(data["families"][10]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "ChildContent", "disabled"
     }
@@ -530,7 +530,7 @@ def check() -> int:
         assert proof in (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
     assert data["families"][8]["id"] == "numeric"
     assert data["families"][8]["classification"] == "representative_only"
-    assert data["families"][8]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][8]["existingDemoRoute"] == "/components/numeric-fields"
     assert set(data["families"][8]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "BindValueEvent", "Min", "Max",
         "Format", "OnFocus", "OnBlur", "disabled"
@@ -564,7 +564,7 @@ def check() -> int:
         assert proof in (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
     assert data["families"][7]["id"] == "switch"
     assert data["families"][7]["classification"] == "representative_only"
-    assert data["families"][7]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][7]["existingDemoRoute"] == "/components/switches"
     assert set(data["families"][7]["propertiesDemonstrated"]) == {
         "Value", "ValueChanged", "Label", "SwitchLabelPosition", "disabled"
     }
@@ -631,7 +631,7 @@ def check() -> int:
         assert proof in (ROOT/"scripts/quality/probe_v3_component_lab.mjs").read_text(encoding="utf-8-sig")
 
     assert data["families"][5]["id"] == "textfield"
-    assert data["families"][5]["existingDemoRoute"] == "/components/fields"
+    assert data["families"][5]["existingDemoRoute"] == "/components/text-fields"
     assert data["families"][5]["classification"] == "representative_only"
     actual_tf = (ROOT/"src/Bluent.UI/Components/TextFieldComponent/TextField.razor.cs").read_text(encoding="utf-8-sig")
     base_field = (ROOT/"src/Bluent.UI/Components/BluentFieldComponentBase.cs").read_text(encoding="utf-8-sig")
@@ -787,7 +787,7 @@ def check() -> int:
                 assert "native rendered markup observed" in mode
         assert entry["source"] == str(LAB.relative_to(ROOT)).replace("\\", "/")
         assert entry["labRoute"] == "/component-lab"
-        demo_file = {"textfield": "Fields.razor", "checkbox": "Checkboxes.razor", "switch": "Fields.razor", "numeric": "Fields.razor", "radio": "Radios.razor", "selectfield": "Fields.razor", "datefield": "Fields.razor", "timefield": "Fields.razor", "masked": "Fields.razor", "otp": "Fields.razor", "slider": "Sliders.razor", "range": "Sliders.razor", "file": "FileSelects.razor"}.get(entry["id"],entry["family"]+"s.razor")
+        demo_file = {"textfield": "TextFields.razor", "checkbox": "Checkboxes.razor", "switch": "Switches.razor", "numeric": "NumericFields.razor", "radio": "Radios.razor", "selectfield": "SelectFields.razor", "datefield": "DateFields.razor", "timefield": "TimeFields.razor", "masked": "MaskedFields.razor", "otp": "OtpFields.razor", "slider": "Sliders.razor", "range": "Sliders.razor", "file": "FileSelects.razor"}.get(entry["id"],entry["family"]+"s.razor")
         demo_path = ROOT / "src/Bluent.UI.Demo.Pages/Pages/Components" / demo_file
         assert demo_path.exists(), f"missing referenced demo: {demo_path}"
         assert f'@page "{entry["existingDemoRoute"]}"' in demo_path.read_text(encoding="utf-8-sig")

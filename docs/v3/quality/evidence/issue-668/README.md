@@ -63,6 +63,7 @@ Additional checks completed before full solution verification:
 - `dotnet publish src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Release --no-restore` — passed; 404 fallback built and tested locally.
 - `dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~NumericFieldValuePipelineTests` — 29/29.
 - `python3 scripts/quality/check_v3_numericfield_contract.py` and `python3 -m unittest discover -s scripts/quality -p test_v3_numericfield_contract.py -v` — passed (14/14 Python cases).
+- `python3 scripts/quality/check_v3_component_lab.py` and `python3 -m unittest discover -s scripts/quality -p test_v3_component_lab_acceptance.py -v` — passed; the pre-existing source guard was updated to assert the nine dedicated family routes and resolve each family to its own Razor page (16/16 guard tests).
 - `python3 scripts/quality/check_v3_docs_contract.py`, `python3 scripts/quality/check_v3_skill_contract.py`, and `python3 scripts/quality/check_markdown_links.py` — passed after the final Issue-specific README/Skill entries.
 - `node --check scripts/quality/probe_v3_fields_showcase.mjs` — passed.
 
