@@ -190,6 +190,22 @@ public sealed class TooltipSurfaceContractTests
             Assert.That(script, Does.Contain("latestRequest !== undefined"));
         });
     }
+
+    [Test]
+    public void TooltipUsesPointerAndFocusTriggersWithoutClickActivation()
+    {
+        var root = GetRepositoryRoot();
+        var source = File.ReadAllText(Path.Combine(
+            root, "src", "Bluent.UI", "Components", "BluentUiComponentBase.cs"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(source, Does.Contain("TriggerEvents = [\"mouseenter\", \"focus\"]"));
+            Assert.That(source, Does.Contain("HideEvents = [\"mouseleave\", \"blur\"]"));
+            Assert.That(source, Does.Not.Contain("TriggerEvents = [\"click\"]"));
+        });
+    }
+
     private static async Task<string> RenderSurfaceAsync(bool displayArrow)
     {
         await using var services = new ServiceCollection()
