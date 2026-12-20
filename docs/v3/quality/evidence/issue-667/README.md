@@ -5,37 +5,44 @@
 - Issue: [#667 — Demo-wide shared entrance animation](https://github.com/vrassouli/Bluent/issues/667)
 - Parent/demo shell: [#421](https://github.com/vrassouli/Bluent/issues/421); chart reference: [#486](https://github.com/vrassouli/Bluent/issues/486).
 - Task branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; PR base is `bluent-v3` only.
-- Project #5 status at this checkpoint: **In progress**.
+- Draft PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731).
+- Project #5 status remains **In progress** pending exact-head hosted CI and PR acceptance.
 - Validation date: 2026-12-20.
-- Feature implementation commit: `b20d03a1a156df240ffd732dbc51d34488caa542`.
-- Browser probe/QA fixture commit: `c31373fcedcb522f9d407279f6904ba572e9189b` (adds the cross-browser entrance-transition probe and QA route targets).
-- Subsequent evidence-only synchronization commit: `0463a064dfd4b1f6ee540bcc4fb819e7fd6b5122`. The current PR branch tip is authoritative on GitHub.
-- Draft review PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731), base `bluent-v3`, head branch `v3/issue-667-page-entrance`; its current tip is shown on the linked PR.
-- Demo-host behavior only; no Bluent.UI public component API, package, stable branch, release or deployment is changed.
+- This is Demo-host behavior only. No Bluent.UI public component API, package, stable branch, release or deployment is changed.
 
 ## Design provenance and decision
 
 - Owned Penpot file: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`.
 - Page: `Component demo shell · #421`, id `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`.
 - Issue board: `#667 · Shared Demo page entrance · design decision & flow`, node `7a328fe9-730b-808a-8008-202623cbfde5`.
-- The editable board records one shared content host, route-path identity, the existing `anim-slide-in-end anim-fade-in` utility pair, RTL direction, reduced motion, initial/direct/refresh and internal navigation, and explicit boundaries around shell/overlay and component-owned motion.
+- The editable board describes one shared content host, route-path identity, the existing `anim-slide-in-end anim-fade-in` utility pair, RTL direction, reduced motion, initial/direct/refresh and internal navigation, and boundaries around shell/overlay and component-owned motion.
 - Delegated AI design/engineering decision record; **not** an independent human designer signature or pixel-diff certification. Penpot export was attempted but its export endpoint returned an internal error; the board was read back structurally, not visually exported.
 
 ## Implementation decision
 
 One private shared Demo Razor component, `DemoPageTransition`, owns the animated content wrapper and `@key="RouteKey"`. Both `MainLayout` and `CompatibilityLayout` consume it. The route key is the normalized URI path (query and fragment removed), so query/hash changes and ordinary component state renders do not reset the page subtree or replay the animation. Both layouts subscribe to `Navigation.LocationChanged` and unsubscribe during disposal. MainLayout retains its existing scroll-to-top and narrow-viewport menu-close behavior for every location change.
 
+**Important Razor binding correction:** both layout call sites must pass `RouteKey="@_pageTransitionKey"`. The previous `RouteKey="_pageTransitionKey"` passed a constant string, not the current field value. That prevented the keyed content subtree from being replaced when the path changed. `DemoNavigationRouteTests` now asserts the live Razor expression and explicitly rejects the literal-string form. This was the cause of the earlier WASM route-transition timeout; it was a product wiring bug, not just a harness problem.
+
 Reduced motion is disabled in the shared component's scoped CSS using `prefers-reduced-motion: reduce`. The existing logical `anim-slide-in-end` implementation already handles RTL; no library animation utility or component API was changed. The transition wrapper's inner animated element is separated from its keyed host; the outer page shell, side navigation and MainLayout-level Containers host are outside the animated content region. Six previous page-local entrance declarations were removed to avoid double application.
 
-## Files changed
+## Browser probe architecture
 
-- `src/Bluent.UI.Demo.Pages/Shared/DemoPageTransition.razor(.css)` — shared keyed wrapper and reduced-motion behavior.
-- `src/Bluent.UI.Demo.Pages/Layout/MainLayout.razor` — route identity and shared host for public Demo pages.
-- `src/Bluent.UI.Demo.Interactive.Client/Layout/CompatibilityLayout.razor` — same shared host for compatibility probes/pages.
-- `src/Bluent.UI.Demo.Pages/Pages/Components/{Accordions,ActionCards,AudioCaptures,Charts,MasterContainers,SplitPanels}.razor` — removed duplicate page-local entrance classes.
-- `tests/RegexSampleGeneratorTest/DemoNavigationRouteTests.cs` — shared ownership, route identity/lifecycle, reduced-motion and duplicate-source regression guard.
-- `src/Bluent.UI.Demo.SSR/Components/Pages/Issue667ServerRouteProbe.razor` and `src/Bluent.UI.Demo.Interactive.Client/Pages/Issue667WebAssemblyRouteProbe.razor` — lightweight QA-only route targets sharing `CompatibilityLayout`; no Bluent.UI public API is added.
-- `scripts/quality/probe_v3_compatibility_runtime.mjs` — exact-head real-browser assertions for initial/refresh entrance, query/hash no-replay, route replacement, RTL logical direction and reduced-motion behavior in the existing Chrome/Edge × Server/WASM CI matrix.
+The existing compatibility host's root `Routes` component is static SSR. Its `InteractiveWebAssembly` route is an interactive island, not a client-side application Router, so it cannot prove SPA route changes through the real Demo `MainLayout`.
+
+The probe now separates the two hosting models deliberately:
+
+- **Interactive Server:** `scripts/quality/probe_v3_compatibility_runtime.mjs` navigates between the dedicated `Issue667ServerRouteProbe` routes with full document navigation and verifies the shared `CompatibilityLayout` transition after each document load.
+- **WebAssembly:** the probe publishes the actual standalone `Bluent.UI.Demo` WebAssembly host, serves the published static assets from an isolated loopback HTTP host, and navigates between two lightweight QA-only routes through the real root WebAssembly Router and `MainLayout`. It checks that the keyed body node is replaced on a path change, while query/hash-only navigation retains the same node and does not replay the animation. It then returns to the generic SSR-hosted compatibility fixture so the rest of the existing compatibility checks remain intact.
+
+QA-only WebAssembly routes:
+- `/compatibility/issue-667-wasm-entry` — entry route.
+- `/compatibility/issue-667-wasm-route` — destination route.
+
+QA-only Server destination route:
+- `/compatibility/issue-667-server-route`.
+
+The exact-head hosted acceptance matrix remains Chrome/Edge × Server/WASM in `.github/workflows/v3-compatibility-browsers.yml`.
 
 ## Local verification
 
@@ -43,35 +50,42 @@ Reduced motion is disabled in the shared component's scoped CSS using `prefers-r
 |---|---|
 | Release solution build (`dotnet build Bluent.sln --configuration Release --no-restore -warnaserror`) | Passed, 0 warnings / 0 errors. |
 | Full Release tests (`dotnet test Bluent.sln --configuration Release --no-build --no-restore`) | Passed, 1,088/1,088; 0 skipped. |
-| Demo.Pages Release build | Passed, 0 warnings / 0 errors. |
-| Interactive Client Release build | Passed, 0 warnings / 0 errors. |
-| Demo.SSR Release build | Passed, 0 warnings / 0 errors. |
-| Demo host Release build | Passed, 0 warnings / 0 errors. |
-| Focused `DemoNavigationRouteTests` | Passed, 2/2. |
+| Focused `DemoNavigationRouteTests` | Passed, 2/2, including regression protection for dynamic Razor `RouteKey`. |
+| Demo.Pages, standalone Demo WASM host, Demo.SSR Release builds | Passed, 0 warnings / 0 errors. |
 | `node --check scripts/quality/probe_v3_compatibility_runtime.mjs` | Passed. |
-| QA-only Server route fixture (`/compatibility/issue-667-server-route`) | HTTP 200; four markup assertions passed. |
-| QA-only WebAssembly route fixture (`/compatibility/issue-667-wasm-route`) | HTTP 200; five markup/bootstrap assertions passed. |
+| v3 quality-gate source contract | Passed. |
+| `test_v3_quality_gate_contract.py` | Passed, 56/56. |
 | v3 docs contract | Passed, 0 findings. |
 | v3 Skills contract | Passed, 8 reviewed files, 0 errors. |
 | Markdown local links | Passed, 670 files checked. |
 | Public API inventory (`audit_v3_public_inventory.py --check`) | Passed, 140 source candidates / 66 retrieval families. |
 | `git diff --check` | Passed. |
 
-## Runtime evidence and limits
+## Local real-browser evidence
 
-- Local SSR Kestrel host started on `http://localhost:5054`. The route `/compatibility/static` returned HTTP 200 and its rendered HTML was inspected directly. Four assertions passed: shared wrapper rendered; both motion classes present; page content rendered; focus target present.
-- The SSR host's `/components/charts` route returned 404 because this host contains the compatibility route set only. The WebAssembly main Demo host was not started for browser runtime validation.
-- The QA-only Server and WebAssembly route fixtures both returned HTTP 200 with the shared transition wrapper, animation classes and route marker in their prerendered HTML. These are markup/bootstrap checks, not interactive route-change acceptance.
-- A local Chrome headless DOM smoke passed 5/5 for the compatibility Popover fixture. A local Chrome/InteractiveServer probe also observed the initial entrance pair, full refresh replay and query-only no-replay; the subsequent internal-route step did not complete in the Mac-hosted harness.
-- The full `probe_v3_compatibility_runtime.mjs` is invoked by `.github/workflows/v3-compatibility-browsers.yml` on Windows runners (Chrome/Edge × InteractiveServer/WebAssembly). Its browser launcher is Windows-oriented and failed to bring up the DevTools browser process when invoked locally on macOS, so the complete transition matrix is pending the new exact-head hosted CI run.
-- MateMCP's dedicated browser failed internally when asked to open `localhost`; no local browser screenshot, full viewport sweep or runtime console/network sweep is claimed.
-- `prefers-reduced-motion` is source-verified and included in the compiled scoped CSS bundle; no OS preference/browser media emulation run is claimed. RTL slide direction is source-verified through the reused logical animation utility, not a visual screenshot assertion.
-- No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human design sign-off or pixel-diff certification is claimed.
+**Chrome / actual standalone Demo WebAssembly host:** 112/112 checks passed, 0 errors. The #667 transition checks passed for direct load, full refresh, query/hash no-replay, internal SPA route change and keyed content replacement, RTL logical direction and reduced-motion suppression. The same run exercised the shared compatibility checks, accessibility/viewport/tile checks, and native browser site zoom.
 
-## AI review record
+Native Chromium per-site zoom (persisted browser profile, not CSS scaling):
+- 200%: 10/10 checks; viewport/scroll width 640 CSS px; horizontal overflow 0 px.
+- 400%: 10/10 checks; viewport/scroll width 320 CSS px; horizontal overflow 0 px.
 
-Delegated AI review criteria: route identity and duplicate replay; initial path and normalized query/fragment; subscription/disposal; existing scroll/menu behavior; shared and compatibility host coverage; reduced-motion fallback; RTL logical direction; inner transform isolation; removal of duplicate page-local classes; demo-only scope and public API inventory; Release build/test and docs/Skill contracts. The browser probe now installs an animation event listener before first document navigation and verifies the exact `fade-in` + logical slide pair, full refresh, query/hash-only identity retention, route replacement, RTL leftward direction, and zero animation under reduced motion. The two target fixtures are deliberately lightweight and use the same CompatibilityLayout. No unresolved source-level build/test finding remains. The four-cell Windows browser matrix has not yet run on the new commit; the local macOS harness limitation is listed above and is not represented as a passing interactive browser check.
+The retained JSON and PNG evidence is under `runtime/`:
+- `wasm-local-chrome.json` and `native-site-zoom-local-chrome-wasm.json`.
+- Light/Dark, LTR/RTL viewport screenshots at 320, 768 and 1280 CSS px.
+- Browser-emulated contrast screenshot and native 200%/400% site-zoom screenshots.
+
+These are local Chrome/macOS results only. Native zoom browser cleanup is not supported on macOS; the runner explicitly records that limitation. Do not equate browser emulation with native OS Contrast Themes or spoken assistive technology.
+
+**Chrome / Interactive Server compatibility host:** 111/111 checks passed, 0 errors. The #667 full-document navigation, refresh, query/hash behavior, RTL and reduced-motion checks all passed. Native Chromium per-site zoom also passed 10/10 at 200% and 10/10 at 400%, with 0 px horizontal overflow. Retained output is `runtime/server-local-chrome.json` and `runtime/native-site-zoom-local-chrome-server.json`, with corresponding screenshots.
+
+These two local browser runs are independent: 112/112 on the actual standalone Demo WebAssembly Router/MainLayout, and 111/111 on the Interactive Server compatibility host/CompatibilityLayout. Both use Chrome on macOS. The exact four-cell Windows-hosted Chrome/Edge × Server/WASM matrix on the new pushed head remains the authoritative cross-browser acceptance and must be green before the PR is considered ready. Earlier CI on pre-fix head `a92f2a24` had Chrome/Server and Edge/Server pass but Chrome/WASM and Edge/WASM fail during route replacement; those failures exposed the literal Razor binding bug described above and are superseded by the new local runs, not silently counted as passes on the old commit.
+
+## AI review record and limits
+
+Delegated AI review covered route identity and duplicate replay; initial path and normalized query/fragment; subscription/disposal; existing scroll/menu behavior; shared and compatibility host coverage; reduced-motion fallback; RTL logical direction; inner transform isolation; removal of duplicate page-local classes; demo-only scope and public API inventory; Release build/test; docs/Skill contracts; and real browser navigation. The route-key wiring defect found during review was corrected and protected with regression assertions.
+
+No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design sign-off or pixel-diff certification is claimed. The Penpot board is structurally reviewed but was not exported for visual comparison. Hosted Chrome/Edge × Server/WASM results must be checked against the exact pushed commit.
 
 ## Workflow
 
-Keep this task in **In progress** while PR #731 is Draft and exact-head hosted CI / remaining browser evidence are pending. Do not mark Done until the accepted PR is merged into `bluent-v3`. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.
+Keep this task in **In progress** until the new exact-head hosted browser matrix and all PR checks are green. Do not mark Done until the accepted PR is merged into `bluent-v3`. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.

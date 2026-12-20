@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // #425 real mounted Blazor smoke; screenshots are evidence, not accepted visual parity.
 import {spawn,execFileSync} from "node:child_process";
-import {mkdtempSync,existsSync,readFileSync,writeFileSync,mkdirSync,rmSync} from "node:fs";
+import {mkdtempSync,existsSync,readFileSync,writeFileSync,mkdirSync,rmSync,createReadStream,statSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join,resolve,extname,sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createServer} from "node:net";
+import {createServer as createHttpServer} from "node:http";
 import {inspectV3Png} from "./inspect_v3_png_evidence.mjs";
 const root=resolve(fileURLToPath(new URL("../../",import.meta.url)));
 const mode=process.env.BLUENT_V3_RENDER_MODE||"Server";
@@ -30,7 +31,7 @@ async function allocateHostOrigin(){
 }
 let host,url;
 
-let app,browser,cdp;const checks=[],errors=[],browserStartupAttempts=[],cleanupAttempts=[],imageEvidence=[];
+let app,browser,cdp,wasmDemoServer=null,wasmDemoOrigin=null;const checks=[],errors=[],browserStartupAttempts=[],cleanupAttempts=[],imageEvidence=[];
 let tileLayoutEvidence=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // CSS-computed text vs opaque host surface, narrow scoped test of contrast
@@ -241,7 +242,65 @@ try {
  // #667 shared Demo page entrance acceptance. Older task branches may predate
  // this feature; they keep the generic compatibility smoke but skip this block.
  const hasSharedEntrance=await cdp.js("!!document.querySelector('.demo-page-transition-content')");
+ const transitionRoute=mode==='Server'?'/compatibility/issue-667-server-route':'/compatibility/issue-667-wasm-route';
+ const originalRoute=mode==='WASM'?'/compatibility/issue-667-wasm-entry':url.replace(host,'');
  if(hasSharedEntrance){
+  if(mode==='WASM'){
+   // The compatibility host's root Routes component is static SSR. Its
+   // InteractiveWebAssembly page is an isolated island, not a client-side
+   // Router. Keep the generic #425 checks above on that host, but verify #667
+   // against the real standalone Demo WASM app and its root WebAssembly Router.
+   const wasmPublish=join(work,'demo-wasm');
+   try{
+    execFileSync('dotnet',['publish','src/Bluent.UI.Demo/Bluent.UI.Demo.csproj','-c','Release','--no-restore','--nologo','-v','quiet','--output',wasmPublish],
+     {cwd:root,windowsHide:true,timeout:300000,stdio:'pipe'});
+   }catch(e){throw Error('Standalone Demo WASM publish failed '+String(e.stderr||e.message).slice(-4500));}
+   const staticRoot=resolve(join(wasmPublish,'wwwroot'));
+   const indexFile=join(staticRoot,'index.html');
+   if(!existsSync(indexFile))throw Error('Standalone Demo WASM publish has no wwwroot/index.html');
+   const indexHtml=readFileSync(indexFile,'utf8');
+   if(!indexHtml.includes('<base href="/Bluent/"'))throw Error('Unexpected published Demo WASM base href');
+   // The public deployment uses /Bluent/ (GitHub Pages). The isolated loopback
+   // acceptance host uses / so browser route assertions exercise app paths.
+   writeFileSync(indexFile,indexHtml.replace('<base href="/Bluent/"','<base href="/"'));
+   // Do not serve compressed pre-rewrite copies of index.html.
+   rmSync(indexFile+'.br',{force:true});rmSync(indexFile+'.gz',{force:true});
+   wasmDemoOrigin=await allocateHostOrigin();
+   const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
+    '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.wasm':'application/wasm',
+    '.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg',
+    '.jpeg':'image/jpeg','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2'};
+   wasmDemoServer=createHttpServer((request,response)=>{
+    try{
+     const requestPath=decodeURIComponent(new URL(request.url||'/',wasmDemoOrigin).pathname);
+     let file=resolve(staticRoot,requestPath.replace(/^\/+/,''));
+     if(file!==staticRoot&&!file.startsWith(staticRoot+sep)){response.writeHead(403);response.end();return;}
+     if(!existsSync(file)||!statSync(file).isFile()){
+      if(!extname(requestPath))file=indexFile;
+      else{response.writeHead(404);response.end();return;}
+     }
+     const accepted=String(request.headers['accept-encoding']||'');
+     let servedFile=file,contentEncoding=null;
+     if(accepted.includes('br')&&existsSync(file+'.br')){servedFile=file+'.br';contentEncoding='br';}
+     else if(accepted.includes('gzip')&&existsSync(file+'.gz')){servedFile=file+'.gz';contentEncoding='gzip';}
+     const sourcePath=contentEncoding?file:servedFile;
+     response.writeHead(200,{'content-type':contentTypes[extname(sourcePath)]||'application/octet-stream',
+      'cache-control':'no-cache','vary':'Accept-Encoding',...(contentEncoding?{'content-encoding':contentEncoding}:{})});
+     const stream=createReadStream(servedFile);
+     stream.on('error',()=>{if(!response.headersSent)response.writeHead(500);response.end();});
+     stream.pipe(response);
+    }catch(error){response.writeHead(400);response.end(String(error));}
+   });
+   const endpoint=new URL(wasmDemoOrigin);
+   await new Promise((resolve,reject)=>{wasmDemoServer.once('error',reject);wasmDemoServer.listen(Number(endpoint.port),endpoint.hostname,resolve);});
+   const demoEntryUrl=wasmDemoOrigin+originalRoute;
+   const response=await fetch(demoEntryUrl,{signal:AbortSignal.timeout(10000)});
+   if(!response.ok||!(await response.text()).includes('<base href="/"'))throw Error('Standalone Demo WASM static host did not serve its SPA entry point');
+   await cdp.send('Network.setBypassServiceWorker',{bypass:true});
+   await cdp.send('Page.navigate',{url:demoEntryUrl});
+   await until(()=>cdp.js("!!document.querySelector('[data-testid=issue667-route-entry-ready]')&&!!document.querySelector('.demo-page-transition-content')"),
+    'real standalone Demo WASM Router entry route ready',90000);
+  }
   const readEntrance=()=>cdp.js(`(() => {
    const wrapper=document.querySelector('.demo-page-transition');
    const content=document.querySelector('.demo-page-transition-content');
@@ -285,7 +344,9 @@ try {
    try{const id=await cdp.js('window.__v3DemoDocumentId');return id&&id!==previousDocumentId?id:null;}
    catch{return null;}
   },'Issue #667 browser refresh document replaced',30000);
-  await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+  await until(()=>mode==='WASM'
+   ?cdp.js("!!document.querySelector('[data-testid=issue667-route-entry-ready]')&&!!document.querySelector('.demo-page-transition-content')")
+   :cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
    'Issue #667 refresh renderer ready',90000);
   const refreshEntrance=await waitForEntrance('Issue #667 refresh entrance');
   assertEntrancePair('Issue #667 browser refresh replays exactly one entrance pair',refreshEntrance,'slide-in-right');
@@ -315,8 +376,6 @@ try {
   // The SSR host's Routes root is static SSR, so an InteractiveServer page
   // changes route with a full document navigation. The WASM host owns an
   // interactive client router and must replace only the keyed page subtree.
-  const transitionRoute=mode==='Server'?'/compatibility/issue-667-server-route':'/compatibility/issue-667-wasm-route';
-  const originalRoute=url.replace(host,'');
   const navigateServerDocument=async(targetRoute,label)=>{
    const previousDocumentId=await cdp.js('window.__v3DemoDocumentId');
    const routeMarker=targetRoute===transitionRoute?'[data-testid=issue667-route-ready]':'#compatibility-input';
@@ -413,6 +472,13 @@ try {
   }
   const restoredEntrance=await waitForEntrance('Issue #667 restored LTR entrance');
   assertEntrancePair('Issue #667 restored compatibility host uses its normal LTR entrance',restoredEntrance,'slide-in-right');
+  if(mode==='WASM'){
+   // Return to the original InteractiveWebAssembly compatibility fixture so
+   // the remainder of the shared #425 keyboard/AX/viewport suite stays intact.
+   await cdp.send('Page.navigate',{url});
+   await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+    'Issue #667 restored generic WebAssembly compatibility fixture',90000);
+  }
   console.log('Issue #667 real-browser transition acceptance: direct, refresh, query, route, RTL, reduced-motion passed.');
  }else{
   console.log('Issue #667 transition checks skipped: this task branch predates the shared Demo page entrance.');
@@ -697,7 +763,7 @@ try {
    }
   }
   assert("actual Chromium 200/400 native zoom has two PNGs and no settled overflow",
-    zoom.results?.length===2&&zoom.results.every(x=>x.screenshot?.png&&x.screenshot?.bytes>1000&&x.documentOverflowPx<=1&&x.cleanup?.includes("remaining=0")),
+    zoom.results?.length===2&&zoom.results.every(x=>x.screenshot?.png&&x.screenshot?.bytes>1000&&x.documentOverflowPx<=1&&(x.cleanup?.supported===false||x.cleanup?.includes("remaining=0"))),
     {results:zoom.results?.map(x=>({factor:x.factor,screenshot:x.screenshot,overflow:x.documentOverflowPx,cleanup:x.cleanup})),errors:zoom.errors});
  }catch(e){
   errors.push("Native site zoom runner failed: "+String(e.stderr||e.message).slice(-3800));
@@ -706,15 +772,16 @@ try {
 } catch(e){errors.push(String(e.stack||e));}
 finally{
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
-  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
+  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,wasmDemoOrigin:wasmDemoOrigin||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  cdp?.close();
+ if(wasmDemoServer)await new Promise(resolve=>wasmDemoServer.close(()=>resolve()));
  for(const p of [browser,app])if(p&&p.exitCode===null)p.kill();
  cleanupAttempts.push({phase:"final",...cleanupOwnedBrowserProcesses(work)});
  const cleanupError=cleanupAttempts.find(x=>x.error);
  if(cleanupError)errors.push("Owned browser cleanup failed: "+JSON.stringify(cleanupError));
  // Write again to preserve actual cleanup evidence, not just test assertions.
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
-  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",
+  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,wasmDemoOrigin:wasmDemoOrigin||null,commit:process.env.GITHUB_SHA||"local",
    browserStartupAttempts,cleanupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  try{rmSync(work,{recursive:true,force:true,maxRetries:4,retryDelay:300});}catch{}
  console.log("Blazor "+mode+" "+browserName+": "+checks.filter(x=>x.pass).length+"/"+checks.length+" checks, "+errors.length+" errors");

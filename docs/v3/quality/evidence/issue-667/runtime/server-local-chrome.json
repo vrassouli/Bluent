@@ -1,0 +1,2025 @@
+{
+  "schema": 1,
+  "mode": "Server",
+  "browser": "Local Chrome",
+  "hostOrigin": "http://127.0.0.1:59014",
+  "wasmDemoOrigin": null,
+  "commit": "local",
+  "browserStartupAttempts": [
+    {
+      "attempt": 1,
+      "result": "connected"
+    }
+  ],
+  "cleanupAttempts": [
+    {
+      "phase": "final",
+      "supported": false
+    }
+  ],
+  "imageEvidence": [
+    {
+      "filename": "server-Local Chrome-320-light-ltr.png",
+      "theme": "light",
+      "direction": "ltr",
+      "width": 320,
+      "height": 820,
+      "bytes": 52881,
+      "sha256": "db77b3695cefa2b4042fbbf802cda6c96c0ef303dbcffbd8b52874b61c34e9c0",
+      "sampledPixels": 1920,
+      "uniqueSampleColors": 100,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-320-dark-rtl.png",
+      "theme": "dark",
+      "direction": "rtl",
+      "width": 320,
+      "height": 820,
+      "bytes": 54123,
+      "sha256": "3af7b847a9f2c2ccb61772665796608abbfa0b1ac86da3d58be9f88d6797a8c4",
+      "sampledPixels": 1920,
+      "uniqueSampleColors": 109,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-768-light-rtl.png",
+      "theme": "light",
+      "direction": "rtl",
+      "width": 768,
+      "height": 820,
+      "bytes": 77112,
+      "sha256": "aa8963fa02d40fd4349af998d454511a74051dfb36ca238fefd71dbd18078fe6",
+      "sampledPixels": 4480,
+      "uniqueSampleColors": 105,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-768-dark-ltr.png",
+      "theme": "dark",
+      "direction": "ltr",
+      "width": 768,
+      "height": 820,
+      "bytes": 78255,
+      "sha256": "110612951feb9252baf27e6861bb5b43c3071b649ecabc1eb68cbf065a139d02",
+      "sampledPixels": 4480,
+      "uniqueSampleColors": 112,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-1280-light-ltr.png",
+      "theme": "light",
+      "direction": "ltr",
+      "width": 1280,
+      "height": 820,
+      "bytes": 84147,
+      "sha256": "643f3b357482865cdc3141a3c5435cf835d53bb426f8016547fb95cc5b6a201b",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 114,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-1280-dark-rtl.png",
+      "theme": "dark",
+      "direction": "rtl",
+      "width": 1280,
+      "height": 820,
+      "bytes": 84480,
+      "sha256": "02eccb810d3da8d37f3b332429ed60c7e60eaa071b9dd6e6f0769d9daa2cb0d3",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 115,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    },
+    {
+      "filename": "server-Local Chrome-rtl-emulated-contrast.png",
+      "theme": "dark",
+      "direction": "rtl",
+      "emulatedForcedColors": true,
+      "emulatedReducedMotion": true,
+      "width": 1280,
+      "height": 820,
+      "bytes": 83602,
+      "sha256": "1e9051df3b121698dfedb035624c4b3bc8614d98d9f05faf9d2992f0ee194c32",
+      "sampledPixels": 7488,
+      "uniqueSampleColors": 124,
+      "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+    }
+  ],
+  "checks": [
+    {
+      "label": "real renderer and Button",
+      "pass": true,
+      "notes": {
+        "mode": "Observed interactive renderer: Server",
+        "button": true,
+        "hasLabel": true
+      }
+    },
+    {
+      "label": "initial real pointer hit test targets Increment",
+      "pass": true,
+      "notes": {
+        "x": 86.234375,
+        "y": 206.96875,
+        "hit": true,
+        "disabled": false,
+        "connected": true,
+        "viewport": {
+          "width": 756,
+          "height": 413
+        },
+        "target": "DIV"
+      }
+    },
+    {
+      "label": "trusted pointer click updates real Blazor component state exactly once",
+      "pass": true,
+      "notes": {
+        "count": 1,
+        "clicks": [
+          {
+            "trusted": true,
+            "detail": 1,
+            "button": 0
+          }
+        ]
+      }
+    },
+    {
+      "label": "two-way TextField binding receives trusted native text input",
+      "pass": true,
+      "notes": {
+        "inputSetup": {
+          "focused": true,
+          "initial": "ready"
+        },
+        "value": "v3-qa",
+        "bound": true,
+        "inputEvidence": {
+          "events": [
+            {
+              "trusted": true,
+              "inputType": "insertText",
+              "bubbles": true,
+              "composed": true,
+              "cancelable": false,
+              "data": "v",
+              "value": "v"
+            },
+            {
+              "trusted": true,
+              "inputType": "insertText",
+              "bubbles": true,
+              "composed": true,
+              "cancelable": false,
+              "data": "3",
+              "value": "v3"
+            },
+            {
+              "trusted": true,
+              "inputType": "insertText",
+              "bubbles": true,
+              "composed": true,
+              "cancelable": false,
+              "data": "-",
+              "value": "v3-"
+            },
+            {
+              "trusted": true,
+              "inputType": "insertText",
+              "bubbles": true,
+              "composed": true,
+              "cancelable": false,
+              "data": "q",
+              "value": "v3-q"
+            },
+            {
+              "trusted": true,
+              "inputType": "insertText",
+              "bubbles": true,
+              "composed": true,
+              "cancelable": false,
+              "data": "a",
+              "value": "v3-qa"
+            }
+          ],
+          "bound": "Bound value: v3-qa",
+          "focused": "compatibility-input"
+        }
+      }
+    },
+    {
+      "label": "two-way TextField binding",
+      "pass": true
+    },
+    {
+      "label": "Issue #667 direct load plays exactly fade + logical slide",
+      "pass": true,
+      "notes": {
+        "wrapperCount": 1,
+        "wrapper": true,
+        "content": true,
+        "classes": "demo-page-transition-content anim-slide-in-end anim-fade-in",
+        "direction": "ltr",
+        "animationName": "fade-in, slide-in-right",
+        "animationDuration": "0.15s",
+        "reducedMotion": false,
+        "events": [
+          {
+            "name": "fade-in",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          },
+          {
+            "name": "slide-in-right",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Issue #667 browser refresh replays exactly one entrance pair",
+      "pass": true,
+      "notes": {
+        "wrapperCount": 1,
+        "wrapper": true,
+        "content": true,
+        "classes": "demo-page-transition-content anim-slide-in-end anim-fade-in",
+        "direction": "ltr",
+        "animationName": "fade-in, slide-in-right",
+        "animationDuration": "0.15s",
+        "reducedMotion": false,
+        "events": [
+          {
+            "name": "fade-in",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          },
+          {
+            "name": "slide-in-right",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Issue #667 query-only navigation keeps the same page node and does not replay",
+      "pass": true,
+      "notes": {
+        "sameNode": true,
+        "events": []
+      }
+    },
+    {
+      "label": "Issue #667 fragment-only navigation keeps the same page node and does not replay",
+      "pass": true,
+      "notes": {
+        "sameNode": true,
+        "events": []
+      }
+    },
+    {
+      "label": "Issue #667 Server navigation renders one shared entrance pair",
+      "pass": true,
+      "notes": {
+        "wrapperCount": 1,
+        "wrapper": true,
+        "content": true,
+        "classes": "demo-page-transition-content anim-slide-in-end anim-fade-in",
+        "direction": "ltr",
+        "animationName": "fade-in, slide-in-right",
+        "animationDuration": "0.15s",
+        "reducedMotion": false,
+        "events": [
+          {
+            "name": "fade-in",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          },
+          {
+            "name": "slide-in-right",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          }
+        ]
+      }
+    },
+    {
+      "label": "Issue #667 Server path change replaces the browser document",
+      "pass": true,
+      "notes": {
+        "documentId": "1797791299472.6:0.3835877343604541",
+        "path": "/compatibility/issue-667-server-route",
+        "routeReady": true,
+        "interactive": false,
+        "documentChanged": true
+      }
+    },
+    {
+      "label": "Issue #667 Server RTL cascade selects the logical leftward slide",
+      "pass": true,
+      "notes": {
+        "direction": "rtl",
+        "animationName": "fade-in, slide-in-left",
+        "animationDuration": "0.15s"
+      }
+    },
+    {
+      "label": "Issue #667 reduced motion disables all page entrance animation",
+      "pass": true,
+      "notes": {
+        "wrapperCount": 1,
+        "wrapper": true,
+        "content": true,
+        "classes": "demo-page-transition-content anim-slide-in-end anim-fade-in",
+        "direction": "ltr",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "reducedMotion": true,
+        "events": []
+      }
+    },
+    {
+      "label": "Issue #667 restored compatibility host uses its normal LTR entrance",
+      "pass": true,
+      "notes": {
+        "wrapperCount": 1,
+        "wrapper": true,
+        "content": true,
+        "classes": "demo-page-transition-content anim-slide-in-end anim-fade-in",
+        "direction": "ltr",
+        "animationName": "fade-in, slide-in-right",
+        "animationDuration": "0.15s",
+        "reducedMotion": false,
+        "events": [
+          {
+            "name": "fade-in",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          },
+          {
+            "name": "slide-in-right",
+            "targetClass": "demo-page-transition-content anim-slide-in-end anim-fade-in"
+          }
+        ]
+      }
+    },
+    {
+      "label": "native input focus",
+      "pass": true
+    },
+    {
+      "label": "keyboard Tab leaves input",
+      "pass": true,
+      "notes": {
+        "left": true,
+        "visible": true,
+        "incrementFocused": true,
+        "focusVisible": true
+      }
+    },
+    {
+      "label": "keyboard Tab focuses actual Bluent Increment button",
+      "pass": true,
+      "notes": {
+        "left": true,
+        "visible": true,
+        "incrementFocused": true,
+        "focusVisible": true
+      }
+    },
+    {
+      "label": "keyboard Tab enables native Button focus-visible modality",
+      "pass": true,
+      "notes": {
+        "left": true,
+        "visible": true,
+        "incrementFocused": true,
+        "focusVisible": true
+      }
+    },
+    {
+      "label": "Enter invokes actual Bluent Button callback exactly once",
+      "pass": true,
+      "notes": {
+        "enterBefore": 0,
+        "observed": 1,
+        "enterSetup": {
+          "id": "f2f0a88e",
+          "focused": true,
+          "disabled": false,
+          "connected": true
+        },
+        "enterEvidence": {
+          "count": 1,
+          "activeId": "f2f0a88e",
+          "buttonConnected": true,
+          "events": {
+            "keydown": [
+              {
+                "key": "Enter",
+                "trusted": true,
+                "defaultPrevented": false
+              }
+            ],
+            "keyup": [
+              {
+                "key": "Enter",
+                "trusted": true,
+                "defaultPrevented": false
+              }
+            ],
+            "clicks": [
+              {
+                "trusted": true,
+                "detail": 0,
+                "defaultPrevented": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label": "real pointer targets editable field label before Button",
+      "pass": true,
+      "notes": {
+        "x": 77.9609375,
+        "y": 206.46875,
+        "hit": true
+      }
+    },
+    {
+      "label": "pointer click transfers native focus to TextField",
+      "pass": true
+    },
+    {
+      "label": "real pointer hit test targets Increment button",
+      "pass": true,
+      "notes": {
+        "x": 86.234375,
+        "y": 206.96875,
+        "hit": true
+      }
+    },
+    {
+      "label": "real pointer activates Bluent Button exactly once",
+      "pass": true,
+      "notes": {
+        "enterBefore": 0,
+        "pointerBefore": 1,
+        "pointerAfter": 2,
+        "pointerSetup": {
+          "focused": false,
+          "disabled": false,
+          "connected": true
+        },
+        "pointerEventEvidence": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "button": 0,
+            "buttons": 1,
+            "detail": 0,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "trusted": true,
+            "button": 0,
+            "buttons": 1,
+            "detail": 1,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "trusted": true,
+            "button": 0,
+            "buttons": 0,
+            "detail": 1,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "button": 0,
+            "buttons": 0,
+            "detail": 1,
+            "defaultPrevented": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "real pointer does not masquerade as keyboard Button focus-visible",
+      "pass": true,
+      "notes": {
+        "active": true,
+        "focusVisible": false
+      }
+    },
+    {
+      "label": "AX tree names real Increment button",
+      "pass": true,
+      "notes": {
+        "match": {
+          "role": "button",
+          "name": "Increment"
+        },
+        "buttons": [
+          {
+            "role": "button",
+            "name": "Focus boundary before detached overlays"
+          },
+          {
+            "role": "button",
+            "name": "Focus boundary after detached overlays"
+          },
+          {
+            "role": "button",
+            "name": "Increment"
+          },
+          {
+            "role": "button",
+            "name": "Toggle semantic state"
+          },
+          {
+            "role": "button",
+            "name": "Ordinary button custom state"
+          },
+          {
+            "role": "button",
+            "name": "Disabled toggle false"
+          },
+          {
+            "role": "button",
+            "name": "Show toast"
+          }
+        ]
+      }
+    },
+    {
+      "label": "AX tree exposes TextField with Bound value accessible name",
+      "pass": true,
+      "notes": {
+        "match": {
+          "role": "textbox",
+          "name": "Bound value"
+        },
+        "textboxes": [
+          {
+            "role": "textbox",
+            "name": "Bound value"
+          }
+        ]
+      }
+    },
+    {
+      "label": "AX tree maps live counter DOM node to status role",
+      "pass": true,
+      "notes": {
+        "statusId": 39,
+        "matchedRole": "status"
+      }
+    },
+    {
+      "label": "responsive 320 light ltr",
+      "pass": true,
+      "notes": {
+        "w": 320,
+        "dir": "ltr",
+        "theme": "light",
+        "heading": true,
+        "main": true,
+        "color": "rgb(36, 36, 36)",
+        "surface": "rgb(255, 255, 255)",
+        "linkColor": "rgb(66, 66, 66)",
+        "titleRows": [
+          {
+            "top": 40.546875,
+            "bottom": 73.546875
+          },
+          {
+            "top": 76.9375,
+            "bottom": 109.9375
+          }
+        ],
+        "headingBox": {
+          "x": 20.796875,
+          "y": 39.546875,
+          "w": 278.40625,
+          "h": 72.78125
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 320 light ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 15.522910417680388,
+        "foreground": "rgb(36, 36, 36)",
+        "background": "rgb(255, 255, 255)",
+        "rect": {
+          "x": 20.796875,
+          "y": 39.546875,
+          "w": 278.40625,
+          "h": 72.78125
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 320 light ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 10.049743700462349,
+        "foreground": "rgb(66, 66, 66)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 320 light ltr",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 40.546875,
+            "bottom": 73.546875
+          },
+          {
+            "top": 76.9375,
+            "bottom": 109.9375
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 320 light ltr",
+      "pass": true,
+      "notes": {
+        "width": 320,
+        "height": 820,
+        "bytes": 52881,
+        "sha256": "db77b3695cefa2b4042fbbf802cda6c96c0ef303dbcffbd8b52874b61c34e9c0",
+        "sampledPixels": 1920,
+        "uniqueSampleColors": 100,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "responsive 320 dark rtl",
+      "pass": true,
+      "notes": {
+        "w": 320,
+        "dir": "rtl",
+        "theme": "dark",
+        "heading": true,
+        "main": true,
+        "color": "rgb(255, 255, 255)",
+        "surface": "rgb(41, 41, 41)",
+        "linkColor": "rgb(214, 214, 214)",
+        "titleRows": [
+          {
+            "top": 40.546875,
+            "bottom": 73.546875
+          },
+          {
+            "top": 76.9375,
+            "bottom": 109.9375
+          }
+        ],
+        "headingBox": {
+          "x": 0.796875,
+          "y": 39.546875,
+          "w": 278.40625,
+          "h": 72.78125
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 320 dark rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 14.5481984654954,
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(41, 41, 41)",
+        "rect": {
+          "x": 0.796875,
+          "y": 39.546875,
+          "w": 278.40625,
+          "h": 72.78125
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 320 dark rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 10.009758502342363,
+        "foreground": "rgb(214, 214, 214)",
+        "background": "rgb(41, 41, 41)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 320 dark rtl",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 40.546875,
+            "bottom": 73.546875
+          },
+          {
+            "top": 76.9375,
+            "bottom": 109.9375
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 320 dark rtl",
+      "pass": true,
+      "notes": {
+        "width": 320,
+        "height": 820,
+        "bytes": 54123,
+        "sha256": "3af7b847a9f2c2ccb61772665796608abbfa0b1ac86da3d58be9f88d6797a8c4",
+        "sampledPixels": 1920,
+        "uniqueSampleColors": 109,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "responsive 768 light rtl",
+      "pass": true,
+      "notes": {
+        "w": 768,
+        "dir": "rtl",
+        "theme": "light",
+        "heading": true,
+        "main": true,
+        "color": "rgb(36, 36, 36)",
+        "surface": "rgb(255, 255, 255)",
+        "linkColor": "rgb(66, 66, 66)",
+        "titleRows": [
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          },
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          }
+        ],
+        "headingBox": {
+          "x": 38.71875,
+          "y": 57.46875,
+          "w": 690.5625,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 768 light rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 15.522910417680388,
+        "foreground": "rgb(36, 36, 36)",
+        "background": "rgb(255, 255, 255)",
+        "rect": {
+          "x": 38.71875,
+          "y": 57.46875,
+          "w": 690.5625,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 768 light rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 10.049743700462349,
+        "foreground": "rgb(66, 66, 66)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 768 light rtl",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 768 light rtl",
+      "pass": true,
+      "notes": {
+        "width": 768,
+        "height": 820,
+        "bytes": 77112,
+        "sha256": "aa8963fa02d40fd4349af998d454511a74051dfb36ca238fefd71dbd18078fe6",
+        "sampledPixels": 4480,
+        "uniqueSampleColors": 105,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "responsive 768 dark ltr",
+      "pass": true,
+      "notes": {
+        "w": 768,
+        "dir": "ltr",
+        "theme": "dark",
+        "heading": true,
+        "main": true,
+        "color": "rgb(255, 255, 255)",
+        "surface": "rgb(41, 41, 41)",
+        "linkColor": "rgb(214, 214, 214)",
+        "titleRows": [
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          },
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          }
+        ],
+        "headingBox": {
+          "x": 58.71875,
+          "y": 57.46875,
+          "w": 690.5625,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 768 dark ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 14.5481984654954,
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(41, 41, 41)",
+        "rect": {
+          "x": 58.71875,
+          "y": 57.46875,
+          "w": 690.5625,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 768 dark ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 10.009758502342363,
+        "foreground": "rgb(214, 214, 214)",
+        "background": "rgb(41, 41, 41)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 768 dark ltr",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 58.46875,
+            "bottom": 91.46875
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 768 dark ltr",
+      "pass": true,
+      "notes": {
+        "width": 768,
+        "height": 820,
+        "bytes": 78255,
+        "sha256": "110612951feb9252baf27e6861bb5b43c3071b649ecabc1eb68cbf065a139d02",
+        "sampledPixels": 4480,
+        "uniqueSampleColors": 112,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "responsive 1280 light ltr",
+      "pass": true,
+      "notes": {
+        "w": 1280,
+        "dir": "ltr",
+        "theme": "light",
+        "heading": true,
+        "main": true,
+        "color": "rgb(36, 36, 36)",
+        "surface": "rgb(255, 255, 255)",
+        "linkColor": "rgb(66, 66, 66)",
+        "titleRows": [
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          },
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          }
+        ],
+        "headingBox": {
+          "x": 96,
+          "y": 58.75,
+          "w": 1088,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 1280 light ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 15.522910417680388,
+        "foreground": "rgb(36, 36, 36)",
+        "background": "rgb(255, 255, 255)",
+        "rect": {
+          "x": 96,
+          "y": 58.75,
+          "w": 1088,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 1280 light ltr",
+      "pass": true,
+      "notes": {
+        "ratio": 10.049743700462349,
+        "foreground": "rgb(66, 66, 66)",
+        "background": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 1280 light ltr",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 1280 light ltr",
+      "pass": true,
+      "notes": {
+        "width": 1280,
+        "height": 820,
+        "bytes": 84147,
+        "sha256": "643f3b357482865cdc3141a3c5435cf835d53bb426f8016547fb95cc5b6a201b",
+        "sampledPixels": 7488,
+        "uniqueSampleColors": 114,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "responsive 1280 dark rtl",
+      "pass": true,
+      "notes": {
+        "w": 1280,
+        "dir": "rtl",
+        "theme": "dark",
+        "heading": true,
+        "main": true,
+        "color": "rgb(255, 255, 255)",
+        "surface": "rgb(41, 41, 41)",
+        "linkColor": "rgb(214, 214, 214)",
+        "titleRows": [
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          },
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          }
+        ],
+        "headingBox": {
+          "x": 76,
+          "y": 58.75,
+          "w": 1088,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility host foreground-to-surface contrast 1280 dark rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 14.5481984654954,
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(41, 41, 41)",
+        "rect": {
+          "x": 76,
+          "y": 58.75,
+          "w": 1088,
+          "h": 36.390625
+        }
+      }
+    },
+    {
+      "label": "compatibility link text to host contrast 1280 dark rtl",
+      "pass": true,
+      "notes": {
+        "ratio": 10.009758502342363,
+        "foreground": "rgb(214, 214, 214)",
+        "background": "rgb(41, 41, 41)"
+      }
+    },
+    {
+      "label": "multiline mobile heading does not overlap 1280 dark rtl",
+      "pass": true,
+      "notes": {
+        "rows": [
+          {
+            "top": 59.75,
+            "bottom": 92.75
+          }
+        ]
+      }
+    },
+    {
+      "label": "PNG evidence integrity 1280 dark rtl",
+      "pass": true,
+      "notes": {
+        "width": 1280,
+        "height": 820,
+        "bytes": 84480,
+        "sha256": "02eccb810d3da8d37f3b332429ed60c7e60eaa071b9dd6e6f0769d9daa2cb0d3",
+        "sampledPixels": 7488,
+        "uniqueSampleColors": 115,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "CSS 200/400 percent text scaling no horizontal clipping 200",
+      "pass": true,
+      "notes": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "rootFontSize": "32px",
+        "elements": [
+          {
+            "name": "h1",
+            "exists": true,
+            "x": 20.796875,
+            "right": 299.203125,
+            "width": 278.40625
+          },
+          {
+            "name": "#compatibility-input",
+            "exists": true,
+            "x": 36.953125,
+            "right": 214.953125,
+            "width": 178
+          },
+          {
+            "name": "[data-testid=event-count]",
+            "exists": true,
+            "x": 20.796875,
+            "right": 299.203125,
+            "width": 278.40625
+          },
+          {
+            "name": "a",
+            "exists": true,
+            "x": 160.546875,
+            "right": 299.203125,
+            "width": 138.65625
+          },
+          {
+            "name": "[data-testid=popover-trigger]",
+            "exists": true,
+            "x": 98.3125,
+            "right": 299.203125,
+            "width": 200.890625
+          },
+          {
+            "name": "[data-testid=tooltip-trigger]",
+            "exists": true,
+            "x": 135.921875,
+            "right": 299.203125,
+            "width": 163.28125
+          }
+        ],
+        "canvases": [
+          {
+            "x": 21.203125,
+            "right": 299.203125,
+            "width": 278,
+            "parentWidth": 278.40625
+          }
+        ]
+      }
+    },
+    {
+      "label": "CSS 200/400 percent text scaling no horizontal clipping 400",
+      "pass": true,
+      "notes": {
+        "viewport": 320,
+        "scrollWidth": 320,
+        "rootFontSize": "64px",
+        "elements": [
+          {
+            "name": "h1",
+            "exists": true,
+            "x": 20.796875,
+            "right": 299.203125,
+            "width": 278.40625
+          },
+          {
+            "name": "#compatibility-input",
+            "exists": true,
+            "x": 36.953125,
+            "right": 214.953125,
+            "width": 178
+          },
+          {
+            "name": "[data-testid=event-count]",
+            "exists": true,
+            "x": 20.796875,
+            "right": 299.203125,
+            "width": 278.40625
+          },
+          {
+            "name": "a",
+            "exists": true,
+            "x": 160.546875,
+            "right": 299.203125,
+            "width": 138.65625
+          },
+          {
+            "name": "[data-testid=popover-trigger]",
+            "exists": true,
+            "x": 98.3125,
+            "right": 299.203125,
+            "width": 200.890625
+          },
+          {
+            "name": "[data-testid=tooltip-trigger]",
+            "exists": true,
+            "x": 135.921875,
+            "right": 299.203125,
+            "width": 163.28125
+          }
+        ],
+        "canvases": [
+          {
+            "x": 21.203125,
+            "right": 299.203125,
+            "width": 278,
+            "parentWidth": 278.40625
+          }
+        ]
+      }
+    },
+    {
+      "label": "forced-colors/reduced-motion emulation",
+      "pass": true,
+      "notes": {
+        "forced": true,
+        "reduced": true
+      }
+    },
+    {
+      "label": "browser-emulated contrast PNG evidence integrity",
+      "pass": true,
+      "notes": {
+        "width": 1280,
+        "height": 820,
+        "bytes": 83602,
+        "sha256": "1e9051df3b121698dfedb035624c4b3bc8614d98d9f05faf9d2992f0ee194c32",
+        "sampledPixels": 7488,
+        "uniqueSampleColors": 124,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "7 distinct screenshots captured for intended scenarios",
+      "pass": true,
+      "notes": {
+        "count": 7,
+        "unique": 7
+      }
+    },
+    {
+      "label": "TileLayout interactive readiness marker",
+      "pass": true,
+      "notes": {
+        "route": "http://127.0.0.1:59014/compatibility/tile-layouts-server",
+        "ready": true
+      }
+    },
+    {
+      "label": "TileLayout starts with 18 caller-owned children",
+      "pass": true,
+      "notes": {
+        "count": 18,
+        "min": "300px",
+        "gap": "1rem",
+        "direction": "ltr",
+        "frameDirection": "ltr",
+        "rootClass": "bui-tile-layout tile-layout-demo-grid",
+        "rootRole": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "label": "TileLayout default min width and gap",
+      "pass": true,
+      "notes": {
+        "count": 18,
+        "min": "300px",
+        "gap": "1rem",
+        "direction": "ltr",
+        "frameDirection": "ltr",
+        "rootClass": "bui-tile-layout tile-layout-demo-grid",
+        "rootRole": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "label": "TileLayout remains a non-interactive generic layout wrapper",
+      "pass": true,
+      "notes": {
+        "count": 18,
+        "min": "300px",
+        "gap": "1rem",
+        "direction": "ltr",
+        "frameDirection": "ltr",
+        "rootClass": "bui-tile-layout tile-layout-demo-grid",
+        "rootRole": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-count",
+      "pass": true,
+      "notes": {
+        "id": "tile-count",
+        "value": "48"
+      }
+    },
+    {
+      "label": "TileLayout selection re-renders 48 children",
+      "pass": true,
+      "notes": {
+        "expected": 48
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-min-width",
+      "pass": true,
+      "notes": {
+        "id": "tile-min-width",
+        "value": "360px"
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-gap",
+      "pass": true,
+      "notes": {
+        "id": "tile-gap",
+        "value": "24px"
+      }
+    },
+    {
+      "label": "TileLayout live CSS length parameters update the grid",
+      "pass": true,
+      "notes": {
+        "width": "360px",
+        "gap": "24px",
+        "columns": "451px 451px",
+        "children": 48
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-direction",
+      "pass": true,
+      "notes": {
+        "id": "tile-direction",
+        "value": "rtl"
+      }
+    },
+    {
+      "label": "TileLayout RTL follows the host without reordering children",
+      "pass": true,
+      "notes": {
+        "dir": "rtl",
+        "computed": "rtl",
+        "first": [
+          "Workspace 1",
+          "Workspace 2"
+        ],
+        "count": 48
+      }
+    },
+    {
+      "label": "TileLayout first native child action receives focus",
+      "pass": true,
+      "notes": {
+        "firstTileFocus": true
+      }
+    },
+    {
+      "label": "TileLayout native Tab order follows child DOM order",
+      "pass": true,
+      "notes": {
+        "nextTileFocus": true
+      }
+    },
+    {
+      "label": "TileLayout child action exists",
+      "pass": true,
+      "notes": {
+        "workspace": 12
+      }
+    },
+    {
+      "label": "TileLayout child event reaches its consumer callback",
+      "pass": true,
+      "notes": {
+        "selected": "Selected workspace 12."
+      }
+    },
+    {
+      "label": "TileLayout desktop has no own horizontal overflow",
+      "pass": true,
+      "notes": {
+        "viewport": 1280,
+        "documentScroll": 1280,
+        "frame": {
+          "width": 960,
+          "scroll": 958,
+          "client": 958
+        },
+        "root": {
+          "width": 926,
+          "scroll": 926,
+          "client": 926,
+          "count": 48,
+          "columns": "451px 451px",
+          "gap": "24px"
+        }
+      }
+    },
+    {
+      "label": "TileLayout 320px layout does not create document or container overflow",
+      "pass": true,
+      "notes": {
+        "viewport": 320,
+        "documentScroll": 320,
+        "frame": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "root": {
+          "width": 224.40625,
+          "client": 224,
+          "scroll": 224,
+          "columns": "224.406px"
+        },
+        "narrowParent": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "narrow": {
+          "width": 232.40625,
+          "client": 232,
+          "scroll": 232,
+          "columns": "232.406px"
+        },
+        "count": 48,
+        "direction": "rtl",
+        "tableResponsive": {
+          "x": 30.8,
+          "right": 289.2,
+          "width": 258.4,
+          "client": 258,
+          "scroll": 335,
+          "overflowX": "auto"
+        },
+        "selection": "Selected workspace 12."
+      }
+    },
+    {
+      "label": "TileLayout configured 360px minimum clamps within narrow parent",
+      "pass": true,
+      "notes": {
+        "viewport": 320,
+        "documentScroll": 320,
+        "frame": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "root": {
+          "width": 224.40625,
+          "client": 224,
+          "scroll": 224,
+          "columns": "224.406px"
+        },
+        "narrowParent": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "narrow": {
+          "width": 232.40625,
+          "client": 232,
+          "scroll": 232,
+          "columns": "232.406px"
+        },
+        "count": 48,
+        "direction": "rtl",
+        "tableResponsive": {
+          "x": 30.8,
+          "right": 289.2,
+          "width": 258.4,
+          "client": 258,
+          "scroll": 335,
+          "overflowX": "auto"
+        },
+        "selection": "Selected workspace 12."
+      }
+    },
+    {
+      "label": "TileLayout RTL child order remains source order on mobile",
+      "pass": true,
+      "notes": {
+        "viewport": 320,
+        "documentScroll": 320,
+        "frame": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "root": {
+          "width": 224.40625,
+          "client": 224,
+          "scroll": 224,
+          "columns": "224.406px"
+        },
+        "narrowParent": {
+          "width": 258.40625,
+          "client": 256,
+          "scroll": 256,
+          "columns": "none"
+        },
+        "narrow": {
+          "width": 232.40625,
+          "client": 232,
+          "scroll": 232,
+          "columns": "232.406px"
+        },
+        "count": 48,
+        "direction": "rtl",
+        "tableResponsive": {
+          "x": 30.8,
+          "right": 289.2,
+          "width": 258.4,
+          "client": 258,
+          "scroll": 335,
+          "overflowX": "auto"
+        },
+        "selection": "Selected workspace 12."
+      }
+    },
+    {
+      "label": "TileLayout exposes native child button name in AX tree",
+      "pass": true,
+      "notes": {
+        "count": 1
+      }
+    },
+    {
+      "label": "TileLayout does not invent an interactive grid/listbox AX role",
+      "pass": true,
+      "notes": {
+        "hasGridRole": false
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-direction",
+      "pass": true,
+      "notes": {
+        "id": "tile-direction",
+        "value": "ltr"
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-count",
+      "pass": true,
+      "notes": {
+        "id": "tile-count",
+        "value": "18"
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-min-width",
+      "pass": true,
+      "notes": {
+        "id": "tile-min-width",
+        "value": "300px"
+      }
+    },
+    {
+      "label": "TileLayout control exists: tile-gap",
+      "pass": true,
+      "notes": {
+        "id": "tile-gap",
+        "value": "1rem"
+      }
+    },
+    {
+      "label": "TileLayout desktop PNG integrity",
+      "pass": true,
+      "notes": {
+        "width": 1280,
+        "height": 820,
+        "bytes": 67143,
+        "sha256": "89db2110f2d317d9578bf54a58e1d2ddbbfbe54eb0be93869dfd80ea53847872",
+        "sampledPixels": 7488,
+        "uniqueSampleColors": 116,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "TileLayout mobile PNG integrity",
+      "pass": true,
+      "notes": {
+        "width": 320,
+        "height": 820,
+        "bytes": 45647,
+        "sha256": "18e76a53572dd146e874f02f95ebfd8c918efe84d3db28ef900a40faeddc1680",
+        "sampledPixels": 1920,
+        "uniqueSampleColors": 37,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    },
+    {
+      "label": "TileLayout desktop/mobile screenshots are distinct",
+      "pass": true,
+      "notes": [
+        {
+          "filename": "tile-layout-server-local chrome-desktop.png",
+          "width": 1280,
+          "height": 820,
+          "bytes": 67143,
+          "sha256": "89db2110f2d317d9578bf54a58e1d2ddbbfbe54eb0be93869dfd80ea53847872",
+          "sampledPixels": 7488,
+          "uniqueSampleColors": 116,
+          "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+        },
+        {
+          "filename": "tile-layout-server-local chrome-mobile.png",
+          "width": 320,
+          "height": 820,
+          "bytes": 45647,
+          "sha256": "18e76a53572dd146e874f02f95ebfd8c918efe84d3db28ef900a40faeddc1680",
+          "sampledPixels": 1920,
+          "uniqueSampleColors": 37,
+          "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+        }
+      ]
+    },
+    {
+      "label": "native site zoom 200%: native browser persisted site zoom applied to device pixel ratio",
+      "pass": true,
+      "notes": {
+        "actual": 2,
+        "factor": 2,
+        "nativeZoomLevel": 3.8017840169239308
+      }
+    },
+    {
+      "label": "native site zoom 200%: required real Bluent controls remain horizontally in zoom viewport",
+      "pass": true,
+      "notes": [
+        {
+          "selector": "h1",
+          "exists": true,
+          "left": 33.59375,
+          "right": 606.40625,
+          "width": 572.8125
+        },
+        {
+          "selector": "#compatibility-input",
+          "exists": true,
+          "left": 117.828125,
+          "right": 297.828125,
+          "width": 180
+        },
+        {
+          "selector": "[data-testid=event-count]",
+          "exists": true,
+          "left": 33.59375,
+          "right": 606.40625,
+          "width": 572.8125
+        },
+        {
+          "selector": "[data-testid=popover-trigger]",
+          "exists": true,
+          "left": 33.59375,
+          "right": 234.484375,
+          "width": 200.890625
+        }
+      ]
+    },
+    {
+      "label": "native site zoom 200%: entire app document has no horizontal overflow at native site zoom",
+      "pass": true,
+      "notes": {
+        "overflow": 0,
+        "offenders": [],
+        "knownIssue": "#486"
+      }
+    },
+    {
+      "label": "native site zoom 200%: real native field label is pointer-hittable at site zoom",
+      "pass": true,
+      "notes": {
+        "x": 73.31640625,
+        "y": 169.1171875,
+        "hit": true,
+        "visible": true
+      }
+    },
+    {
+      "label": "native site zoom 200%: real zoom label mouse click focuses the exact native TextField",
+      "pass": true
+    },
+    {
+      "label": "native site zoom 200%: Tab from zoomed form focuses actual Bluent Button with focus-visible",
+      "pass": true,
+      "notes": {
+        "actualButton": true,
+        "focusVisible": true,
+        "rect": {
+          "left": 33.59375,
+          "right": 129.59375,
+          "top": 153.3671875,
+          "bottom": 185.3671875
+        },
+        "viewport": {
+          "width": 640,
+          "height": 338
+        }
+      }
+    },
+    {
+      "label": "native site zoom 200%: keyboard-focused Button is scrolled fully into native zoom viewport",
+      "pass": true,
+      "notes": {
+        "actualButton": true,
+        "focusVisible": true,
+        "rect": {
+          "left": 33.59375,
+          "right": 129.59375,
+          "top": 153.3671875,
+          "bottom": 185.3671875
+        },
+        "viewport": {
+          "width": 640,
+          "height": 338
+        }
+      }
+    },
+    {
+      "label": "native site zoom 200%: real Enter at native site zoom invokes exactly one Blazor callback",
+      "pass": true,
+      "notes": {
+        "prior": 0,
+        "actual": 1,
+        "settled": 1
+      }
+    },
+    {
+      "label": "native site zoom 200%: site zoom shrinks CSS viewport without CSS font resizing",
+      "pass": true,
+      "notes": {
+        "actual": 640,
+        "expectedCssViewport": 640,
+        "rootFont": "16px",
+        "pngWidth": 1280
+      }
+    },
+    {
+      "label": "native site zoom 200%: actual native zoom viewport screenshot is a nonempty PNG",
+      "pass": true,
+      "notes": {
+        "filename": "native-zoom-200-Local Chrome-Server.png",
+        "png": true,
+        "width": 1280,
+        "height": 677,
+        "bytes": 59442
+      }
+    },
+    {
+      "label": "native site zoom 400%: native browser persisted site zoom applied to device pixel ratio",
+      "pass": true,
+      "notes": {
+        "actual": 4,
+        "factor": 4,
+        "nativeZoomLevel": 7.6035680338478615
+      }
+    },
+    {
+      "label": "native site zoom 400%: required real Bluent controls remain horizontally in zoom viewport",
+      "pass": true,
+      "notes": [
+        {
+          "selector": "h1",
+          "exists": true,
+          "left": 20.796875,
+          "right": 299.203125,
+          "width": 278.40625
+        },
+        {
+          "selector": "#compatibility-input",
+          "exists": true,
+          "left": 105.02734375,
+          "right": 282.02734375,
+          "width": 177
+        },
+        {
+          "selector": "[data-testid=event-count]",
+          "exists": true,
+          "left": 20.796875,
+          "right": 299.203125,
+          "width": 278.40625
+        },
+        {
+          "selector": "[data-testid=popover-trigger]",
+          "exists": true,
+          "left": 20.796875,
+          "right": 221.68359375,
+          "width": 200.88671875
+        }
+      ]
+    },
+    {
+      "label": "native site zoom 400%: entire app document has no horizontal overflow at native site zoom",
+      "pass": true,
+      "notes": {
+        "overflow": 0,
+        "offenders": [],
+        "knownIssue": "#486"
+      }
+    },
+    {
+      "label": "native site zoom 400%: real native field label is pointer-hittable at site zoom",
+      "pass": true,
+      "notes": {
+        "x": 60.517578125,
+        "y": 84.71875,
+        "hit": true,
+        "visible": true
+      }
+    },
+    {
+      "label": "native site zoom 400%: real zoom label mouse click focuses the exact native TextField",
+      "pass": true
+    },
+    {
+      "label": "native site zoom 400%: Tab from zoomed form focuses actual Bluent Button with focus-visible",
+      "pass": true,
+      "notes": {
+        "actualButton": true,
+        "focusVisible": true,
+        "rect": {
+          "left": 20.796875,
+          "right": 116.796875,
+          "top": 68.71875,
+          "bottom": 100.71875
+        },
+        "viewport": {
+          "width": 320,
+          "height": 169
+        }
+      }
+    },
+    {
+      "label": "native site zoom 400%: keyboard-focused Button is scrolled fully into native zoom viewport",
+      "pass": true,
+      "notes": {
+        "actualButton": true,
+        "focusVisible": true,
+        "rect": {
+          "left": 20.796875,
+          "right": 116.796875,
+          "top": 68.71875,
+          "bottom": 100.71875
+        },
+        "viewport": {
+          "width": 320,
+          "height": 169
+        }
+      }
+    },
+    {
+      "label": "native site zoom 400%: real Enter at native site zoom invokes exactly one Blazor callback",
+      "pass": true,
+      "notes": {
+        "prior": 0,
+        "actual": 1,
+        "settled": 1
+      }
+    },
+    {
+      "label": "native site zoom 400%: site zoom shrinks CSS viewport without CSS font resizing",
+      "pass": true,
+      "notes": {
+        "actual": 320,
+        "expectedCssViewport": 320,
+        "rootFont": "16px",
+        "pngWidth": 1280
+      }
+    },
+    {
+      "label": "native site zoom 400%: actual native zoom viewport screenshot is a nonempty PNG",
+      "pass": true,
+      "notes": {
+        "filename": "native-zoom-400-Local Chrome-Server.png",
+        "png": true,
+        "width": 1280,
+        "height": 677,
+        "bytes": 59664
+      }
+    },
+    {
+      "label": "actual Chromium 200/400 native zoom has two PNGs and no settled overflow",
+      "pass": true,
+      "notes": {
+        "results": [
+          {
+            "factor": 2,
+            "screenshot": {
+              "filename": "native-zoom-200-Local Chrome-Server.png",
+              "png": true,
+              "width": 1280,
+              "height": 677,
+              "bytes": 59442
+            },
+            "overflow": 0,
+            "cleanup": {
+              "supported": false
+            }
+          },
+          {
+            "factor": 4,
+            "screenshot": {
+              "filename": "native-zoom-400-Local Chrome-Server.png",
+              "png": true,
+              "width": 1280,
+              "height": 677,
+              "bytes": 59664
+            },
+            "overflow": 0,
+            "cleanup": {
+              "supported": false
+            }
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "errors": [],
+  "tileLayoutEvidence": {
+    "route": "http://127.0.0.1:59014/compatibility/tile-layouts-server",
+    "mode": "Server",
+    "browser": "Local Chrome",
+    "initial": {
+      "count": 18,
+      "min": "300px",
+      "gap": "1rem",
+      "direction": "ltr",
+      "frameDirection": "ltr",
+      "rootClass": "bui-tile-layout tile-layout-demo-grid",
+      "rootRole": null,
+      "tabIndex": null
+    },
+    "configured": {
+      "width": "360px",
+      "gap": "24px",
+      "columns": "451px 451px",
+      "children": 48
+    },
+    "rtl": {
+      "dir": "rtl",
+      "computed": "rtl",
+      "first": [
+        "Workspace 1",
+        "Workspace 2"
+      ],
+      "count": 48
+    },
+    "selection": "Selected workspace 12.",
+    "desktop": {
+      "viewport": 1280,
+      "documentScroll": 1280,
+      "frame": {
+        "width": 960,
+        "scroll": 958,
+        "client": 958
+      },
+      "root": {
+        "width": 926,
+        "scroll": 926,
+        "client": 926,
+        "count": 48,
+        "columns": "451px 451px",
+        "gap": "24px"
+      }
+    },
+    "mobile": {
+      "viewport": 320,
+      "documentScroll": 320,
+      "frame": {
+        "width": 258.40625,
+        "client": 256,
+        "scroll": 256,
+        "columns": "none"
+      },
+      "root": {
+        "width": 224.40625,
+        "client": 224,
+        "scroll": 224,
+        "columns": "224.406px"
+      },
+      "narrowParent": {
+        "width": 258.40625,
+        "client": 256,
+        "scroll": 256,
+        "columns": "none"
+      },
+      "narrow": {
+        "width": 232.40625,
+        "client": 232,
+        "scroll": 232,
+        "columns": "232.406px"
+      },
+      "count": 48,
+      "direction": "rtl",
+      "tableResponsive": {
+        "x": 30.8,
+        "right": 289.2,
+        "width": 258.4,
+        "client": 258,
+        "scroll": 335,
+        "overflowX": "auto"
+      },
+      "selection": "Selected workspace 12."
+    },
+    "accessibility": {
+      "namedActionCount": 1,
+      "hasGridRole": false
+    },
+    "screenshots": [
+      {
+        "filename": "tile-layout-server-local chrome-desktop.png",
+        "width": 1280,
+        "height": 820,
+        "bytes": 67143,
+        "sha256": "89db2110f2d317d9578bf54a58e1d2ddbbfbe54eb0be93869dfd80ea53847872",
+        "sampledPixels": 7488,
+        "uniqueSampleColors": 116,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      },
+      {
+        "filename": "tile-layout-server-local chrome-mobile.png",
+        "width": 320,
+        "height": 820,
+        "bytes": 45647,
+        "sha256": "18e76a53572dd146e874f02f95ebfd8c918efe84d3db28ef900a40faeddc1680",
+        "sampledPixels": 1920,
+        "uniqueSampleColors": 37,
+        "evidenceLevel": "valid-nonblank-png-only-not-approved-visual-parity"
+      }
+    ]
+  }
+}

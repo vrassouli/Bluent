@@ -44,11 +44,15 @@ public sealed class DemoNavigationRouteTests
         var compatibilityLayout = File.ReadAllText(Path.Combine(root,
             "src", "Bluent.UI.Demo.Interactive.Client", "Layout", "CompatibilityLayout.razor"));
 
-        Assert.That(layout, Does.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"));
+        Assert.That(layout, Does.Contain("<DemoPageTransition RouteKey=\"@_pageTransitionKey\">"));
+        Assert.That(layout, Does.Not.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"),
+            "The route key must be passed as a live Razor expression, not a constant string.");
         Assert.That(sharedTransition, Does.Contain("@key=\"RouteKey\""));
         Assert.That(sharedTransition, Does.Contain("anim-slide-in-end anim-fade-in"));
         Assert.That(sharedTransitionCss, Does.Contain("@media (prefers-reduced-motion: reduce)"));
-        Assert.That(compatibilityLayout, Does.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"));
+        Assert.That(compatibilityLayout, Does.Contain("<DemoPageTransition RouteKey=\"@_pageTransitionKey\">"));
+        Assert.That(compatibilityLayout, Does.Not.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"),
+            "The compatibility route key must be passed as a live Razor expression, not a constant string.");
         Assert.That(compatibilityLayout, Does.Contain("Navigation.LocationChanged += OnLocationChanged"));
         Assert.That(compatibilityLayout, Does.Contain("Navigation.LocationChanged -= OnLocationChanged"));
         Assert.That(layout, Does.Contain("Navigation.LocationChanged += OnLocationChanged"));
