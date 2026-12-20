@@ -69,3 +69,6 @@ The [ToolbarDivider #529 task Skill](../../../.agents/skills/bluent-v3-toolbar-d
 The [Containers #544 task Skill](../../../.agents/skills/bluent-v3-containers/SKILL.md) routes the shared overlay host to its canonical API/design records, page 127 Penpot boards, one-host-per-scope guard, focused renderer tests and /components/containers consumer guide. It is unreleased; existing 2.x references remain authoritative for released consumers.
 
 The [DrawerContent #547 consumer Skill](../../../.agents/skills/bluent-v3-drawercontent/SKILL.md) routes the seven-parameter public composition contract, DynamicComponent-vs-ChildContent precedence, non-empty `ContentParameters`, dismiss-label cascade, optional footer and name-collision guard to the canonical [Drawer / DrawerContent v3 record](../components/drawer.md). It reuses the completed #460 family Skill for service-host, modal keyboard/focus, responsive and disposal ownership. Issue #547 is in progress on `v3/issue-547-drawercontent`; the task is unreleased, and the existing 2.x consumer reference remains authoritative for released packages.
+
+
+- Rect task Skill: ../../.agents/skills/bluent-v3-rect/SKILL.md — Issue #538, unreleased. Covers exact API, shared ownership and resize-origin regression.
