@@ -181,6 +181,10 @@ try {
    JSON.stringify(browserStartupAttempts).slice(-6500));
  cdp=new CDP(target.webSocketDebuggerUrl);
  await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");
+ // Hosted Windows images can report a system-level reduced-motion preference.
+ // Establish a deterministic normal-motion baseline before the first document
+ // navigation; the #667 acceptance block explicitly switches to reduce later.
+ await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
  // #667: capture real CSS animation events before first paint.
  await cdp.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {
   window.__v3DemoDocumentId = String(performance.timeOrigin) + ":" + Math.random();
@@ -247,7 +251,7 @@ try {
    return {wrapperCount:document.querySelectorAll('.demo-page-transition').length,
     wrapper:!!wrapper,content:!!content,classes:content?.className||'',
     direction:style?.direction||null,animationName:style?.animationName||'none',
-    animationDuration:style?.animationDuration||'0s',events};
+    animationDuration:style?.animationDuration||'0s',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,events};
   })()`);
   const waitForEntrance=async label=>{
    try{
@@ -347,7 +351,7 @@ try {
    reducedEntrance.wrapperCount===1&&reducedEntrance.animationName==='none'&&reducedEntrance.events.length===0,reducedEntrance);
 
   // Restore media and the original LTR compatibility fixture for existing checks.
-  await cdp.send('Emulation.setEmulatedMedia',{features:[]});
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await cdp.js(`document.documentElement.dir='ltr';setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
   await until(()=>cdp.js("!!document.querySelector('#compatibility-input')&&!!document.querySelector('.demo-page-transition-content')"),
    'Issue #667 restore generic compatibility fixture',90000);
