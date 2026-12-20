@@ -9,7 +9,7 @@
 - Canonical v3 reference: ../../../docs/v3/components/dock-panel.md
 - Compiled API/asset inventory: ../../../docs/v3/design/DOCKPANEL-API-ASSET-INVENTORY.md
 - Design/API contract: ../../../docs/v3/design/DOCKPANEL-DESIGN-AND-API-CONTRACT.md
-- Migration: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md — M116
+- Migration: ../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md — M117
 - Evidence: ../../../docs/v3/quality/evidence/issue-546/README.md
 - Source: src/Bluent.UI/Components/DockPanelComponent/DockContainer.razor(.cs)
 - Tests: tests/RegexSampleGeneratorTest/DockContainerPublicApiTests.cs and DockPanelRenderSemanticsTests.cs

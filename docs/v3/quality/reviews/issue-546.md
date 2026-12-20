@@ -3,7 +3,7 @@
 **Review type:** AI-performed engineering, design/API, compatibility and acceptance review.
 **Task branch:** v3/issue-546-dockcontainer-api
 **Integration target:** bluent-v3 only.
-**Status at review:** Implementation and local verification complete; PR/hosted CI not yet created.
+**Status at review:** Implementation and local verification complete; PR #720 is open; exact-head hosted CI is pending.
 **Design provenance:** Bluent v3 Design System Penpot, Page 135, two editable DRAFT boards.
 
 ## Scope and decision
@@ -25,19 +25,19 @@ Issue #546 is an API inventory and consumer-compatibility task, not permission t
 | Semantics/RTL/theme | Existing labelled active role=region, no inactive empty landmark, logical Start/End, theme and reduced-motion/forced-color conventions were reviewed and browser-exercised where feasible. | PASS with documented test limits |
 | Fluent 2 alignment | Fluent 2 is treated as composed primitive/interaction reference, not a fictitious one-to-one DockContainer API. | PASS |
 | Design provenance | Page 135 contains two editable boards: API surface/anatomy and ownership/state/acceptance. Both remain explicitly DRAFT. No human approval or pixel-diff is claimed. | PASS with DRAFT status |
-| Documentation/Skill/migration | Updated canonical reference, full API/asset inventory, design/API contract, M116 migration record, dedicated Skill and retained evidence. Existing family Skill remains separate. | PASS |
+| Documentation/Skill/migration | Updated canonical reference, full API/asset inventory, design/API contract, M117 migration record, dedicated Skill and retained evidence. Existing family Skill remains separate. | PASS |
 | Released compatibility | No source/runtime/CSS/JS/localization/package/demo changes; no 2.x files, stable branches, tags, releases or deployments touched. | PASS |
 
 ## Test and build evidence
 
 - DockContainer public API regression tests plus DockPanelRenderSemanticsTests: **12/12 passed**.
-- Full Release solution test suite: **1,062/1,062 passed**, 0 failed, 0 skipped.
+- Full Release solution test suite: **1,065/1,065 passed**, 0 failed, 0 skipped.
 - Bluent.UI Release build: 0 warnings, 0 errors.
 - Demo.Pages Release build: 0 warnings, 0 errors.
 - Full Bluent.sln Release build with warnings as errors: 0 warnings, 0 errors.
 - v3 docs contract: PASS, 0 findings.
 - v3 Skills contract: PASS, 8 reviewed files, 0 errors.
-- Markdown local links: 647 files checked.
+- Markdown local links: 653 files checked.
 - Existing public inventory check: PASS, 66 retrieval families / 140 source candidates.
 - git diff --check: PASS.
 - Local Release Production InteractiveServer + Chrome: **33/33 assertions passed**, 0 runtime errors, 0 HTTP failures, owned browser cleanup remaining=0.
@@ -61,6 +61,6 @@ The first browser run's unmodified shared probe reported 32/33 because its virtu
 
 ## Exact commit and hosted checks
 
-- Reviewed task commit: **2dde8e164c59b960696b28a5dd845e9f5a5ebf61** (`docs(v3): inventory DockContainer consumer API (#546)`), based on `bluent-v3` at `b4275527201c6d335804cf0a9a8b42c7f89af754`.
+- Reviewed task commit: **ef571d3303ea6ed28774ad6222f04457bca345f6** (`docs(v3): inventory DockContainer consumer API (#546)`), based on `bluent-v3` at `b4275527201c6d335804cf0a9a8b42c7f89af754`.
 - Local branch: `v3/issue-546-dockcontainer-api`; PR target: `bluent-v3`.
-- Hosted PR/CI: pending push and PR creation. Update this section with the exact PR head SHA and workflow run links before moving Project #5 to Review.
+- PR #720: https://github.com/vrassouli/Bluent/pull/720. The source/API implementation commit reviewed is ef571d3303ea6ed28774ad6222f04457bca345f6. The subsequent metadata commit only aligns the migration-ledger sequence after #548 landed on bluent-v3. Exact-head workflow results will be recorded in the PR conversation after push.

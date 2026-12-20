@@ -62,13 +62,13 @@ The exact combined test/build/docs/Skill/solution/hosted evidence is recorded be
 ## Final local verification
 
 - Combined focused API and family renderer tests: **12/12**.
-- Full Release solution tests: **1,062/1,062**.
+- Full Release solution tests: **1,065/1,065**.
 - Release build of Bluent.UI: **0 warnings / 0 errors**.
 - Release build of Bluent.UI.Demo.Pages: **0 warnings / 0 errors**.
 - Release build of Bluent.sln: **0 warnings / 0 errors**.
 - Docs contract: **PASS, 0 findings**.
 - Skills contract: **PASS, 8 reviewed files, 0 errors**.
-- Markdown links: **648 files checked**.
+- Markdown links: **653 files checked**.
 - Existing v3 public-inventory audit: **PASS**, 66 retrieval families / 140 source candidates.
 - git diff --check: **PASS**.
 
