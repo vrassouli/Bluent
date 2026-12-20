@@ -1659,3 +1659,13 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Culture.DateTimeFormat.Calendar continues to own all date arithmetic and selection semantics. The en-US and he-IL paths are unchanged.
 - Renderer: 11/11; Release solution build: 0 warnings/errors; Release solution tests: 1073/1073. Local Chrome WebAssembly confirms fa-IR, en-US and he-IL runtime paths.
 - Penpot Page 89 supplemental board is DRAFT. No stable branch, NuGet release or deployment is included.
+
+
+## 2026-12-20 — Bluent #667 — shared Demo page entrance
+
+- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`.
+- A single private Demo transition wrapper is shared by the public MainLayout and the separate compatibility layout. The path-only key prevents query/hash/state replay; reduced motion is suppressed; the existing logical utility supplies RTL direction. Six page-local duplicate entrance declarations are removed.
+- No Bluent.UI API, library animation utility, stable source, package, release or deployment changed.
+- Evidence: `docs/v3/quality/evidence/issue-667/README.md`; issue Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
+- Release solution build 0 warnings/errors; tests 1,088/1,088; focused test 2/2; Demo host builds 0 warnings/errors; docs/Skills/links/API inventory checks pass. SSR compatibility HTML smoke 4/4. Browser interactive checks could not run because the dedicated browser could not open localhost; do not claim visual animation acceptance.
+- Penpot board `7a328fe9-730b-808a-8008-202623cbfde5` records the design decision; export/visual review and independent human designer approval are not claimed. Hosted exact-head CI remains pending after push.

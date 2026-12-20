@@ -1,0 +1,13 @@
+<div @key="RouteKey" class="demo-page-transition">
+    <div class="demo-page-transition-content anim-slide-in-end anim-fade-in">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string RouteKey { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public RenderFragment? ChildContent { get; set; }
+}

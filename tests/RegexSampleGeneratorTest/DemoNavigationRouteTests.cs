@@ -30,6 +30,43 @@ public sealed class DemoNavigationRouteTests
             "The InteractiveServer fixture remains a server-hosted QA route and is not the public Pages route.");
     }
 
+
+    [Test]
+    public void SharedDemoPageEntranceIsOwnedByTheMainLayoutAndOnlyReplaysForRouteChanges()
+    {
+        var root = FindRepositoryRoot();
+        var layout = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Pages", "Layout", "MainLayout.razor"));
+        var sharedTransition = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Pages", "Shared", "DemoPageTransition.razor"));
+        var sharedTransitionCss = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Pages", "Shared", "DemoPageTransition.razor.css"));
+        var compatibilityLayout = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Interactive.Client", "Layout", "CompatibilityLayout.razor"));
+
+        Assert.That(layout, Does.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"));
+        Assert.That(sharedTransition, Does.Contain("@key=\"RouteKey\""));
+        Assert.That(sharedTransition, Does.Contain("anim-slide-in-end anim-fade-in"));
+        Assert.That(sharedTransitionCss, Does.Contain("@media (prefers-reduced-motion: reduce)"));
+        Assert.That(compatibilityLayout, Does.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"));
+        Assert.That(compatibilityLayout, Does.Contain("Navigation.LocationChanged += OnLocationChanged"));
+        Assert.That(compatibilityLayout, Does.Contain("Navigation.LocationChanged -= OnLocationChanged"));
+        Assert.That(layout, Does.Contain("Navigation.LocationChanged += OnLocationChanged"));
+        Assert.That(layout, Does.Contain("GetRoutePath(args.Location)"));
+        Assert.That(layout, Does.Contain("string.Equals(_pageTransitionKey, nextRoutePath, StringComparison.OrdinalIgnoreCase)"));
+        Assert.That(layout, Does.Contain("relativeUri.Split('?', 2)[0].Split('#', 2)[0]"));
+        Assert.That(layout, Does.Contain("Navigation.LocationChanged -= OnLocationChanged"));
+
+        var componentPages = Directory.GetFiles(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Pages", "Pages", "Components"), "*.razor");
+        foreach (var page in componentPages)
+        {
+            var content = File.ReadAllText(page);
+            Assert.That(content, Does.Not.Contain("anim-slide-in-end"),
+                $"Page-local entrance animation must not duplicate MainLayout ownership: {Path.GetFileName(page)}");
+        }
+    }
+
     private static string FindRepositoryRoot()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory);
