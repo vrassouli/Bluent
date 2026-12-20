@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Bluent v3 development (unreleased; isolated to `bluent-v3`)
+- DockContainer #662: explicitly use the semantic `--colorNeutralForeground1` foreground for the built-in header title while retaining the existing `--colorNeutralBackground2` surface. This restores Light/Dark contrast through theme-owned values and leaves custom `HeaderContent`, action controls, public APIs and released 2.x consumers unchanged.
 - MenuDivider #526: render menu separators as decorative `aria-hidden` visuals, block structural/interactive attribute overrides, use logical RTL-safe layout and forced-colors system borders, and add a Persian RTL demo plus API/accessibility regression coverage. No direct public parameters or stable 2.x changes.
 - Radio option #519: preserve typed Value/Label and inherited Bluent base contract; extend the child showcase and renderer/API regressions; fix hover/pressed indicator feedback across the full option caption and disabled indicator cursor. No new public parameter, token alias, JS asset or released 2.x change.
 - MdiTab / MdiTabList #492: preserve the public MDI contract while hardening document selection/disposal, avoid mutating caller parameter dictionaries, localize the close-action name, and render tab actions as sibling controls within one overflow item. Adds an expanded multi-document demo and v3 design/docs/evidence; unreleased and isolated from 2.x.

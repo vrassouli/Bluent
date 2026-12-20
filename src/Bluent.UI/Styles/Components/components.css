@@ -2717,6 +2717,7 @@
   font-size: var(--fontSizeBase200, 0.875rem);
 }
 .bui-dock-container > .header > .title {
+  color: var(--colorNeutralForeground1);
   flex: 1 1 auto;
   min-inline-size: 0;
   overflow: hidden;
