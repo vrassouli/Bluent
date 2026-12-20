@@ -1650,3 +1650,12 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Delegated AI source/API/lifecycle/accessibility/design review complete. Penpot Page 98 has three boards marked AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED); progress track/active/highlight shapes were corrected to the existing Large ProgressBar 4px height. The shell board was visually exported; two other boards were validated by structured Penpot readback because their export endpoint returned blank canvases. No pixel-diff or independent human design sign-off is claimed.
 - No unresolved source-level high-severity finding remains. Browser forced-colors/reduced-motion are emulated, CDP pointer coordinates are not physical mouse input, Safari WebDriver minimum viewport is 336px, and native OS Contrast Themes/spoken screen-reader acceptance are not claimed.
 - The reusable #421 Component Lab platform prerequisite was accepted and integrated through PR #551/#557; its wider 66-family coverage ledger remains independently In Progress and is **not a blocker** to #490 Review. Do not change #421 metrics or mark it Done. #490 moves to Review with PR #652 Ready for Review; it is not Done until accepted and merged into `bluent-v3`.
+
+## 2026-12-20 — Issue #666 — Calendar Jalali localization
+
+- Project #5: In progress · P2 · S. Isolated branch: v3/issue-666-calendar-jalali-localization, based on bluent-v3.
+- Calendar uses explicit Persian resources for Jalali month, weekday, compact weekday and accessible day labels only for Persian cultures with PersianCalendar; week presentation is Saturday-first.
+- Resource keys are mirrored in neutral and fa-IR resource sets because actual WebAssembly verification exposed missing satellite resolution when fa-IR was supplied explicitly.
+- Culture.DateTimeFormat.Calendar continues to own all date arithmetic and selection semantics. The en-US and he-IL paths are unchanged.
+- Renderer: 11/11; Release solution build: 0 warnings/errors; Release solution tests: 1073/1073. Local Chrome WebAssembly confirms fa-IR, en-US and he-IL runtime paths.
+- Penpot Page 89 supplemental board is DRAFT. No stable branch, NuGet release or deployment is included.

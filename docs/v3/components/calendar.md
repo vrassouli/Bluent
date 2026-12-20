@@ -58,7 +58,7 @@ Namespace: Bluent.UI.Components. Calendar<TValue> declares the following direct 
 | SelectedDate | TValue | Parent-supplied selection; application persistence remains parent-owned. |
 | SelectedDateChanged | EventCallback<TValue> | Awaited when a selection is committed. |
 | MonthChanged | EventCallback<DateOnly> | Awaited on an actual view-month transition and on a parent parameter update that changes the view month. |
-| Culture | CultureInfo | Defaults to CultureInfo.CurrentUICulture; drives active calendar arithmetic, names, weekday ordering and text direction. |
+| Culture | CultureInfo | Defaults to CultureInfo.CurrentUICulture; its calendar owns date arithmetic. Culture-specific names and week order are used, with an explicit fa-IR PersianCalendar localization override for stable Persian-script Jalali labels. |
 | Mode | CalendarMode | Defaults to DaySelect; accepts DaySelect, MonthSelect and YearSelect. |
 | DateClass | Func<DateOnly, string>? | Optional CSS class hook for an individual date. |
 | Min | DateTime? | Inclusive lower date bound; time-of-day is ignored. |
@@ -108,6 +108,13 @@ The standalone surface uses existing Bluent component/theme roles and local Cale
 
 Culture drives calendar arithmetic and RTL direction; the surrounding host remains responsible for setting the intended culture. The demo includes en-US, fa-IR and he-IL, including a 13-month Hebrew leap-year case in renderer coverage.
 
+## Persian/Jalali localization (#666)
+
+When Culture uses the PersianCalendar and a Persian (fa) language culture, Calendar uses explicit Jalali keys mirrored in CalendarResources.fa-IR.resx and the neutral CalendarResources.resx fallback for the twelve Jalali month names, full weekday names, and compact weekday glyphs. The neutral fallback keeps the labels available in WebAssembly when an explicitly supplied fa-IR CultureInfo does not trigger satellite-resource loading. The visible week is Saturday-first for this combination. Full weekday names remain available through the column-header title and abbr attributes; day buttons also receive an explicit Persian-script accessible date label.
+
+The override is intentionally limited to Persian language cultures using PersianCalendar. For en-US, he-IL, and other cultures/calendars, month names, weekday names, compact names, first-day ordering, and full date labels continue to come from the supplied Culture.DateTimeFormat.
+
+The active Culture.DateTimeFormat.Calendar remains the sole owner of date arithmetic, month/year transitions, leap-year behavior, day counts, selection values, and inclusive Min/Max evaluation. This localization fix adds no public parameter, enum, event, service, date conversion, or migration requirement.
 ## Showcase and source locations
 
 - Showcase: /components/calendars

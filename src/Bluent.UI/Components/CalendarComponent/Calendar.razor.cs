@@ -5,11 +5,14 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 using Microsoft.Extensions.Localization;
 using System.Globalization;
+using System.Resources;
+using Bluent.UI.Components.CalendarComponent.Resources;
 
 namespace Bluent.UI.Components;
 
 public partial class Calendar<TValue> : IAsyncDisposable
 {
+    private static readonly ResourceManager CalendarResourceManager = new(typeof(CalendarResources));
     private CalendarMode _viewMode = CalendarMode.DaySelect;
     private CalendarMode _mode = CalendarMode.DaySelect;
     private TValue _selectedDate = default!;
@@ -44,6 +47,14 @@ public partial class Calendar<TValue> : IAsyncDisposable
 
     private System.Globalization.Calendar ActiveCalendar => Culture.DateTimeFormat.Calendar;
 
+    private bool UsesPersianCalendarLocalization =>
+        string.Equals(Culture.TwoLetterISOLanguageName, "fa", StringComparison.OrdinalIgnoreCase) &&
+        ActiveCalendar is PersianCalendar;
+
+    // Persian calendars are Saturday-first even when a trimmed/runtime culture data set omits the locale detail.
+    private DayOfWeek CalendarFirstDayOfWeek =>
+        UsesPersianCalendarLocalization ? DayOfWeek.Saturday : Culture.DateTimeFormat.FirstDayOfWeek;
+
     private bool IsDateFieldCalendar =>
         (Class ?? string.Empty)
             .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
@@ -60,7 +71,7 @@ public partial class Calendar<TValue> : IAsyncDisposable
 
     private DateTime MonthStart => GetMonthStart(ActiveCalendar.GetYear(ViewDate), ActiveCalendar.GetMonth(ViewDate));
     private DateTime MonthEnd => GetMonthEnd(ActiveCalendar.GetYear(ViewDate), ActiveCalendar.GetMonth(ViewDate));
-    private int FirstDayOffset => ((int)MonthStart.DayOfWeek - (int)Culture.DateTimeFormat.FirstDayOfWeek + 7) % 7;
+    private int FirstDayOffset => ((int)MonthStart.DayOfWeek - (int)CalendarFirstDayOfWeek + 7) % 7;
     private bool IsNullable => Nullable.GetUnderlyingType(typeof(TValue)) is not null;
     private DateTime? SelectedDateAsDate => ToDateTime(SelectedDate);
 
@@ -264,12 +275,23 @@ public partial class Calendar<TValue> : IAsyncDisposable
 
     private string GetMonthDisplayName(int month)
     {
+        if (UsesPersianCalendarLocalization && month is >= 1 and <= 12)
+        {
+            var localizedName = CalendarResourceManager.GetString($"JalaliMonth{month}", Culture);
+            if (!string.IsNullOrWhiteSpace(localizedName))
+                return localizedName;
+        }
+
         var name = Culture.DateTimeFormat.GetMonthName(month);
         return string.IsNullOrWhiteSpace(name) ? month.ToString(Culture) : name;
     }
 
     private string GetMonthShortName(int month)
     {
+        // Jalali month names are short enough to use in the month picker; keep the full Persian names.
+        if (UsesPersianCalendarLocalization)
+            return GetMonthDisplayName(month);
+
         var name = Culture.DateTimeFormat.GetAbbreviatedMonthName(month);
         if (string.IsNullOrWhiteSpace(name))
             name = GetMonthDisplayName(month);
@@ -277,6 +299,42 @@ public partial class Calendar<TValue> : IAsyncDisposable
         return name;
     }
 
+    private string GetDayDisplayName(DayOfWeek weekday)
+    {
+        if (UsesPersianCalendarLocalization)
+        {
+            var localizedName = CalendarResourceManager.GetString($"JalaliWeekday{(int)weekday}", Culture);
+            if (!string.IsNullOrWhiteSpace(localizedName))
+                return localizedName;
+        }
+
+        return Culture.DateTimeFormat.GetDayName(weekday);
+    }
+
+    private string GetAccessibleDateLabel(DateTime date)
+    {
+        if (UsesPersianCalendarLocalization)
+        {
+            var year = ActiveCalendar.GetYear(date).ToString(Culture);
+            var month = GetMonthDisplayName(ActiveCalendar.GetMonth(date));
+            var day = ActiveCalendar.GetDayOfMonth(date).ToString(Culture);
+            return $"{year} {month} {day}, {GetDayDisplayName(date.DayOfWeek)}";
+        }
+
+        return date.ToString("D", Culture);
+    }
+
+    private string GetDayShortName(DayOfWeek weekday)
+    {
+        if (UsesPersianCalendarLocalization)
+        {
+            var localizedName = CalendarResourceManager.GetString($"JalaliWeekdayShort{(int)weekday}", Culture);
+            if (!string.IsNullOrWhiteSpace(localizedName))
+                return localizedName;
+        }
+
+        return Culture.DateTimeFormat.ShortestDayNames[(int)weekday];
+    }
     private (int Start, int End) GetVisibleYearRange()
     {
         var start = VisibleYearRangeStart;
@@ -612,8 +670,8 @@ public partial class Calendar<TValue> : IAsyncDisposable
                 "ArrowRight" => activeDate.AddDays(-horizontalStep),
                 "ArrowUp" => activeDate.AddDays(-7),
                 "ArrowDown" => activeDate.AddDays(7),
-                "Home" => activeDate.AddDays(-((int)activeDate.DayOfWeek - (int)Culture.DateTimeFormat.FirstDayOfWeek + 7) % 7),
-                "End" => activeDate.AddDays(6 - ((int)activeDate.DayOfWeek - (int)Culture.DateTimeFormat.FirstDayOfWeek + 7) % 7),
+                "Home" => activeDate.AddDays(-((int)activeDate.DayOfWeek - (int)CalendarFirstDayOfWeek + 7) % 7),
+                "End" => activeDate.AddDays(6 - ((int)activeDate.DayOfWeek - (int)CalendarFirstDayOfWeek + 7) % 7),
                 "PageUp" => args.ShiftKey ? TryAddYears(activeDate, -1) : TryAddMonths(activeDate, -1),
                 "PageDown" => args.ShiftKey ? TryAddYears(activeDate, 1) : TryAddMonths(activeDate, 1),
                 _ => null

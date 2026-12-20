@@ -101,6 +101,62 @@ public sealed class DateFieldCalendarRenderSemanticsTests
     }
 
     [Test]
+    public async Task PersianCalendarUsesPersianMonthAndWeekdayNamesInSaturdayFirstOrder()
+    {
+        var culture = (CultureInfo)CultureInfo.GetCultureInfo("fa-IR").Clone();
+        culture.DateTimeFormat.Calendar = new PersianCalendar();
+        culture.DateTimeFormat.FirstDayOfWeek = DayOfWeek.Sunday;
+        var calendar = culture.DateTimeFormat.Calendar;
+        var selected = calendar.ToDateTime(1405, 1, 15, 0, 0, 0, 0);
+
+        var dayMarkup = await RenderCalendarAsync<DateTime?>(new Dictionary<string, object?>
+        {
+            ["Id"] = "jalali-calendar",
+            [nameof(Calendar<DateTime?>.SelectedDate)] = selected,
+            [nameof(Calendar<DateTime?>.Culture)] = culture
+        });
+        var monthMarkup = await RenderCalendarAsync<DateTime?>(new Dictionary<string, object?>
+        {
+            [nameof(Calendar<DateTime?>.SelectedDate)] = selected,
+            [nameof(Calendar<DateTime?>.Culture)] = culture,
+            [nameof(Calendar<DateTime?>.Mode)] = CalendarMode.MonthSelect
+        });
+
+        dayMarkup = System.Net.WebUtility.HtmlDecode(dayMarkup);
+        monthMarkup = System.Net.WebUtility.HtmlDecode(monthMarkup);
+        var expectedMonths = new[]
+        {
+            "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+            "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+        };
+        var expectedWeekdays = new[]
+        {
+            "شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"
+        };
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(dayMarkup, Does.Contain("dir=\"rtl\""));
+            Assert.That(dayMarkup, Does.Contain("فروردین"));
+            Assert.That(dayMarkup, Does.Contain("abbr=\"شنبه\""));
+            Assert.That(dayMarkup, Does.Contain("<span>ش</span>"));
+            Assert.That(dayMarkup, Does.Contain("id=\"jalali-calendar-heading\""));
+        });
+
+        Assert.That(dayMarkup, Does.Contain("aria-label=\"1405 فروردین 15, شنبه\""));
+        var previousWeekdayPosition = -1;
+        foreach (var weekday in expectedWeekdays)
+        {
+            var position = dayMarkup.IndexOf($"title=\"{weekday}\"", StringComparison.Ordinal);
+            Assert.That(position, Is.GreaterThan(previousWeekdayPosition),
+                $"Expected the Persian weekday header '{weekday}' after the preceding day.");
+            previousWeekdayPosition = position;
+        }
+
+        foreach (var month in expectedMonths)
+            Assert.That(monthMarkup, Does.Contain(month), $"Expected Jalali month '{month}' in month selection.");
+    }
+    [Test]
     public async Task CalendarUsesCultureDirectionAndRendersEveryMonthInAThirteenMonthYear()
     {
         var culture = (CultureInfo)CultureInfo.GetCultureInfo("he-IL").Clone();

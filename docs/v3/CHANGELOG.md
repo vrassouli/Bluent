@@ -3,6 +3,13 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+
+### Calendar (#666) — Persian Jalali localization
+
+- Render Persian-script Jalali month names, full weekday names and compact weekday labels when the supplied culture is Persian and uses PersianCalendar; enforce Saturday-first ordering for this combination.
+- Use the explicit localized names in full accessible date labels as well as visible Calendar headings and weekday headers.
+- Preserve the active calendar's date arithmetic and keep non-Persian cultures/calendars on their existing DateTimeFormat localization path. No public API or migration change.
+
 ### Rect (#538) — independent API contract and shared resize-origin fix
 
 - Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
@@ -316,6 +323,9 @@
 
 
 ## Unreleased
+
+
+
 ### Rect (#538) — independent API contract and shared resize-origin fix
 
 - Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
@@ -338,6 +348,8 @@
 
 
 ## Unreleased
+
+
 ### Rect (#538) — independent API contract and shared resize-origin fix
 
 - Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
