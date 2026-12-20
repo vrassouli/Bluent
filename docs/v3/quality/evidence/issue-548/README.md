@@ -4,7 +4,7 @@
 
 - Issue: https://github.com/vrassouli/Bluent/issues/548
 - Branch: v3/issue-548-mastercontainer → bluent-v3 only.
-- Project #5 Status: In progress.
+- Project #5 Status: Review (hosted CI and the evidence record are complete on the reviewed head).
 - Penpot: owned Bluent v3 Design System, Page 133; four editable engineering boards are listed in docs/v3/design/MASTERCONTAINER-DESIGN-AND-API-CONTRACT.md.
 
 ## Source/API findings
@@ -62,6 +62,21 @@ Executed on Chrome + the production-published InteractiveServer SSR host at /com
 
 The public /components/master-containers showcase is statically prerendered by the general SSR route, so interactive behavior was exercised through the dedicated InteractiveServer compatibility probe. **No WebAssembly browser matrix or Edge browser matrix is claimed.** No automated browser forced-colors/reduced-motion emulation was performed. No native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver testing was performed.
 
+### Exact-head hosted GitHub validation
+
+Reviewed PR **#718** at head 8ba9a804b1070219aae75962610e113de3e3fd3c (base bluent-v3 at b4275527201c6d335804cf0a9a8b42c7f89af754).
+
+- PR checks: **63 pass, 7 skipped, 0 failed, 0 pending**.
+- All 12 task-triggered workflows completed successfully: Skill Routing Contract, Documentation Contract, Public Component Census, Baseline Quality Gate, WebKit Portal Lab, Local Package Boundary, Component Lab Pilot, Firefox Portal Lab, Button Runtime Contract, Interaction Source Contract, Real Browser Lab, and Real Compatibility Browsers.
+- Component Lab Pilot run 50587153663: **4/4** Chrome/Edge × WebAssembly/InteractiveServer cells succeeded after refreshing the generated 66-family queue.
+- Real Browser Lab run 50587153692: **4/4** Chrome/Edge × WebAssembly/InteractiveServer cells succeeded.
+- Interaction Source Contract run 50587153651: success.
+- Real Compatibility Browsers run 50587153838: success for all applicable jobs. Seven conditional skips refer to other components outside #548 (AppBusyIndicator, UndoToolbarButton, YScale, HierarchyTreeBrowser, XScale, DataPager and Radio); they are not failed/pending checks.
+- Release/Baseline Quality run 50587153745, Documentation Contract 50587153656, Public Component Census 50587153690, Skill Routing Contract 50587153725, Local Package Boundary 50587153751, WebKit Portal Lab 50587153843, Firefox Portal Lab 50587153820, Button Runtime Contract 50587153834: all completed successfully.
+- An earlier Component Lab run (50586831107) failed before browser execution because its generated queue was stale; that run was superseded by the successful exact-head run above and is not part of the reviewed PR head's final check set.
+
+The AI review and local/hosted acceptance are complete for the tested scope. Project #5 advances to **Review**. It must remain short of Done until PR #718 is accepted and merged into bluent-v3.
+
 ### Review and evidence boundaries
 
 - The four Penpot boards are editable AI-authored engineering proposals, not independent human designer approval.
@@ -69,4 +84,4 @@ The public /components/master-containers showcase is statically prerendered by t
 - Chromium/browser interaction evidence does not establish spoken assistive-technology acceptance or native OS contrast certification.
 - API compatibility is checked independently against the compiled CLR type and its seven direct parameters; no consumer usage claims are inferred from absence of old demo markup.
 
-Update this record with exact implementation commit and hosted PR checks before moving Project #5 to Review.
+The exact reviewed head, hosted checks and remaining evidence limits are recorded above.
