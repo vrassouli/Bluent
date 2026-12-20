@@ -1,6 +1,6 @@
 ## 2026-12-20 Bluent #667 — shared Demo page entrance (implementation checkpoint)
 
-- Project #5: **In progress**. Isolated branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3` only. Exact head: `c31373fcedcb522f9d407279f6904ba572e9189b`.
+- Project #5: **In progress**. Isolated branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3` only. Feature/probe commits: `c31373fcedcb522f9d407279f6904ba572e9189b`; subsequent docs-only synchronization: `0463a064dfd4b1f6ee540bcc4fb819e7fd6b5122`. The current branch tip is shown on PR #731.
 - One private `DemoPageTransition` owns the route-keyed `anim-slide-in-end anim-fade-in` wrapper and reduced-motion media rule. Both public Demo `MainLayout` and separate compatibility `CompatibilityLayout` use it. Query/hash-only changes do not replace the keyed body; MainLayout scroll/menu behavior remains intact.
 - Removed six page-local entrance declarations. Existing logical animation utility owns RTL; no library API/token/animation utility changes.
 - Owned Penpot Bluent v3 Design System: Page `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`, board `7a328fe9-730b-808a-8008-202623cbfde5`. AI-authored decision record; not independent human sign-off or pixel-diff certification.

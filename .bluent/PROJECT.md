@@ -1663,7 +1663,7 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 
 ## 2026-12-20 — Bluent #667 — shared Demo page entrance
 
-- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3`. Exact head: `c31373fcedcb522f9d407279f6904ba572e9189b`.
+- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3`. Feature/probe commits: `c31373fcedcb522f9d407279f6904ba572e9189b`; subsequent docs-only synchronization: `0463a064dfd4b1f6ee540bcc4fb819e7fd6b5122`. The current branch tip is shown on PR #731.
 - A single private Demo transition wrapper is shared by the public MainLayout and the separate compatibility layout. The path-only key prevents query/hash/state replay; reduced motion is suppressed; the existing logical utility supplies RTL direction. Six page-local duplicate entrance declarations are removed.
 - No Bluent.UI API, library animation utility, stable source, package, release or deployment changed.
 - Evidence: `docs/v3/quality/evidence/issue-667/README.md`; issue Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
