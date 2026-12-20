@@ -1,8 +1,8 @@
 # Rect — design and API contract (#538)
 
-> Editable engineering proposal in the owned Bluent v3 Penpot file. Boards remain DRAFT; this is AI-authored review, not human designer sign-off or pixel-diff certification.
+> AI-reviewed design decision in the owned Bluent v3 Penpot file. Page 134 and all three boards are marked AI REVIEWED · DESIGN ACCEPTED after delegated AI design review on 2026-12-20. This is not human designer sign-off or pixel-diff certification.
 
-File: Bluent v3 Design System (b64f6665-c9ab-80b5-8008-c4ac99d9d000), Page 134 (b771bf23-01dd-805a-8009-1fbbd52eca5f). Anatomy/API board b771bf23-01dd-805a-8009-1fbbd558f7b2; geometry/resize board b771bf23-01dd-805a-8009-1fbc33d79b58; accessibility/RTL/theme board b771bf23-01dd-805a-8009-1fbc3627e86a. Geometry board was inspected as readable. The anatomy board has a duplicate caption and the lower accessibility-board cards need spacing cleanup; keep all boards DRAFT until fixed.
+File: Bluent v3 Design System (b64f6665-c9ab-80b5-8008-c4ac99d9d000), Page 134 (b771bf23-01dd-805a-8009-1fbbd52eca5f), titled AI REVIEWED · DESIGN ACCEPTED. Anatomy/API board b771bf23-01dd-805a-8009-1fbbd558f7b2; geometry/resize board b771bf23-01dd-805a-8009-1fbc33d79b58; accessibility/RTL/theme board b771bf23-01dd-805a-8009-1fbc3627e86a. All three board names, visible titles and status badges are synchronized to AI REVIEWED · DESIGN ACCEPTED. The delegated AI visual review and final exports are recorded below; this is not a human designer signature or pixel-diff certification.
 
 ## Design decision
 Rect is a diagram geometry primitive, not a general business-app control. Fluent 2 has no direct diagram model primitive equivalent. Preserve the existing SVG representation and use shared canvas selection outline and four corner handles. Shared host owns focus, accessible naming, keyboard and system contrast. No Rect-specific state machine, transition, focus target or interaction surface.
@@ -22,4 +22,13 @@ Before Review: focused and full build/test, canonical docs/Skill/migration/demo,
 
 The retained Rect-specific production-published InteractiveServer probe passed 13/13 in Edge and 13/13 in Chrome. It verifies accessible host/keyboard selection, four handles, initial drag delta, opposite-corner preservation, dynamic parameter updates, RTL, and no horizontal overflow at 320px/390px. Zero runtime exceptions and network failures were recorded for both engines. Detailed reports and screenshots are under docs/v3/quality/evidence/issue-538/runtime/; reproducible runners are documented in the task Skill.
 
-Penpot Page 134 remains DRAFT pending layout cleanup. Penpot connectivity was unavailable during the final pass; Figma fallback was attempted but account tool-call limits prevented inspection/editing. Native OS Contrast Themes/spoken AT and exact-head hosted CI remain open.
+Penpot Page 134 and all three boards are AI REVIEWED · DESIGN ACCEPTED after delegated design review. All three were re-exported after layout cleanup; the RTL text serialization issue was fixed by recreating the two stale text nodes. Exact-head hosted CI completed successfully on the prior code/evidence head; the documentation-only final commit is revalidated separately. Native OS Contrast Themes and spoken AT remain unperformed and are not claimed.
+
+## Final Penpot visual inspection — 2026-12-20
+
+All three boards on Page 134 were exported from the owned Bluent v3 Design System file and inspected:
+- Anatomy/API: nine parameter inventory is legible, SVG host anatomy is clearly separated from the public API, and only one ElementHost caption is present.
+- Geometry/resize: selection outline, all four corner handles, opposite-anchor guidance, zero-crossing guard and hit-testing ownership are legible.
+- Accessibility/RTL/themes/responsive: the RTL heading and description were recreated as new Penpot Text shapes after the original Text nodes continued serializing stale characters; the stale nodes were removed after SVG verification. The final export shows clean non-overlapping title/description text for RTL, Theme and Responsive cards.
+
+The page name, all three board names, visible titles and status badges are synchronized to AI REVIEWED · DESIGN ACCEPTED. This decision records delegated AI design review, not independent human designer approval or pixel-diff certification.

@@ -3,7 +3,7 @@
 > Evidence for unreleased v3/issue-538-rect. Only checks actually run are marked passed.
 
 - Issue #538; parent #488; family #489; branch v3/issue-538-rect; target bluent-v3.
-- Owned Penpot: Bluent v3 Design System, Page 134 b771bf23-01dd-805a-8009-1fbbd52eca5f; boards b771bf23-01dd-805a-8009-1fbbd558f7b2, b771bf23-01dd-805a-8009-1fbc33d79b58, b771bf23-01dd-805a-8009-1fbc3627e86a. Still DRAFT. Geometry board inspected readable; anatomy board duplicate caption; accessibility board lower cards need spacing. No human sign-off or pixel-diff certification.
+- Owned Penpot: Bluent v3 Design System, Page 134 b771bf23-01dd-805a-8009-1fbbd52eca5f, AI REVIEWED · DESIGN ACCEPTED; boards b771bf23-01dd-805a-8009-1fbbd558f7b2, b771bf23-01dd-805a-8009-1fbc33d79b58, b771bf23-01dd-805a-8009-1fbc3627e86a. All three board names, titles and visible status badges are synchronized after final SVG/PNG inspection. This is delegated AI design review, not human sign-off or pixel-diff certification.
 
 ## Source fix
 ElementSelection.HandlePointUpdaterSelect captures pointer-down position in diagram coordinates using Canvas.ScreenToDiagram(e.ToClientPoint()). Previously _startPoint was initialized on first move, dropping movement between pointer-down and first move. Shared IHasUpdatablePoints fix, not Rect-only API.
@@ -17,11 +17,11 @@ DiagramRenderSemanticsTests covers exact nine Rect parameters, SVG/model geometr
 
 ## Remaining gates
 
-- Penpot Page 134 visual cleanup and design-to-source parity review.
-- Exact-head hosted CI for PR #719; GitHub currently reports no checks for the draft branch.
-- Native OS Contrast Themes and spoken screen-reader sessions; these have not been performed and are not claimed.
+- Native OS Contrast Themes and spoken screen-reader sessions have not been performed and are not claimed.
+- This is AI-performed design/source review, not independent human designer sign-off or pixel-diff certification.
+- Native OS Contrast Themes and spoken screen-reader sessions remain unperformed and are not claimed.
 
-The production-published InteractiveServer and 320/390px browser checks are complete for both Edge and Chrome; see the retained reports below. Keep Issue #538 In progress until the remaining design and hosted-CI gates are satisfied.
+The three Penpot boards were visually cleaned and re-exported; the two stale RTL Text nodes were replaced and verified in final SVG/PNG output. The page name, board names, visible board titles and status badges were synchronized to AI REVIEWED · DESIGN ACCEPTED following delegated AI review. All three official GitHub workflows completed successfully on exact head 692e2eb8932a710b1f9626be83a4a2e41640c46b; see the hosted CI section below.
 ## Live Debug WebAssembly browser evidence — 2026-12-20
 
 Host: Bluent.UI.Demo Debug WebAssembly DevServer at http://127.0.0.1:5081/components/basic-shapes, Edge on Dev01. This is a live Debug WASM browser check, not production deployment or production-published InteractiveServer acceptance.
@@ -55,6 +55,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_rect_
 
 ## Remaining design/runtime boundaries
 
-Penpot Page 134 remains an editable engineering draft. Its anatomy board has a duplicate caption and the accessibility/RTL board needs spacing cleanup. During this continuation Penpot stopped accepting the connected session. The authorized Figma fallback was attempted against the existing Bluent v3 Design System file, but the account reached its Figma MCP tool-call limit before metadata/libraries could be loaded; no Figma edit was made. Neither draft boards nor implementation screenshots are treated as designer approval or pixel-diff evidence.
+Penpot Page 134 and all three boards received delegated AI design review. Final exports confirm one SVG host caption, readable geometry/resize guidance, clean RTL/Theme/Responsive headings and descriptions, and synchronized AI REVIEWED · DESIGN ACCEPTED page/board titles and badges. The two stale RTL Text nodes were recreated and replaced after SVG export exposed stale serialization. This is AI design acceptance under delegated task review, not human designer sign-off or pixel-diff certification.
 
-Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. Keep Issue #538 In progress until design cleanup, final review and exact-head hosted CI complete.
+Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. All three official hosted workflows are successful on the exact CI head recorded below. Issue #538 is ready for Review after the final documentation-only commit and exact-head hosted CI re-runs.
+
+## Exact-head hosted GitHub Actions — 2026-12-20
+
+All official workflow runs below completed successfully on source head 692e2eb8932a710b1f9626be83a4a2e41640c46b:
+- Documentation Contract: [run 50589208879](https://github.com/vrassouli/Bluent/actions/runs/50589208879) — success.
+- Baseline Quality Gate: [run 50589205856](https://github.com/vrassouli/Bluent/actions/runs/50589205856) — success.
+- Real Compatibility Browsers: [run 50589212288](https://github.com/vrassouli/Bluent/actions/runs/50589212288) — 43 jobs completed, 36 success, 7 expected skips, 0 failures.
+
+These hosted runs are distinct from the local build/test results and the Rect-specific Edge/Chrome production InteractiveServer probes above. The compatibility workflow is a repository-wide matrix, not a Rect-only visual acceptance suite.
