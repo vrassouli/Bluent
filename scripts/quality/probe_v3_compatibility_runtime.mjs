@@ -343,7 +343,7 @@ try {
     window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
     window.__v3DemoEntranceEvents=[];`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
-    !!document.querySelector('[data-testid=issue667-route-ready]')&&
+    !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
     document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
     'Issue #667 internal route replaces the keyed content',90000);
    const internalEntrance=await waitForEntrance('Issue #667 internal route entrance');
@@ -381,7 +381,7 @@ try {
    await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
     window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
-    !!document.querySelector('[data-testid=issue667-route-ready]')&&
+    !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
     document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
     'Issue #667 reduced-motion route',90000);
   }
