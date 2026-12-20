@@ -48,9 +48,21 @@ The intended public route already exists in `src/Bluent.UI.Demo.Pages/Pages/Comp
 - **Design parity:** the Penpot system-flow board above accurately records the source-level navigation and host boundary and was visually exported and inspected. No visual component delta is claimed.
 - **Quality:** focused and full local test/build evidence is listed above. The exact PR head passed all 43 browser compatibility jobs and all required checks.
 - **Findings:** no blocking source, routing, regression, API compatibility or documentation finding remains within this issue's scope.
-- **Residual limitation:** a real post-merge GitHub Pages deployment and browser-side client render/deep-link refresh check have not yet been performed. The local Pages-style fallback simulation is not represented as a live production test. Close the issue only after that live route check succeeds.
+- **Post-merge verification:** completed after the successful Pages deployment and browser test documented in the final delivery section below. The direct URL returns GitHub Pages HTTP 404 while serving the SPA shell; Chromium executed the WASM app and rendered the expected page on both initial navigation and refresh.
 - **Review attribution:** AI-performed delegated review; no human reviewer, designer sign-off, native assistive-technology test or pixel-diff certification is claimed.
 
-## Remaining delivery gate
+## Completed final delivery verification — 2026-12-20
 
-After the PR is merged into `bluent-v3`, confirm the Pages deployment completed for that merge SHA, then verify the public `https://vrassouli.github.io/Bluent-V3-Demo/components/app-busy-indicators` route and refresh behavior. Do not deploy or link an InteractiveServer endpoint from GitHub Pages.
+| Check | Result |
+| --- | --- |
+| Source integration | PR [#726](https://github.com/vrassouli/Bluent/pull/726) squash-merged into `bluent-v3` as `610fb25052df4e3682dba70fd80106701bc96d45`. |
+| Deploy dispatch | Bluent workflow [#50622867821](https://github.com/vrassouli/Bluent/actions/runs/50622867821) completed successfully for merge commit `610fb25052df4e3682dba70fd80106701bc96d45`. |
+| GitHub Pages publish | [Bluent-V3-Demo deploy #50622883718](https://github.com/vrassouli/Bluent-V3-Demo/actions/runs/50622883718) completed successfully: WASM publish, `/Bluent-V3-Demo/` base-path rewrite, SPA fallback, Pages artifact upload and deployment all passed. |
+| Public site root | `https://vrassouli.github.io/Bluent-V3-Demo/` returned HTTP 200; base href was `/Bluent-V3-Demo/` and the WebAssembly boot script was present. |
+| Public boot asset | `/_framework/blazor.webassembly.js` returned HTTP 200 (60,685 bytes). |
+| Direct public route and SPA fallback | `https://vrassouli.github.io/Bluent-V3-Demo/components/app-busy-indicators` returned HTTP 404 because GitHub Pages serves the configured `404.html` fallback for an extensionless client route. The response body was the Blazor app shell with the correct `/Bluent-V3-Demo/` base href and boot-script reference. |
+| Real browser client render | Chrome 159 + Playwright opened the exact deep link. After WASM initialization the `App Busy Indicator` heading appeared, the document title became `App Busy Indicator | Bluent UI`, showcase content and RTL section rendered, and the public sidebar anchor resolved to `components/app-busy-indicators`. |
+| Deep-link refresh | Reloading the same URL again returned the app shell and rendered the same heading and showcase content. Both initial navigation and reload passed the semantic heading assertion. |
+| Browser runtime diagnostics | No JavaScript `pageerror` exceptions. The two HTTP 404 console entries correspond to the expected direct-route/fallback response on initial navigation and reload; they are not app-resource or WASM runtime failures. |
+
+**Final outcome:** the public GitHub Pages Demo remains static WebAssembly-only; the sidebar route works through the SPA fallback and after refresh. The InteractiveServer probe remains QA-only. No production SSR hosting, server deployment or 2.x release was created.
