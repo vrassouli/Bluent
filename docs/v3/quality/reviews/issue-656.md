@@ -5,7 +5,7 @@ Epic: [#416](https://github.com/vrassouli/Bluent/issues/416)
 Branch: `v3/issue-656-tooltip-animation` → `bluent-v3`
 Review type: delegated AI technical, behavior, accessibility and design-contract review; not a human code-review or designer-signoff claim.
 Disposition: no unresolved blocking implementation findings; acceptance evidence is complete and the change is ready for PR review.
-Commit and PR: recorded in the final review update after publication.
+Commit: `a25d2ce61378e410d4d5ff131bc5a62115914a0f` (rebased onto `bluent-v3` at `976b2a2b47b838c2f5a729f83d2e818dcc7a5c0f`).`r`nPR: [#733](https://github.com/vrassouli/Bluent/pull/733), `v3/issue-656-tooltip-animation` → `bluent-v3`; branch pushed and PR refreshed.
 
 ## Findings and remediation
 
@@ -49,9 +49,9 @@ Total: **124 passed, 0 failed, 0 runtime errors, 0 failed network requests**. Ex
 
 - Focused Tooltip contract tests: 9/9 passed.
 - Full Release solution build with warnings as errors: passed, zero warnings/errors.
-- Full solution test run: 1086 passed, zero failed.
+- Full solution test run: 1094 passed, zero failed.
 - JS and SCSS builds: passed (only existing Sass deprecation notices).
-- Docs contract, Skill contract, public API inventory and Markdown link validation: all passed; 670 Markdown files scanned.
+- Docs contract, Skill contract, public API inventory and Markdown link validation: all passed; 673 Markdown files scanned.
 - Node syntax validation and `git diff --check`: passed.
 
 ## Design provenance

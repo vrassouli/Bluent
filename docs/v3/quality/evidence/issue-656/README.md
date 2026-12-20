@@ -21,10 +21,10 @@ Each browser run checks all 12 placements, trigger/surface geometry, the first a
 | `npm run build:scss --prefix src/Bluent.UI` | Passed (legacy Sass deprecation notices only) |
 | Focused `TooltipSurfaceContractTests` | 9/9 passed |
 | `dotnet build Bluent.sln --configuration Release --no-restore -warnaserror` | Passed, zero warnings/errors |
-| `dotnet test Bluent.sln --configuration Release --no-build` | 1086 passed, 0 failed |
+| `dotnet test Bluent.sln --configuration Release --no-build` | 1094 passed, 0 failed |
 | `check_v3_docs_contract.py` and `check_v3_skill_contract.py` | Passed |
 | `audit_v3_public_inventory.py --check` | Passed; public API inventory unchanged |
-| `check_markdown_links.py` | Passed; 670 Markdown files scanned |
+| `check_markdown_links.py` | Passed; 673 Markdown files scanned |
 | `node --check scripts/quality/probe_v3_tooltip_animation.mjs` | Passed |
 | `git diff --check` | Passed after final source and documentation cleanup |
 
