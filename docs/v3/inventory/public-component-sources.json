@@ -1040,14 +1040,14 @@
       "family": "Dialog",
       "componentIssue": 548,
       "verification": "source-candidate",
-      "consumerExample": null,
-      "evidenceKind": "source-only",
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor",
+      "evidenceKind": "markup",
       "reviewOwnerIssue": null,
       "routing": "dedicated-source-routed",
-      "documentationRoute": "docs/components/dialog.md",
-      "demoRoute": "pending-per-component-demo",
-      "skillRoute": "pending-per-component-skill",
-      "designRoute": "penpot-component-design-pending"
+      "documentationRoute": "docs/v3/components/master-container.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor",
+      "skillRoute": ".agents/skills/bluent-v3-mastercontainer/SKILL.md",
+      "designRoute": "docs/v3/design/MASTERCONTAINER-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI",

@@ -1,0 +1,163 @@
+@page "/components/master-containers"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>MasterContainer</PageTitle>
+
+<div class="p-5 py-md-10 px-md-12 anim-fade-in">
+    <div class="w-100 w-md-75 m-auto">
+        <h1>MasterContainer</h1>
+        <p class="mb-6">
+            Compose a master list and a responsive detail surface. The component owns the layout and embedded Drawer;
+            your application owns the records, selection, navigation and content.
+        </p>
+
+        <h2>Interactive master–detail workspace</h2>
+        <p>
+            Select an account to request its details. Below the selected breakpoint the detail is presented in a
+            responsive Drawer; at or above the breakpoint it becomes an in-flow detail panel.
+            The example also exercises the inherited root id, class, style and unmatched HTML attributes.
+        </p>
+
+        <section class="p-4 p-md-6 rounded-5 shadow-3 mb-5"
+                 aria-label="MasterContainer interactive example">
+            <div class="d-flex flex-wrap align-items-end gap-3 mb-4">
+                <label class="d-flex flex-column gap-1">
+                    <span class="small fw-semibold">Responsive breakpoint</span>
+                    <select class="form-select" @bind="_breakpoint">
+                        <option value="@Breakpoints.Sm">Small · 576px</option>
+                        <option value="@Breakpoints.Md">Medium · 768px</option>
+                        <option value="@Breakpoints.Lg">Large · 992px</option>
+                        <option value="@Breakpoints.Xl">Extra large · 1200px</option>
+                    </select>
+                </label>
+                <label class="d-flex flex-column gap-1">
+                    <span class="small fw-semibold">Master maximum width (px)</span>
+                    <input class="form-control" type="number" min="160" max="480" step="8"
+                           @bind="_masterWidth" />
+                </label>
+                <label class="d-flex align-items-center gap-2 pb-2">
+                    <input type="checkbox" class="form-check-input" @bind="_rtl" />
+                    <span>Right-to-left</span>
+                </label>
+            </div>
+
+            <div class="small text-body-secondary mb-3" role="status" aria-live="polite">
+                @if (!string.IsNullOrWhiteSpace(_lastCloseResult))
+                {
+                    <span>Last close result: @_lastCloseResult</span>
+                }
+                else
+                {
+                    <span>Choose an account to open its details. On compact screens the Drawer has its own dismiss button.</span>
+                }
+            </div>
+
+            <MasterContainer id="master-container-demo"
+                             data-testid="master-container-demo"
+                             dir="@(_rtl ? "rtl" : "ltr")"
+                             Class="master-container-demo"
+                             Style="height: 34rem; min-height: 24rem;"
+                             Breakpoint="_breakpoint"
+                             MasterWidth="_masterWidth"
+                             DrawerHeader="@SelectedAccount.Name"
+                             OpenDetails="_detailsOpen"
+                             OnClose="HandleDrawerClose">
+                <MasterPanel>
+                    <div class="h-100 p-3 border rounded-3 bg-body-tertiary">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                            <strong>Accounts</strong>
+                            <span class="badge text-bg-secondary">@Accounts.Length records</span>
+                        </div>
+                        <div class="d-flex flex-column gap-2">
+                            @foreach (var account in Accounts)
+                            {
+                                <button type="button"
+                                        class="btn text-start @(account.Id == SelectedAccount.Id ? "btn-primary" : "btn-outline-secondary")"
+                                        aria-pressed="@(account.Id == SelectedAccount.Id)"
+                                        @onclick="() => SelectAccount(account)">
+                                    <span class="d-block fw-semibold">@account.Name</span>
+                                    <span class="d-block small">@account.Category</span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </MasterPanel>
+                <DetailPanel>
+                    <div class="h-100 p-4 border rounded-3">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                            <div>
+                                <h3 class="h4 mb-1">@SelectedAccount.Name</h3>
+                                <p class="small text-body-secondary mb-0">@SelectedAccount.Category</p>
+                            </div>
+                            <span class="badge text-bg-success">Active</span>
+                        </div>
+                        <dl class="row">
+                            <dt class="col-sm-4">Account number</dt>
+                            <dd class="col-sm-8">@SelectedAccount.Number</dd>
+                            <dt class="col-sm-4">Account owner</dt>
+                            <dd class="col-sm-8">@SelectedAccount.Owner</dd>
+                            <dt class="col-sm-4">Available balance</dt>
+                            <dd class="col-sm-8">@SelectedAccount.Balance</dd>
+                        </dl>
+                        <div class="border rounded-3 p-3 bg-body-tertiary">
+                            <strong>Consumer-owned details</strong>
+                            <p class="small text-body-secondary mb-0">
+                                This fragment is rendered by the host page. MasterContainer does not fetch or persist account data.
+                            </p>
+                        </div>
+                    </div>
+                </DetailPanel>
+            </MasterContainer>
+        </section>
+
+        <h2>Ownership and accessibility boundaries</h2>
+        <ul>
+            <li><code>MasterPanel</code> and <code>DetailPanel</code> are consumer-owned render fragments.</li>
+            <li><code>OpenDetails</code> is a controlled request. Set it back to <code>false</code> when <code>OnClose</code> runs.</li>
+            <li><code>DrawerHeader</code> supplies the visible DrawerContent heading; it does not implicitly name the Drawer surface as a dialog.</li>
+            <li>The compact responsive Drawer does not add modal focus containment or an Overlay. Provide a reachable dismissal path in your content where needed.</li>
+            <li>Use an appropriately named surrounding region and meaningful labels for the content you render.</li>
+        </ul>
+    </div>
+</div>
+
+@code {
+    private static readonly Account[] Accounts =
+    [
+        new(1, "Northwind Trading", "Wholesale", "100-0042", "A. Morgan", "$42,850"),
+        new(2, "Contoso Supplies", "Manufacturing", "100-0188", "J. Chen", "$18,240"),
+        new(3, "Fabrikam Services", "Professional services", "100-0315", "S. Patel", "$76,120"),
+        new(4, "Adventure Works", "Retail", "100-0521", "R. Wilson", "$9,640")
+    ];
+
+    private Breakpoints _breakpoint = Breakpoints.Md;
+    private int? _masterWidth = 288;
+    private bool _rtl;
+    private bool _detailsOpen;
+    private Account? _selectedAccount;
+    private string? _lastCloseResult;
+
+    private Account SelectedAccount => _selectedAccount ?? Accounts[0];
+
+    private void SelectAccount(Account account)
+    {
+        _selectedAccount = account;
+        _lastCloseResult = null;
+        _detailsOpen = true;
+    }
+
+    private Task HandleDrawerClose(dynamic? result)
+    {
+        _detailsOpen = false;
+        _lastCloseResult = result?.ToString() ?? "Dismissed";
+        return Task.CompletedTask;
+    }
+
+    private sealed record Account(
+        int Id,
+        string Name,
+        string Category,
+        string Number,
+        string Owner,
+        string Balance);
+}

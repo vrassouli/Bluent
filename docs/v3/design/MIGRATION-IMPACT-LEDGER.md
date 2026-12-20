@@ -1249,3 +1249,11 @@ Adds independently focused YScale API/renderer tests, a vertical numeric-axis de
 - Extend /components/dock-panels with a named vertical DockBar using RotateItems and DisplayTitle; add renderer assertions for visible title, root naming, orientation/rotation forwarding and active aria-pressed=true.
 - Add standalone canonical reference, design/API contract, compiled API inventory, task Skill and evidence. Penpot Page 132 has two editable DRAFT boards; plugin suspension prevented a fresh visual re-review. No human sign-off or pixel-diff certification is claimed.
 - Migration is unchanged API plus additive v3 docs/demo/regression coverage. Parent family migration remains M70 (#482). Unreleased, isolated to v3/issue-545-dockbar targeting bluent-v3; no Dev/main/2.x source or package/release/deploy changes.
+
+## M116 — MasterContainer #548 · preserve source API and restore inherited root forwarding
+
+- **Public API:** no additions, removals or renames. Preserve the seven existing direct parameters and public CLR type Bluent.UI.Components.MasterContainer; the Release compiled-contract snapshot remains unchanged.
+- **Rendering compatibility:** the root now forwards inherited Id, Class, Style and AdditionalAttributes consistently with other Bluent components. Existing consumers that already supplied an id/data/aria/dir/style attribute now see it on the root element.
+- **Lifecycle:** the unused MediaQuery observer/private breakpoint mirror and unused _openDetails mirror were removed. Responsive behavior remains owned by the existing Drawer and CSS. The OnClose callback Task is now propagated and awaited by Drawer close completion.
+- **Consumer guidance:** OpenDetails remains a controlled request; set it false when OnClose runs. DrawerHeader is a visible content heading, not an accessible name for the Drawer surface. The host still owns semantics, content, data and a reachable dismissal path on compact screens.
+- **Release boundary:** v3 only on v3/issue-548-mastercontainer targeting bluent-v3; no Dev/main/2.x, NuGet, release or deployment changes.
