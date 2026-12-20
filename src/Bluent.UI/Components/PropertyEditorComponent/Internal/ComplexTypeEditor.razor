@@ -1,9 +1,40 @@
-@using Bluent.UI.Extensions
+﻿@using Bluent.UI.Extensions
 @using Humanizer
-<div class="editor-row property-editor-complex-header">
-    <Bluent.UI.Components.Label Text="@Property.GetDisplayName().Humanize(LetterCasing.Sentence)" Class="flex-fill" />
-    @if (CanClear && Value is not null) { <Button Text="Clear" Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@ClearValue" /> }
-    @if (CanCreate && Value is null) { <Button Text="Create" Icon="@FluentIcons.Add" Size="ButtonSize.Small" OnClick="@CreateValue" /> }
-</div>
-@if (Value is null) { <div class="property-editor-empty" role="status">No value is set.</div> }
-else { <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly"><PropertyEditor Categorize="false" Object="@Value" PropertyUpdated="@ValueUpdated" Class="property-editor-nested" CommandManager="@Editor.CommandManager" /></CascadingValue> }
+
+@if (Value is null)
+{
+    <div class="editor-row property-editor-complex-header">
+        <Bluent.UI.Components.Label Text="@DisplayName" Class="flex-fill" />
+        @if (CanCreate)
+        {
+            <Button Text="Create" Icon="@FluentIcons.Add" Size="ButtonSize.Small" OnClick="@CreateValue" />
+        }
+    </div>
+    <div class="property-editor-empty" role="status">No value is set.</div>
+}
+else
+{
+    <Accordion Multiple HeaderAction="AccordionHeaderAction.Toggle" Class="property-editor-complex-accordion">
+        <AccordionPanel Header="@DisplayName"
+                        @bind-Expanded="_isExpanded"
+                        PanelClasses="property-editor-complex-panel"
+                        DeferredLoading="true">
+            <HeaderAction>
+                <span class="property-editor-complex-type">@ValueTypeName</span>
+                @if (CanClear)
+                {
+                    <Button Text="Clear" Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@ClearValue" />
+                }
+            </HeaderAction>
+            <ChildContent>
+                <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly">
+                    <PropertyEditor Categorize="false"
+                                    Object="@Value"
+                                    PropertyUpdated="@ValueUpdated"
+                                    Class="property-editor-nested"
+                                    CommandManager="@Editor.CommandManager" />
+                </CascadingValue>
+            </ChildContent>
+        </AccordionPanel>
+    </Accordion>
+}

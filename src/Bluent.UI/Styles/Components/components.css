@@ -5426,6 +5426,17 @@
   padding-inline: var(--spacingHorizontalSNudge);
   border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
 }
+.bui-property-editor .property-editor-complex-accordion {
+  min-width: 0;
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+}
+.bui-property-editor .property-editor-complex-accordion .property-editor-complex-type {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  overflow-wrap: anywhere;
+}
 .bui-property-editor .property-editor-collection-item {
   min-width: 0;
   padding-block: var(--spacingVerticalS);
@@ -5477,6 +5488,7 @@
   .bui-property-editor .property-editor-empty,
   .bui-property-editor .property-editor-collection-item,
   .bui-property-editor .property-editor-complex-header,
+  .bui-property-editor .property-editor-complex-accordion,
   .bui-property-editor .property-editor-collection-header,
   .bui-property-editor .property-editor-nested {
     border-color: CanvasText;

@@ -51,6 +51,28 @@
             <PropertyEditor Object="@_model" Categorize="false" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
         </section>
 
+        <h2 class="h4 mt-5">Collapsible complex property groups</h2>
+        <p class="text-secondary">Each complex object starts as an independent compact disclosure. Expand only the group you need; nested complex values follow the same pattern. Create, Clear, nested edits and Undo/Redo share one root command history.</p>
+        <section class="p-4 rounded-4 shadow-2">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <Button id="complex-property-undo" Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="UndoComplex" disabled="@(!_complexCommands.CanUndo)" />
+                <Button id="complex-property-redo" Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="RedoComplex" disabled="@(!_complexCommands.CanRedo)" />
+                <Button id="complex-property-edit-street" Text="Change nested street" OnClick="ChangeNestedStreet" />
+                <Button id="complex-property-reset" Text="Reset complex sample" OnClick="ResetComplexSample" />
+                <span class="small text-secondary ms-auto property-editor-complex-status" role="status">@_complexStatus</span>
+            </div>
+            <PropertyEditor id="property-editor-complex-groups"
+                            Object="@_complexModel"
+                            Categorize="false"
+                            LabelWidth="170"
+                            CommandManager="@_complexCommands"
+                            PropertyUpdated="HandleComplexPropertyUpdated" @ref="_complexEditor" />
+
+            <section class="p-4 rounded-4 shadow-2 mt-3" dir="rtl" lang="fa-IR">
+                <h3 class="h6">گروه‌های تو‌در‌توی مشخصات</h3>
+                <p class="small text-secondary">هر بخش به‌صورت مستقل باز و بسته می‌شود.</p>
+                <PropertyEditor id="property-editor-complex-rtl" Object="@_complexRtlModel" Categorize="false" LabelWidth="140" />
+            </section></section>
         <h2 class="h4 mt-5">Null object and empty state</h2>
         <p class="text-secondary">An absent root object and an object with no browsable properties are different states and should be announced clearly.</p>
         <section class="p-4 rounded-4 shadow-2 d-grid gap-3">
@@ -94,6 +116,11 @@
     private readonly PersianPropertyEditorSample _persianModel = new();
     private readonly PropertyEditorSample _largeModel = PropertyEditorSample.CreateLarge();
     private readonly CommandManager _largeCommands = new();
+    private readonly CommandManager _complexCommands = new();
+    private ComplexPropertyGroupsSample _complexModel = ComplexPropertyGroupsSample.Create();
+    private Bluent.UI.Components.PropertyEditor? _complexEditor;
+    private readonly ComplexRtlSample _complexRtlModel = new();
+    private string _complexStatus = "Ready - expand only the complex sections you need.";
     private bool _showLarge;
     private int _changeCount;
     private string _status = "Ready";
@@ -181,6 +208,42 @@
         Active = true
     };
 
+    private Task ChangeNestedStreet()
+    {
+        var property = typeof(ComplexAddress).GetProperty(nameof(ComplexAddress.Street))!;
+        _complexEditor!.SetPropertyValue(_complexModel.ShippingAddress, "88 Market Street", property);
+        _complexStatus = "Nested property changed through the root PropertyEditor command manager.";
+        return Task.CompletedTask;
+    }
+    private Task HandleComplexPropertyUpdated()
+    {
+        _complexStatus = "Unsaved complex-property changes.";
+        return Task.CompletedTask;
+    }
+
+    private Task UndoComplex()
+    {
+        if (_complexCommands.CanUndo)
+            _complexCommands.Undo();
+        _complexStatus = _complexCommands.CanUndo ? "Complex-property changes remain." : "At the beginning of complex-property history.";
+        return Task.CompletedTask;
+    }
+
+    private Task RedoComplex()
+    {
+        if (_complexCommands.CanRedo)
+            _complexCommands.Redo();
+        _complexStatus = "Complex-property history restored.";
+        return Task.CompletedTask;
+    }
+
+    private Task ResetComplexSample()
+    {
+        _complexCommands.Reset();
+        _complexModel = ComplexPropertyGroupsSample.Create();
+        _complexStatus = "Complex-property sample reset.";
+        return Task.CompletedTask;
+    }
     private Task HandlePropertyUpdated() { _changeCount++; _status = "Unsaved changes"; return Task.CompletedTask; }
     private Task Undo() { if (_commands.CanUndo) _commands.Undo(); _status = _commands.HasChanges ? "Unsaved changes" : "At save point"; return Task.CompletedTask; }
     private Task Redo() { if (_commands.CanRedo) _commands.Redo(); _status = _commands.HasChanges ? "Unsaved changes" : "At save point"; return Task.CompletedTask; }
@@ -240,6 +303,82 @@
         [DisplayName("تعداد پیوست‌ها"), Category("وضعیت")] public int AttachmentCount { get; set; } = 3;
     }
 
+    private sealed class ComplexPropertyGroupsSample
+    {
+        [DisplayName("Shipping address")]
+        public ComplexAddress ShippingAddress { get; set; } = new();
+
+        [DisplayName("Billing profile")]
+        public ComplexBillingProfile BillingProfile { get; set; } = new();
+
+        [DisplayName("Emergency contact")]
+        public ComplexContact? EmergencyContact { get; set; }
+
+        [DisplayName("Audit trail"), ReadOnly(true)]
+        public ComplexAuditTrail AuditTrail { get; set; } = new();
+
+        public static ComplexPropertyGroupsSample Create() => new();
+    }
+
+    private sealed class ComplexAddress
+    {
+        [DisplayName("Street address")] public string Street { get; set; } = "42 Market Street";
+        public string City { get; set; } = "Seattle";
+        public string Region { get; set; } = "Washington";
+        [DisplayName("Postal code")] public string PostalCode { get; set; } = "98101";
+        public string Country { get; set; } = "United States";
+        [DisplayName("Delivery instructions")] public string DeliveryInstructions { get; set; } = "Leave at reception";
+        public ComplexContact Contact { get; set; } = new();
+    }
+
+    private sealed class ComplexBillingProfile
+    {
+        [DisplayName("Billing email")] public string Email { get; set; } = "billing@example.test";
+        [DisplayName("Account number")] public string AccountNumber { get; set; } = "AC-1042";
+        [DisplayName("Purchase order")] public string PurchaseOrder { get; set; } = "PO-2026-1042";
+        [DisplayName("Tax information")] public ComplexTaxInformation TaxInformation { get; set; } = new();
+    }
+
+    private sealed class ComplexTaxInformation
+    {
+        [DisplayName("Tax identifier")] public string TaxIdentifier { get; set; } = "TX-1042";
+        [DisplayName("Tax region")] public string Region { get; set; } = "WA";
+        [DisplayName("Tax category")] public string Category { get; set; } = "Standard";
+        [DisplayName("Exemption reference")] public string ExemptionReference { get; set; } = "Not exempt";
+    }
+
+    private sealed class ComplexContact
+    {
+        public string Name { get; set; } = "Ada Lovelace";
+        public string Phone { get; set; } = "+1 555 0100";
+        public string Email { get; set; } = "ada@example.test";
+    }
+
+    private sealed class ComplexAuditTrail
+    {
+        [DisplayName("Created by")] public string CreatedBy { get; set; } = "workflow-service";
+        [DisplayName("Updated by")] public string UpdatedBy { get; set; } = "audit-service";
+        [DisplayName("Created at")] public DateTime CreatedAt { get; set; } = new(2026, 12, 1, 9, 0, 0, DateTimeKind.Utc);
+        [DisplayName("Audit reference")] public string Reference { get; set; } = "AUD-2026-1042";
+    }
+    private sealed class ComplexRtlSample
+    {
+        [DisplayName("نشانی ارسال")] public ComplexRtlAddress Address { get; set; } = new();
+    }
+
+    private sealed class ComplexRtlAddress
+    {
+        [DisplayName("خیابان")] public string Street { get; set; } = "خیابان ولیعصر";
+        [DisplayName("شهر")] public string City { get; set; } = "تهران";
+        [DisplayName("کد پستی")] public string PostalCode { get; set; } = "۱۵۱۱۷";
+        [DisplayName("اطلاعات تماس")] public ComplexRtlContact Contact { get; set; } = new();
+    }
+
+    private sealed class ComplexRtlContact
+    {
+        [DisplayName("نام تماس")] public string Name { get; set; } = "مریم رضایی";
+        [DisplayName("شماره تماس")] public string Phone { get; set; } = "۰۹۱۲۱۲۳۴۵۶۷";
+    }
     private sealed class EmptyPropertyEditorSample
     {
         [Browsable(false)] public string InternalMarker { get; set; } = "hidden";

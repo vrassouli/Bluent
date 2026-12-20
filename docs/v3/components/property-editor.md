@@ -71,14 +71,14 @@ A property with `[ReadOnly(true)]`, `[Editable(false)]`, no public setter, or in
 | Registered derived types | `IPropertyEditorTypeRegistry` and `RegisteredPropertyTypeEditor` |
 | Custom property editor | `IPropertyEditorProvider` and `DynamicComponent` |
 | Enumerable value (except string) | `EnumerableEditor` with item rows and nested editors |
-| Complex object | `ComplexTypeEditor` and recursive nested `PropertyEditor` |
+| Complex object | `ComplexTypeEditor` with independently collapsible, deferred nested `PropertyEditor` |
 | string, char, date/time, Guid, TimeSpan, Uri | `TextField` with `TypeDescriptor` and `CurrentCulture` |
 | Numeric primitives and decimal | `NumericField<TValue>` |
 | bool / nullable bool | `Checkbox` |
 | Enum | `SelectField` |
 | Other unsupported simple/value types | Read-only formatted output |
 
-Nullable/constructible complex values can expose Create and Clear actions, subject to public setter and inherited read-only state. Creation uses a public parameterless constructor or default value-type activation; arbitrary factories and dependency injection are not invoked.
+Nullable/constructible complex values expose a compact, independent disclosure when non-null. Existing values start collapsed; the nested PropertyEditor subtree is created only while the group is expanded and is disposed when collapsed. The property display name remains primary, with the runtime complex type shown as secondary metadata. Clear stays in a separate header action and is available while collapsed. A null value retains its existing Create/status row; Create opens the new object immediately. Read-only complex groups remain navigable, but do not expose Create/Clear and cascade read-only to nested properties. Disclosure uses the existing AccordionPanel keyboard, ARIA and focus behavior and adds no public PropertyEditor parameter. Create and Clear continue through the root PropertyEditor command manager and invoke the existing update callback. Creation uses a public parameterless constructor or default value-type activation; arbitrary factories and dependency injection are not invoked.
 
 ### Custom editor extension points
 
@@ -108,15 +108,15 @@ Indexed add/remove/reorder commands retain exact item identity and position for 
 ## Performance and limits
 
 - Reflection metadata is cached by model type; values are read from the current object instance.
-- Nested objects render recursively. The built-in enumerable editor materializes all items as indexed rows; it has no built-in virtualization, paging, async loading or remote provider.
+- Nested objects remain recursively editable, but each non-null complex property starts collapsed and defers its nested PropertyEditor subtree until expanded. The built-in enumerable editor materializes all collection rows as indexed entries; its row shell remains materialized even when nested item editors are deferred. It has no built-in collection-row virtualization, paging, async loading or remote provider.
 - Arbitrary getter/setter exceptions are not hidden by a form-level error surface. Consumers own validation and error presentation.
-- Large and deeply nested graphs can create large render trees. For large or remote collections, register an application-owned `IPropertyEditorProvider` custom editor; the demo shows a fixed-row `Virtualize` summary with a selected-item detail editor. Measure representative data rather than treating the 80-row sample as a benchmark.
+- Collapsible complex groups reduce the initially mounted nested editor subtree, but every top-level reflected property and every collection row remains materialized. Each collapsed group recreates nested component-local transient state on reopen; the object model and root command history are retained. For large or remote collections, register an application-owned `IPropertyEditorProvider` custom editor; the demo shows a fixed-row `Virtualize` summary with a selected-item detail editor. Measure representative data rather than treating the 80-row sample as a benchmark.
 
 ## Styling and accessibility
 
 The v3 stylesheet uses existing Bluent neutral, spacing, stroke and theme roles; no new global design token is introduced. Labels and nested content wrap at narrow widths, nested borders and spacing use logical inline properties, and empty/read-only states remain distinguishable. Forced-colors styling uses system `Canvas`/`CanvasText` values. Inputs continue to own their respective native/control keyboard interactions.
 
-The demo route `/components/property-editors` includes categorized and flat models, numeric/text/boolean/enum editors, a read-only reference, nullable nested object creation/clear, collection add/remove/reorder, shared Undo/Redo, distinct null/empty states, Persian metadata in RTL and an opt-in 80-item custom virtualized approver editor (fixed 64px summary rows, async cancellation, empty/error/retry and separate nested detail editing).
+The demo route `/components/property-editors` includes categorized and flat models, numeric/text/boolean/enum editors, a read-only reference, nullable nested object creation/clear, collection add/remove/reorder, independent lazy complex-property groups with nested examples and shared Undo/Redo, distinct null/empty states, Persian metadata in RTL and an opt-in 80-item custom virtualized approver editor (fixed 64px summary rows, async cancellation, empty/error/retry and separate nested detail editing).
 
 ## Migration and evidence
 

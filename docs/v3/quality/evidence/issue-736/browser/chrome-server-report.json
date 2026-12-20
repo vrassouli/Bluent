@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-12-20T19:48:00.321Z",
+  "browser": "Chrome/159.0.8154.108",
+  "browserName": "Chrome",
+  "mode": "Server",
+  "base": "http://127.0.0.1:58466",
+  "route": "/compatibility/property-editors-server",
+  "checks": [
+    {
+      "name": "property labels, secondary complex types and sibling Clear actions are present",
+      "pass": true,
+      "detail": [
+        {
+          "label": "Audit trail",
+          "expanded": "false",
+          "type": "Complex Audit Trail",
+          "clear": null,
+          "buttonContainsAction": false,
+          "panelId": "f69472266-panel",
+          "panelHidden": true,
+          "nested": 0,
+          "inputs": 0
+        },
+        {
+          "label": "Billing profile",
+          "expanded": "false",
+          "type": "Complex Billing Profile",
+          "clear": "Clear",
+          "buttonContainsAction": false,
+          "panelId": "f5073dbf5-panel",
+          "panelHidden": true,
+          "nested": 0,
+          "inputs": 0
+        },
+        {
+          "label": "Shipping address",
+          "expanded": "false",
+          "type": "Complex Address",
+          "clear": "Clear",
+          "buttonContainsAction": false,
+          "panelId": "f153be653-panel",
+          "panelHidden": true,
+          "nested": 0,
+          "inputs": 0
+        }
+      ]
+    },
+    {
+      "name": "collapsed panels have no nested PropertyEditor or form controls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Create is available in the null-state row and readonly group omits Clear",
+      "pass": true,
+      "detail": {
+        "groups": [
+          {
+            "label": "Audit trail",
+            "expanded": "false",
+            "type": "Complex Audit Trail",
+            "clear": null,
+            "buttonContainsAction": false,
+            "panelId": "f69472266-panel",
+            "panelHidden": true,
+            "nested": 0,
+            "inputs": 0
+          },
+          {
+            "label": "Billing profile",
+            "expanded": "false",
+            "type": "Complex Billing Profile",
+            "clear": "Clear",
+            "buttonContainsAction": false,
+            "panelId": "f5073dbf5-panel",
+            "panelHidden": true,
+            "nested": 0,
+            "inputs": 0
+          },
+          {
+            "label": "Shipping address",
+            "expanded": "false",
+            "type": "Complex Address",
+            "clear": "Clear",
+            "buttonContainsAction": false,
+            "panelId": "f153be653-panel",
+            "panelHidden": true,
+            "nested": 0,
+            "inputs": 0
+          }
+        ],
+        "nullState": true,
+        "createRows": [
+          "Emergency contact\nCreate"
+        ],
+        "viewport": {
+          "width": 1440,
+          "scrollWidth": 1425
+        }
+      }
+    },
+    {
+      "name": "sibling Clear actions are structurally outside their disclosure buttons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "desktop demo starts without horizontal overflow",
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1425
+      }
+    },
+    {
+      "name": "native Space/Enter keyboard activation opens and collapses a complex group",
+      "pass": true,
+      "detail": {
+        "focusBilling": true,
+        "billingClosed": {
+          "label": "Billing profile",
+          "expanded": "false",
+          "hidden": true,
+          "headerId": "f5073dbf5-header",
+          "panelId": "f5073dbf5-panel",
+          "type": "Complex Billing Profile",
+          "actionButtons": [
+            "Clear"
+          ],
+          "nestedEditorCount": 0,
+          "inputCount": 0,
+          "buttonContainsAction": false
+        }
+      }
+    },
+    {
+      "name": "Clear works from a collapsed header without mounting the nested editor",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores the cleared object still collapsed and without nested controls",
+      "pass": true,
+      "detail": {
+        "label": "Billing profile",
+        "expanded": "false",
+        "hidden": true,
+        "headerId": "f3745ad0a-header",
+        "panelId": "f3745ad0a-panel",
+        "type": "Complex Billing Profile",
+        "actionButtons": [
+          "Clear"
+        ],
+        "nestedEditorCount": 0,
+        "inputCount": 0,
+        "buttonContainsAction": false
+      }
+    },
+    {
+      "name": "expanding a complex group mounts only its nested PropertyEditor subtree",
+      "pass": true,
+      "detail": {
+        "label": "Shipping address",
+        "expanded": "true",
+        "hidden": false,
+        "headerId": "f153be653-header",
+        "panelId": "f153be653-panel",
+        "type": "Complex Address",
+        "actionButtons": [
+          "Clear"
+        ],
+        "nestedEditorCount": 1,
+        "inputCount": 6,
+        "buttonContainsAction": false
+      }
+    },
+    {
+      "name": "nested Contact complex property starts collapsed independently",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "expanded": "false",
+        "hidden": true,
+        "inputs": 0
+      }
+    },
+    {
+      "name": "nested complex group expands without changing sibling disclosure state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "nested object mutation is reflected by the shared root CommandManager",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Undo restores a nested object's property through the root command history",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Redo restores a nested object's property through the root command history",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Create instantiates a nullable object and immediately opens its nested editor",
+      "pass": true,
+      "detail": {
+        "label": "Emergency contact",
+        "expanded": "true",
+        "hidden": false,
+        "headerId": "f469d24db-header",
+        "panelId": "f469d24db-panel",
+        "type": "Complex Contact",
+        "actionButtons": [
+          "Clear"
+        ],
+        "nestedEditorCount": 1,
+        "inputCount": 3,
+        "buttonContainsAction": false
+      }
+    },
+    {
+      "name": "Clear remains available while collapsed and restores the null/Create row",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Undo Clear restores the object through the shared root command history",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Redo Clear returns the nullable property to its empty state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "readonly complex group remains navigable but contains no editable controls or Clear action",
+      "pass": true,
+      "detail": {
+        "label": "Audit trail",
+        "expanded": "true",
+        "hidden": false,
+        "headerId": "f69472266-header",
+        "panelId": "f69472266-panel",
+        "type": "Complex Audit Trail",
+        "actionButtons": [],
+        "nestedEditorCount": 1,
+        "inputCount": 0,
+        "buttonContainsAction": false
+      }
+    },
+    {
+      "name": "RTL Complex Property sample inherits right-to-left flow",
+      "pass": true,
+      "detail": {
+        "exists": true,
+        "direction": "rtl",
+        "label": "نشانی ارسال",
+        "expanded": "false",
+        "width": 688,
+        "scrollWidth": 688
+      }
+    },
+    {
+      "name": "390px viewport keeps complex group and action row within width",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "documentWidth": 1086,
+        "rootWidth": 292,
+        "rootScrollWidth": 292,
+        "headerWidth": 268,
+        "headerScrollWidth": 268,
+        "actionWidth": 103
+      }
+    },
+    {
+      "name": "320px viewport keeps complex group and action row within width",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "documentWidth": 1084,
+        "rootWidth": 227,
+        "rootScrollWidth": 227,
+        "headerWidth": 203,
+        "headerScrollWidth": 203,
+        "actionWidth": 103
+      }
+    },
+    {
+      "name": "forced-colors mode activates for the complex accordion without hiding its boundary",
+      "pass": true,
+      "detail": {
+        "active": true,
+        "outline": "none",
+        "border": "rgb(255, 255, 255)",
+        "borderStyle": "solid",
+        "borderWidth": "1px"
+      }
+    },
+    {
+      "name": "browser reports no unhandled JavaScript/console/HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "result": "PASS"
+}

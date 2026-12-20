@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using Bluent.Core;
 using Bluent.UI.Components;
 using Bluent.UI.Services.Abstractions;
@@ -67,13 +68,56 @@ public sealed class PropertyEditorRenderSemanticsTests
         var markup = await RenderAsync(new NestedModel(), categorize: false);
         Assert.Multiple(() => { Assert.That(markup, Does.Contain("Shipping address")); Assert.That(markup, Does.Contain("No value is set.")); Assert.That(markup, Does.Contain("Collection value is null.")); });
     }
-    [Test] public async Task NestedEditorsInheritTheRootObjectUnlessAnExplicitRootIsSupplied()
+    [Test] public async Task RootObjectCascadeUsesTheRootModelUnlessAnExplicitRootIsSupplied()
     {
-        var root = new RootModel { Name = "root-fallback", Child = new RootChild() };
+        var root = new RootModel { Name = "root-fallback", Probe = "root-probe", Child = new RootChild() };
         var fallbackMarkup = await RenderAsync(root, provider: new RootProbeProvider());
-        var explicitRoot = new RootModel { Name = "explicit-root" }; root.Name = "child-owner";
+        var explicitRoot = new RootModel { Name = "explicit-root", Probe = "explicit-probe" };
         var explicitMarkup = await RenderAsync(root, editorRootObject: explicitRoot, provider: new RootProbeProvider());
         Assert.Multiple(() => { Assert.That(fallbackMarkup, Does.Contain("data-root-name=\"root-fallback\"")); Assert.That(explicitMarkup, Does.Contain("data-root-name=\"explicit-root\"")); });
+    }
+    [Test]
+    public async Task NonNullComplexPropertiesStartCollapsedAndDoNotRenderNestedEditorSubtrees()
+    {
+        var model = new ComplexGroupsModel();
+        var markup = await RenderAsync(model, categorize: false);
+        var headers = Regex.Matches(markup, "<button(?<attrs>[^>]*)>(?<content>.*?)</button>", RegexOptions.Singleline)
+            .Cast<Match>()
+            .Where(match => match.Groups["content"].Value.Contains("Shipping address", StringComparison.Ordinal)
+                || match.Groups["content"].Value.Contains("Billing profile", StringComparison.Ordinal))
+            .ToArray();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(headers, Has.Length.EqualTo(2), markup);
+            Assert.That(headers.All(header => header.Groups["attrs"].Value.Contains("aria-expanded=\"false\"", StringComparison.Ordinal)), Is.True, markup);
+            Assert.That(markup, Does.Contain("Address Info"));
+            Assert.That(markup, Does.Contain("Billing Profile Info"));
+            Assert.That(markup, Does.Not.Contain("42 Market Street"));
+            Assert.That(markup, Does.Not.Contain("billing@example.test"));
+            Assert.That(Regex.Matches(markup, "class=\"property-editor-nested\"").Count, Is.EqualTo(0), markup);
+            Assert.That(markup, Does.Contain("class=\"action\""));
+        });
+    }
+
+    [Test]
+    public async Task NullAndReadonlyComplexPropertiesKeepTheirOwnActionRules()
+    {
+        var markup = await RenderAsync(new ComplexGroupsModel(), categorize: false);
+        var emergencyHeader = Regex.Match(markup, "<div class=\"editor-row property-editor-complex-header\">(?<content>.*?)</div>", RegexOptions.Singleline);
+        var auditTypeIndex = markup.IndexOf("<span class=\"property-editor-complex-type\">Audit Info</span>", StringComparison.Ordinal);
+        var auditActionEnd = auditTypeIndex < 0 ? -1 : markup.IndexOf("</div>", auditTypeIndex, StringComparison.Ordinal);
+        var auditActionContent = auditTypeIndex < 0 || auditActionEnd < 0 ? string.Empty : markup.Substring(auditTypeIndex, auditActionEnd - auditTypeIndex);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("Emergency contact"));
+            Assert.That(emergencyHeader.Success, Is.True, markup);
+            Assert.That(emergencyHeader.Groups["content"].Value, Does.Contain("Create"));
+            Assert.That(markup, Does.Contain("No value is set."));
+            Assert.That(auditTypeIndex, Is.GreaterThanOrEqualTo(0), markup);
+            Assert.That(auditActionContent, Does.Not.Contain("<button"), markup);
+        });
     }
     private static async Task<string> RenderAsync(object? model, bool categorize = true, object? editorRootObject = null, IPropertyEditorProvider? provider = null)
     {
@@ -97,10 +141,21 @@ public sealed class PropertyEditorRenderSemanticsTests
     private sealed class NumericModel { public int Count { get; set; } = 3; }
     private sealed class CultureModel { [ReadOnly(true)] public decimal Amount => 1234.5m; }
     private sealed class NestedModel { [DisplayName("Shipping address")] public Address? Address { get; set; } [DisplayName("Attachments")] public List<string>? Attachments { get; set; } }
+    private sealed class ComplexGroupsModel
+    {
+        [DisplayName("Shipping address")] public AddressInfo ShippingAddress { get; set; } = new();
+        [DisplayName("Billing profile")] public BillingProfileInfo BillingProfile { get; set; } = new();
+        [DisplayName("Emergency contact")] public AddressInfo? EmergencyContact { get; set; }
+        [DisplayName("Audit trail"), ReadOnly(true)] public AuditInfo Audit { get; set; } = new();
+    }
+    private sealed class AddressInfo { public string Street { get; set; } = "42 Market Street"; public string City { get; set; } = "Seattle"; public string PostalCode { get; set; } = "98101"; public ContactInfo Contact { get; set; } = new(); }
+    private sealed class BillingProfileInfo { public string Email { get; set; } = "billing@example.test"; public string Account { get; set; } = "AC-1042"; public string TaxNumber { get; set; } = "TX-1042"; }
+    private sealed class ContactInfo { public string Name { get; set; } = "Ada"; public string Phone { get; set; } = "+1 555 0100"; }
+    private sealed class AuditInfo { public string CreatedBy { get; set; } = "system"; public string UpdatedBy { get; set; } = "auditor"; }
     private sealed class Address { public string City { get; set; } = "London"; }
-    private sealed class RootModel { public string Name { get; set; } = string.Empty; public RootChild Child { get; set; } = new(); }
+    private sealed class RootModel { public string Name { get; set; } = string.Empty; public string Probe { get; set; } = string.Empty; public RootChild Child { get; set; } = new(); }
     private sealed class RootChild { public string Probe { get; set; } = "child"; }
-    private sealed class RootProbeProvider : IPropertyEditorProvider { public Type? GetEditorComponentType(PropertyInfo propertyInfo) => propertyInfo.Name == nameof(RootChild.Probe) ? typeof(RootContextProbe) : null; }
+    private sealed class RootProbeProvider : IPropertyEditorProvider { public Type? GetEditorComponentType(PropertyInfo propertyInfo) => propertyInfo.Name == nameof(RootModel.Probe) ? typeof(RootContextProbe) : null; }
     private sealed class RootContextProbe : ComponentBase
     {
         [Parameter] public PropertyInfo Property { get; set; } = null!; [Parameter] public object Object { get; set; } = null!; [Parameter] public int LabelWidth { get; set; } [Parameter] public EventCallback ValueUpdated { get; set; }

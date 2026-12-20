@@ -36,7 +36,7 @@ The three boards are native editable Penpot content, not screenshots imported as
 ### Editor mapping and extension ownership
 
 - Existing Bluent controls own input semantics: TextField for convertible scalar text/date-like values, NumericField for numeric primitives, Checkbox for bool, SelectField for enums.
-- Complex objects recurse through PropertyEditor. A nullable/constructible property can be cleared or created only when the property has a public setter and the parent context is writable.
+- Complex objects recurse through PropertyEditor, but each non-null Complex Property is an independent collapsed disclosure and defers the nested PropertyEditor subtree until expanded (Issue #736; see `PROPERTYEDITOR-COLLAPSIBLE-COMPLEX-PROPERTIES-DESIGN-AND-API-CONTRACT.md`). A nullable/constructible property can be cleared or created only when the property has a public setter and the parent context is writable; Clear remains available while collapsed and Create opens the new object.
 - Enumerable values use per-item nested editors. `IPropertyEditorProvider` chooses a custom component by PropertyInfo; `IPropertyEditorTypeRegistry` exposes a deliberate set of concrete derived types.
 - Custom editors receive Property/Object/LabelWidth/ValueUpdated and the read-only/root cascades. They should mutate through the cascading PropertyEditor command path rather than silently bypassing shared history.
 
