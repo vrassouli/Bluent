@@ -3,7 +3,7 @@
 **Review type:** AI-performed implementation, source, design, accessibility and acceptance review. **No human reviewer or designer sign-off is claimed.**
 
 - Issue: https://github.com/vrassouli/Bluent/issues/663
-- Reviewed implementation commit: `21148611519330c76f1bb071612f7d5ed4dccaf4`
+- Reviewed implementation commit: `6dd82d6e1d4e32d948cb95f9b458ffdc07dc853e`
 - Task branch: `v3/issue-663-dockpanel-layout`
 - Intended PR base: `bluent-v3`
 - Review date: 2026-12-20
@@ -20,7 +20,9 @@ The review inspected the actual source diff and its runtime behavior against the
 4. **Persistent rails — accepted.** Navigation/Inspector DockBars now live in `StartSide`/`EndSide`, independently of content overlays in `Start`/`End`. Runtime checks confirm both floating regions remain bounded and do not overlap their persistent side rail.
 5. **Compatibility/API — accepted.** No component `.razor.cs`, service, enum or public API file changed. No public parameter, callback, service method, role, focus manager, portal or keyboard model was added. SplitPanel continues to own region sizing, resize behavior and established slot/DOM order.
 6. **RTL/responsive/theme — accepted for the exercised states.** The demo retains logical Start/End composition; browser evidence covers RTL, Light/Dark, 390px/320px layouts, no page-level horizontal overflow, reduced-motion emulation and browser-emulated forced-colors.
-7. **Docs/demo/evidence/Skill — accepted.** The canonical v3 DockPanel reference documents side-slot composition and flex sizing. The Demo reproduces the reported cases. A dedicated issue guard, production browser probe/runner, evidence README and task Skill are retained.
+7. **Nested and independent composition — accepted.** The Explorer panel now hosts its own nested DockBar, DockContainer and two nested panel registrations. Nested Floating stays inside its local SplitPanel region without covering its rail or changing parent mode. A separate rotated-actions DockName is hosted by an independent SplitPanel, and its Floating/Pinned commands do not leak to nested or workspace state. Switching away from Explorer unmounts nested content; returning remounts its registrations and active region.
+8. **SplitPanel resizing — accepted.** The production probe performs actual CDP pointer drags on Start and End separators in both directions and checks the resulting value against the configured min/max (Start 184/340, End 208/380).
+9. **Docs/demo/evidence/Skill — accepted.** The canonical v3 DockPanel reference documents side-slot composition and flex sizing. The Demo reproduces the reported cases. A dedicated issue guard, production browser probe/runner, evidence README and task Skill are retained.
 
 ## Findings and remediation
 
@@ -38,17 +40,17 @@ No unresolved blocking source or runtime finding was observed in the tested scen
 ## Verification evidence
 
 - Focused DockPanel renderer/service suite: **8/8 passed**.
-- Issue #663 source/markup contract guard: **8/8 passed**.
+- Issue #663 source/markup/browser-probe contract guard: **11/11 passed**.
 - SCSS build: passed; only legacy existing Sass/Bootstrap deprecation warnings.
 - `Bluent.UI` Release build: **0 warnings / 0 errors**.
 - Demo.Pages Release build: **0 warnings / 0 errors**.
 - Full solution Release build: **0 warnings / 0 errors**.
 - Full solution tests: **1,080 passed, 0 failed, 0 skipped**.
-- v3 docs contract: 0 findings; v3 Skills contract: 8 reviewed files, 0 errors; Markdown links: 663 files; public API inventory: 66 retrieval families, no findings.
-- Production-published InteractiveServer browser matrix: Chrome `159.0.8154.108` **46/46**, Edge `Edg/159.0.4402.72` **46/46**; each has zero runtime errors and zero HTTP failures. Reports and PNG captures are retained under `docs/v3/quality/evidence/issue-663/browser-production/`.
+- v3 docs contract: 0 findings; v3 Skills contract: 8 reviewed files, 0 errors; Markdown links: 664 files; public API inventory: 66 retrieval families, no findings.
+- Production-published InteractiveServer browser matrix: Chrome `159.0.8154.108` **69/69**, Edge `Edg/159.0.4402.72` **69/69**; each has zero runtime errors and zero HTTP failures. Added checks cover pointer-drag min/max resizing, nested Floating containment, independent DockName mode isolation, and nested child registration across parent unmount/remount. Reports and PNG captures are retained under `docs/v3/quality/evidence/issue-663/browser-production/`.
 - `node --check` on the issue probe and `git diff --check`: passed.
 
-The full solution and exact local browser matrix passed on the reviewed implementation commit. Hosted exact-head PR CI is not yet available because the PR has not yet been created; it remains a workflow gate, not a local code-review finding.
+The full solution and expanded local browser matrix passed on the final local implementation checkpoint. The original PR head passed its exact-head hosted CI; because this follow-up adds demo/probe/evidence coverage, exact-head CI must run again after its new commit.
 
 ## Accessibility and evidence limitations
 
@@ -61,4 +63,4 @@ The full solution and exact local browser matrix passed on the reviewed implemen
 
 ## Workflow disposition
 
-The delegated AI technical review of the local implementation is complete. Keep the actual Project #5 Status at **In progress** until the branch is pushed, the PR targeting `bluent-v3` is open, and the exact-head CI/evidence are available. Move to **Review** only after that gate. Do not mark the issue Done until the PR is accepted and merged into `bluent-v3` and the issue is closed. This task does not authorize integration into `Dev`/`main` or a stable release.
+The delegated AI technical review of the local implementation is complete. Keep the actual Project #5 Status at **In progress** until the follow-up commit is pushed to the existing PR targeting `bluent-v3` and the new exact-head CI is green. Move to **Review** only after that gate. Do not mark the issue Done until the PR is accepted and merged into `bluent-v3` and the issue is closed. This task does not authorize integration into `Dev`/`main` or a stable release.
