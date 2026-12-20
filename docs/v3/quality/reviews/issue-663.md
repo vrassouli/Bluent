@@ -3,7 +3,9 @@
 **Review type:** AI-performed implementation, source, design, accessibility and acceptance review. **No human reviewer or designer sign-off is claimed.**
 
 - Issue: https://github.com/vrassouli/Bluent/issues/663
-- Reviewed implementation commit: `8caf95162026d462888fff56a6fa22531380b85e`
+- Reviewed core implementation commit: `8caf95162026d462888fff56a6fa22531380b85e`
+- Generated bundle cleanup commit: `04134a346888f8ed94ac2616b8a2e51d033dd7a9`
+- Current branch / PR: `v3/issue-663-dockpanel-layout-final` / [#727](https://github.com/vrassouli/Bluent/pull/727)
 - Task branch: `v3/issue-663-dockpanel-layout`
 - Intended PR base: `bluent-v3`
 - Review date: 2026-12-20
@@ -59,8 +61,8 @@ The full solution and expanded local browser matrix passed on the final local im
 - Forced-colors was browser-emulated only; native Windows Contrast Themes were not tested.
 - Reduced-motion was browser-emulated only.
 - The owned Penpot board is an editable engineering proposal and remains DRAFT. No independent designer approval or automated pixel-diff was obtained. The review confirms design-decision/implementation consistency, not pixel-perfect parity.
-- No v2.x, `Dev`, `main`, stable package, release, tag or deployment was changed.
+- A stale minified CSS artifact retained conflict-marker text after rebase; it was regenerated from the clean canonical component CSS and verified marker-free, with the Dark-title contrast selector preserved. No v2.x, `Dev`, `main`, stable package, release, tag or deployment was changed.
 
 ## Workflow disposition
 
-The delegated AI technical review of the local implementation is complete. Keep the actual Project #5 Status at **In progress** until the follow-up commit is pushed to the existing PR targeting `bluent-v3` and the new exact-head CI is green. Move to **Review** only after that gate. Do not mark the issue Done until the PR is accepted and merged into `bluent-v3` and the issue is closed. This task does not authorize integration into `Dev`/`main` or a stable release.
+The delegated AI technical review of the local implementation is complete. Keep the actual Project #5 Status at **In progress** until the follow-up commit is pushed to replacement PR #727 targeting `bluent-v3` and the new exact-head CI is green. Move to **Review** only after that gate. Do not mark the issue Done until the PR is accepted and merged into `bluent-v3` and the issue is closed. This task does not authorize integration into `Dev`/`main` or a stable release.

@@ -1,10 +1,11 @@
 # Bluent v3 DockPanel — Issue #663 task Skill
 
-> Active, unreleased v3 defect follow-up. Keep this task on `v3/issue-663-dockpanel-layout`, targeting `bluent-v3`. This is not a released 2.x change. Do not alter the completed #482 DockPanel parent Skill or the #546/#545 consumer inventory Skills.
+> Active, unreleased v3 defect follow-up. Keep this task on `v3/issue-663-dockpanel-layout-final`, targeting `bluent-v3`. This is not a released 2.x change. Do not alter the completed #482 DockPanel parent Skill or the #546/#545 consumer inventory Skills.
 
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/663.
+- Replacement PR: https://github.com/vrassouli/Bluent/pull/727 (the former #724 was closed as superseded).
 - Parent DockPanel implementation: #482, PR #646, merged into `bluent-v3`.
 - DockContainer consumer inventory: #546, PR #720; DockBar inventory: #545, PR #717.
 - Canonical reference: `docs/v3/components/dock-panel.md`.
@@ -49,6 +50,7 @@ dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
 dotnet test Bluent.sln --configuration Release --no-build --no-restore
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_dockpanel_issue663_browser.ps1 -ChromeOnly
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_dockpanel_issue663_browser.ps1 -EdgeOnly
+# After rebase, regenerate wwwroot component CSS from bundleconfig.json and verify no conflict markers remain
 ```
 
 The retained browser matrix is production-published InteractiveServer, Chrome and Edge, 69 assertions each. It verifies real pointer dragging of Start/End separators to configured minimum and maximum bounds; both sides' Floating/Pinned transitions; opaque/elevated surfaces; bounded containment and rail separation; genuinely nested DockPanel composition, nested Floating locality, independent SplitPanel/DockName mode isolation, parent-child unmount/remount registration; host sizing; dynamic registration/disposal; 10,000-item virtualization; shared DockName mode; RTL; Dark theme; density; and narrow layouts. Browser-emulated forced-colors and reduced-motion are emulation only; native Windows Contrast Themes and spoken AT must not be claimed unless separately performed.

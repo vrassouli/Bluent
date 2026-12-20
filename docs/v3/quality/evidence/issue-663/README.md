@@ -1,6 +1,6 @@
 # DockPanel #663 — delivery evidence
 
-**Implementation state:** complete on `v3/issue-663-dockpanel-layout`; expanded acceptance implementation commit `8caf95162026d462888fff56a6fa22531380b85e`; isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
+**Implementation state:** complete on `v3/issue-663-dockpanel-layout-final`; core implementation commit `8caf95162026d462888fff56a6fa22531380b85e`; generated CSS bundle cleanup commit `04134a346888f8ed94ac2616b8a2e51d033dd7a9`; replacement PR [#727](https://github.com/vrassouli/Bluent/pull/727); isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
 
 ## Design artifact
 
@@ -17,7 +17,7 @@ This is an editable AI-authored engineering proposal. It is labelled **DRAFT**; 
 - Open DockContainers now use `colorNeutralBackground1` and the existing `colorNeutralStroke1` border. Floating adds `shadow4` and is bounded by the containing SplitPanel region with `max-inline-size` / `max-block-size` of 100%.
 - DockContainer now participates in available flex space (`flex: 1 1 auto`) while retaining zero minimum inline/block sizes and its existing docked `block-size: 100%` behavior.
 - The showcase now puts the Navigation DockBar in `StartSide` and the Inspector DockBar in `EndSide`; their DockContainers stay in `Start` / `End`. Floating overlays therefore remain inside their content region without obscuring persistent adjacent rails.
-- The narrow demo layout explicitly orders all six regions and keeps the side rails responsive. The Explorer content now contains a real nested `nested-tools` DockBar/Container and its two `DockPanel` registrations; another `rotated-actions` DockName is hosted by an independent SplitPanel with its own rail and Center region.
+- The narrow demo layout explicitly orders all six regions and keeps the side rails responsive. The generated `bluent.ui.components.min.css` was regenerated from canonical `Styles/Components/components.css` after rebase; no conflict-marker residue remains in source, expanded output or minified output, and the Dark-title `colorNeutralForeground1` rule is retained. The Explorer content now contains a real nested `nested-tools` DockBar/Container and its two `DockPanel` registrations; another `rotated-actions` DockName is hosted by an independent SplitPanel with its own rail and Center region.
 - The task branch is rebased onto the current `bluent-v3` head, including #725's built-in DockContainer title foreground token for Dark-theme contrast. No DockPanel, DockBar, DockContainer, SplitPanel, service or public token API was changed by #663. No v2.x asset, package, tag or deployment was changed.
 
 ## Production browser verification
@@ -70,7 +70,7 @@ The Sass compiler emitted legacy `@import`, Bootstrap Sass function and color-fu
 
 ## Remaining limitations / workflow
 
-- The exact-head hosted PR CI must be checked again after the follow-up demo/probe/evidence commit.
+- The exact-head hosted PR CI must be checked again on replacement PR #727 after the regenerated CSS bundle commit; the prior Evidence Policy failure was caused by stale conflict markers in the committed minified bundle and is fixed locally.
 - Native OS contrast and spoken assistive-technology acceptance remain untested and are not claimed.
 - The Penpot board remains DRAFT; no independent human designer sign-off or pixel-diff certification is claimed.
 - This task is not part of `sprint-04`; it was not silently added to the active sprint.
