@@ -1,0 +1,236 @@
+{
+  "issue": 538,
+  "branch": "v3/issue-538-rect",
+  "commit": "509fee2a0f37131e91aa0ed069b9d4750af853ed",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "renderMode": "InteractiveServer",
+  "url": "http://127.0.0.1:53803/compatibility/basic-shapes-server",
+  "capturedAt": "2026-12-20T06:00:40.774Z",
+  "checks": [
+    {
+      "name": "Production InteractiveServer renders Rect as a named focusable SVG group",
+      "passed": true,
+      "detail": {
+        "host": {
+          "role": "group",
+          "label": "Rectangle, x 182, y 38, width 95, height 112",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": false,
+          "focused": false,
+          "children": 1
+        },
+        "rect": {
+          "x": 182,
+          "y": 38,
+          "width": 95,
+          "height": 112,
+          "rx": "12",
+          "ry": "12",
+          "fill": "#E8F4F3",
+          "stroke": "#18599B",
+          "strokeWidth": "3",
+          "bounds": {
+            "left": 260.453125,
+            "top": 98.953125,
+            "width": 95,
+            "height": 112
+          }
+        }
+      }
+    },
+    {
+      "name": "Rect publishes geometry and SVG presentation attributes",
+      "passed": true,
+      "detail": {
+        "x": 182,
+        "y": 38,
+        "width": 95,
+        "height": 112,
+        "rx": "12",
+        "ry": "12",
+        "fill": "#E8F4F3",
+        "stroke": "#18599B",
+        "strokeWidth": "3",
+        "bounds": {
+          "left": 260.453125,
+          "top": 98.953125,
+          "width": 95,
+          "height": 112
+        }
+      }
+    },
+    {
+      "name": "Rect host is keyboard focusable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Enter selects focused Rect and exposes four corner handles",
+      "passed": true,
+      "detail": {
+        "host": {
+          "role": "group",
+          "label": "Rectangle, x 182, y 38, width 95, height 112, selected",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": true,
+          "focused": true,
+          "children": 3
+        },
+        "handles": [
+          {
+            "cx": 260.453125,
+            "cy": 98.953125,
+            "svgX": "182",
+            "svgY": "38",
+            "cursor": "move"
+          },
+          {
+            "cx": 355.453125,
+            "cy": 98.953125,
+            "svgX": "277",
+            "svgY": "38",
+            "cursor": "move"
+          },
+          {
+            "cx": 260.453125,
+            "cy": 210.953125,
+            "svgX": "182",
+            "svgY": "150",
+            "cursor": "move"
+          },
+          {
+            "cx": 355.453125,
+            "cy": 210.953125,
+            "svgX": "277",
+            "svgY": "150",
+            "cursor": "move"
+          }
+        ]
+      }
+    },
+    {
+      "name": "First pointer movement is included in production Rect corner resize",
+      "passed": true,
+      "detail": {
+        "before": "95x112",
+        "after": "107x120",
+        "delta": {
+          "width": 12,
+          "height": 8
+        },
+        "host": {
+          "role": "group",
+          "label": "Rectangle, x 182, y 38, width 107, height 120, selected",
+          "tabIndex": 0,
+          "shortcuts": "Enter Escape",
+          "selected": true,
+          "focused": true,
+          "children": 3
+        }
+      }
+    },
+    {
+      "name": "Rect's opposite corner remains anchored after bottom-right resize",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 182,
+          "y": 38
+        },
+        "after": {
+          "x": 182,
+          "y": 38
+        }
+      }
+    },
+    {
+      "name": "Live Rect parameter updates the existing SVG model",
+      "passed": true,
+      "detail": {
+        "actual": 130
+      }
+    },
+    {
+      "name": "RTL does not mirror Rect diagram geometry",
+      "passed": true,
+      "detail": {
+        "before": [
+          "182",
+          "38",
+          "107",
+          "112"
+        ],
+        "after": [
+          "182",
+          "38",
+          "107",
+          "112"
+        ]
+      }
+    },
+    {
+      "name": "Desktop Rect canvas remains measurable",
+      "passed": true,
+      "detail": {
+        "canvas": {
+          "width": 990,
+          "scrollWidth": 990,
+          "clientWidth": 990
+        }
+      }
+    },
+    {
+      "name": "390px viewport has no canvas/document horizontal overflow",
+      "passed": true,
+      "detail": {
+        "canvas": {
+          "width": 261.8125,
+          "scrollWidth": 262,
+          "clientWidth": 262
+        },
+        "doc": {
+          "width": 375,
+          "viewport": 390
+        }
+      }
+    },
+    {
+      "name": "320px viewport has no canvas/document horizontal overflow",
+      "passed": true,
+      "detail": {
+        "canvas": {
+          "width": 197.40625,
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        "doc": {
+          "width": 305,
+          "viewport": 320
+        }
+      }
+    },
+    {
+      "name": "Dark surface and RTL companion specimen remain present",
+      "passed": true,
+      "detail": {
+        "dark": true,
+        "rtl": true
+      }
+    },
+    {
+      "name": "Browser forced-colors and reduced-motion emulation is active",
+      "passed": true,
+      "detail": {
+        "forced": true,
+        "reduced": true
+      }
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "runtimeExceptions": [],
+  "networkFailures": [],
+  "limits": "Forced-colors/reduced-motion are browser emulation, not native OS Contrast Themes or spoken screen-reader acceptance. This harness does not perform pixel-diff sign-off."
+}

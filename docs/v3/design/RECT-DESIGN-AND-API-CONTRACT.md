@@ -18,3 +18,8 @@ ElementHost owns the named focusable SVG role=group, accessible label, focus rin
 
 ## Acceptance
 Before Review: focused and full build/test, canonical docs/Skill/migration/demo, live Chrome/Edge WebAssembly and production InteractiveServer behavior, narrow and desktop viewport, Persian RTL, Light/Dark, keyboard/focus and disposal, clean Penpot layout/parity review and exact-head CI. Native OS Contrast Themes and spoken AT must not be claimed unless run.
+## Production browser evidence
+
+The retained Rect-specific production-published InteractiveServer probe passed 13/13 in Edge and 13/13 in Chrome. It verifies accessible host/keyboard selection, four handles, initial drag delta, opposite-corner preservation, dynamic parameter updates, RTL, and no horizontal overflow at 320px/390px. Zero runtime exceptions and network failures were recorded for both engines. Detailed reports and screenshots are under docs/v3/quality/evidence/issue-538/runtime/; reproducible runners are documented in the task Skill.
+
+Penpot Page 134 remains DRAFT pending layout cleanup. Penpot connectivity was unavailable during the final pass; Figma fallback was attempted but account tool-call limits prevented inspection/editing. Native OS Contrast Themes/spoken AT and exact-head hosted CI remain open.

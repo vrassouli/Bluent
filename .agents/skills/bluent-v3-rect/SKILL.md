@@ -30,3 +30,15 @@ dotnet test Bluent.sln -c Release --no-build
 Also exercise live Chrome/Edge WebAssembly and production InteractiveServer: parameter update, resize, focus/keyboard, 320/390px, Persian RTL, Light/Dark, runtime/network and disposal. Native OS Contrast Themes and spoken AT only when actually run.
 
 Project #5 lifecycle Backlog → Ready → In progress → Review → Done. PR target bluent-v3 only. Do not merge to Dev/main/stable, publish NuGet, tag or deploy. Done requires accepted merge. Never claim human designer sign-off.
+## Production InteractiveServer acceptance
+
+The retained, Rect-specific CDP probe is scripts/quality/probe_v3_rect.mjs; its isolated Production-published runner is scripts/quality/run_v3_rect_interactive_server.ps1. Run both browser engines:
+
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_rect_interactive_server.ps1 -Browser Edge
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_rect_interactive_server.ps1 -Browser Chrome
+~~~
+
+The 2026-12-20 production-published InteractiveServer runs passed 13/13 in Edge and 13/13 in Chrome, with zero runtime exceptions and zero network failures in either run. Coverage includes accessible SVG host and keyboard selection, four resize handles, pointer-down-to-first-move delta, opposite-anchor preservation, live parameter update, RTL geometry invariance, desktop/390px/320px layout, Dark/RTL specimens and browser forced-colors/reduced-motion emulation. Reports and screenshots are under docs/v3/quality/evidence/issue-538/runtime/. Browser emulation is not native OS Contrast Themes or spoken AT acceptance.
+
+Design remains DRAFT: Penpot session unavailable; Figma fallback was blocked by the account's MCP tool-call limit before inspection, and no Figma changes were made. Hosted exact-head CI is also still open.
