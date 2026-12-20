@@ -58,3 +58,11 @@ Not task blockers: macOS/Linux native picker parity, exhaustive native multi-fil
 ## Version routing
 
 For released 2.x consumers, use the existing [Bluent consumer Skill](../bluent/SKILL.md) and [2.x FileSelect reference](../../../docs/components/file-select.md). Never recommend a v3 NuGet package, merge this branch into stable Dev/main, or claim a released v3 API. Keep M31 migration facts in [the canonical impact ledger](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
+
+## Follow-up: FileSelect static asset URLs — Issue #665
+
+- Issue: https://github.com/vrassouli/Bluent/issues/665; task branch: `v3/issue-665-fileselect-asset-path`; PR targets `bluent-v3` only.
+- Keep the public static `FileSelect.GetIcon(string)` signature and its root-relative `_content/Bluent.UI/assets/file-types/*.svg` values unchanged for compatibility. The Razor component must resolve the selected icon path against `NavigationManager.BaseUri` before rendering so GitHub Pages/project sub-path deployments do not lose their application prefix.
+- Focused regression tests are in `tests/RegexSampleGeneratorTest/FileSelectContractTests.cs`. All 14 published file-type SVGs are checked by `scripts/quality/check_v3_fileselect_static_assets.py`; run it against the published demo `wwwroot` directory.
+- Design/engineering flow board: canonical Bluent v3 Design System Penpot file, page 66, board `7a328fe9-730b-808a-8009-1fe1fcb3350b`.
+- Evidence and the separate deployment boundary are recorded in [Issue #665 evidence](../../../docs/v3/quality/evidence/issue-665/README.md). The Pages deployment workflow lives in the separate `Bluent-V3-Demo` repository; do not claim a live post-deploy check until that repo's workflow has run against the merged v3 commit.

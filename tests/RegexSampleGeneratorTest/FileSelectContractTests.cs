@@ -112,6 +112,19 @@ public sealed class FileSelectContractTests
         });
     }
 
+    [TestCase(".pdf", "pdf.svg")]
+    [TestCase(".docx", "docx.svg")]
+    [TestCase(".png", "photo.svg")]
+    [TestCase(".mp3", "audio.svg")]
+    [TestCase(".unknown", "genericfile.svg")]
+    public void Resolves_file_type_icon_urls_under_the_application_base_path(string extension, string assetName)
+    {
+        var navigationManager = new TestNavigationManager();
+        var icon = FileSelect.GetIcon(extension);
+        var actual = FileSelect.ResolveIconAssetUrl(navigationManager, icon.Regular.Value);
+
+        Assert.That(actual, Is.EqualTo($"https://example.test/Bluent-V3-Demo/_content/Bluent.UI/assets/file-types/{assetName}"));
+    }
     [Test]
     public void Retains_inherited_Bluent_component_parameters_and_lifecycle_methods()
     {
@@ -162,6 +175,7 @@ public sealed class FileSelectContractTests
         var services = new ServiceCollection();
         services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
         services.AddSingleton<IJSRuntime, NoOpJsRuntime>();
+        services.AddSingleton<NavigationManager>(new TestNavigationManager());
         services.AddBluentUI();
         await using var provider = services.BuildServiceProvider();
         await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
@@ -185,6 +199,15 @@ public sealed class FileSelectContractTests
         return match.Success ? (match.Groups[1].Success ? match.Groups[1].Value : string.Empty) : null;
     }
 
+    private sealed class TestNavigationManager : NavigationManager
+    {
+        public TestNavigationManager()
+        {
+            Initialize("https://example.test/Bluent-V3-Demo/", "https://example.test/Bluent-V3-Demo/components/file-selects");
+        }
+
+        protected override void NavigateToCore(string uri, bool forceLoad) => Uri = ToAbsoluteUri(uri).ToString();
+    }
     private sealed class NoOpJsRuntime : IJSRuntime
     {
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>

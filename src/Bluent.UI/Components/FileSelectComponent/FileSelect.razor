@@ -40,7 +40,7 @@
                 {
                     <div class="file-item" role="listitem">
                         <div class="file-preview" aria-hidden="true">
-                            <Icon Value="@GetIcon(Path.GetExtension(file.File.Name))" />
+                            <Icon Value="@GetResolvedFileIcon(Path.GetExtension(file.File.Name))" />
                         </div>
                         <div class="file-details">
                             <div class="file-name" dir="auto">@file.File.Name</div>

@@ -60,6 +60,10 @@ jobs:
           dotnet restore Bluent.sln
       - name: Build complete solution with warnings treated as errors
         run: dotnet build Bluent.sln --configuration Release --no-restore -warnaserror
+      - name: Publish WebAssembly demo for FileSelect static-asset smoke
+        run: dotnet publish src/Bluent.UI.Demo/Bluent.UI.Demo.csproj --configuration Release --no-restore --output artifacts/v3-file-select-publish
+      - name: Verify all FileSelect SVGs are included in published static web assets
+        run: python scripts/quality/check_v3_fileselect_static_assets.py --wwwroot artifacts/v3-file-select-publish/wwwroot
       - name: Compile canonical consumer examples
         run: bash scripts/quality/check_task_examples.sh
       - name: Execute all solution tests
