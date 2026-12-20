@@ -7,6 +7,8 @@
 - Task branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; PR base is `bluent-v3` only.
 - Project #5 status at this checkpoint: **In progress**.
 - Validation date: 2026-12-20.
+- Exact implementation commit: `b20d03a1a156df240ffd732dbc51d34488caa542`.
+- Draft review PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731), base `bluent-v3`, head `v3/issue-667-page-entrance`.
 - Demo-host behavior only; no Bluent.UI public component API, package, stable branch, release or deployment is changed.
 
 ## Design provenance and decision
@@ -62,4 +64,4 @@ Delegated AI review criteria: route identity and duplicate replay; initial path 
 
 ## Workflow
 
-Keep this task in **In progress** until the branch is pushed, the PR targeting `bluent-v3` is available, and exact-head hosted CI / any required review gates are known. Do not mark Done until the accepted PR is merged into `bluent-v3`. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.
+Keep this task in **In progress** while PR #731 is Draft and exact-head hosted CI / remaining browser evidence are pending. Do not mark Done until the accepted PR is merged into `bluent-v3`. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.

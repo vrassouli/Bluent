@@ -1663,9 +1663,9 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 
 ## 2026-12-20 — Bluent #667 — shared Demo page entrance
 
-- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`.
+- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3`. Exact head: `b20d03a1a156df240ffd732dbc51d34488caa542`.
 - A single private Demo transition wrapper is shared by the public MainLayout and the separate compatibility layout. The path-only key prevents query/hash/state replay; reduced motion is suppressed; the existing logical utility supplies RTL direction. Six page-local duplicate entrance declarations are removed.
 - No Bluent.UI API, library animation utility, stable source, package, release or deployment changed.
 - Evidence: `docs/v3/quality/evidence/issue-667/README.md`; issue Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
-- Release solution build 0 warnings/errors; tests 1,088/1,088; focused test 2/2; Demo host builds 0 warnings/errors; docs/Skills/links/API inventory checks pass. SSR compatibility HTML smoke 4/4. Browser interactive checks could not run because the dedicated browser could not open localhost; do not claim visual animation acceptance.
+- Release solution build 0 warnings/errors; tests 1,088/1,088; focused test 2/2; Demo host builds 0 warnings/errors; docs/Skills/links/API inventory checks pass. SSR compatibility HTML smoke 4/4. Browser interactive checks could not run because the dedicated browser could not open localhost; do not claim visual animation acceptance. Exact-head hosted checks are currently pending on PR #731; keep the task In progress.
 - Penpot board `7a328fe9-730b-808a-8008-202623cbfde5` records the design decision; export/visual review and independent human designer approval are not claimed. Hosted exact-head CI remains pending after push.

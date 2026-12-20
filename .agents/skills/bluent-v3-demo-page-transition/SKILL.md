@@ -5,6 +5,7 @@
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/667
+- Draft PR: https://github.com/vrassouli/Bluent/pull/731 (head `b20d03a1a156df240ffd732dbc51d34488caa542`, base `bluent-v3`)
 - Evidence: `docs/v3/quality/evidence/issue-667/README.md`
 - Owned Penpot: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`; Page `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`; board `7a328fe9-730b-808a-8008-202623cbfde5`.
 - Shared Demo component: `src/Bluent.UI.Demo.Pages/Shared/DemoPageTransition.razor(.css)`.

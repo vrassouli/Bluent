@@ -1,11 +1,11 @@
 ## 2026-12-20 Bluent #667 — shared Demo page entrance (implementation checkpoint)
 
-- Project #5: **In progress**. Isolated branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; PR target is `bluent-v3` only.
+- Project #5: **In progress**. Isolated branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3` only. Exact head: `b20d03a1a156df240ffd732dbc51d34488caa542`.
 - One private `DemoPageTransition` owns the route-keyed `anim-slide-in-end anim-fade-in` wrapper and reduced-motion media rule. Both public Demo `MainLayout` and separate compatibility `CompatibilityLayout` use it. Query/hash-only changes do not replace the keyed body; MainLayout scroll/menu behavior remains intact.
 - Removed six page-local entrance declarations. Existing logical animation utility owns RTL; no library API/token/animation utility changes.
 - Owned Penpot Bluent v3 Design System: Page `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`, board `7a328fe9-730b-808a-8008-202623cbfde5`. AI-authored decision record; not independent human sign-off or pixel-diff certification.
 - Local Release solution build: 0 warnings / 0 errors; full tests: 1,088/1,088; Demo.Pages, Interactive.Client, Demo.SSR and Demo host builds: 0 warnings/errors. Focused route tests: 2/2; docs/Skills/links/API-inventory and diff guards pass. SSR `/compatibility/static` returned 200; four assertions against rendered HTML passed.
-- Runtime limit: Browser tool could not open localhost; no interactive route/reduced-motion visual matrix is claimed. See `docs/v3/quality/evidence/issue-667/README.md`. Exact-head hosted CI remains after push.
+- Runtime limit: Browser tool could not open localhost; no interactive route/reduced-motion visual matrix is claimed. See `docs/v3/quality/evidence/issue-667/README.md`. Exact-head hosted CI on PR #731 is pending; keep the PR Draft and Project #5 In progress until all gates are satisfied.
 - No Dev/main/2.x source, NuGet, release or deployment changes. Do not move to Review until the reviewable PR, evidence and hosted checks are ready; do not mark Done before accepted merge into `bluent-v3`.
 
 ## 2026-12-20 DockContainer title contrast #662 — implementation checkpoint
