@@ -72,7 +72,8 @@ def check_switch_contract(root: Path = ROOT) -> None:
     for token in ('min-block-size: 24px', 'block-size: 20px', 'inline-size: 40px',
                   'block-size: 14px', 'inline-size: 14px', 'inset-inline-start',
                   'margin-inline-start: calc(100% - 14px)', ':focus-visible', 'outline: 2px solid var(--colorStrokeFocus2)',
-                  'outline-offset: 2px', 'inset-block-start: auto', 'inset-block-end: 2px', 'flex-basis: 20px', '@media (forced-colors: active)', 'CanvasText', 'Highlight',
+                  'outline-offset: 2px', 'inset-block-start: auto', 'inset-block-end: 2px', 'flex-basis: 20px',
+                  'padding-inline: var(--spacingHorizontalXXS);', '@media (forced-colors: active)', 'CanvasText', 'Highlight',
                   '@media (prefers-reduced-motion: reduce)', 'transition: none'):
         need(token in css, f"Switch CSS visual/accessibility contract is missing: {token}")
     for forbidden in ('--bui-v3-', 'bluent.component.switch', 'data-bui-v3-focus-'):
@@ -114,14 +115,22 @@ def check_switch_contract(root: Path = ROOT) -> None:
         need(token.lower() in probe.lower(), f"real Switch browser probe coverage is missing: {token}")
     need("rtl.thumbRight<=rtl.midpoint&&rtl.offThumbLeft>=rtl.midpoint" in probe,
          "RTL On/Off thumb geometry must be checked on opposite sides of the measured track midpoint")
+    need("Off/On, Hover and Pressed preserve the designed 3px thumb inset" in probe,
+         "browser probe must verify the Penpot-aligned 3px thumb inset at both LTR endpoints")
+    need("onLeftInset" in probe and "offRightInset" in probe,
+         "RTL browser probe must verify the logical endpoint inset on both sides")
+    need("if(issueNumber===658)" in probe and "CSS.forcePseudoState" in probe
+         and "pressed?.active===true" in probe,
+         "issue #658 browser probe must isolate its checks and measure real CSS hover/pressed states")
     for token in ('WebAssembly', 'Server', 'Chrome', 'Edge', 'BLUENT_SWITCH_EVIDENCE_DIR',
-                  'bluent-v3-435-evidence', 'bounded retries'):
+                  'bluent-v3-$issueNumber-evidence', 'bounded retries'):
         need(token.lower() in runner.lower(), f"Switch browser runner is missing matrix/cleanup/evidence behavior: {token}")
 
     need('  switch-runtime:' in workflow, "permanent Switch browser CI job is missing")
     switch_job = workflow.split('  switch-runtime:', 1)[1].split('\n  radio-group-contract:', 1)[0]
     for token in ('browser: [Chrome, Edge]', 'render_mode: [WebAssembly, Server]',
-                  'windows-latest', 'run_v3_switch.ps1', 'BLUENT_SWITCH_EVIDENCE_DIR',
+                  'windows-latest', 'run_v3_switch.ps1', 'BLUENT_SWITCH_ISSUE: \"658\"',
+                  'BLUENT_SWITCH_EVIDENCE_DIR',
                   'if: always()', 'actions/upload-artifact@v4', 'retention-days: 7'):
         need(token in switch_job, f"four-cell Switch browser CI/artifact contract is missing: {token}")
 
