@@ -1,0 +1,86 @@
+@page "/compatibility/dock-panels-wasm"
+@rendermode InteractiveWebAssembly
+@layout CompatibilityLayout
+@using Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+@using Bluent.UI.Icons
+
+<DockPanels />
+<Containers />
+
+<section class="dock-mode-probe">
+    <h2>Shared DockMode probe</h2>
+    <DockBar DockName="mode-probe" DisplayTitle aria-label="Shared mode actions" />
+    <div class="dock-mode-probe-grid">
+        <SplitPanelContainer Class="dock-mode-probe-a">
+            <Start>
+                <DockContainer DockName="mode-probe" />
+            </Start>
+            <Center>
+                <div>First shared region</div>
+            </Center>
+        </SplitPanelContainer>
+        <SplitPanelContainer Class="dock-mode-probe-b">
+            <Start>
+                <DockContainer DockName="mode-probe" />
+            </Start>
+            <Center>
+                <div>Second shared region</div>
+            </Center>
+        </SplitPanelContainer>
+    </div>
+</section>
+<DockPanel DockName="mode-probe" Icon="@FluentIcons.Settings" Title="Shared settings">
+    <div>One panel registered to two same-name DockContainers.</div>
+</DockPanel>
+
+<span id="dockpanel-server-ready"
+      data-ready="@(_interactiveReady ? "true" : "false")"
+      role="status"
+      class="visually-hidden">DockPanel InteractiveWebAssembly ready</span>
+
+<style>
+    .dock-mode-probe-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
+    .dock-mode-probe-grid > * { min-inline-size:0; min-block-size:14rem; border:1px solid var(--colorNeutralStroke1); }
+
+    @@media (max-width: 700px) {
+        .dock-mode-probe-grid { grid-template-columns:minmax(0, 1fr); }
+
+        .dock-mode-probe-grid > .bui-split-panel {
+            grid-template-columns:minmax(0, 1fr) !important;
+            grid-template-rows:minmax(8rem, 1fr) auto !important;
+            min-inline-size:0;
+        }
+
+        .dock-mode-probe-grid > .bui-split-panel > .split-panel.start-panel {
+            grid-column:1;
+            grid-row:1;
+            width:auto !important;
+            min-inline-size:0;
+            max-inline-size:100%;
+        }
+
+        .dock-mode-probe-grid > .bui-split-panel > .split-panel.center-panel {
+            grid-column:1;
+            grid-row:2;
+            min-inline-size:0;
+        }
+
+        .dock-mode-probe-grid .panel-resizer { display:none; }
+    }
+</style>
+
+@code {
+    private bool _interactiveReady;
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _interactiveReady = true;
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+}

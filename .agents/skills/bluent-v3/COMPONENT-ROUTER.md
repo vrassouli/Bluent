@@ -77,6 +77,10 @@ Avatar implementation is complete on v3/issue-446-avatar, targeting bluent-v3 on
 
 TileLayout is a CSS-only responsive content-layout primitive, not an interactive grid or data control. Preserve `ChildContent`, `CellMinWidth` and `CellGap` plus the inherited common attributes. It adds no grid/list ARIA role, keyboard handler, JS lifecycle, data provider, state API or virtualization. Use the [TileLayout task Skill](../bluent-v3-tilelayout/SKILL.md), [canonical v3 reference](../../../docs/v3/components/tile-layout.md), [design/API contract](../../../docs/v3/design/TILELAYOUT-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../../../docs/v3/design/TILELAYOUT-API-ASSET-INVENTORY.md). The dedicated showcase is `/components/tile-layouts`; migration M69 records the narrow-parent CSS sizing correction. This v3 work is unreleased; the existing 2.x reference remains authoritative for released consumers.
 
+## DockBar — Bluent v3 (#545)
+
+Use the [DockBar task Skill](../bluent-v3-dockbar/SKILL.md), [canonical reference](../../../docs/v3/components/dock-bar.md), [design/API contract](../../../docs/v3/design/DOCKBAR-DESIGN-AND-API-CONTRACT.md) and [API inventory](../../../docs/v3/design/DOCKBAR-API-ASSET-INVENTORY.md). DockBar is a named group of native child Buttons; Button owns focus, Enter/Space and aria-pressed. It is not a tablist or Toolbar and has no arrow-key navigation. Parent lifecycle remains under #482 / M70. Unreleased v3 task only; 2.x consumers keep the existing reference.
+
 ## Tooltip — Bluent v3
 
 - v3 task Skill: [Tooltip #456](../bluent-v3-tooltip/SKILL.md)

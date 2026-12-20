@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_rect_
 
 Penpot Page 134 and all three boards received delegated AI design review. Final exports confirm one SVG host caption, readable geometry/resize guidance, clean RTL/Theme/Responsive headings and descriptions, and synchronized AI REVIEWED · DESIGN ACCEPTED page/board titles and badges. The two stale RTL Text nodes were recreated and replaced after SVG export exposed stale serialization. This is AI design acceptance under delegated task review, not human designer sign-off or pixel-diff certification.
 
-Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. All three official hosted workflows are successful on the exact CI head recorded below. Issue #538 is ready for Review after the final documentation-only commit and exact-head hosted CI re-runs.
+Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. All three official hosted workflows are successful on the exact CI head recorded below. Issue #538 is in Review. Since bluent-v3 advanced after the original acceptance run, merge is held until the post-sync exact-head workflows pass. The successful workflow runs below are bound to commit 692e2eb8932a710b1f9626be83a4a2e41640c46b, not the newly synchronized branch head.
 
 ## Exact-head hosted GitHub Actions — 2026-12-20
 

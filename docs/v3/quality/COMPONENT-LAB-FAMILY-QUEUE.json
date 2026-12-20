@@ -664,10 +664,12 @@
         "src/Bluent.UI/Components/MasterContainer/MasterContainer.razor"
       ],
       "existingDocumentationFiles": [
-        "docs/components/dialog.md"
+        "docs/components/dialog.md",
+        "docs/v3/components/master-container.md"
       ],
       "existingConsumerExampleFiles": [
-        "src/Bluent.UI.Demo.Pages/Layout/MainLayout.razor"
+        "src/Bluent.UI.Demo.Pages/Layout/MainLayout.razor",
+        "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor"
       ],
       "scenarioId": null,
       "scenarioEvidence": "no_component_lab_scenario",

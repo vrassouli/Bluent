@@ -96,7 +96,8 @@ class InventoryTests(unittest.TestCase):
         master = next(r for r in self.rows if r["markupName"] == "MasterContainer")
         self.assertEqual(master["classification"], "public-candidate")
         self.assertEqual(master["componentIssue"], 548)
-        self.assertEqual(master["evidenceKind"], "source-only")
+        self.assertEqual(master["evidenceKind"], "markup")
+        self.assertEqual(master["consumerExample"], "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor")
 
     def test_every_public_candidate_has_exactly_one_issue(self):
         public = [r for r in self.rows if r["classification"] == "public-candidate"]

@@ -145,6 +145,8 @@ public sealed class DockPanelRenderSemanticsTests
             Assert.Multiple(() =>
             {
                 Assert.That(markup, Does.Contain("role=\"group\""));
+                Assert.That(markup, Does.Contain("bui-dock-bar"));
+                Assert.That(markup, Does.Not.Contain("bui-dock-bar vertical"));
                 Assert.That(markup, Does.Contain("aria-label=\"Explorer\""));
                 Assert.That(markup, Does.Contain("aria-label=\"Search\""));
                 Assert.That(markup, Does.Contain("aria-pressed=\"false\""));
@@ -163,6 +165,50 @@ public sealed class DockPanelRenderSemanticsTests
         });
 
         await services.DisposeAsync();
+    }
+
+    [Test]
+    public async Task DockBarForwardsVisibleTitlesVerticalOrientationAndRotationAndRendersActiveState()
+    {
+        var service = new DockService();
+        var panel = CreatePanel(service, "rotated-actions", "Command history");
+        service.RegisterPanel(panel, "rotated-actions");
+        service.ActivatePanel(panel);
+
+        var services = CreateServices(service);
+        await using var provider = services;
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        var markup = string.Empty;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderComponentAsync<DockBar>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(DockBar.DockName)] = "rotated-actions",
+                    [nameof(DockBar.DisplayTitle)] = true,
+                    [nameof(DockBar.Orientation)] = Orientation.Vertical,
+                    [nameof(DockBar.RotateItems)] = true,
+                    [nameof(DockBar.AdditionalAttributes)] = new Dictionary<string, object>
+                    {
+                        ["aria-label"] = "Rotated command panels"
+                    }
+                }));
+
+            await root.QuiescenceTask;
+            markup = root.ToHtmlString();
+        });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("role=" + (char)34 + "group" + (char)34));
+            Assert.That(markup, Does.Contain("aria-label=" + (char)34 + "Rotated command panels" + (char)34));
+            Assert.That(markup, Does.Contain("class=" + (char)34 + "bui-dock-bar vertical"));
+            Assert.That(markup, Does.Contain("Command history"));
+            Assert.That(markup, Does.Contain("class=" + (char)34 + "bui-button vertical rotated"));
+            Assert.That(markup, Does.Contain("aria-pressed=" + (char)34 + "true" + (char)34));
+            Assert.That(markup, Does.Not.Contain("aria-label=" + (char)34 + "Command history" + (char)34));
+        });
     }
 
     [Test]

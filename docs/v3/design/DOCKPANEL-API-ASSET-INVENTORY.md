@@ -14,7 +14,7 @@
 | Styles | src/Bluent.UI/Styles/Components/_dock-panel.scss |
 | Compiled styles | src/Bluent.UI/Styles/Components/components.css, src/Bluent.UI/wwwroot/bluent.ui.components.min.css |
 | Demo | src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor |
-| Focused renderer/service tests | tests/RegexSampleGeneratorTest/DockPanelRenderSemanticsTests.cs |
+| Focused renderer/API/service tests | tests/RegexSampleGeneratorTest/DockPanelRenderSemanticsTests.cs, DockContainerPublicApiTests.cs |
 
 ## Direct public component parameters
 
@@ -48,6 +48,34 @@ Public methods: Activate(), SetDockName(string), SetStateHasChanged().
 | DefaultSize | int | 150 |
 | DockMode | DockMode | Pinned |
 | DockModeChanged | EventCallback<DockMode> | default |
+
+## Compiled CLR consumer surface (Issue #546)
+
+A Release-assembly reflection audit confirms the public type is **Bluent.UI.Components.DockContainer** in assembly **Bluent.UI**. The four rows above are the complete component-owned [Parameter] surface; do not infer extra component parameters from public CLR properties or interop plumbing.
+
+The eight inherited [Parameter] properties are:
+
+| Base class | Name | CLR type | Default / behavior |
+|---|---|---|---|
+| BluentComponentBase | AdditionalAttributes | Dictionary<string, object>? | Captures unmatched HTML attributes, including a caller-supplied id. |
+| BluentComponentBase | Class | string? | Additional root CSS classes. |
+| BluentComponentBase | Style | string? | Additional root inline styles. |
+| BluentUiComponentBase | Tooltip | string? | Optional inherited tooltip text. |
+| BluentUiComponentBase | TooltipContent | RenderFragment? | Optional inherited tooltip fragment. |
+| BluentUiComponentBase | TooltipPlacement | Placement | Top. |
+| BluentUiComponentBase | TooltipAppearance | PopoverAppearance | Default. |
+| BluentUiComponentBase | DisplayTooltipArrow | bool | false. |
+
+Two public properties are deliberately outside that parameter list:
+
+- Id is computed by Bluent.Core.BluentComponentBase; it uses the unmatched id value when supplied, otherwise it generates an identifier. It is not a [Parameter].
+- SplitPanel : SplitPanel? is a [CascadingParameter] used to coordinate the containing region. It is not set directly by a consumer.
+
+The component implements IAsyncDisposable, IPointerUpEventHandler and IPointerMoveEventHandler. Public OnPointerUp(PointerEventArgs) and OnPointerMove(PointerEventArgs) methods are [JSInvokable] pointer-bridge entry points, not additional Blazor parameters or consumer callbacks. DockModeChanged is the only direct consumer callback; the component has no generic parameter or ChildContent parameter.
+
+DockContainer is a Bluent composition primitive, not a one-to-one Fluent 2 Web component. Fluent 2 informs the composed Button, menu/popover and interaction conventions; IDockService owns named-area state and SplitPanel owns the region geometry/resize model.
+
+No DockContainer-specific public-name collision was found in the existing negative compile-control scan. Do not add a failure fixture for ordinary unmatched HTML attributes: AdditionalAttributes intentionally captures them.
 
 DockMode values: Pinned, Floating.
 

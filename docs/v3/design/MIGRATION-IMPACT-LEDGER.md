@@ -1241,8 +1241,34 @@ Adds independently focused YScale API/renderer tests, a vertical numeric-axis de
 - Correct `DrawingCanvas.GetShapesAt` for `LineElement` by projecting onto the finite segment and measuring Euclidean distance. Tolerance is 12 CSS px divided by current canvas scale plus half the non-negative SVG stroke width (default 1). Selected-first ordering is preserved; Circle/Rect retain the previous boundary hit tests. Focused tests pass 23/23 and cover 0.5×/1×/2× zoom, horizontal/vertical/diagonal/reversed/zero-length lines, stroke-width expansion, finite-overflow rejection and unchanged Circle behavior. The full Release solution suite passes 1,057/1,057; Edge/Chrome × WebAssembly/production-published InteractiveServer pass 68/68 live-browser assertions with zero runtime or network failures.
 - Migration is additive v3 docs/design/verification/evidence and a narrowly scoped Line hit-testing correction. The dedicated Penpot page 131 has three editable Engineering Design Draft boards. Live browser interaction and responsive/RTL checks are recorded for Edge/Chrome × WebAssembly/InteractiveServer; native OS Contrast Themes, spoken screen-reader acceptance, screenshot pixel-diff and human designer sign-off remain unclaimed. No 2.x source/docs/assets/packages, Dev/main, tags, deployments or releases change.
 
+## M115 — DockBar consumer contract and regression coverage (#545; additive; unreleased)
 
-## M115 — Rect independent contract and resize-origin correction (#538; additive; unreleased)
+- Preserve the compiled public type Bluent.UI.Components.DockBar in Bluent.UI, the four direct parameters (DockName required, DisplayTitle=false, Orientation=Horizontal, RotateItems=false), and inherited common/Tooltip parameters. No DockBar event, callback, binding member, enum, service signature, JS asset or package dependency is added.
+- Document the root role=group and consumer-owned group name; child Button owns native semantics, focus/Enter/Space and aria-pressed. DockBar is not a tablist or Toolbar and adds no roving focus or arrow-key model.
+- Keep exact DockName lookup, five IDockService event subscriptions, renderer-dispatched updates and complete -= disposal from #482 / PR #646. DockPanel/DockBar/DockContainer must resolve the intended shared scoped IDockService.
+- Extend /components/dock-panels with a named vertical DockBar using RotateItems and DisplayTitle; add renderer assertions for visible title, root naming, orientation/rotation forwarding and active aria-pressed=true.
+- Add standalone canonical reference, design/API contract, compiled API inventory, task Skill and evidence. Penpot Page 132 has two editable DRAFT boards; plugin suspension prevented a fresh visual re-review. No human sign-off or pixel-diff certification is claimed.
+- Migration is unchanged API plus additive v3 docs/demo/regression coverage. Parent family migration remains M70 (#482). Unreleased, isolated to v3/issue-545-dockbar targeting bluent-v3; no Dev/main/2.x source or package/release/deploy changes.
+
+## M116 — MasterContainer #548 · preserve source API and restore inherited root forwarding
+
+- **Public API:** no additions, removals or renames. Preserve the seven existing direct parameters and public CLR type Bluent.UI.Components.MasterContainer; the Release compiled-contract snapshot remains unchanged.
+- **Rendering compatibility:** the root now forwards inherited Id, Class, Style and AdditionalAttributes consistently with other Bluent components. Existing consumers that already supplied an id/data/aria/dir/style attribute now see it on the root element.
+- **Lifecycle:** the unused MediaQuery observer/private breakpoint mirror and unused _openDetails mirror were removed. Responsive behavior remains owned by the existing Drawer and CSS. The OnClose callback Task is now propagated and awaited by Drawer close completion.
+- **Consumer guidance:** OpenDetails remains a controlled request; set it false when OnClose runs. DrawerHeader is a visible content heading, not an accessible name for the Drawer surface. The host still owns semantics, content, data and a reachable dismissal path on compact screens.
+- **Release boundary:** v3 only on v3/issue-548-mastercontainer targeting bluent-v3; no Dev/main/2.x, NuGet, release or deployment changes.
+
+## M117 — DockContainer public API inventory and regression guard (#546; no runtime/API change; unreleased)
+
+- Preserve the compiled public CLR type Bluent.UI.Components.DockContainer in assembly Bluent.UI, with exactly four direct component parameters: DockName (EditorRequired), DefaultSize = 150, DockMode = Pinned, and DockModeChanged : EventCallback<DockMode>. Preserve all eight inherited common parameters from BluentComponentBase/BluentUiComponentBase.
+- Keep computed Id distinct from a [Parameter]; it consumes unmatched id or generates a value. Keep SplitPanel as a [CascadingParameter]. JS-invokable pointer callbacks remain interop plumbing, not new consumer callbacks.
+- Add compiled-CLR reflection regression tests, update the canonical DockPanel reference, full API/asset inventory and task-matched DockContainer Skill. Reuse the existing /components/dock-panels showcase, InteractiveServer/WebAssembly fixtures, service/runtime behavior and family browser probe; do not duplicate the demo or reimplement the component.
+- Owned Penpot Bluent v3 Design System Page 135 (#546) provides two editable engineering/API boards. It is DRAFT and AI-authored; it is not human designer sign-off or pixel-diff certification.
+- No one-to-one Fluent 2 DockContainer component is claimed. Fluent 2 remains a reference for composition primitives; IDockService owns named dock state, SplitPanel owns geometry/resize, Button owns native action semantics, and Popover/MenuList own the More menu.
+- No DockContainer-specific public-name collision was identified in the existing negative compile-control scan; unmatched HTML attributes remain intentionally accepted. No new negative fixture, public member, package, asset, token or localization entry is added.
+- Migration is documentation/API inventory/test coverage only. Existing 2.x APIs/docs/assets/packages, Dev/main, stable tags, deployments and releases remain unchanged; v3 remains unreleased and isolated to bluent-v3.
+
+## M118 — Rect independent contract and resize-origin correction (#538; additive; unreleased)
 
 Preserves the existing nine direct Rect parameters, DrawingCanvas cascade, RectElement lifecycle and SVG geometry. No public API, token, CSS, JS, localization resource, service or package dependency is added. Adds an independent Rect reference, API/asset inventory, editable Penpot Page 134 proposal, task Skill, focused corner/hit-test/pointer-origin regressions and retained review/evidence. Reuses /components/basic-shapes, which already exposes every direct Rect parameter and dynamic updates.
 

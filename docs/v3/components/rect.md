@@ -22,6 +22,6 @@ There is no direct Fluent 2 diagram-rectangle primitive equivalent; Rect is a Bl
 
 ## Demo and evidence
 
-Reuse /components/basic-shapes, which already demonstrates all nine parameters, live updates, selection, Dark and RTL specimens. Focused test RectResizeInteractionTests covers all four corners, opposite-anchor preservation, dimension guards, boundary hit testing and initial pointer origin. See [design contract](../design/RECT-DESIGN-AND-API-CONTRACT.md), [API inventory](../design/RECT-API-ASSET-INVENTORY.md), [M115 migration](../design/MIGRATION-IMPACT-LEDGER.md), [evidence](../quality/evidence/issue-538/README.md), [review](../quality/reviews/issue-538.md) and [task Skill](../../../.agents/skills/bluent-v3-rect/SKILL.md).
+Reuse /components/basic-shapes, which already demonstrates all nine parameters, live updates, selection, Dark and RTL specimens. Focused test RectResizeInteractionTests covers all four corners, opposite-anchor preservation, dimension guards, boundary hit testing and initial pointer origin. See [design contract](../design/RECT-DESIGN-AND-API-CONTRACT.md), [API inventory](../design/RECT-API-ASSET-INVENTORY.md), [M118 migration](../design/MIGRATION-IMPACT-LEDGER.md), [evidence](../quality/evidence/issue-538/README.md), [review](../quality/reviews/issue-538.md) and [task Skill](../../../.agents/skills/bluent-v3-rect/SKILL.md).
 
 This work is unreleased and isolated to v3/issue-538-rect. It is not guidance for released 2.x consumers.
