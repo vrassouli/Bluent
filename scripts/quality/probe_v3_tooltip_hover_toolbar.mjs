@@ -44,9 +44,11 @@ async function evaluate(expression) {
   if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
   return result.result?.value;
 }
-async function buttonInfo(label) {
+async function buttonInfo(label, scopeSelector = null) {
   const point = await evaluate(`(async () => {
-    const matches = [...document.querySelectorAll("button")].filter(element =>
+    const scope = ${JSON.stringify(scopeSelector)} ? document.querySelector(${JSON.stringify(scopeSelector)}) : document;
+    if (!scope) return { id: null, label: ${JSON.stringify(label)}, scopeFound: false, scopeSelector: ${JSON.stringify(scopeSelector)} };
+    const matches = [...scope.querySelectorAll("button")].filter(element =>
       element.getAttribute("aria-label") === ${JSON.stringify(label)} || element.innerText.trim() === ${JSON.stringify(label)}
     );
     const visibleCandidates = matches.filter(element => {
@@ -71,7 +73,18 @@ async function buttonInfo(label) {
       x, y, dir: getComputedStyle(element).direction, visible: geometryVisible && hitTest,
       geometryVisible, hitTest, hitTag: hitTarget?.tagName || null,
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
-      viewport, matchCount: matches.length, visibleMatchCount: visibleCandidates.length
+      viewport, scopeSelector: ${JSON.stringify(scopeSelector)}, scopeLabel: scope === document ? null : scope.getAttribute("aria-label"),
+      matchCount: matches.length, visibleMatchCount: visibleCandidates.length,
+      candidates: matches.map(candidate => {
+        const box = candidate.getBoundingClientRect();
+        const style = getComputedStyle(candidate);
+        return {
+          id: candidate.id, ariaLabel: candidate.getAttribute("aria-label"), text: candidate.innerText.trim(),
+          disabled: candidate.disabled, toolbarLabel: candidate.closest('[role="toolbar"]')?.getAttribute("aria-label") || null,
+          visible: candidate.getClientRects().length > 0 && box.width > 0 && box.height > 0 && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0,
+          rect: { x: box.x, y: box.y, width: box.width, height: box.height }
+        };
+      })
     };
   })()`);
   if (!point?.id || !point.visible) throw Error(`No visible in-viewport Toolbar button matched "${label}": ${JSON.stringify(point)}`);
@@ -178,7 +191,7 @@ try {
   const focusState = await evaluate("({active:document.activeElement?.id,expected:" + JSON.stringify(undo.id) + "})");
   check("Escape dismisses Tooltip without moving trigger focus", !escaped.visible && focusState.active === focusState.expected, { escaped, focusState });
 
-  const cut = await buttonInfo("Cut");
+  const cut = await buttonInfo("Cut", '[aria-label="Document actions"]');
   await move(8, 8);
   const cutBefore = await surfaceInfo(cut.id);
   check("Tooltip-enabled Cut command is initially hidden", !cutBefore.visible, { point: cut, tooltip: cutBefore });
@@ -187,19 +200,56 @@ try {
   check("Cut Tooltip opens from pointer hover before any click", cutHover.visible && cutHover.role === "tooltip" && cutHover.text.includes("Cut"), { point: cut, tooltip: cutHover });
   const cutHit = await evaluate(`(() => {
     const target = document.getElementById(${JSON.stringify(cut.id)});
-    const actual = document.elementFromPoint(${Math.round(cut.x)}, ${Math.round(cut.y)});
-    return { target: !!target, hit: !!target && (actual === target || target.contains(actual)), actualTag: actual?.tagName || null };
+    const actual = document.elementFromPoint(${cut.x}, ${cut.y});
+    return {
+      target: !!target, hit: !!target && (actual === target || target.contains(actual)),
+      actualTag: actual?.tagName || null, actualId: actual?.id || null,
+      actualButtonId: actual?.closest("button")?.id || null,
+      toolbarLabel: target?.closest('[role="toolbar"]')?.getAttribute("aria-label") || null,
+      targetHtml: target?.outerHTML || null
+    };
   })()`);
-  if (!cutHit.hit) throw Error(`Pointer click target is not the visible Tooltip-enabled Cut button: ${JSON.stringify({ cut, cutHit })}`);
-  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: Math.round(cut.x), y: Math.round(cut.y), button: "left", buttons: 1, clickCount: 1 });
-  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: Math.round(cut.x), y: Math.round(cut.y), button: "left", buttons: 0, clickCount: 1 });
-  const cutClickResult = await until(async () => {
-    const value = await evaluate(`(() => ({
-      status: [...document.querySelectorAll('[role=status]')].map(element => ({ text: element.textContent.trim(), html: element.outerHTML })),
-      button: [...document.querySelectorAll('button')].filter(element => element.id === ${JSON.stringify(cut.id)}).map(element => ({ text: element.innerText, disabled: element.disabled, aria: element.getAttribute('aria-label'), title: element.title }))
-    }))()`);
-    return value.status.some(item => item.text.includes("Cut clicked.")) ? value : null;
-  }, "real pointer Cut command callback");
+  if (!cutHit.hit || cutHit.toolbarLabel !== "Document actions") throw Error(`Pointer click target is not the visible Cut button in the callback-enabled Document actions toolbar: ${JSON.stringify({ cut, cutHit })}`);
+
+  const clickDiagnostics = await evaluate(`(() => {
+    const target = document.getElementById(${JSON.stringify(cut.id)});
+    const events = [];
+    const record = event => events.push({
+      type: event.type, trusted: event.isTrusted, targetTag: event.target?.tagName || null,
+      targetId: event.target?.id || null, targetButtonId: event.target?.closest("button")?.id || null,
+      currentTargetId: event.currentTarget?.id || null, button: event.button, buttons: event.buttons,
+      clientX: event.clientX, clientY: event.clientY, defaultPrevented: event.defaultPrevented,
+      activeElementId: document.activeElement?.id || null
+    });
+    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "focus", "blur"]) target.addEventListener(type, record, true);
+    document.addEventListener("click", record, true);
+    window.__bluentIssue655CutEvents = events;
+    return { id: target.id, disabled: target.disabled, html: target.outerHTML, toolbarLabel: target.closest('[role="toolbar"]')?.getAttribute("aria-label"), rect: (() => { const r=target.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; })() };
+  })()`);
+
+  // Dispatch a genuine CDP mouse sequence at the verified center, retaining fractional CSS pixels.
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: cut.x, y: cut.y, button: "none", buttons: 0, pointerType: "mouse" });
+  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: cut.x, y: cut.y, button: "left", buttons: 1, clickCount: 1, pointerType: "mouse" });
+  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: cut.x, y: cut.y, button: "left", buttons: 0, clickCount: 1, pointerType: "mouse" });
+  const cutClickResult = await (async () => {
+    try {
+      return await until(async () => {
+        const value = await evaluate(`(() => ({
+          status: [...document.querySelectorAll('[role=status]')].map(element => ({ text: element.textContent.trim(), html: element.outerHTML })),
+          button: [...document.querySelectorAll('button')].filter(element => element.id === ${JSON.stringify(cut.id)}).map(element => ({ text: element.innerText, disabled: element.disabled, aria: element.getAttribute('aria-label'), title: element.title }))
+        }))()`);
+        return value.status.some(item => item.text.includes("Cut clicked.")) ? value : null;
+      }, "real pointer Cut command callback", 40);
+    } catch (error) {
+      const trace = await evaluate(`(() => ({
+        events: window.__bluentIssue655CutEvents || [],
+        status: [...document.querySelectorAll('[role=status]')].map(element => ({ text: element.textContent.trim(), html: element.outerHTML })),
+        activeElement: { id: document.activeElement?.id || null, tag: document.activeElement?.tagName || null },
+        target: (() => { const e=document.getElementById(${JSON.stringify(cut.id)}); return e ? { html:e.outerHTML, disabled:e.disabled, rect:(()=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};})() } : null; })()
+      }))()`);
+      throw Error(`${error.message}; click diagnostics=${JSON.stringify({ cut, cutHit, clickDiagnostics, trace })}`);
+    }
+  })();
   const cutMessage = (cutClickResult.status || []).map(item => item.text).join(" ");
   const cutAfterClick = await surfaceInfo(cut.id);
   check("Host click callback executes after real mouse press and release", cutMessage.includes("Cut clicked."), { point: cut, hit: cutHit, clickResult: cutClickResult });
@@ -226,6 +276,17 @@ try {
   console.log(JSON.stringify({ browser, mode, passed: report.passed, failed: report.failed, failures: checks.filter(item => !item.passed), evidence: out }, null, 2));
   if (report.failed) process.exitCode = 1;
 } catch (error) {
+  const report = {
+    issue: 655, component: "Tooltip", scenario: "RTL Toolbar Undo/Redo",
+    browser, renderMode: mode, url: base + route, generatedAt: new Date().toISOString(),
+    classification: "Real browser CDP test. Failure diagnostics are retained even when a run aborts. This is not native Windows Contrast Themes or spoken assistive technology certification.",
+    passed: checks.filter(item => item.passed).length,
+    failed: checks.filter(item => !item.passed).length + 1,
+    runtime, network, checks: [...checks, { name: "Probe completes without an uncaught error", passed: false, details: { error: error.message, stack: error.stack || null } }],
+    error: { message: error.message, stack: error.stack || null }
+  };
+  try { writeFileSync(join(out, "BLUENT-TOOLTIP-655-" + browser + "-" + mode + "-2026-12-20.json"), JSON.stringify(report, null, 2)); } catch (writeError) { console.error("Could not persist failure diagnostics:", writeError.message); }
+  try { if (ws) await capture("failure-diagnostic"); } catch {}
   console.error(error.stack || error);
   process.exitCode = 1;
 } finally {
