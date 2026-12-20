@@ -1,6 +1,6 @@
 # Bluent v3 DataGrid — Issue #474 task Skill
 
-> **Status: implementation and engineering parity review complete; PR #627 Ready for Review; unreleased.** Work only on v3/issue-474-datagrid, with the PR targeting bluent-v3. The existing 2.x DataGrid reference remains authoritative for released consumers.
+> **Status: #474 foundation merged into `bluent-v3` via PR #627 on 2026-12-12; #661 is the pointer-active-cell regression follow-up on `v3/issue-661-datagrid-active-cell`; unreleased.** The existing 2.x DataGrid reference remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -86,3 +86,16 @@ Native Windows 11 High Contrast Black was also visually checked in Edge against 
 ## Release boundary
 
 Never merge into `Dev`, `main`, stable/release branches; never publish stable NuGet or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done. Review requires an open reviewable PR and exact-head evidence; Done requires acceptance and merge into `bluent-v3`.
+
+## Pointer active-cell follow-up — Issue #661
+
+- Preserve the existing single root Tab stop and `aria-activedescendant` architecture. Do not add cell selection, per-cell tab stops, or a public DataGrid API.
+- The active cell is not initialized by default coordinates alone. Grid focus initializes `(0, 0)` when data is available; if focus arrives before the provider result, initialize after the result is loaded.
+- Pointer clicks on a data cell update the same grid-owned active row/column coordinates used by keyboard navigation. The root `aria-activedescendant` and the one `is-active` CSS class must agree.
+- Route the internal cell callback through a cascading owner-grid reference; do not add component `[Parameter]` inputs to internal `DataGridRow<TItem>` / `DataGridCell<TItem>` helpers. The compiled CLR contract baseline is unchanged.
+- Plain cell clicks focus the root grid; pointer clicks on a nested native interactive descendant keep focus on that descendant while updating the containing active cell.
+- Keep the rendered column index in visual order (frozen columns first), including when a frozen column was declared after a scrollable column. Do not modify the #508 `DataGridColumn<TItem>` public contract.
+- Sources: `DataGrid.razor(.cs)`, `Internal/DataGridRow.razor(.cs)`, `Internal/DataGridCell.razor(.cs)`, `src/Bluent.UI.Scripts/src/DataGrid/DataGrid.ts`.
+- Regression coverage: `DataGridRenderSemanticsTests` covers initial inactive state, pointer coordinate changes for scrollable/frozen columns, one active CSS cell in the normalized row, grid focus initialization, and keyboard navigation from the implicit first cell. `HtmlRenderer` does not materialize `Virtualize` data rows in the grid fixture; the CSS class is therefore tested on the row component directly, while grid coordinate updates are asserted through the root active descendant.
+- Issue-specific Penpot board: https://penpot.matemcp.com/?screen=workspace&team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=07c521b9-e441-80bd-8008-c4ad87df93c3&board-id=7a328fe9-730b-808a-8009-201afd59441f. This is an AI-authored engineering design, not an independent designer sign-off.
+- Retained evidence: `docs/v3/quality/evidence/issue-661/README.md` and `docs/v3/quality/reviews/issue-661.md`.

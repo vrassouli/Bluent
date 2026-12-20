@@ -14,6 +14,12 @@ public partial class DataGridCell<TItem>
     [Parameter] public bool IsHeader { get; set; }
     [Parameter] public bool IsActive { get; set; }
     [Parameter] public double FrozenOffset { get; set; }
+    [CascadingParameter] private DataGrid<TItem>? OwnerGrid { get; set; }
+
+    private Task HandlePointerActivationAsync() =>
+        IsHeader || OwnerGrid is null
+            ? Task.CompletedTask
+            : OwnerGrid.HandleCellPointerActivationAsync((RowIndex, ColumnIndex));
 
     private string GetCellId() =>
         IsHeader

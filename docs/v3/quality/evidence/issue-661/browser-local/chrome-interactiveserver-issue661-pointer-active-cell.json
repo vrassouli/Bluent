@@ -1,0 +1,241 @@
+{
+  "status": "passed",
+  "issue": 661,
+  "browserName": "Chrome",
+  "browserVersion": "Chrome/159.0.8154.112",
+  "runtime": "Production InteractiveServer",
+  "url": "http://127.0.0.1:5187/components/data-grids-server",
+  "initial": [
+    {
+      "label": "People records",
+      "activeDescendant": null,
+      "activeCells": 0,
+      "rows": 16,
+      "cells": 96
+    },
+    {
+      "label": "People records with frozen name columns",
+      "activeDescendant": null,
+      "activeCells": 0,
+      "rows": 16,
+      "cells": 96
+    },
+    {
+      "label": "People records with custom cell content",
+      "activeDescendant": null,
+      "activeCells": 0,
+      "rows": 16,
+      "cells": 80
+    }
+  ],
+  "checks": [
+    {
+      "name": "initial render has no default active data cell",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "activeDescendant": null,
+          "activeCells": 0,
+          "rows": 16,
+          "cells": 96
+        },
+        {
+          "label": "People records with frozen name columns",
+          "activeDescendant": null,
+          "activeCells": 0,
+          "rows": 16,
+          "cells": 96
+        },
+        {
+          "label": "People records with custom cell content",
+          "activeDescendant": null,
+          "activeCells": 0,
+          "rows": 16,
+          "cells": 80
+        }
+      ]
+    },
+    {
+      "name": "pointer click on a scrollable cell updates active descendant and focuses grid root",
+      "passed": true,
+      "details": {
+        "gridIndex": 0,
+        "cellId": "f2c7371c7-cell-1-2",
+        "x": 720,
+        "y": 550.140625,
+        "direction": "ltr",
+        "frozenRight": null,
+        "frozenLeft": null,
+        "hitCell": true,
+        "hit": "<div class=\"content text-truncate\">12/19/2026</div>",
+        "visible": true,
+        "state": {
+          "activeCount": 1,
+          "activeId": "f2c7371c7-cell-1-2",
+          "focusedOnRoot": true,
+          "ariaActive": "f2c7371c7-cell-1-2"
+        }
+      }
+    },
+    {
+      "name": "pointer click moves the single active marker to a different row and column",
+      "passed": true,
+      "details": {
+        "previous": {
+          "gridIndex": 0,
+          "cellId": "f2c7371c7-cell-1-2",
+          "x": 720,
+          "y": 550.140625,
+          "direction": "ltr",
+          "frozenRight": null,
+          "frozenLeft": null,
+          "hitCell": true,
+          "hit": "<div class=\"content text-truncate\">12/19/2026</div>",
+          "visible": true,
+          "state": {
+            "activeCount": 1,
+            "activeId": "f2c7371c7-cell-1-2",
+            "focusedOnRoot": true,
+            "ariaActive": "f2c7371c7-cell-1-2"
+          }
+        },
+        "current": {
+          "gridIndex": 0,
+          "cellId": "f2c7371c7-cell-3-3",
+          "x": 720,
+          "y": 550.140625,
+          "direction": "ltr",
+          "frozenRight": null,
+          "frozenLeft": null,
+          "hitCell": true,
+          "hit": "<div class=\"content text-truncate\">3</div>",
+          "visible": true,
+          "state": {
+            "activeCount": 1,
+            "activeId": "f2c7371c7-cell-3-3",
+            "focusedOnRoot": true,
+            "ariaActive": "f2c7371c7-cell-3-3"
+          }
+        }
+      }
+    },
+    {
+      "name": "sorting refresh preserves the active cell and a single is-active marker",
+      "passed": true,
+      "details": {
+        "sortButton": {
+          "gridIndex": 0,
+          "x": 575,
+          "y": 424.640625,
+          "previousActive": "f2c7371c7-cell-3-3",
+          "label": "Sort Birth date in ascending order"
+        },
+        "afterRefresh": {
+          "activeId": "f2c7371c7-cell-3-3",
+          "activeCount": 1,
+          "ariaActive": "f2c7371c7-cell-3-3",
+          "focusedOnGrid": false
+        }
+      }
+    },
+    {
+      "name": "pointer click in scrollable region of frozen-column grid activates the intended cell",
+      "passed": true,
+      "details": {
+        "gridIndex": 1,
+        "cellId": "f4967530d-cell-1-4",
+        "x": 738,
+        "y": 549.890625,
+        "direction": "ltr",
+        "frozenRight": 736,
+        "frozenLeft": 496,
+        "hitCell": true,
+        "hit": "<div class=\"content text-truncate\">1</div>",
+        "visible": true,
+        "state": {
+          "activeCount": 1,
+          "activeId": "f4967530d-cell-1-4",
+          "focusedOnRoot": true,
+          "ariaActive": "f4967530d-cell-1-4"
+        }
+      }
+    },
+    {
+      "name": "pointer click on frozen cell moves active state without duplicating it",
+      "passed": true,
+      "details": {
+        "gridIndex": 1,
+        "cellId": "f4967530d-cell-2-0",
+        "x": 556,
+        "y": 549.890625,
+        "direction": "ltr",
+        "frozenRight": null,
+        "frozenLeft": null,
+        "hitCell": true,
+        "hit": "<div class=\"content text-truncate\">Name 2</div>",
+        "visible": true,
+        "state": {
+          "activeCount": 1,
+          "activeId": "f4967530d-cell-2-0",
+          "focusedOnRoot": true,
+          "ariaActive": "f4967530d-cell-2-0"
+        }
+      }
+    },
+    {
+      "name": "RTL pointer activation uses the unobscured scrollable cell and preserves the single active descendant",
+      "passed": true,
+      "details": {
+        "gridIndex": 1,
+        "cellId": "f4967530d-cell-1-4",
+        "x": 702,
+        "y": 549.890625,
+        "direction": "rtl",
+        "frozenRight": 944,
+        "frozenLeft": 704,
+        "hitCell": true,
+        "hit": "<div class=\"content text-truncate\">1</div>",
+        "visible": true,
+        "state": {
+          "activeCount": 1,
+          "activeId": "f4967530d-cell-1-4",
+          "focusedOnRoot": true,
+          "ariaActive": "f4967530d-cell-1-4"
+        }
+      }
+    },
+    {
+      "name": "nested interactive descendant keeps focus while its containing cell becomes active",
+      "passed": true,
+      "details": {
+        "target": {
+          "gridIndex": 2,
+          "cellId": "f6101c83a-cell-0-0",
+          "buttonId": "issue-661-nested-action",
+          "x": 611.19921875,
+          "y": 852.140625,
+          "visible": true
+        },
+        "state": {
+          "focusedOnButton": true,
+          "focusedOnRoot": false,
+          "activeCount": 1,
+          "activeId": "f6101c83a-cell-0-0",
+          "ariaActive": "f6101c83a-cell-0-0"
+        }
+      }
+    },
+    {
+      "name": "browser console and uncaught exception streams remain clean",
+      "passed": true,
+      "details": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "evidenceDirectory": "docs/v3/quality/evidence/issue-661/browser-local"
+}
