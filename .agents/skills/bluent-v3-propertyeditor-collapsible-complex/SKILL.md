@@ -42,6 +42,6 @@ purpose: Maintain and verify the Bluent v3 PropertyEditor collapsible Complex Pr
 ## Final browser evidence (2026-12-20)
 
 - Chrome WebAssembly: 24/24; Edge WebAssembly: 24/24; Chrome Production InteractiveServer: 24/24. Reports and screenshots live in `docs/v3/quality/evidence/issue-736/browser/`.
-- Focused regression suites: 46/46; full Release suite: 1,096 passed, 0 failed, 0 skipped; solution build with warnings as errors: 0 warnings / 0 errors.
+- Focused regression suites: 46/46; full Release suite: 1,097 passed, 0 failed, 0 skipped; solution build with warnings as errors: 0 warnings / 0 errors.
 - The probe covers root-owned nested SetPropertyValue + Undo/Redo, Create/Clear, independent nested expansion, read-only, keyboard/focus, RTL, forced-colors and responsive component widths.
 - On the Server wrapper, the entire compatibility page has unrelated global horizontal overflow at narrow widths; assert the PropertyEditor root and its disclosure/action row dimensions instead. Native Windows Contrast Themes and spoken screen-reader checks remain unverified.

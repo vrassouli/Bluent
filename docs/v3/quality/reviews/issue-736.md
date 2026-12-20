@@ -26,7 +26,7 @@ The change keeps the enhancement inside the existing internal `ComplexTypeEditor
 
 - Focused PropertyEditor/Accordion/collection identity/command suites: **46/46 passed**.
 - Full `Bluent.sln` Release build with warnings as errors: **0 warnings / 0 errors**.
-- Full Release suite: **1,096 passed, 0 failed, 0 skipped**.
+- Full Release suite: **1,097 passed, 0 failed, 0 skipped**.
 - Sass build passed (existing Dart Sass deprecation notices only).
 - v3 docs contract: 0 findings; Skill contract: 8 reviewed files, 0 errors; Markdown links: 676 files; `git diff --check`: passed.
 
