@@ -104,6 +104,14 @@ The canonical compiled API snapshot `docs/v3/inventory/public-component-contract
 
 This is intentional for the still-unreleased v3 branch and is migration-recorded in [M23](../design/MIGRATION-IMPACT-LEDGER.md). It does not change the stable 2.x API or authorize future unreviewed snapshot regeneration. The compiled-contract regression suite pins the new Switch shape and fails if Checkbox inheritance is restored.
 
+## Track thumb inset — SwitchButton #658
+
+The follow-up visual correction is tracked in [Issue #658](https://github.com/vrassouli/Bluent/issues/658). The owned Penpot Page 58 / 40-case matrix specifies a 40 × 20 CSS-pixel track and a 14 × 14 CSS-pixel thumb, with a 3px outer inset at both Off and On endpoints.
+
+The track uses `padding-inline: var(--spacingHorizontalXXS)`. This existing theme token resolves to 2px; together with the existing 1px track border it produces the intended 3px outer inset. The checked thumb retains `margin-inline-start: calc(100% - 14px)`: the percentage now resolves against the padded 34px content box, yielding a 20px inline offset. Keeping the calculated margin preserves the existing `margin-inline-start` transition. An `auto` margin would not be interpolable and is intentionally not used.
+
+This is a CSS-only visual correction. It does not change the public Switch API, native checkbox/switch semantics, the 40 × 20 / 14 × 14 geometry, or the documented 2.x migration boundary. Issue-specific runtime and geometry evidence is retained under `docs/v3/quality/evidence/issue-658/`.
+
 ## Demo and browser evidence
 
 - WebAssembly showcase: `src/Bluent.UI.Demo.Pages/Pages/Components/Switches.razor` → `/components/switches`.

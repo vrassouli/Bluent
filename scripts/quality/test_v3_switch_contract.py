@@ -105,6 +105,16 @@ class SwitchContractTests(unittest.TestCase):
         self.mutate("src/Bluent.UI/Styles/Components/_switch.scss",
                     "flex-basis: 20px;", "flex-basis: 40px;")
 
+    def test_switch_thumb_inset_uses_the_two_pixel_xxs_spacing_token(self):
+        self.mutate("src/Bluent.UI/Styles/Components/_switch.scss",
+                    "padding-inline: var(--spacingHorizontalXXS);",
+                    "padding-inline: var(--spacingHorizontalXS);")
+
+    def test_switch_checked_thumb_keeps_interpolable_content_box_offset(self):
+        self.mutate("src/Bluent.UI/Styles/Components/_switch.scss",
+                    "margin-inline-start: calc(100% - 14px);",
+                    "margin-inline-start: auto;")
+
     def test_focus_visible_style_cannot_be_removed(self):
         relative = "src/Bluent.UI/Styles/Components/_switch.scss"
         body = self.paths[relative].read_text(encoding="utf-8-sig")

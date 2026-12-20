@@ -78,6 +78,10 @@ Canonical file: **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d0
 
 Named source version for the latest sizing decision: `Bluent v3 · Switch Medium-first design decision · 2026-11-18` (revision 867). The design proposal is not a claim of completed maintainer visual parity review or native accessibility acceptance.
 
+## Follow-up geometry — SwitchButton thumb inset (#658)
+
+The #658 follow-up applies the Page 58 geometry already present in the owned Penpot matrix: a symmetric **3px outer inset** for the 14px thumb inside the 40px track. The existing 1px border plus `--spacingHorizontalXXS` (2px inner padding) yields that inset. The checked endpoint continues to use `margin-inline-start: calc(100% - 14px)`, now calculated against the 34px padded content box (20px offset). This deliberately preserves the existing length-based animation; `auto` is not used. No new token, public parameter, track size, or API surface is introduced.
+
 ## Implementation ownership and non-goals
 
 - #435 owns Switch source, label/value API, CSS, showcase, QA, docs and migration.

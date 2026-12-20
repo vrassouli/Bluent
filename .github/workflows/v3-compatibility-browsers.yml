@@ -453,6 +453,7 @@ jobs:
       - name: Exercise Switch in the real browser matrix
         shell: pwsh
         env:
+          BLUENT_SWITCH_ISSUE: "658"
           BLUENT_SWITCH_EVIDENCE_DIR: ${{ runner.temp }}\switch-evidence
         run: |
           New-Item -ItemType Directory -Force -Path $env:BLUENT_SWITCH_EVIDENCE_DIR | Out-Null

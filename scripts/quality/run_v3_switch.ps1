@@ -8,13 +8,15 @@ param(
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $qaId = [guid]::NewGuid().ToString('N')
+$issueNumber = if ($env:BLUENT_SWITCH_ISSUE) { $env:BLUENT_SWITCH_ISSUE } else { '435' }
+$oldSwitchIssue = $env:BLUENT_SWITCH_ISSUE
 $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
 try { $listener.Start(); $port = $listener.LocalEndpoint.Port } finally { $listener.Stop() }
 $base = "http://127.0.0.1:$port"
 $project = if ($Mode -eq 'Server') { Join-Path $repo 'src\Bluent.UI.Demo.SSR\Bluent.UI.Demo.SSR.csproj' } else { Join-Path $repo 'src\Bluent.UI.Demo\Bluent.UI.Demo.csproj' }
-$log = Join-Path $env:TEMP "bluent-v3-435-$qaId.out.log"
-$err = Join-Path $env:TEMP "bluent-v3-435-$qaId.err.log"
-$evidenceDir = if ($env:BLUENT_SWITCH_EVIDENCE_DIR) { $env:BLUENT_SWITCH_EVIDENCE_DIR } else { Join-Path $env:TEMP 'bluent-v3-435-evidence' }
+$log = Join-Path $env:TEMP "bluent-v3-$issueNumber-$qaId.out.log"
+$err = Join-Path $env:TEMP "bluent-v3-$issueNumber-$qaId.err.log"
+$evidenceDir = if ($env:BLUENT_SWITCH_EVIDENCE_DIR) { $env:BLUENT_SWITCH_EVIDENCE_DIR } else { Join-Path $env:TEMP "bluent-v3-$issueNumber-evidence" }
 $evidenceFile = Join-Path $evidenceDir "$Browser-$Mode.json"
 $demoProcess = $null
 $published = $null
@@ -25,7 +27,7 @@ $browserPath = if ($Browser -eq 'Edge') {
     @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 if (-not $browserPath) { throw "$Browser executable not found" }
-$profilePrefix = "bluent-v3-435-switch-$qaId-"
+$profilePrefix = "bluent-v3-$issueNumber-switch-$qaId-"
 try {
     New-Item -ItemType Directory -Force -Path $evidenceDir | Out-Null
     if ($Mode -eq 'Server') {
@@ -50,6 +52,7 @@ try {
     }
     if (-not $ready) { throw "Switch route did not become ready at $base$route; logs $log / $err" }
     $env:BROWSER_PATH = $browserPath
+    $env:BLUENT_SWITCH_ISSUE = $issueNumber
     $env:BLUENT_BROWSER_LABEL = $Browser
     $env:BLUENT_SWITCH_RENDER_MODE = if ($Mode -eq 'Server') { 'InteractiveServer' } else { 'WebAssembly' }
     $env:BLUENT_SWITCH_EVIDENCE_PATH = $evidenceFile
@@ -59,7 +62,8 @@ try {
     finally { Pop-Location }
 }
 finally {
-    Remove-Item Env:BROWSER_PATH,Env:BLUENT_BROWSER_LABEL,Env:BLUENT_SWITCH_RENDER_MODE,Env:BLUENT_SWITCH_EVIDENCE_PATH,Env:BLUENT_SWITCH_PROFILE_PREFIX -ErrorAction SilentlyContinue
+    Remove-Item Env:BROWSER_PATH,Env:BLUENT_BROWSER_LABEL,Env:BLUENT_SWITCH_ISSUE,Env:BLUENT_SWITCH_RENDER_MODE,Env:BLUENT_SWITCH_EVIDENCE_PATH,Env:BLUENT_SWITCH_PROFILE_PREFIX -ErrorAction SilentlyContinue
+    $env:BLUENT_SWITCH_ISSUE = $oldSwitchIssue
     $env:ASPNETCORE_ENVIRONMENT = $oldEnvironment
     if ($demoProcess) { & taskkill.exe /PID $demoProcess.Id /T /F 2>$null | Out-Null }
     if ($published -and (Test-Path $published)) { Remove-Item $published -Recurse -Force -ErrorAction SilentlyContinue }

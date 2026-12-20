@@ -53,3 +53,12 @@ Latest final local checkpoint on Dev01: focused render semantics 11/11; fail-clo
 ## Lifecycle and safety
 
 Follow GitHub Project #5 Backlog → Ready → In progress → Review → Done. Do not mark Review until the PR and every required evidence/check is ready; do not mark Done until an accepted PR is merged into `bluent-v3`. The design boards are proposals, not blanket design/AT acceptance. Never change stable `Dev`, `main`, released 2.x source, NuGet packages or deployments.
+
+## Follow-up visual defect — Issue #658
+
+- Scope: inset the Switch thumb from the horizontal edges of its 40 × 20 track; this is a CSS-only correction, not a new component/API.
+- Owned Penpot source: Bluent v3 Design System, Page 58; 40-case matrix `06b2261f-bfb4-808c-8008-f689e11abe56` and anatomy/accessibility board `06b2261f-bfb4-808c-8008-f68a6da3e29d`.
+- Apply `padding-inline: var(--spacingHorizontalXXS)` to `.bui-switch > .indicator`. This token is 2px; with the 1px border, the thumb's outer inset is 3px.
+- Keep `margin-inline-start: calc(100% - 14px)` for the checked endpoint. It resolves to 20px in the 34px content box and preserves the existing interpolated transition. Do not replace it with `auto`.
+- Issue-specific browser probes accept `BLUENT_SWITCH_ISSUE=658` and retain evidence in `docs/v3/quality/evidence/issue-658/runtime/`; measure 3px LTR and RTL endpoints plus the original 40 × 20 / 14 × 14 geometry.
+- Issue: https://github.com/vrassouli/Bluent/issues/658. Keep issue #435 baseline evidence immutable.

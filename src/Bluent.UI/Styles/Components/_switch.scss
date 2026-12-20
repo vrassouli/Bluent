@@ -41,6 +41,7 @@
         block-size: 20px;
         inline-size: 40px;
         margin: 0 var(--spacingHorizontalS);
+        padding-inline: var(--spacingHorizontalXXS);
         pointer-events: none;
 
         > .thumb {
