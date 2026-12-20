@@ -66,9 +66,9 @@ Keyboard Enter/Escape, the named focusable host group, RTL endpoint invariance, 
 | Line API/lifecycle/rendering/hit-test suite | **23/23 passed** |
 | Existing Diagram rendering regression suite | **16/16 passed** |
 | Full Release solution build with warnings as errors | **0 warnings / 0 errors** |
-| Full Release solution tests | **1,053/1,053 passed** |
+| Full Release solution tests | **1,057/1,057 passed** |
 | v3 documentation contract | **0 findings** |
-| v3 Skill contract | **7 reviewed files / 0 errors** |
+| v3 Skill contract | **8 reviewed files / 0 errors** |
 | Markdown local-link check | **640 Markdown files passed** |
 | git diff --check / staged whitespace | **passed** |
 

@@ -7,7 +7,7 @@
 
 - Preserve the existing seven-parameter Line API and reuse DrawingCanvas/ElementHost for geometry hosting, focus, selection and keyboard semantics; add no Line-specific API or assets.
 - Add a standalone v3 Line reference, design/API contract, API inventory, task Skill, focused renderer/API tests and issue evidence. Reuse the current Basic Shapes live showcase because it already exposes all seven Line parameters with live updates and Dark/RTL examples.
-- Correct Line hit-testing to use finite-segment distance with a 12 CSS-pixel screen-space slop adjusted for canvas scale plus half the SVG stroke width. Preserve selected-first order and the existing Circle/Rect hit paths; 23 focused Line tests and the full Release solution suite (1,053) pass; the Edge/Chrome × WebAssembly/production-published InteractiveServer matrix passes 68/68 with zero runtime or network failures.
+- Correct Line hit-testing to use finite-segment distance with a 12 CSS-pixel screen-space slop adjusted for canvas scale plus half the SVG stroke width. Preserve selected-first order and the existing Circle/Rect hit paths; 23 focused Line tests and the full Release solution suite (1,057) pass; the Edge/Chrome × WebAssembly/production-published InteractiveServer matrix passes 68/68 with zero runtime or network failures.
 
 ### ToolbarDivider (#529) — inherited API routing and semantic separator contract
 

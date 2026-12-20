@@ -36,11 +36,11 @@ The additional 12 CSS-pixel pointer slop remains stable across canvas scale, wit
 | --- | --- |
 | Line component contract / renderer / hit-test tests | **23/23 passed** |
 | Existing Diagram rendering regression tests after the runtime change | **16/16 passed** |
-| Full Release solution tests | **1,053/1,053 passed** |
+| Full Release solution tests | **1,057/1,057 passed** |
 | Full Release solution build | **0 warnings / 0 errors** |
 | Release production-published SSR host | Build succeeded with warnings as errors |
 | v3 docs contract | **PASS · 0 findings** |
-| v3 Skills contract | **PASS · 7 reviewed files / 0 errors** |
+| v3 Skills contract | **PASS · 8 reviewed files / 0 errors** |
 | Markdown local links | **PASS · 640 Markdown files** |
 | git diff --check | **PASS** |
 
