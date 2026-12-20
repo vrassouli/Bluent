@@ -145,6 +145,20 @@ public sealed class PropertyEditorRenderSemanticsTests
         Assert.That(markup, Does.Contain("class=\"action\""));
         Assert.That(markup, Does.Contain("property-editor-collection-panel"));
     }
+    [Test]
+    public async Task CollapsedBuiltInCollectionItemsDeferNestedPropertyEditors()
+    {
+        var markup = await RenderAsync(new CollectionModel(), categorize: false);
+        var collectionDisclosureCount = Regex.Matches(markup, "<button[^>]*class=\\\"header-button\\\"[^>]*aria-expanded=\\\"false\\\"[^>]*aria-controls=").Count;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(collectionDisclosureCount, Is.EqualTo(2));
+            Assert.That(markup, Does.Contain("Checkpoint one"));
+            Assert.That(markup, Does.Contain("Checkpoint two"));
+            Assert.That(markup, Does.Not.Contain("Owner"));
+        });
+    }
     private static async Task<string> RenderAsync(object? model, bool categorize = true, object? editorRootObject = null, IPropertyEditorProvider? provider = null)
     {
         var services = new ServiceCollection(); services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance); services.AddSingleton<IJSRuntime, NoOpJsRuntime>(); services.AddBluentUI(); if (provider is not null) services.AddSingleton(provider);

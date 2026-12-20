@@ -12,14 +12,14 @@
 else if (Count == 0) { <div class="property-editor-empty" role="status">No items.</div> }
 else
 {
-    <Accordion Multiple Class="property-editor-collection-accordion">
+    <Accordion Multiple HeaderAction="AccordionHeaderAction.Toggle" Class="property-editor-collection-accordion">
         @foreach (var entry in Items)
         {
             <AccordionPanel @key="entry.Key"
                             Header="@GetItemHeader(entry.Item, entry.Index)"
                             HeadingLevel="4"
                             Class="property-editor-collection-item"
-                            PanelClasses="property-editor-collection-panel">
+                            PanelClasses="property-editor-collection-panel" DeferredLoading="true">
                 <HeaderAction>
                     @if (CanMove && Count > 1)
                     {

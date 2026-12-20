@@ -15,13 +15,13 @@
 
 ## Behavior and ownership
 
-- Render every built-in item through existing `Accordion Multiple` / `AccordionPanel`. Do not implement a second disclosure or keyboard model.
+- Render every built-in item through existing `Accordion Multiple` / `AccordionPanel`, and set `HeaderAction="AccordionHeaderAction.Toggle"` so a second activation collapses an expanded row (the default Expand-only mode does not). Do not implement a second disclosure or keyboard model.
 - AccordionPanel owns native heading/button semantics, `aria-expanded`, `aria-controls`, Enter/Space activation and collapse focus restoration.
 - Keep Up, Down and Delete as sibling controls in `HeaderAction`; keep the existing nested `PropertyEditor` inside `ChildContent`.
 - Preserve the six direct PropertyEditor parameters, `PropertyUpdated`, read-only/root cascades, existing add/remove/reorder commands and shared root-owned `CommandManager` history. No new public parameter/method, JS interop, global token, collection selection or virtualization contract.
 - Summaries are display-only: prefer readable scalar `Name`, `Title`, `DisplayName` or `Text`; catch getter exceptions and fall back to type/index.
 - `@key` must be per-row and reconciled. Preserve keys for unambiguous unique references across reorder/add/remove and unique scalar values where possible. If duplicates or nulls make a changed sequence ambiguous, generate fresh keys instead of carrying expanded state to a potentially different occurrence. Preserve occurrence keys for an unchanged sequence.
-- Built-in collections remain eager. The existing `Approvers` demo is intentionally intercepted by `IPropertyEditorProvider` and remains the independent virtualized custom-editor example.
+- Each built-in row sets `AccordionPanel.DeferredLoading=true`: the row header/actions remain present, but the nested PropertyEditor subtree is created only while expanded and disposed when collapsed. The model and shared root CommandManager remain owned by the outer editor; nested component-local transient state is recreated on reopen. This is not collection-row virtualization. The existing `Approvers` demo is intentionally intercepted by `IPropertyEditorProvider` and remains the independent virtualized custom-editor example.
 
 ## Validation
 

@@ -2,10 +2,10 @@
   "issue": 654,
   "browser": "Chrome",
   "mode": "Debug WebAssembly",
-  "route": "http://127.0.0.1:59822/components/property-editors",
-  "generatedAt": "2026-12-20T15:06:47.156Z",
-  "passed": 20,
-  "total": 20,
+  "route": "http://127.0.0.1:54986/components/property-editors",
+  "generatedAt": "2026-12-20T18:43:20.443Z",
+  "passed": 25,
+  "total": 25,
   "checks": [
     {
       "name": "PropertyEditor demo hydrated with Review checkpoints",
@@ -20,9 +20,11 @@
           "i": 0,
           "title": "Confirm access scope",
           "expanded": "false",
-          "controls": "f3da34ac8-panel",
-          "panel": "f3da34ac8-panel",
+          "controls": "f6b0635b0-panel",
+          "panel": "f6b0635b0-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -33,9 +35,11 @@
           "i": 1,
           "title": "Validate data mapping",
           "expanded": "false",
-          "controls": "f1366a706-panel",
-          "panel": "f1366a706-panel",
+          "controls": "f4daca76f-panel",
+          "panel": "f4daca76f-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -46,9 +50,11 @@
           "i": 2,
           "title": "Review exception handling",
           "expanded": "false",
-          "controls": "fa11c057-panel",
-          "panel": "fa11c057-panel",
+          "controls": "f91270c7-panel",
+          "panel": "f91270c7-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -59,9 +65,11 @@
           "i": 3,
           "title": "Check audit trail",
           "expanded": "false",
-          "controls": "f191f425b-panel",
-          "panel": "f191f425b-panel",
+          "controls": "f1178ff0b-panel",
+          "panel": "f1178ff0b-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -72,9 +80,11 @@
           "i": 4,
           "title": "Run accessibility review",
           "expanded": "false",
-          "controls": "f2ad95ab1-panel",
-          "panel": "f2ad95ab1-panel",
+          "controls": "f41799a06-panel",
+          "panel": "f41799a06-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -85,9 +95,11 @@
           "i": 5,
           "title": "Approve release notes",
           "expanded": "false",
-          "controls": "f2a20c5d5-panel",
-          "panel": "f2a20c5d5-panel",
+          "controls": "f1c4b5cbb-panel",
+          "panel": "f1c4b5cbb-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -179,6 +191,99 @@
       "detail": null
     },
     {
+      "name": "collapsed collection rows do not instantiate nested editors",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Confirm access scope",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        },
+        {
+          "title": "Validate data mapping",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        },
+        {
+          "title": "Review exception handling",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        },
+        {
+          "title": "Check audit trail",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        },
+        {
+          "title": "Run accessibility review",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        },
+        {
+          "title": "Approve release notes",
+          "nestedEditorCount": 0,
+          "inputCount": 0
+        }
+      ]
+    },
+    {
+      "name": "expanding a collection row mounts its nested editor",
+      "pass": true,
+      "detail": {
+        "i": 0,
+        "title": "Confirm access scope",
+        "expanded": "true",
+        "controls": "f6b0635b0-panel",
+        "panel": "f6b0635b0-panel",
+        "hidden": false,
+        "nestedEditorCount": 1,
+        "inputCount": 3,
+        "actions": [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ]
+      }
+    },
+    {
+      "name": "collapsing a collection row disposes its nested editor subtree",
+      "pass": true,
+      "detail": {
+        "i": 0,
+        "title": "Confirm access scope",
+        "expanded": "false",
+        "controls": "f6b0635b0-panel",
+        "panel": "f6b0635b0-panel",
+        "hidden": true,
+        "nestedEditorCount": 0,
+        "inputCount": 0,
+        "actions": [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ]
+      }
+    },
+    {
+      "name": "reopening a row recreates the nested editor",
+      "pass": true,
+      "detail": {
+        "i": 0,
+        "title": "Confirm access scope",
+        "expanded": "true",
+        "controls": "f6b0635b0-panel",
+        "panel": "f6b0635b0-panel",
+        "hidden": false,
+        "nestedEditorCount": 1,
+        "inputCount": 3,
+        "actions": [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ]
+      }
+    },
+    {
       "name": "disclosure states are independent across rows",
       "pass": true,
       "detail": [
@@ -216,6 +321,13 @@
       }
     },
     {
+      "name": "repeated Space disclosure activation can collapse the row",
+      "pass": true,
+      "detail": {
+        "keyClosed": true
+      }
+    },
+    {
       "name": "collapsed row keeps its Move Down action in the header",
       "pass": true,
       "detail": null
@@ -246,7 +358,7 @@
         },
         {
           "title": "Validate data mapping",
-          "expanded": "true"
+          "expanded": "false"
         },
         {
           "title": "Check audit trail",
@@ -267,7 +379,7 @@
       "pass": true,
       "detail": {
         "wasCollapsed": true,
-        "deleteMarkup": "<button type=\"button\" color=\"Color.Danger\" aria-label=\"Remove item\" title=\"Remove\" id=\"f5fd61f3b\" class=\"bui-button icon small \"><!--!--><i aria-hidden=\"true\" id=\"f4532cfcb\" class=\"bui-icon icon-ic_fluent_delete_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f41048275\" class=\"bui-icon icon-ic_fluent_delete_20_regular icon\"></i></button>"
+        "deleteMarkup": "<button type=\"button\" color=\"Color.Danger\" aria-label=\"Remove item\" title=\"Remove\" id=\"f6d960ddf\" class=\"bui-button icon small \"><!--!--><i aria-hidden=\"true\" id=\"f2eae244e\" class=\"bui-icon icon-ic_fluent_delete_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f1ea908d\" class=\"bui-icon icon-ic_fluent_delete_20_regular icon\"></i></button>"
       }
     },
     {
@@ -284,7 +396,7 @@
         },
         {
           "title": "Validate data mapping",
-          "expanded": "true"
+          "expanded": "false"
         },
         {
           "title": "Run accessibility review",
@@ -310,7 +422,7 @@
         },
         {
           "title": "Validate data mapping",
-          "expanded": "true"
+          "expanded": "false"
         },
         {
           "title": "Run accessibility review",
@@ -330,9 +442,11 @@
           "i": 0,
           "title": "Review exception handling",
           "expanded": "true",
-          "controls": "fa11c057-panel",
-          "panel": "fa11c057-panel",
+          "controls": "f91270c7-panel",
+          "panel": "f91270c7-panel",
           "hidden": false,
+          "nestedEditorCount": 1,
+          "inputCount": 3,
           "actions": [
             "Move item up",
             "Move item down",
@@ -343,9 +457,11 @@
           "i": 1,
           "title": "Confirm access scope",
           "expanded": "true",
-          "controls": "f3da34ac8-panel",
-          "panel": "f3da34ac8-panel",
+          "controls": "f6b0635b0-panel",
+          "panel": "f6b0635b0-panel",
           "hidden": false,
+          "nestedEditorCount": 1,
+          "inputCount": 3,
           "actions": [
             "Move item up",
             "Move item down",
@@ -355,10 +471,12 @@
         {
           "i": 2,
           "title": "Validate data mapping",
-          "expanded": "true",
-          "controls": "f1366a706-panel",
-          "panel": "f1366a706-panel",
-          "hidden": false,
+          "expanded": "false",
+          "controls": "f4daca76f-panel",
+          "panel": "f4daca76f-panel",
+          "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -369,9 +487,11 @@
           "i": 3,
           "title": "Run accessibility review",
           "expanded": "false",
-          "controls": "f2ad95ab1-panel",
-          "panel": "f2ad95ab1-panel",
+          "controls": "f41799a06-panel",
+          "panel": "f41799a06-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
@@ -382,9 +502,11 @@
           "i": 4,
           "title": "Approve release notes",
           "expanded": "false",
-          "controls": "f2a20c5d5-panel",
-          "panel": "f2a20c5d5-panel",
+          "controls": "f1c4b5cbb-panel",
+          "panel": "f1c4b5cbb-panel",
           "hidden": true,
+          "nestedEditorCount": 0,
+          "inputCount": 0,
           "actions": [
             "Move item up",
             "Move item down",
