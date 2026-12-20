@@ -1,12 +1,11 @@
-## 2026-12-20 Bluent #667 — shared Demo page entrance (implementation checkpoint)
+## 2026-12-20 Bluent #667 — shared Demo page entrance (completed)
 
-- Project #5: **In progress**. Isolated branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3` only. Feature/probe commits: `c31373fcedcb522f9d407279f6904ba572e9189b`; subsequent docs-only synchronization: `0463a064dfd4b1f6ee540bcc4fb819e7fd6b5122`. The current branch tip is shown on PR #731.
-- One private `DemoPageTransition` owns the route-keyed `anim-slide-in-end anim-fade-in` wrapper and reduced-motion media rule. Both public Demo `MainLayout` and separate compatibility `CompatibilityLayout` use it. Query/hash-only changes do not replace the keyed body; MainLayout scroll/menu behavior remains intact.
-- Removed six page-local entrance declarations. Existing logical animation utility owns RTL; no library API/token/animation utility changes.
-- Owned Penpot Bluent v3 Design System: Page `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`, board `7a328fe9-730b-808a-8008-202623cbfde5`. AI-authored decision record; not independent human sign-off or pixel-diff certification.
-- Local Release solution build: 0 warnings / 0 errors; full tests: 1,088/1,088; Demo.Pages, Interactive.Client, Demo.SSR and Demo host builds: 0 warnings/errors. Focused route tests: 2/2; docs/Skills/links/API-inventory and diff guards pass. SSR `/compatibility/static` returned 200; four assertions against rendered HTML passed.
-- Runtime evidence: SSR QA routes `/compatibility/issue-667-server-route` and `/compatibility/issue-667-wasm-route` both returned HTTP 200 with shared wrapper/animation classes (4/4 Server and 5/5 WASM markup/bootstrap assertions). Local Chrome observed the direct entrance pair, refresh replay and query-only no-replay; the complete Mac-hosted harness could not launch Chrome reliably for internal-route acceptance. The exact-head Windows Compatibility matrix has been triggered and is pending; it now verifies initial/refresh, query/hash no-replay, route replacement, RTL and reduced motion in Chrome/Edge × Server/WASM. Keep the PR Draft and Project #5 In progress until those exact-head checks pass.
-- No Dev/main/2.x source, NuGet, release or deployment changes. Do not move to Review until the reviewable PR, evidence and hosted checks are ready; do not mark Done before accepted merge into `bluent-v3`.
+- **Done:** Issue [#667](https://github.com/vrassouli/Bluent/issues/667) is closed as completed; GitHub Project #5 Status is Done.
+- [PR #731](https://github.com/vrassouli/Bluent/pull/731) was accepted under delegated AI technical review and squash-merged into `bluent-v3` as `d9b38f1d2a1cb0fab71c7c20f47a20006e66f683` from exact reviewed PR head `720a7958b635792c9fcef4ba5429a547db8ee3ec`.
+- Shared transition behavior, query/hash no-replay, route replacement, reduced motion, RTL direction, event disposal and preservation of scroll/menu behavior are verified. The literal Razor route-key binding defect found during review was corrected and regression-tested.
+- Local Release solution build: 0 warnings / 0 errors; full tests 1,088/1,088; focused route tests 2/2; quality gate 56/56. Hosted exact-head checks: 51 success, 7 non-applicable skipped, 0 failed/pending; Chrome/Edge × Server/WASM four-cell browser acceptance passed.
+- AI review and findings are recorded on PR #731. Penpot board was structurally reviewed but export was unavailable; no pixel-diff or independent human designer sign-off is claimed. Native Windows Contrast Themes and spoken screen-reader testing are not claimed.
+- The task branch was automatically deleted. No Dev/main/stable 2.x merge, NuGet publication, release or deployment occurred.
 
 ## 2026-12-20 DockContainer title contrast #662 — implementation checkpoint
 
