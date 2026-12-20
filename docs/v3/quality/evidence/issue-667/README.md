@@ -32,6 +32,8 @@ Reduced motion is disabled in the shared component's scoped CSS using `prefers-r
 - `src/Bluent.UI.Demo.Interactive.Client/Layout/CompatibilityLayout.razor` — same shared host for compatibility probes/pages.
 - `src/Bluent.UI.Demo.Pages/Pages/Components/{Accordions,ActionCards,AudioCaptures,Charts,MasterContainers,SplitPanels}.razor` — removed duplicate page-local entrance classes.
 - `tests/RegexSampleGeneratorTest/DemoNavigationRouteTests.cs` — shared ownership, route identity/lifecycle, reduced-motion and duplicate-source regression guard.
+- `src/Bluent.UI.Demo.SSR/Components/Pages/Issue667ServerRouteProbe.razor` and `src/Bluent.UI.Demo.Interactive.Client/Pages/Issue667WebAssemblyRouteProbe.razor` — lightweight QA-only route targets sharing `CompatibilityLayout`; no Bluent.UI public API is added.
+- `scripts/quality/probe_v3_compatibility_runtime.mjs` — exact-head real-browser assertions for initial/refresh entrance, query/hash no-replay, route replacement, RTL logical direction and reduced-motion behavior in the existing Chrome/Edge × Server/WASM CI matrix.
 
 ## Local verification
 
@@ -44,9 +46,12 @@ Reduced motion is disabled in the shared component's scoped CSS using `prefers-r
 | Demo.SSR Release build | Passed, 0 warnings / 0 errors. |
 | Demo host Release build | Passed, 0 warnings / 0 errors. |
 | Focused `DemoNavigationRouteTests` | Passed, 2/2. |
+| `node --check scripts/quality/probe_v3_compatibility_runtime.mjs` | Passed. |
+| QA-only Server route fixture (`/compatibility/issue-667-server-route`) | HTTP 200; four markup assertions passed. |
+| QA-only WebAssembly route fixture (`/compatibility/issue-667-wasm-route`) | HTTP 200; five markup/bootstrap assertions passed. |
 | v3 docs contract | Passed, 0 findings. |
 | v3 Skills contract | Passed, 8 reviewed files, 0 errors. |
-| Markdown local links | Passed, 669 files checked. |
+| Markdown local links | Passed, 670 files checked. |
 | Public API inventory (`audit_v3_public_inventory.py --check`) | Passed, 140 source candidates / 66 retrieval families. |
 | `git diff --check` | Passed. |
 
@@ -54,13 +59,16 @@ Reduced motion is disabled in the shared component's scoped CSS using `prefers-r
 
 - Local SSR Kestrel host started on `http://localhost:5054`. The route `/compatibility/static` returned HTTP 200 and its rendered HTML was inspected directly. Four assertions passed: shared wrapper rendered; both motion classes present; page content rendered; focus target present.
 - The SSR host's `/components/charts` route returned 404 because this host contains the compatibility route set only. The WebAssembly main Demo host was not started for browser runtime validation.
-- MateMCP's dedicated browser failed internally when asked to open `localhost`; no browser screenshot, interactive client-side route transition, refresh, viewport, live reduced-motion emulation or runtime console/network sweep is claimed.
+- The QA-only Server and WebAssembly route fixtures both returned HTTP 200 with the shared transition wrapper, animation classes and route marker in their prerendered HTML. These are markup/bootstrap checks, not interactive route-change acceptance.
+- A local Chrome headless DOM smoke passed 5/5 for the compatibility Popover fixture. A local Chrome/InteractiveServer probe also observed the initial entrance pair, full refresh replay and query-only no-replay; the subsequent internal-route step did not complete in the Mac-hosted harness.
+- The full `probe_v3_compatibility_runtime.mjs` is invoked by `.github/workflows/v3-compatibility-browsers.yml` on Windows runners (Chrome/Edge × InteractiveServer/WebAssembly). Its browser launcher is Windows-oriented and failed to bring up the DevTools browser process when invoked locally on macOS, so the complete transition matrix is pending the new exact-head hosted CI run.
+- MateMCP's dedicated browser failed internally when asked to open `localhost`; no local browser screenshot, full viewport sweep or runtime console/network sweep is claimed.
 - `prefers-reduced-motion` is source-verified and included in the compiled scoped CSS bundle; no OS preference/browser media emulation run is claimed. RTL slide direction is source-verified through the reused logical animation utility, not a visual screenshot assertion.
 - No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human design sign-off or pixel-diff certification is claimed.
 
 ## AI review record
 
-Delegated AI review criteria: route identity and duplicate replay; initial path and normalized query/fragment; subscription/disposal; existing scroll/menu behavior; shared and compatibility host coverage; reduced-motion fallback; RTL logical direction; inner transform isolation; removal of duplicate page-local classes; demo-only scope and public API inventory; release build/test and docs/Skill contracts. No unresolved source-level build/test finding remains. Remaining validation limits are listed above and are not represented as passed browser checks.
+Delegated AI review criteria: route identity and duplicate replay; initial path and normalized query/fragment; subscription/disposal; existing scroll/menu behavior; shared and compatibility host coverage; reduced-motion fallback; RTL logical direction; inner transform isolation; removal of duplicate page-local classes; demo-only scope and public API inventory; Release build/test and docs/Skill contracts. The browser probe now installs an animation event listener before first document navigation and verifies the exact `fade-in` + logical slide pair, full refresh, query/hash-only identity retention, route replacement, RTL leftward direction, and zero animation under reduced motion. The two target fixtures are deliberately lightweight and use the same CompatibilityLayout. No unresolved source-level build/test finding remains. The four-cell Windows browser matrix has not yet run on the new commit; the local macOS harness limitation is listed above and is not represented as a passing interactive browser check.
 
 ## Workflow
 

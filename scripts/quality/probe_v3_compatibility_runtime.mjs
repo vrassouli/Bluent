@@ -181,6 +181,18 @@ try {
    JSON.stringify(browserStartupAttempts).slice(-6500));
  cdp=new CDP(target.webSocketDebuggerUrl);
  await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");
+ // #667: capture real CSS animation events before first paint.
+ await cdp.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {
+  window.__v3DemoDocumentId = String(performance.timeOrigin) + ":" + Math.random();
+  window.__v3DemoEntranceEvents = [];
+  document.addEventListener("animationstart", event => {
+   const target = event.target;
+   const targetClass = target instanceof Element
+    ? (typeof target.className === "string" ? target.className : target.className?.baseVal ?? "")
+    : "";
+   window.__v3DemoEntranceEvents.push({ name: event.animationName, targetClass });
+  }, true);
+ })();`});
  await cdp.send("Page.navigate",{url});
  await until(()=>cdp.js("(()=>{const p=document.querySelector('[data-testid=observed-renderer]');return !!(p&&p.textContent.includes('"+(mode==="Server"?"Server":"WebAssembly")+"')&&document.querySelector('#compatibility-input'));})()"),"Blazor prerender mounted",90000);
  // Static prerender markup is visible before an InteractiveServer circuit or
@@ -188,6 +200,129 @@ try {
  // input until the fixture's first interactive OnAfterRender has completed.
  await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
   "interactive Blazor renderer ready",90000);
+ // #667 shared Demo page entrance acceptance. Older task branches may predate
+ // this feature; they keep the generic compatibility smoke but skip this block.
+ const hasSharedEntrance=await cdp.js("!!document.querySelector('.demo-page-transition-content')");
+ if(hasSharedEntrance){
+  const readEntrance=()=>cdp.js(`(() => {
+   const wrapper=document.querySelector('.demo-page-transition');
+   const content=document.querySelector('.demo-page-transition-content');
+   const style=content?getComputedStyle(content):null;
+   const events=(window.__v3DemoEntranceEvents||[]).filter(e=>
+    e.targetClass.includes('demo-page-transition-content'));
+   return {wrapperCount:document.querySelectorAll('.demo-page-transition').length,
+    wrapper:!!wrapper,content:!!content,classes:content?.className||'',
+    direction:style?.direction||null,animationName:style?.animationName||'none',
+    animationDuration:style?.animationDuration||'0s',events};
+  })()`);
+  const waitForEntrance=async label=>{
+   try{
+    return await until(async()=>{
+     const state=await readEntrance();
+     return state.events.length>=2?state:null;
+    },label,15000);
+   }catch(error){
+    const diagnostic=await cdp.js(`(() => ({state:(() => {const e=document.querySelector('.demo-page-transition-content');const s=e?getComputedStyle(e):null;return {className:e?.className||null,animationName:s?.animationName||null,animationDuration:s?.animationDuration||null,direction:s?.direction||null,visible:!!(e&&e.getClientRects().length)};})(),
+     stylesheets:[...document.styleSheets].map(x=>x.href).filter(Boolean),durationToken:getComputedStyle(document.documentElement).getPropertyValue('--durationFast'),
+     events:window.__v3DemoEntranceEvents||[]}))()`);
+    throw new Error(`${error.message}; animation diagnostics=${JSON.stringify(diagnostic)}`);
+   }
+  };
+  const assertEntrancePair=(label,state,slideName)=>{
+   const names=state.events.map(e=>e.name).sort();
+   assert(label,state.wrapperCount===1&&state.wrapper&&state.content&&
+    state.classes.split(/\s+/).includes('anim-slide-in-end')&&
+    state.classes.split(/\s+/).includes('anim-fade-in')&&
+    names.length===2&&names.includes('fade-in')&&names.includes(slideName)&&
+    state.animationDuration.split(',').every(x=>parseFloat(x)>0),state);
+  };
+
+  const directEntrance=await waitForEntrance('Issue #667 direct-load entrance');
+  assertEntrancePair('Issue #667 direct load plays exactly fade + logical slide',directEntrance,'slide-in-right');
+
+  // A full browser refresh must create a new document and replay one entrance.
+  const previousDocumentId=await cdp.js('window.__v3DemoDocumentId');
+  await cdp.send('Page.reload',{ignoreCache:true});
+  await until(async()=>{
+   try{const id=await cdp.js('window.__v3DemoDocumentId');return id&&id!==previousDocumentId?id:null;}
+   catch{return null;}
+  },'Issue #667 browser refresh document replaced',30000);
+  await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+   'Issue #667 refresh renderer ready',90000);
+  const refreshEntrance=await waitForEntrance('Issue #667 refresh entrance');
+  assertEntrancePair('Issue #667 browser refresh replays exactly one entrance pair',refreshEntrance,'slide-in-right');
+
+  // Query-only changes must not replace the keyed body or replay animation.
+  await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];
+   window.Blazor.navigateTo(location.pathname+'?issue667Query=1');`);
+  await until(()=>cdp.js("location.search.includes('issue667Query=1')"),'Issue #667 query-only navigation',15000);
+  await wait(250);
+  const queryState=await cdp.js(`(() => ({sameNode:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousContent,
+   events:(window.__v3DemoEntranceEvents||[]).filter(e=>e.targetClass.includes('demo-page-transition-content'))}))()`);
+  assert('Issue #667 query-only navigation keeps the same page node and does not replay',
+   queryState.sameNode&&queryState.events.length===0,queryState);
+
+  // Fragment-only changes are excluded from the route identity as well.
+  await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];
+   window.Blazor.navigateTo(location.pathname+location.search+'#issue667Hash=1');`);
+  await until(()=>cdp.js("location.hash==='#issue667Hash=1'"),'Issue #667 fragment-only navigation',15000);
+  await wait(250);
+  const hashState=await cdp.js(`(() => ({sameNode:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousContent,
+   events:(window.__v3DemoEntranceEvents||[]).filter(e=>e.targetClass.includes('demo-page-transition-content'))}))()`);
+  assert('Issue #667 fragment-only navigation keeps the same page node and does not replay',
+   hashState.sameNode&&hashState.events.length===0,hashState);
+
+  // Router navigation to another real page sharing CompatibilityLayout.
+  const transitionRoute=mode==='Server'?'/compatibility/issue-667-server-route':'/compatibility/issue-667-wasm-route';
+  await cdp.js(`setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);
+   window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];`);
+  await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
+   !!document.querySelector('[data-testid=issue667-route-ready]')&&
+   document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+   'Issue #667 internal route replaces the keyed content',90000);
+  const internalEntrance=await waitForEntrance('Issue #667 internal route entrance');
+  assertEntrancePair('Issue #667 internal route plays exactly one entrance pair',internalEntrance,'slide-in-right');
+  const routeReplacement=await cdp.js('window.__v3DemoPreviousContent&&!window.__v3DemoPreviousContent.isConnected');
+  assert('Issue #667 route change detaches the previous page content node',routeReplacement===true,{route:transitionRoute,routeReplacement});
+
+  // RTL must switch the logical end slide from right to left.
+  const originalRoute=url.replace(host,'');
+  await cdp.js(`document.documentElement.dir='rtl';
+   window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
+  await until(()=>cdp.js("location.pathname.startsWith('/compatibility/')&&!!document.querySelector('#compatibility-input')&&document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent"),
+   'Issue #667 RTL route navigation',90000);
+  const rtlEntrance=await waitForEntrance('Issue #667 RTL entrance');
+  assertEntrancePair('Issue #667 RTL entrance uses the logical leftward slide',rtlEntrance,'slide-in-left');
+  assert('Issue #667 RTL host direction reaches animated content',rtlEntrance.direction==='rtl',rtlEntrance);
+
+  // Reduced motion removes CSS animation entirely, including the slide.
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);`);
+  await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
+   !!document.querySelector('[data-testid=issue667-route-ready]')&&
+   document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+   'Issue #667 reduced-motion route',90000);
+  await wait(300);
+  const reducedEntrance=await readEntrance();
+  assert('Issue #667 reduced motion disables all page entrance animation',
+   reducedEntrance.wrapperCount===1&&reducedEntrance.animationName==='none'&&reducedEntrance.events.length===0,reducedEntrance);
+
+  // Restore media and the original LTR compatibility fixture for existing checks.
+  await cdp.send('Emulation.setEmulatedMedia',{features:[]});
+  await cdp.js(`document.documentElement.dir='ltr';setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
+  await until(()=>cdp.js("!!document.querySelector('#compatibility-input')&&!!document.querySelector('.demo-page-transition-content')"),
+   'Issue #667 restore generic compatibility fixture',90000);
+  const restoredEntrance=await waitForEntrance('Issue #667 restored LTR entrance');
+  assertEntrancePair('Issue #667 restored compatibility host uses its normal LTR entrance',restoredEntrance,'slide-in-right');
+  console.log('Issue #667 real-browser transition acceptance: direct, refresh, query, route, RTL, reduced-motion passed.');
+ }else{
+  console.log('Issue #667 transition checks skipped: this task branch predates the shared Demo page entrance.');
+ }
  const initial=await cdp.js("(()=>({mode:document.querySelector('[data-testid=observed-renderer]')?.textContent,button:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('Increment')),hasLabel:!!document.querySelector('label[for=compatibility-input]')}))()");
  assert("real renderer and Button",initial.mode?.includes(mode==="WASM"?"WebAssembly":mode)&&initial.button,initial);
  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");

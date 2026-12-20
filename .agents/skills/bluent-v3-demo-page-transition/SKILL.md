@@ -23,7 +23,7 @@
 
 ## Verification
 
-Run the focused navigation test, Release builds for Demo.Pages, Interactive.Client, Demo.SSR and Demo host, then full solution Release build/tests. Re-run docs/Skills/Markdown link/API inventory and `git diff --check`. Browser checks must distinguish the public WebAssembly Demo host from the SSR compatibility host; do not assume public showcase routes exist on the compatibility host. Record direct route, in-app navigation, refresh, reduced motion, RTL and no duplicate motion only when actually exercised in a browser.
+Run the focused navigation test, Release builds for Demo.Pages, Interactive.Client, Demo.SSR and Demo host, then full solution Release build/tests. Re-run docs/Skills/Markdown link/API inventory and `git diff --check`. The Windows-hosted `v3-compatibility-browsers.yml` matrix runs `scripts/quality/probe_v3_compatibility_runtime.mjs` in Chrome/Edge × Server/WASM. The #667 extension installs an animationstart listener before first document navigation and verifies initial load, full refresh, query/hash no-replay and keyed DOM identity, route replacement, RTL direction, and reduced-motion suppression. The probe uses dedicated lightweight `/compatibility/issue-667-server-route` and `/compatibility/issue-667-wasm-route` targets; it is gated by the shared wrapper so older task branches skip this issue-specific block. Browser checks must distinguish the public WebAssembly Demo host from the SSR compatibility host; do not assume public showcase routes exist on the compatibility host. Keep exact-head hosted CI as the source for full interactive acceptance. The probe's Windows-specific Chrome launcher may not run locally on macOS.
 
 ## Evidence limits
 
