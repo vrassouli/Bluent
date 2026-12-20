@@ -50,19 +50,25 @@
                 <SplitPanelContainer Class="bui-split-panel dock-demo-split"
                                      StartMinSize="184"
                                      StartMaxSize="340"
+                                     StartSideMinSize="48"
+                                     StartSideMaxSize="48"
+                                     StartSideResizeMode="ResizeMode.Fixed"
                                      EndMinSize="208"
                                      EndMaxSize="380"
+                                     EndSideMinSize="96"
+                                     EndSideMaxSize="96"
+                                     EndSideResizeMode="ResizeMode.Fixed"
                                      BottomMinSize="104"
                                      BottomMaxSize="240">
                     <Start>
-                        <div class="dock-demo-start h-100">
-                            <DockBar DockName="navigation"
-                                     Orientation="Orientation.Vertical"
-                                     aria-label="Navigation panels"
-                                     Class="dock-demo-rail" />
-                            <DockContainer DockName="navigation" Class="dock-demo-container h-100" />
-                        </div>
+                        <DockContainer DockName="navigation" Class="dock-demo-container h-100" />
                     </Start>
+                    <StartSide>
+                        <DockBar DockName="navigation"
+                                 Orientation="Orientation.Vertical"
+                                 aria-label="Navigation panels"
+                                 Class="dock-demo-rail" />
+                    </StartSide>
                     <Center>
                         <div class="dock-demo-center h-100 d-flex flex-column overflow-hidden">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 border-bottom">
@@ -148,11 +154,15 @@
                         </div>
                     </Center>
                     <End>
-                        <div class="dock-demo-end h-100 d-flex flex-column">
-                            <DockBar DockName="inspector" DisplayTitle aria-label="Inspector panels" Class="border-bottom p-1" />
-                            <DockContainer DockName="inspector" Class="flex-fill overflow-hidden dock-demo-container" />
-                        </div>
+                        <DockContainer DockName="inspector" Class="dock-demo-container h-100" />
                     </End>
+                    <EndSide>
+                        <DockBar DockName="inspector"
+                                 Orientation="Orientation.Vertical"
+                                 DisplayTitle
+                                 aria-label="Inspector panels"
+                                 Class="dock-demo-inspector-rail" />
+                    </EndSide>
                     <Bottom>
                         <div class="dock-demo-bottom h-100 d-flex flex-column">
                             <DockBar DockName="diagnostics" DisplayTitle aria-label="Diagnostics panels" Class="border-bottom p-1" />
@@ -362,14 +372,14 @@
         overflow: hidden;
     }
 
-    .dock-demo-start {
-        display: flex;
-        min-inline-size: 0;
-        gap: var(--dock-demo-gap);
+    .dock-demo-rail {
+        inline-size: 3rem;
+        block-size: 100%;
     }
 
-    .dock-demo-rail {
-        flex: 0 0 auto;
+    .dock-demo-inspector-rail {
+        inline-size: 6rem;
+        block-size: 100%;
     }
 
     .dock-demo-container {
@@ -399,13 +409,21 @@
     @@media (max-width: 700px) {
         .dock-demo-split {
             grid-template-columns: minmax(0, 1fr) !important;
-            grid-template-rows: auto minmax(14rem, 1fr) auto auto !important;
+            grid-template-rows: auto auto minmax(14rem, 1fr) auto auto auto !important;
             min-block-size: 24rem;
+        }
+
+        .dock-demo-split > .split-panel.startside-panel {
+            grid-column: 1;
+            grid-row: 1;
+            width: auto !important;
+            min-inline-size: 0;
+            max-inline-size: 100%;
         }
 
         .dock-demo-split > .split-panel.start-panel {
             grid-column: 1;
-            grid-row: 1;
+            grid-row: 2;
             width: auto !important;
             min-inline-size: 0;
             max-inline-size: 100%;
@@ -419,18 +437,26 @@
 
         .dock-demo-split > .split-panel.center-panel {
             grid-column: 1;
-            grid-row: 2;
+            grid-row: 3;
         }
 
         .dock-demo-split > .split-panel.end-panel {
             grid-column: 1;
-            grid-row: 3;
+            grid-row: 4;
             min-inline-size: 0;
+        }
+
+        .dock-demo-split > .split-panel.endside-panel {
+            grid-column: 1;
+            grid-row: 5;
+            width: auto !important;
+            min-inline-size: 0;
+            max-inline-size: 100%;
         }
 
         .dock-demo-split > .split-panel.bottom-panel {
             grid-column: 1;
-            grid-row: 4;
+            grid-row: 6;
             min-inline-size: 0;
         }
 
@@ -438,15 +464,19 @@
             display: none;
         }
 
-        .dock-demo-start {
-            flex-direction: column;
+        .dock-demo-rail,
+        .dock-demo-inspector-rail {
+            inline-size: auto;
+            block-size: auto;
         }
 
-        .dock-demo-start > .bui-dock-bar.vertical {
+        .dock-demo-rail.vertical,
+        .dock-demo-inspector-rail.vertical {
             flex-direction: row;
         }
 
-        .dock-demo-start > .dock-demo-container {
+        .dock-demo-split > .split-panel.start-panel > .dock-demo-container,
+        .dock-demo-split > .split-panel.end-panel > .dock-demo-container {
             min-block-size: 6rem;
         }
     }
