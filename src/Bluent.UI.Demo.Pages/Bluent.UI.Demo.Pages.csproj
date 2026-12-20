@@ -61,6 +61,7 @@
       <AdditionalFiles Include="Pages\Components\Dropdowns.razor" />
       <AdditionalFiles Include="Pages\Components\DropdownLists.razor" />
       <AdditionalFiles Include="Pages\Components\Fields.razor" />
+      <AdditionalFiles Include="Pages\Components\DateFields.razor" />
       <AdditionalFiles Include="Pages\Components\TextFields.razor" />
       <AdditionalFiles Include="Pages\Components\FileSelects.razor" />
       <AdditionalFiles Include="Pages\Components\PropertyEditors.razor" />

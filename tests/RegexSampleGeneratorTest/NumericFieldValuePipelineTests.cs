@@ -239,4 +239,28 @@ public class NumericFieldValuePipelineTests
             Assert.That(result, Is.EqualTo(6));
         });
     }
+
+    [Test]
+    public void TryStep_float_preserves_the_float_boxed_type()
+    {
+        var success = NumericFieldValuePipeline.TryStep<float>(1.5f, 0.5f, default, default, true, false, false, 1, out var result);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(success, Is.True);
+            Assert.That(result, Is.EqualTo(2.0f));
+        });
+    }
+
+    [Test]
+    public void TryStep_nullable_float_preserves_the_nullable_float_boxed_type()
+    {
+        var success = NumericFieldValuePipeline.TryStep<float?>(1.5f, 0.5f, null, null, true, false, false, 1, out var result);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(success, Is.True);
+            Assert.That(result, Is.EqualTo(2.0f));
+        });
+    }
 }

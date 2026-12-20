@@ -1,0 +1,819 @@
+{
+  "browser": "Chrome",
+  "renderMode": "WebAssembly local Debug",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "name": "/components/fields direct route renders Fields and forms",
+      "pass": true,
+      "detail": {
+        "title": "Fields and forms",
+        "h1": [
+          "Fields and forms"
+        ],
+        "ids": 489,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/fields"
+      }
+    },
+    {
+      "name": "/components/text-fields direct route renders TextField",
+      "pass": true,
+      "detail": {
+        "title": "TextField",
+        "h1": [
+          "TextField"
+        ],
+        "ids": 535,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/text-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/text-fields"
+      }
+    },
+    {
+      "name": "/components/numeric-fields direct route renders NumericField",
+      "pass": true,
+      "detail": {
+        "title": "NumericField",
+        "h1": [
+          "NumericField"
+        ],
+        "ids": 520,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/numeric-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/numeric-fields"
+      }
+    },
+    {
+      "name": "/components/date-fields direct route renders DateField",
+      "pass": true,
+      "detail": {
+        "title": "DateField",
+        "h1": [
+          "DateField"
+        ],
+        "ids": 528,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/date-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/date-fields"
+      }
+    },
+    {
+      "name": "/components/time-fields direct route renders TimeField",
+      "pass": true,
+      "detail": {
+        "title": "TimeField",
+        "h1": [
+          "TimeField"
+        ],
+        "ids": 528,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/time-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/time-fields"
+      }
+    },
+    {
+      "name": "/components/masked-fields direct route renders MaskedField",
+      "pass": true,
+      "detail": {
+        "title": "MaskedField",
+        "h1": [
+          "MaskedField"
+        ],
+        "ids": 520,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/masked-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/masked-fields"
+      }
+    },
+    {
+      "name": "/components/select-fields direct route renders SelectField",
+      "pass": true,
+      "detail": {
+        "title": "SelectField",
+        "h1": [
+          "SelectField"
+        ],
+        "ids": 539,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/select-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/select-fields"
+      }
+    },
+    {
+      "name": "/components/otp-fields direct route renders OtpField",
+      "pass": true,
+      "detail": {
+        "title": "OtpField",
+        "h1": [
+          "OtpField"
+        ],
+        "ids": 555,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/otp-fields direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/otp-fields"
+      }
+    },
+    {
+      "name": "/components/checkboxes direct route renders Checkbox",
+      "pass": true,
+      "detail": {
+        "title": "Checkbox",
+        "h1": [
+          "Checkbox"
+        ],
+        "ids": 524,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/checkboxes direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/checkboxes"
+      }
+    },
+    {
+      "name": "/components/switches direct route renders Switch",
+      "pass": true,
+      "detail": {
+        "title": "Switch",
+        "h1": [
+          "Switch"
+        ],
+        "ids": 504,
+        "duplicates": [],
+        "brokenLabels": [],
+        "errorBanner": false
+      }
+    },
+    {
+      "name": "/components/switches direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/switches"
+      }
+    },
+    {
+      "name": "Fields index links all nine family showcase routes",
+      "pass": true,
+      "detail": [
+        {
+          "text": "Charts",
+          "href": "components/charts"
+        },
+        {
+          "text": "Diagrams",
+          "href": "components/diagrams"
+        },
+        {
+          "text": "Buttons",
+          "href": "components/buttons"
+        },
+        {
+          "text": "Links",
+          "href": "components/links"
+        },
+        {
+          "text": "Toolbars",
+          "href": "components/toolbars"
+        },
+        {
+          "text": "Toolbar buttons",
+          "href": "components/toolbar-buttons"
+        },
+        {
+          "text": "RedoToolbarButton",
+          "href": "components/redo-toolbar-buttons"
+        },
+        {
+          "text": "ToolbarButtonItem (legacy)",
+          "href": "components/toolbar-button-items"
+        },
+        {
+          "text": "Fields",
+          "href": "components/fields"
+        },
+        {
+          "text": "Text fields",
+          "href": "components/text-fields"
+        },
+        {
+          "text": "Masked fields",
+          "href": "components/masked-fields"
+        },
+        {
+          "text": "OTP field",
+          "href": "components/otp-fields"
+        },
+        {
+          "text": "TimeField",
+          "href": "components/time-fields"
+        },
+        {
+          "text": "DateField",
+          "href": "components/date-fields"
+        },
+        {
+          "text": "Numeric fields",
+          "href": "components/numeric-fields"
+        },
+        {
+          "text": "SelectField",
+          "href": "components/select-fields"
+        },
+        {
+          "text": "Checkboxes",
+          "href": "components/checkboxes"
+        },
+        {
+          "text": "Switch",
+          "href": "components/switches"
+        },
+        {
+          "text": "Radio",
+          "href": "components/radios"
+        },
+        {
+          "text": "Dropdowns",
+          "href": "components/dropdowns"
+        },
+        {
+          "text": "Dropdown lists",
+          "href": "components/dropdown-lists"
+        },
+        {
+          "text": "Calendar",
+          "href": "components/calendars"
+        },
+        {
+          "text": "Sliders",
+          "href": "components/sliders"
+        },
+        {
+          "text": "File selects",
+          "href": "components/file-selects"
+        },
+        {
+          "text": "Breadcrumbs",
+          "href": "components/breadcrumbs"
+        },
+        {
+          "text": "Menus",
+          "href": "components/menus"
+        },
+        {
+          "text": "Nav lists",
+          "href": "components/nav-lists"
+        },
+        {
+          "text": "Tab lists",
+          "href": "components/tablists"
+        },
+        {
+          "text": "Tabs",
+          "href": "components/tabs"
+        },
+        {
+          "text": "Trees",
+          "href": "components/trees"
+        },
+        {
+          "text": "Tree items",
+          "href": "components/tree-items"
+        },
+        {
+          "text": "Wizards",
+          "href": "components/wizards"
+        },
+        {
+          "text": "Dialogs",
+          "href": "components/dialogs"
+        },
+        {
+          "text": "Drawers",
+          "href": "components/drawers"
+        },
+        {
+          "text": "Overlays",
+          "href": "components/overlays"
+        },
+        {
+          "text": "Message bars",
+          "href": "components/message-bars"
+        },
+        {
+          "text": "Popovers",
+          "href": "components/popovers"
+        },
+        {
+          "text": "Toasts",
+          "href": "components/toasts"
+        },
+        {
+          "text": "Tooltips",
+          "href": "components/tooltips"
+        },
+        {
+          "text": "Data grids",
+          "href": "components/data-grids"
+        },
+        {
+          "text": "Property editor",
+          "href": "components/property-editors"
+        },
+        {
+          "text": "Data pagers",
+          "href": "components/data-pagers"
+        },
+        {
+          "text": "Data lists",
+          "href": "components/data-lists"
+        },
+        {
+          "text": "Lists",
+          "href": "components/lists"
+        },
+        {
+          "text": "Cards",
+          "href": "components/cards"
+        },
+        {
+          "text": "Dock panels",
+          "href": "components/dock-panels"
+        },
+        {
+          "text": "Split panels",
+          "href": "components/split-panels"
+        },
+        {
+          "text": "Master–detail",
+          "href": "components/master-containers"
+        },
+        {
+          "text": "Stacks",
+          "href": "components/stacks"
+        },
+        {
+          "text": "Tile layouts",
+          "href": "components/tile-layouts"
+        },
+        {
+          "text": "Spacer",
+          "href": "components/spacers"
+        },
+        {
+          "text": "Avatars",
+          "href": "components/avatars"
+        },
+        {
+          "text": "Badges",
+          "href": "components/badges"
+        },
+        {
+          "text": "Icons",
+          "href": "components/icons"
+        },
+        {
+          "text": "Labels",
+          "href": "components/labels"
+        },
+        {
+          "text": "Tags",
+          "href": "components/tags"
+        },
+        {
+          "text": "Progress bars",
+          "href": "components/progress-bars"
+        },
+        {
+          "text": "Skeletons",
+          "href": "components/skeletons"
+        },
+        {
+          "text": "Spinners",
+          "href": "components/spinners"
+        },
+        {
+          "text": "Drawing",
+          "href": "components/drawing-canvases"
+        },
+        {
+          "text": "Basic shapes",
+          "href": "components/basic-shapes"
+        },
+        {
+          "text": "TextField\n\nText input, multiline entry, addons, sizes, normalization and validation.\n\nOpen demo →",
+          "href": "components/text-fields"
+        },
+        {
+          "text": "NumericField\n\nTyped numeric values, float and decimal stepping, bounds, formats and culture.\n\nOpen demo →",
+          "href": "components/numeric-fields"
+        },
+        {
+          "text": "DateField\n\nDateTime and DateOnly binding, calendar modes, culture, bounds and validation.\n\nOpen demo →",
+          "href": "components/date-fields"
+        },
+        {
+          "text": "TimeField\n\nTimeOnly, DateTime and TimeSpan values, including seconds.\n\nOpen demo →",
+          "href": "components/time-fields"
+        },
+        {
+          "text": "MaskedField\n\nRegex-based masks, literals, typed values, sizes and RTL.\n\nOpen demo →",
+          "href": "components/masked-fields"
+        },
+        {
+          "text": "OtpField\n\nLength, password masking, AutoSubmit, validation and digit normalization.\n\nOpen demo →",
+          "href": "components/otp-fields"
+        },
+        {
+          "text": "SelectField\n\nNative single and multiple selection with typed values and validation.\n\nOpen demo →",
+          "href": "components/select-fields"
+        },
+        {
+          "text": "Checkbox\n\nBoolean and nullable selection states, labels and disabled behavior.\n\nOpen demo →",
+          "href": "components/checkboxes"
+        },
+        {
+          "text": "Switch\n\nOn/off state, label placement and disabled presentation.\n\nOpen demo →",
+          "href": "components/switches"
+        },
+        {
+          "text": "Charts",
+          "href": "components/charts"
+        },
+        {
+          "text": "Diagrams",
+          "href": "components/diagrams"
+        },
+        {
+          "text": "Buttons",
+          "href": "components/buttons"
+        },
+        {
+          "text": "Links",
+          "href": "components/links"
+        },
+        {
+          "text": "Toolbars",
+          "href": "components/toolbars"
+        },
+        {
+          "text": "Toolbar buttons",
+          "href": "components/toolbar-buttons"
+        },
+        {
+          "text": "RedoToolbarButton",
+          "href": "components/redo-toolbar-buttons"
+        },
+        {
+          "text": "ToolbarButtonItem (legacy)",
+          "href": "components/toolbar-button-items"
+        },
+        {
+          "text": "Fields",
+          "href": "components/fields"
+        },
+        {
+          "text": "Text fields",
+          "href": "components/text-fields"
+        },
+        {
+          "text": "Masked fields",
+          "href": "components/masked-fields"
+        },
+        {
+          "text": "OTP field",
+          "href": "components/otp-fields"
+        },
+        {
+          "text": "TimeField",
+          "href": "components/time-fields"
+        },
+        {
+          "text": "DateField",
+          "href": "components/date-fields"
+        },
+        {
+          "text": "Numeric fields",
+          "href": "components/numeric-fields"
+        },
+        {
+          "text": "SelectField",
+          "href": "components/select-fields"
+        },
+        {
+          "text": "Checkboxes",
+          "href": "components/checkboxes"
+        },
+        {
+          "text": "Switch",
+          "href": "components/switches"
+        },
+        {
+          "text": "Radio",
+          "href": "components/radios"
+        },
+        {
+          "text": "Dropdowns",
+          "href": "components/dropdowns"
+        },
+        {
+          "text": "Dropdown lists",
+          "href": "components/dropdown-lists"
+        },
+        {
+          "text": "Calendar",
+          "href": "components/calendars"
+        },
+        {
+          "text": "Sliders",
+          "href": "components/sliders"
+        },
+        {
+          "text": "File selects",
+          "href": "components/file-selects"
+        },
+        {
+          "text": "Breadcrumbs",
+          "href": "components/breadcrumbs"
+        },
+        {
+          "text": "Menus",
+          "href": "components/menus"
+        },
+        {
+          "text": "Nav lists",
+          "href": "components/nav-lists"
+        },
+        {
+          "text": "Tab lists",
+          "href": "components/tablists"
+        },
+        {
+          "text": "Tabs",
+          "href": "components/tabs"
+        },
+        {
+          "text": "Trees",
+          "href": "components/trees"
+        },
+        {
+          "text": "Tree items",
+          "href": "components/tree-items"
+        },
+        {
+          "text": "Wizards",
+          "href": "components/wizards"
+        },
+        {
+          "text": "Dialogs",
+          "href": "components/dialogs"
+        },
+        {
+          "text": "Drawers",
+          "href": "components/drawers"
+        },
+        {
+          "text": "Overlays",
+          "href": "components/overlays"
+        },
+        {
+          "text": "Message bars",
+          "href": "components/message-bars"
+        },
+        {
+          "text": "Popovers",
+          "href": "components/popovers"
+        },
+        {
+          "text": "Toasts",
+          "href": "components/toasts"
+        },
+        {
+          "text": "Tooltips",
+          "href": "components/tooltips"
+        },
+        {
+          "text": "Data grids",
+          "href": "components/data-grids"
+        },
+        {
+          "text": "Property editor",
+          "href": "components/property-editors"
+        },
+        {
+          "text": "Data pagers",
+          "href": "components/data-pagers"
+        },
+        {
+          "text": "Data lists",
+          "href": "components/data-lists"
+        },
+        {
+          "text": "Lists",
+          "href": "components/lists"
+        },
+        {
+          "text": "Cards",
+          "href": "components/cards"
+        },
+        {
+          "text": "Dock panels",
+          "href": "components/dock-panels"
+        },
+        {
+          "text": "Split panels",
+          "href": "components/split-panels"
+        },
+        {
+          "text": "Master–detail",
+          "href": "components/master-containers"
+        },
+        {
+          "text": "Stacks",
+          "href": "components/stacks"
+        },
+        {
+          "text": "Tile layouts",
+          "href": "components/tile-layouts"
+        },
+        {
+          "text": "Spacer",
+          "href": "components/spacers"
+        },
+        {
+          "text": "Avatars",
+          "href": "components/avatars"
+        },
+        {
+          "text": "Badges",
+          "href": "components/badges"
+        },
+        {
+          "text": "Icons",
+          "href": "components/icons"
+        },
+        {
+          "text": "Labels",
+          "href": "components/labels"
+        },
+        {
+          "text": "Tags",
+          "href": "components/tags"
+        },
+        {
+          "text": "Progress bars",
+          "href": "components/progress-bars"
+        },
+        {
+          "text": "Skeletons",
+          "href": "components/skeletons"
+        },
+        {
+          "text": "Spinners",
+          "href": "components/spinners"
+        },
+        {
+          "text": "Drawing",
+          "href": "components/drawing-canvases"
+        },
+        {
+          "text": "Basic shapes",
+          "href": "components/basic-shapes"
+        }
+      ]
+    },
+    {
+      "name": "DateField opens through its Fields index link",
+      "pass": true,
+      "detail": {
+        "path": "/components/date-fields"
+      }
+    },
+    {
+      "name": "NumericField<float> ArrowUp steps without InvalidCastException",
+      "pass": true,
+      "detail": {
+        "before": {
+          "value": "1.5",
+          "output": "Committed float: 1.5"
+        },
+        "after": {
+          "value": "2.0",
+          "output": "Committed float: 2.0",
+          "aria": "2"
+        }
+      }
+    },
+    {
+      "name": "DateField isolated IDs, labels, DateOnly, Month/Year modes, RTL, validation and addon",
+      "pass": true,
+      "detail": {
+        "inputIds": [
+          "f1de976dd",
+          "f67ec74c6",
+          "datefield-day-bounded",
+          "datefield-dateonly-fa",
+          "datefield-month-mode",
+          "datefield-year-mode",
+          "datefield-date-class",
+          "datefield-disabled",
+          "datefield-no-calendar",
+          "datefield-custom-addon",
+          "datefield-required"
+        ],
+        "duplicates": [],
+        "missingLabels": [],
+        "dateOnly": true,
+        "month": true,
+        "year": true,
+        "rtl": "rtl",
+        "validation": true,
+        "addon": true
+      }
+    },
+    {
+      "name": "DateField page stays within 320px viewport",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "bodyWidth": 320
+      }
+    },
+    {
+      "name": "DateField direct URL survives refresh",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5588/components/date-fields"
+      }
+    },
+    {
+      "name": "No JS exceptions, console errors or HTTP 5xx in route matrix",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeSignals": []
+}

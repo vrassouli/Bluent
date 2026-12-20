@@ -1,349 +1,61 @@
 @page "/components/fields"
 @namespace Bluent.UI.Demo.Pages.Components
-@using System.ComponentModel.DataAnnotations
-@using Microsoft.AspNetCore.Components.Forms
 
 <div class="p-5 py-md-10 px-md-12">
-    <div class="w-100 w-md-50 m-auto">
+    <div class="w-100 w-md-75 m-auto">
         <ShowcaseHeader Title="Fields and forms"
-                        Purpose="Collect and validate typed business data through text, numeric, date, time, masked, and selection inputs."
+                        Purpose="Choose a dedicated demo for each input family. Each page contains real component instances, supported API examples and independent interaction scenarios."
                         Package="Bluent.UI"
                         Namespace="Bluent.UI.Components"
-                        ApiSummary="Value/ValueChanged binding, Size, addons, disabled state, format and mask options, plus EditForm validation."
-                        SourcePath="Fields.razor"
-                        Notes="Labels and validation remain the consumer application's responsibility. Test masks, dates, and localized values against the application's culture and input requirements." />
+                        ApiSummary="Text, numeric, date, time, masked, selection and verification fields, plus checkbox and switch controls."
+                        SourcePath="Pages/Components/Fields.razor"
+                        Notes="This page is an index only. Open an individual demo to explore its controls; use the browser back button or this page to switch families." />
 
-        <h3>Text field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label Text="Example text field" for="textFieldDefault" Class="d-block mb-1"/>
-            <TextField @bind-Value="_textField" id="textFieldDefault"/>
-        </section>
-
-        <h3>Addons</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <TextField @bind-Value="_textField" id="textFieldSearch" aria-label="Search" placeholder="Search..." accesskey="s">
-                <StartAddon>
-                    <Icon Value="@FluentIcons.Search" />
-                </StartAddon>
-                <EndAddon>
-                    <Button Icon="@FluentIcons.Search"
-                            Appearance="ButtonAppearance.Subtle"/>
-                </EndAddon>
-            </TextField>
-        </section>
-
-        <h3>Disabled</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label ForExpression="()=>_disabledTextField" Class="d-block mb-1"/>
-            <TextField @bind-Value="_disabledTextField" disabled>
-                <StartAddon>
-                    <Icon Value="@FluentIcons.Search" />
-                </StartAddon>
-            </TextField>
-        </section>
-
-        <h3>Size</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label Text="Default size" for="smallTextFieldDefault" Class="d-block mb-1"/>
-            <TextField @bind-Value="_smallTextField" id="smallTextFieldDefault">
-                <StartAddon>
-                    <Icon Value="@FluentIcons.People" />
-                </StartAddon>
-            </TextField>
-
-            <Label Text="Small size" for="smallTextFieldCompact" Class="d-block mb-1"/>
-            <TextField @bind-Value="_smallTextField" id="smallTextFieldCompact" Size="FieldSize.Small">
-                <StartAddon>
-                    <Icon Value="@FluentIcons.People" />
-                </StartAddon>
-            </TextField>
-
-            <Label ForExpression="()=>_mediumTextField" Class="d-block mb-1 mt-4"/>
-            <TextField @bind-Value="_mediumTextField" Size="FieldSize.Medium">
-                <StartAddon>
-                    <Icon Value="@FluentIcons.People" />
-                </StartAddon>
-            </TextField>
-
-            <Label ForExpression="()=>_largeTextField" Class="d-block mb-1 mt-4"/>
-            <TextField @bind-Value="_largeTextField" Size="FieldSize.Large">
-                <StartAddon>
-                    <Icon Value="@FluentIcons.People" />
-                </StartAddon>
-            </TextField>
-        </section>
-
-        <h3>Masked field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label ForExpression="()=>_maskPattern" Class="d-block mb-1"/>
-            <TextField @bind-Value="_maskPattern" Size="FieldSize.Small"/>
-
-            <Label ForExpression="()=>_maskedField" Class="d-block mb-1"/>
-            <MaskedField @bind-Value="_maskedField" Mask="@_maskPattern" autocomplete="off"/>
-
-            <pre>
-                Typed value: @_maskedField
-            </pre>
-        </section>
-
-        <h3>Time field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                <Label Text="Time only" for="timeOnlyInput" Class="d-block mb-1"/>
-                <TimeField @bind-Value="_timeOnly" id="timeOnlyInput" Size="FieldSize.Small" autocomplete="off"/>
-                <Label Text="Time only with seconds" for="timeOnlySecondsInput" Class="d-block mb-1 mt-2"/>
-                <TimeField @bind-Value="_timeOnly" id="timeOnlySecondsInput" Seconds Size="FieldSize.Small" autocomplete="off"/>
-                <ValidationMessage For="() => _timeOnly"/>
-            </EditForm>
-            <pre>
-                TimeOnly: @_timeOnly
-            </pre>
-
-            <EditForm Model="this">
-                <Label Text="Date and time" for="dateTimeTimeField" Class="d-block mb-1"/>
-                <TimeField @bind-Value="_dateField" id="dateTimeTimeField" Size="FieldSize.Small" autocomplete="off"/>
-                <ValidationMessage For="() => _dateField"/>
-            </EditForm>
-            <pre>
-                DateTime: @_dateField
-            </pre>
-
-            <EditForm Model="this">
-                <Label Text="Time span" for="timeSpanInput" Class="d-block mb-1"/>
-                <TimeField @bind-Value="_timeSpan" id="timeSpanInput" Size="FieldSize.Small" autocomplete="off"/>
-                <Label Text="Time span with seconds" for="timeSpanSecondsInput" Class="d-block mb-1 mt-2"/>
-                <TimeField @bind-Value="_timeSpan" id="timeSpanSecondsInput" Seconds Size="FieldSize.Small" autocomplete="off"/>
-                <ValidationMessage For="() => _timeSpan"/>
-            </EditForm>
-            <pre>
-                TimeSpan: @_timeSpan
-            </pre>
-        </section>
-
-        <h3>Date field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label for="smallDateField" Text="Small date field" Class="d-block mb-1"/>
-            <DateField @bind-Value="_dateField" id="smallDateField" Size="FieldSize.Small" BindValueEvent="oninput"
-                       autocomplete="off"/>
-
-            <Label Text="Medium date field" for="mediumDateField" Class="d-block mb-1 mt-4"/>
-            <DateField @bind-Value="_dateField" id="mediumDateField" Size="FieldSize.Medium"/>
-
-            <Label for="largeDateField" Text="Large date field" Class="d-block mb-1 mt-4"/>
-            <DateField @bind-Value="_dateField" id="largeDateField" Size="FieldSize.Large"/>
-
-            <Label for="disabledDateField" Text="Disabled date field" Class="d-block mb-1 mt-4"/>
-            <DateField @bind-Value="_dateField" id="disabledDateField" Size="FieldSize.Medium" disabled/>
-            <pre>
-                Date: @_dateField
-            </pre>
-
-            <Label for="monthField" Text="Month field" Class="d-block mb-1 mt-4"/>
-            <DateField @bind-Value="_monthField" id="monthField" Size="FieldSize.Medium"
-                       Mode="CalendarMode.MonthSelect"/>
-            <pre>
-                Date: @_monthField
-            </pre>
-        </section>
-
-        <h3>Numeric field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                <Label ForExpression="()=>_intField" Class="d-block mb-1 mt-4" />
-                <NumericField @bind-Value="_intField" />
-                <ValidationMessage For="() => _intField" />
-
-                <pre>Value: @_intField</pre>
-            </EditForm>
-            <EditForm Model="this">
-                <Label ForExpression="()=>_floatFormat" Class="d-block mb-1 mt-4"/>
-                <TextField @bind-Value="_floatFormat"/>
-
-                <Label ForExpression="()=>_numericFloat" Class="d-block mb-1 mt-4"/>
-                <NumericField @bind-Value="_numericFloat" Format="@_floatFormat"/>
-                <ValidationMessage For="() => _numericFloat"/>
-
-                <pre>Value: @_numericFloat</pre>
-            </EditForm>
-        </section>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                <Label ForExpression="()=>_byteFormat" Class="d-block mb-1 mt-4"/>
-                <TextField @bind-Value="_byteFormat"/>
-
-                <Label ForExpression="()=>_numericByte" Class="d-block mb-1 mt-4"/>
-                <NumericField @bind-Value="_numericByte" Format="@_byteFormat"/>
-                <ValidationMessage For="() => _numericByte"/>
-
-                <pre>Value: @_numericFloat</pre>
-
-            </EditForm>
-        </section>
-       
-        <h3>Numeric TextField</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                <Label ForExpression="()=>_digitOnlyText" Class="d-block mb-1 mt-4"/>
-                <TextField Value="@_digitOnlyText" ValueChanged="@(v => _digitOnlyText = v )" DigitOnly="true"/>
-
-                <Label ForExpression="()=>_englishDigitOnlyText" Class="d-block mb-1 mt-4"/>
-                <TextField @bind-Value="_englishDigitOnlyText" AsciiDigits="true"/>
-
-                <pre>Value: @_numericFloat</pre>
-
-            </EditForm>
-        </section>
-
-        <h3>Minimum and Maximum</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                <Label ForExpression="()=>_decimalFormat" Class="d-block mb-1 mt-4"/>
-                <TextField @bind-Value="_decimalFormat"/>
-
-                <Label ForExpression="()=>_numericDecimal" Class="d-block mb-1 mt-4"/>
-                <NumericField @bind-Value="_numericDecimal" BindValueEvent="oninput" 
-                              Format="@_decimalFormat"
-                              Min="10.5m" 
-                              Max="20.5m"
-                              ParsingErrorMessage="Please enter a valid decimal value."/>
-                <ValidationMessage For="() => _numericDecimal"/>
-
-                <pre>Value: @_numericDecimal.ToString(_decimalFormat)</pre>
-
-            </EditForm>
-        </section>
-        
-        <h3>Converter</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <EditForm Model="this">
-                
-                <div class="d-flex gap-5 align-items-center">
-                    <NumericField TValue="decimal" 
-                                  Value="_kilograms" 
-                                  ValueExpression="() => _kilograms" 
-                                  ValueChanged="KiloChanged"
-                                  BindValueEvent="oninput"
-                                  Min="0"
-                                  Format="G29"/>
-                    <Icon Value="@FluentIcons.ArrowSwap" Class="fs-7"/>
-                    <NumericField TValue="int" 
-                                  Value="_grams" 
-                                  ValueExpression="() => _grams" 
-                                  ValueChanged="GramChanged"
-                                  BindValueEvent="oninput"
-                                  Min="0" 
-                                  Format="N0"/>
+        <h2 class="h4 mt-5">Input fields</h2>
+        <div class="row g-3">
+            @foreach (var demo in _fieldDemos)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <a class="d-block h-100 p-4 rounded-4 shadow-2 text-decoration-none" href="@($"components/{demo.Route}")">
+                        <h3 class="h5 mb-2">@demo.Title</h3>
+                        <p class="mb-0 text-secondary">@demo.Description</p>
+                        <span class="d-inline-block mt-3 fw-semibold">Open demo →</span>
+                    </a>
                 </div>
+            }
+        </div>
 
-            </EditForm>
-        </section>
-
-        <h3>Select field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label ForExpression="()=>_selectField" Class="d-block mb-1 mt-4"/>
-            <SelectField @bind-Value="_selectField">
-                @foreach (var item in _colors)
-                {
-                    <option value="@item">@item</option>
-                }
-            </SelectField>
-        </section>
-
-        <h3>Checkbox</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Checkbox @bind-Value="_checkBox" Label="Checkbox"/>
-        </section>
-
-        <h3>Switch</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Switch @bind-Value="_switch" id="switchAfterLabel" Label="Notifications" />
-            <Switch @bind-Value="_switch" id="switchBeforeLabel" Label="Feature access" LabelPosition="SwitchLabelPosition.Before" />
-            <Switch @bind-Value="_disabledOffSwitch" Label="Disabled notifications" disabled />
-            <Switch @bind-Value="_disabledOnSwitch" Label="Disabled notifications" disabled />
-        </section>
-
-        <h3>Textarea field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label ForExpression="()=>_textareaField" Class="d-block mb-1"/>
-            <TextField @bind-Value="_textareaField" Rows="3"/>
-        </section>
-
-        <h3>OTP Field</h3>
-        <section class="p-7 rounded-5 shadow-3">
-            <Label Text="4-digit verification code" Class="d-block mb-1" />
-            <OtpField @bind-Value="_otpToken" BindValueEvent="oninput" aria-label="4-digit verification code" />
-            <pre class="mt-2">OTP: @_otpToken</pre>
-
-            <Label Text="6-digit password-masked code" Class="d-block mb-1 mt-3" />
-            <OtpField @bind-Value="_otpPin" Length="6" Password="true" BindValueEvent="oninput" aria-label="6-digit masked code" />
-            <p class="small text-secondary mt-2 mb-0">
-                See the full interactive <a href="components/otp-fields">OtpField showcase</a> for AutoSubmit, dynamic lengths, validation, Persian/Arabic-Indic digit normalization, RTL, and 320px responsive examples.
-            </p>
-        </section>
-
+        <h2 class="h4 mt-6">Selection controls</h2>
+        <div class="row g-3">
+            @foreach (var demo in _selectionDemos)
+            {
+                <div class="col-12 col-md-6 col-xl-4">
+                    <a class="d-block h-100 p-4 rounded-4 shadow-2 text-decoration-none" href="@($"components/{demo.Route}")">
+                        <h3 class="h5 mb-2">@demo.Title</h3>
+                        <p class="mb-0 text-secondary">@demo.Description</p>
+                        <span class="d-inline-block mt-3 fw-semibold">Open demo →</span>
+                    </a>
+                </div>
+            }
+        </div>
     </div>
 </div>
 
 @code {
-    [Display(Name = "Verification code")] private string? _otpToken; private string? _otpPin;
+    private static readonly (string Title, string Route, string Description)[] _fieldDemos =
+    [
+        ("TextField", "text-fields", "Text input, multiline entry, addons, sizes, normalization and validation."),
+        ("NumericField", "numeric-fields", "Typed numeric values, float and decimal stepping, bounds, formats and culture."),
+        ("DateField", "date-fields", "DateTime and DateOnly binding, calendar modes, culture, bounds and validation."),
+        ("TimeField", "time-fields", "TimeOnly, DateTime and TimeSpan values, including seconds."),
+        ("MaskedField", "masked-fields", "Regex-based masks, literals, typed values, sizes and RTL."),
+        ("OtpField", "otp-fields", "Length, password masking, AutoSubmit, validation and digit normalization."),
+    ];
 
-    [Display(Name = "Example text field")] private string? _textField;
-    [Display(Name = "Digit only Text")] private string? _digitOnlyText;
-    [Display(Name = "English digit only text")] private string? _englishDigitOnlyText;
-
-    [Display(Name = "Example teaxtarea field")]
-    private string? _textareaField;
-
-    [Display(Name = "Disabled text field")]
-    private string? _disabledTextField;
-
-    [Display(Name = "Small")] private string? _smallTextField;
-
-    [Display(Name = "Medium")] private string? _mediumTextField;
-
-    [Display(Name = "Large")] private string? _largeTextField;
-
-    [Display(Name = "Date field")] private DateTime? _dateField = DateTime.Now.AddDays(-1);
-
-    [Display(Name = "Month field")] private DateTime? _monthField = DateTime.Now;
-
-    [Display(Name = "Nullable int")] private int?  _intField;
-    [Display(Name = "Float field")] private float _numericFloat;
-    [Display(Name = "Byte field")] private byte _numericByte;
-    [Display(Name = "Decimal field")] private Decimal _numericDecimal = 12.50m;
-    [Display(Name = "Kilo grams")] private Decimal _kilograms = 0m;
-    [Display(Name = "Grams")] private int _grams = 0;
-
-    [Display(Name = "Float format")] private string? _floatFormat = "n3";
-    [Display(Name = "Byte format")] private string? _byteFormat = "n3";
-    [Display(Name = "Decimal format")] private string? _decimalFormat = "G29";
-
-    [Display(Name = "Select field")] private string _selectField = "Green";
-
-    private bool? _checkBox;
-
-    private bool _switch;
-    private bool _disabledOffSwitch;
-    private bool _disabledOnSwitch = true;
-
-    [Display(Name = "Masked field")] private string? _maskedField;
-    [Display(Name = "Regular expression")] private string _maskPattern = @"^09\d{2}-\d{3}-\d{4}$";
-
-    [Display(Name = "Time only")] private TimeOnly? _timeOnly = TimeOnly.FromDateTime(DateTime.Now);
-
-    [Display(Name = "Time span")] private TimeSpan _timeSpan = TimeSpan.FromTicks(DateTime.Now.Ticks);
-
-    private List<string> _colors = ["Red", "Green", "Blue"];
-
-    private void KiloChanged(decimal value)
-    {
-        _kilograms = value;
-        _grams = (int)(_kilograms * 1000);
-    }
-    
-    private void GramChanged(int value)
-    {
-        _grams = value;
-        _kilograms = (decimal)_grams / 1000;
-    }
+    private static readonly (string Title, string Route, string Description)[] _selectionDemos =
+    [
+        ("SelectField", "select-fields", "Native single and multiple selection with typed values and validation."),
+        ("Checkbox", "checkboxes", "Boolean and nullable selection states, labels and disabled behavior."),
+        ("Switch", "switches", "On/off state, label placement and disabled presentation."),
+    ];
 }
