@@ -1,7 +1,45 @@
 @inherits LayoutComponentBase
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.Routing
+@using Bluent.UI.Demo.Pages.Shared
 
 @* #425 compatibility host must paint the same theme it uses for text.
    A white body with dark-theme white text made real RTL screenshots unreadable. *@
 <main style="max-width: 72rem; margin: 0 auto; padding: min(2rem, 4vw); min-height: 100vh; background-color: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1);">
-    @Body
+    <DemoPageTransition RouteKey="@_pageTransitionKey">
+        @Body
+    </DemoPageTransition>
 </main>
+
+@code {
+    private string _pageTransitionKey = string.Empty;
+
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        _pageTransitionKey = GetRoutePath(Navigation.Uri);
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        var nextRoutePath = GetRoutePath(args.Location);
+        if (!string.Equals(_pageTransitionKey, nextRoutePath, StringComparison.OrdinalIgnoreCase))
+            _ = InvokeAsync(() =>
+            {
+                _pageTransitionKey = nextRoutePath;
+                StateHasChanged();
+            });
+    }
+
+    private string GetRoutePath(string absoluteUri)
+    {
+        var relativeUri = Navigation.ToBaseRelativePath(absoluteUri);
+        var path = relativeUri.Split('?', 2)[0].Split('#', 2)[0];
+        return path.TrimEnd('/');
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

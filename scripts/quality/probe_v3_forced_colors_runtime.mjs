@@ -28,6 +28,9 @@ function check(label,ok,observed){
  results.push({label,ok:!!ok,observed});
  if(!ok)throw Error(label+": "+JSON.stringify(observed));
 }
+// getBoundingClientRect() can vary by tiny fractions across media emulation.
+// Preserve layout within 0.1 CSS px without requiring binary float equality.
+const sameGeometry=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=0.1;
 class CDP {
  constructor(url){this.url=url;this.id=1;this.pending=new Map();}
  async connect(){
@@ -80,11 +83,11 @@ try{
   await cdp.js("document.getElementById('v3-fa-button').focus()");
   await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"active"},{name:"prefers-reduced-motion",value:"no-preference"}]});
   const onlyForced=await cdp.js("(()=>{const h=document.querySelector('.v3-lab-surface'),b=document.getElementById('v3-fa-button'),r=b.getBoundingClientRect(),s=getComputedStyle(h);return {forced:matchMedia('(forced-colors: active)').matches,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,motion:s.getPropertyValue('--bui-v3-motion-duration-fast').trim(),action:s.getPropertyValue('--bui-v3-action-background').trim(),focus:s.getPropertyValue('--bui-v3-border-focus').trim(),focusVisible:b.matches(':focus-visible'),w:r.width,h:r.height};})()");
-  check(mode+" forced colors only, without reduced motion",onlyForced.forced&&!onlyForced.reduced&&onlyForced.motion==="150ms"&&onlyForced.action==="ButtonFace"&&onlyForced.focus==="Highlight"&&onlyForced.focusVisible&&onlyForced.w===baseline.faceWidth&&onlyForced.h===baseline.faceHeight,onlyForced);
+  check(mode+" forced colors only, without reduced motion",onlyForced.forced&&!onlyForced.reduced&&onlyForced.motion==="150ms"&&onlyForced.action==="ButtonFace"&&onlyForced.focus==="Highlight"&&onlyForced.focusVisible&&sameGeometry(onlyForced.w,baseline.faceWidth)&&sameGeometry(onlyForced.h,baseline.faceHeight),onlyForced);
   await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"active"},{name:"prefers-reduced-motion",value:"reduce"}]});
   const button=await cdp.js("(()=>{const h=document.querySelector('.v3-lab-surface'),b=document.getElementById('v3-fa-button'),s=getComputedStyle(b),root=getComputedStyle(h),r=b.getBoundingClientRect();return {forced:matchMedia('(forced-colors: active)').matches,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,focused:document.activeElement===b,visible:b.matches(':focus-visible'),outline:s.outlineStyle,width:parseFloat(s.outlineWidth),color:s.outlineColor,action:root.getPropertyValue('--bui-v3-action-background').trim(),focus:root.getPropertyValue('--bui-v3-border-focus').trim(),motion:root.getPropertyValue('--bui-v3-motion-duration-fast').trim(),faceWidth:r.width,faceHeight:r.height};})()");
   check(mode+" browser media emulation activated",button.forced&&button.reduced,button);
-  check(mode+" keyboard Button focus visible without layout shift",button.focused&&button.visible&&button.outline!=="none"&&button.width>=2&&button.faceWidth===baseline.faceWidth&&button.faceHeight===baseline.faceHeight,button);
+  check(mode+" keyboard Button focus visible without layout shift",button.focused&&button.visible&&button.outline!=="none"&&button.width>=2&&sameGeometry(button.faceWidth,baseline.faceWidth)&&sameGeometry(button.faceHeight,baseline.faceHeight),button);
   // Only assert system colors for the explicitly opted-in token overlay.
   check(mode+" forced system tokens and reduced motion",button.action==="ButtonFace"&&button.focus==="Highlight"&&button.motion==="0ms"&&button.color!=="rgba(0, 0, 0, 0)",button);
   await cdp.js("document.getElementById('v3-experiment-name').focus()");
@@ -94,7 +97,7 @@ try{
   await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"none"},{name:"prefers-reduced-motion",value:"no-preference"}]});
   await cdp.js("document.getElementById('v3-experiment-name').blur()");
   const reset=await cdp.js("(()=>{const h=document.querySelector('.v3-lab-surface'),b=document.getElementById('v3-fa-button');return {forced:matchMedia('(forced-colors: active)').matches,mode:h.dataset.buiTheme,action:getComputedStyle(h).getPropertyValue('--bui-v3-action-background').trim(),motion:getComputedStyle(h).getPropertyValue('--bui-v3-motion-duration-fast').trim(),faceWidth:b.getBoundingClientRect().width,faceHeight:b.getBoundingClientRect().height};})()");
-  check(mode+" forced colors reset without leaking into next scenario",!reset.forced&&reset.mode===mode&&reset.action===baseline.action&&reset.motion==="150ms"&&reset.faceWidth===baseline.faceWidth&&reset.faceHeight===baseline.faceHeight,{baseline,reset});
+  check(mode+" forced colors reset without leaking into next scenario",!reset.forced&&reset.mode===mode&&reset.action===baseline.action&&reset.motion==="150ms"&&sameGeometry(reset.faceWidth,baseline.faceWidth)&&sameGeometry(reset.faceHeight,baseline.faceHeight),{baseline,reset});
   await cdp.send("Emulation.setEmulatedMedia",{features:[]});
   const restoredHostPreference=await cdp.js("matchMedia('(prefers-reduced-motion: reduce)').matches");
   check(mode+" original host motion preference restored",restoredHostPreference===hostPreference,{hostPreference,restoredHostPreference});
@@ -131,7 +134,7 @@ try{
     got.motion===media.ms&&got.source.toLowerCase()===expected.toLowerCase()&&got.width>0&&got.height>0&&
     (forced?(got.action==="ButtonFace"&&got.focus==="Highlight"&&got.visible):
             (got.action===baseline.action&&got.source===baseline.source))&&
-    (!baseline||(got.width===baseline.width&&got.height===baseline.height)),
+    (!baseline||(sameGeometry(got.width,baseline.width)&&sameGeometry(got.height,baseline.height))),
     got);
    // #418 accepted host-aware opt-in mapping: test the generated candidate
    // in actual Blazor during all four media states for 10 brands x two themes.
@@ -155,8 +158,8 @@ try{
      fieldCase.underlineColor!=="rgba(0, 0, 0, 0)"&&
      (!forced||fieldCase.underlineColor===fieldCase.systemHighlight)&&
      !fieldCase.transform.includes("matrix(0,")&&
-     fieldCase.faceWidth===baselineField.faceWidth&&
-     fieldCase.faceHeight===baselineField.faceHeight,fieldCase);
+     sameGeometry(fieldCase.faceWidth,baselineField.faceWidth)&&
+     sameGeometry(fieldCase.faceHeight,baselineField.faceHeight),fieldCase);
    await cdp.js('document.getElementById("v3-fa-button").focus()');
   }
   await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"forced-colors",value:"none"},{name:"prefers-reduced-motion",value:"no-preference"}]});

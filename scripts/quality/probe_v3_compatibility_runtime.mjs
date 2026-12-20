@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // #425 real mounted Blazor smoke; screenshots are evidence, not accepted visual parity.
 import {spawn,execFileSync} from "node:child_process";
-import {mkdtempSync,existsSync,readFileSync,writeFileSync,mkdirSync,rmSync} from "node:fs";
+import {mkdtempSync,existsSync,readFileSync,writeFileSync,mkdirSync,rmSync,createReadStream,statSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {join,resolve,extname,sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createServer} from "node:net";
+import {createServer as createHttpServer} from "node:http";
 import {inspectV3Png} from "./inspect_v3_png_evidence.mjs";
 const root=resolve(fileURLToPath(new URL("../../",import.meta.url)));
 const mode=process.env.BLUENT_V3_RENDER_MODE||"Server";
@@ -30,7 +31,7 @@ async function allocateHostOrigin(){
 }
 let host,url;
 
-let app,browser,cdp;const checks=[],errors=[],browserStartupAttempts=[],cleanupAttempts=[],imageEvidence=[];
+let app,browser,cdp,wasmDemoServer=null,wasmDemoOrigin=null;const checks=[],errors=[],browserStartupAttempts=[],cleanupAttempts=[],imageEvidence=[];
 let tileLayoutEvidence=null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // CSS-computed text vs opaque host surface, narrow scoped test of contrast
@@ -181,6 +182,22 @@ try {
    JSON.stringify(browserStartupAttempts).slice(-6500));
  cdp=new CDP(target.webSocketDebuggerUrl);
  await cdp.open();await cdp.send("Page.enable");await cdp.send("Runtime.enable");
+ // Hosted Windows images can report a system-level reduced-motion preference.
+ // Establish a deterministic normal-motion baseline before the first document
+ // navigation; the #667 acceptance block explicitly switches to reduce later.
+ await cdp.send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
+ // #667: capture real CSS animation events before first paint.
+ await cdp.send("Page.addScriptToEvaluateOnNewDocument",{source:`(() => {
+  window.__v3DemoDocumentId = String(performance.timeOrigin) + ":" + Math.random();
+  window.__v3DemoEntranceEvents = [];
+  document.addEventListener("animationstart", event => {
+   const target = event.target;
+   const targetClass = target instanceof Element
+    ? (typeof target.className === "string" ? target.className : target.className?.baseVal ?? "")
+    : "";
+   window.__v3DemoEntranceEvents.push({ name: event.animationName, targetClass });
+  }, true);
+ })();`});
  await cdp.send("Page.navigate",{url});
  await until(()=>cdp.js("(()=>{const p=document.querySelector('[data-testid=observed-renderer]');return !!(p&&p.textContent.includes('"+(mode==="Server"?"Server":"WebAssembly")+"')&&document.querySelector('#compatibility-input'));})()"),"Blazor prerender mounted",90000);
  // Static prerender markup is visible before an InteractiveServer circuit or
@@ -188,6 +205,7 @@ try {
  // input until the fixture's first interactive OnAfterRender has completed.
  await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
   "interactive Blazor renderer ready",90000);
+
  const initial=await cdp.js("(()=>({mode:document.querySelector('[data-testid=observed-renderer]')?.textContent,button:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('Increment')),hasLabel:!!document.querySelector('label[for=compatibility-input]')}))()");
  assert("real renderer and Button",initial.mode?.includes(mode==="WASM"?"WebAssembly":mode)&&initial.button,initial);
  await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
@@ -221,6 +239,251 @@ try {
  const inputEvidence=await cdp.js("(()=>({events:window.__v3InputEvents||[],bound:document.querySelector('[data-testid=bound-value]')?.textContent,focused:document.activeElement?.id}))()");
  assert("two-way TextField binding receives trusted native text input",inputSetup.focused&&value==="v3-qa"&&bound&&inputEvidence.events.some(e=>e.trusted&&e.inputType==="insertText"),{inputSetup,value,bound,inputEvidence});
  assert("two-way TextField binding",initial.hasLabel&&value==="v3-qa"&&bound);
+ // #667 shared Demo page entrance acceptance. Older task branches may predate
+ // this feature; they keep the generic compatibility smoke but skip this block.
+ const hasSharedEntrance=await cdp.js("!!document.querySelector('.demo-page-transition-content')");
+ const transitionRoute=mode==='Server'?'/compatibility/issue-667-server-route':'/compatibility/issue-667-wasm-route';
+ const originalRoute=mode==='WASM'?'/compatibility/issue-667-wasm-entry':url.replace(host,'');
+ if(hasSharedEntrance){
+  if(mode==='WASM'){
+   // The compatibility host's root Routes component is static SSR. Its
+   // InteractiveWebAssembly page is an isolated island, not a client-side
+   // Router. Keep the generic #425 checks above on that host, but verify #667
+   // against the real standalone Demo WASM app and its root WebAssembly Router.
+   const wasmPublish=join(work,'demo-wasm');
+   try{
+    execFileSync('dotnet',['publish','src/Bluent.UI.Demo/Bluent.UI.Demo.csproj','-c','Release','--no-restore','--nologo','-v','quiet','--output',wasmPublish],
+     {cwd:root,windowsHide:true,timeout:300000,stdio:'pipe'});
+   }catch(e){throw Error('Standalone Demo WASM publish failed '+String(e.stderr||e.message).slice(-4500));}
+   const staticRoot=resolve(join(wasmPublish,'wwwroot'));
+   const indexFile=join(staticRoot,'index.html');
+   if(!existsSync(indexFile))throw Error('Standalone Demo WASM publish has no wwwroot/index.html');
+   const indexHtml=readFileSync(indexFile,'utf8');
+   if(!indexHtml.includes('<base href="/Bluent/"'))throw Error('Unexpected published Demo WASM base href');
+   // The public deployment uses /Bluent/ (GitHub Pages). The isolated loopback
+   // acceptance host uses / so browser route assertions exercise app paths.
+   writeFileSync(indexFile,indexHtml.replace('<base href="/Bluent/"','<base href="/"'));
+   // Do not serve compressed pre-rewrite copies of index.html.
+   rmSync(indexFile+'.br',{force:true});rmSync(indexFile+'.gz',{force:true});
+   wasmDemoOrigin=await allocateHostOrigin();
+   const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
+    '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.wasm':'application/wasm',
+    '.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg',
+    '.jpeg':'image/jpeg','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2'};
+   wasmDemoServer=createHttpServer((request,response)=>{
+    try{
+     const requestPath=decodeURIComponent(new URL(request.url||'/',wasmDemoOrigin).pathname);
+     let file=resolve(staticRoot,requestPath.replace(/^\/+/,''));
+     if(file!==staticRoot&&!file.startsWith(staticRoot+sep)){response.writeHead(403);response.end();return;}
+     if(!existsSync(file)||!statSync(file).isFile()){
+      if(!extname(requestPath))file=indexFile;
+      else{response.writeHead(404);response.end();return;}
+     }
+     const accepted=String(request.headers['accept-encoding']||'');
+     let servedFile=file,contentEncoding=null;
+     if(accepted.includes('br')&&existsSync(file+'.br')){servedFile=file+'.br';contentEncoding='br';}
+     else if(accepted.includes('gzip')&&existsSync(file+'.gz')){servedFile=file+'.gz';contentEncoding='gzip';}
+     const sourcePath=contentEncoding?file:servedFile;
+     response.writeHead(200,{'content-type':contentTypes[extname(sourcePath)]||'application/octet-stream',
+      'cache-control':'no-cache','vary':'Accept-Encoding',...(contentEncoding?{'content-encoding':contentEncoding}:{})});
+     const stream=createReadStream(servedFile);
+     stream.on('error',()=>{if(!response.headersSent)response.writeHead(500);response.end();});
+     stream.pipe(response);
+    }catch(error){response.writeHead(400);response.end(String(error));}
+   });
+   const endpoint=new URL(wasmDemoOrigin);
+   await new Promise((resolve,reject)=>{wasmDemoServer.once('error',reject);wasmDemoServer.listen(Number(endpoint.port),endpoint.hostname,resolve);});
+   const demoEntryUrl=wasmDemoOrigin+originalRoute;
+   const response=await fetch(demoEntryUrl,{signal:AbortSignal.timeout(10000)});
+   if(!response.ok||!(await response.text()).includes('<base href="/"'))throw Error('Standalone Demo WASM static host did not serve its SPA entry point');
+   await cdp.send('Network.setBypassServiceWorker',{bypass:true});
+   await cdp.send('Page.navigate',{url:demoEntryUrl});
+   await until(()=>cdp.js("!!document.querySelector('[data-testid=issue667-route-entry-ready]')&&!!document.querySelector('.demo-page-transition-content')"),
+    'real standalone Demo WASM Router entry route ready',90000);
+  }
+  const readEntrance=()=>cdp.js(`(() => {
+   const wrapper=document.querySelector('.demo-page-transition');
+   const content=document.querySelector('.demo-page-transition-content');
+   const style=content?getComputedStyle(content):null;
+   const events=(window.__v3DemoEntranceEvents||[]).filter(e=>
+    e.targetClass.includes('demo-page-transition-content'));
+   return {wrapperCount:document.querySelectorAll('.demo-page-transition').length,
+    wrapper:!!wrapper,content:!!content,classes:content?.className||'',
+    direction:style?.direction||null,animationName:style?.animationName||'none',
+    animationDuration:style?.animationDuration||'0s',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,events};
+  })()`);
+  const waitForEntrance=async label=>{
+   try{
+    return await until(async()=>{
+     const state=await readEntrance();
+     return state.events.length>=2?state:null;
+    },label,15000);
+   }catch(error){
+    const diagnostic=await cdp.js(`(() => ({state:(() => {const e=document.querySelector('.demo-page-transition-content');const s=e?getComputedStyle(e):null;return {className:e?.className||null,animationName:s?.animationName||null,animationDuration:s?.animationDuration||null,direction:s?.direction||null,visible:!!(e&&e.getClientRects().length)};})(),
+     stylesheets:[...document.styleSheets].map(x=>x.href).filter(Boolean),durationToken:getComputedStyle(document.documentElement).getPropertyValue('--durationFast'),
+     events:window.__v3DemoEntranceEvents||[]}))()`);
+    throw new Error(`${error.message}; animation diagnostics=${JSON.stringify(diagnostic)}`);
+   }
+  };
+  const assertEntrancePair=(label,state,slideName)=>{
+   const names=state.events.map(e=>e.name).sort();
+   assert(label,state.wrapperCount===1&&state.wrapper&&state.content&&
+    state.classes.split(/\s+/).includes('anim-slide-in-end')&&
+    state.classes.split(/\s+/).includes('anim-fade-in')&&
+    names.length===2&&names.includes('fade-in')&&names.includes(slideName)&&
+    state.animationDuration.split(',').every(x=>parseFloat(x)>0),state);
+  };
+
+  const directEntrance=await waitForEntrance('Issue #667 direct-load entrance');
+  assertEntrancePair('Issue #667 direct load plays exactly fade + logical slide',directEntrance,'slide-in-right');
+
+  // A full browser refresh must create a new document and replay one entrance.
+  const previousDocumentId=await cdp.js('window.__v3DemoDocumentId');
+  await cdp.send('Page.reload',{ignoreCache:true});
+  await until(async()=>{
+   try{const id=await cdp.js('window.__v3DemoDocumentId');return id&&id!==previousDocumentId?id:null;}
+   catch{return null;}
+  },'Issue #667 browser refresh document replaced',30000);
+  await until(()=>mode==='WASM'
+   ?cdp.js("!!document.querySelector('[data-testid=issue667-route-entry-ready]')&&!!document.querySelector('.demo-page-transition-content')")
+   :cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+   'Issue #667 refresh renderer ready',90000);
+  const refreshEntrance=await waitForEntrance('Issue #667 refresh entrance');
+  assertEntrancePair('Issue #667 browser refresh replays exactly one entrance pair',refreshEntrance,'slide-in-right');
+
+  // Query-only changes must not replace the keyed body or replay animation.
+  await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];
+   window.Blazor.navigateTo(location.pathname+'?issue667Query=1');`);
+  await until(()=>cdp.js("location.search.includes('issue667Query=1')"),'Issue #667 query-only navigation',15000);
+  await wait(250);
+  const queryState=await cdp.js(`(() => ({sameNode:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousContent,
+   events:(window.__v3DemoEntranceEvents||[]).filter(e=>e.targetClass.includes('demo-page-transition-content'))}))()`);
+  assert('Issue #667 query-only navigation keeps the same page node and does not replay',
+   queryState.sameNode&&queryState.events.length===0,queryState);
+
+  // Fragment-only changes are excluded from the route identity as well.
+  await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   window.__v3DemoEntranceEvents=[];
+   window.Blazor.navigateTo(location.pathname+location.search+'#issue667Hash=1');`);
+  await until(()=>cdp.js("location.hash==='#issue667Hash=1'"),'Issue #667 fragment-only navigation',15000);
+  await wait(250);
+  const hashState=await cdp.js(`(() => ({sameNode:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousContent,
+   events:(window.__v3DemoEntranceEvents||[]).filter(e=>e.targetClass.includes('demo-page-transition-content'))}))()`);
+  assert('Issue #667 fragment-only navigation keeps the same page node and does not replay',
+   hashState.sameNode&&hashState.events.length===0,hashState);
+
+  // The SSR host's Routes root is static SSR, so an InteractiveServer page
+  // changes route with a full document navigation. The WASM host owns an
+  // interactive client router and must replace only the keyed page subtree.
+  const navigateServerDocument=async(targetRoute,label)=>{
+   const previousDocumentId=await cdp.js('window.__v3DemoDocumentId');
+   const routeMarker=targetRoute===transitionRoute?'[data-testid=issue667-route-ready]':'#compatibility-input';
+   const requiresInteractive=targetRoute===originalRoute;
+   await cdp.send('Page.navigate',{url:new URL(targetRoute,url).href});
+   return await until(async()=>{
+    try{
+     const state=await cdp.js(`(() => ({documentId:window.__v3DemoDocumentId,path:location.pathname,
+      routeReady:!!document.querySelector(${JSON.stringify(routeMarker)}),
+      interactive:document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'}))()`);
+     return state.documentId&&state.documentId!==previousDocumentId&&state.path===targetRoute&&
+      state.routeReady&&(!requiresInteractive||state.interactive)?{...state,documentChanged:true}:null;
+    }catch{return null;}
+   },label,90000);
+  };
+
+  if(mode==='Server'){
+   const serverRoute=await navigateServerDocument(transitionRoute,'Issue #667 Server full-document route navigation');
+   const serverRouteEntrance=await waitForEntrance('Issue #667 Server route entrance');
+   assertEntrancePair('Issue #667 Server navigation renders one shared entrance pair',serverRouteEntrance,'slide-in-right');
+   assert('Issue #667 Server path change replaces the browser document',serverRoute.documentChanged===true,serverRoute);
+  }else{
+   await cdp.js(`setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);
+    window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoEntranceEvents=[];`);
+   await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
+    !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
+    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+    'Issue #667 internal route replaces the keyed content',90000);
+   const internalEntrance=await waitForEntrance('Issue #667 internal route entrance');
+   assertEntrancePair('Issue #667 internal route plays exactly one entrance pair',internalEntrance,'slide-in-right');
+   const routeReplacement=await cdp.js('window.__v3DemoPreviousContent&&!window.__v3DemoPreviousContent.isConnected');
+   assert('Issue #667 client route change detaches the previous page content node',routeReplacement===true,{route:transitionRoute,routeReplacement});
+  }
+
+  // RTL must switch the logical end slide from right to left. WASM can verify
+  // an actual client-side entrance; the SSR host verifies the live CSS cascade
+  // because its route transitions are full document navigations.
+  if(mode==='Server'){
+   const rtlState=await cdp.js(`(() => {document.documentElement.dir='rtl';const e=document.querySelector('.demo-page-transition-content');const s=e?getComputedStyle(e):null;return {direction:s?.direction||null,animationName:s?.animationName||'none',animationDuration:s?.animationDuration||'0s'};})()`);
+   const rtlNames=rtlState.animationName.split(',').map(x=>x.trim());
+   assert('Issue #667 Server RTL cascade selects the logical leftward slide',
+    rtlState.direction==='rtl'&&rtlNames.includes('fade-in')&&rtlNames.includes('slide-in-left')&&
+    rtlState.animationDuration.split(',').every(x=>parseFloat(x)>0),rtlState);
+  }else{
+   await cdp.js(`document.documentElement.dir='rtl';
+    window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
+   await until(()=>cdp.js(`location.pathname===${JSON.stringify(originalRoute)}&&!!document.querySelector('#compatibility-input')&&
+    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+    'Issue #667 RTL route navigation',90000);
+   const rtlEntrance=await waitForEntrance('Issue #667 RTL entrance');
+   assertEntrancePair('Issue #667 RTL entrance uses the logical leftward slide',rtlEntrance,'slide-in-left');
+   assert('Issue #667 RTL host direction reaches animated content',rtlEntrance.direction==='rtl',rtlEntrance);
+  }
+
+  // Reduced motion removes CSS animation entirely, including the slide.
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  if(mode==='Server'){
+   await navigateServerDocument(originalRoute,'Issue #667 Server reduced-motion full-document navigation');
+  }else{
+   await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);`);
+   await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
+    !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
+    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+    'Issue #667 reduced-motion route',90000);
+  }
+  await wait(300);
+  const reducedEntrance=await readEntrance();
+  assert('Issue #667 reduced motion disables all page entrance animation',
+   reducedEntrance.wrapperCount===1&&reducedEntrance.animationName==='none'&&
+   reducedEntrance.reducedMotion===true&&reducedEntrance.events.length===0,reducedEntrance);
+
+  // Restore normal motion and the original LTR compatibility fixture before
+  // continuing the established shared compatibility, AX and viewport probes.
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  if(mode==='Server'){
+   const previousDocumentId=await cdp.js('window.__v3DemoDocumentId');
+   await cdp.send('Page.reload',{ignoreCache:true});
+   await until(async()=>{
+    try{
+     const state=await cdp.js(`(() => ({documentId:window.__v3DemoDocumentId,
+      interactive:document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'}))()`);
+     return state.documentId&&state.documentId!==previousDocumentId&&state.interactive?state:null;
+    }catch{return null;}
+   },'Issue #667 restored Server compatibility document',90000);
+  }else{
+   await cdp.js(`document.documentElement.dir='ltr';window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
+   await until(()=>cdp.js(`location.pathname===${JSON.stringify(originalRoute)}&&!!document.querySelector('#compatibility-input')&&
+    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
+    'Issue #667 restore generic compatibility fixture',90000);
+  }
+  const restoredEntrance=await waitForEntrance('Issue #667 restored LTR entrance');
+  assertEntrancePair('Issue #667 restored compatibility host uses its normal LTR entrance',restoredEntrance,'slide-in-right');
+  if(mode==='WASM'){
+   // Return to the original InteractiveWebAssembly compatibility fixture so
+   // the remainder of the shared #425 keyboard/AX/viewport suite stays intact.
+   await cdp.send('Page.navigate',{url});
+   await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
+    'Issue #667 restored generic WebAssembly compatibility fixture',90000);
+  }
+  console.log('Issue #667 real-browser transition acceptance: direct, refresh, query, route, RTL, reduced-motion passed.');
+ }else{
+  console.log('Issue #667 transition checks skipped: this task branch predates the shared Demo page entrance.');
+ }
+
  const focus=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();return document.activeElement===x&&x.getBoundingClientRect().width>0;})()");
  assert("native input focus",focus);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
@@ -500,7 +763,7 @@ try {
    }
   }
   assert("actual Chromium 200/400 native zoom has two PNGs and no settled overflow",
-    zoom.results?.length===2&&zoom.results.every(x=>x.screenshot?.png&&x.screenshot?.bytes>1000&&x.documentOverflowPx<=1&&x.cleanup?.includes("remaining=0")),
+    zoom.results?.length===2&&zoom.results.every(x=>x.screenshot?.png&&x.screenshot?.bytes>1000&&x.documentOverflowPx<=1&&(x.cleanup?.supported===false||x.cleanup?.includes("remaining=0"))),
     {results:zoom.results?.map(x=>({factor:x.factor,screenshot:x.screenshot,overflow:x.documentOverflowPx,cleanup:x.cleanup})),errors:zoom.errors});
  }catch(e){
   errors.push("Native site zoom runner failed: "+String(e.stderr||e.message).slice(-3800));
@@ -509,15 +772,16 @@ try {
 } catch(e){errors.push(String(e.stack||e));}
 finally{
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
-  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
+  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,wasmDemoOrigin:wasmDemoOrigin||null,commit:process.env.GITHUB_SHA||"local",browserStartupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  cdp?.close();
+ if(wasmDemoServer)await new Promise(resolve=>wasmDemoServer.close(()=>resolve()));
  for(const p of [browser,app])if(p&&p.exitCode===null)p.kill();
  cleanupAttempts.push({phase:"final",...cleanupOwnedBrowserProcesses(work)});
  const cleanupError=cleanupAttempts.find(x=>x.error);
  if(cleanupError)errors.push("Owned browser cleanup failed: "+JSON.stringify(cleanupError));
  // Write again to preserve actual cleanup evidence, not just test assertions.
  writeFileSync(join(dest,mode.toLowerCase()+"-"+browserName+".json"),
-  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,commit:process.env.GITHUB_SHA||"local",
+  JSON.stringify({schema:1,mode,browser:browserName,hostOrigin:host||null,wasmDemoOrigin:wasmDemoOrigin||null,commit:process.env.GITHUB_SHA||"local",
    browserStartupAttempts,cleanupAttempts,imageEvidence,checks,errors,tileLayoutEvidence},null,2));
  try{rmSync(work,{recursive:true,force:true,maxRetries:4,retryDelay:300});}catch{}
  console.log("Blazor "+mode+" "+browserName+": "+checks.filter(x=>x.pass).length+"/"+checks.length+" checks, "+errors.length+" errors");

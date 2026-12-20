@@ -96,6 +96,8 @@
       <AdditionalFiles Include="Pages\Components\Trees.razor" />
       <AdditionalFiles Include="Pages\Components\Wizards.razor" />
       <AdditionalFiles Include="Pages\css-classes\Radius.razor" />
+      <AdditionalFiles Include="Pages\Issue667WebAssemblyEntryProbe.razor" />
+      <AdditionalFiles Include="Pages\Issue667WebAssemblyRouteProbe.razor" />
       <AdditionalFiles Include="Pages\Home.razor" />
       <AdditionalFiles Include="Pages\Test.razor" />
     </ItemGroup>

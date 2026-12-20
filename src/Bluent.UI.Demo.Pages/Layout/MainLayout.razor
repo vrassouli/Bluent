@@ -2,6 +2,7 @@
 @implements IDisposable
 @using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.JSInterop
+@using Bluent.UI.Demo.Pages.Shared
 @inject NavigationManager Navigation
 @inject IJSRuntime Js
 <div class="page">
@@ -13,7 +14,9 @@
             <Side Expanded="_expanded" />
         </div>
         <div class="page-content" @ref="_pageContent">
-            @Body
+            <DemoPageTransition RouteKey="@_pageTransitionKey">
+                @Body
+            </DemoPageTransition>
         </div>
     </div>
 </div>
@@ -25,9 +28,11 @@
     private bool _viewportInitialized;
     private bool _resetScrollPosition;
     private ElementReference _pageContent;
+    private string _pageTransitionKey = string.Empty;
 
     protected override void OnInitialized()
     {
+        _pageTransitionKey = GetRoutePath(Navigation.Uri);
         Navigation.LocationChanged += OnLocationChanged;
     }
 
@@ -52,6 +57,12 @@
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
     {
+        var nextRoutePath = GetRoutePath(args.Location);
+        if (!string.Equals(_pageTransitionKey, nextRoutePath, StringComparison.OrdinalIgnoreCase))
+            _pageTransitionKey = nextRoutePath;
+
+        // Preserve the existing shell behavior for every location change; only the
+        // animation identity is restricted to actual route-path changes.
         _resetScrollPosition = true;
         _ = InvokeAsync(async () =>
         {
@@ -60,6 +71,13 @@
 
             StateHasChanged();
         });
+    }
+
+    private string GetRoutePath(string absoluteUri)
+    {
+        var relativeUri = Navigation.ToBaseRelativePath(absoluteUri);
+        var path = relativeUri.Split('?', 2)[0].Split('#', 2)[0];
+        return path.TrimEnd('/');
     }
 
     public void Dispose()
