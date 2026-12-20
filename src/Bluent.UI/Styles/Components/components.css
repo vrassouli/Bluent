@@ -7836,7 +7836,7 @@ button.bui-tag:disabled {
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase200);
-  transition-property: all;
+  transition-property: opacity, transform;
   transition-duration: var(--durationSlower);
   transition-timing-function: var(--curveDecelerateMid);
   opacity: 0;

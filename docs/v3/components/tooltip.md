@@ -93,13 +93,25 @@ The tooltip surface has a component-local maximum width of 240px, constrained by
 
 The surface uses the active Bluent Light/Dark appearance styles. Reduced-motion preferences disable its transition. The browser positioning layer owns viewport collision handling; the surface is rendered through the shared container rather than clipped into the trigger's local layout.
 
+### Placement-aware entrance motion — Issue #656
+
+Tooltip opening waits for the current Floating UI positioning result before revealing the surface. The final coordinates are committed first; then the resolved physical placement (after flip/shift) selects the directional entrance offset and matching transform-origin. Only opacity and transform are animated. Left and top are never interpolated from the surface's initial viewport origin.
+
+The existing 6/5 anchor offsets and all 12 requested placements remain unchanged. Start/end transform alignment follows the trigger's computed LTR/RTL direction. A superseded or detached positioning request cannot overwrite a newer placement. Ordinary Popovers retain their existing non-awaited opening lifecycle.
+
+The shared Popover host also accounts for browser event ordering: pointerenter precedes the corresponding pointermove. The first real mouse/pen entry is accepted when its coordinates differ from the last recorded pointer position; a layout/scroll-only enter at unchanged coordinates remains ignored.
+
+See the [Issue #656 motion contract](../design/TOOLTIP-ANIMATION-DESIGN-AND-API-CONTRACT.md) and [Issue #656 browser evidence](../quality/evidence/issue-656/README.md).
+
 ## Hosting and limitations
 
 Tooltips depend on the interactive service/container and browser positioning lifecycle. Static SSR markup alone does not demonstrate visible positioning or show/hide behavior. The existing 2.x reference remains authoritative for released Bluent packages; this page describes only the unreleased v3 task branch.
 
 ## Design and evidence
 
-- [Tooltip design/API contract](../design/TOOLTIP-DESIGN-AND-API-CONTRACT.md)
+- [Tooltip design/API contract — #456](../design/TOOLTIP-DESIGN-AND-API-CONTRACT.md)
+- [Tooltip animation design/API contract — #656](../design/TOOLTIP-ANIMATION-DESIGN-AND-API-CONTRACT.md)
+- [Issue #656 evidence matrix](../quality/evidence/issue-656/README.md)
 - [Figma working board — Tooltip #456](https://www.figma.com/design/JfxkDgSbNr8W0ppUZPQPHc?node-id=184-27)
 - Light component set: node `184:14`
 - Dark component set: node `185:22`

@@ -56,3 +56,32 @@ dotnet test Bluent.sln --configuration Release --no-build
 The focused Tooltip tests cover HtmlRenderer surface semantics, the decorative arrow, JS serialization of the internal flag, and the ordinary Popover default. HtmlRenderer does not prove browser pointer travel, Escape behavior, live parameter replacement, viewport positioning, RTL, forced colors or browser hydration. Record actual Chrome/Edge × WebAssembly/production-published InteractiveServer runtime evidence separately. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver evidence remain separate gates; do not infer them from Chromium AX or browser-emulated media features.
 
 Never merge v3 into stable Dev/main, publish stable packages, release or deploy from this task. PR base is `bluent-v3` only.
+
+## Issue #656 — placement-aware animation (task addendum)
+
+- Issue: https://github.com/vrassouli/Bluent/issues/656
+- Task branch: v3/issue-656-tooltip-animation → bluent-v3; keep this addendum distinct from the original #456 task branch record.
+- Canonical motion contract: docs/v3/design/TOOLTIP-ANIMATION-DESIGN-AND-API-CONTRACT.md.
+- Owned Penpot: Bluent v3 Design System, page 138 · Tooltip placement-aware motion · #656 · DRAFT, board node 7a328fe9-730b-808a-8009-2021bbcbc6f7. This is an editable AI-authored engineering proposal, not independent human sign-off.
+- Implementation: src/Bluent.UI.Scripts/src/Popover/Popover.ts, src/Bluent.UI/Styles/Components/_tooltip.scss.
+- Tests: tests/RegexSampleGeneratorTest/TooltipSurfaceContractTests.cs.
+- Browser runner/probe: scripts/quality/run_v3_tooltip_animation.ps1, scripts/quality/probe_v3_tooltip_animation.mjs.
+- Evidence: docs/v3/quality/evidence/issue-656/README.md; review record: docs/v3/quality/reviews/issue-656.md.
+
+### Motion/lifecycle rules
+
+- For Tooltip only, await the current Floating UI computePosition result before adding the visible show class. Commit final left/top first.
+- Apply the physical placement returned by Floating UI after collision handling. Do not assume the requested placement survives flip/shift.
+- Animate only opacity and transform. Never animate left/top; never interpolate from viewport origin.
+- Set transform-origin to the resolved trigger-adjacent edge, aligned to the actual start/end placement and computed trigger direction.
+- Keep the 6/5 offsets, existing appearances, all 12 Placement values, role/description lifecycle, decorative arrow, reduced-motion and forced-colors styles.
+- Stale positioning promises must not write after a newer request, a hide/rebind/disconnect or disposal. Clear request state in geometry cleanup.
+- The ordinary non-Tooltip Popover opening path must remain unchanged.
+- Browser pointer event order matters: a physical pointerenter is dispatched before its associated pointermove. Store pointer coordinates and accept the preceding enter target only if coordinates changed; do not open overlays merely because scroll/layout moved under a stationary mouse. Remove both global listeners on disposal.
+
+### Issue #656 verification additions
+
+- Focused Tooltip contract tests now also cover the awaited opening order, 12 resolved placement classes, opacity/transform-only transition and pointer-entry ordering/listener cleanup.
+- Chrome Production InteractiveServer browser report: docs/v3/quality/evidence/issue-656/Chrome-InteractiveServer/BLUENT-TOOLTIP-656-Chrome-InteractiveServer-2026-12-20.json.
+- Do not infer native OS contrast themes or spoken NVDA/Narrator/VoiceOver acceptance from Chromium emulation or AX inspection.
+- Move Project #5 Status to Review only after the isolated bluent-v3 PR and complete evidence are ready. Keep the issue open until the PR is accepted and merged into bluent-v3. Never merge/release this v3 task into stable Dev/main or v2.x.
