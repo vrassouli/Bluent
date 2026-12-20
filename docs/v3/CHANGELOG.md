@@ -3,6 +3,11 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Line (#537) — independent API contract and hit-testing acceptance
+
+- Preserve the existing seven-parameter Line API and reuse DrawingCanvas/ElementHost for geometry hosting, focus, selection and keyboard semantics; add no Line-specific API or assets.
+- Add a standalone v3 Line reference, design/API contract, API inventory, task Skill, focused renderer/API tests and issue evidence. Reuse the current Basic Shapes live showcase because it already exposes all seven Line parameters with live updates and Dark/RTL examples.
+- Correct Line hit-testing to use finite-segment distance with a 12 CSS-pixel screen-space slop adjusted for canvas scale plus half the SVG stroke width. Preserve selected-first order and the existing Circle/Rect hit paths; 23 focused Line tests and the full Release solution suite (1,057) pass; the Edge/Chrome × WebAssembly/production-published InteractiveServer matrix passes 68/68 with zero runtime or network failures.
 
 ### ToolbarDivider (#529) — inherited API routing and semantic separator contract
 
@@ -302,6 +307,7 @@
 - Expand /components/toolbars with named horizontal/vertical/RTL toolbars, adaptive overflow, dropdown, toggle, disabled and native-link examples. Add the source-grounded v3 reference, design/API contract, API inventory, M61 migration, evidence and task Skill.
 - Unreleased on v3/issue-473-toolbar; no stable 2.x branch, package, release or deployment is changed.
 
+
 ## Unreleased — Issue #486 Chart composition
 
 - Refresh the Charts script package to Chart.js 4.6.3 and Vite 7.3.8; restore the missing SVG Gauge TypeScript source and remove unused build plugins.
@@ -315,6 +321,7 @@
 - Add an independently discoverable TreeItem reference, design/API contract, API/asset inventory, task Skill and issue evidence. The owned Penpot page 110 contains editable anatomy, state/theme/responsive, and keyboard/ARIA/lifecycle boards plus native row-state variants.
 - Add /components/tree-items with branch/leaf, template, native link, checkbox-mode and Persian RTL examples; add focused TreeItem attribute/API regression coverage. Do not introduce a standalone treeitem widget, new selection model, provider, virtualization, density API, keyboard handler, JS module or new public parameter.
 - Record migration M87. This is unreleased bluent-v3 work only; stable Dev/main, existing 2.x source/docs/assets, packages, tags and deployments remain unchanged.
+
 
 ## Unreleased — Issue #536 YScale
 

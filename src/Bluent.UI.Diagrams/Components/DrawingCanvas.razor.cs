@@ -150,14 +150,60 @@ public partial class DrawingCanvas : IDisposable, IAsyncDisposable
         return base.ShouldRender();
     }
 
+    // A 24px diameter minimum target, plus half the SVG stroke width. Divide the screen-space slop by zoom to keep it stable.
+    private const double LineHitTargetRadiusCssPixels = 12d;
+
     internal virtual IEnumerable<IDrawingShape> GetShapesAt(DiagramPoint point)
     {
         // Check selected elements first
         foreach (var el in Elements.OrderBy(x => !x.IsSelected))
         {
-            if (el.Boundary.Contains(point))
+            var hit = el is Bluent.UI.Diagrams.Elements.Basic.LineElement line
+                ? IsPointNearLine(line, point, (LineHitTargetRadiusCssPixels / _scale) + (Math.Max(0d, line.StrokeWidth ?? 1d) / 2d))
+                : el.Boundary.Contains(point);
+
+            if (hit)
                 yield return el;
         }
+    }
+
+    private static bool IsPointNearLine(
+        Bluent.UI.Diagrams.Elements.Basic.LineElement line,
+        DiagramPoint point,
+        double tolerance)
+    {
+        var x1 = line.X1;
+        var y1 = line.Y1;
+        var x2 = line.X2;
+        var y2 = line.Y2;
+
+        if (!double.IsFinite(x1) || !double.IsFinite(y1) ||
+            !double.IsFinite(x2) || !double.IsFinite(y2) ||
+            !double.IsFinite(point.X) || !double.IsFinite(point.Y) ||
+            !double.IsFinite(tolerance) || tolerance < 0)
+            return false;
+
+        var dx = x2 - x1;
+        var dy = y2 - y1;
+        if (!double.IsFinite(dx) || !double.IsFinite(dy))
+            return false;
+
+        var lengthSquared = dx * dx + dy * dy;
+        var toleranceSquared = tolerance * tolerance;
+        if (!double.IsFinite(lengthSquared) || !double.IsFinite(toleranceSquared))
+            return false;
+
+        var position = lengthSquared <= double.Epsilon
+            ? 0d
+            : Math.Clamp(((point.X - x1) * dx + (point.Y - y1) * dy) / lengthSquared, 0d, 1d);
+
+        var nearestX = x1 + position * dx;
+        var nearestY = y1 + position * dy;
+        var distanceX = point.X - nearestX;
+        var distanceY = point.Y - nearestY;
+        var distanceSquared = distanceX * distanceX + distanceY * distanceY;
+
+        return double.IsFinite(distanceSquared) && distanceSquared <= toleranceSquared;
     }
 
     protected virtual void ActivatePanTool()

@@ -76,7 +76,7 @@
         <section class="basic-shapes-preview">
             <h2>Live SVG output</h2>
             <p >The numeric values are diagram-space coordinates. DrawingCanvas owns the SVG host and viewport transforms; the three child components own their model geometry and caller-supplied style.</p>
-            <DrawingCanvas Class="basic-shapes-canvas" Style="height: 340px;" aria-label="Interactive basic shapes preview">
+            <DrawingCanvas Class="basic-shapes-canvas" Style="height: 340px;" Selection="Bluent.Core.SelectionMode.Single" aria-label="Interactive basic shapes preview">
                 <Circle Cx="@_circleCx" Cy="@_circleCy" R="@_circleRadius"
                         Fill="@_circleFill" Stroke="@_circleStroke" StrokeWidth="@_circleStrokeWidth" />
                 <Line X1="@_lineX1" Y1="@_lineY1" X2="@_lineX2" Y2="@_lineY2"
@@ -85,6 +85,7 @@
                       Rx="@_rectRx" Ry="@_rectRy" Fill="@_rectFill"
                       Stroke="@_rectStroke" StrokeWidth="@_rectStrokeWidth" />
             </DrawingCanvas>
+            <p class="basic-shapes-interaction-hint">Select a shape with the pointer, or focus its named SVG group and press Enter. Press Escape to clear selection.</p>
         </section>
 
         <h2>Theme and direction boundaries</h2>
