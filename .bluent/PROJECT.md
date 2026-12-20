@@ -1,3 +1,12 @@
+## 2026-12-19 DockBar #545 — implementation in progress
+
+- Project #5 is In progress on the isolated task worktree and branch v3/issue-545-dockbar, created from bluent-v3. The main checkout's unrelated #531 changes remain untouched.
+- Grooming gates were separated from post-Ready deliverables; status advanced Backlog → Ready → In progress (P2, M).
+- Public DockBar API remains unchanged: DockName, DisplayTitle, Orientation, RotateItems plus inherited common/Tooltip members. Root is role=group; child Button owns focus, Enter/Space and aria-pressed.
+- Added canonical docs, design/API contract, compiled inventory, M114, task Skill, evidence ledger, README/router entries, rotated demo and renderer test.
+- Penpot Page 132 boards remain DRAFT; plugin suspension prevented fresh visual review. No human sign-off/pixel-diff claimed.
+- Full Release verification and browser evidence are maintained in docs/v3/quality/evidence/issue-545/README.md. No stable branch or release changes.
+
 ## 2026-12-19 RedoToolbarButton #542 — implementation in progress
 
 - GitHub Project #5 Status: **In progress**; isolated task worktree/branch v3/issue-542-redotoolbarbutton is based on bluent-v3 and targets that branch only. The original VHD-PC4 checkout's unrelated #531 local changes remain untouched.
