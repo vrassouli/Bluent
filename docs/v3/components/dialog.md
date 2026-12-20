@@ -1,4 +1,4 @@
-# Dialog — Bluent v3 implementation record (#459)
+﻿# Dialog — Bluent v3 implementation record (#459)
 
 > **Development-only, unreleased v3 task branch.** This record describes `v3/issue-459-dialog` targeting `bluent-v3`. It does not change a released package or the 2.x consumer API. The existing [Dialog 2.x reference](../../components/dialog.md) remains authoritative for released packages.
 
@@ -18,6 +18,27 @@
 | Status | In progress; local Chrome/WASM and production-published InteractiveServer probes each pass 31/31, including RTL, actual Light/Dark themes and browser-emulated Forced Colors. A four-cell Chrome/Edge × Server/WASM CI lane has been added; hosted results for the latest head are pending. The previous exact-head compatibility run had one unrelated Label Info / Chrome / `fa-IR` failure. PR [#604](https://github.com/vrassouli/Bluent/pull/604) remains Draft. |
 
 The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed.
+
+## Issue #657 — configurable overlay click dismissal
+
+The modal overlay remains a sibling owned by `DialogContainer`; the Dialog surface does not absorb or own the backdrop. Each service-created instance now has an independent `DialogConfiguration.CloseOnOverlayClick` setting, also exposed through `DialogConfigurator.SetCloseOnOverlayClick(bool enabled = true)`. The default is **true** to preserve the previous behavior. Set it to `false` to ignore pointer clicks on that instance's overlay.
+
+```csharp
+// Direct configuration
+await DialogService.ShowAsync(content, new DialogConfiguration
+{
+    CloseOnOverlayClick = false
+});
+
+// Fluent standard-title overload
+await DialogService.ShowAsync<ConfirmationContent>(
+    "Confirm changes", null,
+    options => options.SetCloseOnOverlayClick(false));
+```
+
+This controls only the overlay click path. It does not change clicks inside the Dialog surface, explicit `Dialog.Close`/close-button actions, or the separately opted-in #418 Escape behavior. Keep a reachable explicit close path when disabling backdrop dismissal. Non-modal dialogs have no overlay, so the setting has no effect. Every overlay callback retains its own `DialogContext`; it may close only that context's Dialog.
+
+Design reference: owned Penpot file **Bluent v3 Design System**, page `0a018e3b-8cb1-80f0-8009-0e3de20573c1`, board `7a328fe9-730b-808a-8009-202bc71c4029` (`#657 · Dialog overlay dismissal`). The board contrasts enabled/disabled backdrop behavior and records surface, explicit-close and stack ownership.
 
 ## Fluent 2 mapping and deliberate Bluent scope
 
@@ -50,6 +71,7 @@ The task preserves the existing service and component API. It does not add a new
 | `EnableModalKeyboard` | `bool` | Experimental #418 opt-in for modal Tab/Shift+Tab/Escape behavior |
 | `InitialFocusTargetId` | `string?` | Experimental #418 target ID, scoped to a visible enabled element within the dialog |
 | `AccessibleDescription` | `string?` | Visible description connected with `aria-describedby`; requires an accessible name |
+| `CloseOnOverlayClick` | `bool` (default `true`) | Per-instance modal overlay pointer dismissal; `false` ignores only the overlay click |
 | `UseStandardTitleHeading` | internal | Set by the title-bearing service overload; not a consumer API |
 
 `DialogConfigurator` provides `SetModal(bool)`, `SetSize(DialogSize)`, `SetThemeScope(PortalThemeScope?)`, `SetAccessibleDialog(string)`, `SetAccessibleDialog(string, string closeButtonLabel)`, `SetAccessibleDescription(string)`, `SetReturnFocusTargetId(string)`, `SetModalKeyboardNavigation(bool enabled = true)`, `SetInitialFocusTargetId(string)`, `SetCloseButton(bool)` and `AddAction(string text, object? result = null, bool primary = false, string? formToSumbit = null, Action<Dialog, object?>? callback = null)`.

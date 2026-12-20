@@ -11,6 +11,9 @@ public class DialogConfiguration
     public bool Modal { get; }
     public DialogSize Size { get; }
 
+    /// <summary>Whether clicking this modal Dialog's own overlay dismisses it. Defaults to true for compatibility.</summary>
+    public bool CloseOnOverlayClick { get; init; } = true;
+
     /// <summary>Experimental #418 opt-in theme context for detached portals.</summary>
     public PortalThemeScope? ThemeScope { get; init; }
     /// <summary>Opt-in accessible name for a v3 owned dialog. Null leaves existing v2 behavior unchanged.</summary>

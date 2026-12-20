@@ -34,6 +34,13 @@
             <Button Text="Show configured dialog" OnClick="DisplayOptionalDialog" />
         </section>
 
+        <h3>Overlay click dismissal</h3>
+        <p>Each dialog can independently close or ignore clicks on its own modal overlay. The default preserves the existing close-on-overlay behavior; the explicit close button remains available when backdrop dismissal is disabled.</p>
+        <section class="p-7 rounded-5 shadow-3">
+            <Button Text="Close when overlay is clicked (default)" OnClick="DisplayOverlayDismissibleDialog" />
+            <Button Text="Keep open when overlay is clicked" OnClick="DisplayOverlayPersistentDialog" />
+        </section>
+
         <h3>Dialog sizes</h3>
         <p>Small, Medium (default), Large, and FullWidth are the existing public size values. All are constrained by the viewport.</p>
         <section class="p-7 rounded-5 shadow-3">
@@ -126,6 +133,23 @@
             _ = ToastService.ShowAsync("You selected Yes", c => c.SetIntend(ToastIntend.Success));
         else if (result is false)
             _ = ToastService.ShowAsync("You selected No", c => c.SetIntend(ToastIntend.Warning));
+    }
+
+    private void DisplayOverlayDismissibleDialog()
+    {
+        _ = DialogService.ShowAsync<SampleDialogContent>(
+            "Overlay click closes this dialog",
+            null,
+            config => config.SetCloseOnOverlayClick());
+    }
+
+    private void DisplayOverlayPersistentDialog()
+    {
+        _ = DialogService.ShowAsync<SampleDialogContent>(
+            "Overlay click is ignored",
+            null,
+            config => config.SetCloseOnOverlayClick(false)
+                .SetCloseButton(true));
     }
 
     private void DisplaySizedDialog(DialogSize size)

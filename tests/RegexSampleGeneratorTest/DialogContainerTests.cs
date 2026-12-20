@@ -1,10 +1,11 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Bluent.UI.Components;
 using Bluent.UI.Components.DialogComponent;
 using Bluent.UI.Extensions;
 using Bluent.UI.Services.Abstractions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -42,6 +43,76 @@ public class DialogContainerTests
                 Assert.That(firstResult.IsCompleted, Is.False);
                 Assert.That(secondResult.IsCompleted, Is.False);
             });
+        });
+    }
+
+    [Test]
+    public async Task OverlayDismissalIsConfigurablePerDialogAndDefaultsToEnabled()
+    {
+        await using var services = CreateServices();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var hostParameters = new Dictionary<string, object?> { [nameof(DialogContainerHost.Capture)] = (Action<DialogContainer>)(instance => _capturedContainer = instance) };
+            var container = await renderer.RenderComponentAsync<DialogContainerHost>(ParameterView.FromDictionary(hostParameters));
+            var service = services.GetRequiredService<IDialogService>();
+            var defaultResult = service.ShowAsync(TextContent("Default overlay closes"));
+            var persistentResult = service.ShowAsync(
+                TextContent("Disabled overlay remains open"),
+                new DialogConfiguration { CloseOnOverlayClick = false });
+            var configuredResult = service.ShowAsync<EmptyDialogBody>(
+                "Configurator overlay remains open", null,
+                options => options.SetCloseOnOverlayClick(false));
+            await container.QuiescenceTask;
+
+            var dialogContainer = _capturedContainer!;
+            var contexts = (List<DialogContext>)typeof(DialogContainer)
+                .GetField("_contexts", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .GetValue(dialogContainer)!;
+            var click = typeof(DialogContainer).GetMethod(
+                "OverlayClickHandler", BindingFlags.Instance | BindingFlags.NonPublic)!;
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(new DialogConfiguration().CloseOnOverlayClick, Is.True);
+                Assert.That(contexts[0].Config.CloseOnOverlayClick, Is.True);
+                Assert.That(contexts[1].Config.CloseOnOverlayClick, Is.False);
+                Assert.That(contexts[2].Config.CloseOnOverlayClick, Is.False);
+                Assert.That(defaultResult.IsCompleted, Is.False);
+                Assert.That(persistentResult.IsCompleted, Is.False);
+                Assert.That(configuredResult.IsCompleted, Is.False);
+            });
+
+            // Click the disabled instances first: neither captured Dialog may enter its hide state.
+            click.Invoke(dialogContainer, new object[] { contexts[1] });
+            click.Invoke(dialogContainer, new object[] { contexts[2] });
+            Assert.That(contexts[1].DialogReference!.GetClasses(), Does.Not.Contain("hide"));
+            Assert.That(contexts[2].DialogReference!.GetClasses(), Does.Not.Contain("hide"));
+
+            // The default-enabled overlay closes only the Dialog whose own context was clicked.
+            click.Invoke(dialogContainer, new object[] { contexts[0] });
+            Assert.That(contexts[0].DialogReference!.GetClasses(), Does.Contain("hide"));
+            Assert.That(contexts[1].DialogReference!.GetClasses(), Does.Not.Contain("hide"));
+            Assert.That(contexts[2].DialogReference!.GetClasses(), Does.Not.Contain("hide"));
+        });
+    }
+
+    [Test]
+    public async Task NonModalDialogOverlayDismissalSettingHasNoOverlayToHandle()
+    {
+        await using var services = CreateServices();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var container = await renderer.RenderComponentAsync<DialogContainer>();
+            var service = services.GetRequiredService<IDialogService>();
+            _ = service.ShowAsync(TextContent("Modeless with overlay dismissal false"),
+                new DialogConfiguration(modal: false) { CloseOnOverlayClick = false });
+            await container.QuiescenceTask;
+
+            Assert.That(container.ToHtmlString(), Does.Not.Contain("class=\"bui-overlay "));
         });
     }
 
@@ -379,6 +450,19 @@ public class DialogContainerTests
         Assert.That(pending!.IsCompletedSuccessfully, Is.True,
             "A route-local host must complete a return-focus-only opt-in task during disposal.");
         Assert.That((object?)await pending, Is.Null);
+    }
+
+    private DialogContainer? _capturedContainer;
+
+    private sealed class DialogContainerHost : ComponentBase
+    {
+        [Parameter] public Action<DialogContainer>? Capture { get; set; }
+        protected override void BuildRenderTree(RenderTreeBuilder builder)
+        {
+            builder.OpenComponent<DialogContainer>(0);
+            builder.AddComponentReferenceCapture(1, instance => Capture?.Invoke((DialogContainer)instance));
+            builder.CloseComponent();
+        }
     }
 
     public sealed class EmptyDialogBody : ComponentBase { }

@@ -1,4 +1,4 @@
-# Dialog — Bluent v3 task Skill (#459)
+﻿# Dialog — Bluent v3 task Skill (#459)
 
 > **Completed and squash-merged into bluent-v3 via PR #604 on 2026-12-07** (merge commit 832278366c06a4220aa40ce784ace1bd71d48d2a). Issue #459 is Closed and Project #5 is Done. This remains an unreleased v3 API, not a released NuGet package. The existing 2.x consumer reference and Skill remain authoritative for released packages.
 
@@ -56,3 +56,13 @@ PR #604 was squash-merged into bluent-v3 as 832278366c06a4220aa40ce784ace1bd71d4
 - Production-published InteractiveServer route: /compatibility/dialogs-server, rendering the exact shared showcase and Containers portal.
 - Optional probe variables: BLUENT_DIALOG_ROUTE, BLUENT_DIALOG_RENDER_MODE, BLUENT_DIALOG_BROWSER, BLUENT_DIALOG_EVIDENCE_KEY and BLUENT_DIALOG_SOURCE_SHA; CHROME_PATH selects Chrome or Edge.
 - CI: .github/workflows/v3-compatibility-browsers.yml, job dialog-runtime, four cells (Chrome/Edge × InteractiveServer/WebAssembly). The tested PR head above passed all four cells at 31/31; each cell uploads its JSON and seven PNG captures.
+
+
+## Issue #657 — configurable overlay click dismissal
+
+- Task branch: `v3/issue-657-dialog-overlay-dismissal` → `bluent-v3`; issue #657.
+- Design: Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 79 `0a018e3b-8cb1-80f0-8009-0e3de20573c1`, issue board `7a328fe9-730b-808a-8009-202bc71c4029`.
+- API: `DialogConfiguration.CloseOnOverlayClick` defaults to `true`; `DialogConfigurator.SetCloseOnOverlayClick(false)` opts out per service-created dialog; Custom hosts that render their own Overlay must honor the configuration value themselves.
+- Keep Overlay sibling ownership in `DialogContainer`. Its handler must use the captured context and only close that context when `Modal && CloseOnOverlayClick`; do not move backdrop DOM into Dialog or introduce global/JS dismissal state.
+- `false` disables only pointer dismissal from that overlay. It must not disable explicit Close/`Dialog.Close`, alter surface pointer events, or couple to the independent #418 Escape option. Non-modal dialogs have no overlay.
+- Test default, direct config opt-out, fluent opt-out, modeless no-overlay, and multiple stacked contexts so only the clicked configured instance enters its close transition. Validate the real pointer hit target in Chrome/Edge for WebAssembly and production-published InteractiveServer.

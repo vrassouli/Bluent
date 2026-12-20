@@ -1,4 +1,4 @@
-# Dialog #459 — Fluent design and API contract
+﻿# Dialog #459 — Fluent design and API contract
 
 > **Editable design proposal for the isolated, unreleased `bluent-v3` program.** This document is not a consumer release contract. The 2.x Dialog reference remains authoritative until a future v3 release is explicitly approved.
 
@@ -24,6 +24,14 @@ The editable Penpot page and its three boards are now titled **AI REVIEWED · V3
 7. **Honor reduced motion.** Use the existing motion tokens for the normal state and a very short duration under `prefers-reduced-motion` while preserving the Dialog exit lifecycle callback.
 8. **Keep the message-box trust boundary visible.** The existing MessageBox content uses `MarkupString`; consumers must supply trusted app-authored markup or sanitize/encode before calling it. This issue does not silently change message semantics.
 
+## Issue #657 — overlay click dismissal
+
+- Design source: owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `0a018e3b-8cb1-80f0-8009-0e3de20573c1`, board `7a328fe9-730b-808a-8009-202bc71c4029`.
+- `DialogContainer` continues to own each modal Overlay as a sibling of the Dialog surface. It invokes only the captured `DialogContext`.
+- `DialogConfiguration.CloseOnOverlayClick` defaults to `true` for compatibility; `DialogConfigurator.SetCloseOnOverlayClick(false)` opts out for a single instance. Custom hosts that render their own sibling Overlay must route its click to the associated Dialog and honor the configuration value.
+- Disabled overlay dismissal must not block clicks inside the surface, explicit close, or the independent #418 keyboard/Escape path. Non-modal Dialogs have no Overlay.
+- Nested/stacked instances retain independent settings and close ownership. A click on a child overlay can never close the parent through a shared/global handler.
+
 ## Source compatibility contract
 
 No `IDialogService` signature, `DialogSize` enum value, `MessageBoxButton`/`MessageBoxResult` value, `DialogAction` member, or existing `DialogConfigurator` spelling is renamed. `AddAction` currently spells its optional parameter `formToSumbit`; this design record intentionally preserves that public source contract. The Dialog CSS/layout update is additive/behavioral rather than a new public sizing API: viewport clamping, body-only scrolling, action wrapping, safe gutters and reduced-motion handling. Because these styles affect all instances, runtime comparison against standard, custom, nested, non-modal, message-box and narrow/short viewport scenarios is mandatory before Review.
@@ -37,6 +45,7 @@ No `IDialogService` signature, `DialogSize` enum value, `MessageBoxButton`/`Mess
 | Long content | Body-only vertical scrolling, header/actions remain reachable | Browser computed layout/scroll tests |
 | Nesting | Top-owner behavior and close restoration | Parent/child live keyboard and focus sequence |
 | Modality | Modal includes Overlay; modeless leaves page interactive | Modal and non-modal runtime comparison |
+| Overlay dismissal | Per-instance pointer dismissal, default enabled for compatibility | Default/opt-out, pointer hit target, explicit close/Escape isolation, stacked instances |
 | Accessibility | #418 opt-in only, name/description, escape and focus contract | DOM/AX and interactive keyboard checks; spoken AT separately |
 | RTL | Logical inline-end action flow, no forced direction | Rendered RTL page |
 | Theme | Host tokens for Light/Dark and portal scope option | Actual theme switch/browser style inspection |

@@ -15,6 +15,7 @@ public class DialogConfigurator
     private bool _useStandardTitleHeading;
     private string? _accessibleDescription;
     private bool _showCloseButton = true;
+    private bool _closeOnOverlayClick = true;
     private List<DialogAction> _actions = new();
 
     public DialogConfigurator SetModal(bool isModal)
@@ -84,6 +85,13 @@ public class DialogConfigurator
         _initialFocusTargetId = elementId;
         return this;
     }
+    /// <summary>Controls whether this Dialog closes when its modal overlay is clicked. Defaults to true.</summary>
+    public DialogConfigurator SetCloseOnOverlayClick(bool enabled = true)
+    {
+        _closeOnOverlayClick = enabled;
+        return this;
+    }
+
     public DialogConfigurator SetCloseButton(bool show)
     {
         _showCloseButton = show;
@@ -117,7 +125,8 @@ public class DialogConfigurator
                 EnableModalKeyboard = _enableModalKeyboard,
                 InitialFocusTargetId = _initialFocusTargetId,
                 UseStandardTitleHeading = _useStandardTitleHeading && !string.IsNullOrWhiteSpace(_accessibleName),
-                AccessibleDescription = _accessibleDescription
+                AccessibleDescription = _accessibleDescription,
+                CloseOnOverlayClick = _closeOnOverlayClick
             };
             configuration.ValidateAccessibleBehavior();
             return configuration;

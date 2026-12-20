@@ -81,6 +81,7 @@ public partial class DialogContainer : IDisposable
 
     private void OverlayClickHandler(DialogContext context)
     {
-        context.DialogReference?.Close();
+        if (context.Config.Modal && context.Config.CloseOnOverlayClick && _contexts.Contains(context))
+            context.DialogReference?.Close();
     }
 }
