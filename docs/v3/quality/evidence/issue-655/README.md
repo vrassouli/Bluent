@@ -10,9 +10,9 @@
 
 The RTL Undo/Redo example on `/components/toolbars` uses the inherited Tooltip behavior from `BluentUiComponentBase`. The current contract is pointer enter + keyboard focus to show, pointer leave + blur to hide; click is not a Tooltip trigger. The pointer-entry ordering correction merged by PR #733 is already present in the `bluent-v3` baseline. No runtime source or public API change was needed for #655. This task adds a permanent source-contract regression test and reproducible browser coverage of the exact consumer scenario.
 
-## Browser matrix
+## Historical generic compatibility matrix (not #655 probe evidence)
 
-The table below records the original four-cell hosted run, collected before probe hardening (16 assertions per cell). The corrected probe now runs 20 assertions against the same real Toolbar demo and must pass the complete hosted matrix on the updated PR head. Every report contains individual assertions, runtime exceptions, network failures and the exact browser/render-mode URL used.
+The original generic compatibility matrix below is retained as historical evidence only (it did not execute this issue-specific probe). The dedicated `v3-issue-655-tooltip-hover.yml` workflow runs the Tooltip probe itself across all four browser/render-mode combinations and the focused source-contract test. Each issue-specific run executes 20 assertions and retains JSON, screenshots, runtime exceptions, network failures and the exact browser/render-mode URL.
 
 | Browser | Render mode | Passed | Failed | Runtime errors | Network failures |
 |---|---|---:|---:|---:|---:|
@@ -21,6 +21,19 @@ The table below records the original four-cell hosted run, collected before prob
 | Chrome | Production InteractiveServer | 16 | 0 | 0 | 0 |
 | Edge | Production InteractiveServer | 16 | 0 | 0 | 0 |
 | **Total** | | **64** | **0** | **0** | **0** |
+
+## Issue-specific hosted matrix
+
+The dedicated workflow is `.github/workflows/v3-issue-655-tooltip-hover.yml`. It runs the following cells on every relevant PR update and via manual dispatch:
+
+| Browser | Render mode | Assertions | Hosted result |
+|---|---|---:|---|
+| Chrome | WebAssembly | 20 | Pending exact-head run |
+| Edge | WebAssembly | 20 | Pending exact-head run |
+| Chrome | InteractiveServer (Production) | 20 | Pending exact-head run |
+| Edge | InteractiveServer (Production) | 20 | Pending exact-head run |
+
+The same workflow runs `TooltipSurfaceContractTests` separately. Artifacts are uploaded per browser/render-mode cell.
 
 ## Assertions per browser run
 
