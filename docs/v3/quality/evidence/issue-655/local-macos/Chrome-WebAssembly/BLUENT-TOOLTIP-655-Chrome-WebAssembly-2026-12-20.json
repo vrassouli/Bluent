@@ -1,0 +1,469 @@
+{
+  "issue": 655,
+  "component": "Tooltip",
+  "scenario": "RTL Toolbar Undo/Redo",
+  "browser": "Chrome",
+  "renderMode": "WebAssembly",
+  "url": "http://127.0.0.1:52781/components/toolbars",
+  "generatedAt": "2026-12-20T20:30:30.146Z",
+  "classification": "Real browser CDP test. Pointer hover uses mouseMoved; the Tooltip-enabled Cut command is hovered before its host click callback is invoked via mousePressed and mouseReleased on a validated visible hit target. The Tooltip remains while the clicked trigger retains focus after pointer leave, then hides on blur. Focus/Escape are also exercised in Chromium. This is not native Windows Contrast Themes or spoken assistive technology certification.",
+  "passed": 20,
+  "failed": 0,
+  "runtime": [],
+  "network": [],
+  "checks": [
+    {
+      "name": "Toolbars RTL section is rendered with RTL direction",
+      "passed": true,
+      "details": {
+        "dir": "rtl",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "undo Tooltip is initially hidden",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "undo Tooltip opens on pointer hover without clicking",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "واگرد",
+        "describedBy": "f5b691a04_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 47.328125,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "undo trigger is associated through aria-describedby",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "واگرد",
+        "describedBy": "f5b691a04_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 47.328125,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "undo Tooltip hides after pointer leaves the interaction region",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "redo Tooltip is initially hidden",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "redo Tooltip opens on pointer hover without clicking",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "ازنو",
+        "describedBy": "f212ce490_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 38.09375,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "redo trigger is associated through aria-describedby",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "ازنو",
+        "describedBy": "f212ce490_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 38.09375,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "redo Tooltip hides after pointer leaves the interaction region",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "Keyboard focus opens the RTL Undo Tooltip",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "واگرد",
+        "describedBy": "f5b691a04_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 47.328125,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "Blur hides the Tooltip",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "Escape dismisses Tooltip without moving trigger focus",
+      "passed": true,
+      "details": {
+        "escaped": {
+          "trigger": true,
+          "surface": false,
+          "describedBy": null
+        },
+        "focusState": {
+          "active": "f5b691a04",
+          "expected": "f5b691a04"
+        }
+      }
+    },
+    {
+      "name": "Tooltip-enabled Cut command is initially hidden",
+      "passed": true,
+      "details": {
+        "point": {
+          "id": "fb502f35",
+          "label": "Cut",
+          "text": "",
+          "x": 1172.453125,
+          "y": 520.34375,
+          "dir": "ltr",
+          "visible": true,
+          "geometryVisible": true,
+          "hitTest": true,
+          "hitTag": "I",
+          "rect": {
+            "x": 1156.453125,
+            "y": 504.34375,
+            "width": 32,
+            "height": 32
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "matchCount": 2,
+          "visibleMatchCount": 2
+        },
+        "tooltip": {
+          "trigger": true,
+          "surface": false,
+          "describedBy": null
+        }
+      }
+    },
+    {
+      "name": "Cut Tooltip opens from pointer hover before any click",
+      "passed": true,
+      "details": {
+        "point": {
+          "id": "fb502f35",
+          "label": "Cut",
+          "text": "",
+          "x": 1172.453125,
+          "y": 520.34375,
+          "dir": "ltr",
+          "visible": true,
+          "geometryVisible": true,
+          "hitTest": true,
+          "hitTag": "I",
+          "rect": {
+            "x": 1156.453125,
+            "y": 504.34375,
+            "width": 32,
+            "height": 32
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "matchCount": 2,
+          "visibleMatchCount": 2
+        },
+        "tooltip": {
+          "trigger": true,
+          "surface": true,
+          "visible": true,
+          "role": "tooltip",
+          "className": "bui-popover-surface bui-tooltip default show top",
+          "text": "Cut",
+          "describedBy": "fb502f35_surface",
+          "rect": {
+            "x": 0,
+            "y": 10,
+            "width": 38.6875,
+            "height": 34
+          }
+        }
+      }
+    },
+    {
+      "name": "Host click callback executes after real mouse press and release",
+      "passed": true,
+      "details": {
+        "point": {
+          "id": "fb502f35",
+          "label": "Cut",
+          "text": "",
+          "x": 1172.453125,
+          "y": 520.34375,
+          "dir": "ltr",
+          "visible": true,
+          "geometryVisible": true,
+          "hitTest": true,
+          "hitTag": "I",
+          "rect": {
+            "x": 1156.453125,
+            "y": 504.34375,
+            "width": 32,
+            "height": 32
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "matchCount": 2,
+          "visibleMatchCount": 2
+        },
+        "hit": {
+          "target": true,
+          "hit": true,
+          "actualTag": "I"
+        },
+        "clickResult": {
+          "status": [
+            {
+              "text": "Cut clicked.",
+              "html": "<p role=\"status\" aria-live=\"polite\">Cut clicked.</p>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            },
+            {
+              "text": "",
+              "html": "<div class=\"bui-toast-slot-status is-empty\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>"
+            }
+          ],
+          "button": [
+            {
+              "text": "",
+              "disabled": false,
+              "aria": "Cut",
+              "title": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Click does not replace the already hover-opened Tooltip state",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": true,
+        "visible": true,
+        "role": "tooltip",
+        "className": "bui-popover-surface bui-tooltip default show top",
+        "text": "Cut",
+        "describedBy": "fb502f35_surface",
+        "rect": {
+          "x": 0,
+          "y": 10,
+          "width": 38.6875,
+          "height": 34
+        }
+      }
+    },
+    {
+      "name": "Tooltip remains available after pointer leave while the clicked trigger retains focus",
+      "passed": true,
+      "details": {
+        "tooltip": {
+          "trigger": true,
+          "surface": true,
+          "visible": true,
+          "role": "tooltip",
+          "className": "bui-popover-surface bui-tooltip default show top",
+          "text": "Cut",
+          "describedBy": "fb502f35_surface",
+          "rect": {
+            "x": 894.484375,
+            "y": 362.4303283691406,
+            "width": 38.6875,
+            "height": 34
+          }
+        },
+        "focus": {
+          "active": "fb502f35",
+          "expected": "fb502f35"
+        }
+      }
+    },
+    {
+      "name": "Tooltip hides after the clicked trigger loses focus",
+      "passed": true,
+      "details": {
+        "trigger": true,
+        "surface": false,
+        "describedBy": null
+      }
+    },
+    {
+      "name": "No unhandled browser runtime errors",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "No unexpected failed network requests",
+      "passed": true,
+      "details": []
+    }
+  ]
+}

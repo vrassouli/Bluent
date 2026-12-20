@@ -12,7 +12,7 @@ The RTL Undo/Redo example on `/components/toolbars` uses the inherited Tooltip b
 
 ## Browser matrix
 
-Each run executes 16 assertions against the real `/components/toolbars` page (or its existing production `InteractiveServer` probe route). Every report contains the individual assertions, runtime exceptions, network failures and the exact browser/render-mode URL used.
+The table below records the original four-cell hosted run, collected before probe hardening (16 assertions per cell). The corrected probe now runs 20 assertions against the same real Toolbar demo and must pass the complete hosted matrix on the updated PR head. Every report contains individual assertions, runtime exceptions, network failures and the exact browser/render-mode URL used.
 
 | Browser | Render mode | Passed | Failed | Runtime errors | Network failures |
 |---|---|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Each run executes 16 assertions against the real `/components/toolbars` page (or
 - Both surfaces close after the pointer leaves the interaction area and the Tooltip-owned description token is removed.
 - Keyboard focus opens the Tooltip; blur closes it.
 - Escape dismisses the Tooltip without moving focus away from the trigger.
-- A separate ToolbarButton click callback runs independently and does not activate a Tooltip.
+- The Tooltip-enabled `Cut` ToolbarButton is selected only when its DOM box is rendered and hit-testable inside the viewport; hidden Overflow duplicates are excluded. The probe observes the Tooltip opening on pointer hover before any click, dispatches CDP `mousePressed`/`mouseReleased` to that same visible control, and confirms the host `Cut clicked.` callback. It then verifies focus persistence after pointer leave and Tooltip dismissal on blur.
 - No unhandled browser runtime errors or unexpected failed network requests occur.
 
 ## Retained files
@@ -38,6 +38,7 @@ Each run executes 16 assertions against the real `/components/toolbars` page (or
 - `Edge-WebAssembly/BLUENT-TOOLTIP-655-Edge-WebAssembly-2026-12-20.json`
 - `Chrome-InteractiveServer/BLUENT-TOOLTIP-655-Chrome-InteractiveServer-2026-12-20.json`
 - `Edge-InteractiveServer/BLUENT-TOOLTIP-655-Edge-InteractiveServer-2026-12-20.json`
+- Supplemental macOS Chrome WebAssembly run: `local-macos/Chrome-WebAssembly/BLUENT-TOOLTIP-655-Chrome-WebAssembly-2026-12-20.json` (20/20 passed).
 - `01-rtl-undo-hover.png` and `01-rtl-redo-hover.png` in each browser/mode folder.
 - `scripts/quality/probe_v3_tooltip_hover_toolbar.mjs` — reusable CDP probe.
 - `scripts/quality/run_v3_tooltip_hover_toolbar.ps1` — local build/production-host runner.
@@ -56,9 +57,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_toolt
 - Full Release solution build with warnings as errors: **0 warnings, 0 errors**.
 - Full Release solution test suite: **1,095/1,095 passed**, zero failures and zero skipped.
 - Focused `TooltipSurfaceContractTests`: **10/10 passed**.
+- Corrected browser probe on macOS Chrome/WebAssembly: **20/20 passed**, including a validated real pointer click on the Tooltip-enabled `Cut` control (not `HTMLElement.click()`).
 - `Bluent.UI`, Demo Pages and Demo SSR Release builds: passed with warnings as errors.
 - JavaScript bundle and Sass builds: passed.
 - v3 docs contract, v3 Skill contract, local Markdown-link scan (675 files), public API inventory audit and `git diff --check`: passed.
 ## Scope and limitations
 
-The source-contract test verifies that Tooltip show/hide events stay pointer/focus based and do not regress to click activation. The browser probes validate rendered DOM and interaction behavior in Chromium-based Chrome and Edge. They are not native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver certification, or pixel-diff design approval. No production Tooltip API, CSS, JS, or component code was changed by #655.
+The source-contract test verifies that Tooltip show/hide events stay pointer/focus based and do not regress to click activation. The browser probes validate rendered DOM and interaction behavior in Chromium-based Chrome and Edge. The pointer-click check uses the visible Tooltip-enabled `Cut` command and real CDP mouse down/up events; it no longer treats a programmatic DOM click or a hidden Overflow copy as a physical click. They are not native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver certification, or pixel-diff design approval. No production Tooltip API, CSS, JS, or component code was changed by #655.

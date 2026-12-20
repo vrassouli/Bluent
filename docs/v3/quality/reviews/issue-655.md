@@ -22,8 +22,8 @@ The existing owned Bluent v3 Figma reference is [Tooltip anatomy, states and int
 | Tooltip semantics | Visible surface uses `role="tooltip"`; trigger receives the surface ID in `aria-describedby`; the Tooltip-owned ID is removed when hidden. | Pass |
 | Keyboard | Focus shows; blur hides; Escape dismisses without moving focus away from the active trigger. | Pass |
 | RTL consumer | The real Persian Undo/Redo Toolbar section computes to RTL; both icon-only Tooltip triggers display their expected Persian text. | Pass |
-| Click isolation | The independent Cut command callback is invoked; no Tooltip surface is opened by that click. | Pass |
-| Browser runtime | Chrome/Edge × WebAssembly/production InteractiveServer: 64/64 assertions, zero runtime exceptions, zero unexpected network failures. | Pass |
+| Click isolation | The visible Tooltip-enabled Cut command is hit-tested inside the viewport; hover opens the Tooltip before click; real CDP mouse press/release invokes its host callback; focus/blur lifecycle remains correct. | Pass |
+| Browser runtime | Original pre-hardening hosted matrix: 64/64 assertions; corrected macOS Chrome/WebAssembly run: 20/20; all recorded runs have zero runtime exceptions and zero unexpected network failures. | Pass |
 | Retained evidence | Four JSON reports and eight screenshots (two per browser/mode run) retained under `docs/v3/quality/evidence/issue-655/`. | Pass |
 
 ## Findings and remediation
@@ -31,17 +31,15 @@ The existing owned Bluent v3 Figma reference is [Tooltip anatomy, states and int
 1. **Root issue already fixed upstream.** The problem was in shared pointer-entry handling rather than the Toolbar button's API or its intended trigger configuration. PR #733 delivered the shared correction. Repeating that runtime change in #655 would duplicate behavior and increase regression risk.
 2. **Regression coverage was missing.** Added `TooltipUsesPointerAndFocusTriggersWithoutClickActivation` to `TooltipSurfaceContractTests`, protecting the source-level trigger contract. Added a reusable CDP probe for the actual RTL Toolbar consumer in both supported render modes and both Chromium browsers.
 3. **InteractiveServer readiness.** The production probe waits for the existing `toolbar-server-ready` marker before testing the interactive circuit. This avoids treating static SSR markup as proof of interactive behavior.
+4. **Probe fidelity correction.** Independent review found that the earlier click assertion used `HTMLElement.click()` and selected a hidden duplicate of the Cut command (reported at `(0,0)`). The probe now rejects non-rendered/off-viewport/obscured matches, records candidate and bounding-box details, validates `document.elementFromPoint`, and dispatches actual CDP `mousePressed`/`mouseReleased` events against the visible Tooltip-enabled Cut command. It first proves the Tooltip is open from hover before the click callback, then verifies focus persistence after pointer leave and dismissal on blur. The source-contract test guarantees that click is not a Tooltip show trigger.
 
 No blocking Tooltip implementation finding remains in the reviewed scope.
 
 ## Verification evidence
 
-- `TooltipSurfaceContractTests`: 10/10 passed.
-- Chrome WebAssembly: 16/16.
-- Edge WebAssembly: 16/16.
-- Chrome production InteractiveServer: 16/16.
-- Edge production InteractiveServer: 16/16.
-- All four browser runs reported zero runtime errors and zero unexpected HTTP/network failures.
+- `TooltipSurfaceContractTests`: 10/10 passed locally.
+- Original pre-hardening hosted matrix: Chrome/Edge × WebAssembly/production InteractiveServer, 16/16 per run (64 total); all four runs reported zero runtime errors and zero unexpected HTTP/network failures.
+- Corrected probe on macOS Chrome/WebAssembly: 20/20 passed, zero runtime errors and zero unexpected HTTP/network failures.
 - Demo WebAssembly Debug build with warnings as errors: passed.
 - Demo SSR Release build/publish with warnings as errors: passed.
 - Full Release solution build: 0 warnings, 0 errors; full Release solution tests: 1,095/1,095 passed.

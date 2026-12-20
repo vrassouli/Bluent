@@ -45,7 +45,37 @@ async function evaluate(expression) {
   return result.result?.value;
 }
 async function buttonInfo(label) {
-  return evaluate("(() => { const e=[...document.querySelectorAll('button')].find(x => x.getAttribute('aria-label') === " + JSON.stringify(label) + " || x.innerText.trim() === " + JSON.stringify(label) + "); if(!e)return null; e.scrollIntoView({block:'center',behavior:'instant'}); const r=e.getBoundingClientRect(); return {id:e.id,label:e.getAttribute('aria-label'),text:e.innerText.trim(),x:r.left+r.width/2,y:r.top+r.height/2,dir:getComputedStyle(e).direction}; })()");
+  const point = await evaluate(`(async () => {
+    const matches = [...document.querySelectorAll("button")].filter(element =>
+      element.getAttribute("aria-label") === ${JSON.stringify(label)} || element.innerText.trim() === ${JSON.stringify(label)}
+    );
+    const visibleCandidates = matches.filter(element => {
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return element.getClientRects().length > 0 && rect.width > 0 && rect.height > 0 &&
+        style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0;
+    });
+    const element = visibleCandidates[0];
+    if (!element) return { id: null, label: ${JSON.stringify(label)}, matchCount: matches.length, visibleMatchCount: 0 };
+    element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const rect = element.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const viewport = { width: innerWidth, height: innerHeight };
+    const geometryVisible = rect.width > 0 && rect.height > 0 && x >= 0 && y >= 0 && x < viewport.width && y < viewport.height;
+    const hitTarget = geometryVisible ? document.elementFromPoint(x, y) : null;
+    const hitTest = !!hitTarget && (hitTarget === element || element.contains(hitTarget));
+    return {
+      id: element.id, label: element.getAttribute("aria-label"), text: element.innerText.trim(),
+      x, y, dir: getComputedStyle(element).direction, visible: geometryVisible && hitTest,
+      geometryVisible, hitTest, hitTag: hitTarget?.tagName || null,
+      rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      viewport, matchCount: matches.length, visibleMatchCount: visibleCandidates.length
+    };
+  })()`);
+  if (!point?.id || !point.visible) throw Error(`No visible in-viewport Toolbar button matched "${label}": ${JSON.stringify(point)}`);
+  return point;
 }
 async function move(x, y) {
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: Math.round(x), y: Math.round(y), button: "none", buttons: 0 });
@@ -149,22 +179,45 @@ try {
   check("Escape dismisses Tooltip without moving trigger focus", !escaped.visible && focusState.active === focusState.expected, { escaped, focusState });
 
   const cut = await buttonInfo("Cut");
-  if (!cut?.id) throw Error("Click-handler ToolbarButton (Cut) not found.");
   await move(8, 8);
-    await evaluate("document.getElementById(" + JSON.stringify(cut.id) + ").click()");
-  await pause(1500);
-  const clickResult = await evaluate("(() => ({status:[...document.querySelectorAll('[role=status]')].map(e=>({text:e.textContent.trim(),html:e.outerHTML})), button:[...document.querySelectorAll('button')].filter(e=>e.id === " + JSON.stringify(cut.id) + ").map(e=>({text:e.innerText,disabled:e.disabled,aria:e.getAttribute('aria-label'),title:e.title}))}))()");
-  const clickMessage = (clickResult.status || []).map(item => item.text).join(" ");
-  const cutTooltip = await surfaceInfo(cut.id);
-  check("Host click callback executes independently", clickMessage.includes("Cut clicked"), { point: cut, clickResult, tooltip: cutTooltip });
-  check("Programmatic host click does not activate Tooltip", !cutTooltip.visible, cutTooltip);
+  const cutBefore = await surfaceInfo(cut.id);
+  check("Tooltip-enabled Cut command is initially hidden", !cutBefore.visible, { point: cut, tooltip: cutBefore });
+  await move(cut.x, cut.y);
+  const cutHover = await waitVisible(cut.id, "Cut Tooltip opens on pointer hover before click");
+  check("Cut Tooltip opens from pointer hover before any click", cutHover.visible && cutHover.role === "tooltip" && cutHover.text.includes("Cut"), { point: cut, tooltip: cutHover });
+  const cutHit = await evaluate(`(() => {
+    const target = document.getElementById(${JSON.stringify(cut.id)});
+    const actual = document.elementFromPoint(${Math.round(cut.x)}, ${Math.round(cut.y)});
+    return { target: !!target, hit: !!target && (actual === target || target.contains(actual)), actualTag: actual?.tagName || null };
+  })()`);
+  if (!cutHit.hit) throw Error(`Pointer click target is not the visible Tooltip-enabled Cut button: ${JSON.stringify({ cut, cutHit })}`);
+  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: Math.round(cut.x), y: Math.round(cut.y), button: "left", buttons: 1, clickCount: 1 });
+  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: Math.round(cut.x), y: Math.round(cut.y), button: "left", buttons: 0, clickCount: 1 });
+  const cutClickResult = await until(async () => {
+    const value = await evaluate(`(() => ({
+      status: [...document.querySelectorAll('[role=status]')].map(element => ({ text: element.textContent.trim(), html: element.outerHTML })),
+      button: [...document.querySelectorAll('button')].filter(element => element.id === ${JSON.stringify(cut.id)}).map(element => ({ text: element.innerText, disabled: element.disabled, aria: element.getAttribute('aria-label'), title: element.title }))
+    }))()`);
+    return value.status.some(item => item.text.includes("Cut clicked.")) ? value : null;
+  }, "real pointer Cut command callback");
+  const cutMessage = (cutClickResult.status || []).map(item => item.text).join(" ");
+  const cutAfterClick = await surfaceInfo(cut.id);
+  check("Host click callback executes after real mouse press and release", cutMessage.includes("Cut clicked."), { point: cut, hit: cutHit, clickResult: cutClickResult });
+  check("Click does not replace the already hover-opened Tooltip state", cutAfterClick.visible && cutAfterClick.role === "tooltip" && (cutAfterClick.describedBy || "").split(/\s+/).includes(cut.id + "_surface"), cutAfterClick);
+  await move(8, 8);
+  const cutAfterLeave = await waitVisible(cut.id, "Cut Tooltip remains open while clicked trigger keeps focus");
+  const clickFocus = await evaluate(`({ active: document.activeElement?.id, expected: ${JSON.stringify(cut.id)} })`);
+  check("Tooltip remains available after pointer leave while the clicked trigger retains focus", cutAfterLeave.visible && clickFocus.active === clickFocus.expected, { tooltip: cutAfterLeave, focus: clickFocus });
+  await evaluate(`document.getElementById(${JSON.stringify(cut.id)}).blur()`);
+  const cutAfterBlur = await waitHidden(cut.id, "Cut Tooltip hides after focus leaves following pointer leave");
+  check("Tooltip hides after the clicked trigger loses focus", !cutAfterBlur.visible && !(cutAfterBlur.describedBy || "").includes(cut.id + "_surface"), cutAfterBlur);
 
   check("No unhandled browser runtime errors", runtime.length === 0, runtime);
   check("No unexpected failed network requests", network.length === 0, network);
   const report = {
     issue: 655, component: "Tooltip", scenario: "RTL Toolbar Undo/Redo",
     browser, renderMode: mode, url: base + route, generatedAt: new Date().toISOString(),
-    classification: "Real browser CDP test. Focus/Escape and pointer behaviors exercised in Chromium. This is not native Windows Contrast Themes or spoken assistive technology certification.",
+    classification: "Real browser CDP test. Pointer hover uses mouseMoved; the Tooltip-enabled Cut command is hovered before its host click callback is invoked via mousePressed and mouseReleased on a validated visible hit target. The Tooltip remains while the clicked trigger retains focus after pointer leave, then hides on blur. Focus/Escape are also exercised in Chromium. This is not native Windows Contrast Themes or spoken assistive technology certification.",
     passed: checks.filter(item => item.passed).length,
     failed: checks.filter(item => !item.passed).length,
     runtime, network, checks
