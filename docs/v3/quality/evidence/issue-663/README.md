@@ -1,6 +1,6 @@
 # DockPanel #663 — delivery evidence
 
-**Implementation state:** complete on `v3/issue-663-dockpanel-layout`; isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
+**Implementation state:** complete on `v3/issue-663-dockpanel-layout`; implementation commit `21148611519330c76f1bb071612f7d5ed4dccaf4`; isolated v3 work only. The pull request and exact-head hosted CI are the remaining workflow steps. This is not a released 2.x change.
 
 ## Design artifact
 
