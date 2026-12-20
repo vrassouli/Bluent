@@ -1,6 +1,6 @@
 # Issue #666 — Calendar Jalali localization evidence
 
-Status: implementation in progress on v3/issue-666-calendar-jalali-localization; unreleased v3 work only.
+Status: implementation and delegated AI review complete; exact-head CI passed; pending squash integration into unreleased bluent-v3 only.
 
 ## Scope and design provenance
 
@@ -43,3 +43,11 @@ The browser check used the existing /components/calendars showcase and its cultu
 - Browser checks were performed in Chrome on the local Debug WebAssembly host. An Edge run and production-published InteractiveServer runtime matrix are not claimed.
 - Native Windows Contrast Themes, spoken screen-reader testing, pixel-diff certification and independent human design approval are not claimed.
 - The Penpot board remains DRAFT pending final visual comparison.
+
+## Hosted PR verification and acceptance
+
+- Exact PR head: `309dd32cccb90de35a5e7668fbc894e50eb22991` (before the review-record documentation-only follow-up commit).
+- Exact-head GitHub Actions checks: **64 total — 57 successful, 7 skipped, 0 failed, 0 pending**. Skipped entries were non-applicable checks for unrelated components.
+- PR review threads: none unresolved. GitHub reports the PR merge state as clean.
+- Delegated AI technical review completed and accepted for squash merge into `bluent-v3`; this is not a human approval or a stable-release approval.
+- Residual limits remain: Calendar-specific local runtime testing was Chrome Debug WebAssembly; no dedicated Edge or production InteractiveServer Calendar matrix, native Windows Contrast Themes, spoken screen-reader test, pixel-diff certification, or independent human designer sign-off is claimed.
