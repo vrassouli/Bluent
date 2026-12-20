@@ -1,0 +1,1470 @@
+{
+  "browser": "Chrome",
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.108",
+    "revision": "@f26d35916422bec2c3e3f8447eb6ecd068c43095",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "base": "http://127.0.0.1:59911",
+  "route": "/compatibility/dock-panels-server",
+  "initial": {
+    "ready": "true",
+    "theme": "light",
+    "dir": "ltr",
+    "density": "comfortable",
+    "groups": [
+      "DockPanel showcase settings",
+      "Workspace actions",
+      "Nested dock panels",
+      "Navigation panels",
+      "Inspector panels",
+      "Diagnostics panels"
+    ],
+    "bars": [
+      {
+        "label": "Workspace actions",
+        "buttons": [
+          {
+            "label": null,
+            "text": "Save",
+            "pressed": "true"
+          },
+          {
+            "label": null,
+            "text": "Find",
+            "pressed": "false"
+          }
+        ]
+      },
+      {
+        "label": "Nested dock panels",
+        "buttons": [
+          {
+            "label": null,
+            "text": "Variables",
+            "pressed": "true"
+          },
+          {
+            "label": null,
+            "text": "Markup",
+            "pressed": "false"
+          }
+        ]
+      },
+      {
+        "label": "Navigation panels",
+        "buttons": [
+          {
+            "label": "Explorer",
+            "text": "",
+            "pressed": "true"
+          },
+          {
+            "label": "Search",
+            "text": "",
+            "pressed": "false"
+          },
+          {
+            "label": "Recent",
+            "text": "",
+            "pressed": "false"
+          }
+        ]
+      },
+      {
+        "label": "Inspector panels",
+        "buttons": [
+          {
+            "label": null,
+            "text": "Properties",
+            "pressed": "true"
+          },
+          {
+            "label": null,
+            "text": "Outline",
+            "pressed": "false"
+          }
+        ]
+      },
+      {
+        "label": "Diagnostics panels",
+        "buttons": [
+          {
+            "label": null,
+            "text": "Output",
+            "pressed": "true"
+          },
+          {
+            "label": null,
+            "text": "Problems",
+            "pressed": "false"
+          },
+          {
+            "label": null,
+            "text": "Activity feed",
+            "pressed": "false"
+          }
+        ]
+      }
+    ],
+    "regions": [
+      "Explorer",
+      "Variables",
+      "Properties",
+      "Output"
+    ],
+    "overflow": -15,
+    "viewport": 1440
+  },
+  "virtualInitial": {
+    "height": 49,
+    "scrollHeight": 380036,
+    "count": 14,
+    "first": 1,
+    "last": 14
+  },
+  "virtualEnd": {
+    "count": 14,
+    "first": 9987,
+    "last": 10000,
+    "scrollTop": 379987
+  },
+  "checks": [
+    {
+      "name": "Production InteractiveServer route hydrates",
+      "passed": true,
+      "detail": "true"
+    },
+    {
+      "name": "Workspace has named groups",
+      "passed": true,
+      "detail": [
+        "DockPanel showcase settings",
+        "Workspace actions",
+        "Nested dock panels",
+        "Navigation panels",
+        "Inspector panels",
+        "Diagnostics panels"
+      ]
+    },
+    {
+      "name": "Icon-only navigation buttons have accessible names",
+      "passed": true,
+      "detail": [
+        {
+          "label": "Workspace actions",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Save",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Find",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Nested dock panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Variables",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Markup",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Navigation panels",
+          "buttons": [
+            {
+              "label": "Explorer",
+              "text": "",
+              "pressed": "true"
+            },
+            {
+              "label": "Search",
+              "text": "",
+              "pressed": "false"
+            },
+            {
+              "label": "Recent",
+              "text": "",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Inspector panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Properties",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Outline",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Diagnostics panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Output",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Problems",
+              "pressed": "false"
+            },
+            {
+              "label": null,
+              "text": "Activity feed",
+              "pressed": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Active DockContainers are labelled regions",
+      "passed": true,
+      "detail": [
+        "Explorer",
+        "Variables",
+        "Properties",
+        "Output"
+      ]
+    },
+    {
+      "name": "Default navigation panel exposes pressed=true",
+      "passed": true,
+      "detail": [
+        {
+          "label": "Workspace actions",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Save",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Find",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Nested dock panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Variables",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Markup",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Navigation panels",
+          "buttons": [
+            {
+              "label": "Explorer",
+              "text": "",
+              "pressed": "true"
+            },
+            {
+              "label": "Search",
+              "text": "",
+              "pressed": "false"
+            },
+            {
+              "label": "Recent",
+              "text": "",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Inspector panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Properties",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Outline",
+              "pressed": "false"
+            }
+          ]
+        },
+        {
+          "label": "Diagnostics panels",
+          "buttons": [
+            {
+              "label": null,
+              "text": "Output",
+              "pressed": "true"
+            },
+            {
+              "label": null,
+              "text": "Problems",
+              "pressed": "false"
+            },
+            {
+              "label": null,
+              "text": "Activity feed",
+              "pressed": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Navigation and Inspector rails occupy independent SplitPanel side slots",
+      "passed": true,
+      "detail": {
+        "start": {
+          "host": {
+            "left": 287.5,
+            "right": 599.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 312,
+            "height": 652.421875
+          },
+          "dock": {
+            "left": 287.5,
+            "right": 599.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 312,
+            "height": 652.421875
+          },
+          "rail": {
+            "left": 239.5,
+            "right": 287.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 48,
+            "height": 652.421875
+          },
+          "background": "rgb(255, 255, 255)",
+          "flex": "1 1 auto",
+          "role": "region",
+          "overlap": false
+        },
+        "end": {
+          "host": {
+            "left": 873.5,
+            "right": 1089.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 216,
+            "height": 652.421875
+          },
+          "dock": {
+            "left": 873.5,
+            "right": 1089.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 216,
+            "height": 652.421875
+          },
+          "rail": {
+            "left": 1089.5,
+            "right": 1185.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 96,
+            "height": 652.421875
+          },
+          "background": "rgb(255, 255, 255)",
+          "flex": "1 1 auto",
+          "role": "region",
+          "overlap": false
+        }
+      }
+    },
+    {
+      "name": "Docked Start and End containers fill their assigned host slots",
+      "passed": true,
+      "detail": {
+        "start": {
+          "host": {
+            "left": 287.5,
+            "right": 599.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 312,
+            "height": 652.421875
+          },
+          "dock": {
+            "left": 287.5,
+            "right": 599.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 312,
+            "height": 652.421875
+          },
+          "rail": {
+            "left": 239.5,
+            "right": 287.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 48,
+            "height": 652.421875
+          },
+          "background": "rgb(255, 255, 255)",
+          "flex": "1 1 auto",
+          "role": "region",
+          "overlap": false
+        },
+        "end": {
+          "host": {
+            "left": 873.5,
+            "right": 1089.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 216,
+            "height": 652.421875
+          },
+          "dock": {
+            "left": 873.5,
+            "right": 1089.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 216,
+            "height": 652.421875
+          },
+          "rail": {
+            "left": 1089.5,
+            "right": 1185.5,
+            "top": 312.5,
+            "bottom": 964.921875,
+            "width": 96,
+            "height": 652.421875
+          },
+          "background": "rgb(255, 255, 255)",
+          "flex": "1 1 auto",
+          "role": "region",
+          "overlap": false
+        }
+      }
+    },
+    {
+      "name": "Open DockContainers have an opaque themed surface",
+      "passed": true,
+      "detail": {
+        "start": "rgb(255, 255, 255)",
+        "end": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "Start SplitPanel separator grows by pointer drag",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 611.5,
+          "y": 638.7109375,
+          "value": 312,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 652.421875
+        },
+        "after": {
+          "x": 639.5,
+          "y": 676.7109375,
+          "value": 340,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 728.421875
+        }
+      }
+    },
+    {
+      "name": "Start SplitPanel respects configured maximum",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 611.5,
+          "y": 638.7109375,
+          "value": 312,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 652.421875
+        },
+        "after": {
+          "x": 639.5,
+          "y": 676.7109375,
+          "value": 340,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 728.421875
+        }
+      }
+    },
+    {
+      "name": "Start SplitPanel respects configured minimum",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 639.5,
+          "y": 676.7109375,
+          "value": 340,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 728.421875
+        },
+        "after": {
+          "x": 483.5,
+          "y": 658.5,
+          "value": 184,
+          "min": 184,
+          "max": 340,
+          "width": 24,
+          "height": 692
+        }
+      }
+    },
+    {
+      "name": "End SplitPanel separator grows by pointer drag",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 861.5,
+          "y": 658.5,
+          "value": 216,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 692
+        },
+        "after": {
+          "x": 697.5,
+          "y": 686.7109375,
+          "value": 380,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 748.421875
+        }
+      }
+    },
+    {
+      "name": "End SplitPanel respects configured maximum",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 861.5,
+          "y": 658.5,
+          "value": 216,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 692
+        },
+        "after": {
+          "x": 697.5,
+          "y": 686.7109375,
+          "value": 380,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 748.421875
+        }
+      }
+    },
+    {
+      "name": "End SplitPanel respects configured minimum",
+      "passed": true,
+      "detail": {
+        "before": {
+          "x": 697.5,
+          "y": 686.7109375,
+          "value": 380,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 748.421875
+        },
+        "after": {
+          "x": 869.5,
+          "y": 658.5,
+          "value": 208,
+          "min": 208,
+          "max": 380,
+          "width": 24,
+          "height": 692
+        }
+      }
+    },
+    {
+      "name": "Start DockContainer More actions opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Start DockContainer can enter Floating mode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Floating Start has an opaque elevated surface and stays inside its host, clear of Navigation rail",
+      "passed": true,
+      "detail": {
+        "classes": "bui-dock-container open floating start-aligned dock-demo-container h-100",
+        "background": "rgb(255, 255, 255)",
+        "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+        "inside": true,
+        "railOverlap": false,
+        "dock": {
+          "left": 287.5,
+          "right": 471.5,
+          "top": 312.5,
+          "bottom": 804.921875,
+          "width": 184,
+          "height": 492.421875
+        },
+        "host": {
+          "left": 287.5,
+          "right": 471.5,
+          "top": 312.5,
+          "bottom": 804.921875,
+          "width": 184,
+          "height": 492.421875
+        },
+        "rail": {
+          "left": 239.5,
+          "right": 287.5,
+          "top": 312.5,
+          "bottom": 804.921875,
+          "width": 48,
+          "height": 492.421875
+        },
+        "direction": "ltr",
+        "grid": "2"
+      }
+    },
+    {
+      "name": "Start DockContainer mode menu reopens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Start DockContainer returns to Pinned",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "End DockContainer More actions opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "End DockContainer can enter Floating mode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Floating End has an opaque elevated surface and stays inside its host, clear of Inspector rail",
+      "passed": true,
+      "detail": {
+        "classes": "bui-dock-container open floating end-aligned dock-demo-container h-100",
+        "background": "rgb(255, 255, 255)",
+        "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+        "inside": true,
+        "railOverlap": false,
+        "dock": {
+          "left": 881.5,
+          "right": 1089.5,
+          "top": 312.5,
+          "bottom": 1004.5,
+          "width": 208,
+          "height": 692
+        },
+        "host": {
+          "left": 881.5,
+          "right": 1089.5,
+          "top": 312.5,
+          "bottom": 1004.5,
+          "width": 208,
+          "height": 692
+        },
+        "rail": {
+          "left": 1089.5,
+          "right": 1185.5,
+          "top": 312.5,
+          "bottom": 1004.5,
+          "width": 96,
+          "height": 692
+        },
+        "direction": "ltr",
+        "grid": "4"
+      }
+    },
+    {
+      "name": "End DockContainer mode menu reopens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "End DockContainer returns to Pinned",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested DockBar and DockContainer render inside the active Explorer panel",
+      "passed": true,
+      "detail": {
+        "outerLabel": "Explorer",
+        "area": true,
+        "bar": true,
+        "buttons": [
+          {
+            "label": null,
+            "text": "Variables",
+            "pressed": "true"
+          },
+          {
+            "label": null,
+            "text": "Markup",
+            "pressed": "false"
+          }
+        ],
+        "host": true,
+        "dock": true,
+        "region": "Variables"
+      }
+    },
+    {
+      "name": "Nested DockName has its own registered panels",
+      "passed": true,
+      "detail": [
+        {
+          "label": null,
+          "text": "Variables",
+          "pressed": "true"
+        },
+        {
+          "label": null,
+          "text": "Markup",
+          "pressed": "false"
+        }
+      ]
+    },
+    {
+      "name": "Nested DockBar activates its own Markup panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested selection leaves the parent Explorer panel active",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested DockContainer More actions opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested DockContainer enters Floating mode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested Floating stays inside its local host without covering its DockBar or parent panel",
+      "passed": true,
+      "detail": {
+        "floating": true,
+        "inside": true,
+        "barOverlap": false,
+        "background": "rgb(255, 255, 255)",
+        "shadow": "rgba(0, 0, 0, 0.12) 0px 0px 2px 0px, rgba(0, 0, 0, 0.14) 0px 2px 4px 0px",
+        "parentFloating": false,
+        "independentFloating": false
+      }
+    },
+    {
+      "name": "Nested DockContainer More actions reopens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested Pinned command activates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent DockContainer exposes More actions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent DockName enters Floating mode from its own menu",
+      "passed": true,
+      "detail": {
+        "clicked": true,
+        "text": "Floating",
+        "score": 64345.95204257965,
+        "trigger": {
+          "x": 560.5,
+          "y": 1321.765625
+        },
+        "item": {
+          "x": 560.5,
+          "y": 1068.1005859375
+        }
+      }
+    },
+    {
+      "name": "Independent Floating does not change nested or workspace DockModes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent DockContainer mode menu reopens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent Pinned command activates from its own menu",
+      "passed": true,
+      "detail": {
+        "clicked": true,
+        "text": "Pinned",
+        "score": 86616.18315948546,
+        "trigger": {
+          "x": 424.5,
+          "y": 1321.765625
+        },
+        "item": {
+          "x": 424.5,
+          "y": 1027.4593505859375
+        }
+      }
+    },
+    {
+      "name": "Selecting Search hides nested Explorer content",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Returning to Explorer remounts nested DockName registrations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested child content is active again after parent remount",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic panel add command is reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Consumer can activate its dynamic panel reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "DockContainer switches to active dynamic panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic panel remove command is reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dispose unregisters the dynamic panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Virtualized activity feed panel is selectable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "10,000 rows are virtualized inside DockPanel content",
+      "passed": true,
+      "detail": {
+        "height": 49,
+        "scrollHeight": 380036,
+        "count": 14,
+        "first": 1,
+        "last": 14
+      }
+    },
+    {
+      "name": "Virtualize advances its bounded DOM window to final records",
+      "passed": true,
+      "detail": {
+        "count": 14,
+        "first": 9987,
+        "last": 10000,
+        "scrollTop": 379987
+      }
+    },
+    {
+      "name": "Shared DockName probe renders one action and two containers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Shared DockContainer exposes More actions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Floating command is available in the real menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Floating mode command activates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Floating mode synchronizes across both same-DockName containers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Mode menu reopens",
+      "passed": true,
+      "detail": {
+        "root": true,
+        "region": "Shared settings",
+        "classes": "bui-dock-container open floating start-aligned ",
+        "buttons": [
+          {
+            "label": "More actions",
+            "disabled": false,
+            "rects": 1
+          },
+          {
+            "label": "Close Shared settings",
+            "disabled": false,
+            "rects": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pinned mode command activates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pinned restoration also synchronizes both containers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Consumer-owned error state is reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Consumer-owned status recovery is reachable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direction setting is interactive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RTL direction propagates to workspace",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Theme setting is interactive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dark theme setting propagates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Density host setting is interactive",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Compact density remains host-owned",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 375,
+        "overflow": -15,
+        "offenders": [
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7",
+            "className": "bui-split-panel bui-split-panel dock-demo-split",
+            "left": 39,
+            "right": 336,
+            "width": 298,
+            "clientWidth": 298,
+            "scrollWidth": 351,
+            "overflowX": "hidden",
+            "display": "grid"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": 63,
+            "right": 336,
+            "width": 274,
+            "clientWidth": 274,
+            "scrollWidth": 298,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-startside-panel",
+            "className": "split-panel startside-panel ",
+            "left": 288,
+            "right": 336,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 104,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f7e9826d5",
+            "className": "bui-dock-bar vertical dock-demo-rail",
+            "left": 288,
+            "right": 336,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 104,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-endside-panel",
+            "className": "split-panel endside-panel ",
+            "left": 240,
+            "right": 336,
+            "width": 96,
+            "clientWidth": 96,
+            "scrollWidth": 196,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f64f2f3de",
+            "className": "bui-dock-bar vertical dock-demo-inspector-rail",
+            "left": 240,
+            "right": 336,
+            "width": 96,
+            "clientWidth": 96,
+            "scrollWidth": 196,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-bottom-panel",
+            "className": "split-panel bottom-panel resizable",
+            "left": 39,
+            "right": 336,
+            "width": 298,
+            "clientWidth": 298,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dock-demo-bottom h-100 d-flex flex-column",
+            "left": 39,
+            "right": 336,
+            "width": 298,
+            "clientWidth": 298,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f3b2e0388",
+            "className": "bui-dock-bar border-bottom p-1",
+            "left": 39,
+            "right": 336,
+            "width": 298,
+            "clientWidth": 298,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f459d32cf",
+            "className": "bui-split-panel dock-demo-independent-split",
+            "left": 41,
+            "right": 334,
+            "width": 294,
+            "clientWidth": 294,
+            "scrollWidth": 482,
+            "overflowX": "hidden",
+            "display": "grid"
+          },
+          {
+            "tag": "DIV",
+            "id": "f459d32cf-startside-panel",
+            "className": "split-panel startside-panel ",
+            "left": 286,
+            "right": 334,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 72,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f682d2a4a",
+            "className": "bui-dock-bar vertical dock-demo-rotated-bar dock-demo-rail",
+            "left": 286,
+            "right": 334,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 72,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f6e61e918-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": 25,
+            "right": 326,
+            "width": 302,
+            "clientWidth": 302,
+            "scrollWidth": 326,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f30080e4e-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": 25,
+            "right": 326,
+            "width": 302,
+            "clientWidth": 302,
+            "scrollWidth": 326,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "I",
+            "id": "f70947221",
+            "className": "bui-icon icon-ic_fluent_history_20_filled active-icon",
+            "left": 301,
+            "right": 321,
+            "width": 20,
+            "clientWidth": 20,
+            "scrollWidth": 22,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f459d32cf-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": -34,
+            "right": 286,
+            "width": 320,
+            "clientWidth": 320,
+            "scrollWidth": 344,
+            "overflowX": "visible",
+            "display": "block"
+          }
+        ]
+      }
+    },
+    {
+      "name": "320px viewport has no page-level horizontal overflow",
+      "passed": true,
+      "detail": {
+        "width": 320,
+        "scrollWidth": 305,
+        "overflow": -15,
+        "offenders": [
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7",
+            "className": "bui-split-panel bui-split-panel dock-demo-split",
+            "left": 36,
+            "right": 269,
+            "width": 233,
+            "clientWidth": 233,
+            "scrollWidth": 351,
+            "overflowX": "hidden",
+            "display": "grid"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": 60,
+            "right": 269,
+            "width": 209,
+            "clientWidth": 209,
+            "scrollWidth": 233,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-startside-panel",
+            "className": "split-panel startside-panel ",
+            "left": 221,
+            "right": 269,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 104,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f7e9826d5",
+            "className": "bui-dock-bar vertical dock-demo-rail",
+            "left": 221,
+            "right": 269,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 104,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-endside-panel",
+            "className": "split-panel endside-panel ",
+            "left": 173,
+            "right": 269,
+            "width": 96,
+            "clientWidth": 96,
+            "scrollWidth": 196,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f64f2f3de",
+            "className": "bui-dock-bar vertical dock-demo-inspector-rail",
+            "left": 173,
+            "right": 269,
+            "width": 96,
+            "clientWidth": 96,
+            "scrollWidth": 196,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f5050bdc7-bottom-panel",
+            "className": "split-panel bottom-panel resizable",
+            "left": 36,
+            "right": 269,
+            "width": 233,
+            "clientWidth": 233,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dock-demo-bottom h-100 d-flex flex-column",
+            "left": 36,
+            "right": 269,
+            "width": 233,
+            "clientWidth": 233,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f3b2e0388",
+            "className": "bui-dock-bar border-bottom p-1",
+            "left": 36,
+            "right": 269,
+            "width": 233,
+            "clientWidth": 233,
+            "scrollWidth": 351,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "content",
+            "left": 61,
+            "right": 268,
+            "width": 207,
+            "clientWidth": 207,
+            "scrollWidth": 227,
+            "overflowX": "auto",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "p-3",
+            "left": 61,
+            "right": 268,
+            "width": 207,
+            "clientWidth": 207,
+            "scrollWidth": 227,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f459d32cf",
+            "className": "bui-split-panel dock-demo-independent-split",
+            "left": 38,
+            "right": 267,
+            "width": 229,
+            "clientWidth": 229,
+            "scrollWidth": 482,
+            "overflowX": "hidden",
+            "display": "grid"
+          },
+          {
+            "tag": "DIV",
+            "id": "f459d32cf-startside-panel",
+            "className": "split-panel startside-panel ",
+            "left": 219,
+            "right": 267,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 72,
+            "overflowX": "visible",
+            "display": "block"
+          },
+          {
+            "tag": "DIV",
+            "id": "f682d2a4a",
+            "className": "bui-dock-bar vertical dock-demo-rotated-bar dock-demo-rail",
+            "left": 219,
+            "right": 267,
+            "width": 48,
+            "clientWidth": 48,
+            "scrollWidth": 72,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "SECTION",
+            "id": "",
+            "className": "dock-demo-nested-area border rounded-3 p-3 mt-3",
+            "left": 67,
+            "right": 262,
+            "width": 195,
+            "clientWidth": 193,
+            "scrollWidth": 220,
+            "overflowX": "visible",
+            "display": "flex"
+          },
+          {
+            "tag": "DIV",
+            "id": "f6e61e918-start-panel",
+            "className": "split-panel start-panel resizable",
+            "left": 22,
+            "right": 259,
+            "width": 237,
+            "clientWidth": 237,
+            "scrollWidth": 261,
+            "overflowX": "visible",
+            "display": "block"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reduced-motion preference is emulated",
+      "passed": true,
+      "detail": {
+        "active": true,
+        "animation": "0s"
+      }
+    },
+    {
+      "name": "Browser-emulated forced-colors activates",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 69,
+  "failed": [],
+  "runtimeErrors": [],
+  "httpFailures": [],
+  "limitations": [
+    "Forced-colors is browser-emulated, not a native Windows Contrast Theme.",
+    "No spoken Narrator/NVDA/VoiceOver output was captured."
+  ],
+  "cleanup": {
+    "remaining": 0,
+    "status": 0,
+    "stdout": "remaining=0",
+    "stderr": "#< CLIXML\r\n<Objs Version=\"1.1.0.1\" xmlns=\"http://schemas.microsoft.com/powershell/2004/04\"><Obj S=\"progress\" RefId=\"0\"><TN RefId=\"0\"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"1\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S=\"progress\" RefId=\"2\"><TNRef RefId=\"0\" /><MS><I64 N=\"SourceId\">1</I64><PR N=\"Record\"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>"
+  }
+}

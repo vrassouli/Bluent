@@ -80,7 +80,9 @@ Representative composition:
 
 The built-in header presents the active panel title, a named More actions menu button and a named Close button. More actions can move the active panel to another registered dock area or switch between Pinned and Floating. The region is labelled from the active panel title.
 
-Pinned keeps the content in its associated SplitPanel region. Floating overlays the content inside that region and uses DefaultSize only when no size is already available. SplitPanel remains the owner of region constraints, resize handles, pointer/keyboard resize behavior and sizing API. DockContainer does not add its own resize model.
+Pinned keeps the content in its associated SplitPanel region. Floating overlays the content inside that region and uses DefaultSize only when no size is already available. The open DockContainer uses the neutral background surface; Floating adds the existing subtle elevation and is constrained to the available inline/block dimensions of its SplitPanel containing region. SplitPanel remains the owner of region constraints, resize handles, pointer/keyboard resize behavior and sizing API. DockContainer does not add its own resize model.
+
+When a DockContainer can enter Floating mode, place any persistent DockBar rail in the corresponding side slot rather than as a sibling inside the same content region. For example, pair the navigation DockContainer in `Start` with its DockBar in `StartSide`, and pair an inspector DockContainer in `End` with its DockBar in `EndSide`. A Floating container overlays its own SplitPanel region; its sibling side slot remains visible. This also keeps the dock content region independently resizable and avoids inventing a second positioning or z-index system. In a flex-based host wrapper, let the DockContainer grow (`flex: 1 1 auto`) and keep its minimum inline/block sizes at zero so it can consume the available slot.
 
 All DockContainer instances with the same DockName observe the service's mode changes and active-panel state. When a parent binds DockMode, it should bind all views of the same logical dock area to the same owner value.
 

@@ -1,11 +1,13 @@
 .bui-dock-container {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   min-inline-size: 0;
   min-block-size: 0;
   overflow: auto;
 
   &.open {
+    background-color: var(--colorNeutralBackground1);
     border: 1px solid var(--colorNeutralStroke1);
   }
 
@@ -41,6 +43,9 @@
   &.floating {
     position: absolute;
     z-index: var(--zIndexFloatingContainer);
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    box-shadow: var(--shadow4);
 
     &.end-aligned {
       inset-block: 0;
@@ -94,7 +99,9 @@
 
 @media (forced-colors: active) {
   .bui-dock-container.open {
+    background-color: Canvas;
     border-color: CanvasText;
+    color: CanvasText;
   }
 
   .bui-dock-container > .header {
