@@ -7,8 +7,9 @@
 - Task branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; PR base is `bluent-v3` only.
 - Project #5 status at this checkpoint: **In progress**.
 - Validation date: 2026-12-20.
-- Exact implementation commit: `b20d03a1a156df240ffd732dbc51d34488caa542`.
-- Draft review PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731), base `bluent-v3`, head `v3/issue-667-page-entrance`.
+- Feature implementation commit: `b20d03a1a156df240ffd732dbc51d34488caa542`.
+- Latest validation head: `c31373fcedcb522f9d407279f6904ba572e9189b` (adds the cross-browser entrance-transition probe and QA route targets).
+- Draft review PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731), base `bluent-v3`, head `v3/issue-667-page-entrance`, exact SHA `c31373fcedcb522f9d407279f6904ba572e9189b`.
 - Demo-host behavior only; no Bluent.UI public component API, package, stable branch, release or deployment is changed.
 
 ## Design provenance and decision
