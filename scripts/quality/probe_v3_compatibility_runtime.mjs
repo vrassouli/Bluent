@@ -200,6 +200,40 @@ try {
  // input until the fixture's first interactive OnAfterRender has completed.
  await until(()=>cdp.js("document.documentElement.getAttribute('data-bluent-compatibility-interactive')==='true'"),
   "interactive Blazor renderer ready",90000);
+
+ const initial=await cdp.js("(()=>({mode:document.querySelector('[data-testid=observed-renderer]')?.textContent,button:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('Increment')),hasLabel:!!document.querySelector('label[for=compatibility-input]')}))()");
+ assert("real renderer and Button",initial.mode?.includes(mode==="WASM"?"WebAssembly":mode)&&initial.button,initial);
+ await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
+ await wait(120);
+ const initialPointer=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');if(!b)return null;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;window.__v3InitialButtonClicks=[];b.addEventListener('click',e=>window.__v3InitialButtonClicks.push({trusted:e.isTrusted,detail:e.detail,button:e.button}),{capture:true});const target=document.elementFromPoint(x,y);return {x,y,hit:target?.closest('button')===b,disabled:b.disabled,connected:b.isConnected,viewport:{width:innerWidth,height:innerHeight},target:target?.tagName||null};})()");
+ assert("initial real pointer hit test targets Increment",initialPointer?.hit===true&&!initialPointer?.disabled&&initialPointer?.connected===true,initialPointer);
+ if(!initialPointer?.hit||initialPointer.disabled||!initialPointer.connected)throw Error("Unsafe initial Button pointer target");
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:initialPointer.x,y:initialPointer.y});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",buttons:1,x:initialPointer.x,y:initialPointer.y,clickCount:1});
+ await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",buttons:0,x:initialPointer.x,y:initialPointer.y,clickCount:1});
+ const clicked=await until(async()=>{
+  const evidence=await cdp.js("(()=>({count:Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]??-1),clicks:window.__v3InitialButtonClicks||[]}))()");
+  return evidence.count===1&&evidence.clicks.length===1&&evidence.clicks[0].trusted===true?evidence:null;
+ },"initial real pointer Blazor callback",30000);
+ assert("trusted pointer click updates real Blazor component state exactly once",
+  clicked?.count===1&&clicked?.clicks?.length===1&&clicked?.clicks?.[0]?.trusted===true,clicked);
+ const inputSetup=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();x.setSelectionRange(0,x.value.length);window.__v3InputEvents=[];x.addEventListener('input',e=>window.__v3InputEvents.push({trusted:e.isTrusted,inputType:e.inputType,bubbles:e.bubbles,composed:e.composed,cancelable:e.cancelable,data:e.data,value:x.value}),{capture:true});return {focused:document.activeElement===x,initial:x.value}})()");
+ const nativeTextKeys=[
+  {key:"v",code:"KeyV",vk:86,text:"v"},
+  {key:"3",code:"Digit3",vk:51,text:"3"},
+  {key:"-",code:"Minus",vk:189,text:"-"},
+  {key:"q",code:"KeyQ",vk:81,text:"q"},
+  {key:"a",code:"KeyA",vk:65,text:"a"},
+ ];
+ for(const key of nativeTextKeys){
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:key.key,code:key.code,text:key.text,unmodifiedText:key.text,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
+  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:key.key,code:key.code,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
+ }
+ const value=await cdp.js("document.querySelector('#compatibility-input')?.value");
+ const bound=await until(()=>cdp.js("document.querySelector('[data-testid=bound-value]')?.textContent.includes('v3-qa')"),"live bound field",30000).catch(()=>false);
+ const inputEvidence=await cdp.js("(()=>({events:window.__v3InputEvents||[],bound:document.querySelector('[data-testid=bound-value]')?.textContent,focused:document.activeElement?.id}))()");
+ assert("two-way TextField binding receives trusted native text input",inputSetup.focused&&value==="v3-qa"&&bound&&inputEvidence.events.some(e=>e.trusted&&e.inputType==="insertText"),{inputSetup,value,bound,inputEvidence});
+ assert("two-way TextField binding",initial.hasLabel&&value==="v3-qa"&&bound);
  // #667 shared Demo page entrance acceptance. Older task branches may predate
  // this feature; they keep the generic compatibility smoke but skip this block.
  const hasSharedEntrance=await cdp.js("!!document.querySelector('.demo-page-transition-content')");
@@ -323,39 +357,7 @@ try {
  }else{
   console.log('Issue #667 transition checks skipped: this task branch predates the shared Demo page entrance.');
  }
- const initial=await cdp.js("(()=>({mode:document.querySelector('[data-testid=observed-renderer]')?.textContent,button:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('Increment')),hasLabel:!!document.querySelector('label[for=compatibility-input]')}))()");
- assert("real renderer and Button",initial.mode?.includes(mode==="WASM"?"WebAssembly":mode)&&initial.button,initial);
- await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');b?.scrollIntoView({block:'center',behavior:'instant'});return !!b;})()");
- await wait(120);
- const initialPointer=await cdp.js("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent?.trim()==='Increment');if(!b)return null;const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;window.__v3InitialButtonClicks=[];b.addEventListener('click',e=>window.__v3InitialButtonClicks.push({trusted:e.isTrusted,detail:e.detail,button:e.button}),{capture:true});const target=document.elementFromPoint(x,y);return {x,y,hit:target?.closest('button')===b,disabled:b.disabled,connected:b.isConnected,viewport:{width:innerWidth,height:innerHeight},target:target?.tagName||null};})()");
- assert("initial real pointer hit test targets Increment",initialPointer?.hit===true&&!initialPointer?.disabled&&initialPointer?.connected===true,initialPointer);
- if(!initialPointer?.hit||initialPointer.disabled||!initialPointer.connected)throw Error("Unsafe initial Button pointer target");
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseMoved",x:initialPointer.x,y:initialPointer.y});
- await cdp.send("Input.dispatchMouseEvent",{type:"mousePressed",button:"left",buttons:1,x:initialPointer.x,y:initialPointer.y,clickCount:1});
- await cdp.send("Input.dispatchMouseEvent",{type:"mouseReleased",button:"left",buttons:0,x:initialPointer.x,y:initialPointer.y,clickCount:1});
- const clicked=await until(async()=>{
-  const evidence=await cdp.js("(()=>({count:Number(document.querySelector('[data-testid=event-count]')?.textContent?.match(/\\d+/)?.[0]??-1),clicks:window.__v3InitialButtonClicks||[]}))()");
-  return evidence.count===1&&evidence.clicks.length===1&&evidence.clicks[0].trusted===true?evidence:null;
- },"initial real pointer Blazor callback",30000);
- assert("trusted pointer click updates real Blazor component state exactly once",
-  clicked?.count===1&&clicked?.clicks?.length===1&&clicked?.clicks?.[0]?.trusted===true,clicked);
- const inputSetup=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();x.setSelectionRange(0,x.value.length);window.__v3InputEvents=[];x.addEventListener('input',e=>window.__v3InputEvents.push({trusted:e.isTrusted,inputType:e.inputType,bubbles:e.bubbles,composed:e.composed,cancelable:e.cancelable,data:e.data,value:x.value}),{capture:true});return {focused:document.activeElement===x,initial:x.value}})()");
- const nativeTextKeys=[
-  {key:"v",code:"KeyV",vk:86,text:"v"},
-  {key:"3",code:"Digit3",vk:51,text:"3"},
-  {key:"-",code:"Minus",vk:189,text:"-"},
-  {key:"q",code:"KeyQ",vk:81,text:"q"},
-  {key:"a",code:"KeyA",vk:65,text:"a"},
- ];
- for(const key of nativeTextKeys){
-  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:key.key,code:key.code,text:key.text,unmodifiedText:key.text,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
-  await cdp.send("Input.dispatchKeyEvent",{type:"keyUp",key:key.key,code:key.code,windowsVirtualKeyCode:key.vk,nativeVirtualKeyCode:key.vk});
- }
- const value=await cdp.js("document.querySelector('#compatibility-input')?.value");
- const bound=await until(()=>cdp.js("document.querySelector('[data-testid=bound-value]')?.textContent.includes('v3-qa')"),"live bound field",30000).catch(()=>false);
- const inputEvidence=await cdp.js("(()=>({events:window.__v3InputEvents||[],bound:document.querySelector('[data-testid=bound-value]')?.textContent,focused:document.activeElement?.id}))()");
- assert("two-way TextField binding receives trusted native text input",inputSetup.focused&&value==="v3-qa"&&bound&&inputEvidence.events.some(e=>e.trusted&&e.inputType==="insertText"),{inputSetup,value,bound,inputEvidence});
- assert("two-way TextField binding",initial.hasLabel&&value==="v3-qa"&&bound);
+
  const focus=await cdp.js("(()=>{const x=document.querySelector('#compatibility-input');x.focus();return document.activeElement===x&&x.getBoundingClientRect().width>0;})()");
  assert("native input focus",focus);
  await cdp.send("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
