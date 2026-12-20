@@ -1,7 +1,8 @@
 @using Bluent.UI.Components
 @using Bluent.UI.Services.Abstractions
 
-<DrawerContent Title="Review submission" ShowDismissButton="true">
+<!-- This component-level label overrides the label cascaded by the owning Drawer. -->
+<DrawerContent Title="Review submission" ShowDismissButton="true" DismissButtonLabel="Close review form">
     <ChildContent>
         <div class="d-flex flex-column gap-3">
             <p class="mb-1">Review the submitted values before continuing.</p>

@@ -1,21 +1,21 @@
 # Drawer — Bluent v3 implementation record
 
-> **In progress · unreleased v3 task branch.** This page documents Issue [#460](https://github.com/vrassouli/Bluent/issues/460). It is not a released NuGet API. Existing 2.x consumers must use the current 2.x component reference and installed package.
+> **Completed and merged into `bluent-v3` via PR #608 (2026-12-07) · unreleased v3 API.** This page documents Drawer family implementation [#460](https://github.com/vrassouli/Bluent/issues/460) and the consumer-facing `DrawerContent` inventory/edge-case follow-up [#547](https://github.com/vrassouli/Bluent/issues/547). It is not a released NuGet API. Existing 2.x consumers must use the current 2.x component reference and installed package.
 
 ## Identity and maturity
 
 | Field | Verified value |
 |---|---|
 | Family | Drawer / DrawerContent |
-| Issue | [#460](https://github.com/vrassouli/Bluent/issues/460) |
+| Issues | Family implementation [#460](https://github.com/vrassouli/Bluent/issues/460); `DrawerContent` consumer inventory [#547](https://github.com/vrassouli/Bluent/issues/547) |
 | Package / namespace | Bluent.UI / Bluent.UI.Components |
 | Source | src/Bluent.UI/Components/DrawerComponent/ |
 | Styles | src/Bluent.UI/Styles/Components/_drawer.scss |
-| Task branch | v3/issue-460-drawer → bluent-v3 |
+| Task branch | `v3/issue-460-drawer` → `bluent-v3`; #547 audit follow-up: `v3/issue-547-drawercontent` |
 | Demo | /components/drawers |
-| Tests | tests/RegexSampleGeneratorTest/DrawerContainerTests.cs |
-| Design | Owned Penpot file Bluent v3 Design System, page 77. The page title is marked AI REVIEWED; the three editable boards remain DESIGN DRAFT pending their own verified status/sign-off. |
-| Maturity | Local implementation and automated checks are complete; Draft PR / hosted CI and remaining acceptance evidence are pending. No merge or release is implied. |
+| Tests | `tests/RegexSampleGeneratorTest/DrawerContainerTests.cs`; `tests/RegexSampleGeneratorTest/DrawerContentRenderSemanticsTests.cs` |
+| Design | Family design: owned Penpot page 77. #547 consumer/API audit: owned Penpot page 130, three editable boards; AI-reviewed engineering inventory, not human designer sign-off. |
+| Maturity | #460 merged into unreleased `bluent-v3`; #547 adds consumer-level examples and tests without changing the public API. No stable release is implied. |
 
 See the [design/API contract](../design/DRAWER-DESIGN-AND-API-CONTRACT.md) and [full public API/asset inventory](../design/DRAWER-API-ASSET-INVENTORY.md).
 
@@ -64,6 +64,57 @@ Drawer surface naming is always explicit: set AccessibleName (or SetAccessibleDr
 ~~~
 
 The containing Drawer cascades to DrawerContent; action handlers can call Drawer.Close(result). Footer composition and action order remain consumer-owned.
+
+### DrawerContent consumer contract (#547)
+
+`DrawerContent` is the visible content composition inside an existing `Drawer`. It does not create the overlay, own modal keyboard/focus policy, register a service host, or dispose the host. Its public type remains `Bluent.UI.Components.DrawerContent` in `Bluent.UI`; keep this namespace to avoid an application-owned `DrawerContent` import collision (`CS0104`).
+
+| Direct parameter | Type / default | Consumer behavior |
+|---|---|---|
+| `Title` | `string` / `default!` | Visible level-two heading; callers supply the title. It does not implicitly name the Drawer surface. |
+| `ChildContent` | `RenderFragment?` / null | Body fallback when `ContentComponentType` is not supplied. |
+| `ContentComponentType` | `Type?` / null | When non-null, renders this component through Blazor `DynamicComponent` instead of `ChildContent`. |
+| `ContentParameters` | `IDictionary<string, object?>?` / null | Parameter dictionary forwarded to the dynamic component. |
+| `FooterContent` | `RenderFragment?` / null | When non-null, renders the semantic footer; null omits the footer wrapper. |
+| `ShowDismissButton` | `bool` / true | Controls the built-in icon-only dismiss button. When false, the consumer must provide another reachable close action. |
+| `DismissButtonLabel` | `string?` / null | Optional direct accessible-name override for the built-in dismiss button. |
+
+The dismiss button's `aria-label` and `title` use the first non-whitespace value in this order: `DismissButtonLabel`, the cascading `Drawer.CloseButtonLabel`, then the localized fallback (`Dismiss` for a blank title, otherwise `DismissTitle(Title)`). A blank/whitespace direct override therefore falls through to the Drawer label. The handler closes only the cascading Drawer (`Drawer?.Close()`).
+
+#### Dynamic-component service overloads are not interchangeable
+
+The title/configurator overload wraps the requested component in `DrawerContent` and assigns its `ContentComponentType` and `ContentParameters`:
+
+~~~csharp
+var values = new Dictionary<string, object?>
+{
+    [nameof(ReviewBody.RequestId)] = requestId
+};
+
+await DrawerService.ShowAsync<ReviewBody>(
+    "Review request",
+    values,
+    options => options.SetAccessibleDrawer("Request review", "Close request review"));
+~~~
+
+The untitled `ShowAsync<TContentComponent>(parameters, config)` overload instead renders `TContentComponent` directly as the Drawer body; it does not create `DrawerContent` or populate its dynamic-component parameters.
+
+Direct composition can hide the built-in button and place a caller-owned close action in `FooterContent`:
+
+~~~razor
+<Drawer @ref="_drawer">
+    <DrawerContent Title="Review request" ShowDismissButton="false">
+        <ChildContent>
+            <p>Review the request details.</p>
+        </ChildContent>
+        <FooterContent>
+            <Button Text="Close details" OnClick="CloseDrawer" />
+        </FooterContent>
+    </DrawerContent>
+</Drawer>
+~~~
+
+The #547 direct-render regression suite covers DynamicComponent precedence and non-null parameters, explicit/cascaded dismiss-label precedence, hidden dismiss behavior and optional footer rendering. The shared Drawer host, responsive mode, modal keyboard policy and disposal remain governed by the #460 family contract and its `bluent-v3-drawer` Skill. No additional migration step is needed: additive `FooterContent` and `DismissButtonLabel` remain recorded in migration M48, and #547 does not change the CLR API.
 
 ## Visual and responsive behavior
 
