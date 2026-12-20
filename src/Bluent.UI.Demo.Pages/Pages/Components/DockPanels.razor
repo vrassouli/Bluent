@@ -186,29 +186,36 @@
         </p>
 
 
-        <h2 class="h4 mt-8">Nested dock areas</h2>
-        <p class="text-body-secondary">
-            DockPanel child content may compose another DockBar / DockContainer pair. Each DockName maintains an
-            independent active panel and mode; the nested sample uses its own registration lifetime.
-        </p>
-        <section class="border rounded-3 p-3">
-            <DockBar DockName="nested-tools" DisplayTitle aria-label="Nested dock panels" Class="mb-2" />
-            <DockContainer DockName="nested-tools" Class="dock-demo-nested-container" />
-        </section>
-
-        <h2 class="h4 mt-8">Rotated DockBar items</h2>
+        <h2 class="h4 mt-8">Independent DockName and rotated DockBar</h2>
         <p class="text-body-secondary">
             Orientation stacks the group and its child Buttons vertically. RotateItems is forwarded to each Button;
             DockBar remains a named group and does not add a tablist or arrow-key navigation model.
         </p>
-        <section class="border rounded-3 p-3 d-flex align-items-start gap-3">
-            <DockBar DockName="rotated-actions"
-                     Orientation="Orientation.Vertical"
-                     RotateItems
-                     DisplayTitle
-                     aria-label="Rotated command panels"
-                     Class="dock-demo-rotated-bar" />
-            <DockContainer DockName="rotated-actions" Class="flex-fill dock-demo-container" />
+        <section class="dock-demo-independent-area border rounded-3 p-3">
+            <SplitPanelContainer Class="dock-demo-independent-split"
+                                 StartMinSize="184"
+                                 StartMaxSize="320"
+                                 StartSideMinSize="48"
+                                 StartSideMaxSize="48"
+                                 StartSideResizeMode="ResizeMode.Fixed">
+                <Start>
+                    <DockContainer DockName="rotated-actions" Class="dock-demo-container dock-demo-independent-container h-100" />
+                </Start>
+                <StartSide>
+                    <DockBar DockName="rotated-actions"
+                             Orientation="Orientation.Vertical"
+                             RotateItems
+                             DisplayTitle
+                             aria-label="Rotated command panels"
+                             Class="dock-demo-rotated-bar dock-demo-rail" />
+                </StartSide>
+                <Center>
+                    <div class="dock-demo-independent-center p-3">
+                        <strong>Independent dock region</strong>
+                        <p class="small text-body-secondary mb-0">This DockName has its own SplitPanel host and sizing state, independent of Navigation and nested tools.</p>
+                    </div>
+                </Center>
+            </SplitPanelContainer>
         </section>
     </div>
 </div>
@@ -223,6 +230,34 @@
             <li class="py-2"><Icon Value="@FluentIcons.Folder" aria-hidden="true" /> tests</li>
             <li class="py-2"><Icon Value="@FluentIcons.Folder" aria-hidden="true" /> docs</li>
         </ul>
+
+        <section class="dock-demo-nested-area border rounded-3 p-3 mt-3">
+            <strong>Nested dock area</strong>
+            <p class="small text-body-secondary mt-1 mb-2">
+                This DockBar, container and their panel registrations live inside the active Explorer panel.
+                They mount and dispose with the parent content while keeping a separate DockName and mode.
+            </p>
+            <DockBar DockName="nested-tools" DisplayTitle aria-label="Nested dock panels" Class="mb-2" />
+            <div class="dock-demo-nested-host">
+                <DockContainer DockName="nested-tools" Class="dock-demo-nested-container" />
+            </div>
+        </section>
+        <DockPanel DockName="nested-tools" Icon="@FluentIcons.Folder" Title="Variables">
+            <div class="p-3">
+                <strong>Design tokens</strong>
+                <ul class="list-unstyled mt-2 mb-0">
+                    <li class="py-1">colorNeutralBackground2</li>
+                    <li class="py-1">colorNeutralStroke1</li>
+                    <li class="py-1">colorNeutralForeground1</li>
+                </ul>
+            </div>
+        </DockPanel>
+        <DockPanel DockName="nested-tools" Icon="@FluentIcons.Code" Title="Markup">
+            <div class="p-3">
+                <strong>Child content</strong>
+                <p class="small text-body-secondary">Nested components register independently.</p>
+            </div>
+        </DockPanel>
     </div>
 </DockPanel>
 <DockPanel DockName="navigation" Icon="@FluentIcons.Search" Title="Search">
@@ -332,22 +367,6 @@
     <div class="p-3">Find is an independent named command panel.</div>
 </DockPanel>
 
-<DockPanel DockName="nested-tools" Icon="@FluentIcons.Folder" Title="Variables">
-    <div class="p-3">
-        <strong>Design tokens</strong>
-        <ul class="list-unstyled mt-2 mb-0">
-            <li class="py-1">colorNeutralBackground2</li>
-            <li class="py-1">colorNeutralStroke1</li>
-            <li class="py-1">colorNeutralForeground1</li>
-        </ul>
-    </div>
-</DockPanel>
-<DockPanel DockName="nested-tools" Icon="@FluentIcons.Code" Title="Markup">
-    <div class="p-3">
-        <strong>Child content</strong>
-        <p class="small text-body-secondary">Nested components register independently.</p>
-    </div>
-</DockPanel>
 <DockPanel DockName="rotated-actions" Icon="@FluentIcons.History" Title="Command history">
     <div class="p-3">
         <strong>Command history</strong>
@@ -401,9 +420,39 @@
         white-space: nowrap;
     }
 
-    .dock-demo-nested-container {
-        height: 14rem;
+    .dock-demo-independent-area {
         min-inline-size: 0;
+    }
+
+    .dock-demo-independent-split {
+        min-block-size: 15rem;
+        max-inline-size: 100%;
+        overflow: hidden;
+    }
+
+    .dock-demo-independent-center {
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    .dock-demo-nested-area {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+    }
+
+    .dock-demo-nested-host {
+        position: relative;
+        flex: 0 0 14rem;
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    .dock-demo-nested-container {
+        inline-size: 100%;
+        block-size: 100%;
+        min-inline-size: 0;
+        min-block-size: 0;
     }
 
     @@media (max-width: 700px) {

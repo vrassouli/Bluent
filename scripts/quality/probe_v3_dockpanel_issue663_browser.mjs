@@ -59,6 +59,22 @@ async function menuItemVisible(name) {
 async function clickMenuItem(name) {
     return evaluate("(() => { const matches=[...document.querySelectorAll('[role=menuitem],button')].filter(e=>e.innerText.trim()===" + encoded(name) + " && e.getClientRects().length && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none' && Number(getComputedStyle(e).opacity)>0.02 && getComputedStyle(e).pointerEvents!=='none' && !e.closest('[aria-hidden=true]')); const e=matches.at(-1); if(!e) return false; e.click(); return true; })()");
 }
+async function clickMenuItemForContainer(containerSelector, name) {
+    const expression = "(() => { const root=document.querySelector(" + encoded(containerSelector) + "); const trigger=root?.querySelector('button[aria-label=\"More actions\"]'); if(!root || !trigger) return {clicked:false,reason:'trigger-not-found'}; const tr=trigger.getBoundingClientRect(); const visible=[...document.querySelectorAll('[role=menuitem],button')].filter(e=>e.innerText.trim()===" + encoded(name) + " && e.getClientRects().length && getComputedStyle(e).visibility!=='hidden' && getComputedStyle(e).display!=='none' && Number(getComputedStyle(e).opacity)>0.02 && getComputedStyle(e).pointerEvents!=='none' && !e.closest('[aria-hidden=true]')); if(!visible.length) return {clicked:false,reason:'visible-item-not-found'}; const score=e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,tx=tr.left+tr.width/2,ty=tr.top+tr.height/2; return (x-tx)*(x-tx)+(y-ty)*(y-ty)}; visible.sort((a,b)=>score(a)-score(b)); const item=visible[0]; const result={clicked:true,text:item.innerText.trim(),score:score(item),trigger:{x:tr.left+tr.width/2,y:tr.top+tr.height/2},item:{x:item.getBoundingClientRect().left+item.getBoundingClientRect().width/2,y:item.getBoundingClientRect().top+item.getBoundingClientRect().height/2}}; item.click(); return result; })()";
+    return evaluate(expression);
+}
+async function readSeparator(selector) {
+    return evaluate("(() => { const e=document.querySelector(" + encoded(selector) + "); const r=e?.getBoundingClientRect(); if(!e || !r || !e.hasAttribute('aria-valuenow')) return null; return {x:r.left+r.width/2,y:r.top+r.height/2,value:Number(e.getAttribute('aria-valuenow')),min:Number(e.getAttribute('aria-valuemin')),max:e.hasAttribute('aria-valuemax')?Number(e.getAttribute('aria-valuemax')):null,width:r.width,height:r.height}; })()");
+}
+async function dragSeparator(selector, deltaX) {
+    const before = await waitFor(() => readSeparator(selector));
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: before.x, y: before.y });
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: before.x, y: before.y, button: "left", buttons: 1, clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: before.x + deltaX, y: before.y, button: "left", buttons: 1 });
+    await delay(350);
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: before.x + deltaX, y: before.y, button: "left", buttons: 0 });
+    return waitFor(async () => { const after = await readSeparator(selector); return after && after.value !== before.value ? { before, after } : null; });
+}
 async function screenshot(name) {
     const image = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: true });
     await writeFile(join(outputDirectory, name), Buffer.from(image.data, "base64"));
@@ -129,6 +145,18 @@ try {
     check("Docked Start and End containers fill their assigned host slots", hasRect(issue663Layout.start.dock) && hasRect(issue663Layout.end.dock) && issue663Layout.start.dock.width >= issue663Layout.start.host.width - 2 && issue663Layout.start.dock.height >= issue663Layout.start.host.height - 2 && issue663Layout.end.dock.width >= issue663Layout.end.host.width - 2 && issue663Layout.end.dock.height >= issue663Layout.end.host.height - 2, issue663Layout);
     check("Open DockContainers have an opaque themed surface", opaque(issue663Layout.start.background) && opaque(issue663Layout.end.background), { start: issue663Layout.start.background, end: issue663Layout.end.background });
 
+    const startToMax = await dragSeparator(".start-resizer[role=separator]", 1400);
+    check("Start SplitPanel separator grows by pointer drag", startToMax.after.value > startToMax.before.value, startToMax);
+    check("Start SplitPanel respects configured maximum", startToMax.after.value === startToMax.after.max && startToMax.after.max === 340, startToMax);
+    const startToMin = await dragSeparator(".start-resizer[role=separator]", -1400);
+    check("Start SplitPanel respects configured minimum", startToMin.after.value === startToMin.after.min && startToMin.after.min === 184, startToMin);
+
+    const endToMax = await dragSeparator(".end-resizer[role=separator]", -1400);
+    check("End SplitPanel separator grows by pointer drag", endToMax.after.value > endToMax.before.value, endToMax);
+    check("End SplitPanel respects configured maximum", endToMax.after.value === endToMax.after.max && endToMax.after.max === 380, endToMax);
+    const endToMin = await dragSeparator(".end-resizer[role=separator]", 1400);
+    check("End SplitPanel respects configured minimum", endToMin.after.value === endToMin.after.min && endToMin.after.min === 208, endToMin);
+
     const floatStartMenu = await clickNamedButton(".start-panel .bui-dock-container", "More actions");
     check("Start DockContainer More actions opens", floatStartMenu);
     await waitFor(() => menuItemVisible("Floating"));
@@ -155,6 +183,45 @@ try {
     await waitFor(() => menuItemVisible("Pinned"));
     check("End DockContainer returns to Pinned", await clickMenuItem("Pinned"));
     await waitFor(() => evaluate("!document.querySelector('.end-panel .bui-dock-container')?.classList.contains('floating')"));
+
+    const nestedInitial = await evaluate("(() => { const outer=document.querySelector('.start-panel > .bui-dock-container'),area=document.querySelector('.dock-demo-nested-area'),bar=area?.querySelector('[role=group][aria-label=\"Nested dock panels\"]'),host=area?.querySelector('.dock-demo-nested-host'),dock=host?.querySelector('.bui-dock-container'),region=host?.querySelector('[role=region]'); return {outerLabel:outer?.getAttribute('aria-label'),area:!!area,bar:!!bar,buttons:[...(bar?.querySelectorAll('button')||[])].map(b=>({label:b.getAttribute('aria-label'),text:b.innerText.trim(),pressed:b.getAttribute('aria-pressed')})),host:!!host,dock:!!dock,region:region?.getAttribute('aria-label')}; })()");
+    check("Nested DockBar and DockContainer render inside the active Explorer panel", nestedInitial.outerLabel === "Explorer" && nestedInitial.area && nestedInitial.bar && nestedInitial.host && nestedInitial.dock && nestedInitial.region === "Variables", nestedInitial);
+    check("Nested DockName has its own registered panels", nestedInitial.buttons.some(x=>x.text === "Markup") && nestedInitial.buttons.some(x=>x.text === "Variables"), nestedInitial.buttons);
+    const selectNestedMarkup = await clickButton(".dock-demo-nested-area .bui-dock-bar", "Markup");
+    check("Nested DockBar activates its own Markup panel", selectNestedMarkup);
+    await waitFor(() => evaluate("document.querySelector('.dock-demo-nested-host [role=region]')?.getAttribute('aria-label') === 'Markup'"));
+    check("Nested selection leaves the parent Explorer panel active", await evaluate("document.querySelector('.start-panel > .bui-dock-container')?.getAttribute('aria-label') === 'Explorer'"));
+
+    const floatNestedMenu = await clickNamedButton(".dock-demo-nested-host .bui-dock-container", "More actions");
+    check("Nested DockContainer More actions opens", floatNestedMenu);
+    await waitFor(() => menuItemVisible("Floating"));
+    check("Nested DockContainer enters Floating mode", await clickMenuItem("Floating"));
+    await waitFor(() => evaluate("document.querySelector('.dock-demo-nested-host .bui-dock-container')?.classList.contains('floating')"));
+    const nestedFloating = await evaluate("(() => {const h=document.querySelector('.dock-demo-nested-host'),d=h?.querySelector('.bui-dock-container'),bar=document.querySelector('.dock-demo-nested-area .bui-dock-bar'),a=d?.getBoundingClientRect(),b=h?.getBoundingClientRect(),r=bar?.getBoundingClientRect(),s=d?getComputedStyle(d):null;return {floating:d?.classList.contains('floating'),inside:!!a&&!!b&&a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1,barOverlap:!!a&&!!r&&a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top,background:s?.backgroundColor,shadow:s?.boxShadow,parentFloating:document.querySelector('.start-panel > .bui-dock-container')?.classList.contains('floating'),independentFloating:document.querySelector('.dock-demo-independent-area .bui-dock-container')?.classList.contains('floating')};})()");
+    check("Nested Floating stays inside its local host without covering its DockBar or parent panel", nestedFloating.floating && nestedFloating.inside && !nestedFloating.barOverlap && opaque(nestedFloating.background) && nestedFloating.shadow !== "none" && !nestedFloating.parentFloating && !nestedFloating.independentFloating, nestedFloating);
+    await screenshot(browserName.toLowerCase()+"-dockpanel-nested-floating.png");
+    check("Nested DockContainer More actions reopens", await clickNamedButton(".dock-demo-nested-host .bui-dock-container", "More actions"));
+    await waitFor(() => menuItemVisible("Pinned"));
+    check("Nested Pinned command activates", await clickMenuItem("Pinned"));
+    await waitFor(() => evaluate("!document.querySelector('.dock-demo-nested-host .bui-dock-container')?.classList.contains('floating')"));
+
+    check("Independent DockContainer exposes More actions", await clickNamedButton(".dock-demo-independent-container", "More actions"));
+    await waitFor(() => menuItemVisible("Floating"));
+    const independentFloatClick = await clickMenuItemForContainer(".dock-demo-independent-container", "Floating");
+    check("Independent DockName enters Floating mode from its own menu", independentFloatClick.clicked, independentFloatClick);
+    await waitFor(() => evaluate("document.querySelector('.dock-demo-independent-container')?.classList.contains('floating')"));
+    check("Independent Floating does not change nested or workspace DockModes", await evaluate("document.querySelector('.dock-demo-independent-container')?.classList.contains('floating') && !document.querySelector('.dock-demo-nested-host .bui-dock-container')?.classList.contains('floating') && !document.querySelector('.start-panel > .bui-dock-container')?.classList.contains('floating')"));
+    check("Independent DockContainer mode menu reopens", await clickNamedButton(".dock-demo-independent-container", "More actions"));
+    await waitFor(() => menuItemVisible("Pinned"));
+    const independentPinClick = await clickMenuItemForContainer(".dock-demo-independent-container", "Pinned");
+    check("Independent Pinned command activates from its own menu", independentPinClick.clicked, independentPinClick);
+    await waitFor(() => evaluate("!document.querySelector('.dock-demo-independent-container')?.classList.contains('floating')"));
+
+    check("Selecting Search hides nested Explorer content", await clickNamedButton(".startside-panel .bui-dock-bar", "Search"));
+    await waitFor(() => evaluate("document.querySelector('.start-panel > .bui-dock-container')?.getAttribute('aria-label') === 'Search' && !document.querySelector('.dock-demo-nested-area')"));
+    check("Returning to Explorer remounts nested DockName registrations", await clickNamedButton(".startside-panel .bui-dock-bar", "Explorer"));
+    await waitFor(() => evaluate("document.querySelector('.start-panel > .bui-dock-container')?.getAttribute('aria-label') === 'Explorer' && document.querySelector('.dock-demo-nested-area .bui-dock-bar') && document.querySelector('.dock-demo-nested-host .bui-dock-container[role=region]')"));
+    check("Nested child content is active again after parent remount", await evaluate("document.querySelector('.dock-demo-nested-host [role=region]')?.getAttribute('aria-label') === 'Variables' || document.querySelector('.dock-demo-nested-host [role=region]')?.getAttribute('aria-label') === 'Markup'"));
 
     const add = await clickButton(".dock-demo-toolbar", "Add dynamic panel");
     check("Dynamic panel add command is reachable", add);

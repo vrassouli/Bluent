@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 import unittest
 ROOT=Path(__file__).resolve().parents[2]
+PROBE=(ROOT/"scripts/quality/probe_v3_dockpanel_issue663_browser.mjs").read_text(encoding="utf-8")
 STYLE=(ROOT/"src/Bluent.UI/Styles/Components/_dock-panel.scss").read_text(encoding="utf-8")
 DEMO=(ROOT/"src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor").read_text(encoding="utf-8")
 DOCS=(ROOT/"docs/v3/components/dock-panel.md").read_text(encoding="utf-8")
@@ -54,4 +55,32 @@ class DockPanelIssue663ContractTests(unittest.TestCase):
         self.assertIn("StartSide",DOCS)
         self.assertIn("EndSide",DOCS)
         self.assertIn("flex: 1 1 auto",DOCS)
+    def test_nested_dock_name_lives_inside_explorer_child_content(self):
+        marker='<DockPanel DockName="navigation" Icon="@FluentIcons.Folder" Title="Explorer">'
+        start=DEMO.index(marker)
+        end=DEMO.index("</DockPanel>",start)
+        explorer=DEMO[start:end]
+        self.assertIn('class="dock-demo-nested-area',explorer)
+        self.assertIn('<DockBar DockName="nested-tools"',explorer)
+        self.assertIn('<DockContainer DockName="nested-tools"',explorer)
+        self.assertIn('<DockPanel DockName="nested-tools"',explorer)
+    def test_independent_dock_name_has_its_own_splitpanel_host(self):
+        start=DEMO.index('class="dock-demo-independent-area')
+        end=DEMO.index('</section>',start)
+        independent=DEMO[start:end]
+        self.assertIn('<SplitPanelContainer Class="dock-demo-independent-split"',independent)
+        self.assertIn('<DockContainer DockName="rotated-actions"',independent)
+        self.assertIn('<DockBar DockName="rotated-actions"',independent)
+        self.assertIn('<Center>',independent)
+    def test_browser_probe_covers_resize_nested_and_independent_lifecycle(self):
+        for assertion in (
+            'Start SplitPanel respects configured maximum',
+            'Start SplitPanel respects configured minimum',
+            'End SplitPanel respects configured maximum',
+            'End SplitPanel respects configured minimum',
+            'Nested Floating stays inside its local host',
+            'Independent DockName enters Floating mode from its own menu',
+            'Nested child content is active again after parent remount',
+        ):
+            self.assertIn(assertion,PROBE)
 if __name__=="__main__": unittest.main(verbosity=2)

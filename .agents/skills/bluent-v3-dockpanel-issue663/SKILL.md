@@ -40,7 +40,7 @@ npm run build:scss --prefix src/Bluent.UI
 dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --filter FullyQualifiedName~DockPanelRenderSemanticsTests
 dotnet build src/Bluent.UI/Bluent.UI.csproj --configuration Release --no-restore -warnaserror
 dotnet build src/Bluent.UI.Demo.Pages/Bluent.UI.Demo.Pages.csproj --configuration Release --no-restore -warnaserror
-python scripts/quality/test_v3_dockpanel_issue663_contract.py -v
+python scripts/quality/test_v3_dockpanel_issue663_contract.py -v  # 11/11 source, markup, docs and browser-probe guards
 python scripts/quality/check_v3_docs_contract.py
 python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
@@ -51,6 +51,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_dockp
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_dockpanel_issue663_browser.ps1 -EdgeOnly
 ```
 
-The retained browser matrix is production-published InteractiveServer, Chrome and Edge, 46 assertions each. It verifies both sides' Floating/Pinned transitions, opaque/elevated surface, containment, rail separation, host sizing, dynamic registration/disposal, 10,000-item virtualization, shared DockName mode, RTL, Dark theme, density and narrow layouts. Browser-emulated forced-colors and reduced-motion are emulation only; native Windows Contrast Themes and spoken AT must not be claimed unless separately performed.
+The retained browser matrix is production-published InteractiveServer, Chrome and Edge, 69 assertions each. It verifies real pointer dragging of Start/End separators to configured minimum and maximum bounds; both sides' Floating/Pinned transitions; opaque/elevated surfaces; bounded containment and rail separation; genuinely nested DockPanel composition, nested Floating locality, independent SplitPanel/DockName mode isolation, parent-child unmount/remount registration; host sizing; dynamic registration/disposal; 10,000-item virtualization; shared DockName mode; RTL; Dark theme; density; and narrow layouts. Browser-emulated forced-colors and reduced-motion are emulation only; native Windows Contrast Themes and spoken AT must not be claimed unless separately performed.
 
 Keep all task changes on the isolated v3 branch and PR base `bluent-v3`; never merge or publish to stable `Dev`/`main`/2.x. Keep the Project #5 workflow status honest: `Review` only after PR and exact-head CI evidence are ready; `Done` only after acceptance, merge into `bluent-v3` and issue closure.
