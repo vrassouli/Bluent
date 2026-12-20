@@ -1,0 +1,141 @@
+@page "/components/date-fields"
+@namespace Bluent.UI.Demo.Pages.Components
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <ShowcaseHeader Title="DateField"
+                        Purpose="Enter and select dates with typed DateTime or DateOnly binding, culture-aware calendars, range limits and form validation."
+                        Package="Bluent.UI"
+                        Namespace="Bluent.UI.Components"
+                        ApiSummary="InputBase<TValue> binding, Mode, Culture, Min, Max, DateClass, DisplayCalendar, ParsingErrorMessage and shared Field sizing/addons."
+                        SourcePath="DateFieldComponent/DateField.razor"
+                        Notes="The consumer supplies the associated label and help/error text. Date segments stay LTR while the surrounding field follows the host direction." />
+
+        <p class="mb-5"><a href="components/fields">Back to all fields</a></p>
+
+        <h2 class="h4 mt-5">Day selection · nullable DateTime and bounds</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Appointment date (2026 only)" for="datefield-day-bounded" Class="d-block mb-1" />
+            <DateField TValue="DateTime?" @bind-Value="_boundedDate" id="datefield-day-bounded"
+                       Min="@_minimumDate" Max="@_maximumDate" BindValueEvent="oninput"
+                       ParsingErrorMessage="Enter a valid appointment date." />
+            <p class="mt-3 mb-0" role="status">Bound value: @FormatDate(_boundedDate)</p>
+            <button type="button" class="mt-3" @onclick="ClearBoundedDate">Clear selected date</button>
+            <p class="small text-secondary mt-2 mb-0">Bounds are inclusive. Empty input is valid because the bound value is nullable.</p>
+        </section>
+
+        <h2 class="h4 mt-5">DateOnly binding · culture and RTL host</h2>
+        <section class="p-4 rounded-4 shadow-2" dir="rtl">
+            <Label Text="تاریخ شروع" for="datefield-dateonly-fa" Class="d-block mb-1" />
+            <DateField TValue="DateOnly?" @bind-Value="_persianDate" id="datefield-dateonly-fa"
+                       Culture="@_persianCulture" Size="FieldSize.Large" />
+            <p class="mt-3 mb-0">مقدار DateOnly: <bdi dir="ltr">@(_persianDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "(خالی)")</bdi></p>
+        </section>
+
+        <h2 class="h4 mt-5">Calendar modes · month and year</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Month selection" for="datefield-month-mode" Class="d-block mb-1" />
+            <DateField TValue="DateTime?" @bind-Value="_monthDate" id="datefield-month-mode"
+                       Mode="CalendarMode.MonthSelect" Size="FieldSize.Small" />
+            <p class="mt-3 mb-4" role="status">Selected month: @FormatDate(_monthDate)</p>
+
+            <Label Text="Year selection" for="datefield-year-mode" Class="d-block mb-1" />
+            <DateField TValue="DateTime?" @bind-Value="_yearDate" id="datefield-year-mode"
+                       Mode="CalendarMode.YearSelect" Size="FieldSize.Medium" />
+            <p class="mt-3 mb-0" role="status">Selected year: @FormatDate(_yearDate)</p>
+        </section>
+
+        <h2 class="h4 mt-5">Calendar customization · DateClass</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Sunday dates use the host's primary text utility" for="datefield-date-class" Class="d-block mb-1" />
+            <DateField TValue="DateTime?" @bind-Value="_dateClassValue" id="datefield-date-class"
+                       DateClass="GetDateClass" />
+            <p class="small text-secondary mt-2 mb-0">DateClass is a DateTime-to-CSS-class callback; the callback receives the date at midnight.</p>
+        </section>
+
+        <h2 class="h4 mt-5">Native states · disabled and no calendar</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <Label Text="Disabled date" for="datefield-disabled" Class="d-block mb-1" />
+            <DateField TValue="DateTime?" Value="@_disabledDate" id="datefield-disabled" disabled />
+
+            <Label Text="Text entry without calendar picker" for="datefield-no-calendar" Class="d-block mb-1 mt-4" />
+            <DateField TValue="DateTime?" @bind-Value="_noCalendarDate" id="datefield-no-calendar"
+                       DisplayCalendar="false" Size="FieldSize.Large" />
+
+            <Label Text="Custom EndAddon replaces the default picker" for="datefield-custom-addon" Class="d-block mb-1 mt-4" />
+            <DateField TValue="DateTime?" @bind-Value="_customAddonDate" id="datefield-custom-addon">
+                <EndAddon><span class="px-2" aria-hidden="true">LOCAL</span></EndAddon>
+            </DateField>
+        </section>
+
+        <h2 class="h4 mt-5">EditForm validation · required value</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <EditForm Model="_validationModel" OnValidSubmit="HandleValidSubmit" OnInvalidSubmit="HandleInvalidSubmit">
+                <DataAnnotationsValidator />
+                <Label Text="Required start date" for="datefield-required" Class="d-block mb-1" />
+                <DateField TValue="DateTime?" @bind-Value="_validationModel.StartDate"
+                           id="datefield-required" ParsingErrorMessage="Enter a valid start date." />
+                <ValidationMessage For="() => _validationModel.StartDate" />
+                <button type="submit" class="mt-3">Validate date</button>
+                <p class="mt-3 mb-0" role="status">@(_validationStatus ?? $"Current value: {FormatDate(_validationModel.StartDate)}")</p>
+            </EditForm>
+        </section>
+
+        <h2 class="h4 mt-5">Consumer usage</h2>
+        <section class="p-4 rounded-4 shadow-2">
+            <pre class="mb-0"><code>@_consumerSnippet</code></pre>
+        </section>
+    </div>
+</div>
+
+@code {
+    private readonly DateTime _minimumDate = new(2026, 1, 1);
+    private readonly DateTime _maximumDate = new(2026, 12, 31);
+    private readonly CultureInfo _persianCulture = CultureInfo.GetCultureInfo("fa-IR");
+
+    private DateTime? _boundedDate = new(2026, 11, 24);
+    private DateOnly? _persianDate = new(2026, 11, 24);
+    private DateTime? _monthDate = new(2026, 11, 1);
+    private DateTime? _yearDate = new(2026, 1, 1);
+    private DateTime? _dateClassValue = new(2026, 11, 24);
+    private DateTime? _disabledDate = new(2026, 11, 24);
+    private DateTime? _noCalendarDate = new(2026, 11, 24);
+    private DateTime? _customAddonDate = new(2026, 11, 24);
+    private readonly DateValidationModel _validationModel = new();
+    private string? _validationStatus;
+
+    private const string _consumerSnippet = """
+        <EditForm Model="Model">
+            <DataAnnotationsValidator />
+            <Label Text="Start date" for="start-date" />
+            <DateField TValue="DateTime?"
+                       @bind-Value="Model.StartDate"
+                       id="start-date"
+                       Min="@minimumDate"
+                       Max="@maximumDate" />
+            <ValidationMessage For="() => Model.StartDate" />
+        </EditForm>
+        """;
+
+    private static string FormatDate(DateTime? value) =>
+        value?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "(empty)";
+
+    private static string GetDateClass(DateTime date) =>
+        date.DayOfWeek == DayOfWeek.Sunday ? "fw-bold text-primary" : string.Empty;
+
+    private void ClearBoundedDate() => _boundedDate = null;
+
+    private void HandleValidSubmit(EditContext context) => _validationStatus = "Validation passed.";
+
+    private void HandleInvalidSubmit(EditContext context) => _validationStatus = "Validation found an error. Choose a required start date.";
+
+    private sealed class DateValidationModel
+    {
+        [Required(ErrorMessage = "Choose a start date.")]
+        [Display(Name = "Start date")]
+        public DateTime? StartDate { get; set; }
+    }
+}

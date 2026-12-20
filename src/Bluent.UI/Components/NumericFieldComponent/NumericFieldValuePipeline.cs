@@ -321,7 +321,7 @@ internal static class NumericFieldValuePipeline
             else if (double.IsNegativeInfinity(candidate) || candidate < lower)
                 candidate = lower;
 
-            object converted = type == typeof(float) ? checked((float)candidate) : candidate;
+            object converted = type == typeof(float) ? (object)checked((float)candidate) : candidate;
             if (converted is float f && !float.IsFinite(f))
                 return false;
             result = (TValue)converted;
