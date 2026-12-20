@@ -84,6 +84,17 @@ The design page is in the correct canonical owned Penpot file and is ACCEPTED ·
 - native OS contrast, spoken AT approval and screenshot pixel-diff certification are not claimed;
 - visual acceptance is limited to the exported board and live demo comparisons documented above.
 
+## Jalali localization follow-up — Issue #666
+
+This follow-up is a localization-only extension to the existing Calendar contract. It does not reopen or change the #478 component design, public API, selection model, date arithmetic, bounds, or callback sequencing.
+
+- Owned Penpot file: **Bluent v3 Design System** (b64f6665-c9ab-80b5-8008-c4ac99d9d000).
+- Context page: **Page 89 · Calendar anatomy, states & accessibility** (051a1ecc-751a-80d6-8009-16ce7cfdf837).
+- Supplemental board: **#666 · Calendar Jalali localization · DRAFT** (7a328fe9-730b-808a-8009-1fe1d3760c81).
+- The supplemental board documents all twelve Persian month names, all seven full weekday names, Saturday-first order, RTL presentation, culture boundaries, and the invariant that PersianCalendar continues to own date arithmetic. Runtime resources are present in both fa-IR and neutral resource sets so WebAssembly can resolve the names without depending on optional satellite-culture loading.
+- The board is an engineering design draft; no independent human designer approval, final visual sign-off, or pixel-diff acceptance is claimed.
+
+Implementation parity is checked by the Issue #666 renderer test and the live Calendar demo where runtime verification is available. The component remains unreleased on the isolated bluent-v3 line.
 ## References
 
 - [Fluent 2 Date Picker / Calendar](https://fluent2.microsoft.design/components/web/react/core/datepicker/usage) — upstream behavioral/visual reference, not an API contract for Bluent.

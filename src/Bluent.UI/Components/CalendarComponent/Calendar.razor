@@ -37,12 +37,12 @@
             })
             .Chunk(7);
         var weekdays = Enumerable.Range(0, 7)
-            .Select(offset => (DayOfWeek)(((int)Culture.DateTimeFormat.FirstDayOfWeek + offset) % 7))
+            .Select(offset => (DayOfWeek)(((int)CalendarFirstDayOfWeek + offset) % 7))
             .ToArray();
 
         <div class="header">
             <button type="button" class="title" @onclick="OnSelectMonth" aria-label="@Localizer["ChooseMonth"]">
-                @Culture.DateTimeFormat.GetMonthName(Culture.DateTimeFormat.Calendar.GetMonth(ViewDate)) @Culture.DateTimeFormat.Calendar.GetYear(ViewDate)
+                @GetMonthDisplayName(Culture.DateTimeFormat.Calendar.GetMonth(ViewDate)) @Culture.DateTimeFormat.Calendar.GetYear(ViewDate)
             </button>
             <div class="nav">
                 <button type="button" aria-label="@Localizer["PreviousMonth"]" disabled="@(!CanNavigateToPreviousMonth)" @onclick="OnPreviousMonth">
@@ -62,8 +62,8 @@
                 <tr role="row">
                     @foreach (var weekday in weekdays)
                     {
-                        <th role="columnheader" scope="col" class="cell" title="@Culture.DateTimeFormat.DayNames[(int)weekday]" abbr="@Culture.DateTimeFormat.DayNames[(int)weekday]">
-                            <span>@Culture.DateTimeFormat.ShortestDayNames[(int)weekday]</span>
+                        <th role="columnheader" scope="col" class="cell" title="@GetDayDisplayName(weekday)" abbr="@GetDayDisplayName(weekday)">
+                            <span>@GetDayShortName(weekday)</span>
                         </th>
                     }
                 </tr>
@@ -92,7 +92,7 @@
                                             type="button"
                                             disabled="@isOutOfRange"
                                             tabindex="@GetDayTabIndex(date)"
-                                            aria-label="@date.ToString("D", Culture)"
+                                            aria-label="@GetAccessibleDateLabel(date)"
 
                                             aria-current="@(isToday ? "date" : null)"
                                             @onclick="() => OnSelectDate(date)"
