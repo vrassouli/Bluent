@@ -81,3 +81,11 @@ Existing 2.x docs and packages remain untouched. This v3 task is only on v3/issu
 - No new global design token, runtime package, JavaScript module or external icon asset.
 - No claim of visual pixel parity: the owned design page remains DRAFT and browser comparison is not yet complete.
 - No independent human design signature, native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver evidence is claimed.
+
+## DockContainer title contrast follow-up (#662)
+
+Issue [#662](https://github.com/vrassouli/Bluent/issues/662) corrects the built-in title foreground in `.bui-dock-container > .header > .title`. The title consumes the existing semantic `--colorNeutralForeground1` role; the header surface remains `--colorNeutralBackground2`. Do not hard-code a color, add a new token, or add a Dark-only override. The active theme supplies both values consistently across the ten Light and ten Dark theme files.
+
+The editable engineering design is on the owned **Bluent v3 Design System** Penpot Page 135 (`d4e4783c-f3fd-80a3-8009-1fcaf672f447`), board **#662 · DockContainer title foreground contrast · AI REVIEWED DRAFT** (`7a328fe9-730b-808a-8009-1ffc2d210d13`). The board contrasts Light `#242424` on `#fafafa` (14.87:1) and Dark `#ffffff` on `#1f1f1f` (16.48:1). It records the existing Button ownership of action states, RTL/nested parity, and the consumer-owned `HeaderContent` boundary. The artifact is an AI-reviewed engineering design draft, not an independent human designer signature or pixel-diff certification.
+
+The fix changes no public API or runtime behavior: only the default title foreground is made explicit. Custom `HeaderContent`, More/Close buttons, active-panel state, and header surface remain owned by their existing consumers/primitives.

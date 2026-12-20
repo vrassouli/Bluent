@@ -1,3 +1,14 @@
+## 2026-12-20 DockContainer title contrast #662 — implementation checkpoint
+
+- GitHub Project #5 Status: **In progress**. Isolated branch: `v3/issue-662-dockcontainer-contrast`, created from `bluent-v3`; PR base is `bluent-v3` only.
+- Source fix is deliberately narrow: the built-in `.bui-dock-container > .header > .title` uses `--colorNeutralForeground1`; the existing header surface remains `--colorNeutralBackground2`. No public API or runtime behavior changed. Caller-provided `HeaderContent` remains consumer-owned.
+- Owned Penpot **Bluent v3 Design System**, Page 135, #662 board `7a328fe9-730b-808a-8009-1ffc2d210d13`; AI-reviewed engineering draft, not human designer sign-off or pixel-diff certification.
+- Initial implementation commit: `a066f2ac5249511da6abeb0701a6401a862f81a5`.
+- Validation: DockPanel renderer tests 8/8; full Release solution build 0 warnings / 0 errors; full Release tests 1,080/1,080; source/theme guard PASS (20 theme files, 10 Light / 10 Dark); focused Python contracts 3/3; docs and Skill contracts PASS; 663 Markdown link checks PASS; public inventory unchanged (140 candidates / 66 retrieval families); `git diff --check` PASS.
+- Chrome 159 production-published SSR/CSS probe: 9/9; five built-in titles measured Light 14.87:1 and Dark RTL 16.48:1; Dark RTL 390px/320px, no shell overflow; More action keyboard focus maintained; zero runtime/HTTP errors; owned browser cleanup remaining=0. JSON and four screenshots are under `docs/v3/quality/evidence/issue-662/browser-production/`.
+- Explicit runtime limits: local InteractiveServer readiness marker remained false, so the browser result is computed CSS against production-published SSR DOM, not live SignalR acceptance. The probe injects the actual generated Bluent theme/component CSS bundles because the local host's linked `_content/Bluent.UI/*.css` sheets exposed zero CSS rules. Edge is not installed on this MacBook. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design approval and pixel-diff certification are not claimed.
+- Exact-head hosted CI is pending. Keep Project #5 **In progress** until the PR/evidence and hosted checks are ready; then advance to Review. No `Dev`, `main`, stable/2.x source, NuGet, release or deployment changes.
+
 ## 2026-12-19 DockBar #545 — implementation checkpoint
 
 - Issue #545 is In progress on isolated v3/issue-545-dockbar from bluent-v3.

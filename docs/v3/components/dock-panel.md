@@ -106,7 +106,7 @@ An explicitly deactivated area remains empty until a panel is activated. A panel
 
 ## Theme, RTL and responsive composition
 
-The component uses existing Bluent neutral, stroke, stacking and focus styling; no new global design token, public density or size API is introduced. English and fa-IR resources cover More actions, Close and the two dock modes.
+The component uses existing Bluent neutral, stroke, stacking and focus styling; no new global design token, public density or size API is introduced. English and fa-IR resources cover More actions, Close and the two dock modes. The built-in `DockContainer` header title uses `--colorNeutralForeground1` against the existing `--colorNeutralBackground2` header surface, allowing the active Light/Dark theme to supply a readable foreground without a theme-specific override. This applies equally to nested and independent dock areas in LTR and RTL. A caller-provided `HeaderContent` replaces the built-in title and remains consumer-owned; the built-in title color rule does not style consumer markup.
 
 Floating placement and sizing use logical inline/block positioning so Start/End follow document direction. Pinned region sizing remains under SplitPanel. The host chooses how DockBars and areas reflow at compact widths; the DockPanel family does not promise a built-in responsive tab rail or persistent layout.
 
