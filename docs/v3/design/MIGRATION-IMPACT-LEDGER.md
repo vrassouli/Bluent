@@ -1267,3 +1267,9 @@ Adds independently focused YScale API/renderer tests, a vertical numeric-axis de
 - No one-to-one Fluent 2 DockContainer component is claimed. Fluent 2 remains a reference for composition primitives; IDockService owns named dock state, SplitPanel owns geometry/resize, Button owns native action semantics, and Popover/MenuList own the More menu.
 - No DockContainer-specific public-name collision was identified in the existing negative compile-control scan; unmatched HTML attributes remain intentionally accepted. No new negative fixture, public member, package, asset, token or localization entry is added.
 - Migration is documentation/API inventory/test coverage only. Existing 2.x APIs/docs/assets/packages, Dev/main, stable tags, deployments and releases remain unchanged; v3 remains unreleased and isolated to bluent-v3.
+
+## M118 — Rect independent contract and resize-origin correction (#538; additive; unreleased)
+
+Preserves the existing nine direct Rect parameters, DrawingCanvas cascade, RectElement lifecycle and SVG geometry. No public API, token, CSS, JS, localization resource, service or package dependency is added. Adds an independent Rect reference, API/asset inventory, editable Penpot Page 134 proposal, task Skill, focused corner/hit-test/pointer-origin regressions and retained review/evidence. Reuses /components/basic-shapes, which already exposes every direct Rect parameter and dynamic updates.
+
+Fixes shared ElementSelection so the initial diagram-space point is captured on pointer-down rather than first pointer-move. This prevents the first pointer displacement from being lost during corner resize and applies to all IHasUpdatablePoints models. Migration is additive v3 docs/verification plus a shared interaction correction. Existing 2.x source/docs/assets, Dev/main, stable NuGet packages, tags, releases and deployments remain unchanged.

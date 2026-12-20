@@ -48,3 +48,7 @@ RTL changes surrounding application chrome only; geometry and endpoint order do 
 The live /components/basic-shapes page demonstrates every direct parameter, same-instance parameter refresh, and explicit Dark/RTL host compositions. Focused tests cover public parameter metadata, SVG output, post-initialization changes and nullable Rect origin. Shared focus/keyboard/forced-colors acceptance remains under #488.
 
 See the [design/API contract](../design/BASIC-SHAPES-DESIGN-AND-API-CONTRACT.md), [API inventory](../design/BASIC-SHAPES-API-ASSET-INVENTORY.md), [M80 migration](../design/MIGRATION-IMPACT-LEDGER.md), [evidence](../quality/evidence/issue-489/README.md) and [task Skill](../../../.agents/skills/bluent-v3-basic-shapes/SKILL.md).
+
+## Independent Rect contract (#538)
+
+Issue [#538](https://github.com/vrassouli/Bluent/issues/538) adds a dedicated [Rect reference](rect.md), [design/API contract](../design/RECT-DESIGN-AND-API-CONTRACT.md) and [API/asset inventory](../design/RECT-API-ASSET-INVENTORY.md). The existing nine-parameter API and shared ownership remain unchanged. The independent record covers four-corner resize, boundary hit testing and pointer-down origin regression.

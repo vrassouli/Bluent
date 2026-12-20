@@ -3,6 +3,13 @@
 > This file tracks unreleased development on the isolated bluent-v3 integration line. It is not a published package changelog. These entries do not imply that a stable v3 NuGet package is available.
 
 ## Unreleased
+### Rect (#538) — independent API contract and shared resize-origin fix
+
+- Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
+- Add a standalone v3 reference, API inventory, editable Penpot Page 134 proposal, task Skill, migration M115 and focused geometry/interaction regressions. Reuse the existing /components/basic-shapes showcase.
+- Capture the initial pointer-down origin in shared ElementSelection, preventing the first movement from being dropped during resize for all IHasUpdatablePoints models.
+- Unreleased v3 task work only; existing 2.x source/docs/assets/packages and stable branches/releases remain unchanged.
+
 ### Line (#537) — independent API contract and hit-testing acceptance
 
 - Preserve the existing seven-parameter Line API and reuse DrawingCanvas/ElementHost for geometry hosting, focus, selection and keyboard semantics; add no Line-specific API or assets.
@@ -308,7 +315,14 @@
 - Unreleased on v3/issue-473-toolbar; no stable 2.x branch, package, release or deployment is changed.
 
 
-## Unreleased — Issue #486 Chart composition
+## Unreleased
+### Rect (#538) — independent API contract and shared resize-origin fix
+
+- Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
+- Add a standalone v3 reference, API inventory, editable Penpot Page 134 proposal, task Skill, migration M115 and focused geometry/interaction regressions. Reuse the existing /components/basic-shapes showcase.
+- Capture the initial pointer-down origin in shared ElementSelection, preventing the first movement from being dropped during resize for all IHasUpdatablePoints models.
+- Unreleased v3 task work only; existing 2.x source/docs/assets/packages and stable branches/releases remain unchanged.
+ — Issue #486 Chart composition
 
 - Refresh the Charts script package to Chart.js 4.6.3 and Vite 7.3.8; restore the missing SVG Gauge TypeScript source and remove unused build plugins.
 - Improve live Dataset ordering/reconciliation and dynamic Legend/Tooltip/Scale updates without changing the public Blazor API.
@@ -323,7 +337,14 @@
 - Record migration M87. This is unreleased bluent-v3 work only; stable Dev/main, existing 2.x source/docs/assets, packages, tags and deployments remain unchanged.
 
 
-## Unreleased — Issue #536 YScale
+## Unreleased
+### Rect (#538) — independent API contract and shared resize-origin fix
+
+- Preserve the existing nine direct Rect parameters, in-place RectElement lifecycle and SVG model; add no public API or package assets.
+- Add a standalone v3 reference, API inventory, editable Penpot Page 134 proposal, task Skill, migration M115 and focused geometry/interaction regressions. Reuse the existing /components/basic-shapes showcase.
+- Capture the initial pointer-down origin in shared ElementSelection, preventing the first movement from being dropped during resize for all IHasUpdatablePoints models.
+- Unreleased v3 task work only; existing 2.x source/docs/assets/packages and stable branches/releases remain unchanged.
+ — Issue #536 YScale
 
 - Document the existing vertical value-axis child and its inherited Display/Text API without adding a new public parameter or changing the ChartScale serialized contract.
 - Add focused YScale regression/render tests for key `y`, same-instance updates, title omission/restoration, duplicate-key rejection, X/Y coexistence, disposal and the no-standalone-DOM boundary.

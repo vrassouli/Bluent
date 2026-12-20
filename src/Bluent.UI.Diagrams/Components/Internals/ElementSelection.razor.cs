@@ -32,6 +32,7 @@ public partial class ElementSelection : IDisposable
         {
             _point = point;
             _pointerId = e.PointerId;
+            _startPoint = Canvas.ScreenToDiagram(e.ToClientPoint());
         }
     }
 

@@ -236,3 +236,8 @@ The follow-up evidence log records the live pointer/touch rollback and commit ch
 - Responsive layout and real browser interaction checks cover the relevant supported pathways. No standalone quantitative latency benchmark or screenshot pixel-diff certification was produced; no timing/performance or visual-fidelity claim beyond the recorded evidence is made.
 - The Penpot source is an AI-reviewed engineering proposal with an additive source-backed implementation-review board. The four original page-97 boards remain ENGINEERING PROPOSAL; the addendum is AI REVIEW · NOT DESIGN APPROVAL. This is the delegated review result, not an independent designer signature.
 - This acceptance disposition applies only to issue #488 and its PR into bluent-v3. It does not publish/release the package or authorize changes to 2.x/default branches.
+
+
+### Independent Rect contract (#538)
+
+The dedicated [Rect v3 reference](rect.md) records its exact nine source-backed parameters, SVG model lifecycle and four-corner resize. DrawingCanvas/ElementHost continue to own hit-test, selection, focus and keyboard behavior; Rect does not add a parallel interaction API.
