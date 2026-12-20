@@ -61,7 +61,7 @@ The browser pointer scenarios use the live default canvas scale. Zoom invariance
 
 ## AI review and residual limits
 
-The delegated review record is maintained in docs/v3/quality/reviews/ISSUE-537-AI-REVIEW.md and records the exact implementation commit, criteria, findings and decisions. It is an AI-performed review, not human designer or maintainer approval.
+The delegated review record is maintained in [issue-537.md](../../reviews/issue-537.md) and records the exact implementation commit, criteria, findings and decisions. It is an AI-performed review, not human designer or maintainer approval.
 
 Remaining external verification: obtain exact-head hosted CI from the PR after it is pushed. Project #5 stays **In progress** until a reviewable bluent-v3 PR and its exact-head checks are available. A merge into bluent-v3 is not performed by this task.
 

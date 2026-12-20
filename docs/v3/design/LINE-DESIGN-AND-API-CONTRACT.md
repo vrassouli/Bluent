@@ -65,6 +65,10 @@ Focused tests cover scales 0.5×/1×/2×, horizontal/vertical/diagonal/reversed/
 
 The design places the SVG line inside one focusable `ElementHost` group. The group owns the localized accessible name and focus/selection affordances. The visual `<line>` itself has no `tabindex`, `role`, ARIA widget state or keyboard listener. Browser forced-colors emulation is distinct from native OS contrast testing; DOM assertions are not spoken screen-reader evidence.
 
+## Delegated review
+
+See the [AI-performed Issue #537 review](../quality/reviews/issue-537.md) for the exact reviewed implementation commit, findings, dispositions, browser matrix and residual limitations.
+
 ## Compatibility and release boundary
 
 The seven direct parameters and SVG contract remain unchanged. No new CLR member, token, CSS, JS, resource or package dependency is introduced. Migration is additive v3 reference/design/inventory/verification/evidence plus the narrowly scoped Line hit-test correction. Existing 2.x, `Dev`, `main`, stable NuGet, tags, deployments and releases remain untouched.

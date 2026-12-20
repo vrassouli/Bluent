@@ -11,6 +11,7 @@ Issue: [#537](https://github.com/vrassouli/Bluent/issues/537) · Parent family: 
 - Design/API: [Line design and API contract](../design/LINE-DESIGN-AND-API-CONTRACT.md)
 - Inventory: [Line API and asset inventory](../design/LINE-API-ASSET-INVENTORY.md)
 - Evidence: [Issue #537 evidence](../quality/evidence/issue-537/README.md)
+- AI review: [Issue #537 delegated review](../quality/reviews/issue-537.md)
 - Task Skill: [Bluent v3 Line Skill](../../../.agents/skills/bluent-v3-line/SKILL.md)
 
 ## Purpose and ownership
