@@ -1,4 +1,4 @@
-# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -1273,3 +1273,11 @@ Adds independently focused YScale API/renderer tests, a vertical numeric-axis de
 Preserves the existing nine direct Rect parameters, DrawingCanvas cascade, RectElement lifecycle and SVG geometry. No public API, token, CSS, JS, localization resource, service or package dependency is added. Adds an independent Rect reference, API/asset inventory, editable Penpot Page 134 proposal, task Skill, focused corner/hit-test/pointer-origin regressions and retained review/evidence. Reuses /components/basic-shapes, which already exposes every direct Rect parameter and dynamic updates.
 
 Fixes shared ElementSelection so the initial diagram-space point is captured on pointer-down rather than first pointer-move. This prevents the first pointer displacement from being lost during corner resize and applies to all IHasUpdatablePoints models. Migration is additive v3 docs/verification plus a shared interaction correction. Existing 2.x source/docs/assets, Dev/main, stable NuGet packages, tags, releases and deployments remain unchanged.
+
+
+## M119 — Dialog per-instance overlay click dismissal (#657; additive; unreleased)
+
+- **Existing behavior:** every modal Overlay created by `DialogContainer` closes its captured Dialog on pointer click. Non-modal Dialogs create no Overlay. Explicit `Dialog.Close`/close-button and experimental #418 Escape paths are independent.
+- **v3 behavior:** `DialogConfiguration.CloseOnOverlayClick` defaults to `true` for compatibility. Service consumers may set it directly or call `DialogConfigurator.SetCloseOnOverlayClick(false)` to ignore clicks on only that instance's Overlay. Custom hosts that render their own sibling Overlay must honor the configuration themselves; the built-in sibling Overlay remains owned/routed by `DialogContainer`.
+- **Migration impact:** additive configuration property and fluent method; no `IDialogService` signature, enum, CSS token, localization resource or released 2.x asset change. Existing callers retain the previous close-on-backdrop behavior.
+- **Acceptance:** source/renderer tests cover default, direct and fluent opt-out, non-modal/no-overlay and independent stacked contexts; real Chrome/Edge pointer probes cover default and opt-out hit targets in WebAssembly and production-published InteractiveServer. Browser event automation is not physical-device or screen-reader certification.

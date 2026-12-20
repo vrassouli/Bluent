@@ -1,4 +1,4 @@
-name: Bluent v3 Real Compatibility Browsers
+﻿name: Bluent v3 Real Compatibility Browsers
 
 # #425: independent Chrome/Edge x InteractiveServer/WebAssembly baseline.
 # Every PR to isolated bluent-v3, including docs-only changes.
@@ -744,6 +744,11 @@ jobs:
             $env:BLUENT_DIALOG_SOURCE_SHA = $env:BLUENT_SOURCE_SHA
             node scripts/quality/probe_v3_dialog_issue459.mjs "http://127.0.0.1:$port"
             if ($LASTEXITCODE -ne 0) { throw "Dialog browser probe failed with exit code $LASTEXITCODE" }
+            # Issue #657 checks the real pointer hit target and per-instance
+            # overlay opt-out on the same WASM / production InteractiveServer host.
+            $env:BLUENT_DIALOG_SOURCE_SHA = $env:BLUENT_SOURCE_SHA
+            node scripts/quality/probe_v3_dialog_issue657.mjs "http://127.0.0.1:$port" $env:BLUENT_BROWSER_PATH $env:BLUENT_BROWSER (Join-Path $env:GITHUB_WORKSPACE 'docs/v3/quality/evidence/issue-657/browser-ci')
+            if ($LASTEXITCODE -ne 0) { throw "Dialog #657 browser probe failed with exit code $LASTEXITCODE" }
           }
           finally {
             if ($hostProcess) { & taskkill.exe /PID $hostProcess.Id /T /F 2>$null | Out-Null }
@@ -755,12 +760,12 @@ jobs:
               }
             }
             $owned = @(Get-CimInstance Win32_Process | Where-Object {
-              $_.Name -in @('chrome.exe','msedge.exe') -and $_.CommandLine -like '*bluent-v3-459-*'
+              $_.Name -in @('chrome.exe','msedge.exe') -and ($_.CommandLine -like '*bluent-v3-459-*' -or $_.CommandLine -like '*bluent-v3-657-*')
             })
             foreach ($item in $owned) { Stop-Process -Id ([int]$item.ProcessId) -Force -ErrorAction SilentlyContinue }
             Start-Sleep -Milliseconds 250
             $remaining = @(Get-CimInstance Win32_Process | Where-Object {
-              $_.Name -in @('chrome.exe','msedge.exe') -and $_.CommandLine -like '*bluent-v3-459-*'
+              $_.Name -in @('chrome.exe','msedge.exe') -and ($_.CommandLine -like '*bluent-v3-459-*' -or $_.CommandLine -like '*bluent-v3-657-*')
             })
             if ($remaining.Count -gt 0) { throw "Dialog-owned browser processes remain: $($remaining.Count)" }
             if ($null -eq $previousAspNetCoreUrls) { Remove-Item Env:ASPNETCORE_URLS -ErrorAction SilentlyContinue }
@@ -771,7 +776,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: v3-dialog-${{ matrix.browser }}-${{ matrix.render_mode }}-${{ github.sha }}
-          path: docs/v3/quality/evidence/issue-459
+          path: |
+            docs/v3/quality/evidence/issue-459
+            docs/v3/quality/evidence/issue-657/browser-ci
           if-no-files-found: error
           retention-days: 7
 

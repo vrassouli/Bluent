@@ -1,4 +1,4 @@
-# Dialog #459 — API and asset inventory
+﻿# Dialog #459 — API and asset inventory
 
 > Isolated v3 development inventory. This is not a released package manifest or approval to add new public API.
 
@@ -19,7 +19,7 @@
 - `UseStandardTitleHeading` is service-owned plumbing; do not promote it as a new consumer-facing setting.
 - Inherited `BluentComponentBase`: `AdditionalAttributes`, `Class`, `Style`, computed `Id` (user `id` is honored).
 - Inherited `BluentUiComponentBase`: `Tooltip`, `TooltipContent`, `TooltipPlacement`, `TooltipAppearance`, `DisplayTooltipArrow`.
-- No new public parameter, event, service overload or enum member is introduced by this issue checkpoint.
+- Issue #657 adds the init-only `DialogConfiguration.CloseOnOverlayClick` (default `true`), fluent `DialogConfigurator.SetCloseOnOverlayClick(bool enabled = true)`, It does not add a service overload, event, component parameter or enum member.
 
 ## Runtime/static assets
 
@@ -28,7 +28,7 @@
 | `src/Bluent.UI/Components/DialogComponent/Dialog.razor` | Root surface, ARIA mapping when explicitly named, nested animation event boundary | Existing component source with v3 task changes |
 | `Dialog.razor.cs` | Parameter validation, close state, event completion, #418 optional interop | Existing source; experimental opt-in features remain draft |
 | `DialogContainer.razor(.cs)` | Stack ownership, Overlay sibling, focus restoration | Existing source; #418 integration |
-| `DialogConfiguration.cs` / `DialogConfigurator.cs` | Existing service configuration | Existing source; no new API added here |
+| `DialogConfiguration.cs` / `DialogConfigurator.cs` | Service configuration and overlay dismissal policy | #657 adds per-instance setting and fluent setter |
 | `src/Bluent.UI/Styles/Components/_dialog.scss` | Surface/size/layout/motion | v3 task styling change; must pass browser comparison |
 | `src/Bluent.UI/wwwroot/v3/issue-418-dialog-focus.preview.js` | Named modal keyboard, initial focus, focus restoration | Experimental #418 asset, loaded on-demand; not a general/global script |
 | `DialogInitialFocusContent.razor` | Showcase-only focus target fixture | Demo asset, not a new library component/API |
