@@ -1,6 +1,6 @@
 # AI-performed review — MasterContainer #548
 
-- Reviewed implementation commit: 2ac01ebd
+- Reviewed implementation commit: 2ac01ebddbb6095a8464f28886d1f2f82c1cc026
 - Base: bluent-v3 at b4275527 (task branch v3/issue-548-mastercontainer)
 - Review type: independent source/API, design-traceability, accessibility-boundary, documentation and runtime review performed by the implementation agent.
 - Decision: **No unresolved blocking findings for the implemented scope.** The task remains In progress pending exact-head hosted CI and PR workflow.
@@ -19,7 +19,7 @@
 | Fluent 2 / Bluent composition | PASS for task boundary | Existing flex/Drawer composition preserved; no new layout primitives, tokens, public API or service host introduced. |
 | Documentation / migration / Skill | PASS | Canonical component reference, design/API contract, API inventory, M116, issue Skill and evidence ledger present; docs contract and Skill contract pass. |
 | Source inventory | PASS | New real showcase route recorded as markup evidence; source inventory 20/20 tests and --check pass. |
-| Release quality | PASS | Full Release build 0 warnings/errors; full solution test suite 1060/1060. Sass, links, docs, Skill, compiled API and inventory checks pass. |
+| Release quality | PASS | Full Release build 0 warnings/errors; full solution test suite 1061/1061. Sass, links, docs, Skill, compiled API and inventory checks pass. |
 
 ## Findings and remediation
 
@@ -48,6 +48,12 @@
 **Fix:** removed the transform-based animation class from the demo wrapper only. Re-tested the real Drawer at 800×900 and 390×844; it occupies the full viewport from (0,0). Product Drawer styles/API were not changed.
 
 No public CLR signature changes, new dependencies, service-registration contract, duplicate-host lifecycle, new modal semantics, or focus/keyboard model were introduced.
+
+### P2 — generated 66-family Component Lab queue lagged the canonical inventory
+
+**Finding:** the first hosted preflight failed before starting four browser cells because the generated queue had not been refreshed after #548 added its canonical v3 reference and consumer example. The queue generator expected both entries on the Dialog #459 source-family row.
+
+**Fix:** regenerated docs/v3/quality/COMPONENT-LAB-FAMILY-QUEUE.json with the repository's official generate_v3_component_lab_queue.py --write tool. --check and check_v3_component_lab.py pass locally (66/66 families, 18/18 pilot source links). The CI browser matrix must rerun on the next exact head; the failed prior cells never started browser verification.
 
 ## Design review and traceability
 

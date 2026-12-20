@@ -32,14 +32,21 @@
 - Sass rebuild: npm run build:scss --prefix src/Bluent.UI: PASS.
 - scripts/quality/check_v3_docs_contract.py: PASS, 0 findings.
 - scripts/quality/check_v3_skill_contract.py: PASS, 8 reviewed Skill files, 0 errors.
-- scripts/quality/check_markdown_links.py: PASS, 645 Markdown files checked.
+- scripts/quality/check_markdown_links.py: PASS, 651 Markdown files checked.
 - scripts/quality/audit_v3_public_inventory.py --check: PASS (140 source candidates, 66 retrieval families).
 - scripts/quality/test_v3_compiled_contract.py: PASS, 34/34.
 - Public inventory unit tests: PASS, 20/20.
 - dotnet build Bluent.sln --configuration Release --no-restore -warnaserror: PASS, 0 warnings / 0 errors.
-- dotnet test Bluent.sln --configuration Release --no-build --no-restore: PASS, 1060/1060, 0 failed, 0 skipped.
+- dotnet test Bluent.sln --configuration Release --no-build --no-restore: PASS, 1061/1061, 0 failed, 0 skipped.
 - Focused MasterContainerRenderSemanticsTests: PASS, 3/3.
 - Dedicated Bluent.UI, Demo.Pages and Demo.SSR Release builds: PASS, 0 warnings / 0 errors.
+
+### Shared Component Lab queue compatibility
+
+- The first exact-head hosted pilot preflight failed before the four browser cells started. The fail-closed assertion identified stale generated COMPONENT-LAB-FAMILY-QUEUE.json data for Dialog #459: the source census already pointed to the new canonical MasterContainer v3 reference and /components/master-containers example, while the generated family queue still listed only the old Dialog documentation and MainLayout example.
+- Regenerated the 66-family queue using the repository's official python3 scripts/quality/generate_v3_component_lab_queue.py --write command; did not edit or bypass the checker.
+- generate_v3_component_lab_queue.py --check and check_v3_component_lab.py now PASS locally: 66/66 family mappings, 18/18 source-linked pilots, zero complete-component claims. The shared Component Lab remains a work queue, not an acceptance badge for MasterContainer.
+- The four hosted Component Lab browser cells on the previous head failed at the stale preflight and never reached browser execution. The updated generated queue is included in the next exact-head rerun.
 
 ### Real-browser verification
 
