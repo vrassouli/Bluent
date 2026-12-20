@@ -28,9 +28,9 @@ const buttonPoint=async(label)=>poll(()=>js("(()=>{const b=[...document.querySel
 const clickButton=async(label)=>{const p=await buttonPoint(label);await clickAt(p.x,p.y);};
 const overlayPoint=async()=>js("(()=>{const o=document.querySelector('.dialog-wrapper .bui-overlay'),d=document.querySelector('.dialog-wrapper .bui-dialog');if(!o||!d)return null;const a=o.getBoundingClientRect(),b=d.getBoundingClientRect();const candidates=[[a.left+12,a.top+12],[a.right-12,a.top+12],[a.left+12,a.bottom-12],[a.right-12,a.bottom-12],[a.left+a.width/2,a.top+12]];for(const [x,y] of candidates){if(x<a.left||x>a.right||y<a.top||y>a.bottom)continue;if(x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom)continue;if(document.elementFromPoint(x,y)===o)return{x,y,overlayClass:o.className,dialog:{left:b.left,top:b.top,right:b.right,bottom:b.bottom}};}return null})()");
 const dialogCount=()=>js("document.querySelectorAll('.dialog-wrapper .bui-dialog').length");
-const closeHeaderPoint=()=>js("(()=>{const d=document.querySelector('.dialog-wrapper .bui-dialog');if(!d)return null;const dr=d.getBoundingClientRect();const xs=[...d.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {b,r}}).filter(x=>x.r.width>0&&x.r.height>0&&x.r.top<dr.top+90).sort((a,b)=>a.r.right-b.r.right);if(!xs.length)return null;const r=xs[0].r;return{x:r.left+r.width/2,y:r.top+r.height/2}})()");
+const closeHeaderPoint=()=>js("(()=>{const d=document.querySelector('.dialog-wrapper .bui-dialog');if(!d)return null;const h=d.querySelector('.dialog-content > .header, .header');if(!h)return {error:'header missing',html:d.innerHTML};const b=h.querySelector('button,[role=button]');if(!b)return {error:'close action missing',html:h.innerHTML};const r=b.getBoundingClientRect();if(!r.width||!r.height)return {error:'close action hidden',html:h.innerHTML};return{x:r.left+r.width/2,y:r.top+r.height/2,html:b.outerHTML}})()");
 const surfacePoint=()=>js("(()=>{const d=document.querySelector('.dialog-wrapper .bui-dialog');if(!d)return null;const r=d.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}})()");
-const closeDialog=async()=>{const p=await closeHeaderPoint();if(!p)throw Error('Dialog header close action missing');await clickAt(p.x,p.y);await poll(async()=>await dialogCount()===0,'explicit Dialog close');};
+const closeDialog=async()=>{const p=await closeHeaderPoint();if(!p || p.error)throw Error('Dialog header close action missing: '+JSON.stringify(p));await clickAt(p.x,p.y);await poll(async()=>await dialogCount()===0,'explicit Dialog close');};
 const screenshot=async(name)=>{const result=await send("Page.captureScreenshot",{format:"png",captureBeyondViewport:false,fromSurface:true});const path=join(evidence,name);await writeFile(path,Buffer.from(result.data,"base64"));return path;};
 
 try{
@@ -76,7 +76,7 @@ try{
   check("clicking inside Dialog surface does not trigger overlay dismissal",await dialogCount()===1,{dialogCount:await dialogCount()});
   // The disabled demo uses a standard title and keeps the configured close button visible.
   const close=await closeHeaderPoint();
-  if(!close)throw Error('Dialog header close action missing');
+  if(!close || close.error)throw Error('Dialog header close action missing: '+JSON.stringify(close));
   await clickAt(close.x,close.y);
   await poll(async()=>await dialogCount()===0,"explicit Dialog close");
   check("explicit close button remains available when backdrop dismissal is disabled",true);
