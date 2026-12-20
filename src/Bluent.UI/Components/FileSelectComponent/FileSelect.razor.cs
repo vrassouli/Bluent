@@ -30,6 +30,7 @@ public partial class FileSelect
     [Parameter] public int MaxFiles { get; set; } = 1;
 
     [Inject] private IDomHelper DomHelper { get; set; } = default!;
+    [Inject] private NavigationManager NavigationManager { get; set; } = default!;
     [Inject] private IStringLocalizer<FileSelectResources> Localizer { get; set; } = default!;
 
     private int EffectiveMaxFiles => Math.Max(0, MaxFiles);
@@ -206,6 +207,21 @@ public partial class FileSelect
         return (long)selectedCount + incomingCount <= maxFiles;
     }
 
+    internal static string ResolveIconAssetUrl(NavigationManager navigationManager, string assetPath)
+    {
+        ArgumentNullException.ThrowIfNull(navigationManager);
+        ArgumentException.ThrowIfNullOrWhiteSpace(assetPath);
+
+        var relativeAssetPath = assetPath.TrimStart('/');
+        var appBaseUri = new Uri(navigationManager.BaseUri, UriKind.Absolute);
+        return new Uri(appBaseUri, relativeAssetPath).AbsoluteUri;
+    }
+
+    private IconDefinition GetResolvedFileIcon(string fileExtension)
+    {
+        var icon = GetIcon(fileExtension);
+        return IconDefinition.FromImage(ResolveIconAssetUrl(NavigationManager, icon.Regular.Value));
+    }
     public static IconDefinition GetIcon(string fileExtension)
     {
         var extension = fileExtension?.ToLowerInvariant() ?? string.Empty;
