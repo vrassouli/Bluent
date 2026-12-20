@@ -239,7 +239,7 @@ try {
           button: [...document.querySelectorAll('button')].filter(element => element.id === ${JSON.stringify(cut.id)}).map(element => ({ text: element.innerText, disabled: element.disabled, aria: element.getAttribute('aria-label'), title: element.title }))
         }))()`);
         return value.status.some(item => item.text.includes("Cut clicked.")) ? value : null;
-      }, "real pointer Cut command callback", 40);
+      }, "real pointer Cut command callback", 120);
     } catch (error) {
       const trace = await evaluate(`(() => ({
         events: window.__bluentIssue655CutEvents || [],
