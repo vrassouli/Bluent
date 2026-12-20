@@ -8,6 +8,16 @@ export class Popover {
     private readonly _surfaceResizeObservers = new Map<string, ResizeObserver>();
     private readonly _surfaceMutationObservers = new Map<string, MutationObserver>();
     private readonly _autoUpdates = new Map<string, () => void>();
+    private readonly _positionRequests = new Map<string, number>();
+    private readonly _positionTasks = new Map<string, Promise<boolean>>();
+    private readonly _positionedRequests = new Map<string, number>();
+    private _positionRequestSequence = 0;
+    private readonly _tooltipPlacementClasses = [
+        'top', 'top-start', 'top-end',
+        'right', 'right-start', 'right-end',
+        'bottom', 'bottom-start', 'bottom-end',
+        'left', 'left-start', 'left-end',
+    ];
     private _surfaceDirectionObserver: MutationObserver | null = null;
     private _menuContextObserver: MutationObserver | null = null;
     private readonly _menuSurfaceLanguages = new Map<string, {
@@ -36,11 +46,24 @@ export class Popover {
     // changes and Blazor child replacement while managed disclosures exist.
     private _managedTriggerAriaObserver: MutationObserver | null = null;
     private _lastPointerMoveTarget: EventTarget | null = null;
-    private readonly _documentPointerMove = (event: PointerEvent): void => {
-        if (event.pointerType === 'mouse' || event.pointerType === 'pen')
+    private _lastPointerMovePosition: { x: number; y: number } | null = null;
+    private readonly _documentPointerEnter = (event: PointerEvent): void => {
+        if (event.pointerType !== 'mouse' && event.pointerType !== 'pen')
+            return;
+
+        // pointerenter precedes pointermove for the same physical movement.
+        // Accept its target only when the coordinates changed since the last
+        // real pointermove; scroll/layout-only enter events keep the same point.
+        const previous = this._lastPointerMovePosition;
+        if (!previous || previous.x !== event.clientX || previous.y !== event.clientY)
             this._lastPointerMoveTarget = event.target;
     };
-
+    private readonly _documentPointerMove = (event: PointerEvent): void => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
+            this._lastPointerMoveTarget = event.target;
+            this._lastPointerMovePosition = { x: event.clientX, y: event.clientY };
+        }
+    };
     private syncManagedTriggerAriaObserver(): void {
         let hasManagedDisclosure = false;
         this._managedTriggerAria.forEach(entry => {
@@ -271,6 +294,7 @@ export class Popover {
         // A scroll can move a hover-triggered submenu underneath a stationary
         // pointer and synthesize mouseenter. Track real pointer movement so
         // keyboard scrolling does not accidentally open hover submenus.
+        document.addEventListener('pointerenter', this._documentPointerEnter, true);
         document.addEventListener('pointermove', this._documentPointerMove, true);
     }
 
@@ -515,8 +539,10 @@ export class Popover {
         if (this._disposed)
             return;
         this._disposed = true;
+        document.removeEventListener('pointerenter', this._documentPointerEnter, true);
         document.removeEventListener('pointermove', this._documentPointerMove, true);
         this._lastPointerMoveTarget = null;
+        this._lastPointerMovePosition = null;
         for (const id of Array.from(this._triggerHandlers.keys()))
             this.unbindTrigger(id);
         for (const id of Array.from(this._tooltipSurfaceHandlers.keys()))
@@ -642,7 +668,41 @@ export class Popover {
             this.updateTooltipDescription(settings.triggerId, true);
             this.bindTooltipSurface(settings, surface);
         }
-        this.updatePosition(settings);
+        if (settings.isTooltip) {
+            // Position against the trigger before revealing the directional entrance.
+            let positioned = await this.updatePosition(settings);
+            while (!positioned &&
+                !this._disposed &&
+                !this._closingSurfaces.has(settings.triggerId) &&
+                this.getSurface(settings) === surface &&
+                this.getTrigger(settings)?.isConnected) {
+                // Another open/ResizeObserver may have superseded this request.
+                // Await that existing calculation; do not start a competing
+                // request from each opening continuation.
+                const latestPosition = this._positionTasks.get(settings.triggerId);
+                if (latestPosition)
+                    positioned = await latestPosition;
+                else {
+                    const latestRequest = this._positionRequests.get(settings.triggerId);
+                    positioned = latestRequest !== undefined &&
+                        this._positionedRequests.get(settings.triggerId) === latestRequest;
+                    break;
+                }
+            }
+
+            if (!positioned ||
+                this._disposed ||
+                this._closingSurfaces.has(settings.triggerId) ||
+                this.getSurface(settings) !== surface)
+                return;
+
+            // Commit the initial transform before the .show transition begins.
+            surface.getBoundingClientRect();
+        }
+        else {
+            // Keep the existing non-Tooltip Popover opening behavior.
+            void this.updatePosition(settings);
+        }
 
         // Publish the visible surface and its logical open state before
         // synchronizing disclosure ARIA. Blazor Server may rebind/replace the
@@ -1125,13 +1185,16 @@ export class Popover {
         trigger.focus({ preventScroll: true });
     }
 
-    private updatePosition(settings: PopoverSettings) {
+    private async updatePosition(settings: PopoverSettings): Promise<boolean> {
         const surface = <HTMLElement>this.getSurface(settings);
-        const trigger = this.getTrigger(settings);
+        const trigger = this.getTrigger(settings) as HTMLElement | null;
         const arrowElement = this.getArrow(settings);
 
         if (!surface || !trigger)
-            return;
+            return false;
+
+        const requestId = ++this._positionRequestSequence;
+        this._positionRequests.set(settings.triggerId, requestId);
 
         const isDateFieldCalendar = surface.querySelector('.datefield-calendar-popup') !== null;
         // Apply the anchor gap before collision detection so flip/shift account
@@ -1162,15 +1225,26 @@ export class Popover {
         }
         middleware.push(arrow({ element: arrowElement }));
 
-        computePosition(trigger, surface, {
+        const positionTask = computePosition(trigger, surface, {
             placement: settings.placement,
             middleware,
         }).then(({ x, y, placement, middlewareData }) => {
+            // Discard results from a superseded request, a hidden surface or disposal.
+            if (this._disposed ||
+                this._positionRequests.get(settings.triggerId) !== requestId ||
+                this.getSurface(settings) !== surface ||
+                !trigger.isConnected ||
+                !surface.isConnected)
+                return false;
+
             Object.assign(surface.style, {
-                left: `${x}px`,
-                top: `${y}px`,
+                left: x + 'px',
+                top: y + 'px',
             });
-            // Accessing the data
+
+            if (settings.isTooltip)
+                this.updateTooltipPlacement(surface, trigger, placement);
+
             const { x: arrowX, y: arrowY } = middlewareData.arrow;
             const staticSide = {
                 top: 'bottom',
@@ -1181,16 +1255,61 @@ export class Popover {
 
             if (arrowElement) {
                 Object.assign((<HTMLElement>arrowElement).style, {
-                    left: arrowX != null ? `${arrowX}px` : '',
-                    top: arrowY != null ? `${arrowY}px` : '',
+                    left: arrowX != null ? arrowX + 'px' : '',
+                    top: arrowY != null ? arrowY + 'px' : '',
                     right: '',
                     bottom: '',
                     [staticSide]: '-4px',
                 });
             }
-        });
-    }
 
+            this._positionedRequests.set(settings.triggerId, requestId);
+            return true;
+        });
+
+        this._positionTasks.set(settings.triggerId, positionTask);
+        try {
+            return await positionTask;
+        }
+        finally {
+            if (this._positionTasks.get(settings.triggerId) === positionTask)
+                this._positionTasks.delete(settings.triggerId);
+        }
+    }
+    private updateTooltipPlacement(
+        surface: HTMLElement,
+        trigger: HTMLElement,
+        placement: string): void {
+        surface.classList.remove(...this._tooltipPlacementClasses);
+        surface.classList.add(placement);
+
+        const [side, alignment] = placement.split('-');
+        const direction = window.getComputedStyle(trigger).direction;
+        const inlineStart = direction === 'rtl' ? 'right' : 'left';
+        const inlineEnd = direction === 'rtl' ? 'left' : 'right';
+        const horizontalOrigin = alignment === 'start'
+            ? inlineStart
+            : alignment === 'end'
+                ? inlineEnd
+                : 'center';
+        const verticalOrigin = alignment === 'start'
+            ? 'top'
+            : alignment === 'end'
+                ? 'bottom'
+                : 'center';
+
+        let transformOrigin: string;
+        if (side === 'top')
+            transformOrigin = horizontalOrigin + ' bottom';
+        else if (side === 'bottom')
+            transformOrigin = horizontalOrigin + ' top';
+        else if (side === 'left')
+            transformOrigin = 'right ' + verticalOrigin;
+        else
+            transformOrigin = 'left ' + verticalOrigin;
+
+        surface.style.transformOrigin = transformOrigin;
+    }
     private async renderSurface(settings: PopoverSettings) {
         await this._dotNetRef.invokeMethodAsync('RenderSurface', settings);
 
@@ -1407,6 +1526,9 @@ export class Popover {
     }
 
     private cleanupGeometry(triggerId: string, removeSurfaceObservers: boolean): void {
+        this._positionRequests.delete(triggerId);
+        this._positionedRequests.delete(triggerId);
+        this._positionTasks.delete(triggerId);
         this._triggerResizeObservers.get(triggerId)?.disconnect();
         this._triggerResizeObservers.delete(triggerId);
         this._autoUpdates.get(triggerId)?.();
