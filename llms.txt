@@ -56,6 +56,7 @@ All 58 currently tracked `Bluent.UI` component families have source-verified can
 - [DateField](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/date-field.md)
 - [Dialog](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dialog.md)
 - [DockPanel](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dock-panel.md)
+- [DockBar v3 implementation record (#545; unreleased)](https://github.com/vrassouli/Bluent/blob/v3/issue-545-dockbar/docs/v3/components/dock-bar.md): source-backed API, accessibility ownership, service lifecycle, design/API contract, migration and evidence. Existing 2.x DockPanel guidance remains authoritative for released consumers.
 - [Drawer](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/drawer.md)
 - [DropdownList](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dropdown-list.md)
 - [DropdownSelect](https://github.com/vrassouli/Bluent/blob/Dev/docs/components/dropdown-select.md)

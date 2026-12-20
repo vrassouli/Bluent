@@ -1,3 +1,11 @@
+## 2026-12-19 DockBar #545 — implementation checkpoint
+
+- Issue #545 is In progress on isolated v3/issue-545-dockbar from bluent-v3.
+- Scope preserves existing DockBar API and Button/DockService ownership; no new product behavior or arrow-key model is introduced. Parent lifecycle fix remains #482 / PR #646.
+- Canonical docs, API inventory, design contract, M114, task Skill, rotated demo and dedicated renderer tests are in this branch.
+- Penpot Page 132 boards remain DRAFT; connected plugin was suspended, so fresh visual review, human design sign-off and pixel-diff are not claimed.
+- Keep all work on bluent-v3; no Dev/main/2.x, NuGet publication or deployment.
+
 ## 2026-12-17 MenuDivider #526 — implementation checkpoint
 
 - GitHub Project #5 Status: **In progress**. Isolated branch: `v3/issue-526-menudivider` from `bluent-v3`; no Dev/main/stable/2.x source, package, release or deployment changes.

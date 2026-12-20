@@ -185,6 +185,21 @@
             <DockBar DockName="nested-tools" DisplayTitle aria-label="Nested dock panels" Class="mb-2" />
             <DockContainer DockName="nested-tools" Class="dock-demo-nested-container" />
         </section>
+
+        <h2 class="h4 mt-8">Rotated DockBar items</h2>
+        <p class="text-body-secondary">
+            Orientation stacks the group and its child Buttons vertically. RotateItems is forwarded to each Button;
+            DockBar remains a named group and does not add a tablist or arrow-key navigation model.
+        </p>
+        <section class="border rounded-3 p-3 d-flex align-items-start gap-3">
+            <DockBar DockName="rotated-actions"
+                     Orientation="Orientation.Vertical"
+                     RotateItems
+                     DisplayTitle
+                     aria-label="Rotated command panels"
+                     Class="dock-demo-rotated-bar" />
+            <DockContainer DockName="rotated-actions" Class="flex-fill dock-demo-container" />
+        </section>
     </div>
 </div>
 
@@ -321,6 +336,14 @@
     <div class="p-3">
         <strong>Child content</strong>
         <p class="small text-body-secondary">Nested components register independently.</p>
+    </div>
+</DockPanel>
+<DockPanel DockName="rotated-actions" Icon="@FluentIcons.History" Title="Command history">
+    <div class="p-3">
+        <strong>Command history</strong>
+        <p class="small text-body-secondary mb-0">
+            This panel is selected by a vertical DockBar whose RotateItems flag is forwarded to its child Button.
+        </p>
     </div>
 </DockPanel>
 
