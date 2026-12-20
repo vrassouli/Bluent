@@ -116,7 +116,7 @@ Indexed add/remove/reorder commands retain exact item identity and position for 
 
 The v3 stylesheet uses existing Bluent neutral, spacing, stroke and theme roles; no new global design token is introduced. Labels and nested content wrap at narrow widths, nested borders and spacing use logical inline properties, and empty/read-only states remain distinguishable. Forced-colors styling uses system `Canvas`/`CanvasText` values. Inputs continue to own their respective native/control keyboard interactions.
 
-The demo route `/components/property-editors` includes categorized and flat models, numeric/text/boolean/enum editors, a read-only reference, nullable nested object creation/clear, collection add/remove/reorder, independent lazy complex-property groups with nested examples and shared Undo/Redo, distinct null/empty states, Persian metadata in RTL and an opt-in 80-item custom virtualized approver editor (fixed 64px summary rows, async cancellation, empty/error/retry and separate nested detail editing).
+The demo route `/components/property-editors` includes categorized and flat models, numeric/text/boolean/enum editors, a read-only reference, nullable nested object creation/clear, collection add/remove/reorder with independently collapsible collection-item rows, independent lazy complex-property groups with nested examples and shared Undo/Redo, distinct null/empty states, Persian metadata in RTL and an opt-in 80-item custom virtualized approver editor (fixed 64px summary rows, async cancellation, empty/error/retry and separate nested detail editing).
 
 ## Migration and evidence
 

@@ -1,5 +1,6 @@
 @using Bluent.UI.Extensions
 @using Humanizer
+
 <div class="editor-row property-editor-collection-header">
     <Bluent.UI.Components.Label Text="@Property.GetDisplayName()" Class="flex-fill" />
     @if (CanAdd)
@@ -11,24 +12,44 @@
 else if (Count == 0) { <div class="property-editor-empty" role="status">No items.</div> }
 else
 {
-    @foreach (var entry in Items)
-    {
-        <div class="row-group property-editor-collection-item" @key="GetItemKey(entry.Item, entry.Index)">
-            <div class="editor-row">
-                <Bluent.UI.Components.Label Text="@(entry.Item?.GetType().Name.Humanize() ?? "Empty value")" Class="flex-fill" />
-                @if (CanMove && Count > 1)
+    <Accordion Multiple Class="property-editor-collection-accordion">
+        @foreach (var entry in Items)
+        {
+            <AccordionPanel @key="entry.Key"
+                            Header="@GetItemHeader(entry.Item, entry.Index)"
+                            HeadingLevel="4"
+                            Class="property-editor-collection-item"
+                            PanelClasses="property-editor-collection-panel">
+                <HeaderAction>
+                    @if (CanMove && Count > 1)
+                    {
+                        <ButtonGroup>
+                            <Button Icon="@FluentIcons.ArrowUp" Size="ButtonSize.Small" OnClick="@(() => GoUp(entry.Item, entry.Index))" disabled="@(!CanGoUp(entry.Index))" aria-label="Move item up" Title="Move up" />
+                            <Button Icon="@FluentIcons.ArrowDown" Size="ButtonSize.Small" OnClick="@(() => GoDown(entry.Item, entry.Index))" disabled="@(!CanGoDown(entry.Index))" aria-label="Move item down" Title="Move down" />
+                        </ButtonGroup>
+                    }
+                    @if (CanRemove)
+                    {
+                        <Button Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@(() => RemoveItem(entry.Item, entry.Index))" aria-label="Remove item" Title="Remove" />
+                    }
+                </HeaderAction>
+                <ChildContent>
+
+                @if (entry.Item is not null)
                 {
-                    <ButtonGroup>
-                        <Button Icon="@FluentIcons.ArrowUp" Size="ButtonSize.Small" OnClick="@(() => GoUp(entry.Item, entry.Index))" disabled="@(!CanGoUp(entry.Index))" aria-label="Move item up" Title="Move up" />
-                        <Button Icon="@FluentIcons.ArrowDown" Size="ButtonSize.Small" OnClick="@(() => GoDown(entry.Item, entry.Index))" disabled="@(!CanGoDown(entry.Index))" aria-label="Move item down" Title="Move down" />
-                    </ButtonGroup>
+                    <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly">
+                        <PropertyEditor Categorize="false"
+                                        Object="@entry.Item"
+                                        PropertyUpdated="@ValueUpdated"
+                                        Class="property-editor-nested"
+                                        CommandManager="@Editor.CommandManager" />
+                    </CascadingValue>
                 }
-                @if (CanRemove)
-                { <Button Icon="@FluentIcons.Delete" Color="Color.Danger" Size="ButtonSize.Small" OnClick="@(() => RemoveItem(entry.Item, entry.Index))" aria-label="Remove item" Title="Remove" /> }
-            </div>
-            @if (entry.Item is not null)
-            { <CascadingValue Name="PropertyEditorReadOnly" Value="@IsReadOnly"><PropertyEditor Categorize="false" Object="@entry.Item" PropertyUpdated="@ValueUpdated" Class="property-editor-nested" CommandManager="@Editor.CommandManager" /></CascadingValue> }
-            else { <div class="property-editor-empty" role="status">Null item.</div> }
-        </div>
-    }
+                else
+                {
+                    <div class="property-editor-empty" role="status">Null item.</div>
+                }
+            </ChildContent></AccordionPanel>
+        }
+    </Accordion>
 }

@@ -1,0 +1,434 @@
+{
+  "issue": 654,
+  "browser": "Chrome",
+  "mode": "Debug WebAssembly",
+  "route": "http://127.0.0.1:59822/components/property-editors",
+  "generatedAt": "2026-12-20T15:06:47.156Z",
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "PropertyEditor demo hydrated with Review checkpoints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "six independently keyed rows present",
+      "pass": true,
+      "detail": [
+        {
+          "i": 0,
+          "title": "Confirm access scope",
+          "expanded": "false",
+          "controls": "f3da34ac8-panel",
+          "panel": "f3da34ac8-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 1,
+          "title": "Validate data mapping",
+          "expanded": "false",
+          "controls": "f1366a706-panel",
+          "panel": "f1366a706-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 2,
+          "title": "Review exception handling",
+          "expanded": "false",
+          "controls": "fa11c057-panel",
+          "panel": "fa11c057-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 3,
+          "title": "Check audit trail",
+          "expanded": "false",
+          "controls": "f191f425b-panel",
+          "panel": "f191f425b-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 4,
+          "title": "Run accessibility review",
+          "expanded": "false",
+          "controls": "f2ad95ab1-panel",
+          "panel": "f2ad95ab1-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 5,
+          "title": "Approve release notes",
+          "expanded": "false",
+          "controls": "f2a20c5d5-panel",
+          "panel": "f2a20c5d5-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all rows start collapsed with matching hidden panels",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Confirm access scope",
+          "expanded": "false",
+          "hidden": true
+        },
+        {
+          "title": "Validate data mapping",
+          "expanded": "false",
+          "hidden": true
+        },
+        {
+          "title": "Review exception handling",
+          "expanded": "false",
+          "hidden": true
+        },
+        {
+          "title": "Check audit trail",
+          "expanded": "false",
+          "hidden": true
+        },
+        {
+          "title": "Run accessibility review",
+          "expanded": "false",
+          "hidden": true
+        },
+        {
+          "title": "Approve release notes",
+          "expanded": "false",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "Up, Down, Delete actions remain separate on collapsed rows",
+      "pass": true,
+      "detail": [
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ],
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ],
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ],
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ],
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ],
+        [
+          "Move item up",
+          "Move item down",
+          "Remove item"
+        ]
+      ]
+    },
+    {
+      "name": "containing PropertyEditor section has a disclosure trigger",
+      "pass": true,
+      "detail": "Reviewers"
+    },
+    {
+      "name": "containing PropertyEditor section expands before row interaction",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "disclosure states are independent across rows",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Confirm access scope",
+          "expanded": "true"
+        },
+        {
+          "title": "Validate data mapping",
+          "expanded": "false"
+        },
+        {
+          "title": "Review exception handling",
+          "expanded": "true"
+        },
+        {
+          "title": "Check audit trail",
+          "expanded": "false"
+        },
+        {
+          "title": "Run accessibility review",
+          "expanded": "false"
+        },
+        {
+          "title": "Approve release notes",
+          "expanded": "false"
+        }
+      ]
+    },
+    {
+      "name": "native Space opens a disclosure and synchronizes its panel",
+      "pass": true,
+      "detail": {
+        "keyOpen": true
+      }
+    },
+    {
+      "name": "collapsed row keeps its Move Down action in the header",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Move Down works while the row is collapsed",
+      "pass": true,
+      "detail": [
+        "Confirm access scope",
+        "Review exception handling",
+        "Validate data mapping",
+        "Check audit trail",
+        "Run accessibility review",
+        "Approve release notes"
+      ]
+    },
+    {
+      "name": "expanded reference item keeps its state when moved to another index",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Review exception handling",
+          "expanded": "true"
+        },
+        {
+          "title": "Confirm access scope",
+          "expanded": "true"
+        },
+        {
+          "title": "Validate data mapping",
+          "expanded": "true"
+        },
+        {
+          "title": "Check audit trail",
+          "expanded": "false"
+        },
+        {
+          "title": "Run accessibility review",
+          "expanded": "false"
+        },
+        {
+          "title": "Approve release notes",
+          "expanded": "false"
+        }
+      ]
+    },
+    {
+      "name": "Delete action is available on an initially collapsed collection row",
+      "pass": true,
+      "detail": {
+        "wasCollapsed": true,
+        "deleteMarkup": "<button type=\"button\" color=\"Color.Danger\" aria-label=\"Remove item\" title=\"Remove\" id=\"f5fd61f3b\" class=\"bui-button icon small \"><!--!--><i aria-hidden=\"true\" id=\"f4532cfcb\" class=\"bui-icon icon-ic_fluent_delete_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f41048275\" class=\"bui-icon icon-ic_fluent_delete_20_regular icon\"></i></button>"
+      }
+    },
+    {
+      "name": "Delete removes the targeted item after its render completes",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Review exception handling",
+          "expanded": "true"
+        },
+        {
+          "title": "Confirm access scope",
+          "expanded": "true"
+        },
+        {
+          "title": "Validate data mapping",
+          "expanded": "true"
+        },
+        {
+          "title": "Run accessibility review",
+          "expanded": "false"
+        },
+        {
+          "title": "Approve release notes",
+          "expanded": "false"
+        }
+      ]
+    },
+    {
+      "name": "Delete preserves the unrelated expanded item state",
+      "pass": true,
+      "detail": [
+        {
+          "title": "Review exception handling",
+          "expanded": "true"
+        },
+        {
+          "title": "Confirm access scope",
+          "expanded": "true"
+        },
+        {
+          "title": "Validate data mapping",
+          "expanded": "true"
+        },
+        {
+          "title": "Run accessibility review",
+          "expanded": "false"
+        },
+        {
+          "title": "Approve release notes",
+          "expanded": "false"
+        }
+      ]
+    },
+    {
+      "name": "aria-controls still references the current panel after mutation",
+      "pass": true,
+      "detail": [
+        {
+          "i": 0,
+          "title": "Review exception handling",
+          "expanded": "true",
+          "controls": "fa11c057-panel",
+          "panel": "fa11c057-panel",
+          "hidden": false,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 1,
+          "title": "Confirm access scope",
+          "expanded": "true",
+          "controls": "f3da34ac8-panel",
+          "panel": "f3da34ac8-panel",
+          "hidden": false,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 2,
+          "title": "Validate data mapping",
+          "expanded": "true",
+          "controls": "f1366a706-panel",
+          "panel": "f1366a706-panel",
+          "hidden": false,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 3,
+          "title": "Run accessibility review",
+          "expanded": "false",
+          "controls": "f2ad95ab1-panel",
+          "panel": "f2ad95ab1-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        },
+        {
+          "i": 4,
+          "title": "Approve release notes",
+          "expanded": "false",
+          "controls": "f2a20c5d5-panel",
+          "panel": "f2a20c5d5-panel",
+          "hidden": true,
+          "actions": [
+            "Move item up",
+            "Move item down",
+            "Remove item"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "collection composition follows host RTL direction",
+      "pass": true,
+      "detail": "rtl"
+    },
+    {
+      "name": "390px mobile viewport has no horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "right": 276,
+        "width": 306
+      }
+    },
+    {
+      "name": "320px narrow viewport has no horizontal page overflow",
+      "pass": true,
+      "detail": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "right": 206,
+        "width": 236
+      }
+    },
+    {
+      "name": "no uncaught browser JavaScript exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no failed browser HTTP requests",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "signals": [],
+  "errors": []
+}

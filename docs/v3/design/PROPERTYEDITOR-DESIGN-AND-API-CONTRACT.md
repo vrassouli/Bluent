@@ -23,6 +23,15 @@
 
 The three boards are native editable Penpot content, not screenshots imported as a flat image. The design review is delegated AI review; no independent human designer signature or automated pixel-diff certification is claimed.
 
+### Issue #654 — collapsible collection items (supplemental design)
+
+- Issue: https://github.com/vrassouli/Bluent/issues/654.
+- The parent PropertyEditor API remains governed by #483. The additional editable engineering board is **#654 · Collapsible collection item disclosure & identity**, on the same owned Penpot Page 93: board `7a328fe9-730b-808a-8009-203bb212bd6a`.
+- The board is an AI-authored engineering proposal in DRAFT. It records compact collapsed headers, independent disclosure, the expanded nested-editor state, sibling Up/Down/Delete actions and the identity/keyboard contract. It is not independent human designer approval or pixel-diff certification.
+- Implementation maps one existing `AccordionPanel` per item (`Accordion Multiple`). Its native heading/disclosure button owns `aria-expanded`, `aria-controls`, Enter/Space and collapse focus restoration; its `HeaderAction` slot owns separate item actions. No duplicated disclosure semantics or JavaScript layer is introduced.
+- Header summary selection is presentational only and does not mutate or replace the underlying model. The preferred scalar summary fields are Name, Title, DisplayName and Text; unlabelled types use a safe type/index fallback.
+- The renderer's `@key` is a reconciled row identity: unique references retain identity through structural changes; unique scalar values are retained while unambiguous; repeated equal entries and null occurrences reset after an ambiguous sequence change to avoid assigning a prior expanded state to a different occurrence. Existing command/history item equality and index validation remain authoritative and unchanged.
+- The demo adds a six-item built-in Review checkpoints collection while preserving the separate `Approvers` custom-provider/virtualized example. This deliberately demonstrates disclosure usability without expanding the built-in renderer into a virtualization/data-provider feature.
 ## 2. Product decisions
 
 ### Reflection and root ownership
@@ -47,6 +56,9 @@ The three boards are native editable Penpot content, not screenshots imported as
 - Keep null entries representable. Item identity and original list index are retained by undoable commands. Reference objects match by identity; values/strings match by value. Unexpected external mutation must fail clearly rather than removing another equal reference.
 - `CommandManager` remains the optional host-owned command-history boundary. The root editor owns its event subscription and releases it in `DisposeAsync`.
 
+- Each built-in item is an independent native AccordionPanel disclosure. Keep item actions in the sibling HeaderAction slot and the nested editor in ChildContent; do not make those actions descendants of the disclosure button.
+- A stable collection snapshot preserves each occurrence's key; on structural changes keep a key only where the item is unambiguously identifiable. Ambiguous duplicate/null/value occurrences get new keys so an old expanded state cannot be attributed to an uncertain row.
+- Disclosure must not alter command order, collection callbacks, read-only propagation, nested PropertyEditor ownership or the root-owned CommandManager subscription.
 ### Explicit non-goals
 
 No public Size/Density API, built-in virtualized nested collection, remote provider/fetch API, async loading/error parameter, validation summary, save/submit callback, collection selection model, grid/tree/toolbar role, keyboard roving model, focus trap, remote persistence service or new global design token is introduced. An application can replace an enumerable property renderer through `IPropertyEditorProvider`; the demo uses that seam for a custom virtualized summary and separate detail editor. Large or remote datasets need a different data-display composition owned by the application.
