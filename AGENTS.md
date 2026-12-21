@@ -162,7 +162,7 @@ Never hide failed or skipped validation.
 
 ## Task-branch cleanup after completion
 
-After a task branch's pull request has been successfully merged and the final repository/project status has been verified, clean up its task branch as part of the same completion workflow. On the configured Dev01 checkout:
+After a task branch's pull request has been successfully merged and the final repository/project status has been verified, clean up its task branch as part of the same completion workflow. Perform these steps from the workspace checkout used for that task:
 
 1. Confirm the working tree is clean and identify the current branch before switching.
 2. Switch to the correct long-lived integration branch (bluent-v3 for v3 work; otherwise the repository's designated integration branch) and update it from its matching remote.
