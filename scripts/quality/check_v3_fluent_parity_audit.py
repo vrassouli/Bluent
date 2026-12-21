@@ -28,6 +28,27 @@ SUMMARY_KEYS = {
 }
 
 
+def path_exists_case_sensitive(relative_path: str) -> bool:
+    """Check every path segment with exact casing, independent of host FS policy."""
+    current = ROOT
+    for part in Path(relative_path).parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            current = current.parent
+            continue
+        if not current.is_dir():
+            return False
+        try:
+            names = {entry.name for entry in current.iterdir()}
+        except OSError:
+            return False
+        if part not in names:
+            return False
+        current = current / part
+    return current.exists()
+
+
 def main() -> int:
     errors: list[str] = []
     try:
@@ -79,7 +100,7 @@ def main() -> int:
                 errors.append(f"{prefix}.{field} must be a non-empty array")
                 continue
             for path in paths:
-                if not isinstance(path, str) or not (ROOT / path).exists():
+                if not isinstance(path, str) or not path_exists_case_sensitive(path):
                     errors.append(f"{prefix}.{field} path does not exist: {path!r}")
         for evidence in family.get("evidence", []):
             if not isinstance(evidence, str) or not evidence:
@@ -87,7 +108,7 @@ def main() -> int:
                 continue
             if evidence.startswith(("https://", "http://")):
                 continue
-            if not (ROOT / evidence).exists():
+            if not path_exists_case_sensitive(evidence):
                 errors.append(f"{prefix} evidence path does not exist: {evidence}")
 
     if summary.get("familyCount") != len(families):

@@ -1,6 +1,6 @@
 # Bluent v3 SelectField — #437 task-branch handoff
 
-> **Merged and complete:** PR #568 is integrated into bluent-v3; Issue #437 is closed / Project #5 Done. The v3 component remains unreleased. The existing 2.x SelectField reference and consumer Skill remain authoritative for released packages.
+> **Merged and complete:** PR #568 is integrated into bluent-v3; Issue #437 is closed / Project #5 Done. The v3 component remains unreleased. The existing 2.x SelectField reference and consumer Skill remain authoritative for released packages. The former task-branch wording “not merged or released” is historical and was superseded by PR #568.
 
 ## Source of truth
 

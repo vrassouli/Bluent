@@ -252,7 +252,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **RTL:** RTL, fa-IR and de-DE scenarios.
 - **Demo:** WASM showcase and published InteractiveServer fixture.
 - **Tests / runtime:** 12/12 focused HtmlRenderer; 138/138 six-session browser; 32/32 fail-closed contract; docs 22/22.
-- **Evidence:** [select-field.md](../components/select-field.md); [SELECTFIELD-DESIGN-AND-API-CONTRACT.md](../design/SELECTFIELD-DESIGN-AND-API-CONTRACT.md); [BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json](evidence/BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json); [BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json](evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json); [BLUENT-SELECTFIELD-CHROME-Server-fa-IR.json](evidence/BLUENT-SELECTFIELD-CHROME-Server-fa-IR.json)
+- **Evidence:** [select-field.md](../components/select-field.md); [SELECTFIELD-DESIGN-AND-API-CONTRACT.md](../design/SELECTFIELD-DESIGN-AND-API-CONTRACT.md); [BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json](evidence/BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json); [BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json](evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json); [BLUENT-SELECTFIELD-CHROME-Server-fa-IR.json](evidence/BLUENT-SELECTFIELD-Chrome-Server-fa-IR.json)
 - **Disposition:** **Verified within accepted scope**.
 - **Remaining gaps:** VoiceOver/broad cross-reader and Fluent React popup/multi-select pixel identity not claimed.
 - **Next action:** No duplicate implementation task; retain native-select boundary.

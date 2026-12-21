@@ -428,7 +428,7 @@
         "docs/v3/design/SELECTFIELD-DESIGN-AND-API-CONTRACT.md",
         "docs/v3/quality/evidence/BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json",
         "docs/v3/quality/evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json",
-        "docs/v3/quality/evidence/BLUENT-SELECTFIELD-CHROME-Server-fa-IR.json"
+        "docs/v3/quality/evidence/BLUENT-SELECTFIELD-Chrome-Server-fa-IR.json"
       ],
       "gaps": [
         "VoiceOver/broad cross-reader and Fluent React popup/multi-select pixel identity not claimed."

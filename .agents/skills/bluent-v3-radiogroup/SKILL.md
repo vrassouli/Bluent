@@ -1,6 +1,6 @@
 # Bluent v3 RadioGroup — #436 task handoff
 
-> **Merged into bluent-v3 via PR #566; unreleased.** Issue #436 and Project #5 are Done. The three Page 59 boards are AI REVIEWED under delegated review; native spoken AT remains unverified.
+> **Merged into bluent-v3 via PR #566; not a released v3 API.** Issue #436 and Project #5 are Done. The three Page 59 boards are AI REVIEWED under delegated review; native spoken AT remains unverified.
 
 ## Retrieval order
 

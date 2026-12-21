@@ -1,6 +1,6 @@
 # Switch — Bluent v3 implementation record
 
-> **Merged into bluent-v3 via [PR #565](https://github.com/vrassouli/Bluent/pull/565); unreleased.** This record describes the v3 API only. The released 2.x API and its UncheckedLabel/Checkbox inheritance remain documented in [the 2.x Switch reference](../../components/switch.md). This task does not approve or complete the global #418 token foundation.
+> **Merged into bluent-v3 via [PR #565](https://github.com/vrassouli/Bluent/pull/565); not a released v3 API.** This record describes the v3 API only. The released 2.x API and its UncheckedLabel/Checkbox inheritance remain documented in [the 2.x Switch reference](../../components/switch.md). This task does not approve or complete the global #418 token foundation.
 
 ## Identity and maturity
 
