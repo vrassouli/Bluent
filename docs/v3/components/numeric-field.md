@@ -1,6 +1,6 @@
 # NumericField — Bluent v3 implementation record
 
-> **Accepted and merged into bluent-v3 on 2026-11-16 via PR #563.** This remains an unreleased v3 component, not a stable NuGet contract. Six engineering-baseline boards were accepted for this implementation; the Theme board remains DRAFT under #418. Spoken screen-reader output and physical OS IME acceptance are not claimed.
+> **Accepted and merged into bluent-v3 on 2026-11-16 via PR #563.** This remains an unreleased v3 component, not a stable NuGet contract. Six engineering-baseline boards were accepted for this implementation; the Theme board remains DRAFT as a NumericField-specific theme/contrast study; #418 D1–D5 is complete. Spoken screen-reader output and physical OS IME acceptance are not claimed.
 
 ## Identity and maturity
 
@@ -14,7 +14,7 @@
 | Integration target | `bluent-v3` only; no `Dev`, `main`, 2.x or NuGet change |
 | Upstream design baseline | Fluent UI Web Components Number Field; WAI-ARIA APG Spinbutton |
 | Owned design | Bluent v3 Design System, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 51 `e9b4dbe1-9dd3-8094-8008-f2a6fdb3c800` |
-| Design state | Six boards carry the ENGINEERING BASELINE marker and were accepted for #433; the Theme board remains DRAFT pending the independent #418 token decision |
+| Design state | Six boards carry the ENGINEERING BASELINE marker and were accepted for #433; the Theme board remains DRAFT as a family-owned study after the #418 foundation decision merged |
 
 ## Source/API inventory
 
@@ -68,7 +68,7 @@ An empty input starts from zero unless an explicit bound defines the correspondi
 - `inputmode="text"` is deliberate: restrictive numeric virtual keyboards may omit the minus key needed for signed values.
 - The input uses `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `aria-invalid` kept in sync with the parsed current value, explicitly configured Min/Max bounds and EditContext state. The component's internal CLR storage limits are never exposed as user-facing ARIA bounds. `aria-valuenow` is omitted for empty, invalid or out-of-range text rather than announcing a stale model value.
 - Pointer controls have localized accessible names in English, Persian (`fa-IR`) and Arabic (`ar-EG`); they are not sequential keyboard stops. The associated Label remains the accessible name for the input.
-- The component consumes shared Field sizing and underline focus styling. Its own CSS only handles the stepper, invalid presentation, forced-colors fallback and reduced-motion behavior; it introduces no `component.numericField.*` token family and does not consume draft aliases from #418.
+- The component consumes shared Field sizing and underline focus styling. Its own CSS only handles the stepper, invalid presentation, forced-colors fallback and reduced-motion behavior; it introduces no `component.numericField.*` token family and does not consume the merged #418 opt-in aliases; NumericField continues using its existing shipped theme roles.
 
 ## Verified example
 
@@ -116,13 +116,13 @@ No manual global script tag is required; the ES module is dynamically imported f
 | Native Windows Persian layout | KLID 00000429 on the Edge UI thread; A → U+0634; caret at position 6; LTR/left alignment unchanged | **Pass for OS layout event; no physical keyboard or composition IME claim** |
 | Native Windows focus callbacks | Live InteractiveServer page: Windows UIA moved focus from numeric-addons to numeric-price; demo counters moved 0/0 → 1/0 → 1/1 | **Pass; screenshot + JSON retained** |
 | Narrator / Windows UIA | Narrator running while native UIA exposed the labeled spinbutton, value/range, invalid state and validation message | **UIA checked; spoken output not recorded/listened to** |
-| Penpot design parity | Owned file, page 51; all seven NumericField boards exported and visually inspected against implementation | **Six ENGINEERING BASELINE boards accepted for #433; Theme board remains DRAFT under #418** |
+| Penpot design parity | Owned file, page 51; all seven NumericField boards exported and visually inspected against implementation | **Six ENGINEERING BASELINE boards accepted for #433; Theme board remains DRAFT as a NumericField-specific theme/contrast study** |
 
 The final post-fix browser matrix passes 40 assertions in each of Chrome/WebAssembly, Edge/WebAssembly, Chrome/InteractiveServer and Edge/InteractiveServer (160/160 total, zero runtime signals). Four machine-readable reports are retained under docs/v3/quality/evidence/BLUENT-NUMERICFIELD-POSTFIX-*.json. Coverage includes binding, signed/decimal edits, Step and keyboard stepping, inclusive bounds and recovery from either side of the range, RTL direction/alignment, static assets, readonly/disabled, native clipboard paste/model commit, mid-string caret after rerender, mixed-script/grouped parsing and committed formatting for en-US/de-DE/fa-IR/ar-EG, forced-colors behavior, custom parsing/minimum/maximum/overflow messages and recovery, StartAddon/EndAddon, inherited Class/Style, GainFocus, focusin/focusout registration and actual component unmount/disposal.
 
 The full Release solution build passes with zero warnings and zero errors; the full .NET suite passes 97/97. The focused NumericField value-pipeline suite passes 27/27, including malformed double classification, non-finite overflow, decimal boundary saturation and stepping an out-of-range value toward (but not away from) its inclusive range. The NumericField source/API contract passes; its mutation tests pass 14/14. Documentation, Skills, TextField regression and inventory contracts pass; local Markdown links were checked in 176 files. Exact-head GitHub Actions for the final PR head are recorded on PR #563.
 
-Native Windows evidence remains separate: High Contrast White was actually enabled and restored; Persian KLID 00000429 was tested using an OS keyboard-layout event, not a physical keyboard; UIA focus transitions verified OnFocus/OnBlur exactly once; Narrator was running while its UIA tree was inspected. Spoken Narrator/NVDA output was not independently recorded or heard, and composition-based OS IME was not tested. Spoken output is not yet independently heard. These are explicit follow-up boundaries, not claims of completed screen-reader acceptance or accessibility certification. The six engineering-baseline boards were accepted for this component by the maintainer's direction on 2026-11-16. The Theme board remains DRAFT and #418 remains In progress; this merge neither approves nor consumes draft #418 token aliases.
+Native Windows evidence remains separate: High Contrast White was actually enabled and restored; Persian KLID 00000429 was tested using an OS keyboard-layout event, not a physical keyboard; UIA focus transitions verified OnFocus/OnBlur exactly once; Narrator was running while its UIA tree was inspected. Spoken Narrator/NVDA output was not independently recorded or heard, and composition-based OS IME was not tested. Spoken output is not yet independently heard. These are explicit follow-up boundaries, not claims of completed screen-reader acceptance or accessibility certification. The six engineering-baseline boards were accepted for this component by the maintainer's direction on 2026-11-16. The Theme board remains DRAFT as a NumericField-owned visual/contrast study. #418 D1–D5 is complete and its aliases are opt-in; NumericField continues using its shipped theme roles and has not migrated to every shared alias.
 ## 2.x migration impact
 
 The existing public parameter and inherited binding names are retained. The v3 task branch adds observable native markup/interaction semantics (`role="spinbutton"`, ARIA range/value state, pointer stepper and Arrow/Home/End behavior), corrects destructive input normalization, makes culture parsing/formatting coherent, and makes the existing `Step` parameter operative. DOM consumers that assumed no stepper descendants or no spinbutton role must recheck selectors/AX behavior. No stable v2 assets/packages are changed. Implementation #433 is accepted and merged into bluent-v3; consumer migration guidance is now part of the unreleased v3 integration and does not imply a stable package release.
@@ -133,7 +133,7 @@ The Windows-specific evidence JSON and PNG files under `../quality/evidence/` ar
 
 ## Acceptance and remaining gates
 
-- [x] Maintainer accepted the six ENGINEERING BASELINE boards for #433 on 2026-11-16; the Theme board remains DRAFT and is still owned by #418.
+- [x] Maintainer accepted the six ENGINEERING BASELINE boards for #433 on 2026-11-16; the Theme board remains DRAFT as a NumericField-owned visual/contrast study; #418 D1–D5 is complete.
 - [x] Run the focused Chrome and Edge × WebAssembly and published InteractiveServer interaction checks: 64/64 assertions across the four modes.
 - [x] Extend real-browser coverage for clipboard paste through model commit and caret preservation after mid-string editing: 84/84 across Chrome/Edge × WebAssembly/InteractiveServer.
 - [x] Verify the production static-web-assets module is served (HTTP 200) and the interactive listener initializes in WebAssembly and InteractiveServer.

@@ -1,6 +1,6 @@
-# Bluent v3 Icon — implementation handoff (design accepted; implementation review pending)
+# Bluent v3 Icon — merged implementation reference
 
-> **Task-branch only; design accepted by the maintainer on 2026-11-04; implementation not merged or released.** This Skill records the current source-backed Icon implementation under `v3/issue-429-icon`. It is not the 2.x consumer Skill and must not be used to imply a stable v3 package/API. For released consumers, use the existing [Bluent consumer Skill](../bluent/SKILL.md) and [2.x Icon reference](../../../docs/components/icon.md).
+> **Integrated:** PR #558 is merged into bluent-v3; Issue #429 is closed / Project #5 Done. The scoped design acceptance is dated 2026-11-04. This Skill records the integrated, unreleased v3 Icon contract; the 2.x consumer reference remains authoritative for shipped packages.
 
 ## Ownership and provenance
 
@@ -60,7 +60,7 @@ The pinned `@fluentui/web-components@3.1.3` Storybook has no generic Icon Web Co
 
 ## Acceptance boundaries
 
-This family is not Done. The visual design direction is maintainer-approved (2026-11-04); PR #558 is Ready for independent implementation review, and no submitted review is recorded yet. Native OS Contrast Themes and native screen-reader speech/AT acceptance have not been performed for Icon. Browser DOM/AX evidence is not native AT sign-off. The 18-family retrospective parity audit #552 and shared #418 token/theme work remain independent. Keep the #552 Icon row partial until matched-state pixel parity, native accessibility and final Fluent gap disposition are reviewed. Issue #429 is currently in Review and PR #558 is ready for independent implementation review. If review requests changes, move it back to In progress and update the task PR. Do not mark it Done or this Skill accepted until the PR is accepted and merged into `bluent-v3`.
+Issue #429 and Project #5 are Done after PR #558 merged into bluent-v3. The scoped visual design direction was accepted on 2026-11-04; that task decision does not establish exhaustive asset pixel parity or native accessibility acceptance. Native OS Contrast Themes and spoken screen-reader output have not been performed for Icon. Browser DOM/AX evidence is not native AT sign-off. The 18-family retrospective parity audit #552 and shared #418 token/theme work remain independent. Keep the #552 Icon row partial until matched-state asset parity, native accessibility and final Fluent gap disposition are reviewed.
 
 ## Release isolation
 

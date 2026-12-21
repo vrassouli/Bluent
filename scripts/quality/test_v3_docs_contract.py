@@ -363,7 +363,11 @@ class V3DocsContractTests(unittest.TestCase):
         self.assertIn("tooltipPlacementNames.every", probe)
         self.assertIn("waitTooltipState(trigger.id, true)", probe)
         self.assertIn("waitTooltipState(trigger.id, false)", probe)
-        self.assertIn("shown.classes.split", probe)
+        self.assertIn("tooltipPlacementGeometry", probe)
+        self.assertIn("geometry.ok", probe)
+        self.assertIn("collisionFlipped", probe)
+        self.assertIn("moveMouseTo(trigger.x,trigger.y)", probe)
+        self.assertIn("moveMouseTo(stringTooltip.x,stringTooltip.y)", probe)
 
 
 if __name__ == "__main__":

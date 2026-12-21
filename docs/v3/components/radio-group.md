@@ -1,6 +1,6 @@
 # RadioGroup — v3 implementation record (#436)
 
-> **Development-only, unreleased v3 task branch.** This record describes source on v3/issue-436-radiogroup; it does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status: **Done**.
+> **Merged into bluent-v3 via PR #566; unreleased.** This record describes the integrated v3 source; it does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status: **Done**.
 
 ## Identity and maturity
 
@@ -13,7 +13,7 @@
 | Demo | /components/radios; published InteractiveServer QA route /compatibility/radios-server |
 | Design | Owned Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000, Page 59 |
 | Design review | Three editable Page 59 boards received delegated AI technical review on 2026-11-19 and are visibly marked AI REVIEWED. This records the user's explicit delegation; it is not represented as a human maintainer review. |
-| Public API maturity | Source-backed task-branch implementation; not released |
+| Public API maturity | Merged into bluent-v3 via PR #566; unreleased |
 
 ## Source and public API
 
@@ -127,4 +127,4 @@ See [migration impact M24](../design/MIGRATION-IMPACT-LEDGER.md) and the separat
 
 ## Acceptance boundary
 
-Issue #436 is **Done**. [PR #566](https://github.com/vrassouli/Bluent/pull/566) was squash-merged into `bluent-v3` as `d23c17893e70efc0a1d2da95fec2c2f785e06770` on 2026-11-19; the issue is closed and GitHub Project #5 Status is Done. The exact-head RadioGroup source/evidence contract and all four hosted browser cells passed on `696eec013234881acc8f5ee5a68d2e07647a4247`; Component Lab, Release, docs and Skill gates also passed. The broader exact-head workflow had one independent failure in Button #428's menu/Tab focus restoration; no Button code is included in #436. Native High Contrast/UIA smoke evidence is recorded; spoken Narrator/NVDA/VoiceOver output remains unverified. The three Page 59 boards are AI REVIEWED following the user's explicit delegation; this is not human sign-off, WCAG certification or spoken AT acceptance. #418 token ownership and the wider #421 ledger remain separate. No merge to stable Dev/main, no 2.x changes, NuGet package publication, release or deployment is included.
+Issue #436 is **Done**. [PR #566](https://github.com/vrassouli/Bluent/pull/566) was squash-merged into `bluent-v3` as `d23c17893e70efc0a1d2da95fec2c2f785e06770` on 2026-11-19; the issue is closed and GitHub Project #5 Status is Done. The exact-head RadioGroup source/evidence contract and all four hosted browser cells passed on `696eec013234881acc8f5ee5a68d2e07647a4247`; Component Lab, Release, docs and Skill gates also passed. The broader exact-head workflow had one independent failure in Button #428's menu/Tab focus restoration; no Button code is included in #436. Native High Contrast/UIA smoke evidence is recorded; spoken Narrator/NVDA/VoiceOver output remains unverified. The three Page 59 boards are AI REVIEWED following the user's explicit delegation; this is not human sign-off, WCAG certification or spoken AT acceptance. #418 is complete; its opt-in token bridge does not imply RadioGroup consumer migration. The wider #421 ledger remains separate. No merge to stable Dev/main, no 2.x changes, NuGet package publication, release or deployment is included.

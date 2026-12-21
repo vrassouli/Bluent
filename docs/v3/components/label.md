@@ -1,6 +1,6 @@
-# Bluent v3 Label — implementation record (in progress)
+# Bluent v3 Label — implementation record (merged into bluent-v3; unreleased)
 
-`Label` is the native form-label component in the isolated Bluent v3 workstream. This page records the source-backed task-branch contract for [Issue #430](https://github.com/vrassouli/Bluent/issues/430). It is **not a released v3 API** and does not replace the existing [Bluent 2.x Label reference](../../components/label.md) for NuGet consumers.
+Label is the native form-label component integrated through PR #560 into bluent-v3. This page records the source-backed v3 contract for [Issue #430](https://github.com/vrassouli/Bluent/issues/430). It is **not a released v3 API** and does not replace the existing [Bluent 2.x Label reference](../../components/label.md) for NuGet consumers.
 
 ## Package and route
 
@@ -78,7 +78,7 @@ The maintainer-approved Label semantic roles are:
 | Disabled visual text | `bluent.semantic.text.disabled` | `--bui-v3-text-disabled` | `--colorNeutralForegroundDisabled` |
 | Required marker | `bluent.semantic.text.dangerAccessible` | `--bui-v3-text-danger-accessible` | `--colorPaletteRedForeground1` |
 
-These aliases are consumed with source-token fallbacks so the component remains usable while the wider #418 foundation preview is still being integrated. This Label approval does not close #418 or approve every candidate token/value for production. Label reuses shared global typography and logical spacing scales; it does **not** introduce a `component.label.*` token namespace.
+These aliases are consumed with source-token fallbacks from the merged #418 D1 opt-in bridge. This Label-specific usage does not imply that every component has migrated or that every token is enabled globally; the required-marker role remains outside the public bridge. Label reuses shared global typography and logical spacing scales; it does **not** introduce a `component.label.*` token namespace.
 
 The Info wrapper uses logical inline spacing, and the Info surface has a bounded inline size with overflow wrapping. Light/Dark and RTL behavior continue to derive from the resolved theme tokens, direction, and CSS logical properties.
 
@@ -95,7 +95,7 @@ The editable source-owned design references are in the **Bluent v3 Design System
 | Label anatomy, visual states and Info interaction | 48 | `2461804a-8cd8-80f5-8008-e8c9d07f2a1d` | `2461804a-8cd8-80f5-8008-e8c9d0a2e586` |
 | Theme, responsive and accessibility coverage matrix | 49 | `2461804a-8cd8-80f5-8008-e8cc0243d980` | `2461804a-8cd8-80f5-8008-e8cc025deccd` |
 
-The boards are existing editable design references. Their status stamps were not updated during this code pass because the live Penpot tab repeatedly suspended. Treat the issue's previously recorded design decisions and the maintainer-approved token-role comment as the decision record; do not interpret the stale board badge as a new export or as evidence of runtime QA.
+On 2026-12-21 the two editable boards were updated to AI REVIEWED · V3 PROPOSAL after a delegated review against merged PR #560 and the current source. Decisions A–D now reflect the implemented native-label/Info sibling, ForExpression/for association, localized Info accessible name and display-only Required marker. The coverage board cites the retained Chrome/Edge × en-US/fa-IR probes and explicitly leaves native Windows Contrast Themes, spoken AT, exhaustive zoom/pixel-diff and broader consumer adoption unverified. The #418 D1 alias scope is merged and consumed with source fallbacks. This is AI review, not independent human designer sign-off or WCAG certification.
 
 ## Verification
 
@@ -128,4 +128,4 @@ dotnet test Bluent.sln --configuration Release --no-build
 
 ## Current maturity boundary
 
-Issue #430 is **In progress** on its isolated task branch. Implementation, demo, source documentation, migration notes and source-level regression contracts are present on the task branch. Local live Chrome and Edge Label probes each pass 18/18 assertions in both `en-US` and `fa-IR`; the 2×2 browser/culture matrix is wired into the PR browser workflow. This branch is not merged into `bluent-v3`, is not a released v3 package, and does not alter stable `Dev`, 2.x package assets, tags, or deployments. Native OS Contrast Themes and spoken screen-reader acceptance remain unperformed; exact-head GitHub CI is still an independent review gate.
+PR #560 merged into bluent-v3 and Issue #430 is closed / Project #5 Done. The retained Chrome/Edge × en-US/fa-IR browser probes and source/resource/CSS contracts remain the evidence baseline. Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL; native OS Contrast Themes and spoken screen-reader acceptance are not claimed. This issue-level delivery does not imply blanket consumption of the #418 opt-in token bridge by all components or a released package.

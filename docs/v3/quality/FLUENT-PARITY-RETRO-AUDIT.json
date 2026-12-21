@@ -1,814 +1,812 @@
 {
-  "schemaVersion": 1,
-  "epicIssue": 416,
-  "labIssue": 421,
-  "auditIssue": 552,
-  "qualityIssue": 425,
-  "scope": "retrospective parity plan for existing 18 current-API lab pilots; no actual Fluent parity audit completed",
-  "baselineDate": "2026-10-19",
-  "branch": "v3/issue-421-component-lab",
-  "plannedFamilyCount": 18,
-  "auditComplete": false,
-  "noneApproved": true,
-  "rules": {
-    "upstreamReferenceOrder": [
-      "Fluent2 design and tokens",
-      "Fluent Web Components Storybook if matching",
-      "Fluent React v9 explicitly labeled fallback",
-      "Bluent current public API and documented extensions"
-    ],
-    "allowedAuditStatuses": [
-      "not_reviewed",
-      "researching",
-      "audited_gaps",
-      "design_reviewed",
-      "verification_in_progress",
-      "verified"
-    ],
-    "reviewerApprovedRequired": true,
-    "nativeOSAssistiveTechnologyCannotBeInferredFromCDP": true,
-    "separatePilotAndFluentParity": true,
-    "changesOnlyTo": "bluent-v3",
-    "stable2xProtected": true,
-    "allowedFluentParityApprovals": [
-      "pending",
-      "approved"
-    ],
-    "designApprovalIsSeparateFromFluentParityApproval": true
-  },
-  "waves": [
-    {
-      "name": "A",
-      "families": [
-        "Button",
-        "Icon",
-        "Label",
-        "Link",
-        "Badge"
-      ],
-      "count": 5
+  "schemaVersion": 2,
+  "audit": {
+    "issue": 552,
+    "epic": 416,
+    "auditDate": "2026-12-21",
+    "baselineBranch": "bluent-v3",
+    "baselineCommit": "abd09f819d5991fa8a9610429ec9289025529421",
+    "taskBranch": "v3/issue-552-fluent-parity-audit-rebuild",
+    "scope": "Retrospective evidence audit of the first 18 Bluent v3 Component Lab pilots; not blanket Fluent 2 conformance, WCAG certification, stable API or release approval.",
+    "upstream": {
+      "design": "https://fluent2.microsoft.design/",
+      "tokens": "https://fluent2.microsoft.design/design-tokens",
+      "accessibility": "https://fluent2.microsoft.design/accessibility",
+      "webComponentsStorybook": "https://storybooks.fluentui.dev/web-components/",
+      "reactFallback": "https://storybooks.fluentui.dev/react/",
+      "webComponentsVersion": "@fluentui/web-components@3.1.3",
+      "svgIconsVersion": "@fluentui/svg-icons@1.1.344",
+      "policy": "Use a matching Fluent Web Component where one exists. React v9 is a clearly-labelled fallback only; do not infer one-to-one API/DOM parity. Record pattern relationships and deliberate Bluent extensions honestly."
     },
-    {
-      "name": "B",
-      "families": [
-        "TextField",
-        "NumericField",
-        "Checkbox",
-        "Switch",
-        "RadioGroup",
-        "SelectField"
-      ],
-      "count": 6
+    "penpot": {
+      "file": "Bluent v3 Design System",
+      "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+      "auditPage": 139,
+      "auditPageId": "a48a01d2-f644-807b-8009-212694f6843c",
+      "auditBoard": "#552 · 18-family parity audit and evidence decision map · AI authored",
+      "auditBoardId": "a48a01d2-f644-807b-8009-2126953df1c5",
+      "purpose": "Editable audit workflow map only; not a component design, per-family approval or pixel-diff result."
     },
-    {
-      "name": "C",
-      "families": [
-        "DateField",
-        "TimeField",
-        "MaskedField",
-        "OtpField"
-      ],
-      "count": 4
+    "summary": {
+      "familyCount": 18,
+      "productIssuesClosedAndProjectDone": 18,
+      "verifiedScoped": 5,
+      "evidenceOrApprovalGap": 13,
+      "confirmedImplementationGap": 0,
+      "fluentParityGloballyApproved": 0,
+      "newProductIssuesCreated": 0,
+      "reasonNoNewIssues": "No untracked reproducible source defect was established. Slider’s prior UIA HelpText-only observation is insufficient to evaluate aria-describedby because the current Core-AAM mapping is UIA FullDescription (30159); it remains an evidence gap, not a proven component source defect."
     },
-    {
-      "name": "D",
-      "families": [
-        "Slider",
-        "RangeSlider",
-        "FileSelect"
+    "updatePolicy": {
+      "trigger": "Revise when implementation, pinned Fluent reference, API, Penpot decision, demo, tests or native accessibility evidence changes.",
+      "reviewFields": [
+        "implementation",
+        "fluentMapping",
+        "design",
+        "api",
+        "accessibilityKeyboard",
+        "rtl",
+        "demo",
+        "tests",
+        "evidence",
+        "disposition",
+        "gaps",
+        "nextAction"
       ],
-      "count": 3
+      "rule": "Never change disposition solely because a product Issue or Project status changes. Re-read current source, exact evidence, design artifact and relevant tests."
+    },
+    "dispositionDefinitions": {
+      "verified_scoped": "Sufficient evidence for documented issue-specific accepted scope; not exhaustive visual identity or global parity.",
+      "evidence_or_approval_gap": "Implementation merged/source-backed but requested design, Fluent crosswalk, visual, native accessibility, RTL/runtime or evidence dimensions remain incomplete or explicitly limited.",
+      "implementation_gap": "Confirmed reproducible source/behavior defect requiring code fix; do not use for untested scenarios or OS interoperability without a source defect."
+    },
+    "reasonNoNewIssues": "No untracked reproducible source defect was established. Slider’s prior UIA HelpText-only observation is insufficient to evaluate aria-describedby because the current Core-AAM mapping is UIA FullDescription (30159); it remains an evidence gap, not a proven component source defect.",
+    "review": {
+      "date": "2026-12-21",
+      "record": "docs/v3/quality/reviews/issue-552.md",
+      "reviewType": "delegated_ai_acceptance_review",
+      "disposition": "audit_complete_with_documented_residual_family_gaps",
+      "decision": "accepted_for_review_after_exact_head_ci",
+      "reviewedPreCloseoutCommit": "8fdb4acb4beba6eca0155521741af2fbce7e9f89",
+      "familyCount": 18,
+      "verifiedScoped": 5,
+      "evidenceOrApprovalGap": 13,
+      "confirmedImplementationGap": 0,
+      "blanketFluentParityApproved": 0,
+      "penpotFileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
+      "penpotAuditPage": 139,
+      "penpotAuditPageId": "a48a01d2-f644-807b-8009-212694f6843c",
+      "penpotAuditBoardId": "a48a01d2-f644-807b-8009-2126953df1c5",
+      "scopeNote": "The Penpot board is an audit workflow map, not a component approval or pixel-diff result. Thirteen family gaps remain explicit and are not counted as passed."
     }
-  ],
+  },
   "families": [
     {
       "family": "Button",
-      "labId": "button",
-      "productIssue": 428,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/428",
+      "issue": 428,
+      "pullRequests": [
+        554
+      ],
       "wave": "A",
-      "priority": "P0",
-      "currentDemoRoute": "/components/buttons",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Focus style and text/icon alignment; user-approved brand focus ring retained for buttons. Inspect toggle/split/accessible semantics.",
-      "fluentParityApproval": "pending"
+      "disposition": "verified_scoped",
+      "implementation": "Merged; split/dropdown/toggle API and focus host-context behavior source-backed.",
+      "fluentMapping": "fluent-button — direct semantic counterpart; Bluent API/composition is not DOM-identical.",
+      "design": "Maintainer accepted scoped design; Penpot pages 9,19–25,38; page 46 keyboard contract.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser keyboard/ARIA and native Windows Contrast Themes; Narrator UIA tree only, spoken output waived for task closure.",
+      "rtl": "Persian RTL and icon mirroring tested.",
+      "demo": "Showcase, split/dropdown and host-context examples.",
+      "tests": "7/7 focus handoff; docs 22/22; Chromium 215/215 per browser; published Chrome/Edge Server/WASM 208/208.",
+      "evidence": [
+        "docs/v3/components/button.md",
+        "docs/v3/quality/FLUENT2-BUTTON-COMPATIBILITY.md",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "No exhaustive pixel parity/global token approval; NVDA/VoiceOver/spoken Narrator not claimed."
+      ],
+      "nextAction": "No duplicate implementation task; reopen only for a newly reproduced defect.",
+      "source": [
+        "src/Bluent.UI/Components/ButtonComponent/Button.razor",
+        "src/Bluent.UI/Components/ButtonComponent/Button.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/ButtonToggleSemanticsTests.cs",
+        "tests/RegexSampleGeneratorTest/ButtonGroupRenderSemanticsTests.cs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Buttons.razor"
+      ]
     },
     {
       "family": "Icon",
-      "labId": "icon",
-      "productIssue": 429,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/429",
+      "issue": 429,
+      "pullRequests": [
+        558
+      ],
       "wave": "A",
-      "priority": "P2",
-      "currentDemoRoute": "/components/icons",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; legacy Lab pilot is not parity acceptance; separate Icon v3 showcase and evidence bundle added",
-      "auditStatus": "verification_in_progress",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "none: pinned @fluentui/web-components@3.1.3 has no generic Icon element; asset comparison uses @fluentui/svg-icons@1.1.344 and the repository bundled font"
-      },
-      "dimensions": {
-        "visual": "design_approved; maintainer approved the page-47 visual direction on 2026-11-04; all three Penpot board labels now synchronized; exhaustive same-state browser pixel parity and 5,694-glyph review remain unclaimed",
-        "feature": "audited_gaps; source/API census recorded for Value, Variant, source types/factories, inherited Tooltip/base parameters and lifecycle; no generic Fluent Icon element",
-        "behavior": "verification_in_progress; Release HtmlRenderer 7/7, solution tests 38/38, four live browser cells with Icon assertions",
-        "accessibility": "verification_in_progress; DOM/AX and consumer intent covered in browser; native OS/AT speech not tested",
-        "tokenTheme": "audited_gaps; 1em/currentColor context and caller CSS precedence implemented; no Icon-specific token; full theme/forced-colors acceptance remains open",
-        "responsiveRTL": "verification_in_progress; 390px reflow and direction-specific glyph context exercised; full 320px/zoom/native HCM acceptance remains open",
-        "BlazorExtensions": "audited_gaps; no upstream generic Icon Web Component; Bluent source-kind roots and inherited tooltip lifecycle recorded",
-        "designArtifact": "design_approved; page-47 boards geometry-audited and exported; explicit maintainer approval recorded 2026-11-04; page title and all three board names/status labels synchronized to DESIGN APPROVED (comparison scoped)",
-        "migrationDocs": "verification_in_progress; M19 and v3-specific record/Skill drafted; no stable consumer migration or package released"
-      },
-      "designApproval": "approved",
-      "editableDesignLocation": "Bluent v3 Design System file b64f6665-c9ab-80b5-8008-c4ac99d9d000; page 47 63d7b719-8065-801f-8008-e345640ccf9c; boards 63d7b719-8065-801f-8008-e345641fc17f, 63d7b719-8065-801f-8008-e38a3d009b0d, 63d7b719-8065-801f-8008-e38bdc4a0b01; maintainer design approval recorded 2026-11-04; Penpot page and all board status labels synchronized",
-      "evidenceBundle": {
-        "status": "partial; task implementation/runtime evidence only; not Fluent parity acceptance",
-        "issue": "https://github.com/vrassouli/Bluent/issues/429",
-        "pullRequest": "https://github.com/vrassouli/Bluent/pull/558",
-        "branch": "v3/issue-429-icon",
-        "commits": [
-          "ba410d89de5460752e5078d4c8991e43955fed72",
-          "40ca74f96b64d9c84691332853ef2bcf61d8a333"
-        ],
-        "sourceApi": "docs/v3/components/icon.md; src/Bluent.UI/Components/IconComponent/Icon.cs; src/Bluent.UI/Icons/",
-        "tests": {
-          "iconHtmlRenderer": "7/7 Release",
-          "solution": "38/38 Release",
-          "build": "0 warnings; 0 errors",
-          "catalogRegression": "PresenceOffline Regular-only fallback; BookDefault Filled-only source resolution"
-        },
-        "liveBrowserMatrix": {
-          "Edge/InteractiveServer": "234/234",
-          "Edge/WebAssembly": "237/237",
-          "Chrome/InteractiveServer": "234/234",
-          "Chrome/WebAssembly": "237/237",
-          "iconSpecificAssertions": "8 per cell",
-          "serverHandshake": "HTTP 101 _blazor on both Server sessions"
-        },
-        "publishedWasm": {
-          "iconRoots": 223,
-          "cssFont": 219,
-          "svg": 2,
-          "image": 2,
-          "failedNetwork": 0,
-          "httpStatusAtLeast400": 0,
-          "javascriptExceptions": 0,
-          "unmappedConsole404": "one generic console 404 was not mapped to a Network/Performance resource"
-        },
-        "penpot": {
-          "file": "Bluent v3 Design System",
-          "fileId": "b64f6665-c9ab-80b5-8008-c4ac99d9d000",
-          "pageId": "63d7b719-8065-801f-8008-e345640ccf9c",
-          "boards": [
-            {
-              "id": "63d7b719-8065-801f-8008-e345641fc17f",
-              "descendants": 250,
-              "outOfBounds": 0,
-              "name": "Icon visual master"
-            },
-            {
-              "id": "63d7b719-8065-801f-8008-e38a3d009b0d",
-              "descendants": 98,
-              "outOfBounds": 0,
-              "name": "Contextual states and catalog inventory"
-            },
-            {
-              "id": "63d7b719-8065-801f-8008-e38bdc4a0b01",
-              "descendants": 153,
-              "outOfBounds": 0,
-              "name": "Pinned Fluent asset comparison"
-            }
-          ],
-          "reviewState": "DESIGN APPROVED 2026-11-04; page title and all three board labels synchronized; comparison board explicitly scoped",
-          "maintainerApproval": "approved_design_direction_2026-11-04"
-        },
-        "upstream": {
-          "pinnedWebComponents": "@fluentui/web-components@3.1.3; no generic Icon element",
-          "assetPackage": "@fluentui/svg-icons@1.1.344",
-          "color": "deprecated upstream SVG color assets; no public IconVariant.Color"
-        },
-        "notClaimed": [
-          "full 5,694-glyph pixel comparison",
-          "native OS Contrast Themes acceptance",
-          "native screen-reader speech or assistive-technology acceptance",
-          "overall 18-family Fluent parity audit completion",
-          "exhaustive 5,694-glyph pixel parity or matched-state browser visual parity"
-        ]
-      },
-      "gapDisposition": "audited_gaps",
-      "notesForReview": "The pinned Fluent Web Components package has no generic Icon element; compare asset/rendering behavior, not a nonexistent tag. Current repository font catalog: 2,819 paired names, 8 Regular-only, 48 Filled-only; Color is not a Bluent public variant. Source/API, regression, demo and four-mode browser evidence are captured in the partial bundle. Maintainer approved the visual design direction on 2026-11-04. Remaining: matched-state browser pixel review, native OS/AT, final Fluent gap disposition and PR acceptance.",
-      "fluentParityApproval": "pending",
-      "designApprovalRecord": {
-        "approvedBy": "repository maintainer",
-        "approvedOn": "2026-11-04",
-        "scope": "Visual design direction and three editable Icon boards on Penpot page 47",
-        "decisionSource": "Explicit maintainer approval recorded in PR #558 review discussion",
-        "exclusions": [
-          "Exhaustive 5,694-glyph pixel parity",
-          "Native OS Contrast Themes acceptance",
-          "Native screen-reader speech / assistive-technology acceptance"
-        ]
-      }
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; typed IconDefinition, source/variant fallback and viewport styling verified.",
+      "fluentMapping": "No generic fluent-icon element in pinned Web Components package; compare glyph asset catalogue, not component API.",
+      "design": "Penpot page 47 three boards DESIGN APPROVED; Fluent asset comparison scoped.",
+      "api": "API verified; only Regular/Filled; no generic Color or auto accessible name.",
+      "accessibilityKeyboard": "Consumer owns decorative/informative semantics; native OS/AT not certified.",
+      "rtl": "Contextual usage and mirroring browser-reviewed.",
+      "demo": "Showcase and route evidence in PR.",
+      "tests": "Catalogue/source regressions, Edge/WASM route JSON; 5,694 assets inventoried.",
+      "evidence": [
+        "docs/v3/components/icon.md",
+        "docs/v3/quality/evidence/BLUENT-ICON-EDGE-WASM.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "No exhaustive glyph pixel parity; native contrast/spoken AT not evidenced."
+      ],
+      "nextAction": "Keep scoped decision; future asset diffs only; no new public variants without product decision.",
+      "source": [
+        "src/Bluent.UI/Components/IconComponent/Icon.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/IconRenderTests.cs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Icons.razor"
+      ]
     },
     {
       "family": "Label",
-      "labId": "label",
-      "productIssue": 430,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/430",
+      "issue": 430,
+      "pullRequests": [
+        560
+      ],
       "wave": "A",
-      "priority": "P2",
-      "currentDemoRoute": "/components/labels",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Required marks, Info, alignment, native for/focus association, accessible helper/validation copy.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; native label, required marker, localized Info action and shared Popover focus/ARIA lifecycle implemented.",
+      "fluentMapping": "Fluent 2 Field/Label pattern; no assumed one-to-one Blazor API.",
+      "design": "Penpot pages 48–49 and both editable boards are AI REVIEWED · V3 PROPOSAL as of 2026-12-21 after source-backed review against PR #560. #418 D1 opt-in primary/disabled text aliases are now merged; Label consumes them with legacy Fluent fallbacks. The Label-only required-marker alias is intentionally outside the #418 public allow-list. This review is not independent human sign-off.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Native label association and Popover Escape/focus restoration source-backed; native OS/spoken AT absent.",
+      "rtl": "RTL/logical spacing; fa-IR browser reports.",
+      "demo": "Localized Info/help showcase.",
+      "tests": "10/10 Label contract; 38/38 Release tests; Chrome/Edge + fa-IR JSON retained.",
+      "evidence": [
+        "docs/v3/components/label.md",
+        "docs/v3/quality/evidence/BLUENT-LABEL-CHROME.json",
+        "docs/v3/quality/evidence/BLUENT-LABEL-CHROME-FA-IR.json",
+        "docs/v3/quality/evidence/BLUENT-LABEL-EDGE.json",
+        "docs/v3/quality/evidence/BLUENT-LABEL-EDGE-FA-IR.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Native Windows Contrast Themes and spoken screen-reader output were not performed for Label.",
+        "The required-marker foreground remains Label-specific and is not generalized into the #418 semantic public token bridge; keep its existing source fallback and ownership boundary explicit."
+      ],
+      "nextAction": "Keep the AI-reviewed proposal record. Add native OS contrast and actual spoken AT evidence or a scoped waiver. Do not reopen the completed #418 foundation; the Label-only required-marker role remains a separate bounded consumer decision.",
+      "source": [
+        "src/Bluent.UI/Components/LabelComponent/Label.razor",
+        "src/Bluent.UI/Components/LabelComponent/Label.razor.cs"
+      ],
+      "testFiles": [
+        "scripts/quality/check_v3_label_contract.py",
+        "scripts/quality/test_v3_label_contract.py",
+        "scripts/quality/probe_v3_label_runtime.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Labels.razor"
+      ]
     },
     {
       "family": "Link",
-      "labId": "link",
-      "productIssue": 431,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/431",
+      "issue": 431,
+      "pullRequests": [
+        561
+      ],
       "wave": "A",
-      "priority": "P2",
-      "currentDemoRoute": "/components/links",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Native hyperlink vs action semantics, keyboard and disabled/unsafe URL handling.",
-      "fluentParityApproval": "pending"
-    },
-    {
-      "family": "Badge",
-      "labId": "badge",
-      "productIssue": 445,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/445",
-      "wave": "A",
-      "priority": "P2",
-      "currentDemoRoute": "/components/badges",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Shape, Size, appearance, placement and contrast with Fluent reference.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; native anchor/action semantics, disabled navigation and attribute filtering source-backed.",
+      "fluentMapping": "Fluent 2 Link guidance/native-anchor pattern; API/DOM are Bluent-specific.",
+      "design": "Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561. #418 D2 finalized the opt-in semantic Link foreground aliases and D3 the opt-in host-aware focus contract via merged PR #575. The current Link stylesheet still consumes legacy Fluent --colorBrandForegroundLink* / neutral state variables; adoption of opt-in aliases is a separate migration choice, not a pending #418 decision.",
+      "api": "API verified; native anchor and attribute ownership.",
+      "accessibilityKeyboard": "Role/name/disabled plus pointer/Enter/Space browser-tested; native contrast/spoken AT not claimed.",
+      "rtl": "Persian RTL specimen.",
+      "demo": "Enabled/disabled navigation/action demo.",
+      "tests": "Four-cell browser report link-browser-matrix-20261109.json.",
+      "evidence": [
+        "docs/v3/components/link.md",
+        "docs/v3/quality/evidence/link-browser-matrix-20261109.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "The Link component has not migrated its current legacy Fluent foreground variables to the #418 opt-in semantic Link aliases; #424 owns the broader consumer migration path, not #418.",
+        "Native Windows Contrast Themes and spoken screen-reader acceptance are not evidenced; task-scoped AI review is not pixel-diff or human sign-off."
+      ],
+      "nextAction": "Retain the delegated AI-reviewed proposal record. Keep the existing runtime behavior unchanged unless Link is explicitly migrated through the #424 opt-in consumer path. Add native contrast/spoken AT evidence or a scoped waiver; do not report the already-merged #418 D2 aliases as unapproved.",
+      "source": [
+        "src/Bluent.UI/Components/LinkComponent/Link.cs",
+        "src/Bluent.UI/Components/LinkComponent/LinkAppearance.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/LinkRenderSemanticsTests.cs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Links.razor"
+      ]
     },
     {
       "family": "TextField",
-      "labId": "textfield",
-      "productIssue": 432,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/432",
+      "issue": 432,
+      "pullRequests": [
+        562
+      ],
       "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Existing preferred focus underline; no generic surrounding rectangular focus ring. Check validation/placeholder/multiline.",
-      "fluentParityApproval": "pending"
-    },
-    {
-      "family": "Checkbox",
-      "labId": "checkbox",
-      "productIssue": 434,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/434",
-      "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/checkboxes",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Indeterminate state, group semantics, disabled and focus.",
-      "fluentParityApproval": "pending"
-    },
-    {
-      "family": "Switch",
-      "labId": "switch",
-      "productIssue": 435,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/435",
-      "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Role=switch, label/order and keyboard/announced state.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; InputBase binding/validation, native input, shared field composition/attributes verified.",
+      "fluentMapping": "Direct fluent-text-field counterpart; Bluent adds InputBase/EditContext semantics.",
+      "design": "The 28-state matrix and task-specific design/API decisions were accepted for #432 by delegated review on 2026-11-14. Penpot pages 17–20 retain DRAFT visual-board labels; the separate placeholder/consumer-host contrast studies remain proposal artifacts, not an unaccepted core #432 design decision. #418 later merged the opt-in --bui-v3-text-placeholder bridge via PR #575; its FG4/BG3 contrast audit passes 20/20 brand/mode pairs (minimum 4.5423:1 Light, 6.4663:1 Dark). The TextField stylesheet still uses the pinned Fluent source variable --colorNeutralForeground4 directly; per-consumer adoption of the opt-in bridge is separate migration work tracked by #424.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser keyboard/validation; native High Contrast and Persian keyboard evidence; no spoken AT.",
+      "rtl": "RTL host composition and native control direction checked.",
+      "demo": "Outline/filled, validation, addon and RTL showcase.",
+      "tests": "Chrome/Edge × WASM/Server JSONs and native Windows evidence retained.",
+      "evidence": [
+        "docs/v3/components/text-field.md",
+        "docs/v3/quality/evidence/BLUENT-TEXTFIELD-CHROME-WASM.json",
+        "docs/v3/quality/evidence/BLUENT-TEXTFIELD-EDGE-INTERACTIVESERVER.json",
+        "docs/v3/quality/evidence/BLUENT-TEXTFIELD-WINDOWS-HIGH-CONTRAST.json",
+        "docs/v3/quality/evidence/BLUENT-TEXTFIELD-WINDOWS-PERSIAN-KEYBOARD.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "The accepted #432 design review is not pixel-parity certification; Penpot pages 17–20 remain DRAFT visual artifacts, and the auxiliary Filled/placeholder contrast studies are not product API variants.",
+        "Filled consumer-host boundary contrast remains a scoped design/host verification item; the 20/20 FG4/BG3 token-pair audit is not arbitrary-host or rendered native contrast certification.",
+        "No spoken Narrator/NVDA/VoiceOver acceptance; the physical Persian keyboard check did not exercise composition-based OS IME.",
+        "The #418 opt-in placeholder alias exists, but TextField still consumes --colorNeutralForeground4 directly; migration to the opt-in consumer contract is tracked separately by #424."
+      ],
+      "nextAction": "Retain the delegated #432 design/API acceptance; keep the auxiliary DRAFT contrast-study boards visibly scoped as proposals. Verify the Filled consumer-host boundary and obtain spoken AT evidence or a documented scope waiver. Do not describe #418 as an open dependency: its opt-in placeholder alias is merged; any TextField consumer migration belongs to #424.",
+      "source": [
+        "src/Bluent.UI/Components/TextFieldComponent/TextField.razor",
+        "src/Bluent.UI/Components/TextFieldComponent/TextField.razor.cs",
+        "src/Bluent.UI/Components/TextFieldComponent/TextFieldValuePipeline.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/TextFieldValuePipelineTests.cs",
+        "scripts/quality/check_v3_textfield_contract.py",
+        "scripts/quality/test_v3_textfield_contract.py"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/TextFields.razor"
+      ]
     },
     {
       "family": "NumericField",
-      "labId": "numeric",
-      "productIssue": 433,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/433",
+      "issue": 433,
+      "pullRequests": [
+        563
+      ],
       "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Min/Max, culture, invalid and overflow, decimal values and keyboard handling.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged 2026-11-16; earlier edit/step/ARIA defects fixed; culture, bounds, caret and events source-backed.",
+      "fluentMapping": "Related Fluent Number Field/WAI-ARIA spinbutton; Blazor InputBase contract differs.",
+      "design": "Six engineering baseline boards accepted; the separate family theme/contrast board remains DRAFT. #418 D1–D5 opt-in foundation contracts have since merged via PR #575; this does not automatically accept NumericField-specific theme visuals or migrate its stylesheet.",
+      "api": "API verified; Min/Max/Step, culture, raw edit preservation and spinbutton semantics.",
+      "accessibilityKeyboard": "Spinbutton ARIA; Windows High Contrast/UIA/Persian keyboard; Narrator UIA only, not speech; physical IME not claimed.",
+      "rtl": "RTL host with invariant LTR number; en-US/de-DE/fa-IR/ar-EG tested.",
+      "demo": "NumericFields and published Server fixture.",
+      "tests": "27/27 focused pipeline; 160/160 four-cell browser; historical Release 97/97.",
+      "evidence": [
+        "docs/v3/components/numeric-field.md",
+        "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-POSTFIX-CHROME-SERVER.json",
+        "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-POSTFIX-EDGE-WEBASSEMBLY.json",
+        "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-WINDOWS-HIGH-CONTRAST.json",
+        "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-WINDOWS-NARRATOR-UIA.json",
+        "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-WINDOWS-PERSIAN-KEYBOARD.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "NumericField-specific theme/contrast design remains DRAFT and needs its own bounded evidence/decision; it is not an open dependency on #418.",
+        "Physical composition-based IME and spoken Narrator acceptance are not certified; existing Windows UIA evidence is not a speech transcript."
+      ],
+      "nextAction": "Keep the corrected source/API contract. Resolve the family-owned theme/contrast study with explicit evidence or a scoped proposal disposition; do not wait on #418, which is merged. Add physical IME/spoken AT evidence only when actually exercised.",
+      "source": [
+        "src/Bluent.UI/Components/NumericFieldComponent/NumericField.razor",
+        "src/Bluent.UI/Components/NumericFieldComponent/NumericField.razor.cs",
+        "src/Bluent.UI/Components/NumericFieldComponent/NumericFieldValuePipeline.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/NumericFieldValuePipelineTests.cs",
+        "scripts/quality/check_v3_numericfield_contract.py",
+        "scripts/quality/test_v3_numericfield_contract.py"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/NumericFields.razor"
+      ]
+    },
+    {
+      "family": "Checkbox",
+      "issue": 434,
+      "pullRequests": [
+        564
+      ],
+      "wave": "B",
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; native checkbox input, nullable indeterminate and InputBase validation implemented.",
+      "fluentMapping": "Direct fluent-checkbox semantic counterpart; Bluent retains native input/validation details.",
+      "design": "Penpot pages 56–57 DESIGN DECIDED 2026-11-17 for #434 only.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser AX/keyboard and Windows UIA/indeterminate checked; no spoken AT transcript.",
+      "rtl": "RTL/logical layout tested.",
+      "demo": "Showcase and Lab specimen.",
+      "tests": "113/113 focused/contract; browser 88/88; historical Release 124/124.",
+      "evidence": [
+        "docs/v3/components/checkbox.md",
+        "docs/v3/quality/evidence/BLUENT-CHECKBOX-CHROME-WASM.json",
+        "docs/v3/quality/evidence/BLUENT-CHECKBOX-EDGE-INTERACTIVESERVER.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Task-scoped design does not certify broader pixel parity; actual native spoken AT transcript is absent.",
+        "The #418 opt-in foundation is merged; this audit does not claim Checkbox has adopted every opt-in semantic alias or has component-specific token parity."
+      ],
+      "nextAction": "Keep the native/indeterminate contract. Add spoken AT evidence or a scoped waiver; treat future alias adoption as a separate consumer-migration decision, not an open #418 dependency.",
+      "source": [
+        "src/Bluent.UI/Components/CheckBoxComponent/Checkbox.razor",
+        "src/Bluent.UI/Components/CheckBoxComponent/Checkbox.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/CheckboxRenderSemanticsTests.cs",
+        "scripts/quality/probe_v3_checkbox.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Checkboxes.razor"
+      ]
+    },
+    {
+      "family": "Switch",
+      "issue": 435,
+      "pullRequests": [
+        565
+      ],
+      "wave": "B",
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; binary toggle contract and Bluent Switch API verified.",
+      "fluentMapping": "Direct fluent-switch pattern; API not identical.",
+      "design": "Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL. #418 opt-in foundation contracts are merged; no Switch-specific adoption of the new aliases is claimed. This is not human designer sign-off.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser semantics; native OS contrast and spoken AT not tested.",
+      "rtl": "State/direction matrix and browser RTL.",
+      "demo": "Switch showcase and Lab.",
+      "tests": "11/11 HtmlRenderer; 18/18 API contract; browser 108/108; historical Release 124/124.",
+      "evidence": [
+        "docs/v3/components/switch.md",
+        "docs/v3/quality/evidence/BLUENT-SWITCH-CHROME-WASM.json",
+        "docs/v3/quality/evidence/BLUENT-SWITCH-EDGE-INTERACTIVESERVER.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "AI review is not independent human sign-off or pixel-diff certification.",
+        "The component continues to use its existing Fluent theme variables; no Switch-specific opt-in semantic-token migration is evidenced. Native Contrast Themes and spoken AT are not evidenced."
+      ],
+      "nextAction": "Retain the task-scoped AI-reviewed proposal. Add native contrast/spoken AT evidence or a scoped waiver; handle any later opt-in token adoption through the consumer migration path, not #418.",
+      "source": [
+        "src/Bluent.UI/Components/SwitchComponent/Switch.razor",
+        "src/Bluent.UI/Components/SwitchComponent/Switch.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/SwitchRenderSemanticsTests.cs",
+        "scripts/quality/check_v3_switch_contract.py",
+        "scripts/quality/test_v3_switch_contract.py",
+        "scripts/quality/probe_v3_switch.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Switches.razor"
+      ]
     },
     {
       "family": "RadioGroup",
-      "labId": "radio",
-      "productIssue": 436,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/436",
+      "issue": 436,
+      "pullRequests": [
+        566
+      ],
       "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/radios",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Arrow-key roving focus, labeled radiogroup and disabled radios.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; group selection and keyboard contract source-backed.",
+      "fluentMapping": "Related fluent-radio-group/fluent-radio group-option pattern.",
+      "design": "Penpot page 59 and its three boards are visibly AI REVIEWED following the delegated technical/design review on 2026-11-19. The DRAFT labels within the boards describe proposal/coverage scope, not a missing design review. #418 first-wave semantic aliases and D1–D5 contracts are now merged in the opt-in foundation; this does not assert RadioGroup has migrated to every shared alias. This remains task-scoped AI review, not human sign-off or blanket Fluent approval.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Native group/option semantics and keyboard; Windows HC/UIA; spoken AT not claimed.",
+      "rtl": "Responsive and RTL matrix plus browser coverage.",
+      "demo": "RadioGroup showcase and Lab.",
+      "tests": "Four-cell browser 104/104; focused renderer/source contract recorded in issue/PR.",
+      "evidence": [
+        "docs/v3/components/radio-group.md",
+        "docs/v3/quality/evidence/BLUENT-RADIOGROUP-WINDOWS-NATIVE.md",
+        "docs/v3/quality/evidence/BLUENT-RADIOGROUP-WINDOWS-HIGH-CONTRAST.png",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Actual spoken Narrator/NVDA/VoiceOver output remains unverified; AI review is not human sign-off or WCAG/pixel-diff certification.",
+        "The #418 opt-in foundation is merged; this review does not assert that RadioGroup has migrated to every shared semantic alias."
+      ],
+      "nextAction": "Retain the completed delegated AI design review. Add actual spoken AT evidence or an explicit scoped waiver under #552; keep any future RadioGroup token adoption within the separate consumer-migration path.",
+      "source": [
+        "src/Bluent.UI/Components/RadioGroupComponent/RadioGroup.razor",
+        "src/Bluent.UI/Components/RadioGroupComponent/RadioGroup.razor.cs",
+        "src/Bluent.UI/Components/RadioGroupComponent/Radio.razor",
+        "src/Bluent.UI/Components/RadioGroupComponent/Radio.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/RadioGroupRenderSemanticsTests.cs",
+        "scripts/quality/check_v3_radiogroup_contract.py",
+        "scripts/quality/test_v3_radiogroup_contract.py",
+        "scripts/quality/probe_v3_radiogroup.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Radios.razor"
+      ]
     },
     {
       "family": "SelectField",
-      "labId": "selectfield",
-      "productIssue": 437,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/437",
+      "issue": 437,
+      "pullRequests": [
+        568
+      ],
       "wave": "B",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Single vs multiple, keyboard select, options, focus and value binding.",
-      "fluentParityApproval": "pending"
+      "disposition": "verified_scoped",
+      "implementation": "Merged; native select, scalar/array InputBase binding, validation, events and culture verified.",
+      "fluentMapping": "Direct fluent-select pattern; native browser popup/keyboard intentionally retained.",
+      "design": "Penpot page 60 has three boards DESIGN APPROVED 2026-11-20.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Native combobox/listbox; Windows HC/UIA and NVDA Speech Viewer transcript.",
+      "rtl": "RTL, fa-IR and de-DE scenarios.",
+      "demo": "WASM showcase and published InteractiveServer fixture.",
+      "tests": "12/12 focused HtmlRenderer; 138/138 six-session browser; 32/32 fail-closed contract; docs 22/22.",
+      "evidence": [
+        "docs/v3/components/select-field.md",
+        "docs/v3/design/SELECTFIELD-DESIGN-AND-API-CONTRACT.md",
+        "docs/v3/quality/evidence/BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json",
+        "docs/v3/quality/evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json",
+        "docs/v3/quality/evidence/BLUENT-SELECTFIELD-Chrome-Server-fa-IR.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "VoiceOver/broad cross-reader and Fluent React popup/multi-select pixel identity not claimed."
+      ],
+      "nextAction": "No duplicate implementation task; retain native-select boundary.",
+      "source": [
+        "src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor",
+        "src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/SelectFieldRenderSemanticsTests.cs",
+        "scripts/quality/check_v3_selectfield_contract.py",
+        "scripts/quality/test_v3_selectfield_contract.py",
+        "scripts/quality/probe_v3_selectfield.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/SelectFields.razor"
+      ]
     },
     {
       "family": "DateField",
-      "labId": "datefield",
-      "productIssue": 438,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/438",
+      "issue": 438,
+      "pullRequests": [
+        569
+      ],
       "wave": "C",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "DateOnly/DateTime, calendar interactions, localization and parsing.",
-      "fluentParityApproval": "pending"
+      "disposition": "verified_scoped",
+      "implementation": "Merged; DateTime/DateOnly modes, culture, bounds, calendar popup and native semantics verified.",
+      "fluentMapping": "Pattern-level Fluent Field/Input/Calendar guidance; no one-to-one DateField custom element.",
+      "design": "Penpot page 61 boards DESIGN APPROVED.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Windows High Contrast and actual Narrator Speech Recap for calendar open/close, focus and ArrowRight; limited scope.",
+      "rtl": "Persian RTL, 320/390px Light/Dark evidence.",
+      "demo": "Fields showcase and Lab.",
+      "tests": "219/219 Release; 82/82 browser; Lab 290/290; responsive/popup 33/33.",
+      "evidence": [
+        "docs/v3/components/date-field.md",
+        "docs/v3/quality/evidence/BLUENT-DATEFIELD-NARRATOR-SPEECH-2026-11-28.md",
+        "docs/v3/quality/evidence/BLUENT-DATEFIELD-PARITY-MIGRATION-REVIEW-2026-11-26.md",
+        "docs/v3/quality/evidence/BLUENT-DATEFIELD-VISUAL.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Narrator smoke targeted, not all modes/validation; NVDA/VoiceOver not tested."
+      ],
+      "nextAction": "Keep approved scope; broader multi-reader coverage is a separate evidence extension.",
+      "source": [
+        "src/Bluent.UI/Components/DateFieldComponent/DateField.razor",
+        "src/Bluent.UI/Components/DateFieldComponent/DateField.razor.cs",
+        "src/Bluent.UI/Components/DateFieldComponent/DateFieldValueParser.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/DateFieldCalendarRenderSemanticsTests.cs",
+        "tests/RegexSampleGeneratorTest/DateFieldValueParserTests.cs",
+        "scripts/quality/probe_v3_datefield.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/DateFields.razor"
+      ]
     },
     {
       "family": "TimeField",
-      "labId": "timefield",
-      "productIssue": 439,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/439",
+      "issue": 439,
+      "pullRequests": [
+        570
+      ],
       "wave": "C",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "TimeOnly/TimeSpan/DateTime, seconds and culture.",
-      "fluentParityApproval": "pending"
+      "disposition": "verified_scoped",
+      "implementation": "Merged; typed native textbox for clock time, datetime and duration; no custom popup or JS.",
+      "fluentMapping": "Pattern-level Field/TextField guidance; not a Fluent TimePicker clone.",
+      "design": "Penpot page 62 boards AI REVIEWED and task accepted.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Native Windows HC and Narrator Speech Recap for clock/time/DateTime/TimeSpan/fa-IR/required error.",
+      "rtl": "LTR time value inside RTL host verified.",
+      "demo": "TimeField showcase and Lab.",
+      "tests": "56/56 dedicated; 275/275 Release; 80/80 browser; Lab 580/580.",
+      "evidence": [
+        "docs/v3/components/time-field.md",
+        "docs/v3/quality/evidence/BLUENT-TIMEFIELD-DESIGN-REVIEW-AND-PARITY-2026-11-28.md",
+        "docs/v3/quality/evidence/BLUENT-TIMEFIELD-NATIVE-WINDOWS-HIGH-CONTRAST-2026-11-28/README.md",
+        "docs/v3/quality/evidence/BLUENT-TIMEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Qualitative comparison, not pixel identity; NVDA/VoiceOver and full physical keyboard certification absent."
+      ],
+      "nextAction": "Retain accepted native textbox contract; don't add popup without product decision.",
+      "source": [
+        "src/Bluent.UI/Components/TimeFieldComponent/TimeField.razor",
+        "src/Bluent.UI/Components/TimeFieldComponent/TimeField.razor.cs",
+        "src/Bluent.UI/Components/TimeFieldComponent/Internal/TimeFieldValueParser.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/TimeFieldRenderSemanticsTests.cs",
+        "tests/RegexSampleGeneratorTest/TimeFieldValueParserTests.cs",
+        "tests/RegexSampleGeneratorTest/TimeFieldValuePipelineTests.cs",
+        "scripts/quality/probe_v3_timefield.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/TimeFields.razor"
+      ]
     },
     {
       "family": "MaskedField",
-      "labId": "masked",
-      "productIssue": 440,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/440",
+      "issue": 440,
+      "pullRequests": [
+        571
+      ],
       "wave": "C",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Regex/normalization input rules, cursor and IME, document intentional Bluent extension.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; mask/edit/value lifecycle source-backed; no one-to-one upstream MaskedField.",
+      "fluentMapping": "TextField pattern-level extension; upstream Input is behavior/style reference only.",
+      "design": "Penpot page 63 boards AI REVIEWED.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser semantics/keyboard/lifecycle; native OS contrast and spoken AT not tested.",
+      "rtl": "RTL and locale/field scenarios in four-cell probe.",
+      "demo": "Showcase and dedicated probe.",
+      "tests": "32/32 focused; 306/306 Release; browser 88/88.",
+      "evidence": [
+        "docs/v3/components/masked-field.md",
+        "docs/v3/quality/evidence/BLUENT-MASKEDFIELD-Chrome-WebAssembly-2026-11-28/maskedfield-probe.json",
+        "docs/v3/quality/evidence/BLUENT-MASKEDFIELD-Edge-InteractiveServer-2026-11-28/maskedfield-probe.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "No native Windows Contrast Themes or spoken AT; pattern-level counterpart only."
+      ],
+      "nextAction": "Keep pattern-level mapping; add native accessibility evidence or scoped waiver.",
+      "source": [
+        "src/Bluent.UI/Components/MaskedFieldComponent/MaskedField.razor",
+        "src/Bluent.UI/Components/MaskedFieldComponent/MaskedField.razor.cs",
+        "src/Bluent.UI/Components/MaskedFieldComponent/MaskedFieldMask.cs",
+        "src/Bluent.UI/Components/MaskedFieldComponent/MaskedFieldValuePipeline.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/MaskedFieldRenderSemanticsTests.cs",
+        "tests/RegexSampleGeneratorTest/MaskedFieldValuePipelineTests.cs",
+        "scripts/quality/probe_v3_maskedfield.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/MaskedFields.razor"
+      ]
     },
     {
       "family": "OtpField",
-      "labId": "otp",
-      "productIssue": 441,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/441",
+      "issue": 441,
+      "pullRequests": [
+        572
+      ],
       "wave": "C",
-      "priority": "P1",
-      "currentDemoRoute": "/components/fields",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Digit group a11y, paste, backspace, keyboard and AutoSubmit; likely custom pattern requiring explicit mapping.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; fixed-length digit cells bind normalized string; paste/keyboard/lifecycle documented.",
+      "fluentMapping": "Deliberate Bluent extension; pinned Web Components has no OTP field; TextField primitives are the crosswalk.",
+      "design": "Penpot page 64 boards AI REVIEWED.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser keyboard/ARIA and Windows UIA/HC spot checks; no Narrator speech.",
+      "rtl": "Four-cell current-source browser matrix.",
+      "demo": "OTP showcase with synthetic paste/lifecycle.",
+      "tests": "317/317 Release; 84/84 browser; hosted CI 13/13.",
+      "evidence": [
+        "docs/v3/components/otp-field.md",
+        "docs/v3/design/OTPFIELD-DESIGN-AND-API-CONTRACT.md",
+        "docs/v3/quality/evidence/BLUENT-OTPFIELD-Chrome-InteractiveServer-2026-11-29/otpfield-probe.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Native clipboard/autofill and actual spoken AT not certified; synthetic clipboard != native."
+      ],
+      "nextAction": "Keep extension rationale and explicit test boundary; no upstream clone.",
+      "source": [
+        "src/Bluent.UI/Components/OtpFieldComponent/OtpField.razor",
+        "src/Bluent.UI/Components/OtpFieldComponent/OtpField.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/OtpFieldRenderSemanticsTests.cs",
+        "scripts/quality/probe_v3_otpfield.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/OtpFields.razor"
+      ]
     },
     {
       "family": "Slider",
-      "labId": "slider",
-      "productIssue": 442,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/442",
+      "issue": 442,
+      "pullRequests": [
+        577
+      ],
       "wave": "D",
-      "priority": "P0",
-      "currentDemoRoute": "/components/sliders",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Verified defect: ScreenX vs getBoundingClientRect viewport; pointer click no change in published InteractiveServer. #442.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; pointer geometry, two render modes, numeric mapping, keyboard and ARIA range tested.",
+      "fluentMapping": "Direct fluent-slider / fluent-slider-label reference; no range-slider counterpart implied.",
+      "design": "Penpot page 65 boards AI REVIEWED / TASK ACCEPTED; pinned Fluent 3.1.3 visual comparison.",
+      "api": "API verified; single-thumb only, no InputBase form semantics.",
+      "accessibilityKeyboard": "Native HC Black/White; Narrator speech evidence covers name/value/state/keyboard. The thumb receives aria-describedby; the retained 104/104 Chrome/Edge × WASM/production InteractiveServer matrix exposes the description in Chromium AX trees. The older native note records an empty UIA HelpText and omitted automatic Narrator Speech Recap, but this is not sufficient to conclude aria-describedby failed: W3C Core-AAM maps aria-describedby to UIA FullDescription, not HelpText, and APG notes some screen readers do not announce descriptions automatically. UIA FullDescription (30159) was not captured in the retained native run.",
+      "rtl": "Horizontal RTL keyboard/pointer verified.",
+      "demo": "Showcase and published InteractiveServer route.",
+      "tests": "9/9 focused; 326/326 Release; browser 104/104.",
+      "evidence": [
+        "docs/v3/components/slider.md",
+        "docs/v3/quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md",
+        "docs/v3/quality/evidence/BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json",
+        "docs/v3/quality/evidence/BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json",
+        "docs/v3/quality/evidence/BLUENT-SLIDER-ARIA-DESCRIPTION-STANDARDS-CROSSWALK-2026-12-21.md",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "The retained native Windows evidence checked UIA HelpText, not the UIA FullDescription property to which W3C Core-AAM maps aria-describedby. The absence of HelpText therefore does not establish a UIA mapping failure.",
+        "Narrator Speech Recap omitted the helper in the recorded interaction, but APG explains that some screen readers do not announce descriptions automatically. The record does not establish whether the description was available through UIA FullDescription or a direct Narrator description command.",
+        "A fresh native Edge/Windows check must capture UIA_FullDescriptionPropertyId (30159), verify the referenced description value and test the actual Narrator path/command before classifying this as a browser/AT interoperability defect. NVDA and VoiceOver are also untested."
+      ],
+      "nextAction": "Do not change component source or label this a confirmed interop defect yet. Re-run the native Windows Edge check and inspect UIA FullDescription (UIA_FullDescriptionPropertyId 30159), not only HelpText; verify the description is available from the UIA element and test the relevant Narrator announcement/read-description interaction. Retain the 104/104 Chromium AX evidence. Only change source if FullDescription and the referenced relation are missing despite the correct DOM/AX tree and a reproducible component-owned cause is established.",
+      "source": [
+        "src/Bluent.UI/Components/SliderComponent/Slider.razor",
+        "src/Bluent.UI/Components/SliderComponent/Slider.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/SliderRenderSemanticsTests.cs",
+        "scripts/quality/probe_v3_slider.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Sliders.razor"
+      ]
     },
     {
       "family": "RangeSlider",
-      "labId": "range",
-      "productIssue": 443,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/443",
+      "issue": 443,
+      "pullRequests": [
+        579,
+        580
+      ],
       "wave": "D",
-      "priority": "P0",
-      "currentDemoRoute": "/components/sliders",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "Two thumb geometry/order/crossing, pointer coordinate and Server interaction unverified; #443.",
-      "fluentParityApproval": "pending"
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; stable lower/upper endpoints, non-crossing clamp and two-thumb keyboard/value semantics accepted.",
+      "fluentMapping": "Deliberate Bluent two-thumb extension; pinned @fluentui/web-components@3.1.3 has no separate RangeSlider element.",
+      "design": "Owner-delegated design/product acceptance recorded in RANGESLIDER-REVIEW-2026-11-30.md and editable boards.",
+      "api": "ValueRange API verified; independent thumb names/bounds; no InputBase/native form serialization.",
+      "accessibilityKeyboard": "Keyboard and dependent ARIA bounds; native OS contrast/spoken AT not tested.",
+      "rtl": "LTR/RTL keyboard direction and pointer behavior.",
+      "demo": "Five-specimen showcase and Component Lab mapping.",
+      "tests": "14/14 focused renderer; 340/340 Release; browser 84/84; contract 12/12.",
+      "evidence": [
+        "docs/v3/components/range-slider.md",
+        "docs/v3/quality/evidence/RANGESLIDER-REVIEW-2026-11-30.md",
+        "docs/v3/quality/evidence/BLUENT-RANGESLIDER-Chrome-InteractiveServer-2026-11-30T09-31-20-630Z.json",
+        "docs/v3/quality/evidence/BLUENT-RANGESLIDER-Edge-WebAssembly-2026-11-30T09-30-24-617Z.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "No native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver/touch AT."
+      ],
+      "nextAction": "Keep extension decision; complete native accessibility evidence or explicitly waive dimension.",
+      "source": [
+        "src/Bluent.UI/Components/RangeSliderComponent/RangeSlider.razor",
+        "src/Bluent.UI/Components/RangeSliderComponent/RangeSlider.razor.cs",
+        "src/Bluent.UI/Components/RangeSliderComponent/ValueRange.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/RangeSliderRenderSemanticsTests.cs",
+        "scripts/quality/probe_v3_rangeslider.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Sliders.razor"
+      ]
     },
     {
       "family": "FileSelect",
-      "labId": "file",
-      "productIssue": 444,
-      "productIssueUrl": "https://github.com/vrassouli/Bluent/issues/444",
+      "issue": 444,
+      "pullRequests": [
+        581
+      ],
       "wave": "D",
-      "priority": "P0",
-      "currentDemoRoute": "/components/file-selects",
-      "labRoute": "/component-lab",
-      "existingPilotStatus": "representative_only; targeted browser assertions are not parity acceptance",
-      "auditStatus": "not_reviewed",
-      "fluentReference": {
-        "designSystem": "https://fluent2.microsoft.design/",
-        "webComponentsCatalog": "https://storybooks.fluentui.dev/web-components/",
-        "reactFallback": "https://storybooks.fluentui.dev/react/",
-        "matchedUpstreamComponent": "unverified"
-      },
-      "dimensions": {
-        "visual": "not_reviewed",
-        "feature": "not_reviewed",
-        "behavior": "not_reviewed",
-        "accessibility": "not_reviewed",
-        "tokenTheme": "not_reviewed",
-        "responsiveRTL": "not_reviewed",
-        "BlazorExtensions": "not_reviewed",
-        "designArtifact": "not_reviewed",
-        "migrationDocs": "not_reviewed"
-      },
-      "designApproval": "pending",
-      "editableDesignLocation": null,
-      "evidenceBundle": null,
-      "gapDisposition": "untriaged",
-      "notesForReview": "MaxFiles is current API (legacy demo Multiple drift); accessible remove button; Accept not server validation; card gap restored in Lab.",
-      "fluentParityApproval": "pending"
+      "disposition": "verified_scoped",
+      "implementation": "Merged; native InputFile chooser, batch rejection, callback order, focus restoration and consumer upload boundary accepted.",
+      "fluentMapping": "Native file input composition; no one-to-one FileSelect Web Component. Accept is browser chooser hint only.",
+      "design": "Penpot page 66 has 3 editable boards; owner-delegated ACCEPT decision recorded.",
+      "api": "API verified; MaxFiles owns multiplicity, callbacks, removal/clear and snapshot.",
+      "accessibilityKeyboard": "Windows 11/Edge actual OS picker and UIA keyboard traversal; native HC Black; NVDA Speech Viewer selection/removal/error/focus transcript.",
+      "rtl": "RTL and narrow layout in browser matrix.",
+      "demo": "Dedicated showcase and Component Lab specimen.",
+      "tests": "22/22 focused; 363/363 Release; 4/4 browser matrix; hosted 11/11 workflows.",
+      "evidence": [
+        "docs/v3/components/file-select.md",
+        "docs/v3/design/FILESELECT-DESIGN-AND-API-CONTRACT.md",
+        "docs/v3/quality/evidence/BLUENT-FILESELECT-REVIEW-2026-12-01.md",
+        "docs/v3/quality/evidence/BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "Native picker beyond Windows 11/Edge and other OS multi-file dialog excluded; no WCAG/pixel-diff certification."
+      ],
+      "nextAction": "No duplicate issue; preserve upload/security responsibility boundary.",
+      "source": [
+        "src/Bluent.UI/Components/FileSelectComponent/FileSelect.razor",
+        "src/Bluent.UI/Components/FileSelectComponent/FileSelect.razor.cs",
+        "src/Bluent.UI/Components/FileSelectComponent/SelectedFile.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/FileSelectContractTests.cs",
+        "scripts/quality/check_v3_fileselect_static_assets.py"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/FileSelects.razor"
+      ]
+    },
+    {
+      "family": "Badge",
+      "issue": 445,
+      "pullRequests": [
+        582
+      ],
+      "wave": "A",
+      "disposition": "evidence_or_approval_gap",
+      "implementation": "Merged; variants, API, semantic status and showcase delivered.",
+      "fluentMapping": "Direct fluent-badge pattern; keep Bluent appearance semantics/token dependency explicit.",
+      "design": "Penpot page 67 and all three editable boards carry AI REVIEWED · V3 PROPOSAL stamps. The stale page title was corrected to the same status on 2026-12-21. This is delegated AI review, not independent human design sign-off, token approval or pixel-diff certification.",
+      "api": "API verified.",
+      "accessibilityKeyboard": "Browser semantics/state checks; native Contrast Themes and spoken NVDA/Narrator/VoiceOver not run.",
+      "rtl": "Responsive/direction evidence available through showcase.",
+      "demo": "Badge showcase and Component Lab sample.",
+      "tests": "9/9 focused; 372/372 Release; 60/60 browser; hosted CI 13/13.",
+      "evidence": [
+        "docs/v3/components/badge.md",
+        "docs/v3/quality/reviews/issue-552.md"
+      ],
+      "gaps": [
+        "The #418 completion deliberately excludes general Danger text aliases from its public opt-in bridge (Label-only text.dangerAccessible and non-text status.danger have narrower scopes); Badge Danger foreground therefore remains an explicit family-owned token/contrast gap.",
+        "Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver output were not run; AI review is not independent human sign-off or pixel-diff certification."
+      ],
+      "nextAction": "Keep the AI-reviewed proposal status. Resolve Badge Danger foreground within its own source/design/contrast scope (do not assume #418 supplies a general Danger text token) and add native contrast/spoken AT evidence or a scoped waiver.",
+      "source": [
+        "src/Bluent.UI/Components/BadgeComponent/Badge.razor",
+        "src/Bluent.UI/Components/BadgeComponent/Badge.razor.cs"
+      ],
+      "testFiles": [
+        "tests/RegexSampleGeneratorTest/BadgeRenderSemanticsTests.cs",
+        "scripts/quality/probe_v3_badge.mjs"
+      ],
+      "demoFiles": [
+        "src/Bluent.UI.Demo.Pages/Pages/Components/Badges.razor"
+      ]
     }
-  ],
-  "executionDecision": {
-    "decisionDate": "2026-10-19",
-    "decision": "debt_first",
-    "newComponentLabFamiliesPaused": true,
-    "requestedBy": "project maintainer",
-    "reason": "Finish Fluent2 visual, feature, behavioral and accessibility comparison of the first 18 existing pilot families before implementing a 19th.",
-    "resumeOnlyAfter": "All first 18 families have completed evidenced Fluent2 visual/feature/behavior/accessibility design audits AND their actionable parity defects have been fixed and regression-tested or are explicitly approved/justified intentional Bluent deviations; component-specific acceptance and any mandatory migration/docs/skills remain governed by each product issue's full DoD. No outstanding unreviewed material parity gaps.",
-    "firstFocus": [
-      "Button #428",
-      "Slider #442",
-      "RangeSlider #443",
-      "FileSelect #444"
-    ]
-  },
-  "noneFluentParityApproved": true
+  ]
 }

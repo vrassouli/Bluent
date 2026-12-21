@@ -1,6 +1,6 @@
-# Bluent v3 Label implementation handoff
+# Bluent v3 Label — merged implementation reference
 
-Use this Skill only for the isolated v3 Label task [#430](https://github.com/vrassouli/Bluent/issues/430). It is a branch-local development handoff, **not a released v3 API** and not the reference for an existing 2.x NuGet consumer. Keep work on `v3/issue-430-label` targeting `bluent-v3`; do not merge into `Dev`, `main`, or a stable 2.x branch.
+PR #560 is merged into bluent-v3; Issue #430 is closed and Project #5 is Done. Use this Skill for the integrated, unreleased v3 Label only; Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following delegated review on 2026-12-21. This is not human designer sign-off, blanket token-consumption approval or native spoken AT acceptance. #418 D1 primary/disabled aliases are merged and consumed with fallbacks; the Label-only required-marker alias remains outside the public bridge.
 
 ## Retrieval order
 
@@ -37,4 +37,4 @@ Rebuild TypeScript ESM/global bundles from `src/Bluent.UI.Scripts` and synchroni
 
 ## Evidence and maturity
 
-Source/contract/unit/build evidence is not a substitute for real Chrome/Edge WebAssembly/InteractiveServer tests, responsive/RTL/Light/Dark runtime probes, computed accessibility-tree checks, native Windows Contrast Themes or spoken screen-reader acceptance. Record exact commit/browser/render mode for every runtime result; do not infer any unrun evidence. The broader #418 foundation task remains In progress even though the three Label consumer mappings have been approved.
+Source/contract/unit/build evidence is not a substitute for real Chrome/Edge WebAssembly/InteractiveServer tests, responsive/RTL/Light/Dark runtime probes, computed accessibility-tree checks, native Windows Contrast Themes or spoken screen-reader acceptance. Record exact commit/browser/render mode for every runtime result; do not infer any unrun evidence. The #418 foundation is complete. Label consumes the merged D1 primary/disabled aliases with source fallbacks; its required-marker role is intentionally separate from the public bridge. Native OS/AT and exhaustive visual evidence remain unverified.

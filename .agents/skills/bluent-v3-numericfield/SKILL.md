@@ -6,7 +6,7 @@
 
 1. [Canonical NumericField v3 implementation record](../../../docs/v3/components/numeric-field.md) for the source-backed API, behavior, acceptance and migration status.
 2. [Task PR #563](https://github.com/vrassouli/Bluent/pull/563) and [Issue #433](https://github.com/vrassouli/Bluent/issues/433) for the merge record and completion state.
-3. Owned Penpot file Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 51 e9b4dbe1-9dd3-8094-8008-f2a6fdb3c800. Six boards carry the ENGINEERING BASELINE marker and were accepted for #433 on 2026-11-16; the Theme board remains DRAFT under #418.
+3. Owned Penpot file Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 51 e9b4dbe1-9dd3-8094-8008-f2a6fdb3c800. Six boards carry the ENGINEERING BASELINE marker and were accepted for #433 on 2026-11-16; the Theme board remains DRAFT as a NumericField-specific visual/contrast study; #418 D1–D5 is merged and does not decide this family-owned study.
 4. Source: src/Bluent.UI/Components/NumericFieldComponent/; stepper styles src/Bluent.UI/Styles/Components/_numeric-field.scss; scoped keyboard module src/Bluent.UI/wwwroot/bluent.ui.numeric-field.js.
 5. Live showcase: /components/numeric-fields (WebAssembly); /components/numeric-fields-server (published InteractiveServer).
 6. [Generic v3 component router](../bluent-v3/COMPONENT-ROUTER.md) for project status/version routing; [migration impact ledger](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md) for consumer impact.
@@ -71,7 +71,7 @@ Native Windows evidence is recorded in docs/v3/quality/evidence/BLUENT-NUMERICFI
 
 ## Design, review and release gates
 
-- Six owned Penpot NumericField boards carry the ENGINEERING BASELINE marker and were accepted for #433 by the maintainer's direction on 2026-11-16; the Theme board remains DRAFT under #418. Do not consume draft #418 aliases.
+- Six owned Penpot NumericField boards carry the ENGINEERING BASELINE marker and were accepted for #433 by the maintainer's direction on 2026-11-16; the Theme board remains DRAFT as a NumericField-specific visual/contrast study; #418 D1–D5 is merged and does not decide this family-owned study. Do not consume the merged #418 opt-in aliases unless the component is explicitly migrated through the consumer contract.
 - OnFocus and OnBlur are behaviorally verified by a native Windows UIA focus transition; the headless CDP probe separately checks that Blazor registers focusin/focusout handlers.
 - Spoken Narrator/NVDA acceptance remains open. Native UIA inspection is not spoken-output acceptance.
 - Exact-head GitHub Actions for the final PR head passed all 8 workflows and every job, including the four NumericField and four Component Lab Chrome/Edge × WebAssembly/Server cells.

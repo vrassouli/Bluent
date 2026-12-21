@@ -1,6 +1,6 @@
 # Switch — Bluent v3 implementation record
 
-> **Not a released v3 API. In Review via [PR #565](https://github.com/vrassouli/Bluent/pull/565) from `v3/issue-435-switch`; unreleased and not merged.** This record describes the v3 task-branch API only. The released 2.x API and its `UncheckedLabel`/Checkbox inheritance remain documented in [the 2.x Switch reference](../../components/switch.md). This task does not approve or complete the global #418 token foundation.
+> **Merged into bluent-v3 via [PR #565](https://github.com/vrassouli/Bluent/pull/565); not a released v3 API.** This record describes the v3 API only. The released 2.x API and its UncheckedLabel/Checkbox inheritance remain documented in [the 2.x Switch reference](../../components/switch.md). The #418 D1–D5 token foundation is complete; this task does not imply Switch-specific consumption or migration of every opt-in alias.
 
 ## Identity and maturity
 
@@ -20,7 +20,7 @@
 | Design boards | 40-case matrix `06b2261f-bfb4-808c-8008-f689e11abe56`; anatomy/contract `06b2261f-bfb4-808c-8008-f68a6da3e29d`; Medium-first size board `b5e126d7-572c-8063-8008-f691ea3d12ec` |
 | Latest named sizing version | `Bluent v3 · Switch Medium-first design decision · 2026-11-18`, revision 867 |
 
-The design direction was delegated to be selected using Fluent principles. The boards and selected geometry are a source-owned design proposal and engineering decision record; they are not represented as a completed independent visual-design sign-off or native OS/AT acceptance.
+The design direction was selected using Fluent principles under the maintainer’s delegation. On 2026-12-21 the Page 58 40-case, anatomy/accessibility and Medium-first boards were visually reviewed against the current source and showcase and relabelled AI REVIEWED · V3 PROPOSAL. This is a task-scoped AI review, not independent human design sign-off, exact pixel-diff certification, blanket adoption of the merged #418 opt-in tokens or native OS/AT acceptance.
 
 ## Source and public API inventory
 
@@ -96,7 +96,7 @@ RTL uses logical inline direction/spacing and the thumb moves on the logical inl
 
 ### Scoped #418 exception (not a foundation approval)
 
-This implementation follows the same narrow task-local pattern used by TextField #432 / PR #562 and NumericField #433 / PR #563. It may consume the existing shipped CSS roles above, but it must not consume preview-only #418 aliases, add global tokens/theme roles, or introduce the unfinished public Focus/Portal/Dialog APIs. #418 remains independently owned and In progress; this issue does not move or complete it.
+This implementation follows the same narrow task-local pattern used by TextField #432 / PR #562 and NumericField #433 / PR #563. It may consume the existing shipped CSS roles above, but it must not consume preview-only #418 aliases, add global tokens/theme roles, or introduce the unfinished public Focus/Portal/Dialog APIs. #418 is already complete and merged via PR #575; this issue neither changes the foundation nor claims Switch has adopted its opt-in aliases.
 
 ## Compiled CLR API inventory migration (#494)
 
@@ -158,7 +158,7 @@ The focused HtmlRenderer suite passed 11/11. The full `Bluent.sln` Release build
 - [x] Source/API fail-closed contract and negative mutation tests 18/18, including negative mutations for both Above-layout geometry rules.
 - [x] Whole-solution Release build (0 warnings/errors), .NET tests 124/124, and docs/Skills/Markdown-link contracts.
 - [x] Exact-head GitHub Actions at `1b2f12fc`: 8/8 workflows, 36/36 jobs, and 20/20 compatibility browser jobs passed; all four dedicated Switch jobs passed.
-- [ ] Independent maintainer visual-parity/design acceptance and PR merge into `bluent-v3` remain pending.
+- [ ] Delegated AI visual/design review is complete; native OS/AT evidence and per-component adoption of the merged #418 opt-in bridge remains separate. PR #565 is merged into `bluent-v3`; this is not a released v3 API.
 - [ ] Native OS contrast and named assistive-technology acceptance remain outstanding; no spoken output is claimed.
 
 No stable 2.x, `Dev`/`main`, NuGet package, production deployment or #418 foundation status was changed by this task branch.

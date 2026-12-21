@@ -1,6 +1,6 @@
 # Badge — v3 component record
 
-> **Unreleased v3 implementation.** This record documents Issue [#445](https://github.com/vrassouli/Bluent/issues/445) and its integration PR [#582](https://github.com/vrassouli/Bluent/pull/582), targeting **bluent-v3** only. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
+> **Merged into bluent-v3 via [PR #582](https://github.com/vrassouli/Bluent/pull/582); unreleased.** Issue [#445](https://github.com/vrassouli/Bluent/issues/445) is closed / Project #5 Done. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
 
 ## Identity and provenance
 
@@ -78,7 +78,7 @@ AnimateShadow uses the existing badge-pulse-shadow animation. Under prefers-redu
 
 ### Color and contrast boundary
 
-The Danger background token exists, but the shared #418 decision has **not** approved a Badge Danger text foreground. This change does not invent a foreground color or claim a verified contrast ratio for Danger text. Until the shared token/contrast decision changes, avoid using Danger for meaningful text that depends on the unsupported foreground. The demo uses Informative for the Button-attached example and discloses this limitation. The live playground and color gallery render Danger only as an aria-hidden dot-only swatch without text or icon while the shared foreground token remains pending.
+The Danger background token exists, but the merged #418 opt-in bridge deliberately excludes a general Danger text foreground; Badge Danger remains a family-owned contrast/design gap. This change does not invent a foreground color or claim a verified contrast ratio for Danger text. Until Badge’s family-owned Danger text foreground is separately resolved and contrast-verified, avoid using Danger for meaningful text that depends on the unsupported foreground. The demo uses Informative for the Button-attached example and discloses this limitation. The live playground and color gallery render Danger only as an aria-hidden dot-only swatch without text or icon because the required Danger text foreground is not part of the shared opt-in bridge.
 
 No new global token, semantic color alias, package dependency, or JS interop was added. The CSS continues to consume the existing component/theme variables.
 

@@ -1,13 +1,13 @@
 # SelectField — v3 implementation record (#437)
 
-> **In progress · unreleased v3 task-branch implementation.** This page records the source-backed state on `v3/issue-437-selectfield`; it is not a released Bluent API or an instruction to upgrade a 2.x application. The existing 2.x consumer reference remains authoritative for released packages.
+> **Merged into bluent-v3 via PR #568; unreleased.** This page records the integrated v3 implementation; it is not a released Bluent API or an instruction to upgrade a 2.x application. The existing 2.x consumer reference remains authoritative for released packages.
 
 ## Identity and maturity
 
 | Field | Verified value |
 | --- | --- |
 | Family | SelectField (native HTML select) |
-| Issue / branch | [#437](https://github.com/vrassouli/Bluent/issues/437) · `v3/issue-437-selectfield` → `bluent-v3` · [Draft PR #568](https://github.com/vrassouli/Bluent/pull/568) |
+| Issue / integration | [#437](https://github.com/vrassouli/Bluent/issues/437) · [PR #568](https://github.com/vrassouli/Bluent/pull/568) merged into bluent-v3 |
 | Package / namespace | `Bluent.UI` · `Bluent.UI.Components` |
 | Source | `src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor` and `SelectField.razor.cs` |
 | Direct parameters | `ChildContent : RenderFragment?` only |
@@ -74,6 +74,7 @@ The source selects multiple mode for array `TValue`; #437's runtime evidence cov
 - Scalar and array binding both honor the inherited `BindValueEvent`. The default `onchange` and explicit `oninput` paths are both exercised in the browser matrix.
 - The native select owns keyboard navigation, focus, disabled behavior, option selection and form submission. The component does not replace these interactions with JavaScript.
 - A focused Windows 11 Pro / Edge / published InteractiveServer run with NVDA 2026.3 recorded the actual Speech Viewer transcript for the Department combobox name/help and Teams native listbox name/help; selecting Engineering and Product was announced with their positions (1 of 5 and 3 of 5). See [NVDA spoken evidence](../quality/evidence/BLUENT-SELECTFIELD-NVDA-EDGE-SERVER.json). This is a scoped transcript, not an audio recording or an exhaustive AT audit.
+- **Windows Contrast Themes:** a native Windows 11 Pro High Contrast White session was exercised on published InteractiveServer. The OS high-contrast state was enabled and restored; system Canvas/Field colors, native combobox/listbox roles, selected option colors, Tab traversal and a visible focus outline were inspected with Windows UI Automation. The retained evidence is [native Windows High Contrast](../quality/evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json). The follow-up is a partial pass: focus-outline contrast was not numerically sampled. **Narrator was not started or tested** in this run; the separate NVDA Speech Viewer transcript above is the only spoken AT evidence recorded here.
 - The single-select control is exposed by Chromium's accessibility tree as a named native `combobox`; the multiple-select control is exposed as a native `listbox`.
 - The consumer supplies an associated `Label`/HTML label or an accessible name with `aria-label` / `aria-labelledby`. Help and readable validation text remain consumer-rendered and are associated through `aria-describedby`.
 - `EditContext` validation applies `aria-invalid` to the native select when the field has validation messages. The component does not synthesize validation prose.
@@ -85,7 +86,7 @@ A native multi-select is a listbox, not a custom dropdown with checkbox rows or 
 
 SelectField uses the shared `bui-field` shell and the existing field styles in `src/Bluent.UI/Styles/Components/_field.scss`; there is no SelectField-only stylesheet or JavaScript module. The browser/OS popup is not a Bluent-owned visual surface and cannot be made pixel-identical across platforms by styling the closed control.
 
-The implementation uses existing integrated field/theme roles only. It does not consume preview-only #418 aliases or treat the open #418 proposal as production token approval. Direction follows the consumer's actual `dir` context; the browser probe verifies RTL rendering and no horizontal document overflow at a 320px viewport.
+The implementation uses existing integrated field/theme roles only. It does not consume the merged #418 opt-in aliases; SelectField retains its accepted shipped-role contract, and broader per-component adoption is separate from the completed foundation. Direction follows the consumer's actual `dir` context; the browser probe verifies RTL rendering and no horizontal document overflow at a 320px viewport.
 
 ## Fluent alignment and intentional differences
 
@@ -139,6 +140,6 @@ The PR branch head 361e8e43649d5db3ea63b69583f1118227388099 was independently ch
 
 ## Acceptance boundary and known gaps
 
-This record is a task-branch implementation checkpoint, not a released component. The Penpot boards remain DRAFT and require genuine design/reviewer acceptance. The browser matrix covers Windows Chrome/Edge in WebAssembly and published InteractiveServer; it does not certify Firefox, Safari, macOS or mobile browsers. Native Windows Contrast Themes were partially exercised on Dev01 using the actual High Contrast White scheme and Win32 High Contrast enablement: `forced-colors: active` and `prefers-contrast: more` were true, control colors mapped to Windows `CanvasText`/`Field`, the native popup selection mapped to `Highlight`/`HighlightText`, and UI Automation exposed the native combobox/list and selected options. Tab traversal was observed. See [the native Windows evidence record](../quality/evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST.json). A separate Published Edge/InteractiveServer keyboard-focus test records the Department combobox as `focused=true` after Tab and retains a visible focus underline: [focus evidence JSON](../quality/evidence/BLUENT-SELECTFIELD-WINDOWS-FOCUS-EDGE.json) and [PNG](../quality/evidence/BLUENT-SELECTFIELD-WINDOWS-FOCUS-EDGE.png). A subsequent native High Contrast follow-up enabled Windows High Contrast White before loading the dedicated Edge window, then used a real Tab action from the demo-source link to Department. Windows UI Automation reported select-department as focused=true, and the [retained High Contrast focus screenshot](../quality/evidence/BLUENT-SELECTFIELD-WINDOWS-HIGH-CONTRAST-FOCUS-EDGE.png) shows a visible orange focus outline. The screenshot establishes visible focus presence, not a separately measured numeric contrast ratio. NVDA 2026.3 speech was partially verified on Edge/InteractiveServer; the transcript covers the Department accessible name/help, Teams listbox name/help and selected-item positions. The validation-error announcement was not verified because the demo form POST returned HTTP 400 in the UI Automation run; no conclusion is drawn from that attempt. Narrator and VoiceOver speech, numeric contrast-ratio measurement and maintainer design acceptance remain outstanding.
+This implementation was merged into bluent-v3 via PR #568 and Issue #437 is Done. The three Penpot page-60 boards are DESIGN APPROVED for #437; this is not blanket Fluent, cross-screen-reader or released-package approval.
 
-#418 remains the owner of global token vocabulary and alias approval. #421's accepted Component Lab platform slice does not mean all 66 inventory families are implemented or accepted.
+#418 D1–D5 is complete and PR #575 is merged. The opt-in bridge is not automatic migration of SelectField or every component; broader consumer adoption remains separate under #424. #421's accepted Component Lab platform slice does not mean all 66 inventory families are implemented or accepted.

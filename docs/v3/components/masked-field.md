@@ -1,6 +1,6 @@
-# Bluent v3 MaskedField — implementation record (in progress; unreleased)
+# Bluent v3 MaskedField — implementation record (merged; unreleased)
 
-> **Status:** Issue [#440](https://github.com/vrassouli/Bluent/issues/440) is In progress on the isolated task branch. This is not a released package/API. The existing 2.x [MaskedField reference](../../components/masked-field.md) remains authoritative for released consumers.
+> **Status:** PR [#571](https://github.com/vrassouli/Bluent/pull/571) merged into bluent-v3; Issue #440 is closed / Project #5 Done. This is not a released package/API. The existing 2.x [MaskedField reference](../../components/masked-field.md) remains authoritative for released consumers.
 
 ## Identity and provenance
 

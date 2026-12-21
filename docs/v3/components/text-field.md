@@ -114,7 +114,7 @@ The current state-layer stylesheet keeps these conditions distinct:
 
 Decorative addons are not focusable. Interactive addon content (for example a Button) is a separate, independently named control and its keyboard stop remains in semantic DOM order. Logical layout properties are used by the shared field shell for RTL placement.
 
-Placeholder semantics follow the pinned Fluent Web Components 3.1.3 source: ordinary placeholder currently uses --colorNeutralForeground4 directly; the proposed --bui-v3-text-placeholder semantic alias is not consumed until #418 integration. Disabled placeholder reuses the existing shared --bui-v3-text-disabled role with --colorNeutralForegroundDisabled fallback. Placeholder is not an accessible name. The FG4/BG3 numeric contrast regression covers all 10 brands × Light/Dark (minimums 4.5423:1 Light and 6.4663:1 Dark); this does not certify native OS contrast or assistive technology. See docs/v3/tokens/TEXTFIELD-PLACEHOLDER-DECISION.md.
+Placeholder semantics follow the pinned Fluent Web Components 3.1.3 source: ordinary placeholder uses --colorNeutralForeground4 directly. The merged #418 PR #575 emits the opt-in --bui-v3-text-placeholder alias under [data-bui-v3-tokens], but the TextField stylesheet has not migrated to it; component adoption belongs to the separate #424 consumer-migration path. Disabled placeholder reuses the existing shared --bui-v3-text-disabled role with --colorNeutralForegroundDisabled fallback. Placeholder is not an accessible name. The FG4/BG3 numeric contrast regression covers all 10 brands × Light/Dark (minimums 4.5423:1 Light and 6.4663:1 Dark); this does not certify arbitrary consumer-host boundary contrast, native OS contrast or assistive technology. See docs/v3/tokens/TEXTFIELD-PLACEHOLDER-DECISION.md.
 
 ## Demo and coverage
 
@@ -145,7 +145,7 @@ The shared Component Lab continues to contain the earlier current-API TextField 
 | Native Windows High Contrast | **Pass** | Real Windows High Contrast White; Edge forced-colors active; component CSS loaded (883 rules). Field border mapped to CanvasText, disabled border/input to GrayText, 2px focus underline to Highlight. 21/21 textboxes had accessible names in the Chromium AX tree, with native disabled/readonly states. Windows flags and Custom.theme restored. Not spoken screen-reader acceptance. |
 | Screen-reader spoken output | **Not certified** | 21/21 named textboxes in Chromium AX tree; Narrator speech was not captured/listened to. Do not claim spoken AT acceptance. |
 | Penpot task decision | **Accepted for #432 under delegated review** | Verified decision comments on pages 17–20. Visible DRAFT labels remain: this does not approve global #418 tokens or claim universal pixel parity. |
-| #418 token mapping | TextField consumer source-role decision accepted; foundation remains Review | Ordinary placeholder reads the exact upstream --colorNeutralForeground4 directly until #418 integrates/approves its semantic bridge. Disabled placeholder reuses the existing shared disabled foreground role. No unmerged TextField-only alias is consumed. |
+| #418 token mapping | Foundation merged; opt-in alias emitted | The merged #418 bridge exposes --bui-v3-text-placeholder under [data-bui-v3-tokens]. TextField still reads the exact upstream --colorNeutralForeground4 directly; per-component opt-in adoption is tracked separately by #424. Disabled placeholder reuses the existing shared disabled foreground role. |
 
 ### Real-browser evidence files
 

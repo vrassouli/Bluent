@@ -1,6 +1,6 @@
 # Bluent v3 Link — implementation record
 
-> **Development-only API.** Implemented on the isolated v3 task branch for integration into bluent-v3; not part of a released NuGet package. Released consumers must continue using the existing [2.x Link reference](../../components/link.md).
+> **Integrated v3 API; unreleased.** PR #561 merged the Link implementation into bluent-v3. Released consumers must continue using the existing [2.x Link reference](../../components/link.md). Penpot page 50 and both boards were AI REVIEWED · V3 PROPOSAL on 2026-12-21 against the merged native-anchor implementation. This is delegated AI review, not human designer sign-off or evidence that the Link stylesheet has adopted the merged #418 D2/D3 opt-in aliases; broader consumer migration is separate under #424.
 
 ## Provenance
 
@@ -11,7 +11,7 @@
 - Appearance: src/Bluent.UI/Components/LinkComponent/LinkAppearance.cs
 - Styles: src/Bluent.UI/Styles/Components/_link.scss
 - Showcase: /components/links; Component Lab: /component-lab
-- Penpot: Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 50 · Link anatomy & behavior · #431 DRAFT (f9b86891-93a1-8056-8008-e9c9617213c3).
+- Penpot: Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, page 50 · Link anatomy & behavior · #431 · AI REVIEWED · V3 PROPOSAL (f9b86891-93a1-8056-8008-e9c9617213c3).
 
 ## Basic usage
 
@@ -94,7 +94,7 @@ Styles use existing Bluent theme variables. No unapproved #418 token candidate i
 - [Link anatomy and behavior](https://pixa.akbaramd.ir/#/workspace?team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=f9b86891-93a1-8056-8008-e9c9617213c3&layout=layers&board-id=9ad04949-7c85-8079-8008-e9cba76f0478)
 - [Link state, theme and layout matrix](https://pixa.akbaramd.ir/#/workspace?team-id=b64f6665-c9ab-80b5-8008-c3c17dfc1705&file-id=b64f6665-c9ab-80b5-8008-c4ac99d9d000&page-id=f9b86891-93a1-8056-8008-e9c9617213c3&layout=layers&board-id=a70c3eb4-6569-806a-8008-eb3f748a5872)
 
-The source-owned page remains marked DRAFT in Penpot. Issue #431 design comment #6738154524 (2026-11-09) identifies both boards above and records that they were exported and visually inspected. The issue-scoped design contract is accepted for this implementation: native anchor/action structure, Default/Subtle states, disabled-navigation semantics, focus-visible treatment, inline wrapping and inherited RTL. This does not change the page status or approve global Light/Dark token values and aliases owned by #418. Link uses only existing published theme variables and introduces no candidate token names.
+Issue #431 design comment #6738154524 (2026-11-09) identifies both boards and records their initial export/inspection. On 2026-12-21 the page/boards were updated to AI REVIEWED · V3 PROPOSAL after re-checking the design against the source-backed implementation. The issue-scoped design contract is accepted for this implementation: native anchor/action structure, Default/Subtle states, disabled-navigation semantics, focus-visible treatment, inline wrapping and inherited RTL. This is not human designer sign-off. The #418 D2 Link foreground aliases and D3 host-aware focus contract are merged in the opt-in bridge, but Link still uses its existing Fluent variables; adoption belongs to the separate #424 consumer-migration path. Link introduces no new candidate token names.
 
 ## Verification
 

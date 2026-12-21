@@ -1,6 +1,8 @@
 # Bluent v3 RangeSlider — task handoff (#443)
 
-> **Design/product decision accepted by delegated maintainer review on 2026-11-30 · implementation merged by PR #579 into `bluent-v3` · unreleased.** PR #580 synchronizes the canonical records. The 2.x reference remains authoritative for released consumers. This is delegated, task-scoped acceptance—not an independent human designer signature or third-party certification.
+> **Design/product decision accepted by delegated maintainer review on 2026-11-30 · PRs #579 and #580 merged into `bluent-v3` · unreleased.** The 2.x reference remains authoritative. This is delegated, task-scoped acceptance—not an independent human designer signature or third-party certification.
+
+> Historical implementation/decision detail:
 
 ## Retrieval order
 

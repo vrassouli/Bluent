@@ -1,6 +1,6 @@
 # Bluent v3 DateField — #438 task handoff
 
-> **Review · agent technical self-review complete · PR open/unmerged · unreleased.** This Skill applies only to `v3/issue-438-datefield` targeting `bluent-v3`. The released 2.x DateField API and consumer guidance remain authoritative for shipped packages.
+> **Merged and complete:** PR #569 is integrated into bluent-v3; Issue #438 is closed / Project #5 Done. The v3 component remains unreleased. The released 2.x DateField API and consumer guidance remain authoritative for shipped packages.
 
 ## Source of truth
 

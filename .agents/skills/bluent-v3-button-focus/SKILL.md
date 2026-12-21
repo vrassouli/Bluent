@@ -27,7 +27,7 @@ The complete current 30-member disposition is in docs/v3/quality/FLUENT2-BUTTON-
 - Bluent uses its own brand palette. It follows Fluent interaction/design language but is not an exact color/pixel clone.
 - Production typography uses the Segoe UI / Segoe UI Web / native system token stack. The Penpot Inter fallback is only a canvas limitation, not a production font override.
 
-Do not change Bluent brand tokens merely to match one pinned Fluent screenshot; token ownership remains with #418. Candidate semantic/global token aliases remain not approved public production names until #418 makes its decision. Never treat source audit or browser evidence as Penpot/maintainer approval.
+Do not change Bluent brand tokens merely to match one pinned Fluent screenshot; token ownership remains with #418. The #418 D1–D5 decisions and opt-in bridge are merged via PR #575. Candidate aliases remain opt-in under `[data-bui-v3-tokens]`; they are not approved for default/global public component consumption. The merged bridge does not automatically migrate the Button. Never treat source audit or browser evidence as Penpot/maintainer approval.
 
 ## Implemented behavior on #428
 
@@ -64,7 +64,7 @@ See docs/v3/components/button.md and docs/v3/quality/FLUENT2-BUTTON-COMPATIBILIT
 
 ## Token and focus ownership cross-reference (#418 / #501)
 
-- #418 owns global/semantic/component token schema, brand palette and candidate aliases. Candidate token names remain non-public until #418 is accepted and integrated.
+- #418 owns global/semantic/component token schema, brand palette and candidate aliases. The #418 bridge is integrated as an explicit opt-in contract; candidate aliases are not approved for default/global public component consumption. Button focus-host behavior and the #501 design decision remain separately scoped.
 - #501 owns the editable focus-visible design and its review. The current approved opaque-host direction is the branded single Button focus ring; TextField retains its animated bottom underline rather than gaining a second rectangular ring.
 - Review the source-owned handoffs before changing focus/token behavior: docs/v3/design/BUTTON-FOCUS-HOST-CONTEXT-NATIVE-REVIEW.md, docs/v3/tokens/FOCUS-HOST-CONTEXT-REVIEW.md, docs/v3/tokens/FOCUS-ALPHA-HOST-AUDIT.md, and docs/v3/tokens/README.md.
 - Do not turn candidate aliases or isolated preview CSS into public production tokens. Transparent/alpha host contrast and full native OS/assistive-technology conformance remain separately bounded concerns.
