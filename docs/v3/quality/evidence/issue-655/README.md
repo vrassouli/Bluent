@@ -1,6 +1,6 @@
 # Issue #655 — Tooltip hover regression evidence
 
-**Date:** 2026-12-20
+**Date:** 2026-12-21
 **Branch:** `v3/issue-655-tooltip-hover`
 **Runtime code baseline:** `e04ca7a5e37ad38a34ec5cb21d51e1a8428446e5` (`bluent-v3`)
 **Issue:** [#655 — Tooltip opens on click instead of hover](https://github.com/vrassouli/Bluent/issues/655)
@@ -28,12 +28,12 @@ The dedicated workflow is `.github/workflows/v3-issue-655-tooltip-hover.yml`. It
 
 | Browser | Render mode | Assertions | Hosted result |
 |---|---|---:|---|
-| Chrome | WebAssembly | 20 | Pending exact-head run |
-| Edge | WebAssembly | 20 | Pending exact-head run |
-| Chrome | InteractiveServer (Production) | 20 | Pending exact-head run |
-| Edge | InteractiveServer (Production) | 20 | Pending exact-head run |
+| Chrome | WebAssembly | 20 | **20/20 passed** |
+| Edge | WebAssembly | 20 | **20/20 passed** |
+| Chrome | InteractiveServer (Production) | 20 | **20/20 passed** |
+| Edge | InteractiveServer (Production) | 20 | **20/20 passed** |
 
-The same workflow runs `TooltipSurfaceContractTests` separately. Artifacts are uploaded per browser/render-mode cell.
+The same workflow runs `TooltipSurfaceContractTests` separately. Exact PR run [#5](https://github.com/vrassouli/Bluent/actions/runs/50727314678) completed successfully for all four cells: **80/80 assertions**, zero browser runtime exceptions and zero unexpected network failures. Each cell uploaded its own JSON report and screenshots as a distinct artifact; the four hosted artifacts are available on the run page. The tested implementation/probe commit was `040a4a97a3e6e6073f0886a5f378d00df143c435`; the evidence-documentation update is a separate documentation-only change.
 
 ## Assertions per browser run
 
@@ -68,9 +68,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_toolt
 ## Quality gates
 
 - Full Release solution build with warnings as errors: **0 warnings, 0 errors**.
-- Full Release solution test suite: **1,095/1,095 passed**, zero failures and zero skipped.
+- Exact-head Baseline Quality Gate [run #788](https://github.com/vrassouli/Bluent/actions/runs/50727314815): full Release solution build **0 warnings / 0 errors**, full solution tests **1,096/1,096 passed**, SSR accessibility smoke passed, and five aligned public packages validated (validation only; nothing published).
 - Focused `TooltipSurfaceContractTests`: **10/10 passed**.
-- Corrected browser probe on macOS Chrome/WebAssembly: **20/20 passed**, including a validated real pointer click on the Tooltip-enabled `Cut` control (not `HTMLElement.click()`).
+- Dedicated hosted issue-specific browser matrix [run #5](https://github.com/vrassouli/Bluent/actions/runs/50727314678): Chrome/Edge × WebAssembly/production InteractiveServer, **20/20 in each cell (80/80 total)**, zero runtime exceptions and zero unexpected network failures.
+- Corrected supplemental browser probe on macOS Chrome/WebAssembly: **20/20 passed**, including a validated real pointer click on the Tooltip-enabled `Cut` control (not `HTMLElement.click()`).
 - `Bluent.UI`, Demo Pages and Demo SSR Release builds: passed with warnings as errors.
 - JavaScript bundle and Sass builds: passed.
 - v3 docs contract, v3 Skill contract, local Markdown-link scan (675 files), public API inventory audit and `git diff --check`: passed.

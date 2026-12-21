@@ -1,7 +1,8 @@
 # Bluent v3 Tooltip — AI-performed review (#655)
 
-**Review date:** 2026-12-20
+**Review date:** 2026-12-21
 **Reviewed runtime baseline:** `e04ca7a5e37ad38a34ec5cb21d51e1a8428446e5`
+**Reviewed PR head:** `040a4a97a3e6e6073f0886a5f378d00df143c435`
 **Branch:** `v3/issue-655-tooltip-hover`
 **PR target:** `bluent-v3`
 **Reviewer:** AI-performed technical, design-contract and browser-accessibility review. No human review or designer sign-off is represented.
@@ -23,8 +24,8 @@ The existing owned Bluent v3 Figma reference is [Tooltip anatomy, states and int
 | Keyboard | Focus shows; blur hides; Escape dismisses without moving focus away from the active trigger. | Pass |
 | RTL consumer | The real Persian Undo/Redo Toolbar section computes to RTL; both icon-only Tooltip triggers display their expected Persian text. | Pass |
 | Click isolation | The visible Tooltip-enabled Cut command is hit-tested inside the viewport; hover opens the Tooltip before click; real CDP mouse press/release invokes its host callback; focus/blur lifecycle remains correct. | Pass |
-| Browser runtime | Original pre-hardening hosted matrix: 64/64 assertions; corrected macOS Chrome/WebAssembly run: 20/20; all recorded runs have zero runtime exceptions and zero unexpected network failures. | Pass |
-| Retained evidence | Four JSON reports and eight screenshots (two per browser/mode run) retained under `docs/v3/quality/evidence/issue-655/`. | Pass |
+| Browser runtime | Dedicated PR #735 hosted Tooltip matrix [run #5](https://github.com/vrassouli/Bluent/actions/runs/50727314678): Chrome/Edge × WebAssembly/production InteractiveServer, 20/20 per cell (**80/80 total**); all four JSON reports show zero runtime exceptions and zero unexpected network failures. Earlier generic 64/64 and supplemental macOS 20/20 runs remain historical/supporting evidence. | Pass |
+| Retained evidence | The four hosted exact-head JSON reports and per-cell screenshots are retained as separate artifacts on [Actions run #5](https://github.com/vrassouli/Bluent/actions/runs/50727314678); earlier committed/local JSON and screenshots remain under `docs/v3/quality/evidence/issue-655/`. | Pass |
 
 ## Findings and remediation
 
@@ -38,8 +39,11 @@ No blocking Tooltip implementation finding remains in the reviewed scope.
 ## Verification evidence
 
 - `TooltipSurfaceContractTests`: 10/10 passed locally.
+- Dedicated issue-specific hosted matrix [run #5](https://github.com/vrassouli/Bluent/actions/runs/50727314678): Chrome/Edge × WebAssembly/production InteractiveServer, **20/20 per cell (80/80 total)**; all four retained JSON reports show zero runtime exceptions and zero unexpected network failures.
+- Exact-head Baseline Quality Gate [run #788](https://github.com/vrassouli/Bluent/actions/runs/50727314815): Release solution build 0 warnings / 0 errors; full solution tests **1,096/1,096 passed**; SSR accessibility smoke and five-package validation passed.
+- Docs Contract, Local Package Boundary and issue-specific source-contract jobs passed on the tested PR revision.
 - Original pre-hardening hosted matrix: Chrome/Edge × WebAssembly/production InteractiveServer, 16/16 per run (64 total); all four runs reported zero runtime errors and zero unexpected HTTP/network failures.
-- Corrected probe on macOS Chrome/WebAssembly: 20/20 passed, zero runtime errors and zero unexpected HTTP/network failures.
+- Corrected supplemental probe on macOS Chrome/WebAssembly: 20/20 passed, zero runtime errors and zero unexpected HTTP/network failures.
 - Demo WebAssembly Debug build with warnings as errors: passed.
 - Demo SSR Release build/publish with warnings as errors: passed.
 - Full Release solution build: 0 warnings, 0 errors; full Release solution tests: 1,095/1,095 passed.
