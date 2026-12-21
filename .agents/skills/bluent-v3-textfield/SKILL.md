@@ -41,7 +41,7 @@ Keep evidence categories distinct: source/API guard, build, unit tests, real bro
 
 ## Branch and release isolation
 
-PR #562 targets `bluent-v3`. Never merge this task into `Dev`, `main`, stable/release branches or v2.x. Do not publish NuGet packages or deploy from this branch. #432 stays In Progress until the approved design/token dependencies, full demo, browser/migration evidence and maintainer review are genuinely complete and the accepted PR is merged into `bluent-v3`.
+Issue #432 is Done after PR #562 merged into `bluent-v3`. PR #562 targets
 
 ## Real-browser runtime matrix
 

@@ -1,6 +1,6 @@
-# Bluent v3 Label — implementation record (in progress)
+# Bluent v3 Label — implementation record (merged into bluent-v3; unreleased)
 
-`Label` is the native form-label component in the isolated Bluent v3 workstream. This page records the source-backed task-branch contract for [Issue #430](https://github.com/vrassouli/Bluent/issues/430). It is **not a released v3 API** and does not replace the existing [Bluent 2.x Label reference](../../components/label.md) for NuGet consumers.
+Label is the native form-label component integrated through PR #560 into bluent-v3. This page records the source-backed v3 contract for [Issue #430](https://github.com/vrassouli/Bluent/issues/430). It is **not a released v3 API** and does not replace the existing [Bluent 2.x Label reference](../../components/label.md) for NuGet consumers.
 
 ## Package and route
 
@@ -128,4 +128,4 @@ dotnet test Bluent.sln --configuration Release --no-build
 
 ## Current maturity boundary
 
-Issue #430 is **In progress** on its isolated task branch. Implementation, demo, source documentation, migration notes and source-level regression contracts are present on the task branch. Local live Chrome and Edge Label probes each pass 18/18 assertions in both `en-US` and `fa-IR`; the 2×2 browser/culture matrix is wired into the PR browser workflow. This branch is not merged into `bluent-v3`, is not a released v3 package, and does not alter stable `Dev`, 2.x package assets, tags, or deployments. Native OS Contrast Themes and spoken screen-reader acceptance remain unperformed; exact-head GitHub CI is still an independent review gate.
+PR #560 merged into bluent-v3 and Issue #430 is closed / Project #5 Done. The retained Chrome/Edge × en-US/fa-IR browser probes and source/resource/CSS contracts remain the evidence baseline. Penpot pages 48–49 still show DRAFT; native OS Contrast Themes and spoken screen-reader acceptance are not claimed. This issue-level delivery does not approve the global #418 token vocabulary or a released package.

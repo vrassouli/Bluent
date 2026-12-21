@@ -1,6 +1,6 @@
 # Bluent v3 Link — implementation record
 
-> **Development-only API.** Implemented on the isolated v3 task branch for integration into bluent-v3; not part of a released NuGet package. Released consumers must continue using the existing [2.x Link reference](../../components/link.md).
+> **Integrated v3 API; unreleased.** PR #561 merged the Link implementation into bluent-v3. Released consumers must continue using the existing [2.x Link reference](../../components/link.md). The Penpot page remains DRAFT; task-scoped design/behavior evidence is recorded below.
 
 ## Provenance
 

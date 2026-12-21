@@ -1,6 +1,6 @@
-# Bluent v3 Label implementation handoff
+# Bluent v3 Label — merged implementation reference
 
-Use this Skill only for the isolated v3 Label task [#430](https://github.com/vrassouli/Bluent/issues/430). It is a branch-local development handoff, **not a released v3 API** and not the reference for an existing 2.x NuGet consumer. Keep work on `v3/issue-430-label` targeting `bluent-v3`; do not merge into `Dev`, `main`, or a stable 2.x branch.
+PR #560 is merged into bluent-v3; Issue #430 is closed and Project #5 is Done. Use this Skill for the integrated, unreleased v3 Label only; the Penpot page remains DRAFT and native spoken AT is not claimed.
 
 ## Retrieval order
 

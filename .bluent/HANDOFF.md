@@ -1,3 +1,13 @@
+## 2026-12-21 Fluent Parity Audit #552 — reconstruction checkpoint
+
+- Baseline was a clean MacBook checkout of bluent-v3 at abd09f819d5991fa8a9610429ec9289025529421; all new work is isolated on v3/issue-552-fluent-parity-audit-rebuild. dev, main and the archived issue-552-fluent-parity-audit remote branch are preserved.
+- Rebuilt docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.md and .json against the merged source, child Issues #428–#445, their integrated PRs, retained browser/native evidence and current Penpot pages. The former 2026-10-19 matrix was stale and treated all families as unreviewed.
+- Current disposition: 18/18 product Issues are closed/Project #5 Done; five families have evidence for their bounded, issue-specific accepted scope; thirteen remain implemented but have one or more design, visual, native accessibility, upstream crosswalk or evidence gaps; no reproducible untracked component source defect was established. No duplicate product Issue was created and #552 remains In progress.
+- Penpot file Bluent v3 Design System, page 139 (a48a01d2-f644-807b-8009-212694f6843c), board #552 · 18-family parity audit and evidence decision map · AI authored (a48a01d2-f644-807b-8009-2126953df1c5) records the repeatable audit/evidence workflow. This is not a component design or per-family approval.
+- The known Slider Audio balance helper issue is an Edge UIA/Narrator HelpText interoperability finding: the DOM uses aria-describedby, but the tested UIA HelpText is empty and Narrator does not speak the description. It is not yet demonstrated as a component-owned source defect. NVDA/VoiceOver were not run.
+- Canonical component lifecycle statements and the stale Icon, SelectField, DateField, TimeField and MaskedField task Skill headers were corrected to reflect their merged PRs. 2.x consumer references remain authoritative; no package release or deployment is implied.
+- Exact validation on the recovered MacBook workspace: `python3 scripts/quality/check_v3_fluent_parity_audit.py` PASS (18/18 families; all source/test/demo/evidence paths exist); `check_v3_docs_contract.py` PASS (0 findings); `check_v3_skill_contract.py` PASS (8 reviewed files, 0 errors); `check_markdown_links.py` PASS (681 Markdown files); `git diff --check` PASS. `dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj --configuration Release --no-restore --verbosity minimal` PASS: 1,105/1,105, 0 failed, 0 skipped. The .NET test run completed before this final documentation-only reconciliation; rerun gates before committing.
+
 ## 2026-12-20 Bluent #667 — shared Demo page entrance (completed)
 
 - **Done:** Issue [#667](https://github.com/vrassouli/Bluent/issues/667) is closed as completed; GitHub Project #5 Status is Done.

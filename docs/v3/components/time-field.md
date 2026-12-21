@@ -1,6 +1,6 @@
 # TimeField
 
-> **Issue #439 · AI-reviewed · PR #570 ready for review · unreleased.** This is the v3 task-branch contract, not the reference for an installed Bluent 2.x package. Keep using the existing [2.x TimeField documentation](../../components/time-field.md) for released packages.
+> **Issue #439 · PR #570 merged into bluent-v3 · AI-reviewed · unreleased.** This is the integrated v3 contract, not the reference for an installed Bluent 2.x package. Keep using the existing [2.x TimeField documentation](../../components/time-field.md) for released packages.
 
 ## Purpose and design decision
 
@@ -207,4 +207,4 @@ Exact-head hosted GitHub Actions passed **12/12 workflows** on source commit `94
 
 Native Windows High Contrast Black and the scoped Narrator Speech Recap are verified and recorded. NVDA/VoiceOver, additional native contrast schemes, full physical-keyboard certification and blanket WCAG conformance remain outside this task's evidence scope.
 
-PR [#570](https://github.com/vrassouli/Bluent/pull/570) is ready for review against `bluent-v3`; Issue #439 and Project #5 move to **Review**, not Done. Done requires acceptance and merge into `bluent-v3`. The component remains unreleased, and the existing 2.x reference remains authoritative for released packages.
+PR [#570](https://github.com/vrassouli/Bluent/pull/570) is merged into bluent-v3; Issue #439 and Project #5 are **Done**. The component remains unreleased, and the existing 2.x reference remains authoritative for released packages.

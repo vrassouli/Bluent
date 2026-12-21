@@ -1,6 +1,6 @@
-# Bluent v3 Icon — implementation record (design accepted; implementation review pending)
+# Bluent v3 Icon — implementation record (merged; scoped design accepted)
 
-`Icon` visual design direction was explicitly accepted by the maintainer on 2026-11-04. The typed `Icon` component and its source-definition API were already present in the `bluent-v3` base branch; PR #558 adds the source-kind viewport styling, showcase, Server fixture, catalog regression coverage and evidence handoff. The PR is ready for independent implementation review but is not merged or a released v3 API. The existing [Bluent 2.x Icon reference](../../components/icon.md) remains authoritative for released packages.
+The maintainer accepted the scoped Icon design direction on 2026-11-04. PR #558 was merged into bluent-v3; the source-kind viewport styling, showcase, Server fixture, catalogue regression coverage and evidence handoff are integrated. The v3 component remains unreleased. The existing [Bluent 2.x Icon reference](../../components/icon.md) remains authoritative for released packages.
 
 ## Package and namespaces
 
@@ -79,7 +79,7 @@ Source verified from `Icon.cs` and `Bluent.UI.Icons.IconDefinition`. Do not inve
 | Evidence metadata snapshot | `40ca74f96b64d9c84691332853ef2bcf61d8a333` |
 | Documentation / Skill / parity-ledger handoff | `d961d209b6a465c96a1fd0dc082c7febb7724f90` |
 | Design-approval record | `8c587d76db6dc35a6a861d9d4e8db74fd9bc9814` |
-| Implementation state | Maintainer design accepted 2026-11-04; implementation PR review pending; not merged or released |
+| Implementation state | PR #558 merged into bluent-v3; v3 remains unreleased; scoped design accepted 2026-11-04 |
 | Demo | `/components/icons`; dedicated InteractiveServer fixture `/compatibility/icons-server` |
 | Design | Penpot page 47, three editable boards; maintainer visual direction accepted 2026-11-04 and page/board status labels synchronized to DESIGN APPROVED. |
 

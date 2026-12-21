@@ -1,12 +1,12 @@
 # Bluent v3 RadioGroup — #436 task handoff
 
-> **Task-branch retrieval guide, not a released consumer API.** Current work is on v3/issue-436-radiogroup, targeting bluent-v3. Existing released 2.x RadioGroup consumers must continue to use the [2.x reference](../../../docs/components/radio-group.md) and the existing Bluent consumer Skill.
+> **Merged into bluent-v3 via PR #566; unreleased.** Issue #436 and Project #5 are Done. The three Page 59 boards are AI REVIEWED under delegated review; native spoken AT remains unverified.
 
 ## Retrieval order
 
 1. [Canonical v3 RadioGroup implementation record](../../../docs/v3/components/radio-group.md) for exact API, native semantics, local tests and known limits.
 2. [Design/API decision record](../../../docs/v3/design/RADIOGROUP-DESIGN-AND-API-CONTRACT.md) for Penpot traceability, attribute ownership and deliberate native HTML choice.
-3. [Issue #436](https://github.com/vrassouli/Bluent/issues/436) and its PR targeting bluent-v3 for live review/status.
+3. [Issue #436](https://github.com/vrassouli/Bluent/issues/436) is closed / Project #5 Done; PR #566 is merged into `bluent-v3` and records acceptance/merge provenance.
 4. Owned Bluent v3 Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000, Page 59 (0125a79e-69b2-807f-8008-f726bd56fcc7); the three boards 0125a79e-69b2-807f-8008-f726bd61b423, 0125a79e-69b2-807f-8008-f726c1464f5d and 0125a79e-69b2-807f-8008-f726c665a5cf were originally DRAFT and are now visibly AI REVIEWED after delegated technical review on 2026-11-19.
 5. Source: src/Bluent.UI/Components/RadioGroupComponent/, src/Bluent.UI/Styles/Components/_radio.scss and _radio-group.scss.
 6. Runnable showcase: src/Bluent.UI.Demo.Pages/Pages/Components/Radios.razor, route /components/radios; published Server fixture src/Bluent.UI.Demo.SSR/Components/Pages/RadioInteractiveServerProbe.razor.

@@ -1,6 +1,6 @@
 # Bluent v3 SelectField — #437 task-branch handoff
 
-> **Design accepted · implementation complete · not merged or released.** Exact-head CI is green; PR #568 is ready to merge into bluent-v3. Use this only for the isolated v3 task branch `v3/issue-437-selectfield`. The existing 2.x SelectField reference and consumer Skill remain authoritative for released Bluent packages.
+> **Merged and complete:** PR #568 is integrated into bluent-v3; Issue #437 is closed / Project #5 Done. The v3 component remains unreleased. The existing 2.x SelectField reference and consumer Skill remain authoritative for released packages.
 
 ## Source of truth
 

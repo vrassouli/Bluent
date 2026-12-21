@@ -1,6 +1,6 @@
 # RadioGroup — v3 implementation record (#436)
 
-> **Development-only, unreleased v3 task branch.** This record describes source on v3/issue-436-radiogroup; it does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status: **Done**.
+> **Merged into bluent-v3 via PR #566; unreleased.** This record describes the integrated v3 source; it does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status: **Done**.
 
 ## Identity and maturity
 
@@ -13,7 +13,7 @@
 | Demo | /components/radios; published InteractiveServer QA route /compatibility/radios-server |
 | Design | Owned Penpot file b64f6665-c9ab-80b5-8008-c4ac99d9d000, Page 59 |
 | Design review | Three editable Page 59 boards received delegated AI technical review on 2026-11-19 and are visibly marked AI REVIEWED. This records the user's explicit delegation; it is not represented as a human maintainer review. |
-| Public API maturity | Source-backed task-branch implementation; not released |
+| Public API maturity | Merged into bluent-v3 via PR #566; unreleased |
 
 ## Source and public API
 

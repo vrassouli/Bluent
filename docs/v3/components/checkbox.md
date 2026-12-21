@@ -1,6 +1,6 @@
 # Checkbox — Bluent v3 implementation record
 
-> **In progress on `v3/issue-434-checkbox`; unreleased and not merged.** The maintainer delegated the #434-specific design decisions on 2026-11-17. The owned Penpot pages are marked DESIGN DECIDED for this task. This does not approve the global #418 token vocabulary, native operating-system accessibility, a stable API, or a NuGet release.
+> **Merged into bluent-v3 via PR #564; unreleased.** The maintainer delegated the #434-specific design decisions on 2026-11-17. The owned Penpot pages are marked DESIGN DECIDED for this task. This does not approve the global #418 token vocabulary, native operating-system accessibility, a stable API, or a NuGet release.
 
 ## Identity and maturity
 

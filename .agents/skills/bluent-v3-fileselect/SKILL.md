@@ -1,6 +1,6 @@
 # Bluent v3 FileSelect — #444 task-branch handoff
 
-> **Implementation, delegated product/design decision, source/API audit, Windows 11 native-picker/keyboard, High Contrast Black and NVDA Speech Viewer checks complete. No human approval gate is required for FileSelect #444.** Use this Skill only for the isolated v3 task branch v3/issue-444-fileselect targeting bluent-v3. FileSelect v3 is not released. The existing 2.x FileSelect reference and consumer Skill remain authoritative for released packages.
+> **PR #581 merged into bluent-v3; Issue #444 and Project #5 are Done.** Implementation, delegated product/design decision, source/API audit, Windows 11 native-picker/keyboard, High Contrast Black and NVDA Speech Viewer checks are complete. This is an unreleased v3 API; the 2.x consumer reference remains authoritative.
 
 ## Source of truth
 

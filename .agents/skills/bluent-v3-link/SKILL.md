@@ -1,6 +1,6 @@
-# Bluent v3 Link — task handoff
+# Bluent v3 Link — merged implementation reference
 
-Use this Skill only for isolated v3 task #431. It is not the 2.x consumer API or a released v3 package. Implementation belongs on v3/issue-431-link; the PR targets bluent-v3 only.
+PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. This Skill covers the integrated, unreleased Link API; the Penpot page remains DRAFT and native contrast/spoken AT are not claimed.
 
 ## Retrieval order
 

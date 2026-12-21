@@ -1,6 +1,6 @@
 # FileSelect (v3) — #444
 
-> **Development-only component.** Issue #444 is in progress on `v3/issue-444-fileselect`, targeting `bluent-v3`. This is not a released public package. The existing [2.x FileSelect reference](../../components/file-select.md) remains authoritative for released consumers.
+> **Merged into bluent-v3 via PR #581; unreleased.** Issue #444 is closed / Project #5 Done. This is not a released public package. The existing [2.x FileSelect reference](../../components/file-select.md) remains authoritative for released consumers.
 
 ## Purpose and boundary
 

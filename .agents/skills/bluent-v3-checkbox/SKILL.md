@@ -1,6 +1,6 @@
 # Bluent v3 Checkbox — task implementation handoff
 
-> **Task-branch retrieval guide, not a released consumer API.** Use with issue [#434](https://github.com/vrassouli/Bluent/issues/434) and the [canonical v3 Checkbox record](../../../docs/v3/components/checkbox.md). The existing [2.x Checkbox reference](../../../docs/components/checkbox.md) remains authoritative for released packages.
+> **Merged into bluent-v3 via PR #564; unreleased.** Issue #434 and Project #5 are Done. The task-scoped Penpot status is DESIGN DECIDED; that is not #418 token approval or native spoken-AT certification.
 
 ## Verified source and API
 

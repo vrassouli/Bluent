@@ -1,6 +1,6 @@
 # Bluent v3 Badge — #445 task handoff
 
-> **Implementation and review evidence complete · PR #582 is the v3 integration path · unreleased.** Use this Skill for the v3 Badge implementation and migration record only; the existing 2.x consumer reference remains authoritative for released packages.
+> **PR #582 merged into bluent-v3; Issue #445 and Project #5 are Done.** This remains an unreleased v3 API; Penpot page 67 is still DRAFT and Danger foreground depends on #418. The existing 2.x consumer reference remains authoritative.
 
 ## Sources of truth
 - [Canonical v3 Badge record](../../../docs/v3/components/badge.md)
@@ -34,6 +34,6 @@ Final local checkpoint (2026-12-01): focused Badge renderer tests 9/9; full Rele
 
 ## Workflow
 - Work only on v3/issue-445-badge; PR base is bluent-v3.
-- PR #582 carries this implementation into `bluent-v3` through the repository-required PR-only integration path. It is an unreleased v3 component; the stable 2.x reference remains authoritative for consumers.
+- PR #582 merged this implementation into `bluent-v3`; Issue #445 and Project #5 are Done. It remains an unreleased v3 component; the existing stable 2.x reference remains authoritative for consumers.
 - Never merge task work into `Dev`, `main` or stable/2.x branches, and do not publish packages or create a stable release from this task.
 - The existing [2.x Badge reference](../../../docs/components/badge.md) remains authoritative for released consumers.

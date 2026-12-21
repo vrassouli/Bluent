@@ -1,6 +1,6 @@
 # Badge — v3 component record
 
-> **Unreleased v3 implementation.** This record documents Issue [#445](https://github.com/vrassouli/Bluent/issues/445) and its integration PR [#582](https://github.com/vrassouli/Bluent/pull/582), targeting **bluent-v3** only. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
+> **Merged into bluent-v3 via [PR #582](https://github.com/vrassouli/Bluent/pull/582); unreleased.** Issue [#445](https://github.com/vrassouli/Bluent/issues/445) is closed / Project #5 Done. It is not a released NuGet API. For existing 2.x consumers, the [2.x Badge reference](../../components/badge.md) remains authoritative.
 
 ## Identity and provenance
 

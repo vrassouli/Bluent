@@ -1,12 +1,12 @@
 # Bluent v3 Switch — #435 implementation handoff
 
-> **Task-branch handoff only; not a released v3 API.** Work is on `v3/issue-435-switch` targeting `bluent-v3`. Existing 2.x Switch consumers and package documentation remain authoritative until a later accepted v3 release.
+> **Merged into bluent-v3 via PR #565; not a released v3 API.** Issue #435 and Project #5 are Done. The Penpot state still needs a final task-level design disposition; native contrast/spoken AT are not evidenced.
 
 ## Retrieval order
 
 1. [Canonical Switch v3 implementation record](../../../docs/v3/components/switch.md) for API, semantics, build/browser evidence and current acceptance boundary.
 2. [Fluent design/API crosswalk](../../../docs/v3/design/SWITCH-DESIGN-AND-API-CONTRACT.md) for reference hierarchy, geometry, token ownership and Penpot traceability.
-3. [Issue #435](https://github.com/vrassouli/Bluent/issues/435) and the task PR targeting `bluent-v3` for live status/review.
+3. PR #565 is merged; [Issue #435](https://github.com/vrassouli/Bluent/issues/435) is closed / Project #5 Done.
 4. Canonical Penpot file **Bluent v3 Design System** (`b64f6665-c9ab-80b5-8008-c4ac99d9d000`), page 58 (`06b2261f-bfb4-808c-8008-f689e0ff1a1b`): 40-state matrix `06b2261f-bfb4-808c-8008-f689e11abe56`, anatomy/accessibility/CSS crosswalk `06b2261f-bfb4-808c-8008-f68a6da3e29d`, and Medium-first board `b5e126d7-572c-8063-8008-f691ea3d12ec`.
 5. Sources: `src/Bluent.UI/Components/SwitchComponent/`, `src/Bluent.UI/Styles/Components/_switch.scss`, `src/Bluent.UI.Demo.Pages/Pages/Components/Switches.razor`, and `src/Bluent.UI.Demo.SSR/Components/Pages/SwitchInteractiveServerProbe.razor`.
 6. Focused render tests: `tests/RegexSampleGeneratorTest/SwitchRenderSemanticsTests.cs`; real browser runner/probe: `scripts/quality/run_v3_switch.ps1` and `scripts/quality/probe_v3_switch.mjs`; JSON/PNG artifacts: `docs/v3/quality/evidence/BLUENT-SWITCH-*`.
@@ -52,7 +52,7 @@ Latest final local checkpoint on Dev01: focused render semantics 11/11; fail-clo
 
 ## Lifecycle and safety
 
-Follow GitHub Project #5 Backlog → Ready → In progress → Review → Done. Do not mark Review until the PR and every required evidence/check is ready; do not mark Done until an accepted PR is merged into `bluent-v3`. The design boards are proposals, not blanket design/AT acceptance. Never change stable `Dev`, `main`, released 2.x source, NuGet packages or deployments.
+PR #565 is merged into bluent-v3 and Issue #435 / Project #5 are Done. Follow GitHub Project #5 Backlog
 
 ## Follow-up visual defect — Issue #658
 

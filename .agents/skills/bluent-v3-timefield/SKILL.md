@@ -1,6 +1,6 @@
 # Bluent v3 TimeField — implementation handoff
 
-> Development-only component handoff for issue [#439](https://github.com/vrassouli/Bluent/issues/439). This is not a released consumer API. The 2.x component reference remains authoritative for released packages.
+> **PR #570 merged into bluent-v3; Issue #439 and Project #5 are Done.** This remains an unreleased v3 API; the existing 2.x consumer reference remains authoritative. The Penpot boards are AI REVIEWED and Native Windows/Narrator scope is limited as recorded in the canonical component record.
 
 ## Source of truth
 
@@ -63,4 +63,4 @@ The runner uses isolated profiles/ports. The shared Component Lab (#421) TimeFie
 - Current-source Chrome/Edge × WebAssembly/InteractiveServer: 20/20 per cell (80/80 total), including the explicit hostile aria-invalid="false" override case, exactly one resulting true aria-invalid attribute, Accessibility Tree invalid/name/combined help-and-error description semantics, exclusive invalid styling and 21:1 browser-emulated Forced Colors contrast.
 - `Bluent.UI` and `Bluent.UI.Demo.Pages` Release builds: zero warnings/errors.
 - Native Windows High Contrast Black on Windows 11 Pro build 28000 / Edge 158 was verified with the actual Win32 API before page load: native forced-colors active, 20/20 browser assertions, 16.29:1 text/field-edge contrast, exact restoration of flags 126 and the original High Contrast Black scheme. Windows Narrator Speech Recap was captured for five field types/locales and the required-error utterance "Choose a start time., Invalid". See the native evidence directory; this remains scoped evidence, not full keyboard/AT or WCAG certification. Penpot page 62 boards received delegated AI design/API review and now read AI REVIEWED; the qualitative crosswalk is documented in BLUENT-TIMEFIELD-DESIGN-REVIEW-AND-PARITY-2026-11-28.md. No pixel-diff, independent third-party or cross-screen-reader certification is asserted. Exact-head CI passed 12/12 on source commit 94ef1ad0; rerun CI on the final docs-only commit.
-- Issue #439 is in **Review** with [PR #570](https://github.com/vrassouli/Bluent/pull/570) ready for review against `bluent-v3`. Do not mark Done until the PR is accepted and merged into `bluent-v3`. The component remains unreleased; do not merge to stable Dev/main, release 2.x, or publish a NuGet package.
+- PR #570 is merged into bluent-v3; Issue #439 and Project #5 are **Done**. The component remains unreleased; do not merge to stable Dev/main, release 2.x, or publish a NuGet package.

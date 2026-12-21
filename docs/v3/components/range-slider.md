@@ -1,6 +1,6 @@
 # RangeSlider v3 — two-thumb numeric range
 
-> **Issue #443 · implementation merged by PR #579 into `bluent-v3` at `b2dfb87bd083df6477ba10d7f1a528dd0cf7d1b4` · unreleased.** The 2.x reference remains authoritative for released packages. Do not describe this as a stable NuGet API.
+> **Issue #443 · PRs #579 and #580 merged into `bluent-v3`; unreleased.** The accepted dual-thumb extension preserves the lower/upper endpoint contract. The 2.x reference remains authoritative for released packages. Do not describe this as a stable NuGet API.
 
 ## Purpose and API
 
