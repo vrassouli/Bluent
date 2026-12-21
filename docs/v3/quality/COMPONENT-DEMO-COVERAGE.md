@@ -15,6 +15,8 @@ The source census and compiled contract contain 140 records: 106 public componen
 
 The Demo project contains 134 routes. The audit found no duplicate Razor routes and no broken Component navigation links across the 66 links it checked. The route/API ledger records source path, compiled contract key, direct and inherited parameters, cascading context, event callbacks, route, Razor page, and disposition.
 
+The field showcase follow-up [#668](https://github.com/vrassouli/Bluent/issues/668) is integrated through [PR #723](https://github.com/vrassouli/Bluent/pull/723): `/components/fields` is now a navigation index linking to nine independently addressable field demos. Those nine component routes remain represented by their respective `familyRoutes` entries above; the index is not counted as an additional public component candidate. #668 is closed and Project #5 is Done.
+
 Machine-readable source of truth: [COMPONENT-DEMO-ROUTE-LEDGER.json](COMPONENT-DEMO-ROUTE-LEDGER.json). Regenerate and verify it with:
 
 ```bash

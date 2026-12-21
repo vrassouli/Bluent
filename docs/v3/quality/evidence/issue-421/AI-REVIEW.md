@@ -32,6 +32,8 @@
 5. **P2 — exact-head hosted CI remains open.** Local Chrome evidence does not replace the hosted Chrome/Edge matrix.
 6. **P3 — MDI 30-cycle soak remains unverified.** Both the new route and the existing legacy control route timed out in this separate soak; normal direct/refresh/circuit acceptance passed. The soak is explicitly excluded from the passing totals.
 7. **P3 — native AT/OS checks remain unclaimed.** No native Windows Contrast Themes or spoken screen-reader test was run.
+8. **Cross-issue Fields coverage reconciled.** The maintainer-requested #668 follow-up is now closed and merged via PR #723. `/components/fields` is a navigation-only index for nine independently addressable field demos; the route-to-family mapping is already represented by the existing field candidate rows, so no additional public component is counted.
+9. **Hosted MenuList consumer probe correction.** Exact-head CI on the preceding PR head exposed a test-harness selector that clicked the first DockContainer button rather than its More-actions menu trigger. The probe now targets the header button with `aria-haspopup="menu"`; local Chrome WebAssembly and production-published InteractiveServer each pass 29/29 assertions. No DockContainer or MenuList product behavior was changed. Exact-head hosted rerun is pending.
 
 ## Final decision
 

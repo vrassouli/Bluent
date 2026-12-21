@@ -17,6 +17,7 @@ See [COMPONENT-DEMO-COVERAGE.md](../../COMPONENT-DEMO-COVERAGE.md), the generate
 - Public census: 106 candidates; 102 dedicated direct-API routes; 4 architecture exception candidates awaiting owner disposition; 0 partial; 0 missing; 0 route-tag missing.
 - Demo project: 134 routes; no duplicate Razor routes; 66 Component navigation links and no broken links.
 - Component Lab remains 18 representative pilots / 66 family queue / 0 fully accepted families.
+- Related field follow-up [#668](https://github.com/vrassouli/Bluent/issues/668) is integrated by [PR #723](https://github.com/vrassouli/Bluent/pull/723): `/components/fields` is a navigation-only index for nine dedicated field routes. The nine component routes remain counted only under their existing public candidates; #668 does not add a tenth component candidate.
 
 ## Runtime reports
 
