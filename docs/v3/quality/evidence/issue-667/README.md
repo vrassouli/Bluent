@@ -5,8 +5,8 @@
 - Issue: [#667 — Demo-wide shared entrance animation](https://github.com/vrassouli/Bluent/issues/667)
 - Parent/demo shell: [#421](https://github.com/vrassouli/Bluent/issues/421); chart reference: [#486](https://github.com/vrassouli/Bluent/issues/486).
 - Task branch: `v3/issue-667-page-entrance`, based on `bluent-v3`; PR base is `bluent-v3` only.
-- Draft PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731).
-- Project #5 status remains **In progress** pending exact-head hosted CI and PR acceptance.
+- Merged PR: [#731 — Share Demo page entrance motion](https://github.com/vrassouli/Bluent/pull/731), squash-merged into `bluent-v3` as `d9b38f1d2a1cb0fab71c7c20f47a20006e66f683`.
+- Project #5 status is **Done**; Issue #667 is closed as completed (2026-12-20).
 - Validation date: 2026-12-20.
 - This is Demo-host behavior only. No Bluent.UI public component API, package, stable branch, release or deployment is changed.
 
@@ -42,7 +42,7 @@ QA-only WebAssembly routes:
 QA-only Server destination route:
 - `/compatibility/issue-667-server-route`.
 
-The exact-head hosted acceptance matrix remains Chrome/Edge × Server/WASM in `.github/workflows/v3-compatibility-browsers.yml`.
+The exact-head hosted Chrome/Edge × Server/WASM acceptance matrix passed in all four cells on the reviewed PR head.
 
 ## Local verification
 
@@ -78,14 +78,23 @@ These are local Chrome/macOS results only. Native zoom browser cleanup is not su
 
 **Chrome / Interactive Server compatibility host:** 111/111 checks passed, 0 errors. The #667 full-document navigation, refresh, query/hash behavior, RTL and reduced-motion checks all passed. Native Chromium per-site zoom also passed 10/10 at 200% and 10/10 at 400%, with 0 px horizontal overflow. Retained output is `runtime/server-local-chrome.json` and `runtime/native-site-zoom-local-chrome-server.json`, with corresponding screenshots.
 
-These two local browser runs are independent: 112/112 on the actual standalone Demo WebAssembly Router/MainLayout, and 111/111 on the Interactive Server compatibility host/CompatibilityLayout. Both use Chrome on macOS. The exact four-cell Windows-hosted Chrome/Edge × Server/WASM matrix on the new pushed head remains the authoritative cross-browser acceptance and must be green before the PR is considered ready. Earlier CI on pre-fix head `a92f2a24` had Chrome/Server and Edge/Server pass but Chrome/WASM and Edge/WASM fail during route replacement; those failures exposed the literal Razor binding bug described above and are superseded by the new local runs, not silently counted as passes on the old commit.
+These two local browser runs are independent: 112/112 on the actual standalone Demo WebAssembly Router/MainLayout, and 111/111 on the Interactive Server compatibility host/CompatibilityLayout. Both use Chrome on macOS. The exact four-cell hosted Chrome/Edge × Server/WASM matrix passed on reviewed PR head `720a7958b635792c9fcef4ba5429a547db8ee3ec`: Chrome/Server 111/111, Chrome/WASM 112/112, Edge/Server 111/111 and Edge/WASM 112/112. Earlier failures on pre-fix head `a92f2a24` exposed the literal Razor binding defect; that defect was fixed and regression-tested before the reviewed head.
 
 ## AI review record and limits
 
 Delegated AI review covered route identity and duplicate replay; initial path and normalized query/fragment; subscription/disposal; existing scroll/menu behavior; shared and compatibility host coverage; reduced-motion fallback; RTL logical direction; inner transform isolation; removal of duplicate page-local classes; demo-only scope and public API inventory; Release build/test; docs/Skill contracts; and real browser navigation. The route-key wiring defect found during review was corrected and protected with regression assertions.
 
-No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design sign-off or pixel-diff certification is claimed. The Penpot board is structurally reviewed but was not exported for visual comparison. Hosted Chrome/Edge × Server/WASM results must be checked against the exact pushed commit.
+No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design sign-off or pixel-diff certification is claimed. The Penpot board is structurally reviewed but was not exported for visual comparison. Hosted Chrome/Edge × Server/WASM results were checked against the exact reviewed commit.
 
 ## Workflow
 
-Keep this task in **In progress** until the new exact-head hosted browser matrix and all PR checks are green. Do not mark Done until the accepted PR is merged into `bluent-v3`. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.
+**Completion:** PR #731 was accepted under delegated AI review and squash-merged into `bluent-v3` as `d9b38f1d2a1cb0fab71c7c20f47a20006e66f683`. Issue #667 is closed as completed and Project #5 Status is Done. Exact-head hosted checks recorded 51 successes, 7 non-applicable skips, 0 failures and 0 pending; all four Chrome/Edge × Server/WASM acceptance cells passed. No `Dev`, `main`, stable/2.x source, NuGet package, release or deployment changes are part of this issue.
+
+
+## Final acceptance and integration — 2026-12-20
+
+- Reviewed PR head: `720a7958b635792c9fcef4ba5429a547db8ee3ec`; squash merge commit: `d9b38f1d2a1cb0fab71c7c20f47a20006e66f683`.
+- Exact-head hosted checks: 58 completed — 51 success, 7 non-applicable skipped, 0 failed, 0 pending. The four Chrome/Edge × Interactive Server/WebAssembly cells passed with 111/111 or 112/112 assertions.
+- Local Release solution build: 0 warnings / 0 errors; full tests 1,088/1,088; focused route tests 2/2; v3 quality-gate unit tests 56/56. Local WASM Chrome 112/112 and Server Chrome 111/111; native site zoom 200%/400% passed without horizontal overflow.
+- The delegated AI acceptance review and the corrected Razor route-key binding defect are documented in PR #731. Issue #667 is closed as completed; Project #5 Status is Done.
+- The task branch was removed automatically after merge. No stable Dev/main/2.x merge, package publication, release or deployment occurred.

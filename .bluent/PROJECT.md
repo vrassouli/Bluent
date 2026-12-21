@@ -1661,11 +1661,14 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Penpot Page 89 supplemental board is DRAFT. No stable branch, NuGet release or deployment is included.
 
 
-## 2026-12-20 — Bluent #667 — shared Demo page entrance
+## 2026-12-20 — Bluent #667 — shared Demo page entrance (completed)
 
-- Project #5: In progress on `v3/issue-667-page-entrance`, based on `bluent-v3`; Draft PR [#731](https://github.com/vrassouli/Bluent/pull/731) targets `bluent-v3`. Feature/probe commits: `c31373fcedcb522f9d407279f6904ba572e9189b`; subsequent docs-only synchronization: `0463a064dfd4b1f6ee540bcc4fb819e7fd6b5122`. The current branch tip is shown on PR #731.
-- A single private Demo transition wrapper is shared by the public MainLayout and the separate compatibility layout. The path-only key prevents query/hash/state replay; reduced motion is suppressed; the existing logical utility supplies RTL direction. Six page-local duplicate entrance declarations are removed.
-- No Bluent.UI API, library animation utility, stable source, package, release or deployment changed.
-- Evidence: `docs/v3/quality/evidence/issue-667/README.md`; issue Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
-- Release solution build 0 warnings/errors; tests 1,088/1,088; focused test 2/2; Demo host builds 0 warnings/errors; docs/Skills/links/API inventory checks pass. SSR compatibility HTML smoke 4/4. SSR QA route smoke tests passed (Server 4/4, WASM 5/5). Local Chrome observed initial/refresh/query-only behavior but the full macOS harness could not launch the browser reliably for route/RTL/reduced-motion acceptance. The new exact-head Windows matrix now tests those scenarios in Chrome/Edge × Server/WASM and is pending on PR #731; keep the task In progress.
-- Penpot board `7a328fe9-730b-808a-8008-202623cbfde5` records the design decision; export/visual review and independent human designer approval are not claimed. Hosted exact-head CI remains pending after push.
+- **Done:** Issue [#667](https://github.com/vrassouli/Bluent/issues/667) closed as completed; GitHub Project #5 Status is **Done** after the explicit In progress → Review → Done transitions.
+- [PR #731](https://github.com/vrassouli/Bluent/pull/731) was accepted under delegated AI technical review and squash-merged only into `bluent-v3` as `d9b38f1d2a1cb0fab71c7c20f47a20006e66f683` from reviewed head `720a7958b635792c9fcef4ba5429a547db8ee3ec`.
+- One private `DemoPageTransition` owns the route-keyed `anim-slide-in-end anim-fade-in` wrapper and reduced-motion media rule. Both Demo `MainLayout` and `CompatibilityLayout` use it; query/hash-only updates do not replay, real path changes do. Existing scroll/menu behavior and RTL logical direction are preserved. Six page-local duplicate entrance declarations were removed.
+- The review found and fixed the live Razor `RouteKey="@_pageTransitionKey"` binding defect; regression assertions reject the former literal-string binding. Navigation subscriptions are disposed correctly. No Bluent.UI public API or library animation utility changed.
+- Local Release build: 0 warnings / 0 errors; full tests: 1,088/1,088; focused route tests: 2/2; quality-gate tests: 56/56. Local Chrome: WASM 112/112 and Server 111/111; native browser site zoom passed at 200% and 400% without overflow.
+- Exact-head hosted CI: 58 completed check runs — 51 successful, 7 non-applicable skipped, 0 failed, 0 pending. Chrome/Edge × Interactive Server/WebAssembly passed all four acceptance cells (111/111 or 112/112).
+- Delegated AI source/design review is recorded on PR #731; this is not represented as a human reviewer or independent designer sign-off. Penpot was read structurally because export failed; no pixel-diff certification is claimed. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance were not performed.
+- Task branch was automatically deleted after merge. No `Dev`, `main`, stable/2.x merge, package publication, release or deployment occurred.
+- Evidence: `docs/v3/quality/evidence/issue-667/README.md`; task Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
