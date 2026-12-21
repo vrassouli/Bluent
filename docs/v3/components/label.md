@@ -95,7 +95,7 @@ The editable source-owned design references are in the **Bluent v3 Design System
 | Label anatomy, visual states and Info interaction | 48 | `2461804a-8cd8-80f5-8008-e8c9d07f2a1d` | `2461804a-8cd8-80f5-8008-e8c9d0a2e586` |
 | Theme, responsive and accessibility coverage matrix | 49 | `2461804a-8cd8-80f5-8008-e8cc0243d980` | `2461804a-8cd8-80f5-8008-e8cc025deccd` |
 
-The boards are existing editable design references. Their status stamps were not updated during this code pass because the live Penpot tab repeatedly suspended. Treat the issue's previously recorded design decisions and the maintainer-approved token-role comment as the decision record; do not interpret the stale board badge as a new export or as evidence of runtime QA.
+On 2026-12-21 the two editable boards were updated to AI REVIEWED · V3 PROPOSAL after a delegated review against merged PR #560 and the current source. Decisions A–D now reflect the implemented native-label/Info sibling, ForExpression/for association, localized Info accessible name and display-only Required marker. The coverage board cites the retained Chrome/Edge × en-US/fa-IR probes and explicitly leaves native Windows Contrast Themes, spoken AT, exhaustive zoom/pixel-diff and global #418 token values unverified. This is AI review, not independent human designer sign-off or WCAG certification.
 
 ## Verification
 
@@ -128,4 +128,4 @@ dotnet test Bluent.sln --configuration Release --no-build
 
 ## Current maturity boundary
 
-PR #560 merged into bluent-v3 and Issue #430 is closed / Project #5 Done. The retained Chrome/Edge × en-US/fa-IR browser probes and source/resource/CSS contracts remain the evidence baseline. Penpot pages 48–49 still show DRAFT; native OS Contrast Themes and spoken screen-reader acceptance are not claimed. This issue-level delivery does not approve the global #418 token vocabulary or a released package.
+PR #560 merged into bluent-v3 and Issue #430 is closed / Project #5 Done. The retained Chrome/Edge × en-US/fa-IR browser probes and source/resource/CSS contracts remain the evidence baseline. Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL; native OS Contrast Themes and spoken screen-reader acceptance are not claimed. This issue-level delivery does not approve the global #418 token vocabulary or a released package.

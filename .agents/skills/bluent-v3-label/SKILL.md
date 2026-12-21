@@ -1,6 +1,6 @@
 # Bluent v3 Label — merged implementation reference
 
-PR #560 is merged into bluent-v3; Issue #430 is closed and Project #5 is Done. Use this Skill for the integrated, unreleased v3 Label only; the Penpot page remains DRAFT and native spoken AT is not claimed.
+PR #560 is merged into bluent-v3; Issue #430 is closed and Project #5 is Done. Use this Skill for the integrated, unreleased v3 Label only; Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following delegated review on 2026-12-21. This is not human designer sign-off, #418 token approval or native spoken AT acceptance.
 
 ## Retrieval order
 

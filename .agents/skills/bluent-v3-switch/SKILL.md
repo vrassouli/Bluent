@@ -1,6 +1,6 @@
 # Bluent v3 Switch — #435 implementation handoff
 
-> **Merged into bluent-v3 via PR #565; not a released v3 API.** Issue #435 and Project #5 are Done. The Penpot state still needs a final task-level design disposition; native contrast/spoken AT are not evidenced.
+> **Merged into bluent-v3 via PR #565; not a released v3 API.** Issue #435 and Project #5 are Done. Penpot Page 58 and its three boards were AI REVIEWED · V3 PROPOSAL on 2026-12-21; this is delegated AI review, not independent human sign-off or #418 token approval. Native contrast/spoken AT are not evidenced.
 
 ## Retrieval order
 

@@ -20,7 +20,7 @@
 | Design boards | 40-case matrix `06b2261f-bfb4-808c-8008-f689e11abe56`; anatomy/contract `06b2261f-bfb4-808c-8008-f68a6da3e29d`; Medium-first size board `b5e126d7-572c-8063-8008-f691ea3d12ec` |
 | Latest named sizing version | `Bluent v3 · Switch Medium-first design decision · 2026-11-18`, revision 867 |
 
-The design direction was delegated to be selected using Fluent principles. The boards and selected geometry are a source-owned design proposal and engineering decision record; they are not represented as a completed independent visual-design sign-off or native OS/AT acceptance.
+The design direction was selected using Fluent principles under the maintainer’s delegation. On 2026-12-21 the Page 58 40-case, anatomy/accessibility and Medium-first boards were visually reviewed against the current source and showcase and relabelled AI REVIEWED · V3 PROPOSAL. This is a task-scoped AI review, not independent human design sign-off, exact pixel-diff certification, #418 token approval or native OS/AT acceptance.
 
 ## Source and public API inventory
 
@@ -158,7 +158,7 @@ The focused HtmlRenderer suite passed 11/11. The full `Bluent.sln` Release build
 - [x] Source/API fail-closed contract and negative mutation tests 18/18, including negative mutations for both Above-layout geometry rules.
 - [x] Whole-solution Release build (0 warnings/errors), .NET tests 124/124, and docs/Skills/Markdown-link contracts.
 - [x] Exact-head GitHub Actions at `1b2f12fc`: 8/8 workflows, 36/36 jobs, and 20/20 compatibility browser jobs passed; all four dedicated Switch jobs passed.
-- [ ] Independent maintainer visual-parity/design acceptance and PR merge into `bluent-v3` remain pending.
+- [ ] Delegated AI visual/design review is complete; native OS/AT evidence and global #418 token approval remain separate. PR #565 is merged into `bluent-v3`; this is not a released v3 API.
 - [ ] Native OS contrast and named assistive-technology acceptance remain outstanding; no spoken output is claimed.
 
 No stable 2.x, `Dev`/`main`, NuGet package, production deployment or #418 foundation status was changed by this task branch.

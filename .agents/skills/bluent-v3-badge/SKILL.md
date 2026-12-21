@@ -1,6 +1,6 @@
 # Bluent v3 Badge — #445 task handoff
 
-> **PR #582 merged into bluent-v3; Issue #445 and Project #5 are Done.** This remains an unreleased v3 API; Penpot page 67 is still DRAFT and Danger foreground depends on #418. The existing 2.x consumer reference remains authoritative.
+> **PR #582 merged into bluent-v3; Issue #445 and Project #5 are Done.** This remains an unreleased v3 API; Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL and Danger foreground depends on #418. The existing 2.x consumer reference remains authoritative.
 
 ## Sources of truth
 - [Canonical v3 Badge record](../../../docs/v3/components/badge.md)

@@ -1,6 +1,6 @@
 # Bluent v3 Link — merged implementation reference
 
-PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. This Skill covers the integrated, unreleased Link API; the Penpot page remains DRAFT and native contrast/spoken AT are not claimed.
+PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. This Skill covers the integrated, unreleased Link API; Penpot page 50 and both boards are AI REVIEWED · V3 PROPOSAL after delegated review on 2026-12-21. This is not human designer sign-off or #418 token approval; native contrast/spoken AT are not claimed.
 
 ## Retrieval order
 
