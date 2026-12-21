@@ -41,6 +41,8 @@ These four public-census names do not currently have independently configurable 
 ## Runtime evidence
 
 All reports are retained under [evidence/issue-421/runtime](evidence/issue-421/runtime). The local browser evidence deliberately distinguishes WebAssembly from InteractiveServer:
+The delegated acceptance review and residual findings are recorded in [AI-REVIEW.md](evidence/issue-421/AI-REVIEW.md).
+
 
 - **WebAssembly:** 100 eligible component routes, tested in ten non-overlapping batches of ten. Every route passed both direct navigation and full refresh: **100/100 routes, 220/220 assertions**, Chrome 159, zero unexpected browser/network signals. Batch reports: `wasm-chrome-route-refresh-000-010.json` through `wasm-chrome-route-refresh-090-100.json`.
 - **MDI InteractiveServer:** `/components/mdi-tabs`, `/components/mdi-tab-lists`, and `/components/mdi-tab-toolbar-items` each passed 14/14 production-published Chrome checks, **42/42 total**, including direct navigation, refresh and SignalR circuit establishment. See `mdi-server/`.

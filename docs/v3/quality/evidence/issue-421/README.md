@@ -6,8 +6,9 @@
 - Issue: [#421](https://github.com/vrassouli/Bluent/issues/421)
 - Base branch: `bluent-v3`
 - Task branch: `v3/issue-421-component-lab-coverage-completion`
-- Evidence baseline commit: `8c7e54bd4d3951706723459cfcae1cfe2750eb11`
+- Evidence source commit: `9d58675ffca734af7e8c8f4abde2eca814964472`
 - Current state: implementation, source audit and local runtime evidence are complete; PR, exact-head hosted CI, design-tool parity and four owner dispositions remain open.
+- Delegated review record: [AI-REVIEW.md](AI-REVIEW.md).
 
 ## Source and route evidence
 

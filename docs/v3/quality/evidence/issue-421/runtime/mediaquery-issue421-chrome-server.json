@@ -482,5 +482,6 @@
   },
   "consoleErrors": [],
   "pageErrors": [],
-  "screenshot": "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-421/runtime/mediaquery-issue421-chrome-server.png"
+  "screenshot": "/Users/vahid/projects/Bluent/docs/v3/quality/evidence/issue-421/runtime/mediaquery-issue421-chrome-server.png",
+  "sourceCommit": "9d58675ffca734af7e8c8f4abde2eca814964472"
 }

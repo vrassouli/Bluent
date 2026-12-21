@@ -1,6 +1,6 @@
 {
   "issue": 421,
-  "sourceCommit": "8c7e54bd4d3951706723459cfcae1cfe2750eb11",
+  "sourceCommit": "9d58675ffca734af7e8c8f4abde2eca814964472",
   "browser": "Chrome headless via DevTools Protocol",
   "mode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
   "route": "/components/mdi-tabs",
