@@ -1,4 +1,4 @@
-@page "/components/file-selects"
+﻿@page "/components/file-selects"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Components.FileSelectComponent
 
@@ -21,6 +21,8 @@
             <FileSelect id="fileselect-single"
                         Text="Choose a document"
                         Icon="@FluentIcons.Attach"
+                        Appearance="ButtonAppearance.Outline"
+                        Shape="ButtonShape.Square"
                         Accept=".pdf,.docx"
                         MaxFiles="1"
                         OnChange="HandleSingleChanged"

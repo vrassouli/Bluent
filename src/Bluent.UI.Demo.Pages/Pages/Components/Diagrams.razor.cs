@@ -45,6 +45,14 @@ public partial class Diagrams
         _commandManager.CommandExecuted += OnCommandExecuted;
     }
 
+    private string _selectionStatus = "Select a diagram node or connector to observe selection changes.";
+
+    private Task OnDiagramSelectionChanged(IEnumerable<IDrawingShape> selectedElements)
+    {
+        _selectionStatus = $"OnSelectionChanged reported {selectedElements.Count()} selected element(s).";
+        return Task.CompletedTask;
+    }
+
     private void OnCommandExecuted(object? sender, EventArgs e)
     {
         if (_canUndo != _commandManager.CanUndo || _canRedo != _commandManager.CanRedo)

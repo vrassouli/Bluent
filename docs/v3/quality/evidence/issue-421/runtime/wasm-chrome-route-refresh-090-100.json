@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "branch": "v3/issue-421-component-lab-coverage-completion",
+  "commit": "8c7e54bd4d3951706723459cfcae1cfe2750eb11",
+  "origin": "http://127.0.0.1:5189",
+  "browser": "Chrome/159.0.8154.112",
+  "renderMode": "Debug WebAssembly local Demo host",
+  "renderModeFilter": "wasm",
+  "eligibleRouteCount": 100,
+  "excludedRoutes": [
+    {
+      "route": "/components/mdi-tab-lists",
+      "names": [
+        "MdiTabList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabList"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tab-toolbar-items",
+      "names": [
+        "MdiTabToolbarItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabToolbarItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabToolbarItem"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tabs",
+      "names": [
+        "MdiTab"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTab"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/media-queries",
+      "names": [
+        "MediaQuery"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/MediaQueries.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MediaQuery"
+      },
+      "renderMode": "InteractiveServer"
+    }
+  ],
+  "websocketHandshakes": [],
+  "startedAt": "2026-12-21T17:45:13.522Z",
+  "durationMs": 10432,
+  "candidateRows": 106,
+  "distinctRoutesInInventory": 104,
+  "offset": 90,
+  "limit": 10,
+  "refreshChecked": true,
+  "routes": [
+    {
+      "route": "/components/toolbar-button",
+      "names": [
+        "ToolbarButton"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonShowcase.razor",
+      "marker": {
+        "kind": "text",
+        "value": "ToolbarButton"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button",
+        "title": "ToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButton",
+        "kind": "text",
+        "bodyLength": 1956,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button",
+        "title": "ToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButton",
+        "kind": "text",
+        "bodyLength": 1956,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/toolbar-button-items",
+      "names": [
+        "ToolbarButtonItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtonItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "ToolbarButtonItem"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button-items",
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtonItem"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtonItem",
+        "kind": "text",
+        "bodyLength": 3935,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button-items",
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtonItem"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtonItem",
+        "kind": "text",
+        "bodyLength": 3935,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/toolbar-buttons",
+      "names": [
+        "SaveToolbarButton"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarButtons.razor",
+      "marker": {
+        "kind": "text",
+        "value": "ToolbarButtons"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/toolbar-buttons",
+        "title": "Toolbar buttons | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtons"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtons",
+        "kind": "text",
+        "bodyLength": 3376,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/toolbar-buttons",
+        "title": "Toolbar buttons | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtons"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtons",
+        "kind": "text",
+        "bodyLength": 3376,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/toolbar-dividers",
+      "names": [
+        "ToolbarDivider"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ToolbarDividers.razor",
+      "marker": {
+        "kind": "text",
+        "value": "ToolbarDivider"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/toolbar-dividers",
+        "title": "ToolbarDivider | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarDivider"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarDivider",
+        "kind": "text",
+        "bodyLength": 1867,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/toolbar-dividers",
+        "title": "ToolbarDivider | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarDivider"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarDivider",
+        "kind": "text",
+        "bodyLength": 1867,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/toolbars",
+      "names": [
+        "Toolbar"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Toolbars.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Toolbars"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/toolbars",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Toolbars"
+        ],
+        "markerFound": true,
+        "expected": "Toolbars",
+        "kind": "text",
+        "bodyLength": 2647,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/toolbars",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Toolbars"
+        ],
+        "markerFound": true,
+        "expected": "Toolbars",
+        "kind": "text",
+        "bodyLength": 2647,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/tree-items",
+      "names": [
+        "TreeItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/TreeItems.razor",
+      "marker": {
+        "kind": "title",
+        "value": "TreeItem | Bluent"
+      },
+      "renderMode": "InteractiveAuto",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/tree-items",
+        "title": "TreeItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "TreeItem"
+        ],
+        "markerFound": true,
+        "expected": "TreeItem | Bluent",
+        "kind": "title",
+        "bodyLength": 2310,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/tree-items",
+        "title": "TreeItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "TreeItem"
+        ],
+        "markerFound": true,
+        "expected": "TreeItem | Bluent",
+        "kind": "title",
+        "bodyLength": 2310,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/trees",
+      "names": [
+        "Tree"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Trees.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Trees"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/trees",
+        "title": "Trees",
+        "ready": "complete",
+        "h1s": [
+          "Trees"
+        ],
+        "markerFound": true,
+        "expected": "Trees",
+        "kind": "text",
+        "bodyLength": 2203,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/trees",
+        "title": "Trees",
+        "ready": "complete",
+        "h1s": [
+          "Trees"
+        ],
+        "markerFound": true,
+        "expected": "Trees",
+        "kind": "text",
+        "bodyLength": 2203,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/undo-toolbar-buttons",
+      "names": [
+        "UndoToolbarButton"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/UndoToolbarButtons.razor",
+      "marker": {
+        "kind": "text",
+        "value": "UndoToolbarButton"
+      },
+      "renderMode": "InteractiveAuto",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/undo-toolbar-buttons",
+        "title": "UndoToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "UndoToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "UndoToolbarButton",
+        "kind": "text",
+        "bodyLength": 2951,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/undo-toolbar-buttons",
+        "title": "UndoToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "UndoToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "UndoToolbarButton",
+        "kind": "text",
+        "bodyLength": 2951,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/wizard-steps",
+      "names": [
+        "WizardStep"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/WizardSteps.razor",
+      "marker": {
+        "kind": "text",
+        "value": "WizardStep"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/wizard-steps",
+        "title": "WizardStep | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "WizardStep"
+        ],
+        "markerFound": true,
+        "expected": "WizardStep",
+        "kind": "text",
+        "bodyLength": 2097,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/wizard-steps",
+        "title": "WizardStep | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "WizardStep"
+        ],
+        "markerFound": true,
+        "expected": "WizardStep",
+        "kind": "text",
+        "bodyLength": 2097,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/wizards",
+      "names": [
+        "Wizard"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Wizards.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Wizard"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/wizards",
+        "title": "Wizards",
+        "ready": "complete",
+        "h1s": [
+          "Wizard"
+        ],
+        "markerFound": true,
+        "expected": "Wizard",
+        "kind": "text",
+        "bodyLength": 2381,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/wizards",
+        "title": "Wizards",
+        "ready": "complete",
+        "h1s": [
+          "Wizard"
+        ],
+        "markerFound": true,
+        "expected": "Wizard",
+        "kind": "text",
+        "bodyLength": 2381,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Demo host SPA entry responds",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Component Directory renders on the selected Demo host",
+      "pass": true,
+      "detail": {
+        "title": "Component directory | Bluent",
+        "heading": "Component directory",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. The API summary shows compiled direct parameter and EventCallback counts; per-parameter coverage remains visible in the Issue #421 route ledger.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are sil",
+        "ready": "complete"
+      }
+    },
+    {
+      "name": "direct /components/toolbar-button",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button",
+        "title": "ToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButton",
+        "kind": "text",
+        "bodyLength": 1956,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/toolbar-button",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button",
+        "title": "ToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButton",
+        "kind": "text",
+        "bodyLength": 1956,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/toolbar-button-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button-items",
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtonItem"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtonItem",
+        "kind": "text",
+        "bodyLength": 3935,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/toolbar-button-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-button-items",
+        "title": "ToolbarButtonItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtonItem"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtonItem",
+        "kind": "text",
+        "bodyLength": 3935,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/toolbar-buttons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-buttons",
+        "title": "Toolbar buttons | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtons"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtons",
+        "kind": "text",
+        "bodyLength": 3376,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/toolbar-buttons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-buttons",
+        "title": "Toolbar buttons | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarButtons"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarButtons",
+        "kind": "text",
+        "bodyLength": 3376,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/toolbar-dividers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-dividers",
+        "title": "ToolbarDivider | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarDivider"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarDivider",
+        "kind": "text",
+        "bodyLength": 1867,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/toolbar-dividers",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbar-dividers",
+        "title": "ToolbarDivider | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ToolbarDivider"
+        ],
+        "markerFound": true,
+        "expected": "ToolbarDivider",
+        "kind": "text",
+        "bodyLength": 1867,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/toolbars",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbars",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Toolbars"
+        ],
+        "markerFound": true,
+        "expected": "Toolbars",
+        "kind": "text",
+        "bodyLength": 2647,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/toolbars",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/toolbars",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Toolbars"
+        ],
+        "markerFound": true,
+        "expected": "Toolbars",
+        "kind": "text",
+        "bodyLength": 2647,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/tree-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/tree-items",
+        "title": "TreeItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "TreeItem"
+        ],
+        "markerFound": true,
+        "expected": "TreeItem | Bluent",
+        "kind": "title",
+        "bodyLength": 2310,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/tree-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/tree-items",
+        "title": "TreeItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "TreeItem"
+        ],
+        "markerFound": true,
+        "expected": "TreeItem | Bluent",
+        "kind": "title",
+        "bodyLength": 2310,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/trees",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/trees",
+        "title": "Trees",
+        "ready": "complete",
+        "h1s": [
+          "Trees"
+        ],
+        "markerFound": true,
+        "expected": "Trees",
+        "kind": "text",
+        "bodyLength": 2203,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/trees",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/trees",
+        "title": "Trees",
+        "ready": "complete",
+        "h1s": [
+          "Trees"
+        ],
+        "markerFound": true,
+        "expected": "Trees",
+        "kind": "text",
+        "bodyLength": 2203,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/undo-toolbar-buttons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/undo-toolbar-buttons",
+        "title": "UndoToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "UndoToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "UndoToolbarButton",
+        "kind": "text",
+        "bodyLength": 2951,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/undo-toolbar-buttons",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/undo-toolbar-buttons",
+        "title": "UndoToolbarButton | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "UndoToolbarButton"
+        ],
+        "markerFound": true,
+        "expected": "UndoToolbarButton",
+        "kind": "text",
+        "bodyLength": 2951,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/wizard-steps",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/wizard-steps",
+        "title": "WizardStep | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "WizardStep"
+        ],
+        "markerFound": true,
+        "expected": "WizardStep",
+        "kind": "text",
+        "bodyLength": 2097,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/wizard-steps",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/wizard-steps",
+        "title": "WizardStep | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "WizardStep"
+        ],
+        "markerFound": true,
+        "expected": "WizardStep",
+        "kind": "text",
+        "bodyLength": 2097,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/wizards",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/wizards",
+        "title": "Wizards",
+        "ready": "complete",
+        "h1s": [
+          "Wizard"
+        ],
+        "markerFound": true,
+        "expected": "Wizard",
+        "kind": "text",
+        "bodyLength": 2381,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/wizards",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/wizards",
+        "title": "Wizards",
+        "ready": "complete",
+        "h1s": [
+          "Wizard"
+        ],
+        "markerFound": true,
+        "expected": "Wizard",
+        "kind": "text",
+        "bodyLength": 2381,
+        "errorVisible": false
+      }
+    }
+  ],
+  "signals": [],
+  "expectedSignals": [],
+  "summary": {
+    "routesPassed": 10,
+    "routesFailed": 0,
+    "directPassed": 10,
+    "refreshPassed": 10,
+    "checkPassed": 22,
+    "checkCount": 22
+  }
+}

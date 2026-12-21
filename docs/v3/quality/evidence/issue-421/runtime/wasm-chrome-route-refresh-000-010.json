@@ -1,0 +1,871 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "branch": "v3/issue-421-component-lab-coverage-completion",
+  "commit": "8c7e54bd4d3951706723459cfcae1cfe2750eb11",
+  "origin": "http://127.0.0.1:5189",
+  "browser": "Chrome/159.0.8154.112",
+  "renderMode": "Debug WebAssembly local Demo host",
+  "renderModeFilter": "wasm",
+  "eligibleRouteCount": 100,
+  "excludedRoutes": [
+    {
+      "route": "/components/mdi-tab-lists",
+      "names": [
+        "MdiTabList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabList"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tab-toolbar-items",
+      "names": [
+        "MdiTabToolbarItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabToolbarItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabToolbarItem"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tabs",
+      "names": [
+        "MdiTab"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTab"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/media-queries",
+      "names": [
+        "MediaQuery"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/MediaQueries.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MediaQuery"
+      },
+      "renderMode": "InteractiveServer"
+    }
+  ],
+  "websocketHandshakes": [],
+  "startedAt": "2026-12-21T17:43:43.267Z",
+  "durationMs": 8855,
+  "candidateRows": 106,
+  "distinctRoutesInInventory": 104,
+  "offset": 0,
+  "limit": 10,
+  "refreshChecked": true,
+  "routes": [
+    {
+      "route": "/components/accordion-panels",
+      "names": [
+        "AccordionPanel"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/AccordionPanels.razor",
+      "marker": {
+        "kind": "text",
+        "value": "AccordionPanel"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/accordions",
+      "names": [
+        "Accordion"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Accordions.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Accordion"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/accordions",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Accordion"
+        ],
+        "markerFound": true,
+        "expected": "Accordion",
+        "kind": "text",
+        "bodyLength": 3978,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/accordions",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Accordion"
+        ],
+        "markerFound": true,
+        "expected": "Accordion",
+        "kind": "text",
+        "bodyLength": 3978,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/action-card-groups",
+      "names": [
+        "ActionCardGroup"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ActionCardGroups.razor",
+      "marker": {
+        "kind": "text",
+        "value": "ActionCardGroup"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/action-card-groups",
+        "title": "ActionCardGroup | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ActionCardGroup"
+        ],
+        "markerFound": true,
+        "expected": "ActionCardGroup",
+        "kind": "text",
+        "bodyLength": 2939,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/action-card-groups",
+        "title": "ActionCardGroup | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ActionCardGroup"
+        ],
+        "markerFound": true,
+        "expected": "ActionCardGroup",
+        "kind": "text",
+        "bodyLength": 2939,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/action-cards",
+      "names": [
+        "ActionCard"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ActionCards.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Action cards"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/action-cards",
+        "title": "Action cards",
+        "ready": "complete",
+        "h1s": [
+          "Action cards"
+        ],
+        "markerFound": true,
+        "expected": "Action cards",
+        "kind": "text",
+        "bodyLength": 4158,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/action-cards",
+        "title": "Action cards",
+        "ready": "complete",
+        "h1s": [
+          "Action cards"
+        ],
+        "markerFound": true,
+        "expected": "Action cards",
+        "kind": "text",
+        "bodyLength": 4158,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/app-busy-indicators",
+      "names": [
+        "AppBusyIndicator"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/AppBusyIndicators.razor",
+      "marker": {
+        "kind": "text",
+        "value": "App Busy Indicator"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/app-busy-indicators",
+        "title": "App Busy Indicator | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "App Busy Indicator"
+        ],
+        "markerFound": true,
+        "expected": "App Busy Indicator",
+        "kind": "text",
+        "bodyLength": 2780,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/app-busy-indicators",
+        "title": "App Busy Indicator | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "App Busy Indicator"
+        ],
+        "markerFound": true,
+        "expected": "App Busy Indicator",
+        "kind": "text",
+        "bodyLength": 2780,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/audio-captures",
+      "names": [
+        "AudioCapture"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/AudioCaptures.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Audio capture"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/audio-captures",
+        "title": "Audio capture",
+        "ready": "complete",
+        "h1s": [
+          "Audio capture"
+        ],
+        "markerFound": true,
+        "expected": "Audio capture",
+        "kind": "text",
+        "bodyLength": 1385,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/audio-captures",
+        "title": "Audio capture",
+        "ready": "complete",
+        "h1s": [
+          "Audio capture"
+        ],
+        "markerFound": true,
+        "expected": "Audio capture",
+        "kind": "text",
+        "bodyLength": 1385,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/avatars",
+      "names": [
+        "Avatar"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Avatars.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Avatars"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/avatars",
+        "title": "Avatars",
+        "ready": "complete",
+        "h1s": [
+          "Avatars"
+        ],
+        "markerFound": true,
+        "expected": "Avatars",
+        "kind": "text",
+        "bodyLength": 2197,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/avatars",
+        "title": "Avatars",
+        "ready": "complete",
+        "h1s": [
+          "Avatars"
+        ],
+        "markerFound": true,
+        "expected": "Avatars",
+        "kind": "text",
+        "bodyLength": 2197,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/badges",
+      "names": [
+        "Badge"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Badges.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Badge"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/badges",
+        "title": "Badge | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "Badge"
+        ],
+        "markerFound": true,
+        "expected": "Badge",
+        "kind": "text",
+        "bodyLength": 2546,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/badges",
+        "title": "Badge | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "Badge"
+        ],
+        "markerFound": true,
+        "expected": "Badge",
+        "kind": "text",
+        "bodyLength": 2546,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/breadcrumb-items",
+      "names": [
+        "BreadcrumbItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/BreadcrumbItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "BreadcrumbItem"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/breadcrumb-items",
+        "title": "BreadcrumbItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "BreadcrumbItem"
+        ],
+        "markerFound": true,
+        "expected": "BreadcrumbItem",
+        "kind": "text",
+        "bodyLength": 2082,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/breadcrumb-items",
+        "title": "BreadcrumbItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "BreadcrumbItem"
+        ],
+        "markerFound": true,
+        "expected": "BreadcrumbItem",
+        "kind": "text",
+        "bodyLength": 2082,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/breadcrumbs",
+      "names": [
+        "Breadcrumb"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Breadcrumbs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Breadcrumbs"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/breadcrumbs",
+        "title": "Breadcrumbs",
+        "ready": "complete",
+        "h1s": [
+          "Breadcrumbs"
+        ],
+        "markerFound": true,
+        "expected": "Breadcrumbs",
+        "kind": "text",
+        "bodyLength": 3042,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/breadcrumbs",
+        "title": "Breadcrumbs",
+        "ready": "complete",
+        "h1s": [
+          "Breadcrumbs"
+        ],
+        "markerFound": true,
+        "expected": "Breadcrumbs",
+        "kind": "text",
+        "bodyLength": 3042,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Demo host SPA entry responds",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Component Directory renders on the selected Demo host",
+      "pass": true,
+      "detail": {
+        "title": "Component directory | Bluent",
+        "heading": "Component directory",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. The API summary shows compiled direct parameter and EventCallback counts; per-parameter coverage remains visible in the Issue #421 route ledger.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are sil",
+        "ready": "complete"
+      }
+    },
+    {
+      "name": "direct /components/accordion-panels",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/accordion-panels",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/accordions",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/accordions",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Accordion"
+        ],
+        "markerFound": true,
+        "expected": "Accordion",
+        "kind": "text",
+        "bodyLength": 3978,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/accordions",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/accordions",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Accordion"
+        ],
+        "markerFound": true,
+        "expected": "Accordion",
+        "kind": "text",
+        "bodyLength": 3978,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/action-card-groups",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/action-card-groups",
+        "title": "ActionCardGroup | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ActionCardGroup"
+        ],
+        "markerFound": true,
+        "expected": "ActionCardGroup",
+        "kind": "text",
+        "bodyLength": 2939,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/action-card-groups",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/action-card-groups",
+        "title": "ActionCardGroup | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "ActionCardGroup"
+        ],
+        "markerFound": true,
+        "expected": "ActionCardGroup",
+        "kind": "text",
+        "bodyLength": 2939,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/action-cards",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/action-cards",
+        "title": "Action cards",
+        "ready": "complete",
+        "h1s": [
+          "Action cards"
+        ],
+        "markerFound": true,
+        "expected": "Action cards",
+        "kind": "text",
+        "bodyLength": 4158,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/action-cards",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/action-cards",
+        "title": "Action cards",
+        "ready": "complete",
+        "h1s": [
+          "Action cards"
+        ],
+        "markerFound": true,
+        "expected": "Action cards",
+        "kind": "text",
+        "bodyLength": 4158,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/app-busy-indicators",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/app-busy-indicators",
+        "title": "App Busy Indicator | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "App Busy Indicator"
+        ],
+        "markerFound": true,
+        "expected": "App Busy Indicator",
+        "kind": "text",
+        "bodyLength": 2780,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/app-busy-indicators",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/app-busy-indicators",
+        "title": "App Busy Indicator | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "App Busy Indicator"
+        ],
+        "markerFound": true,
+        "expected": "App Busy Indicator",
+        "kind": "text",
+        "bodyLength": 2780,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/audio-captures",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/audio-captures",
+        "title": "Audio capture",
+        "ready": "complete",
+        "h1s": [
+          "Audio capture"
+        ],
+        "markerFound": true,
+        "expected": "Audio capture",
+        "kind": "text",
+        "bodyLength": 1385,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/audio-captures",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/audio-captures",
+        "title": "Audio capture",
+        "ready": "complete",
+        "h1s": [
+          "Audio capture"
+        ],
+        "markerFound": true,
+        "expected": "Audio capture",
+        "kind": "text",
+        "bodyLength": 1385,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/avatars",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/avatars",
+        "title": "Avatars",
+        "ready": "complete",
+        "h1s": [
+          "Avatars"
+        ],
+        "markerFound": true,
+        "expected": "Avatars",
+        "kind": "text",
+        "bodyLength": 2197,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/avatars",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/avatars",
+        "title": "Avatars",
+        "ready": "complete",
+        "h1s": [
+          "Avatars"
+        ],
+        "markerFound": true,
+        "expected": "Avatars",
+        "kind": "text",
+        "bodyLength": 2197,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/badges",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/badges",
+        "title": "Badge | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "Badge"
+        ],
+        "markerFound": true,
+        "expected": "Badge",
+        "kind": "text",
+        "bodyLength": 2546,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/badges",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/badges",
+        "title": "Badge | Bluent UI",
+        "ready": "complete",
+        "h1s": [
+          "Badge"
+        ],
+        "markerFound": true,
+        "expected": "Badge",
+        "kind": "text",
+        "bodyLength": 2546,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/breadcrumb-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/breadcrumb-items",
+        "title": "BreadcrumbItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "BreadcrumbItem"
+        ],
+        "markerFound": true,
+        "expected": "BreadcrumbItem",
+        "kind": "text",
+        "bodyLength": 2082,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/breadcrumb-items",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/breadcrumb-items",
+        "title": "BreadcrumbItem | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "BreadcrumbItem"
+        ],
+        "markerFound": true,
+        "expected": "BreadcrumbItem",
+        "kind": "text",
+        "bodyLength": 2082,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/breadcrumbs",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/breadcrumbs",
+        "title": "Breadcrumbs",
+        "ready": "complete",
+        "h1s": [
+          "Breadcrumbs"
+        ],
+        "markerFound": true,
+        "expected": "Breadcrumbs",
+        "kind": "text",
+        "bodyLength": 3042,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/breadcrumbs",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/breadcrumbs",
+        "title": "Breadcrumbs",
+        "ready": "complete",
+        "h1s": [
+          "Breadcrumbs"
+        ],
+        "markerFound": true,
+        "expected": "Breadcrumbs",
+        "kind": "text",
+        "bodyLength": 3042,
+        "errorVisible": false
+      }
+    }
+  ],
+  "signals": [],
+  "expectedSignals": [
+    {
+      "type": "ExpectedImageFallback404",
+      "url": "http://127.0.0.1:5189/assets/avatars/missing-profile-image.jpg",
+      "reason": "Avatars showcase deliberately requests a missing image to demonstrate fallback to initials."
+    },
+    {
+      "type": "ExpectedImageFallback404",
+      "url": "http://127.0.0.1:5189/assets/avatars/missing-profile-image.jpg",
+      "reason": "Avatars showcase deliberately requests a missing image to demonstrate fallback to initials."
+    }
+  ],
+  "summary": {
+    "routesPassed": 10,
+    "routesFailed": 0,
+    "directPassed": 10,
+    "refreshPassed": 10,
+    "checkPassed": 22,
+    "checkCount": 22
+  }
+}

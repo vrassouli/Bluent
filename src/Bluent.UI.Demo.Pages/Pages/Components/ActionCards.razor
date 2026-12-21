@@ -1,4 +1,4 @@
-@page "/components/action-cards"
+﻿@page "/components/action-cards"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.Globalization
 
@@ -11,9 +11,14 @@
 
         <h3>Static information</h3>
         <section class="p-7 rounded-5 shadow-3">
-            <ActionCard Icon="@FluentIcons.GlobeLocation"
-                        Title="Regional preferences"
-                        Description="Choose the language, date and number formats for this workspace" Tooltip="Regional preferences are configured here" />
+            <ActionCard Title="Regional preferences" Tooltip="Regional preferences are configured here">
+                <IconContent>
+                    <Icon Value="@FluentIcons.GlobeLocation" aria-hidden="true" />
+                </IconContent>
+                <DescriptionContent>
+                    <span>Choose the language, date and number formats for this workspace.</span>
+                </DescriptionContent>
+            </ActionCard>
         </section>
 
         <h3>Expandable content with a header action</h3>

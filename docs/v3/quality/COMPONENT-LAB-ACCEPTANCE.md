@@ -1,4 +1,4 @@
-# Component Lab platform and per-family acceptance — #421
+﻿# Component Lab platform and per-family acceptance — #421
 
 **Current state (2026-11-02): platform implementation merged; maintainer design review and the 66-family acceptance ledger remain open.** This page is the human-readable companion to `COMPONENT-LAB-COVERAGE.json`.
 
@@ -37,3 +37,10 @@ Issue #447 Tag has a dedicated task branch and Draft PR #584 targeting bluent-v3
 The Tag task independently records 16/16 focused HtmlRenderer tests, 403/403 full solution tests, 14/14 compiled API contract tests and 112/112 Chrome/Edge × WebAssembly/InteractiveServer assertions, with zero browser cleanup leftovers. Its editable Penpot proposal review and exact-head hosted CI remain pending. This does not create a 19th representative Lab pilot, change the 18 representative-pilot count, increase the 16 families with Lab browser specimens, or alter the 0 fully accepted component-family count. The per-family Definition of Done remains mandatory.
 
 PropertyEditor #483 has its own issue-scoped evidence on task branch `v3/issue-483-propertyeditor` and PR #648 to `bluent-v3`: 713/713 full Release tests; 25/25 compiled CLR contract tests; and 34/34 local Chrome/WebAssembly browser assertions, including the live imperative API and collection-command helpers. Three editable Penpot boards are AI-reviewed, not independently signed by a human designer. These results are recorded in `componentIssueEvidence` in the coverage JSON, not in the representative `families` array. This does not add a 19th pilot or change 18/66/0. Exact-head hosted CI is being rerun after the base rebase; native Windows Contrast Themes and spoken screen-reader acceptance remain unclaimed.
+
+
+## Independent Issue #421 route/API inventory — 2026-12-21 checkpoint
+
+A separate per-component Demo route/API audit is recorded in [COMPONENT-DEMO-COVERAGE.md](COMPONENT-DEMO-COVERAGE.md), generated [route ledger](COMPONENT-DEMO-ROUTE-LEDGER.json), and [exception evidence](COMPONENT-DEMO-ROUTE-OVERRIDES.json). It analyzes the #494 compiled source census: 106 public candidates, 102 direct-API-covered dedicated routes, four documented exception candidates requiring owner disposition, zero partial and zero missing routes, zero duplicate Razor routes, and zero broken links across 66 Component navigation links.
+
+This issue-specific route/API result does **not** change the Component Lab family ledger above: 18 representative pilots / 66 source families / 0 fully accepted families. It does not declare Fluent v3 design approval, full route runtime, published GitHub Pages refresh behavior, or browser matrix acceptance. The route IA, Penpot provenance and unverified evidence boundaries are documented in [COMPONENT-DEMO-INFORMATION-ARCHITECTURE.md](../design/COMPONENT-DEMO-INFORMATION-ARCHITECTURE.md).

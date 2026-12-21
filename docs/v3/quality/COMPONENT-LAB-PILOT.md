@@ -874,3 +874,8 @@ Platform/family acceptance boundary: [Component Lab platform and per-family acce
 ## Issue #435 — v3 Switch source update (2026-11-18)
 
 The Component Lab Switch specimen now uses the dedicated v3 `BluentInputComponentBase<bool>` implementation, the native `input[type=checkbox][role=switch]` contract and a stable setting-oriented label. Its copyable example uses `SwitchLabelPosition.Before`; it no longer exposes the Checkbox-derived `UncheckedLabel` API. The source guard and live browser probe follow that API. The family remains `representative_only` in the 66-family ledger: this pilot does not imply full Switch-family acceptance, native Windows contrast approval or spoken assistive-technology acceptance. See the [Switch v3 implementation record](../components/switch.md), [#435](https://github.com/vrassouli/Bluent/issues/435) and the final `BLUENT-SWITCH-*` evidence set.
+
+
+## Separate #421 public component Demo inventory (2026-12-21)
+
+The shared Component Lab pilot remains the same 18 representative samples; the 66-family queue remains a separate roadmap inventory. In addition, the Issue #421 dedicated Demo route/API pass now has its own machine-readable census in [COMPONENT-DEMO-ROUTE-LEDGER.json](COMPONENT-DEMO-ROUTE-LEDGER.json) and summary in [COMPONENT-DEMO-COVERAGE.md](COMPONENT-DEMO-COVERAGE.md). The latest source audit identifies 102 direct-API-covered routes among 106 public candidates and four exception candidates awaiting owner disposition. This does not imply 102 accepted component families, visual design approval, browser runtime acceptance or GitHub Pages deployment acceptance.

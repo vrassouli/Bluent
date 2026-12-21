@@ -1,0 +1,24 @@
+@page "/components/toolbar-dividers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>ToolbarDivider | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="ToolbarDivider" Purpose="A structural separator between related commands inside Toolbar. It does not own interaction, focus or keyboard behavior." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="ToolbarDivider has no direct component parameters. It inherits the standard component attributes, including id, class, style, title and data attributes." SourcePath="ToolbarDividers.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Use ToolbarDivider only as a visual boundary between command groups. Do not assign a click handler or tabindex. The parent Toolbar retains its single composite keyboard/focus model." />
+    <h2 class="h4 mt-5">Horizontal and vertical separators</h2>
+    <section class="p-4 rounded-4 shadow-2"><Toolbar aria-label="Document commands">
+        <ToolbarButton Text="Open" Icon="@FluentIcons.FolderOpen" OnClick="@(() => SetMessage("Open"))" />
+        <ToolbarButton Text="Save" Icon="@FluentIcons.Save" OnClick="@(() => SetMessage("Save"))" />
+        <ToolbarDivider id="document-commands-divider" Class="toolbar-divider-example" Style="margin-inline: 8px" title="Document and edit command boundary" data-testid="toolbar-divider" />
+        <ToolbarButton Text="Undo" Icon="@FluentIcons.ArrowUndo" OnClick="@(() => SetMessage("Undo"))" />
+        <ToolbarButton Text="Redo" Icon="@FluentIcons.ArrowRedo" OnClick="@(() => SetMessage("Redo"))" />
+    </Toolbar><p class="small mt-3 mb-0" role="status" aria-live="polite">@_message</p></section>
+    <section class="p-4 rounded-4 shadow-2 mt-4"><Toolbar aria-label="Vertical document commands" Orientation="Orientation.Vertical" Style="height: 240px; width: 52px;">
+        <ToolbarButton MenuLabel="New" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => SetMessage("New"))" />
+        <ToolbarDivider title="Editing commands" />
+        <ToolbarButton MenuLabel="Cut" Icon="@FluentIcons.Cut" OnClick="@(() => SetMessage("Cut"))" />
+        <ToolbarButton MenuLabel="Copy" Icon="@FluentIcons.Copy" OnClick="@(() => SetMessage("Copy"))" />
+    </Toolbar></section>
+    <p class="small text-muted mt-4">ToolbarDivider inherits unmatched native attributes. Its public surface is structural rather than a parameterized widget.</p>
+</div></div>
+@code { private string _message = "Choose a command."; private void SetMessage(string value) => _message = $"{value} invoked."; }

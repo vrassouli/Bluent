@@ -1,4 +1,4 @@
-@page "/components/message-bars"
+﻿@page "/components/message-bars"
 @namespace Bluent.UI.Demo.Pages.Components
 
 <PageTitle>Message Bars</PageTitle>
@@ -17,6 +17,7 @@
         <p>Dismissed can be controlled by the parent and updated in either direction.</p>
         <section class="p-7 rounded-5 shadow-3">
             <MessageBar Type="MessageBarType.Success"
+                        DismissButtonLabel="Dismiss save notification"
                         Dismissable
                         @bind-Dismissed="_boundDismissed">
                 <ChildContent>

@@ -1,4 +1,4 @@
-@page "/components/masked-fields"
+﻿@page "/components/masked-fields"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Forms
@@ -18,7 +18,7 @@
         <section class="p-4 rounded-4 shadow-2">
             <Label Text="Mobile number" for="masked-phone" Class="d-block mb-1" />
             <MaskedField Mask="^09\d{2}-\d{3}-\d{4}$" @bind-Value="_phone" BindValueEvent="oninput"
-                         id="masked-phone" Style="width: 100%;" aria-describedby="masked-phone-help" />
+                         id="masked-phone" AsciiDigits Style="width: 100%;" aria-describedby="masked-phone-help" />
             <p id="masked-phone-help" class="text-secondary small mt-2 mb-0">Type 11 digits. The 09 prefix and hyphens are inserted once. Typing an expected separator is consumed instead of duplicated.</p>
             <p id="masked-phone-value" class="small mt-2 mb-0" role="status">Bound formatted value: @_phone</p>
         </section>
@@ -80,7 +80,7 @@
         <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa">
             <Label Text="کد پیگیری" for="masked-rtl" Class="d-block mb-1" />
             <MaskedField Mask="^\d{3}-\d{2}$" @bind-Value="_rtlCode" BindValueEvent="oninput"
-                         id="masked-rtl" dir="ltr" Style="width: 100%;"
+                         id="masked-rtl" dir="ltr" ArabicToPersianConversion Style="width: 100%;"
                          aria-describedby="masked-rtl-help" />
             <p id="masked-rtl-help" class="small text-secondary mt-2 mb-0">برچسب و متن راهنما از جهت صفحه پیروی می‌کنند؛ شناسهٔ عددی از چپ به راست نمایش داده می‌شود.</p>
         </section>

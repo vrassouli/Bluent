@@ -1,4 +1,4 @@
-@page "/components/drawers"
+﻿@page "/components/drawers"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Components
 @using Bluent.UI.Components.DrawerComponent
@@ -74,6 +74,33 @@
                     Appearance="ButtonAppearance.Primary"
                     OnClick="OpenScopedRtlDrawer" />
         </section>
+        <h3>Direct Drawer API · named modal surface</h3>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <p class="mb-3">This example uses the Drawer component directly. Tab and Shift+Tab stay in the named modal surface, Escape closes it, and initial focus moves to the first field.</p>
+            <Button Text="Open direct Drawer" Appearance="ButtonAppearance.Primary" OnClick="OpenDirectApiDrawer" />
+            <Drawer @ref="_directApiDrawer"
+                    Position="DrawerPosition.End"
+                    Size="DrawerSize.Medium"
+                    IsModal="true"
+                    AccessibleName="Direct API example"
+                    AccessibleDescription="Edit the workspace note, then close the surface."
+                    CloseButtonLabel="Close direct API example"
+                    EnableModalKeyboard="true"
+                    InitialFocusTargetId="drawer-direct-api-note"
+                    OnClose="OnDirectApiDrawerClosed">
+                <DrawerContent Title="Workspace note">
+                    <ChildContent>
+                        <Label Text="Workspace note" for="drawer-direct-api-note" />
+                        <input id="drawer-direct-api-note" class="form-control" @bind="_directApiNote" />
+                    </ChildContent>
+                    <FooterContent>
+                        <Button Text="Close Drawer" Appearance="ButtonAppearance.Primary" OnClick="CloseDirectApiDrawer" />
+                    </FooterContent>
+                </DrawerContent>
+            </Drawer>
+            <p class="small mt-3 mb-0" role="status" aria-live="polite">@_directApiDrawerStatus</p>
+        </section>
+
         <h3>Responsive</h3>
         <section class="p-7 rounded-5 shadow-3">
             <div class="container-fluid">
@@ -102,6 +129,9 @@
     private DrawerSize _size = DrawerSize.Small;
     private Drawer? _responsiveDrawer;
     private Drawer? _dismisslessDrawer;
+    private Drawer? _directApiDrawer;
+    private string _directApiNote = "Review the submitted request";
+    private string _directApiDrawerStatus = "The direct Drawer is closed.";
 
     [Inject] private IDrawerService DrawerService { get; set; } = default!;
     [Inject] private IToastService ToastService { get; set; } = default!;
@@ -138,6 +168,16 @@
             "Dynamic content parameters",
             parameters,
             options => options.SetAccessibleDrawer("Dynamic content parameters", "Close dynamic content parameters"));
+    }
+
+    private void OpenDirectApiDrawer() => _directApiDrawer?.Open();
+
+    private void CloseDirectApiDrawer() => _directApiDrawer?.Close("consumer-close");
+
+    private Task OnDirectApiDrawerClosed(dynamic? result)
+    {
+        _directApiDrawerStatus = $"OnClose callback received: {result ?? "dismissed"}. Note: {_directApiNote}";
+        return Task.CompletedTask;
     }
 
     private void OpenDismisslessDrawer() => _dismisslessDrawer?.Open();

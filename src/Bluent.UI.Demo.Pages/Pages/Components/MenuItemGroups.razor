@@ -1,0 +1,31 @@
+@page "/components/menu-item-groups"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>MenuItemGroup | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="MenuItemGroup" Purpose="A titled grouping for related MenuItem children inside a MenuList." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title (required) and ChildContent (RenderFragment). It receives MenuList context from its parent." SourcePath="MenuItemGroups.razor" Notes="MenuItemGroup receives MenuList context and groups related command entries. Its consumer surface is the titled ChildContent composition." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <h2 class="h4 mt-5">Grouped commands</h2>
+    <section class="p-4 rounded-4 shadow-2"><MenuList aria-label="Grouped actions">
+        <MenuItemGroup Title="Document">
+            <MenuItem Title="New" Icon="@FluentIcons.DocumentAdd" OnClick="@(() => Select("New document"))" />
+            <MenuItem Title="Open" Icon="@FluentIcons.FolderOpen" OnClick="@(() => Select("Open document"))" />
+            <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => Select("Save document"))" />
+        </MenuItemGroup>
+        <MenuItemGroup Title="Collaboration">
+            <MenuItem Title="Share" Icon="@FluentIcons.Share" OnClick="@(() => Select("Share"))" />
+            <MenuItem Title="Copy link" Icon="@FluentIcons.Copy" OnClick="@(() => Select("Copy link"))" />
+        </MenuItemGroup>
+    </MenuList><p class="small mt-3 mb-0" role="status" aria-live="polite">@_status</p></section>
+    <h2 class="h4 mt-5">RTL group title and commands</h2>
+    <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa"><MenuList aria-label="گروه فرمان‌ها">
+        <MenuItemGroup Title="پرونده">
+            <MenuItem Title="پرونده جدید" OnClick="@(() => Select("پرونده جدید"))" />
+            <MenuItem Title="ذخیره" OnClick="@(() => Select("ذخیره"))" />
+        </MenuItemGroup>
+    </MenuList></section>
+</div></div>
+@code {
+    private string _status = "Choose a grouped command.";
+    private void Select(string item) => _status = $"{item} selected.";
+}

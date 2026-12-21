@@ -1,4 +1,4 @@
-@page "/components/dock-panels"
+﻿@page "/components/dock-panels"
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @using Bluent.UI.Components
 @namespace Bluent.UI.Demo.Pages.Components
@@ -61,7 +61,10 @@
                                      BottomMinSize="104"
                                      BottomMaxSize="240">
                     <Start>
-                        <DockContainer DockName="navigation" Class="dock-demo-container h-100" />
+                        <DockContainer DockName="navigation"
+                                        DefaultSize="240"
+                                        @bind-DockMode="_navigationDockMode"
+                                        Class="dock-demo-container h-100" />
                     </Start>
                     <StartSide>
                         <DockBar DockName="navigation"
@@ -221,7 +224,18 @@
 </div>
 
 <DockPanel DockName="navigation" Icon="@FluentIcons.Folder" Title="Explorer">
+    <HeaderContent>
+        <div class="d-flex align-items-center gap-2">
+            <Icon Value="@FluentIcons.FolderOpen" aria-hidden="true" />
+            <span class="fw-semibold">Workspace explorer</span>
+        </div>
+    </HeaderContent>
+    <MoreActionsContent>
+        <Button Text="Refresh explorer" Size="ButtonSize.Small" OnClick="RefreshExplorer" />
+    </MoreActionsContent>
+    <ChildContent>
     <div class="p-3">
+        <p class="small text-body-secondary" role="status">@_explorerStatus</p>
         <strong class="small text-body-secondary">PROJECT</strong>
         <ul class="list-unstyled mt-2 mb-0">
             <li class="py-2"><Icon Value="@FluentIcons.FolderOpen" aria-hidden="true" /> src</li>
@@ -259,6 +273,7 @@
             </div>
         </DockPanel>
     </div>
+    </ChildContent>
 </DockPanel>
 <DockPanel DockName="navigation" Icon="@FluentIcons.Search" Title="Search">
     <div class="p-3">
@@ -589,4 +604,9 @@
     }
 
     private sealed record DockDemoRecord(int Id, string Title, bool IsComplete);
+    private DockMode _navigationDockMode = DockMode.Pinned;
+    private string _explorerStatus = "Explorer actions are ready.";
+
+    private void RefreshExplorer() => _explorerStatus = "Explorer refreshed from the DockPanel action area.";
+
 }

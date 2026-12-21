@@ -1,4 +1,4 @@
-@page "/components/labels"
+﻿@page "/components/labels"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.ComponentModel
 @using System.ComponentModel.DataAnnotations
@@ -26,7 +26,7 @@
         <section class="p-7 rounded-5 shadow-3">
             <div class="d-flex justify-content-evenly">
                 <Label ForExpression="() => RequiredProperty" Required="LabelRequiredState.Auto" />
-                <Label Text="Explicitly required" Required="LabelRequiredState.Required" />
+                <Label Text="Explicitly required" Required="LabelRequiredState.Required" RequiredSymbol="Required" />
                 <Label Text="Not required" Required="LabelRequiredState.NotRequired" />
             </div>
         </section>

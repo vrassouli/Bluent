@@ -1,0 +1,18 @@
+@page "/components/chart-tooltips"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Tooltip | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Tooltip" Purpose="Enables or disables the Chart.js tooltip plugin for a parent Chart. The chart owns pointer and keyboard interaction; Tooltip only configures the plugin." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Enabled (bool). Chart is the required cascading parent." SourcePath="ChartTooltips.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Tooltip is not a separate popup surface and has no independent event API. Important values must remain available through an accessible summary/table even when tooltips are disabled." />
+    <h2 class="h4 mt-5">Tooltip enabled state</h2>
+    <section class="p-4 rounded-4 shadow-2"><label class="form-check mb-3"><input class="form-check-input" type="checkbox" @bind="_enabled" /> Enable chart tooltip</label>
+        <Chart role="img" aria-label="Service requests by weekday; values are also listed in the table below"><Title Text="Service requests" /><Tooltip Enabled="@_enabled" /><Legend Position="Position.Bottom" /><XScale Text="Weekday" /><YScale Text="Requests" /><Dataset Data="@_requests" Label="Requests" BorderColor="#1267B4" BackgroundColor="rgba(18,103,180,.25)" /></Chart>
+        <table class="table table-sm mt-3"><caption>Requests by weekday</caption><thead><tr><th>Day</th><th>Requests</th></tr></thead><tbody>@foreach(var item in _requests) { <tr><th scope="row">@item.Key</th><td>@item.Value</td></tr> }</tbody></table>
+    </section>
+</div></div>
+@code {
+    private bool _enabled = true;
+    private readonly Dictionary<string,double> _requests = new() { ["Mon"] = 18, ["Tue"] = 24, ["Wed"] = 21, ["Thu"] = 29, ["Fri"] = 34 };
+}

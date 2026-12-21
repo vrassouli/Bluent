@@ -7,6 +7,7 @@
             <Tab Text="@Label("Home")" Icon="@FluentIcons.Home" Href="@Navigation.BaseUri" Match="NavLinkMatch.All" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Getting started")" Icon="@FluentIcons.BookOpen" Href="getting-started" Orientation="Orientation.Vertical" />
             <Tab Text="Component Lab (v3)" Icon="@FluentIcons.Apps" Href="component-lab" Orientation="Orientation.Vertical" />
+            <Tab Text="All components" Icon="@FluentIcons.Grid" Href="components" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Charts")" Icon="@FluentIcons.ChartMultiple" Href="components/charts" Orientation="Orientation.Vertical" />
             <Tab Text="@Label("Diagrams")" Icon="@FluentIcons.Diagram" Href="components/diagrams" Orientation="Orientation.Vertical" />
         </TabList>
@@ -70,6 +71,7 @@
             <h2 class="nav-group-title">Navigation</h2>
         }
         <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
+        <Tab Text="@Label("Accordion panels")" Icon="@FluentIcons.PanelRight" Href="components/accordion-panels" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Breadcrumbs")" Icon="@FluentIcons.DocumentChevronDouble" Href="components/breadcrumbs" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Menus")" Icon="@FluentIcons.TextBulletListSquare" Href="components/menus" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Nav lists")" Icon="@FluentIcons.Navigation" Href="components/nav-lists" Orientation="Orientation.Vertical" />
@@ -78,6 +80,18 @@
         <Tab Text="@Label("Trees")" Icon="@FluentIcons.TextBulletListTree" Href="components/trees" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Tree items")" Icon="@FluentIcons.TextBulletListTree" Href="components/tree-items" Orientation="Orientation.Vertical" />
         <Tab Text="@Label("Wizards")" Icon="@FluentIcons.SlideTextSparkle" Href="components/wizards" Orientation="Orientation.Vertical" />
+        </TabList>
+    </section>
+
+    <section class="nav-group">
+        @if (Expanded)
+        {
+            <h2 class="nav-group-title">Multi-document tabs</h2>
+        }
+        <TabList Appearance="TabListAppearance.Subtle" Size="TabListSize.Small" Orientation="Orientation.Vertical">
+            <Tab Text="MdiTab" Icon="@FluentIcons.TabDesktop" Href="components/mdi-tabs" Orientation="Orientation.Vertical" />
+            <Tab Text="MdiTabList" Icon="@FluentIcons.TabDesktop" Href="components/mdi-tab-lists" Orientation="Orientation.Vertical" />
+            <Tab Text="MdiTabToolbarItem" Icon="@FluentIcons.Apps" Href="components/mdi-tab-toolbar-items" Orientation="Orientation.Vertical" />
         </TabList>
     </section>
 

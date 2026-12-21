@@ -1,0 +1,18 @@
+@page "/components/chart-y-scales"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>YScale | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="YScale" Purpose="Configures the vertical value axis of its cascading Chart. It inherits the shared Scale parameters; the chart owns numeric order, canvas and accessible alternative." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Inherited Display (bool) and Text (string?). No additional YScale-specific direct parameter or EventCallback. Chart is required cascading context." SourcePath="ChartYScales.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="YScale is a keyed configuration child (y), not a standalone scale widget. Dataset owns numeric values and axis category meaning; RTL does not reverse numeric data." />
+    <h2 class="h4 mt-5">Vertical axis visibility and title</h2>
+    <section class="p-4 rounded-4 shadow-2"><div class="row g-3 mb-3"><div class="col"><label for="yscale-title" class="form-label">Axis title</label><input id="yscale-title" class="form-control" @bind="_text" @bind:event="oninput" /></div><div class="col-auto d-flex align-items-end"><label class="form-check mb-2"><input class="form-check-input" type="checkbox" @bind="_display" /> Display</label></div></div>
+        <Chart role="img" aria-label="Quarterly totals with configurable vertical axis"><Title Text="Quarterly totals" /><XScale Text="Quarter" /><YScale Text="@_text" Display="@_display" /><Dataset Data="@_values" Label="Total" /></Chart>
+    </section>
+</div></div>
+@code {
+    private string _text = "Total · units";
+    private bool _display = true;
+    private readonly Dictionary<string,double> _values = new() { ["Q1"] = 180, ["Q2"] = 220, ["Q3"] = 205, ["Q4"] = 268 };
+}

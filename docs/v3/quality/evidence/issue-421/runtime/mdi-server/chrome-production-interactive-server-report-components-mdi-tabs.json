@@ -1,0 +1,238 @@
+{
+  "issue": 421,
+  "sourceCommit": "8c7e54bd4d3951706723459cfcae1cfe2750eb11",
+  "browser": "Chrome headless via DevTools Protocol",
+  "mode": "Release-published ASP.NET Core InteractiveServer; ASPNETCORE_ENVIRONMENT=Production",
+  "route": "/components/mdi-tabs",
+  "routeLabel": "components-mdi-tabs",
+  "viewports": [
+    "1440x1000",
+    "320x900"
+  ],
+  "checks": [
+    {
+      "name": "Production-published InteractiveServer renders direct MDI component route and recovers after full refresh",
+      "pass": true,
+      "detail": {
+        "route": "/components/mdi-tabs",
+        "environment": "Production"
+      }
+    },
+    {
+      "name": "Fixed-ID document opens and is selected through an interactive Blazor event",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening same fixed ID selects existing tab, no duplicate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Two same-type documents get distinct stable tab elements",
+      "pass": true,
+      "detail": [
+        "f272f5c9f",
+        "f63cf3ef9"
+      ]
+    },
+    {
+      "name": "Four separate documents remain concurrently open",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Dynamic parameter update propagates to open document",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Manager replacement preserves document instance state",
+      "pass": true,
+      "detail": {
+        "countBefore": "4",
+        "countAfterSwap": "4"
+      }
+    },
+    {
+      "name": "Document command still works after manager replacement",
+      "pass": true,
+      "detail": {
+        "countAfterSwap": "4",
+        "countAfterCommand": "5"
+      }
+    },
+    {
+      "name": "320px viewport keeps tab items in More without document horizontal scroll",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "documentWidth": 320,
+        "clientWidth": 320,
+        "host": {
+          "width": 280,
+          "scrollWidth": 280
+        },
+        "overflow": {
+          "width": 280,
+          "scrollWidth": 280
+        },
+        "items": {
+          "width": 248,
+          "scrollWidth": 248,
+          "count": 4,
+          "children": [
+            {
+              "class": "tab-item-container",
+              "width": 152.8125,
+              "display": "flex",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container\"><button type=\"button\" data-mdi-tab-id=\"doc1_id\" id=\"f272f5"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 1",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f2d3a99"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Document 2",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"f23d04d"
+            },
+            {
+              "class": "tab-item-container overflowing",
+              "width": 0,
+              "display": "none",
+              "text": "Parameterized document · revision 1*",
+              "html": "<div class=\"tab-item-container overflowing\"><button type=\"button\" data-mdi-tab-id=\"paramet"
+            }
+          ]
+        },
+        "trigger": {
+          "display": "flex",
+          "visible": true,
+          "label": "More tabs"
+        },
+        "overflowing": [
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 1",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Document 2",
+            "display": "none"
+          },
+          {
+            "class": "tab-item-container overflowing",
+            "text": "Parameterized document · revision 1*",
+            "display": "none"
+          }
+        ],
+        "tabs": [
+          {
+            "id": "f272f5c9f",
+            "text": "Document 1",
+            "rect": 126.8125,
+            "display": "flex"
+          },
+          {
+            "id": "f63cf3ef9",
+            "text": "Document 1",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f41f9b9c6",
+            "text": "Document 2",
+            "rect": 0,
+            "display": "flex"
+          },
+          {
+            "id": "f76b4cc3f",
+            "text": "Parameterized document · revision 1*",
+            "rect": 0,
+            "display": "flex"
+          }
+        ]
+      }
+    },
+    {
+      "name": "More tabs trigger is keyboard focusable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "More tabs menu exposes overflowed document tabs",
+      "pass": true,
+      "detail": {
+        "items": [
+          "Opening document…",
+          "Opening document…",
+          "Opening document…",
+          "Opening document…*"
+        ],
+        "expanded": "true",
+        "menuText": "Opening document…\nOpening document…\nOpening document…*",
+        "triggerDiagnostic": {
+          "html": "<button type=\"button\" aria-label=\"More tabs\" id=\"f375b054f\" class=\"bui-button icon transparent overflow-button align-self-center\" aria-haspopup=\"menu\" aria-controls=\"f375b054f_surface\" data-bui-managed-menu-trigger=\"true\" aria-expanded=\"false\" style=\"\"><!--!--><i aria-hidden=\"true\" id=\"f49a23d9b\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_filled active-icon\"></i><!--!--><i aria-hidden=\"true\" id=\"f4679cc1f\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i></button>",
+          "rect": {
+            "x": 268,
+            "y": 858.25,
+            "width": 32,
+            "height": 32
+          },
+          "centerHit": "<i aria-hidden=\"true\" id=\"f4679cc1f\" class=\"bui-icon icon-ic_fluent_more_horizontal_20_regular icon\"></i>",
+          "centerHitIsTrigger": true,
+          "disabled": false,
+          "expanded": "false",
+          "haspopup": "menu",
+          "controls": "f375b054f_surface",
+          "surface": "<div id=\"f375b054f_surface\" class=\"bui-popover-surface hidden default bottom-end\" data-bui-v3-modal-trigger=\"f375b054f\"><!--!--><!--!--><div aria-label=\"Menu\" id=\"f6c60b4e7\" class=\"bui-menu-list overflow-menu\" role=\"menu\"><!--!--><!--!--><!--!--><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"doc1_id\" id=\"f2e884ba1\" class=\"menu-item\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f2d3a9940\" id=\"f376d7af\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"f23d04d39\" id=\"f641f39ec\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…</div></div><!--!--><!--!--><!--!--><div data-mdi-tab-id=\"parameterized-doc\" id=\"f19583bb7\" class=\"menu-item overflowing\" role=\"menuitem\" tabindex=\"-1\"><div class=\"title\">Opening document…*</div></div></div><!--!--><div class=\"arrow\"></div></div>",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      }
+    },
+    {
+      "name": "Escape dismisses More tabs menu and restores focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Closing active tab restores DOM focus to newly selected tab",
+      "pass": true,
+      "detail": {
+        "closeState": {
+          "label": "Close Parameterized document · revision 1*",
+          "focusedBefore": true
+        },
+        "focusState": {
+          "selectedId": "f76b4cc3f",
+          "focusedId": "f76b4cc3f",
+          "selectedText": "Waiting...*",
+          "activeRole": "tab",
+          "restored": true
+        }
+      }
+    },
+    {
+      "name": "No uncaught JS, console, or HTTP errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "soak": {
+    "status": "not-run",
+    "reason": "The 30-cycle shared MDI open/close soak timed out on both the new route and the legacy compatibility control route; it is recorded separately from route/circuit acceptance."
+  },
+  "passed": 14,
+  "failed": 0,
+  "capturedAt": "2026-12-21T17:18:11.754Z"
+}

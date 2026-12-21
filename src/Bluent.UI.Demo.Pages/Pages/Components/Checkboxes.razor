@@ -1,4 +1,4 @@
-@page "/components/checkboxes"
+﻿@page "/components/checkboxes"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Components.Forms
@@ -39,7 +39,8 @@
                       @bind-Value="_selectAll"
                       id="checkbox-select-all"
                       Label="Select all rows"
-                      aria-describedby="checkbox-select-all-state" />
+                      IndeterminateLabel="Some rows selected"
+                       aria-describedby="checkbox-select-all-state" />
             <p id="checkbox-select-all-state" class="mt-3 mb-0" role="status">
                 Model value: @(_selectAll switch { null => "null (Mixed)", true => "true (Checked)", false => "false (Unchecked)" })
             </p>

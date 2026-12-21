@@ -1,4 +1,4 @@
-@page "/components/diagrams"
+﻿@page "/components/diagrams"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Diagrams.Tools.Drawings.Diagram
 
@@ -43,6 +43,7 @@
              Tool="Tool"
              CommandManager="_commandManager"
              OnToolOperationCompleted="ToolOperationCompleted"
+             OnSelectionChanged="OnDiagramSelectionChanged"
              Selection="Core.SelectionMode.Multiple"
              AllowDrag
              AllowPan
@@ -56,8 +57,15 @@
                 <circle cx="10" cy="0" r="0.5" stroke-width="0.5" stroke="none" fill="var(--colorNeutralStrokeAccessible)"></circle>
             </pattern>
         </Defs>
+        <ConnectorMarkerEnd>
+            <path d="M 1 4 L 12 10 L 1 16 Z"
+                  fill="var(--colorBrandBackground)"
+                  stroke="var(--colorBrandStroke1)"
+                  stroke-width="1" />
+        </ConnectorMarkerEnd>
         <ChildContent>
             <rect width="100%" height="100%" fill="url(#grid-pattern)"></rect>
         </ChildContent>
     </Diagram>
+    <p class="small mt-2 mb-0" role="status" aria-live="polite">@_selectionStatus</p>
 </Stack>

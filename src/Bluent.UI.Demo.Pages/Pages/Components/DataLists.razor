@@ -1,4 +1,4 @@
-@page "/components/data-lists"
+﻿@page "/components/data-lists"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.Core
 @using Bluent.UI.Demo.Pages.Components.ViewModels
@@ -61,6 +61,7 @@
                       ItemsProvider="LoadPeopleAsync"
                       ItemKey="person => person.Id"
                       @bind-SelectedData="_selectedPeople"
+                      SelectedItemsChanged="OnSelectedListItemsChanged"
                       SelectionMode="SelectionMode.Multiple"
                       ItemsSize="56"
                       Style="height: 300px; overflow-y: auto;"
@@ -86,6 +87,7 @@
             <p class="mt-3" aria-live="polite">
                 Selected records: @_selectedPeople.Count
             </p>
+            <p class="small mb-0" role="status" aria-live="polite">ItemsList.SelectedItemsChanged snapshot: @_selectedListItemCount item(s).</p>
             @if (_selectedPeople.Count > 0)
             {
                 <ul class="data-list-demo-selection">
@@ -124,6 +126,13 @@
     private List<DataGridSampleModel> _selectedPeople = [];
     private DataList<DataGridSampleModel>? _remoteList;
     private bool _simulateProviderFailure;
+    private int _selectedListItemCount;
+
+    private Task OnSelectedListItemsChanged(IEnumerable<Bluent.UI.Components.ListItem> selectedItems)
+    {
+        _selectedListItemCount = selectedItems.Count();
+        return Task.CompletedTask;
+    }
 
     private async ValueTask<ItemsProviderResult<DataGridSampleModel>> LoadPeopleAsync(ItemsProviderRequest request)
     {

@@ -1,4 +1,4 @@
-@page "/components/hierarchy-item-browsers"
+﻿@page "/components/hierarchy-item-browsers"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Utilities
 
@@ -34,7 +34,11 @@
                                   OnRenameItem="RenameItemAsync"
                                   OnDeleteItem="DeleteItemAsync"
                                   EmptyMessage="This location is empty."
-                                  LabelTitle="File name"
+
+                                  HideCancel="false"
+                                  ItemIcon="@FluentIcons.Document"
+                                  RootItemIcon="@FluentIcons.Folder"
+                                  RootItemExpandedIcon="@FluentIcons.FolderOpen"LabelTitle="File name"
                                   SelectButtonTitle="Use this name"
                                   CancelButtonTitle="Cancel"
                                   CreateButtonTitle="New folder"

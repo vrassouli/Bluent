@@ -1,0 +1,18 @@
+@page "/components/mdi-tab-toolbar-items"
+@using Bluent.UI.Demo.Pages.Pages.Mdi
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Pages.Layout.MdiInteractiveLayout
+
+<PageTitle>MdiTabToolbarItem | Bluent</PageTitle>
+<div class="container-fluid pt-3">
+    <h1 class="h3">MdiTabToolbarItem</h1>
+    <p class="text-secondary">The selected document's command collection is rendered inside the shared Toolbar. Use the command-manager replacement and document open/close controls below to exercise dynamic command state, enabled state, dividers and overflow.</p>
+    <nav class="d-flex flex-wrap gap-3 small mb-3" aria-label="MDI component demos">
+        <a href="/components">All components</a>
+        <a href="/components/mdi-tabs">MdiTab</a>
+        <a href="/components/mdi-tab-lists">MdiTabList</a>
+        <a href="/components/mdi-tab-toolbar-items">MdiTabToolbarItem</a>
+    </nav>
+</div>
+<MdiWorkspace />

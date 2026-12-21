@@ -1,4 +1,4 @@
-@page "/components/data-grids"
+﻿@page "/components/data-grids"
 @using Bluent.UI.Demo.Pages.Components.ViewModels
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @namespace Bluent.UI.Demo.Pages.Components
@@ -17,7 +17,8 @@
         <section class="p-7 rounded-5 shadow-3">
             <DataGrid @ref="_sortableGrid"
                       ItemsProvider="LoadSortableData"
-                      Style="height: 250px;"
+                      RowSize="48"
+                       Style="height: 250px;"
                       aria-label="People records">
                 <Columns>
                     <DataGridColumn TItem="DataGridSampleModel" Field="x => x.FirstName" Width="120" />
