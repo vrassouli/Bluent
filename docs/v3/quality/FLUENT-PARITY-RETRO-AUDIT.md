@@ -30,7 +30,7 @@ Keep three independent facts separate: (1) product delivery (child Issue Done an
 | Implemented; evidence/approval gap | Icon, Label, Link, TextField, NumericField, Checkbox, Switch, RadioGroup, MaskedField, OtpField, Slider, RangeSlider, Badge | 13 |
 | Confirmed implementation gap | None found | 0 |
 
-No new product Issue was created: this pass did not establish an untracked reproducible source defect that warrants a component task. Existing product Issues and foundation/quality dependencies remain the right owners.
+No new product Issue was created: this pass did not establish an untracked reproducible source defect that warrants a component task. Foundation checkpoint: #418 was completed through PR [#575](https://github.com/vrassouli/Bluent/pull/575), merged on 2026-11-29. It delivers D1–D5 contracts and the opt-in semantic token bridge under `[data-bui-v3-tokens]`; it does not automatically migrate every component. Issue [#424](https://github.com/vrassouli/Bluent/issues/424) owns the broader v2.x → v3 consumer migration path. The current component-level alias usage is recorded per family below.
 
 ## 18-family status matrix
 
@@ -38,12 +38,12 @@ No new product Issue was created: this pass did not establish an untracked repro
 |---|---|---|---|---|
 | Button | [#428](https://github.com/vrassouli/Bluent/issues/428) / #554 | fluent-button — direct semantic counterpart; Bluent API/composition is not DOM-identical. | Maintainer accepted scoped design; Penpot pages 9,19–25,38; page 46 keyboard contract. | **Verified within accepted scope** |
 | Icon | [#429](https://github.com/vrassouli/Bluent/issues/429) / #558 | No generic fluent-icon element in pinned Web Components package; compare glyph asset catalogue, not component API. | Penpot page 47 three boards DESIGN APPROVED; Fluent asset comparison scoped. | **Implemented; evidence/approval gap** |
-| Label | [#430](https://github.com/vrassouli/Bluent/issues/430) / #560 | Fluent 2 Field/Label pattern; no assumed one-to-one Blazor API. | Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following source-backed review against PR #560 on 2026-12-21; #418 token approval and native OS/AT remain open. | **Implemented; evidence/approval gap** |
-| Link | [#431](https://github.com/vrassouli/Bluent/issues/431) / #561 | Fluent 2 Link guidance/native-anchor pattern; API/DOM are Bluent-specific. | Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561; #418 candidate tokens and native OS/AT remain unapproved/unverified. | **Implemented; evidence/approval gap** |
-| TextField | [#432](https://github.com/vrassouli/Bluent/issues/432) / #562 | Direct fluent-text-field counterpart; Bluent adds InputBase/EditContext semantics. | Penpot pages 16–20 exist; some variant boards DRAFT. | **Implemented; evidence/approval gap** |
-| NumericField | [#433](https://github.com/vrassouli/Bluent/issues/433) / #563 | Related Fluent Number Field/WAI-ARIA spinbutton; Blazor InputBase contract differs. | Six engineering baseline boards accepted; theme/contrast board DRAFT under #418. | **Implemented; evidence/approval gap** |
+| Label | [#430](https://github.com/vrassouli/Bluent/issues/430) / #560 | Fluent 2 Field/Label pattern; no assumed one-to-one Blazor API. | Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following source-backed review against PR #560 on 2026-12-21. #418 D1 primary/disabled text aliases are merged; the Label-only required-marker role remains outside the public bridge. Native OS/AT remains unverified. | **Implemented; evidence/approval gap** |
+| Link | [#431](https://github.com/vrassouli/Bluent/issues/431) / #561 | Fluent 2 Link guidance/native-anchor pattern; API/DOM are Bluent-specific. | Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561. #418 D2 Link foreground aliases and D3 focus host contract are merged in the opt-in bridge; the Link stylesheet still consumes legacy Fluent variables pending any separate #424 consumer migration. Native OS/AT remains unverified. | **Implemented; evidence/approval gap** |
+| TextField | [#432](https://github.com/vrassouli/Bluent/issues/432) / #562 | Direct fluent-text-field counterpart; Bluent adds InputBase/EditContext semantics. | The 28-state matrix and task-specific #432 design/API decisions were accepted by delegated review on 2026-11-14. Pages 17–20 and the auxiliary placeholder/contrast studies retain DRAFT visual-board labels; those labels are not a pending core #432 design decision. #418 now provides the opt-in placeholder alias; TextField still uses the pinned Fluent source variable directly, with consumer migration tracked separately by #424. | **Implemented; evidence/approval gap** |
+| NumericField | [#433](https://github.com/vrassouli/Bluent/issues/433) / #563 | Related Fluent Number Field/WAI-ARIA spinbutton; Blazor InputBase contract differs. | Six engineering baseline boards accepted; the separate NumericField theme/contrast board remains DRAFT. #418 D1–D5 opt-in foundation contracts have since merged; this family-specific study is not an open #418 dependency. | **Implemented; evidence/approval gap** |
 | Checkbox | [#434](https://github.com/vrassouli/Bluent/issues/434) / #564 | Direct fluent-checkbox semantic counterpart; Bluent retains native input/validation details. | Penpot pages 56–57 DESIGN DECIDED 2026-11-17 for #434 only. | **Implemented; evidence/approval gap** |
-| Switch | [#435](https://github.com/vrassouli/Bluent/issues/435) / #565 | Direct fluent-switch pattern; API not identical. | Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL; #418 token approval and human sign-off remain separate. | **Implemented; evidence/approval gap** |
+| Switch | [#435](https://github.com/vrassouli/Bluent/issues/435) / #565 | Direct fluent-switch pattern; API not identical. | Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL. #418 opt-in foundation contracts are merged; this does not claim Switch-specific alias adoption or human sign-off. | **Implemented; evidence/approval gap** |
 | RadioGroup | [#436](https://github.com/vrassouli/Bluent/issues/436) / #566 | Related fluent-radio-group/fluent-radio group-option pattern. | Penpot page 59 and all three boards are AI REVIEWED following delegated review on 2026-11-19; this is task-scoped AI review, not human sign-off. | **Implemented; evidence/approval gap** |
 | SelectField | [#437](https://github.com/vrassouli/Bluent/issues/437) / #568 | Direct fluent-select pattern; native browser popup/keyboard intentionally retained. | Penpot page 60 has three boards DESIGN APPROVED 2026-11-20. | **Verified within accepted scope** |
 | DateField | [#438](https://github.com/vrassouli/Bluent/issues/438) / #569 | Pattern-level Fluent Field/Input/Calendar guidance; no one-to-one DateField custom element. | Penpot page 61 boards DESIGN APPROVED. | **Verified within accepted scope** |
@@ -53,7 +53,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 | Slider | [#442](https://github.com/vrassouli/Bluent/issues/442) / #577 | Direct fluent-slider / fluent-slider-label reference; no range-slider counterpart implied. | Penpot page 65 boards AI REVIEWED / TASK ACCEPTED; pinned Fluent 3.1.3 visual comparison. | **Implemented; evidence/approval gap** |
 | RangeSlider | [#443](https://github.com/vrassouli/Bluent/issues/443) / #579, #580 | Deliberate Bluent two-thumb extension; pinned @fluentui/web-components@3.1.3 has no separate RangeSlider element. | Owner-delegated design/product acceptance recorded in RANGESLIDER-REVIEW-2026-11-30.md and editable boards. | **Implemented; evidence/approval gap** |
 | FileSelect | [#444](https://github.com/vrassouli/Bluent/issues/444) / #581 | Native file input composition; no one-to-one FileSelect Web Component. Accept is browser chooser hint only. | Penpot page 66 has 3 editable boards; owner-delegated ACCEPT decision recorded. | **Verified within accepted scope** |
-| Badge | [#445](https://github.com/vrassouli/Bluent/issues/445) / #582 | Direct fluent-badge pattern; keep Bluent appearance semantics/token dependency explicit. | Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL; the stale page title has been corrected on 2026-12-21. | **Implemented; evidence/approval gap** |
+| Badge | [#445](https://github.com/vrassouli/Bluent/issues/445) / #582 | Direct fluent-badge pattern; keep Bluent appearance semantics/token dependency explicit. | Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL; the stale page title has been corrected on 2026-12-21. #418 merged its opt-in bridge but deliberately excludes a general Danger text foreground; Badge Danger remains a family-owned gap. | **Implemented; evidence/approval gap** |
 
 ## Family evidence and remaining work
 
@@ -106,7 +106,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged; native label, required marker, localized Info action and shared Popover focus/ARIA lifecycle implemented.
 - **Fluent crosswalk:** Fluent 2 Field/Label pattern; no assumed one-to-one Blazor API.
-- **Design / UX:** Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following source-backed review against PR #560 on 2026-12-21; #418 token approval and native OS/AT remain open.
+- **Design / UX:** Penpot pages 48–49 are AI REVIEWED · V3 PROPOSAL following source-backed review against PR #560 on 2026-12-21. #418 D1 primary/disabled text aliases are merged; the Label-only required-marker role remains outside the public bridge. Native OS/AT remains unverified.
 - **API:** API verified.
 - **Accessibility / keyboard:** Native label association and Popover Escape/focus restoration source-backed; native OS/spoken AT absent.
 - **RTL:** RTL/logical spacing; fa-IR browser reports.
@@ -114,8 +114,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** 10/10 Label contract; 38/38 Release tests; Chrome/Edge + fa-IR JSON retained.
 - **Evidence:** [label.md](../components/label.md); [BLUENT-LABEL-CHROME.json](evidence/BLUENT-LABEL-CHROME.json); [BLUENT-LABEL-CHROME-FA-IR.json](evidence/BLUENT-LABEL-CHROME-FA-IR.json); [BLUENT-LABEL-EDGE.json](evidence/BLUENT-LABEL-EDGE.json); [BLUENT-LABEL-EDGE-FA-IR.json](evidence/BLUENT-LABEL-EDGE-FA-IR.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** #418 token values remain separate; native Windows Contrast Themes and spoken screen-reader result are not claimed.
-- **Next action:** Keep the AI-reviewed proposal record; add native contrast/spoken AT evidence or a scoped waiver; keep #418 token ownership separate.
+- **Remaining gaps:** Label-only required-marker semantics are intentionally outside the #418 public token bridge; native Windows Contrast Themes and spoken screen-reader result are not claimed.
+- **Next action:** Keep the AI-reviewed proposal record; add native contrast/spoken AT evidence or a scoped waiver. Do not reopen the completed #418 foundation for the Label-only marker role.
 
 ### Link — Issue #431 / PR #561
 
@@ -126,7 +126,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged; native anchor/action semantics, disabled navigation and attribute filtering source-backed.
 - **Fluent crosswalk:** Fluent 2 Link guidance/native-anchor pattern; API/DOM are Bluent-specific.
-- **Design / UX:** Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561; #418 candidate tokens and native OS/AT remain unapproved/unverified.
+- **Design / UX:** Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561. #418 D2 Link foreground aliases and D3 focus host contract are merged in the opt-in bridge; the Link stylesheet still consumes legacy Fluent variables pending any separate #424 consumer migration. Native OS/AT remains unverified.
 - **API:** API verified; native anchor and attribute ownership.
 - **Accessibility / keyboard:** Role/name/disabled plus pointer/Enter/Space browser-tested; native contrast/spoken AT not claimed.
 - **RTL:** Persian RTL specimen.
@@ -134,8 +134,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** Four-cell browser report link-browser-matrix-20261109.json.
 - **Evidence:** [link.md](../components/link.md); [link-browser-matrix-20261109.json](evidence/link-browser-matrix-20261109.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** #418 candidate token approval remains pending; native Windows contrast and spoken AT are not evidenced.
-- **Next action:** Retain the AI-reviewed proposal record; leave #418 focus/color candidates unapproved until the foundation decides and add native contrast/spoken AT evidence or a scoped waiver.
+- **Remaining gaps:** Link has not migrated its current legacy Fluent foreground variables to the #418 opt-in semantic Link aliases; #424 owns the broader migration path. Native Windows contrast and spoken AT are not evidenced.
+- **Next action:** Retain the AI-reviewed proposal record; keep current runtime behavior stable unless a separate #424 consumer migration is undertaken, and add native contrast/spoken AT evidence or a scoped waiver. Do not report the already-merged #418 D2 aliases as unapproved.
 
 ### TextField — Issue #432 / PR #562
 
@@ -146,7 +146,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged; InputBase binding/validation, native input, shared field composition/attributes verified.
 - **Fluent crosswalk:** Direct fluent-text-field counterpart; Bluent adds InputBase/EditContext semantics.
-- **Design / UX:** Penpot pages 16–20 exist; some variant boards DRAFT.
+- **Design / UX:** The 28-state matrix and task-specific #432 design/API decisions were accepted by delegated review on 2026-11-14. Pages 17–20 and the auxiliary placeholder/contrast studies retain DRAFT visual-board labels; those labels are not a pending core #432 design decision. #418 now provides the opt-in placeholder alias; TextField still uses the pinned Fluent source variable directly, with consumer migration tracked separately by #424.
 - **API:** API verified.
 - **Accessibility / keyboard:** Browser keyboard/validation; native High Contrast and Persian keyboard evidence; no spoken AT.
 - **RTL:** RTL host composition and native control direction checked.
@@ -154,8 +154,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** Chrome/Edge × WASM/Server JSONs and native Windows evidence retained.
 - **Evidence:** [text-field.md](../components/text-field.md); [BLUENT-TEXTFIELD-CHROME-WASM.json](evidence/BLUENT-TEXTFIELD-CHROME-WASM.json); [BLUENT-TEXTFIELD-EDGE-INTERACTIVESERVER.json](evidence/BLUENT-TEXTFIELD-EDGE-INTERACTIVESERVER.json); [BLUENT-TEXTFIELD-WINDOWS-HIGH-CONTRAST.json](evidence/BLUENT-TEXTFIELD-WINDOWS-HIGH-CONTRAST.json); [BLUENT-TEXTFIELD-WINDOWS-PERSIAN-KEYBOARD.json](evidence/BLUENT-TEXTFIELD-WINDOWS-PERSIAN-KEYBOARD.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** Some design boards remain DRAFT; no native spoken AT or NVDA/VoiceOver.
-- **Next action:** Complete per-state Fluent comparison and disposition DRAFT boards.
+- **Remaining gaps:** The accepted task design is not pixel-parity certification; auxiliary visual/contrast boards remain proposals. Filled consumer-host boundary contrast and spoken Narrator/NVDA/VoiceOver remain unverified. The #418 alias exists in the opt-in bridge but TextField has not migrated to it.
+- **Next action:** Retain the delegated #432 design/API acceptance; keep auxiliary DRAFT contrast-study boards scoped as proposals. Verify Filled consumer-host boundary contrast and obtain spoken AT evidence or a scope waiver. Treat opt-in alias adoption as a separate #424 consumer migration, not an open #418 dependency.
 
 ### NumericField — Issue #433 / PR #563
 
@@ -166,7 +166,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged 2026-11-16; earlier edit/step/ARIA defects fixed; culture, bounds, caret and events source-backed.
 - **Fluent crosswalk:** Related Fluent Number Field/WAI-ARIA spinbutton; Blazor InputBase contract differs.
-- **Design / UX:** Six engineering baseline boards accepted; theme/contrast board DRAFT under #418.
+- **Design / UX:** Six engineering baseline boards accepted; the separate NumericField theme/contrast board remains DRAFT. #418 D1–D5 opt-in foundation contracts have since merged; this family-specific study is not an open #418 dependency.
 - **API:** API verified; Min/Max/Step, culture, raw edit preservation and spinbutton semantics.
 - **Accessibility / keyboard:** Spinbutton ARIA; Windows High Contrast/UIA/Persian keyboard; Narrator UIA only, not speech; physical IME not claimed.
 - **RTL:** RTL host with invariant LTR number; en-US/de-DE/fa-IR/ar-EG tested.
@@ -174,8 +174,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** 27/27 focused pipeline; 160/160 four-cell browser; historical Release 97/97.
 - **Evidence:** [numeric-field.md](../components/numeric-field.md); [BLUENT-NUMERICFIELD-POSTFIX-CHROME-SERVER.json](evidence/BLUENT-NUMERICFIELD-POSTFIX-CHROME-SERVER.json); [BLUENT-NUMERICFIELD-POSTFIX-EDGE-WEBASSEMBLY.json](evidence/BLUENT-NUMERICFIELD-POSTFIX-EDGE-WEBASSEMBLY.json); [BLUENT-NUMERICFIELD-WINDOWS-HIGH-CONTRAST.json](evidence/BLUENT-NUMERICFIELD-WINDOWS-HIGH-CONTRAST.json); [BLUENT-NUMERICFIELD-WINDOWS-NARRATOR-UIA.json](evidence/BLUENT-NUMERICFIELD-WINDOWS-NARRATOR-UIA.json); [BLUENT-NUMERICFIELD-WINDOWS-PERSIAN-KEYBOARD.json](evidence/BLUENT-NUMERICFIELD-WINDOWS-PERSIAN-KEYBOARD.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** Do not repeat pre-#563 bugs; theme depends on #418; physical IME/spoken Narrator not certified.
-- **Next action:** Keep corrected contract; close theme dependency via #418; only add native evidence when exercised.
+- **Remaining gaps:** NumericField-specific theme/contrast review is still open; it is no longer an open #418 foundation dependency. Physical composition-based IME and spoken Narrator are not certified.
+- **Next action:** Keep the corrected contract; resolve the family-owned theme/contrast study through evidence or explicit scoped disposition; add physical IME/spoken evidence only when exercised.
 
 ### Checkbox — Issue #434 / PR #564
 
@@ -194,8 +194,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** 113/113 focused/contract; browser 88/88; historical Release 124/124.
 - **Evidence:** [checkbox.md](../components/checkbox.md); [BLUENT-CHECKBOX-CHROME-WASM.json](evidence/BLUENT-CHECKBOX-CHROME-WASM.json); [BLUENT-CHECKBOX-EDGE-INTERACTIVESERVER.json](evidence/BLUENT-CHECKBOX-EDGE-INTERACTIVESERVER.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** Task-scoped design only; global #418 approval absent; no native spoken AT transcript.
-- **Next action:** Keep native/indeterminate contract; add spoken evidence if #552 policy requires.
+- **Remaining gaps:** Task-scoped design only; the #418 opt-in foundation is merged but Checkbox-wide alias adoption is not claimed; no native spoken AT transcript.
+- **Next action:** Keep the native/indeterminate contract; add spoken evidence or a scoped waiver. Treat future alias adoption as a separate consumer-migration decision.
 
 ### Switch — Issue #435 / PR #565
 
@@ -206,7 +206,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged; binary toggle contract and Bluent Switch API verified.
 - **Fluent crosswalk:** Direct fluent-switch pattern; API not identical.
-- **Design / UX:** Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL; #418 token approval and human sign-off remain separate.
+- **Design / UX:** Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL. #418 opt-in foundation contracts are merged; this does not claim Switch-specific alias adoption or human sign-off.
 - **API:** API verified.
 - **Accessibility / keyboard:** Browser semantics; native OS contrast and spoken AT not tested.
 - **RTL:** State/direction matrix and browser RTL.
@@ -214,8 +214,8 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** 11/11 HtmlRenderer; 18/18 API contract; browser 108/108; historical Release 124/124.
 - **Evidence:** [switch.md](../components/switch.md); [BLUENT-SWITCH-CHROME-WASM.json](evidence/BLUENT-SWITCH-CHROME-WASM.json); [BLUENT-SWITCH-EDGE-INTERACTIVESERVER.json](evidence/BLUENT-SWITCH-EDGE-INTERACTIVESERVER.json)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** AI review is not human designer sign-off, exact pixel-diff approval or global token approval; #418 semantic token mapping remains pending; native Contrast Themes and spoken AT are not evidenced.
-- **Next action:** Retain the task-scoped AI-reviewed proposal state; resolve token mapping through #418 and add native contrast/spoken AT evidence or a scoped waiver.
+- **Remaining gaps:** AI review is not human sign-off or pixel-diff certification. #418 is merged, but Switch-specific opt-in alias adoption is not evidenced; native Contrast Themes and spoken AT are not evidenced.
+- **Next action:** Retain the task-scoped AI-reviewed proposal state; add native contrast/spoken AT evidence or a scoped waiver. Any future opt-in token adoption belongs to the consumer-migration path, not #418.
 
 ### RadioGroup — Issue #436 / PR #566
 
@@ -235,7 +235,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Evidence:** [radio-group.md](../components/radio-group.md); [BLUENT-RADIOGROUP-WINDOWS-NATIVE.md](evidence/BLUENT-RADIOGROUP-WINDOWS-NATIVE.md); [BLUENT-RADIOGROUP-WINDOWS-HIGH-CONTRAST.png](evidence/BLUENT-RADIOGROUP-WINDOWS-HIGH-CONTRAST.png)
 - **Disposition:** **Implemented; evidence/approval gap**.
 - **Remaining gaps:** No actual Narrator/NVDA/VoiceOver spoken-output transcript; AI review is not human designer sign-off or WCAG certification.
-- **Next action:** Retain the completed delegated AI design review; add actual spoken AT evidence or an explicit scoped waiver under #552; keep #418 token ownership separate.
+- **Next action:** Retain the completed delegated AI design review; add actual spoken AT evidence or an explicit scoped waiver under #552. Any future token adoption is a consumer migration concern, not an open #418 foundation item.
 
 ### SelectField — Issue #437 / PR #568
 
@@ -348,14 +348,14 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Fluent crosswalk:** Direct fluent-slider / fluent-slider-label reference; no range-slider counterpart implied.
 - **Design / UX:** Penpot page 65 boards AI REVIEWED / TASK ACCEPTED; pinned Fluent 3.1.3 visual comparison.
 - **API:** API verified; single-thumb only, no InputBase form semantics.
-- **Accessibility / keyboard:** Native HC Black/White; Narrator announces name/value/state/keyboard. Edge UIA HelpText for linked Audio balance helper empty and Narrator omits it.
+- **Accessibility / keyboard:** Native HC Black/White; Narrator speech evidence covers name/value/state/keyboard. The browser AX tree exposes `aria-describedby`; the older Windows note checked HelpText, not UIA FullDescription (30159), so it does not establish a failed mapping. Automatic Narrator omission alone is inconclusive; see the dated UIA mapping reassessment.
 - **RTL:** Horizontal RTL keyboard/pointer verified.
 - **Demo:** Showcase and published InteractiveServer route.
 - **Tests / runtime:** 9/9 focused; 326/326 Release; browser 104/104.
-- **Evidence:** [slider.md](../components/slider.md); [BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md](evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md); [BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json](evidence/BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json); [BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json](evidence/BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json)
+- **Evidence:** [slider.md](../components/slider.md); [BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md](evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md); [BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json](evidence/BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json); [BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json](evidence/BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json); [aria-describedby standards crosswalk](evidence/BLUENT-SLIDER-ARIA-DESCRIPTION-STANDARDS-CROSSWALK-2026-12-21.md)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** Known Edge UIA/Narrator HelpText interoperability gap despite aria-describedby in source; NVDA/VoiceOver not tested.
-- **Next action:** Test second browser/reader or APG path before deciding on workaround; don't claim helper spoken.
+- **Remaining gaps:** The old Windows probe checked UIA HelpText rather than FullDescription (30159), and did not verify Narrator’s on-demand description interaction. The prior finding is unresolved / insufficiently measured, not a confirmed interoperability defect. NVDA/VoiceOver are not tested.
+- **Next action:** On the Windows test host, capture UIA FullDescription (30159) and the IDREF target, then test automatic and on-demand Narrator description output. Do not change component source unless a component-owned defect is reproduced.
 
 ### RangeSlider — Issue #443 / PR #579, #580
 
@@ -406,7 +406,7 @@ No new product Issue was created: this pass did not establish an untracked repro
 
 - **Product implementation:** Merged; variants, API, semantic status and showcase delivered.
 - **Fluent crosswalk:** Direct fluent-badge pattern; keep Bluent appearance semantics/token dependency explicit.
-- **Design / UX:** Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL; the stale page title has been corrected on 2026-12-21.
+- **Design / UX:** Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL; the stale page title has been corrected on 2026-12-21. #418 merged its opt-in bridge but deliberately excludes a general Danger text foreground; Badge Danger remains a family-owned gap.
 - **API:** API verified.
 - **Accessibility / keyboard:** Browser semantics/state checks; native Contrast Themes and spoken NVDA/Narrator/VoiceOver not run.
 - **RTL:** Responsive/direction evidence available through showcase.
@@ -414,16 +414,16 @@ No new product Issue was created: this pass did not establish an untracked repro
 - **Tests / runtime:** 9/9 focused; 372/372 Release; 60/60 browser; hosted CI 13/13.
 - **Evidence:** [badge.md](../components/badge.md)
 - **Disposition:** **Implemented; evidence/approval gap**.
-- **Remaining gaps:** AI review is not independent human sign-off; Danger foreground remains dependent on #418; native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver output were not run.
-- **Next action:** Keep the AI-reviewed proposal status; resolve the Danger foreground through #418 and add native contrast/spoken AT evidence or a scoped waiver before broader parity approval.
+- **Remaining gaps:** AI review is not independent human sign-off; #418 deliberately excludes a general Danger text foreground, so Badge Danger remains a family-owned token/contrast gap; native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver output were not run.
+- **Next action:** Keep the AI-reviewed proposal status; resolve Badge Danger foreground within its own component/design/contrast scope (do not assume #418 supplies a general Danger token) and add native contrast/spoken AT evidence or a scoped waiver.
 
 ## Cross-family findings
 
-- **Penpot AI-review state:** Label (#430, pages 48–49) and Link (#431, page 50) were updated to AI REVIEWED · V3 PROPOSAL on 2026-12-21 after comparison with merged source/evidence. Switch (#435, page 58), RadioGroup (#436, page 59) and Badge (#445, page 67) also have AI REVIEWED proposal boards. These are delegated AI reviews, not independent human sign-off, pixel-diff or #418 token approval. TextField (#432) still has some DRAFT variant boards; those remain an evidence/design boundary.
+- **Penpot AI-review state:** Label (#430, pages 48–49) and Link (#431, page 50) were updated to AI REVIEWED · V3 PROPOSAL on 2026-12-21 after comparison with merged source/evidence. Switch (#435, page 58), RadioGroup (#436, page 59) and Badge (#445, page 67) also have AI REVIEWED proposal boards. These are delegated AI reviews, not independent human sign-off or pixel-diff certification. TextField (#432) core 28-state design/API decisions were accepted by delegated review on 2026-11-14; pages 17–20 and auxiliary contrast studies retain DRAFT visual labels, which do not mean the core task design decision is pending.
 - **Design status distinctions:** Checkbox (#434) is DESIGN DECIDED; TimeField/MaskedField/OTP/Slider are AI REVIEWED; DateField/SelectField/Icon carry DESIGN APPROVED; RangeSlider/FileSelect have owner-delegated decisions. These statuses are not interchangeable and none means universal Fluent parity.
-- **Native accessibility evidence varies:** SelectField/FileSelect have NVDA Speech Viewer evidence; DateField/TimeField have scoped Narrator speech; Button has native contrast/UIA but no speech; NumericField has Narrator UIA but not speech; Slider has Narrator name/value/state speech but not helper-description speech; RangeSlider/MaskedField and several primitives lack native spoken AT evidence.
-- **Slider known interoperability gap:** Audio balance helper is connected through aria-describedby in DOM, but tested Edge UIA HelpText is empty and Narrator does not announce it. This is a verified AT interoperability limitation, not yet a demonstrated component source defect. NVDA/VoiceOver were not run.
-- **Foundation dependency:** NumericField theme/contrast and Badge Danger foreground still depend on #418. A child Issue being Done does not approve global tokens or aliases.
+- **Native accessibility evidence varies:** SelectField/FileSelect have NVDA Speech Viewer evidence; DateField/TimeField have scoped Narrator speech; Button has native contrast/UIA but no speech; NumericField has Narrator UIA but not speech; Slider has Narrator name/value/state speech; the old automatic Speech Recap omitted the helper, but UIA FullDescription (30159) was not captured, so helper availability remains unverified; RangeSlider/MaskedField and several primitives lack native spoken AT evidence.
+- **Slider native description finding:** Audio balance helper is connected through aria-describedby in DOM; the 104/104 browser matrix exposes its description in Chrome and Edge Chromium AX trees. WAI-ARIA defines the IDREF pattern; the current Core-AAM 1.2 Candidate Recommendation Draft maps aria-describedby to UIA FullDescription (30159), not HelpText (30013). The earlier native probe checked HelpText only and did not capture FullDescription. APG also notes that some screen readers do not announce descriptions automatically. The old native result is therefore unresolved / insufficiently measured, not a confirmed Edge/UIA/AT defect. NVDA/VoiceOver were not run; see [the dated standards and UIA mapping crosswalk](evidence/BLUENT-SLIDER-ARIA-DESCRIPTION-STANDARDS-CROSSWALK-2026-12-21.md).
+- **Foundation checkpoint:** #418 is complete and PR #575 is merged. Its D1–D5 opt-in foundation bridge is available under `[data-bui-v3-tokens]`; this does not migrate every component automatically. Label consumes primary/disabled aliases with fallback; TextField and Link still use legacy Fluent variables; Badge Danger is deliberately outside the public Danger text allow-list; NumericField theme review remains family-specific. #424 remains the broader consumer migration issue. A child Issue being Done does not mean every control has adopted every opt-in alias.
 - **No-counterpart cases:** Icon is an asset renderer; MaskedField and TimeField are typed field patterns; OTP and RangeSlider are deliberate Bluent extensions; FileSelect is native InputFile composition. These are not missing component implementations.
 
 ### Not defects / do not reopen as duplicate work
@@ -448,8 +448,8 @@ Minimum evidence for changed families: source/API crosswalk; pinned Fluent Web C
 
 ## Exact remaining work before closing Issue #552
 
-1. Keep the current AI REVIEWED · V3 PROPOSAL records for Label, Link, Switch, RadioGroup and Badge. TextField still has some DRAFT variant boards. Independent human sign-off is not claimed; keep all #418 token approvals separate.
-2. Complete or explicitly disposition missing native OS/spoken-AT dimensions. At minimum investigate Slider Audio balance aria-describedby with a second browser/reader or APG reference path; change component source only if a component-owned defect is reproduced.
+1. Preserve the current delegated design records. TextField’s core #432 28-state design decisions are accepted; auxiliary visual/contrast boards remain DRAFT. Do not conflate DRAFT artifact stamps with absence of the core task decision. #418 is merged; distinguish integrated opt-in aliases from individual consumer migration under #424 and the Badge Danger exclusion.
+2. Complete or explicitly disposition missing native OS/spoken-AT dimensions. Slider’s standards crosswalk and Chrome/Edge AX-tree path are recorded; the Windows probe must be repeated against UIA FullDescription (30159), not only HelpText, and verify Narrator’s on-demand description interaction. NVDA/VoiceOver remain untested. Change component source only if a component-owned defect is reproduced.
 3. Finish per-family Fluent state/visual comparison and explicitly mark no-counterpart/intentional-extension cases. Do not present screenshots/browser tests as pixel-diff or full Fluent parity certification.
 4. Re-run the audit checker and quality gates on the final task commit; link report, JSON, Penpot page/board and exact evidence to Issue #552.
 5. Move #552 through actual Project #5 workflow only after every family is reviewed and every gap is fixed or explicitly accepted with evidence/rationale. Then create/merge the audit PR to bluent-v3; keep the Issue open until that review/merge gate is satisfied.

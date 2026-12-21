@@ -86,7 +86,7 @@ A native multi-select is a listbox, not a custom dropdown with checkbox rows or 
 
 SelectField uses the shared `bui-field` shell and the existing field styles in `src/Bluent.UI/Styles/Components/_field.scss`; there is no SelectField-only stylesheet or JavaScript module. The browser/OS popup is not a Bluent-owned visual surface and cannot be made pixel-identical across platforms by styling the closed control.
 
-The implementation uses existing integrated field/theme roles only. It does not consume preview-only #418 aliases or treat the open #418 proposal as production token approval. Direction follows the consumer's actual `dir` context; the browser probe verifies RTL rendering and no horizontal document overflow at a 320px viewport.
+The implementation uses existing integrated field/theme roles only. It does not consume the merged #418 opt-in aliases; SelectField retains its accepted shipped-role contract, and broader per-component adoption is separate from the completed foundation. Direction follows the consumer's actual `dir` context; the browser probe verifies RTL rendering and no horizontal document overflow at a 320px viewport.
 
 ## Fluent alignment and intentional differences
 
@@ -142,4 +142,4 @@ The PR branch head 361e8e43649d5db3ea63b69583f1118227388099 was independently ch
 
 This implementation was merged into bluent-v3 via PR #568 and Issue #437 is Done. The three Penpot page-60 boards are DESIGN APPROVED for #437; this is not blanket Fluent, cross-screen-reader or released-package approval.
 
-#418 remains the owner of global token vocabulary and alias approval. #421's accepted Component Lab platform slice does not mean all 66 inventory families are implemented or accepted.
+#418 D1–D5 is complete and PR #575 is merged. The opt-in bridge is not automatic migration of SelectField or every component; broader consumer adoption remains separate under #424. #421's accepted Component Lab platform slice does not mean all 66 inventory families are implemented or accepted.

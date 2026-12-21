@@ -37,7 +37,7 @@ Windows Narrator was started and its Speech Recap was inspected via the native U
 | ArrowRight on disabled Locked setting | no value change |
 | Focus Audio balance | `Audio balance, slider at 0` |
 
-Native UI Automation exposed the controls as Slider controls with their names, values and disabled state. The Audio balance helper sentence is visibly present in the DOM and linked through `aria-describedby="balance-help"`, but the Edge UI Automation `HelpText` property was empty and Narrator's Speech Recap did not announce that description, including after increasing Narrator's context verbosity and reading the focused item. This is recorded as a remaining assistive-technology interoperability gap; it is not concealed by the successful name/value announcements.
+Native UI Automation exposed the controls as Slider controls with their names, values and disabled state. The Audio balance helper sentence is visibly present in the DOM and linked through `aria-describedby="balance-help"`, but the Edge UI Automation `HelpText` property was empty and Narrator's Speech Recap did not announce that description, including after increasing Narrator's context verbosity and reading the focused item. This is retained as a historical observation only. The run did not capture UIA FullDescription (30159), which is the property mapped from aria-describedby, so the empty HelpText value cannot establish a failed aria-describedby mapping. See the 2026-12-21 reassessment in Section 8.
 
 Narrator was exercised on this Windows host only. NVDA and VoiceOver were not run. The evidence establishes a real Narrator speech path for core name/value/state/keyboard behavior, not full screen-reader certification.
 
@@ -80,7 +80,7 @@ The initial checkpoint recorded external review requests before the maintainer c
 
 ## 5. Remaining acceptance boundaries
 
-- The Audio balance `aria-describedby` text is present but was not surfaced in the tested Edge UIA `HelpText` / Narrator output; investigate and verify this with the reviewers before claiming complete description announcement support.
+- The Audio balance `aria-describedby` text is present in DOM/Chromium AX. The older Windows probe checked UIA HelpText rather than FullDescription (30159), so it did not measure the mapped property; Narrator’s automatic Speech Recap omission alone is inconclusive. Repeat the test against FullDescription and the on-demand Narrator description interaction.
 - NVDA and VoiceOver were not tested.
 - Independent human review/approval of the Penpot board and visual differences is pending.
 - The pixel diff measures differences; it does not certify parity.
@@ -94,11 +94,25 @@ The Penpot board export was rechecked after replacing the existing text nodes wi
 
 The updated source browser matrix is 104/104 (26 checks in each of Chrome/Edge × WebAssembly/production-published InteractiveServer). It includes the 32px Medium / 24px Small pointer-target checks and the Audio balance description in the Chromium accessibility tree. Release full-solution build: 0 warnings / 0 errors; full solution tests: 326/326.
 
-The remaining native Edge UIA/Narrator HelpText limitation and untested NVDA/VoiceOver remain explicit acceptance boundaries.
+The native Edge/Narrator description result remains insufficiently measured because UIA FullDescription was not captured; NVDA/VoiceOver remain untested. See Section 8 before classifying this as a defect.
 ## 7. Final delegated review and merge — 2026-11-30
 
 At the maintainer's explicit direction, the project owner and ChatGPT completed the technical and design review without an external reviewer dependency. The final technical self-review was recorded on PR #577. All 13/13 exact-head GitHub Actions workflows passed on 7530eda2e1708fc9c311fd09803bd3381441dabb; the compatibility browser matrix completed 30/30 jobs. PR #577 was squash-merged into bluent-v3 as 0df020e526c8d16373f0bb6c72da03cc6c7febfd. Issue #442 is closed as completed and Project #5 status is Done.
 
 Penpot page 65 / board 8067d431-800c-8049-8009-052802a74cad now visibly displays AI REVIEWED / TASK ACCEPTED. The implementation remains unreleased until the wider Bluent v3 release process.
 
-Known limits remain unchanged: Edge UIA/Narrator did not announce the Audio balance aria-describedby text; NVDA/VoiceOver are untested; Fluent pixel-diff evidence is not parity or WCAG certification. RangeSlider #443 and global #418/#421/#425 work remain separate.
+Known evidence limits: the older native test observed no automatic Narrator announcement and inspected HelpText only; FullDescription (30159) and the on-demand description interaction were not tested. NVDA/VoiceOver are untested; Fluent pixel-diff evidence is not parity or WCAG certification. RangeSlider #443 and global #418/#421/#425 work remain separate.
+
+## 8. `aria-describedby` standards and UI Automation mapping review — 2026-12-21
+
+The remaining Audio balance finding was rechecked against current W3C description computation and UIA mapping documents.
+
+- `Slider.razor` places `aria-describedby="@AccessibleDescribedBy"` on the focusable `[role="slider"]` thumb. The parameter forwards the consumer IDREF without rewriting it.
+- `probe_v3_slider.mjs` verifies the DOM IDREF (`balance-help`) and checks `Accessibility.getFullAXTree` for the description. This assertion is included in the retained 104/104 Chrome/Edge × WebAssembly/production InteractiveServer matrix; Chromium AX exposes “Negative values move audio left”.
+- [WAI-ARIA 1.2 Recommendation](https://www.w3.org/TR/wai-aria-1.2/) defines the IDREF relationship. The current [AccName 1.2 Working Draft, 16 December 2026](https://www.w3.org/TR/2026/WD-accname-1.2-20261216/) lists `aria-describedby` first in accessible-description computation; it remains a draft, not a Recommendation.
+- [Core-AAM 1.2 Candidate Recommendation Draft, 16 December 2026](https://www.w3.org/TR/2026/CRD-core-aam-1.2-20261216/) maps `aria-describedby` to UIA `FullDescription`. Microsoft's [UIA property identifiers](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-automation-element-propids) distinguish `UIA_FullDescriptionPropertyId` 30159 from `UIA_HelpTextPropertyId` 30013.
+- [WAI-ARIA APG names/descriptions guidance](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/) notes that some screen readers do not announce descriptions automatically and instead signal that one is available. [WCAG technique ARIA1](https://www.w3.org/WAI/WCAG21/Techniques/aria/ARIA1) describes the programmatic IDREF association.
+
+**Reassessment:** the older Windows evidence records empty `HelpText` and no helper in automatic Narrator Speech Recap, but it does not capture `FullDescription` (30159) or demonstrate a Narrator command to read the description. An empty HelpText is not evidence that an `aria-describedby` mapping failed. The native observation is unresolved / insufficiently measured, not a confirmed Edge/UIA/AT defect. Do not add a component workaround from this evidence.
+
+**Required follow-up on the approved Windows test environment:** record UIA `Name`, `Value`, `FullDescription` (30159), `HelpText` (30013, diagnostic only), and the actual `aria-describedby` target; then test both automatic Narrator announcement and the interaction used to read an available description. Record Windows/Edge/Narrator versions and exact user interaction. NVDA and VoiceOver remain untested.

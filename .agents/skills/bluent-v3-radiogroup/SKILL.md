@@ -24,7 +24,7 @@
 - EditContext.OnValidationStateChanged subscription is synchronized as context changes and removed on disposal. Children rerender aria-invalid when validation messages change.
 - Keep browser-owned keyboard behavior. Do not add custom JavaScript unless a real browser test demonstrates a required native behavior that fails.
 - The visual indicator is itself a second native `label.indicator[for]` with `aria-hidden="true"`; the readable caption is a separate `.option-label[for]`. Preserve this association so the visible circle activates the native radio in both Before and After layouts.
-- Do not invent Size, Appearance, HelperText, ErrorMessage, Required, public Name, keyboard-mode or ARIA-role parameters. Do not consume preview-only #418 token aliases.
+- Do not invent Size, Appearance, HelperText, ErrorMessage, Required, public Name, keyboard-mode or ARIA-role parameters. Do not consume the merged #418 opt-in token aliases unless RadioGroup is explicitly migrated through the consumer contract.
 
 ## Verification
 

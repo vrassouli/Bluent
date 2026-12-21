@@ -35,7 +35,7 @@
       "confirmedImplementationGap": 0,
       "fluentParityGloballyApproved": 0,
       "newProductIssuesCreated": 0,
-      "reasonNoNewIssues": "No untracked reproducible source defect was established. Slider's UIA/Narrator HelpText limitation is documented and is not yet a proven component source defect; maintain within audit evidence."
+      "reasonNoNewIssues": "No untracked reproducible source defect was established. Slider’s prior UIA HelpText-only observation is insufficient to evaluate aria-describedby because the current Core-AAM mapping is UIA FullDescription (30159); it remains an evidence gap, not a proven component source defect."
     },
     "updatePolicy": {
       "trigger": "Revise when implementation, pinned Fluent reference, API, Penpot decision, demo, tests or native accessibility evidence changes.",
@@ -59,7 +59,8 @@
       "verified_scoped": "Sufficient evidence for documented issue-specific accepted scope; not exhaustive visual identity or global parity.",
       "evidence_or_approval_gap": "Implementation merged/source-backed but requested design, Fluent crosswalk, visual, native accessibility, RTL/runtime or evidence dimensions remain incomplete or explicitly limited.",
       "implementation_gap": "Confirmed reproducible source/behavior defect requiring code fix; do not use for untested scenarios or OS interoperability without a source defect."
-    }
+    },
+    "reasonNoNewIssues": "No untracked reproducible source defect was established. Slider’s prior UIA HelpText-only observation is insufficient to evaluate aria-describedby because the current Core-AAM mapping is UIA FullDescription (30159); it remains an evidence gap, not a proven component source defect."
   },
   "families": [
     {
@@ -142,7 +143,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged; native label, required marker, localized Info action and shared Popover focus/ARIA lifecycle implemented.",
       "fluentMapping": "Fluent 2 Field/Label pattern; no assumed one-to-one Blazor API.",
-      "design": "Penpot pages 48–49 and both editable boards are AI REVIEWED · V3 PROPOSAL as of 2026-12-21. The pre-implementation questions A–D were reconciled against merged PR #560 and the source-backed native-label, ForExpression, Info sibling/Popover, accessible-name and required-marker contract; the coverage board distinguishes retained browser evidence from unrun native OS/AT. This delegated AI review is not independent human sign-off; #418 token values remain separate.",
+      "design": "Penpot pages 48–49 and both editable boards are AI REVIEWED · V3 PROPOSAL as of 2026-12-21 after source-backed review against PR #560. #418 D1 opt-in primary/disabled text aliases are now merged; Label consumes them with legacy Fluent fallbacks. The Label-only required-marker alias is intentionally outside the #418 public allow-list. This review is not independent human sign-off.",
       "api": "API verified.",
       "accessibilityKeyboard": "Native label association and Popover Escape/focus restoration source-backed; native OS/spoken AT absent.",
       "rtl": "RTL/logical spacing; fa-IR browser reports.",
@@ -156,10 +157,10 @@
         "docs/v3/quality/evidence/BLUENT-LABEL-EDGE-FA-IR.json"
       ],
       "gaps": [
-        "Global #418 token values/aliases remain owned by the foundation; the page records current fallbacks, not blanket token approval.",
-        "Native Windows Contrast Themes and spoken screen-reader output were not performed for Label."
+        "Native Windows Contrast Themes and spoken screen-reader output were not performed for Label.",
+        "The required-marker foreground remains Label-specific and is not generalized into the #418 semantic public token bridge; keep its existing source fallback and ownership boundary explicit."
       ],
-      "nextAction": "Keep the delegated AI-reviewed proposal record. Add native OS contrast and actual spoken AT evidence or a scoped waiver; do not reopen source/API design questions already resolved by #560.",
+      "nextAction": "Keep the AI-reviewed proposal record. Add native OS contrast and actual spoken AT evidence or a scoped waiver. Do not reopen the completed #418 foundation; the Label-only required-marker role remains a separate bounded consumer decision.",
       "source": [
         "src/Bluent.UI/Components/LabelComponent/Label.razor",
         "src/Bluent.UI/Components/LabelComponent/Label.razor.cs"
@@ -183,7 +184,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged; native anchor/action semantics, disabled navigation and attribute filtering source-backed.",
       "fluentMapping": "Fluent 2 Link guidance/native-anchor pattern; API/DOM are Bluent-specific.",
-      "design": "Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL as of 2026-12-21 after review against merged PR #561 and the native anchor/action implementation. The page records native link/action semantics, disabled navigation, Default/Subtle states, focus treatment and RTL. Candidate token aliases shown in the matrix remain unapproved under #418; AI review is not human sign-off.",
+      "design": "Penpot page 50 and its anatomy/state boards are AI REVIEWED · V3 PROPOSAL after review against PR #561. #418 D2 finalized the opt-in semantic Link foreground aliases and D3 the opt-in host-aware focus contract via merged PR #575. The current Link stylesheet still consumes legacy Fluent --colorBrandForegroundLink* / neutral state variables; adoption of opt-in aliases is a separate migration choice, not a pending #418 decision.",
       "api": "API verified; native anchor and attribute ownership.",
       "accessibilityKeyboard": "Role/name/disabled plus pointer/Enter/Space browser-tested; native contrast/spoken AT not claimed.",
       "rtl": "Persian RTL specimen.",
@@ -194,10 +195,10 @@
         "docs/v3/quality/evidence/link-browser-matrix-20261109.json"
       ],
       "gaps": [
-        "#418 owns global Light/Dark semantic values and candidate focus-token approval; no candidate alias is claimed as a published Bluent token.",
-        "Native Windows Contrast Themes and spoken screen-reader acceptance are not evidenced."
+        "The Link component has not migrated its current legacy Fluent foreground variables to the #418 opt-in semantic Link aliases; #424 owns the broader consumer migration path, not #418.",
+        "Native Windows Contrast Themes and spoken screen-reader acceptance are not evidenced; task-scoped AI review is not pixel-diff or human sign-off."
       ],
-      "nextAction": "Retain the AI-reviewed proposal record; leave #418 focus/color candidates unapproved until the foundation decides and add native contrast/spoken AT evidence or a scoped waiver.",
+      "nextAction": "Retain the delegated AI-reviewed proposal record. Keep the existing runtime behavior unchanged unless Link is explicitly migrated through the #424 opt-in consumer path. Add native contrast/spoken AT evidence or a scoped waiver; do not report the already-merged #418 D2 aliases as unapproved.",
       "source": [
         "src/Bluent.UI/Components/LinkComponent/Link.cs",
         "src/Bluent.UI/Components/LinkComponent/LinkAppearance.cs"
@@ -219,7 +220,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged; InputBase binding/validation, native input, shared field composition/attributes verified.",
       "fluentMapping": "Direct fluent-text-field counterpart; Bluent adds InputBase/EditContext semantics.",
-      "design": "Penpot pages 16–20 exist; some variant boards DRAFT.",
+      "design": "The 28-state matrix and task-specific design/API decisions were accepted for #432 by delegated review on 2026-11-14. Penpot pages 17–20 retain DRAFT visual-board labels; the separate placeholder/consumer-host contrast studies remain proposal artifacts, not an unaccepted core #432 design decision. #418 later merged the opt-in --bui-v3-text-placeholder bridge via PR #575; its FG4/BG3 contrast audit passes 20/20 brand/mode pairs (minimum 4.5423:1 Light, 6.4663:1 Dark). The TextField stylesheet still uses the pinned Fluent source variable --colorNeutralForeground4 directly; per-consumer adoption of the opt-in bridge is separate migration work tracked by #424.",
       "api": "API verified.",
       "accessibilityKeyboard": "Browser keyboard/validation; native High Contrast and Persian keyboard evidence; no spoken AT.",
       "rtl": "RTL host composition and native control direction checked.",
@@ -233,9 +234,12 @@
         "docs/v3/quality/evidence/BLUENT-TEXTFIELD-WINDOWS-PERSIAN-KEYBOARD.json"
       ],
       "gaps": [
-        "Some design boards remain DRAFT; no native spoken AT or NVDA/VoiceOver."
+        "The accepted #432 design review is not pixel-parity certification; Penpot pages 17–20 remain DRAFT visual artifacts, and the auxiliary Filled/placeholder contrast studies are not product API variants.",
+        "Filled consumer-host boundary contrast remains a scoped design/host verification item; the 20/20 FG4/BG3 token-pair audit is not arbitrary-host or rendered native contrast certification.",
+        "No spoken Narrator/NVDA/VoiceOver acceptance; the physical Persian keyboard check did not exercise composition-based OS IME.",
+        "The #418 opt-in placeholder alias exists, but TextField still consumes --colorNeutralForeground4 directly; migration to the opt-in consumer contract is tracked separately by #424."
       ],
-      "nextAction": "Complete per-state Fluent comparison and disposition DRAFT boards.",
+      "nextAction": "Retain the delegated #432 design/API acceptance; keep the auxiliary DRAFT contrast-study boards visibly scoped as proposals. Verify the Filled consumer-host boundary and obtain spoken AT evidence or a documented scope waiver. Do not describe #418 as an open dependency: its opt-in placeholder alias is merged; any TextField consumer migration belongs to #424.",
       "source": [
         "src/Bluent.UI/Components/TextFieldComponent/TextField.razor",
         "src/Bluent.UI/Components/TextFieldComponent/TextField.razor.cs",
@@ -260,7 +264,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged 2026-11-16; earlier edit/step/ARIA defects fixed; culture, bounds, caret and events source-backed.",
       "fluentMapping": "Related Fluent Number Field/WAI-ARIA spinbutton; Blazor InputBase contract differs.",
-      "design": "Six engineering baseline boards accepted; theme/contrast board DRAFT under #418.",
+      "design": "Six engineering baseline boards accepted; the separate family theme/contrast board remains DRAFT. #418 D1–D5 opt-in foundation contracts have since merged via PR #575; this does not automatically accept NumericField-specific theme visuals or migrate its stylesheet.",
       "api": "API verified; Min/Max/Step, culture, raw edit preservation and spinbutton semantics.",
       "accessibilityKeyboard": "Spinbutton ARIA; Windows High Contrast/UIA/Persian keyboard; Narrator UIA only, not speech; physical IME not claimed.",
       "rtl": "RTL host with invariant LTR number; en-US/de-DE/fa-IR/ar-EG tested.",
@@ -275,9 +279,10 @@
         "docs/v3/quality/evidence/BLUENT-NUMERICFIELD-WINDOWS-PERSIAN-KEYBOARD.json"
       ],
       "gaps": [
-        "Do not repeat pre-#563 bugs; theme depends on #418; physical IME/spoken Narrator not certified."
+        "NumericField-specific theme/contrast design remains DRAFT and needs its own bounded evidence/decision; it is not an open dependency on #418.",
+        "Physical composition-based IME and spoken Narrator acceptance are not certified; existing Windows UIA evidence is not a speech transcript."
       ],
-      "nextAction": "Keep corrected contract; close theme dependency via #418; only add native evidence when exercised.",
+      "nextAction": "Keep the corrected source/API contract. Resolve the family-owned theme/contrast study with explicit evidence or a scoped proposal disposition; do not wait on #418, which is merged. Add physical IME/spoken AT evidence only when actually exercised.",
       "source": [
         "src/Bluent.UI/Components/NumericFieldComponent/NumericField.razor",
         "src/Bluent.UI/Components/NumericFieldComponent/NumericField.razor.cs",
@@ -314,9 +319,10 @@
         "docs/v3/quality/evidence/BLUENT-CHECKBOX-EDGE-INTERACTIVESERVER.json"
       ],
       "gaps": [
-        "Task-scoped design only; global #418 approval absent; no native spoken AT transcript."
+        "Task-scoped design does not certify broader pixel parity; actual native spoken AT transcript is absent.",
+        "The #418 opt-in foundation is merged; this audit does not claim Checkbox has adopted every opt-in semantic alias or has component-specific token parity."
       ],
-      "nextAction": "Keep native/indeterminate contract; add spoken evidence if #552 policy requires.",
+      "nextAction": "Keep the native/indeterminate contract. Add spoken AT evidence or a scoped waiver; treat future alias adoption as a separate consumer-migration decision, not an open #418 dependency.",
       "source": [
         "src/Bluent.UI/Components/CheckBoxComponent/Checkbox.razor",
         "src/Bluent.UI/Components/CheckBoxComponent/Checkbox.razor.cs"
@@ -339,7 +345,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged; binary toggle contract and Bluent Switch API verified.",
       "fluentMapping": "Direct fluent-switch pattern; API not identical.",
-      "design": "Penpot page 58 and all three boards were reviewed against the current source, component showcase and 40-case state matrix on 2026-12-21; the page/boards are now labelled AI REVIEWED · V3 PROPOSAL. This is delegated AI review, not independent human design sign-off or approval of #418 token aliases.",
+      "design": "Penpot page 58 and all three boards were AI REVIEWED on 2026-12-21 and are labelled AI REVIEWED · V3 PROPOSAL. #418 opt-in foundation contracts are merged; no Switch-specific adoption of the new aliases is claimed. This is not human designer sign-off.",
       "api": "API verified.",
       "accessibilityKeyboard": "Browser semantics; native OS contrast and spoken AT not tested.",
       "rtl": "State/direction matrix and browser RTL.",
@@ -351,10 +357,10 @@
         "docs/v3/quality/evidence/BLUENT-SWITCH-EDGE-INTERACTIVESERVER.json"
       ],
       "gaps": [
-        "AI review is not human designer sign-off, exact pixel-diff approval or global token approval.",
-        "The semantic token mapping remains dependent on #418. Native Windows Contrast Themes and spoken AT are not evidenced."
+        "AI review is not independent human sign-off or pixel-diff certification.",
+        "The component continues to use its existing Fluent theme variables; no Switch-specific opt-in semantic-token migration is evidenced. Native Contrast Themes and spoken AT are not evidenced."
       ],
-      "nextAction": "Retain the task-scoped AI-reviewed proposal status. Resolve the token mapping through #418 and add native contrast/spoken AT evidence or a scoped waiver before claiming broader parity.",
+      "nextAction": "Retain the task-scoped AI-reviewed proposal. Add native contrast/spoken AT evidence or a scoped waiver; handle any later opt-in token adoption through the consumer migration path, not #418.",
       "source": [
         "src/Bluent.UI/Components/SwitchComponent/Switch.razor",
         "src/Bluent.UI/Components/SwitchComponent/Switch.razor.cs"
@@ -379,7 +385,7 @@
       "disposition": "evidence_or_approval_gap",
       "implementation": "Merged; group selection and keyboard contract source-backed.",
       "fluentMapping": "Related fluent-radio-group/fluent-radio group-option pattern.",
-      "design": "Penpot page 59 and its three boards are visibly AI REVIEWED following the delegated technical/design review on 2026-11-19. The DRAFT labels within the boards describe proposal/coverage scope; they are not a missing design review. This is not human designer sign-off or blanket Fluent approval; #418 token values remain provisional.",
+      "design": "Penpot page 59 and its three boards are visibly AI REVIEWED following the delegated technical/design review on 2026-11-19. The DRAFT labels within the boards describe proposal/coverage scope, not a missing design review. #418 first-wave semantic aliases and D1–D5 contracts are now merged in the opt-in foundation; this does not assert RadioGroup has migrated to every shared alias. This remains task-scoped AI review, not human sign-off or blanket Fluent approval.",
       "api": "API verified.",
       "accessibilityKeyboard": "Native group/option semantics and keyboard; Windows HC/UIA; spoken AT not claimed.",
       "rtl": "Responsive and RTL matrix plus browser coverage.",
@@ -391,10 +397,10 @@
         "docs/v3/quality/evidence/BLUENT-RADIOGROUP-WINDOWS-HIGH-CONTRAST.png"
       ],
       "gaps": [
-        "Native High Contrast/UIA smoke evidence exists, but actual spoken Narrator/NVDA/VoiceOver output remains unverified.",
-        "AI REVIEWED is task-scoped and does not approve global #418 tokens or provide pixel-diff/WCAG certification."
+        "Actual spoken Narrator/NVDA/VoiceOver output remains unverified; AI review is not human sign-off or WCAG/pixel-diff certification.",
+        "The #418 opt-in foundation is merged; this review does not assert that RadioGroup has migrated to every shared semantic alias."
       ],
-      "nextAction": "Retain the completed delegated AI design review. Add actual spoken AT evidence or an explicit scoped waiver under #552; keep #418 token ownership separate.",
+      "nextAction": "Retain the completed delegated AI design review. Add actual spoken AT evidence or an explicit scoped waiver under #552; keep any future RadioGroup token adoption within the separate consumer-migration path.",
       "source": [
         "src/Bluent.UI/Components/RadioGroupComponent/RadioGroup.razor",
         "src/Bluent.UI/Components/RadioGroupComponent/RadioGroup.razor.cs",
@@ -622,7 +628,7 @@
       "fluentMapping": "Direct fluent-slider / fluent-slider-label reference; no range-slider counterpart implied.",
       "design": "Penpot page 65 boards AI REVIEWED / TASK ACCEPTED; pinned Fluent 3.1.3 visual comparison.",
       "api": "API verified; single-thumb only, no InputBase form semantics.",
-      "accessibilityKeyboard": "Native HC Black/White; Narrator announces name/value/state/keyboard. Edge UIA HelpText for linked Audio balance helper empty and Narrator omits it.",
+      "accessibilityKeyboard": "Native HC Black/White; Narrator speech evidence covers name/value/state/keyboard. The thumb receives aria-describedby; the retained 104/104 Chrome/Edge × WASM/production InteractiveServer matrix exposes the description in Chromium AX trees. The older native note records an empty UIA HelpText and omitted automatic Narrator Speech Recap, but this is not sufficient to conclude aria-describedby failed: W3C Core-AAM maps aria-describedby to UIA FullDescription, not HelpText, and APG notes some screen readers do not announce descriptions automatically. UIA FullDescription (30159) was not captured in the retained native run.",
       "rtl": "Horizontal RTL keyboard/pointer verified.",
       "demo": "Showcase and published InteractiveServer route.",
       "tests": "9/9 focused; 326/326 Release; browser 104/104.",
@@ -630,12 +636,15 @@
         "docs/v3/components/slider.md",
         "docs/v3/quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md",
         "docs/v3/quality/evidence/BLUENT-SLIDER-FLUENT-313-DIFF-2026-11-30.json",
-        "docs/v3/quality/evidence/BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json"
+        "docs/v3/quality/evidence/BLUENT-SLIDER-Chrome-InteractiveServer-2026-11-30T06-47-31-781Z.json",
+        "docs/v3/quality/evidence/BLUENT-SLIDER-ARIA-DESCRIPTION-STANDARDS-CROSSWALK-2026-12-21.md"
       ],
       "gaps": [
-        "Known Edge UIA/Narrator HelpText interoperability gap despite aria-describedby in source; NVDA/VoiceOver not tested."
+        "The retained native Windows evidence checked UIA HelpText, not the UIA FullDescription property to which W3C Core-AAM maps aria-describedby. The absence of HelpText therefore does not establish a UIA mapping failure.",
+        "Narrator Speech Recap omitted the helper in the recorded interaction, but APG explains that some screen readers do not announce descriptions automatically. The record does not establish whether the description was available through UIA FullDescription or a direct Narrator description command.",
+        "A fresh native Edge/Windows check must capture UIA_FullDescriptionPropertyId (30159), verify the referenced description value and test the actual Narrator path/command before classifying this as a browser/AT interoperability defect. NVDA and VoiceOver are also untested."
       ],
-      "nextAction": "Test second browser/reader or APG path before deciding on workaround; don't claim helper spoken.",
+      "nextAction": "Do not change component source or label this a confirmed interop defect yet. Re-run the native Windows Edge check and inspect UIA FullDescription (UIA_FullDescriptionPropertyId 30159), not only HelpText; verify the description is available from the UIA element and test the relevant Narrator announcement/read-description interaction. Retain the 104/104 Chromium AX evidence. Only change source if FullDescription and the referenced relation are missing despite the correct DOM/AX tree and a reproducible component-owned cause is established.",
       "source": [
         "src/Bluent.UI/Components/SliderComponent/Slider.razor",
         "src/Bluent.UI/Components/SliderComponent/Slider.razor.cs"
@@ -747,10 +756,10 @@
         "docs/v3/components/badge.md"
       ],
       "gaps": [
-        "AI review does not approve #418 global semantic aliases; Danger foreground remains dependent on #418.",
-        "Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver output were not run."
+        "The #418 completion deliberately excludes general Danger text aliases from its public opt-in bridge (Label-only text.dangerAccessible and non-text status.danger have narrower scopes); Badge Danger foreground therefore remains an explicit family-owned token/contrast gap.",
+        "Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver output were not run; AI review is not independent human sign-off or pixel-diff certification."
       ],
-      "nextAction": "Keep the AI-reviewed proposal status. Resolve the Danger foreground through #418 and add native contrast/spoken AT evidence or a scoped waiver before broader parity approval.",
+      "nextAction": "Keep the AI-reviewed proposal status. Resolve Badge Danger foreground within its own source/design/contrast scope (do not assume #418 supplies a general Danger text token) and add native contrast/spoken AT evidence or a scoped waiver.",
       "source": [
         "src/Bluent.UI/Components/BadgeComponent/Badge.razor",
         "src/Bluent.UI/Components/BadgeComponent/Badge.razor.cs"

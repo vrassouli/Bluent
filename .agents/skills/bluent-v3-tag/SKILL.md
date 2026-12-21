@@ -65,4 +65,4 @@ Run one real browser cell with:
 - PR #584 was marked Ready for review, technically reviewed under delegated maintainer authority, and squash-merged into bluent-v3 as 89fabc5459b2ce9caff4632461d43bb894f86060. Exact-head hosted CI completed 13/13 successfully; WebKit Portal Lab passed on rerun attempt 2 after an earlier cancelled attempt.
 ## Release isolation
 
-PRs for #447 must target bluent-v3. Never merge this task into Dev, main, a stable/release branch or 2.x. Do not publish NuGet or deploy from the task branch. The bluent-v3 integration merge is the completion target; #421 wider Component Lab coverage and #418 token approval are separate owners/gates.
+PRs for #447 must target bluent-v3. Never merge this task into Dev, main, a stable/release branch or 2.x. Do not publish NuGet or deploy from the task branch. The bluent-v3 integration merge is the completion target; #421 wider Component Lab coverage remains separate; #418 D1–D5 is complete and its opt-in aliases do not imply automatic Tag consumer migration. Any broader adoption remains under #424.

@@ -1,6 +1,6 @@
 # Bluent v3 Checkbox — task implementation handoff
 
-> **Merged into bluent-v3 via PR #564; unreleased.** Issue #434 and Project #5 are Done. The task-scoped Penpot status is DESIGN DECIDED; that is not #418 token approval or native spoken-AT certification.
+> **Merged into bluent-v3 via PR #564; unreleased.** Issue #434 and Project #5 are Done. The task-scoped Penpot status is DESIGN DECIDED; that is not blanket token adoption by Checkbox or native spoken-AT certification; the #418 D1–D5 bridge is merged, but Checkbox continues using its shipped roles.
 
 ## Verified source and API
 
@@ -18,7 +18,7 @@
 - Native activation is Mixed → Checked → Unchecked. Application code sets `null` again when needed.
 - The Required marker remains inside the associated label for pointer activation and is `aria-hidden`; `aria-labelledby` references only the text span. A caller's non-empty `aria-label`/`aria-labelledby` takes precedence.
 - Use the Fluent 2 30-case matrix plus six Bluent Error extensions. Error is a validation state, not an additional Fluent interaction state.
-- Use existing theme roles only; do not consume draft #418 aliases or introduce global tokens.
+- Use existing theme roles only; do not consume #418 opt-in aliases in Checkbox or introduce global tokens.
 - Keep the 2px focus ring, distinct Hover/Pressed, native Disabled, forced-colors/reduced-motion, logical RTL layout and 24×24 CSS-pixel target policy.
 
 ## Verified fixtures and evidence
@@ -33,7 +33,7 @@
 ## Boundary and workflow
 
 - The component-specific design direction was delegated and recorded in Penpot pages 56–57 and issue #434 on 2026-11-17.
-- #418 still owns global token vocabulary and production alias approval. This task must not add dependencies on unapproved #418 aliases.
+- #418 D1–D5 foundation decisions are complete and PR #575 is merged. Checkbox continues using shipped theme roles; do not assume the opt-in bridge automatically migrates this consumer. Broader consumer migration is separate under #424.
 - The Component Lab platform slice from #421 is accepted; the wider 66-family coverage ledger remains separate.
 - Keep this work on a dedicated branch targeting `bluent-v3`. Never merge to stable `Dev`/`main`, publish NuGet, or imply released support.
 - Mark the family accepted only after exact-head CI, four-cell runtime, documentation/migration, reviewer and maintainer acceptance gates pass. Native OS/AT claims must remain explicit and evidence-backed.

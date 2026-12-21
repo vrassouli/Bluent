@@ -1,6 +1,6 @@
 # Bluent v3 Badge — #445 task handoff
 
-> **PR #582 merged into bluent-v3; Issue #445 and Project #5 are Done.** This remains an unreleased v3 API; Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL and Danger foreground depends on #418. The existing 2.x consumer reference remains authoritative.
+> **PR #582 merged into bluent-v3; Issue #445 and Project #5 are Done.** This remains an unreleased v3 API; Penpot page 67 and all three boards are AI REVIEWED · V3 PROPOSAL and Badge Danger text foreground is deliberately outside the merged #418 public opt-in bridge and remains a family-owned contrast/design gap. The existing 2.x consumer reference remains authoritative.
 
 ## Sources of truth
 - [Canonical v3 Badge record](../../../docs/v3/components/badge.md)
@@ -20,7 +20,7 @@
 - Plain Badge remains non-interactive and non-focusable. Tooltip-bearing Badge gets tabindex=0 unless a caller supplies tabindex.
 - Optional icon is decorative (aria-hidden=true); text uses dir=auto.
 - AnimateShadow requires DropShadow and is disabled by prefers-reduced-motion: reduce; static shadow remains.
-- Danger foreground contrast is not approved for Badge text by #418. Do not create tokens or claim contrast compliance from a swatch.
+- The merged #418 bridge deliberately excludes a general Danger text foreground (its narrower danger roles have distinct semantics). Badge must not invent a new token or claim contrast compliance from a swatch; resolve the Badge Danger text role within its own design/contrast scope.
 
 ## Verification
 Run:
@@ -30,7 +30,7 @@ Run:
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
 
-Final local checkpoint (2026-12-01): focused Badge renderer tests 9/9; full Release solution build 0 warnings/errors; full solution tests 372/372; Chrome/Edge × WebAssembly/production InteractiveServer 15/15 per cell (60/60), with eight PNG screenshots and four JSON reports under docs/v3/quality/evidence/issue-445; docs contract 0 findings; Skill contract 0 errors; 280 Markdown files checked with zero broken local links. Exact final task-head `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb` passed **13/13 hosted workflows and 56/56 check runs**, including the 30-job compatibility matrix and de-DE/fa-IR culture-specific checks. Native OS contrast themes and spoken NVDA/Narrator/VoiceOver remain untested; browser forced styles or AX tree must not be presented as native AT evidence. #421 and #418 remain separate issue/foundation scopes.
+Final local checkpoint (2026-12-01): focused Badge renderer tests 9/9; full Release solution build 0 warnings/errors; full solution tests 372/372; Chrome/Edge × WebAssembly/production InteractiveServer 15/15 per cell (60/60), with eight PNG screenshots and four JSON reports under docs/v3/quality/evidence/issue-445; docs contract 0 findings; Skill contract 0 errors; 280 Markdown files checked with zero broken local links. Exact final task-head `80b8ba1970b13618d9fe6ca8bd1b7ab6f6068ccb` passed **13/13 hosted workflows and 56/56 check runs**, including the 30-job compatibility matrix and de-DE/fa-IR culture-specific checks. Native OS contrast themes and spoken NVDA/Narrator/VoiceOver remain untested; browser forced styles or AX tree must not be presented as native AT evidence. #421 remains a separate Component Lab scope; #418 is complete, while Badge Danger remains an explicit family-owned gap.
 
 ## Workflow
 - Work only on v3/issue-445-badge; PR base is bluent-v3.

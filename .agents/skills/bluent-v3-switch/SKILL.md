@@ -1,6 +1,6 @@
 # Bluent v3 Switch — #435 implementation handoff
 
-> **Merged into bluent-v3 via PR #565; not a released v3 API.** Issue #435 and Project #5 are Done. Penpot Page 58 and its three boards were AI REVIEWED · V3 PROPOSAL on 2026-12-21; this is delegated AI review, not independent human sign-off or #418 token approval. Native contrast/spoken AT are not evidenced.
+> **Merged into bluent-v3 via PR #565; not a released v3 API.** Issue #435 and Project #5 are Done. Penpot Page 58 and its three boards were AI REVIEWED · V3 PROPOSAL on 2026-12-21; this is delegated AI review, not independent human sign-off or evidence that Switch has adopted the merged #418 opt-in aliases. Native contrast/spoken AT are not evidenced.
 
 ## Retrieval order
 
@@ -26,7 +26,7 @@
 
 Primary implementation reference: Fluent UI Web Components Switch. The first v3 public API uses a single Medium geometry: 40×20 track, 14×14 thumb, Base300 label, no `Size` parameter and a minimum 24×24 CSS-pixel hit area. Fluent React v9 Small remains a supplementary/deferred reference, not an API to copy without consumer evidence.
 
-Use existing shipped CSS roles only. Do not consume preview-only #418 aliases or introduce new global tokens, Focus host attributes or Portal/Dialog public APIs. The local exception does not alter #418, which remains separately owned and In progress.
+Use existing shipped CSS roles only. Do not consume preview-only #418 aliases or introduce new global tokens, Focus host attributes or Portal/Dialog public APIs. The local exception does not alter #418, whose D1–D5 foundation decisions and opt-in bridge are complete; per-component migration remains separate.
 
 ## Verification commands
 

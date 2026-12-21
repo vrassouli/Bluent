@@ -1,6 +1,6 @@
 # Checkbox — Bluent v3 implementation record
 
-> **Merged into bluent-v3 via PR #564; unreleased.** The maintainer delegated the #434-specific design decisions on 2026-11-17. The owned Penpot pages are marked DESIGN DECIDED for this task. This does not approve the global #418 token vocabulary, native operating-system accessibility, a stable API, or a NuGet release.
+> **Merged into bluent-v3 via PR #564; unreleased.** The maintainer delegated the #434-specific design decisions on 2026-11-17. The owned Penpot pages are marked DESIGN DECIDED for this task. This does not claim Checkbox has adopted every alias from the completed #418 D1–D5 opt-in bridge, nor native operating-system accessibility, a stable API, or a NuGet release.
 
 ## Identity and maturity
 
@@ -17,7 +17,7 @@
 | Integration target | `bluent-v3` only; no `Dev`, `main`, 2.x or NuGet change |
 | Fluent baseline | Fluent 2 Checkbox: 30 combinations (five interaction states × three values × two shapes); six Bluent Error extensions |
 | Owned design | Bluent v3 Design System, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`; page 56 board `f3112be3-b384-8075-8008-f4b5a4197ea2`, page 57 board `f3112be3-b384-8075-8008-f4b6865303c5` |
-| Design disposition | Issue-specific design direction delegated and recorded on 2026-11-17; global #418 approval remains separate |
+| Design disposition | Issue-specific design direction delegated and recorded on 2026-11-17; #418 D1–D5 is merged; Checkbox alias adoption remains a separate opt-in consumer decision |
 
 ## Source and public API inventory
 
@@ -83,7 +83,7 @@ There is no user gesture that cycles back to `null`; application code sets the b
 
 ## Styling and tokens
 
-The component uses only existing theme roles already emitted by the current ten-brand Light/Dark theme bundles: neutral foreground/background/stroke, compound-brand background/stroke, disabled roles, focus stroke and StatusDanger border. This task introduces no global token, alias, theme default, typography contract, or public CSS variable. Draft #418 aliases are not consumed.
+The component uses only existing theme roles already emitted by the current ten-brand Light/Dark theme bundles: neutral foreground/background/stroke, compound-brand background/stroke, disabled roles, focus stroke and StatusDanger border. This task introduces no global token, alias, theme default, typography contract, or public CSS variable. The merged #418 aliases are opt-in and are not consumed by Checkbox; the component continues using existing shipped theme roles.
 
 The source is `_checkbox.scss`; the normal `components.scss` pipeline generates `components.css` and the packaged minified stylesheet. Do not edit the generated outputs independently of the Sass source.
 
@@ -134,7 +134,7 @@ No released 2.x package, `Dev`, or stable branch is modified by this v3 task. Ro
 ## Acceptance and change log
 
 - [x] Maintainer-delegated Checkbox design decision recorded in issue #434 on 2026-11-17.
-- [x] Owned Penpot pages 56 and 57 renamed DESIGN DECIDED for this component-specific direction; global #418 approval remains separate.
+- [x] Owned Penpot pages 56 and 57 renamed DESIGN DECIDED for this component-specific direction; #418 D1–D5 is merged; Checkbox alias adoption remains a separate opt-in consumer decision.
 - [x] Native `input.indeterminate`, Required-name isolation, focus/pressed/hover/disabled/error and RTL decisions implemented in the isolated branch.
 - [x] .NET render contract tests and task demo/InteractiveServer host added.
 - [x] Local Dev01 four-cell Chrome/Edge × WebAssembly/InteractiveServer browser matrix: 22/22 per cell (88/88 total); four JSON reports and eight PNG screenshots retained.
@@ -148,7 +148,7 @@ No released 2.x package, `Dev`, or stable branch is modified by this v3 task. Ro
 - Fluent/Blunt v3 design decision: Bluent v3 Design System Penpot pages 56–57; exact board IDs listed above.
 - Parent epic: [#416](https://github.com/vrassouli/Bluent/issues/416).
 - Component issue: [#434](https://github.com/vrassouli/Bluent/issues/434).
-- Foundation dependency: [#418](https://github.com/vrassouli/Bluent/issues/418).
+- Foundation checkpoint: [#418](https://github.com/vrassouli/Bluent/issues/418) is closed via [PR #575](https://github.com/vrassouli/Bluent/pull/575); per-component opt-in alias adoption is distinct, with broader migration tracked by [#424](https://github.com/vrassouli/Bluent/issues/424).
 - Coverage and Component Lab platform: [#421](https://github.com/vrassouli/Bluent/issues/421).
 
 This page documents the in-progress v3 task branch only. It is not installation guidance for released NuGet packages.

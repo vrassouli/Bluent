@@ -1,6 +1,6 @@
 # Bluent v3 Link — merged implementation reference
 
-PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. This Skill covers the integrated, unreleased Link API; Penpot page 50 and both boards are AI REVIEWED · V3 PROPOSAL after delegated review on 2026-12-21. This is not human designer sign-off or #418 token approval; native contrast/spoken AT are not claimed.
+PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. This Skill covers the integrated, unreleased Link API; Penpot page 50 and both boards are AI REVIEWED · V3 PROPOSAL after delegated review on 2026-12-21. This is not human designer sign-off or proof that the Link stylesheet has adopted the merged #418 opt-in aliases; Link still uses its existing Fluent variables pending any separate #424 consumer migration. Native contrast/spoken AT are not claimed.
 
 ## Retrieval order
 
@@ -18,7 +18,7 @@ PR #561 is merged into bluent-v3; Issue #431 is closed and Project #5 is Done. T
 - Disabled navigation has no href, role=link, aria-disabled=true, tabindex=0 and accessible name from Text. No activation path invokes OnClick.
 - Disabled action is a native disabled button.
 - Link-owned destination/type/click/disabled and disabled ARIA/focus semantics override case-insensitive conflicts. Preserve unrelated attributes and inherited Id/Class/Style.
-- Keep focus-visible ring and forced-colors Highlight. Do not promote #418 candidates into public production tokens.
+- Keep focus-visible ring and forced-colors Highlight. Keep the merged #418 aliases within their explicit opt-in scope; do not silently migrate Link or turn them into default/global consumption.
 
 ## Regression commands
 

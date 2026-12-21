@@ -122,7 +122,7 @@ The control listens to pointer move/up/cancel through the shared DOM helper. The
 
 ## Visual states and styling
 
-The implementation includes horizontal and vertical layouts, Medium and Small thumbs, visible value output, disabled state and keyboard-visible focus. Styles use the existing theme variables and component-local roles; this change does not consume draft aliases from #418 or redefine global theme tokens.
+The implementation includes horizontal and vertical layouts, Medium and Small thumbs, visible value output, disabled state and keyboard-visible focus. Styles use the existing theme variables and component-local roles; this component continues using its existing theme variables and does not consume the merged #418 opt-in aliases; no global theme tokens are redefined.
 
 Forced-colors styling uses system CanvasText, Highlight and Canvas colors with a solid rail fallback so the track, selected segment and thumb remain distinguishable when gradients are removed. Reduced-motion preferences disable transition/animation duration for the Slider subtree.
 
@@ -171,11 +171,11 @@ The Bluent.UI, Demo.Pages and production-published Demo.SSR Release builds have 
 ## Explicit evidence limits and remaining acceptance
 
 - Native Windows 11 High Contrast Black and High Contrast White were exercised on the published InteractiveServer page; see [the native/Fluent acceptance checkpoint](../quality/evidence/BLUENT-SLIDER-NATIVE-AND-FLUENT-REVIEW-2026-11-30.md). Browser Forced Colors emulation remains a separate test scope.
-- Native Narrator Speech Recap verified the core Slider name, current value, keyboard changes, vertical behavior and disabled state. The Audio balance visible helper linked with `aria-describedby` was not exposed as UIA HelpText or spoken in the tested Edge/Narrator combination. NVDA and VoiceOver were not tested; do not claim full screen-reader certification.
+- Native Narrator Speech Recap verified the core Slider name, current value, keyboard changes, vertical behavior and disabled state. The earlier Audio balance helper observation is unresolved: the Windows probe checked UIA HelpText (30013), not FullDescription (30159), the property mapped from `aria-describedby`; its automatic Speech Recap omission alone does not establish that the description is unavailable. A fresh Windows check must capture FullDescription and test the on-demand Narrator description interaction. NVDA and VoiceOver were not tested; do not claim full screen-reader certification. See the [standards/UIA mapping crosswalk](../quality/evidence/BLUENT-SLIDER-ARIA-DESCRIPTION-STANDARDS-CROSSWALK-2026-12-21.md).
 - A pinned Fluent 3.1.3 card/track pixel comparison is now retained in the evidence directory. It quantifies visual differences and does **not** certify pixel parity or WCAG conformance.
 - The Penpot board was reconciled against the shipped DOM/API and marked AI REVIEWED · TASK ACCEPTED after the maintainer delegated project review to the owner and ChatGPT. The task-scoped delegated review is complete; it is not third-party certification.
 - The #421 Component Lab entry remains representative_only; this standalone #442 matrix must not be interpreted as acceptance of all Lab scenarios or all v3 families.
-- Global #418 token/foundation acceptance and broader component acceptance under #421/#425 remain separate gates.
+- #418 D1–D5 is complete; per-component migration of its opt-in aliases is separate. Broader Component Lab/quality work under #421/#425 remains distinct.
 - RangeSlider and its two-thumb keyboard/pointer/collision/RTL contract are issue #443, not #442.
 
 No stable package, NuGet release, Dev/main merge or 2.x asset change is made by this task.
