@@ -2,7 +2,7 @@
 
 - Repository: `vrassouli/Bluent`
 - Branch: `v3/issue-421-component-lab-coverage-completion`
-- Reviewed source commit: `9d58675ffca734af7e8c8f4abde2eca814964472`
+- Reviewed source commit: `9cff89ac` (includes the schema-v2 quality-gate remediation).
 - Base: `bluent-v3`
 - Reviewer: ChatGPT agent (delegated AI review; not a human designer or maintainer sign-off)
 
