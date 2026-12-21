@@ -9,6 +9,11 @@
     flex: 1 1 auto;
 }
 
+/* Do not retain the entry transform: it creates a fixed-position containing block for descendants such as Overlay. */
+.demo-page-transition-content.anim-slide-in-end {
+    animation-fill-mode: backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .demo-page-transition-content {
         animation: none !important;
