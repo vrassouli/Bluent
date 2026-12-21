@@ -8,7 +8,7 @@
 - Task branch: `v3/issue-421-component-lab-coverage-completion`
 - Evidence source commit: `9d58675ffca734af7e8c8f4abde2eca814964472`
 - Current state: implementation, source audit and local runtime evidence are complete; PR, exact-head hosted CI, design-tool parity and four owner dispositions remain open.
-- Delegated review record: [AI-REVIEW.md](AI-REVIEW.md).
+- Delegated review record: [AI-REVIEW.md](AI-REVIEW.md); it also records the schema-v2 checker fix exposed by the first hosted CI run.
 
 ## Source and route evidence
 

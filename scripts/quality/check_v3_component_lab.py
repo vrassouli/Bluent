@@ -1079,78 +1079,71 @@ def check() -> int:
     assert 'Class="lab-color-preview-icon" aria-hidden="true"' in source
     assert 'Class="lab-color-preview-monochrome" aria-hidden="true"' in source
     assert "browser-lab-pilot:" in flow and "mode: [WebAssembly, Server]" in flow
-    # #552: Retrospective parity planning is NOT the current API browser smoke.
-    # Anchor these 18 historical pilots in the exact canonical issue/source map.
-    # A future "verified" claim must carry real reviewed evidence and design approval.
+    # #552: Validate the current schema-v2 retrospective audit. The old v1
+    # checker expected flattened auditIssue/executionDecision/rules fields and
+    # per-family auditStatus/dimensions that were intentionally consolidated in
+    # schema v2. Keep the historical 18-family issue map and residual-gap counts
+    # anchored without recreating the retired schema or claiming parity approval.
     retro_path = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.json"
     retro_doc = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.md"
     retro = json.loads(retro_path.read_text(encoding="utf-8"))
-    assert retro["schemaVersion"] == 1 and retro["auditIssue"] == 552
-    assert retro["epicIssue"] == 416 and retro["labIssue"] == 421
-    assert retro["plannedFamilyCount"] == 18 and len(retro["families"]) == 18
-    # Maintainer: settle the original 18 Fluent parity debts before family 19.
-    assert retro["executionDecision"]["decision"] == "debt_first"
-    assert retro["executionDecision"]["newComponentLabFamiliesPaused"] is True
-    assert retro["executionDecision"]["firstFocus"] == [
-        "Button #428", "Slider #442", "RangeSlider #443", "FileSelect #444"
-    ]
+    audit = retro["audit"]
+    summary = audit["summary"]
+    review = audit["review"]
+    assert retro["schemaVersion"] == 2
+    assert audit["issue"] == 552 and audit["epic"] == 416
+    assert summary["familyCount"] == 18 and len(retro["families"]) == 18
+    assert summary["productIssuesClosedAndProjectDone"] == 18
+    assert summary["verifiedScoped"] == 5
+    assert summary["evidenceOrApprovalGap"] == 13
+    assert summary["confirmedImplementationGap"] == 0
+    assert summary["fluentParityGloballyApproved"] == 0
+    assert summary["newProductIssuesCreated"] == 0
+    assert review["reviewType"] == "delegated_ai_acceptance_review"
+    assert review["disposition"] == "audit_complete_with_documented_residual_family_gaps"
+    assert review["decision"] == "accepted_for_review_after_exact_head_ci"
+    assert review["familyCount"] == summary["familyCount"]
+    assert review["verifiedScoped"] == summary["verifiedScoped"]
+    assert review["evidenceOrApprovalGap"] == summary["evidenceOrApprovalGap"]
+    assert review["confirmedImplementationGap"] == summary["confirmedImplementationGap"]
+    assert review["blanketFluentParityApproved"] == summary["fluentParityGloballyApproved"]
+    assert audit["penpot"]["fileId"] == review["penpotFileId"]
+    assert audit["penpot"]["auditPageId"] == review["penpotAuditPageId"]
+    assert audit["penpot"]["auditBoardId"] == review["penpotAuditBoardId"]
+    assert "not a component design" in audit["penpot"]["purpose"]
+    assert "Thirteen family gaps remain explicit" in review["scopeNote"]
 
     original = data["families"][:18]
-    assert [x["family"] for x in retro["families"]] == [x["family"] for x in original]
+    original_by_name = {x["family"]: x for x in original}
+    assert {x["family"] for x in retro["families"]} == set(original_by_name)
     live_queue = json.loads(QUEUE.read_text(encoding="utf-8"))["families"]
     issues = {x["family"]: x["issue"] for x in live_queue}
-    wave_names = [f for wave in retro["waves"] for f in wave["families"]]
-    assert len(wave_names) == 18 and set(wave_names) == {x["family"] for x in original}
-    assert all(wave["count"] == len(wave["families"]) for wave in retro["waves"])
-    assert len({x["productIssue"] for x in retro["families"]}) == 18
-    assert retro["rules"]["separatePilotAndFluentParity"] is True
-    assert retro["rules"]["stable2xProtected"] is True
-    assert retro["rules"]["changesOnlyTo"] == "bluent-v3"
-    assert retro_doc.is_file()
-    doc_text = retro_doc.read_text(encoding="utf-8")
-    not_reviewed_count = sum(entry["auditStatus"] == "not_reviewed" for entry in retro["families"])
-    in_progress_count = sum(entry["auditStatus"] == "verification_in_progress" for entry in retro["families"])
-    design_approved_count = sum(entry["designApproval"] == "approved" for entry in retro["families"])
-    fluent_approved_count = sum(entry["fluentParityApproval"] == "approved" for entry in retro["families"])
-    assert f"{not_reviewed_count}/18 not reviewed" in doc_text
-    if in_progress_count:
-        assert f"{in_progress_count}/18 verification in progress" in doc_text
-    assert f"{design_approved_count}/18 maintainer design-approved" in doc_text
-    assert f"{fluent_approved_count}/18 Fluent-approved" in doc_text
-    dimensions = {
-        "visual", "feature", "behavior", "accessibility", "tokenTheme",
-        "responsiveRTL", "BlazorExtensions", "designArtifact", "migrationDocs"
-    }
-    actually_approved = 0
+    wave_counts = {}
+    disposition_counts = {}
     for entry in retro["families"]:
         family = entry["family"]
-        assert entry["productIssue"] == issues[family]
-        assert entry["productIssueUrl"] == f"https://github.com/vrassouli/Bluent/issues/{issues[family]}"
-        assert entry["labId"] == next(x["id"] for x in original if x["family"] == family)
+        assert entry["issue"] == issues[family]
         assert entry["wave"] in ("A", "B", "C", "D")
-        assert entry["priority"] in ("P0", "P1", "P2")
-        assert entry["existingPilotStatus"].startswith("representative_only")
-        assert set(entry["dimensions"]) == dimensions
-        assert entry["auditStatus"] in retro["rules"]["allowedAuditStatuses"]
-        assert entry["fluentParityApproval"] in retro["rules"]["allowedFluentParityApprovals"]
-        if entry["auditStatus"] == "verified":
-            assert entry["designApproval"] == "approved"
-            assert entry["fluentParityApproval"] == "approved"
-            assert entry["editableDesignLocation"] and entry["evidenceBundle"]
-            assert entry["fluentReference"]["matchedUpstreamComponent"] != "unverified"
-            assert all(v != "not_reviewed" for v in entry["dimensions"].values())
-        if entry["designApproval"] == "approved":
-            assert entry["editableDesignLocation"]
-            assert entry.get("designApprovalRecord", {}).get("approvedOn")
-        if entry["fluentParityApproval"] == "approved":
-            assert entry["designApproval"] == "approved"
-            actually_approved += 1
-    assert retro["noneApproved"] == (actually_approved == 0)
-    assert retro["noneFluentParityApproved"] == (actually_approved == 0)
-    assert retro["auditComplete"] is False or (
-        all(x["auditStatus"] == "verified" for x in retro["families"])
-        and not retro["noneApproved"]
-    )
+        assert entry["disposition"] in ("verified_scoped", "evidence_or_approval_gap")
+        assert entry["source"] and entry["testFiles"] and entry["demoFiles"]
+        wave_counts[entry["wave"]] = wave_counts.get(entry["wave"], 0) + 1
+        disposition_counts[entry["disposition"]] = disposition_counts.get(entry["disposition"], 0) + 1
+    assert wave_counts == {"A": 5, "B": 6, "C": 4, "D": 3}
+    assert disposition_counts == {"verified_scoped": 5, "evidence_or_approval_gap": 13}
+    required_review_fields = {
+        "implementation", "fluentMapping", "design", "api", "accessibilityKeyboard",
+        "rtl", "demo", "tests", "evidence", "disposition", "gaps", "nextAction"
+    }
+    assert required_review_fields.issubset(set(audit["updatePolicy"]["reviewFields"]))
+    assert audit["updatePolicy"]["rule"].startswith("Never change disposition solely because")
+    assert retro_doc.is_file()
+    doc_text = retro_doc.read_text(encoding="utf-8")
+    assert "inventory is complete for 18/18 families" in doc_text
+    assert "5 are verified within bounded scope" in doc_text
+    assert "13 retain explicitly assigned evidence/approval gaps" in doc_text
+    assert "0 confirmed source defects were found" in doc_text
+    assert "0/18 have blanket Fluent parity approval" in doc_text
+
     print("Fluent 2 RETRO PLAN PASS: 18/18 original pilot families issue-mapped; "
           "parity approvals remain independent of Component Lab runtime checks")
     print("Component Lab family QUEUE PASS: 66/66 source-mapped, 18 live pilot specimens, ZERO complete components")

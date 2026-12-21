@@ -25,12 +25,13 @@
 
 ## Findings and remediation
 
-1. **P1 — none found in source/build/test/runtime evidence.** No public API change was introduced; work is confined to Demo pages, audit/docs/evidence and quality workflow.
-2. **P2 — four owner-only architecture dispositions remain open.** The override ledger records evidence and rationale, but the owner must decide whether each is accepted as a documented exception.
-3. **P2 — Penpot export/parity review remains open.** The actual editable boards exist in the correct owned Penpot file. The plugin suspended before export, so this agent could not compare the board pixels with the implementation. Do not move the issue to Review/Done on the strength of the source description alone.
-4. **P2 — exact-head hosted CI remains open.** Local Chrome evidence does not replace the hosted Chrome/Edge matrix.
-5. **P3 — MDI 30-cycle soak remains unverified.** Both the new route and the existing legacy control route timed out in this separate soak; normal direct/refresh/circuit acceptance passed. The soak is explicitly excluded from the passing totals.
-6. **P3 — native AT/OS checks remain unclaimed.** No native Windows Contrast Themes or spoken screen-reader test was run.
+1. **P1 — none found in the #421 source/build/test/runtime implementation.** No public API change was introduced; work is confined to Demo pages, audit/docs/evidence and quality workflow.
+2. **P2 — initial exact-head CI exposed a stale #552 checker schema.** The existing `check_v3_component_lab.py` still asserted retired flattened schema-v1 fields while the authoritative `FLUENT-PARITY-RETRO-AUDIT.json` had moved to schema v2. Updated the checker to validate the current nested schema, 18-family issue map, wave/disposition counts, review/summary consistency and Penpot provenance without rewriting the audit data. `python3 scripts/quality/check_v3_component_lab.py` now passes locally; hosted rerun is pending.
+3. **P2 — four owner-only architecture dispositions remain open.** The override ledger records evidence and rationale, but the owner must decide whether each is accepted as a documented exception.
+4. **P2 — Penpot export/parity review remains open.** The actual editable boards exist in the correct owned Penpot file. The plugin suspended before export, so this agent could not compare the board pixels with the implementation. Do not move the issue to Review/Done on the strength of the source description alone.
+5. **P2 — exact-head hosted CI remains open.** Local Chrome evidence does not replace the hosted Chrome/Edge matrix.
+6. **P3 — MDI 30-cycle soak remains unverified.** Both the new route and the existing legacy control route timed out in this separate soak; normal direct/refresh/circuit acceptance passed. The soak is explicitly excluded from the passing totals.
+7. **P3 — native AT/OS checks remain unclaimed.** No native Windows Contrast Themes or spoken screen-reader test was run.
 
 ## Final decision
 
