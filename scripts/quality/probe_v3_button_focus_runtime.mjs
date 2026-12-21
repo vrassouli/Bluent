@@ -86,8 +86,19 @@ try{
  const second=await run(splitState);
  assert('Tab moves from Split main to menu',first.items?.[0]?.active&&second.items?.[1]?.active,second);
  assert('Split menu shows the production focus-visible ring with an inset outline',second.items?.[1]?.focusVisible&&second.items[1].outlineStyle==='solid'&&parseFloat(second.items[1].outlineWidth)>=2&&parseFloat(second.items[1].outlineOffset)<0,second);
- const stable=first.items.every((b,i)=>Math.abs(b.width-second.items[i].width)<0.1&&Math.abs(b.height-second.items[i].height)<0.1&&Math.abs(b.x-second.items[i].x)<0.1);
- assert('Split focus does not cause button layout shift',stable,{before:first.items,after:second.items});
+ const focusGeometry = (() => {
+   const before=first.items, after=second.items;
+   if (before.length!==2 || after.length!==2) return {stable:false,reason:"expected two button segments",before,after};
+   const offsets=before.map((b,i)=>({x:after[i].x-b.x,y:after[i].y-b.y}));
+   const beforeGap=before[1].x-(before[0].x+before[0].width);
+   const afterGap=after[1].x-(after[0].x+after[0].width);
+   const dimensionsStable=before.every((b,i)=>Math.abs(b.width-after[i].width)<0.1&&Math.abs(b.height-after[i].height)<0.1);
+   const relativeGeometryStable=Math.abs(beforeGap-afterGap)<0.1&&Math.abs((before[1].y-before[0].y)-(after[1].y-after[0].y))<0.1;
+   const sharedTranslation=Math.abs(offsets[0].x-offsets[1].x)<0.1&&Math.abs(offsets[0].y-offsets[1].y)<0.1;
+   const subpixelViewportDrift=Math.abs(offsets[0].x)<1&&Math.abs(offsets[0].y)<1;
+   return {stable:dimensionsStable&&relativeGeometryStable&&sharedTranslation&&subpixelViewportDrift,dimensionsStable,relativeGeometryStable,sharedTranslation,subpixelViewportDrift,offsets,beforeGap,afterGap,before,after};
+ })();
+ assert('Split focus does not cause button layout shift',focusGeometry.stable,focusGeometry);
  assert('Split focus outline is inset rather than covering adjacent action',parseFloat(second.items?.[1]?.outlineOffset)<0,second.items?.[1]);
  await key('Tab','Tab',9,8);
  const back=await run(splitState);
@@ -164,12 +175,38 @@ const boundToggleMatrix = await run("(()=>{const h=[...document.querySelectorAll
   assert("RTL Badge Start mirrors to physical right and End to physical left while preserving Top/Bottom", badgeGeometryRtl.direction==="rtl" && badgeGeometryRtl.count===4 && badgeGeometryRtl.items.length===4 && badgeGeometryRtl.items.every(x=>x.horizontalError<1.5 && x.verticalError<1.5) && badgeGeometryRtl.items.every(x=>x.classes.includes("start") ? Math.abs(x.wrapper.x-x.button.right)<1.5 : Math.abs(x.wrapper.x-x.button.left)<1.5), badgeGeometryRtl);
   await run(`(()=>{document.documentElement.setAttribute("dir","ltr");document.body.classList.remove("rtl");return true;})()`);
   const inspectTooltipTrigger = async label => {
-    const expression = "(()=>{const h=[...document.querySelectorAll('h5')].find(h=>h.textContent.trim()==='Tooltip');const b=[...h?.parentElement?.querySelectorAll('button')||[]].find(b=>b.textContent.includes(" + JSON.stringify(label) + "));if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {id:b.id,text:b.textContent.trim(),x:r.left+r.width/2,y:r.top+r.height/2,tag:b.tagName};})()";
+    const expression = "(() =>{const h=[...document.querySelectorAll('h5')].find(h=>h.textContent.trim()==='Tooltip');const b=[...h?.parentElement?.querySelectorAll('button')||[]].find(b=>b.textContent.includes(" + JSON.stringify(label) + "));if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return {id:b.id,text:b.textContent.trim(),x:r.left+r.width/2,y:r.top+r.height/2,tag:b.tagName,bounds:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},viewport:{width:window.innerWidth,height:window.innerHeight}};})()";
     return await run(expression);
   };
   const inspectTooltipSurface = async id => {
-    const expression = "(()=>{const trigger=document.getElementById(" + JSON.stringify(id) + "),surface=document.getElementById(" + JSON.stringify(id + "_surface") + ");return {triggerFound:!!trigger,exists:!!surface,hidden:!surface||surface.classList.contains('hidden'),visible:!!surface&&!surface.classList.contains('hidden')&&surface.classList.contains('show'),classes:surface?.className??'',text:surface?.innerText?.trim()??'',arrow:!!surface?.querySelector(':scope > .arrow'),rect:surface?(()=>{const r=surface.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};})():null};})()";
+    const expression = "(() =>{const trigger=document.getElementById(" + JSON.stringify(id) + "),surface=document.getElementById(" + JSON.stringify(id + "_surface") + "),tr=trigger?.getBoundingClientRect(),r=surface?.getBoundingClientRect(),placement=surface?['top-start','top-end','bottom-start','bottom-end','left-start','left-end','right-start','right-end','top','bottom','left','right'].find(x=>surface.classList.contains(x))??null:null;return {triggerFound:!!trigger,exists:!!surface,hidden:!surface||surface.classList.contains('hidden'),visible:!!surface&&!surface.classList.contains('hidden')&&surface.classList.contains('show'),classes:surface?.className??'',placement,viewport:{width:window.innerWidth,height:window.innerHeight},trigger:tr?{left:tr.left,right:tr.right,top:tr.top,bottom:tr.bottom}:null,text:surface?.innerText?.trim()??'',arrow:!!surface?.querySelector(':scope > .arrow'),rect:r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}:null};})()";
     return await run(expression);
+  };
+  const tooltipPlacementGeometry = (trigger, surface, requestedPlacement) => {
+    const t=trigger?.bounds??surface?.trigger, s=surface?.rect, viewport=trigger?.viewport??surface?.viewport;
+    if (!t || !s || !viewport || !surface?.placement)
+      return {ok:false,reason:"missing trigger/surface geometry",trigger:t??null,surface:s??null,viewport:viewport??null,placement:surface?.placement??null};
+    const requestedSide=requestedPlacement.split("-")[0];
+    const requestedAlignment=requestedPlacement.split("-")[1]??null;
+    const [classSide,classAlignment=null]=surface.placement.split("-");
+    const actualSide=s.bottom<=t.top+8?"top":s.top>=t.bottom-8?"bottom":s.right<=t.left+8?"left":s.left>=t.right-8?"right":"overlap";
+    const available=requestedSide==="top"?t.top:requestedSide==="bottom"?viewport.height-t.bottom:requestedSide==="left"?t.left:viewport.width-t.right;
+    const required=(requestedSide==="top"||requestedSide==="bottom"?s.height:s.width)+8;
+    const opposite={top:"bottom",bottom:"top",left:"right",right:"left"}[requestedSide];
+    const alignmentMatches=requestedAlignment===null?classAlignment===null:classAlignment===requestedAlignment;
+    const aligned=requestedAlignment==="start"?((requestedSide==="top"||requestedSide==="bottom")?Math.abs(s.left-t.left)<12:Math.abs(s.top-t.top)<12):requestedAlignment==="end"?((requestedSide==="top"||requestedSide==="bottom")?Math.abs(s.right-t.right)<12:Math.abs(s.bottom-t.bottom)<12):true;
+    const classMatchesGeometry=classSide===actualSide&&alignmentMatches&&aligned;
+    const requestedSideHonored=actualSide===requestedSide&&classMatchesGeometry;
+    const collisionFlipped=available<required&&actualSide===opposite&&classMatchesGeometry;
+    return {ok:requestedSideHonored||collisionFlipped,requestedPlacement,actualPlacement:surface.placement,actualSide,requestedSide,available,required,collisionFlipped,alignmentMatches,aligned,classMatchesGeometry,trigger:t,surface:s,viewport};
+  };
+  const moveMouseTo = async (x,y) => {
+    // Popover intentionally rejects synthetic mouseenter caused by scroll when
+    // no real pointermove changed the last pointer position. Move away first,
+    // then enter the target so the document capture guard sees a fresh move.
+    await send("Input.dispatchMouseEvent", {type:"mouseMoved", x:0, y:0, pointerType:"mouse"});
+    await send("Input.dispatchMouseEvent", {type:"mouseMoved", x:1, y:1, pointerType:"mouse"});
+    await send("Input.dispatchMouseEvent", {type:"mouseMoved", x, y, pointerType:"mouse"});
   };
   const waitTooltipState = async (id, expectedVisible) => {
     let state;
@@ -183,9 +220,10 @@ const boundToggleMatrix = await run("(()=>{const h=[...document.querySelectorAll
   const stringTooltip = await inspectTooltipTrigger("String tooltip");
   assert("String Tooltip button has a real DOM trigger id", !!stringTooltip?.id && stringTooltip.tag==="BUTTON", stringTooltip);
   if (stringTooltip?.id) {
-    await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:stringTooltip.x,y:stringTooltip.y});
+    await moveMouseTo(stringTooltip.x,stringTooltip.y);
     const shown=await waitTooltipState(stringTooltip.id,true);
-    assert("Tooltip string, Brand appearance, Right placement and arrow render on hover", shown.visible && shown.text.includes("String tooltip content") && shown.classes.includes("brand") && shown.classes.includes("right") && shown.arrow, shown);
+    const stringPlacement=tooltipPlacementGeometry(stringTooltip,shown,"right");
+    assert("Tooltip string, Brand appearance, Right placement (or a collision-justified flip) and arrow render on hover", shown.visible && shown.text.includes("String tooltip content") && shown.classes.includes("brand") && stringPlacement.ok && shown.arrow, {shown,placement:stringPlacement});
     await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:8,y:8});
     const hidden=await waitTooltipState(stringTooltip.id,false);
     assert("String Tooltip hides when pointer leaves its trigger", hidden.hidden, hidden);
@@ -217,10 +255,11 @@ const boundToggleMatrix = await run("(()=>{const h=[...document.querySelectorAll
     const trigger = await run(`(() => { const b=[...document.querySelectorAll('button[data-demo-tooltip-placement]')].find(x=>x.dataset.demoTooltipPlacement===${JSON.stringify(placement)}); if(!b)return null; b.scrollIntoView({block:'center'}); const r=b.getBoundingClientRect(); return {id:b.id,text:b.textContent.trim(),x:r.left+r.width/2,y:r.top+r.height/2,tag:b.tagName}; })()`);
     assert(`Tooltip ${placement} matrix trigger renders as a native Button`, !!trigger?.id && trigger.tag==="BUTTON" && trigger.text===`Tooltip ${placement}`, trigger);
     if (!trigger?.id) continue;
-    await send("Input.dispatchMouseEvent", {type:"mouseMoved", x:trigger.x, y:trigger.y});
+    await moveMouseTo(trigger.x,trigger.y);
     const shown = await waitTooltipState(trigger.id, true);
-    const expectedClass = placement.replace(/[A-Z]/g, letter=>`-${letter.toLowerCase()}`).replace(/^-/, "");
-    assert(`Tooltip ${placement} displays the matching placement and arrow on hover`, shown.visible && shown.text.includes(`Tooltip placement: ${placement}`) && shown.classes.split(/\s+/).includes(expectedClass) && shown.arrow, shown);
+    const expectedPlacement = placement.replace(/[A-Z]/g, letter=>`-${letter.toLowerCase()}`).replace(/^-/, "");
+    const geometry = tooltipPlacementGeometry(trigger,shown,expectedPlacement);
+    assert(`Tooltip ${placement} honors its placement/alignment or a justified collision flip and renders its arrow`, shown.visible && shown.text.includes(`Tooltip placement: ${placement}`) && geometry.ok && shown.arrow, {expectedPlacement,shown,geometry});
     await send("Input.dispatchMouseEvent", {type:"mouseMoved", x:1, y:1});
     const hidden = await waitTooltipState(trigger.id, false);
     assert(`Tooltip ${placement} hides when the pointer leaves its trigger`, hidden.hidden, hidden);
