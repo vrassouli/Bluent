@@ -58,7 +58,35 @@ async function buttonInfo(label, scopeSelector = null) {
         style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0;
     });
     const element = visibleCandidates[0];
-    if (!element) return { id: null, label: ${JSON.stringify(label)}, matchCount: matches.length, visibleMatchCount: 0 };
+    if (!element) return {
+      id: null, label: ${JSON.stringify(label)}, scopeSelector: ${JSON.stringify(scopeSelector)},
+      scopeFound: true, matchCount: matches.length, visibleMatchCount: 0,
+      candidates: matches.map(candidate => {
+        const rect = candidate.getBoundingClientRect();
+        const style = getComputedStyle(candidate);
+        const ancestors = [];
+        for (let parent = candidate; parent && ancestors.length < 8; parent = parent.parentElement) {
+          const parentStyle = getComputedStyle(parent);
+          const box = parent.getBoundingClientRect();
+          ancestors.push({
+            tag: parent.tagName, id: parent.id || null, className: String(parent.className || "").slice(0, 160),
+            role: parent.getAttribute("role"), ariaLabel: parent.getAttribute("aria-label"),
+            ariaHidden: parent.getAttribute("aria-hidden"), hidden: parent.hidden, inert: parent.inert,
+            display: parentStyle.display, visibility: parentStyle.visibility, opacity: parentStyle.opacity,
+            pointerEvents: parentStyle.pointerEvents,
+            rect: { x: box.x, y: box.y, width: box.width, height: box.height }
+          });
+        }
+        return {
+          id: candidate.id, ariaLabel: candidate.getAttribute("aria-label"), text: candidate.innerText.trim(),
+          disabled: candidate.disabled, clientRects: candidate.getClientRects().length,
+          display: style.display, visibility: style.visibility, opacity: style.opacity, pointerEvents: style.pointerEvents,
+          rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+          toolbarLabel: candidate.closest('[role="toolbar"]')?.getAttribute("aria-label") || null,
+          ancestors
+        };
+      })
+    };
     element.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const rect = element.getBoundingClientRect();
