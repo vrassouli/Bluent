@@ -177,7 +177,7 @@ try {
     }
   });
   for (const domain of ["Page", "Runtime", "Log", "Network"]) await cdp(domain + ".enable");
-  await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await cdp("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
   await cdp("Page.navigate", { url: base + route });
   await until(() => evaluate('document.readyState === "complete" && document.querySelector("h1")?.textContent.trim() === "Toolbars" && [...document.querySelectorAll("button")].some(b => b.getAttribute("aria-label") === "واگرد")'), "Toolbars route render", 240);
   await pause(2500);
@@ -219,6 +219,29 @@ try {
   const focusState = await evaluate("({active:document.activeElement?.id,expected:" + JSON.stringify(undo.id) + "})");
   check("Escape dismisses Tooltip without moving trigger focus", !escaped.visible && focusState.active === focusState.expected, { escaped, focusState });
 
+  const widthSetup = await evaluate(`(() => {
+    const heading = [...document.querySelectorAll("h3")].find(element => element.textContent.includes("Horizontal"));
+    const section = heading?.nextElementSibling;
+    const input = section?.querySelector('input[type="number"]') || section?.querySelector("input");
+    if (!input) return { applied: false, reason: "Horizontal Toolbar width NumericField was not found", headingFound: !!heading };
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "1300");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return { applied: true, value: input.value, type: input.type, label: input.labels?.[0]?.textContent?.trim() || null };
+  })()`);
+  if (!widthSetup.applied) throw Error(`Could not expand callback-enabled Document actions Toolbar: ${JSON.stringify(widthSetup)}`);
+  await until(async () => evaluate(`(() => {
+    const toolbar = document.querySelector('[aria-label="Document actions"]');
+    const button = [...(toolbar?.querySelectorAll("button") || [])].find(element => element.getAttribute("aria-label") === "Cut");
+    if (!toolbar || !button) return null;
+    const rect = button.getBoundingClientRect();
+    const style = getComputedStyle(button);
+    return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0
+      ? { width: toolbar.getBoundingClientRect().width, cut: { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, style: { display: style.display, visibility: style.visibility, opacity: style.opacity } }
+      : null;
+  })()`), "Document actions Cut command becomes visible after expanding the Toolbar", 120);
+  await pause(500);
   const cut = await buttonInfo("Cut", '[aria-label="Document actions"]');
   await move(8, 8);
   const cutBefore = await surfaceInfo(cut.id);
