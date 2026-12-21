@@ -188,6 +188,30 @@ try {
   check('Component Directory separates direct and inherited API counts',
     accordionSummary === '3 direct / 8 inherited · 0 callbacks',
     { expected: '3 direct / 8 inherited · 0 callbacks', actual: accordionSummary });
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: true });
+  await sleep(350);
+  const mobileDirectory = await js(`(() => {
+    const card = [...document.querySelectorAll('.component-directory-card')]
+      .find(element => element.querySelector('h2')?.innerText.trim() === 'Accordion');
+    const label = card && [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'Compiled API');
+    const summary = label?.nextElementSibling;
+    return {
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      cardWidth: card?.getBoundingClientRect().width || 0,
+      summaryText: summary?.innerText.trim() || null,
+      horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+    };
+  })()`);
+  check('Component Directory reflows at 320px without horizontal overflow',
+    mobileDirectory?.viewportWidth === 320 &&
+      mobileDirectory.documentWidth <= 320 &&
+      mobileDirectory.cardWidth > 0 &&
+      mobileDirectory.summaryText === '3 direct / 8 inherited · 0 callbacks' &&
+      !mobileDirectory.horizontalOverflow,
+    mobileDirectory);
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
 
   const started=Date.now(),results=[];
   for(const item of selected){

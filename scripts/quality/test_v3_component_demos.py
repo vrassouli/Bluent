@@ -38,6 +38,12 @@ class ComponentDemoAuditTests(unittest.TestCase):
         self.assertIn("Component Directory separates direct and inherited API counts", probe)
         self.assertIn("accordionSummary === '3 direct / 8 inherited · 0 callbacks'", probe)
 
+    def test_browser_probe_checks_mobile_directory_reflow_without_overflow(self) -> None:
+        probe = (audit.ROOT / "scripts/quality/probe_v3_component_demos.mjs").read_text(encoding="utf-8")
+        self.assertIn("Component Directory reflows at 320px without horizontal overflow", probe)
+        self.assertIn("width: 320, height: 900", probe)
+        self.assertIn("mobileDirectory.horizontalOverflow", probe)
+
     def test_directory_route_map_has_no_duplicates_or_broken_nav_links(self) -> None:
         self.assertEqual(self.ledger["routeAudit"]["duplicateRoutes"], {})
         self.assertEqual(self.ledger["routeAudit"]["brokenNavigationLinks"], [])
