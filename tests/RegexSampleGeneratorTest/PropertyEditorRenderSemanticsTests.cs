@@ -119,6 +119,46 @@ public sealed class PropertyEditorRenderSemanticsTests
             Assert.That(auditActionContent, Does.Not.Contain("<button"), markup);
         });
     }
+    [Test]
+    public async Task BuiltInCollectionItemsRenderAsIndependentNativeDisclosuresWithSiblingActions()
+    {
+        var markup = await RenderAsync(new CollectionModel(), categorize: false);
+        var disclosureButtons = Regex.Matches(markup, "<button[^>]*class=\"header-button\"[^>]*aria-expanded=\"false\"[^>]*aria-controls=\"([^\"]+)\"");
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(disclosureButtons, Has.Count.EqualTo(2));
+            Assert.That(markup, Does.Contain("Checkpoint one"));
+            Assert.That(markup, Does.Contain("Checkpoint two"));
+            Assert.That(markup, Does.Contain("aria-level=\"4\""));
+            Assert.That(markup, Does.Contain("Move item up"));
+            Assert.That(markup, Does.Contain("Move item down"));
+            Assert.That(markup, Does.Contain("Remove item"));
+        });
+
+        foreach (Match disclosureButton in disclosureButtons)
+        {
+            var panelId = disclosureButton.Groups[1].Value;
+            Assert.That(markup, Does.Contain($"id=\"{panelId}\""));
+        }
+
+        Assert.That(markup, Does.Contain("class=\"action\""));
+        Assert.That(markup, Does.Contain("property-editor-collection-panel"));
+    }
+    [Test]
+    public async Task CollapsedBuiltInCollectionItemsDeferNestedPropertyEditors()
+    {
+        var markup = await RenderAsync(new CollectionModel(), categorize: false);
+        var collectionDisclosureCount = Regex.Matches(markup, "<button[^>]*class=\\\"header-button\\\"[^>]*aria-expanded=\\\"false\\\"[^>]*aria-controls=").Count;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(collectionDisclosureCount, Is.EqualTo(2));
+            Assert.That(markup, Does.Contain("Checkpoint one"));
+            Assert.That(markup, Does.Contain("Checkpoint two"));
+            Assert.That(markup, Does.Not.Contain("Owner"));
+        });
+    }
     private static async Task<string> RenderAsync(object? model, bool categorize = true, object? editorRootObject = null, IPropertyEditorProvider? provider = null)
     {
         var services = new ServiceCollection(); services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance); services.AddSingleton<IJSRuntime, NoOpJsRuntime>(); services.AddBluentUI(); if (provider is not null) services.AddSingleton(provider);
@@ -140,7 +180,17 @@ public sealed class PropertyEditorRenderSemanticsTests
     }
     private sealed class NumericModel { public int Count { get; set; } = 3; }
     private sealed class CultureModel { [ReadOnly(true)] public decimal Amount => 1234.5m; }
-    private sealed class NestedModel { [DisplayName("Shipping address")] public Address? Address { get; set; } [DisplayName("Attachments")] public List<string>? Attachments { get; set; } }
+    private sealed class CollectionModel
+    {
+        public List<CollectionItem> Items { get; set; } = [new() { Name = "Checkpoint one" }, new() { Name = "Checkpoint two" }];
+    }
+
+    private sealed class CollectionItem
+    {
+        public CollectionItem() { }
+        public string Name { get; set; } = string.Empty;
+        public string Owner { get; set; } = string.Empty;
+    }    private sealed class NestedModel { [DisplayName("Shipping address")] public Address? Address { get; set; } [DisplayName("Attachments")] public List<string>? Attachments { get; set; } }
     private sealed class ComplexGroupsModel
     {
         [DisplayName("Shipping address")] public AddressInfo ShippingAddress { get; set; } = new();

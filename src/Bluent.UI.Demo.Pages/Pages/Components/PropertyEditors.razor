@@ -46,7 +46,7 @@
         </section>
 
         <h2 class="h4 mt-5">Nested values and collections</h2>
-        <p class="text-secondary">The ShippingAddress value can be cleared or created. Approvers uses the IPropertyEditorProvider extension to demonstrate a fixed-height virtualized summary list, async refresh/error/empty states, cancellation on disposal and a separately editable selected detail. Collection changes participate in the shared command history.</p>
+        <p class="text-secondary">The Review checkpoints collection demonstrates compact, independently collapsible built-in rows with nested editing and item actions. Approvers remains a separate IPropertyEditorProvider example with a fixed-height virtualized summary list, async refresh/error/empty states, cancellation on disposal and a separately editable selected detail. Both built-in and custom collection changes participate in their shared command histories.</p>
         <section class="p-4 rounded-4 shadow-2">
             <PropertyEditor Object="@_model" Categorize="false" LabelWidth="150" CommandManager="@_commands" PropertyUpdated="HandlePropertyUpdated" />
         </section>
@@ -273,6 +273,16 @@
         public string Reference => "PRJ-2026-0483";
         [Category("Metadata"), DisplayName("Shipping address")]
         public SampleAddress? ShippingAddress { get; set; } = new() { Street = "221B Baker Street", City = "London", PostalCode = "NW1 6XE" };
+        [Category("Reviewers"), DisplayName("Review checkpoints")]
+        public List<PropertyEditorReviewCheckpoint> ReviewCheckpoints { get; set; } =
+        [
+            new() { Name = "Confirm access scope", Owner = "Nora Patel", Completed = true },
+            new() { Name = "Validate data mapping", Owner = "Alex Chen", Completed = false },
+            new() { Name = "Review exception handling", Owner = "Sam Rivera", Completed = false },
+            new() { Name = "Check audit trail", Owner = "Mina Park", Completed = false },
+            new() { Name = "Run accessibility review", Owner = "Taylor Brooks", Completed = true },
+            new() { Name = "Approve release notes", Owner = "Jordan Lee", Completed = false }
+        ];
         [Category("Reviewers"), DisplayName("Approvers")]
         [XmlArrayItem("Approver", typeof(PropertyEditorApprover))]
         public List<PropertyEditorApprover> Approvers { get; set; } =
@@ -285,6 +295,19 @@
         public static PropertyEditorSample CreateLarge() => new() { Approvers = Enumerable.Range(1, 80).Select(index => new PropertyEditorApprover { Name = $"Reviewer {index:000}", Role = index % 4 == 0 ? "Owner" : "Reviewer", Active = index % 3 != 0 }).ToList() };
     }
 
+    private sealed class PropertyEditorReviewCheckpoint
+    {
+        public PropertyEditorReviewCheckpoint() { }
+
+        [DisplayName("Checkpoint")]
+        public string Name { get; set; } = "New checkpoint";
+
+        [DisplayName("Owner")]
+        public string Owner { get; set; } = string.Empty;
+
+        [DisplayName("Completed")]
+        public bool Completed { get; set; }
+    }
     private sealed class SampleAddress
     {
         [DisplayName("Street address")] public string Street { get; set; } = string.Empty;
