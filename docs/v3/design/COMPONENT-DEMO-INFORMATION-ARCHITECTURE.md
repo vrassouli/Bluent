@@ -9,7 +9,7 @@
 - Existing Page 42 boards describe the Component Lab shell and its distinction from per-family acceptance. They are not a detailed screen-by-screen design for the 106 component routes.
 - On 2026-12-21, two editable boards were added to the same owned Penpot page to document the actual `/components` directory: **Desktop** board `a48a01d2-f644-807b-8008-21b4083d2711` (1440 × 1030) and **Mobile** board `a48a01d2-f644-807b-8008-21b40ecb14b1` (390 × 1390).
 - The boards model the current implementation rather than inventing a new control pattern: search by name/package/family/issue, Family and Demo status filters, result count and non-acceptance note, status legend, cards with family/package/issue/compiled API summary, and a link to the current Demo route. The mobile board stacks filters and cards in one column.
-- These are AI-authored engineering design proposals. The Penpot plugin became suspended immediately after creation, so export-based visual inspection and implementation parity review are still pending. No pixel diff, independent designer signature or maintainer sign-off is claimed.
+- These are AI-authored engineering design proposals. Both boards were exported and visually inspected against the directory's documented source structure; the PNG exports are retained in `docs/v3/quality/evidence/issue-421/design/`. The desktop board contains the implemented search, Family and Demo status controls, result context, five-state legend and three-column cards. The mobile board stacks the controls and uses single-column cards. This is an information-architecture/responsive-layout review, not automated screenshot pixel-diff certification. No independent designer signature or maintainer sign-off is claimed.
 - Figma was not used as a fallback because the correct owned Penpot file was connected and accepted the new editable boards; no unrelated file was modified.
 
 The following IA decisions are documented from the running Demo structure, generated source/API inventory and the two editable Penpot proposals. They are not represented as independent visual design sign-off.
@@ -37,7 +37,7 @@ Interactive examples should use actual component state and callbacks, with a vis
 - Keep route titles, page headings and accessible control names specific to the component and its example.
 - Keep the Component Directory searchable and usable as the number of routes grows; avoid converting the entire side navigation into a flat 106-entry list.
 
-These are implementation principles. Local Chrome evidence now covers 100 WebAssembly routes (direct and refresh), the three MDI InteractiveServer routes, the MediaQuery InteractiveServer fixture and a local GitHub Pages 404 fallback. Responsive, RTL and component behavior are covered by the retained MDI/MediaQuery probes; a full visual export comparison of the new directory boards is still pending.
+These are implementation principles. Local Chrome evidence now covers 100 WebAssembly routes (direct and refresh), the three MDI InteractiveServer routes, the MediaQuery InteractiveServer fixture and a local GitHub Pages 404 fallback. Responsive, RTL and component behavior are covered by the retained MDI/MediaQuery probes. The Penpot board exports have been visually inspected against the source structure; automated screenshot pixel-diff parity and independent designer/maintainer sign-off remain unclaimed.
 
 ## Source and verification
 
@@ -47,4 +47,4 @@ These are implementation principles. Local Chrome evidence now covers 100 WebAss
 - Regression tests: `scripts/quality/test_v3_component_demos.py`.
 - Penpot route-directory boards: Desktop `a48a01d2-f644-807b-8008-21b4083d2711`; Mobile `a48a01d2-f644-807b-8008-21b40ecb14b1`.
 - Runtime evidence: `docs/v3/quality/evidence/issue-421/README.md`.
-- Acceptance remains open until the design-board export/parity review, four owner dispositions, exact-head CI and PR review/merge gates are complete.
+- Acceptance remains open until the four owner dispositions, the outstanding exact-head WebKit rerun, and the PR review/merge gates are complete. Exported-board information-architecture review is complete; pixel-diff parity and independent design sign-off remain distinct, unclaimed evidence.

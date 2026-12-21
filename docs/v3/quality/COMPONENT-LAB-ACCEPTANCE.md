@@ -1,6 +1,6 @@
 ﻿# Component Lab platform and per-family acceptance — #421
 
-**Current state (2026-11-02): platform implementation merged; maintainer design review and the 66-family acceptance ledger remain open.** This page is the human-readable companion to `COMPONENT-LAB-COVERAGE.json`.
+**Current state (2026-12-22): shared Component Lab platform is merged and its platform-vs-family contract was explicitly accepted by the maintainer; the formal Page 42 design board remains marked REVIEW REQUIRED, and the per-family ledger remains 18 representative pilots / 66 source families / 0 fully accepted families.** The separate #421 component Demo route/API audit was updated on 2026-12-21 and is described near the end of this page. This page remains the human-readable companion to `COMPONENT-LAB-COVERAGE.json`.
 
 ## What is integrated
 

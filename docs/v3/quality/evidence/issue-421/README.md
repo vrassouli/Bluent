@@ -7,7 +7,7 @@
 - Base branch: `bluent-v3`
 - Task branch: `v3/issue-421-component-lab-coverage-completion`
 - Evidence source commit: latest linked PR #743 head; this directory is committed with the updated evidence record.
-- Current state: implementation, source audit and local runtime evidence are complete; exact-head hosted CI has two unrelated InteractiveServer browser-matrix residuals, four owner exception dispositions and pixel-level/human design sign-off remain open.
+- Current checkpoint (2026-12-22): source audit, local runtime evidence and the delegated AI design/IA review are complete. On PR head `b0c650ec9784a3b02e891722f7735d01ab5e2158`, 68 hosted checks succeeded and 7 unrelated/conditional matrix jobs were skipped. The only outstanding hosted job is the WebKit macOS InteractiveServer Portal Lab rerun after the prior run was cancelled at its 15-minute limit. Tooltip and Dialog Chrome/InteractiveServer jobs pass on this head; four owner exception dispositions and independent pixel-level/human design sign-off remain open.
 - Delegated review record: [AI-REVIEW.md](AI-REVIEW.md).
 
 ## Source and route evidence
@@ -52,7 +52,7 @@ This is a delegated AI source-informed review of information architecture and re
 
 1. Obtain owner disposition for the four architecture exceptions in `COMPONENT-DEMO-ROUTE-OVERRIDES.json` (Dialog #459, Toast #470, Containers #544, MdiTab #492); do not infer approval from technical rationale.
 2. Pixel-level implementation parity and independent human design approval remain unclaimed. The AI source-informed information-architecture review and Penpot exports are complete; no automated image diff or independent human signature was performed.
-3. Resolve the two exact-head Chrome/InteractiveServer CI timeouts recorded in [AI-REVIEW.md](AI-REVIEW.md) and obtain a fully green required-check set.
+3. Confirm the queued WebKit macOS InteractiveServer Portal Lab rerun succeeds, then obtain a fully green applicable exact-head check set. The previously reported Chrome/InteractiveServer Tooltip and Dialog timeouts are resolved on head `b0c650ec`; both cells now pass.
 4. Only mark Done after PR acceptance and merge into `bluent-v3`.
 
 No native Windows Contrast Themes, spoken screen-reader session, deployment or release is claimed. Issue #421 remains In progress.
