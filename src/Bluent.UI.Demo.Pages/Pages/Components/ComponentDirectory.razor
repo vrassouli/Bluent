@@ -8,7 +8,7 @@
                         Purpose="Find every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim."
                         Package="Bluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities"
                         Namespace="Public component API inventory"
-                        ApiSummary="Search by component, family, package or owning Issue. Filter by family and Demo status. The API summary shows compiled direct parameter and EventCallback counts; per-parameter coverage remains visible in the Issue #421 route ledger."
+                        ApiSummary="Search by component, family, package or owning Issue. Filter by family and Demo status. Each card separates compiled direct and inherited parameter counts and shows its EventCallback count. Direct API demonstrated means every non-deprecated direct parameter and callback is present on the route; inherited base APIs are counted separately and documented in their shared contract."
                         SourcePath="ComponentDirectory.razor"
                         SourceBranch="v3/issue-421-component-lab-coverage-completion"
                         Notes="Dedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are silently accepted here." />

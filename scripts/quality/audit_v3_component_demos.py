@@ -285,7 +285,7 @@ def catalog_source(ledger):
             str(int(row["componentIssue"] or 0)),
             json.dumps(row["route"] or "", ensure_ascii=False),
             json.dumps(row["status"], ensure_ascii=False),
-            json.dumps(f"{row['apiParameterCount']} params · {row['eventParameterCount']} callbacks", ensure_ascii=False)
+            json.dumps(f"{row['directApiParameterCount']} direct / {row['inheritedApiParameterCount']} inherited · {row['eventParameterCount']} callbacks", ensure_ascii=False)
         ]
         out.append("        new(" + ", ".join(values) + "),")
     out.extend(["    ];", "}", ""])

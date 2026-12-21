@@ -178,6 +178,16 @@ try {
   await cdp('Page.navigate',{url:origin+'/components'});
   const directory=await poll(()=>js(`({title:document.title,heading:[...document.querySelectorAll('h1')].map(x=>x.innerText).find(Boolean),body:document.body?.innerText?.slice(0,2000),ready:document.readyState})`).then(s=>s.ready==='complete'&&s.heading? s:false),'Component Directory hydration',30000);
   check('Component Directory renders on the selected Demo host',!!directory,directory);
+  const accordionSummary = await js(`(() => {
+    const card = [...document.querySelectorAll('.component-directory-card')]
+      .find(element => element.querySelector('h2')?.innerText.trim() === 'Accordion');
+    if (!card) return null;
+    const label = [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'Compiled API');
+    return label?.nextElementSibling?.innerText.trim() || null;
+  })()`);
+  check('Component Directory separates direct and inherited API counts',
+    accordionSummary === '3 direct / 8 inherited · 0 callbacks',
+    { expected: '3 direct / 8 inherited · 0 callbacks', actual: accordionSummary });
 
   const started=Date.now(),results=[];
   for(const item of selected){

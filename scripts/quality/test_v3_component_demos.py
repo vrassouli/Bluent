@@ -25,6 +25,19 @@ class ComponentDemoAuditTests(unittest.TestCase):
         self.assertEqual(statuses.get("dedicated-route-api-partial", 0), 0)
         self.assertEqual(statuses.get("exception-review-required"), 4)
 
+    def test_directory_summary_separates_direct_and_inherited_api_counts(self) -> None:
+        accordion = next(row for row in self.ledger["families"] if row["markupName"] == "Accordion")
+        self.assertEqual(accordion["directApiParameterCount"], 3)
+        self.assertEqual(accordion["inheritedApiParameterCount"], 8)
+        catalog = audit.catalog_source(self.ledger)
+        self.assertIn('"3 direct / 8 inherited · 0 callbacks"', catalog)
+        self.assertNotIn('"11 params · 0 callbacks"', catalog)
+
+    def test_browser_probe_checks_visible_direct_and_inherited_summary(self) -> None:
+        probe = (audit.ROOT / "scripts/quality/probe_v3_component_demos.mjs").read_text(encoding="utf-8")
+        self.assertIn("Component Directory separates direct and inherited API counts", probe)
+        self.assertIn("accordionSummary === '3 direct / 8 inherited · 0 callbacks'", probe)
+
     def test_directory_route_map_has_no_duplicates_or_broken_nav_links(self) -> None:
         self.assertEqual(self.ledger["routeAudit"]["duplicateRoutes"], {})
         self.assertEqual(self.ledger["routeAudit"]["brokenNavigationLinks"], [])
