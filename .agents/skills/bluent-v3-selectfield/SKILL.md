@@ -22,7 +22,7 @@
 - Default `BindValueEvent` is `onchange`; the component now actually registers the inherited event on both scalar and array paths. `oninput` is also tested.
 - The browser/OS owns the popup, keyboard and native listbox interaction. Do not add a custom popup, chips, search/filter or JavaScript keyboard layer.
 - Consumers own associated Label, readable help/error content and `aria-describedby`; EditContext supplies native `aria-invalid`. Do not infer spoken AT acceptance from Chromium AX roles.
-- Use existing shared field/theme styles only. #418 D1–D5 and the opt-in bridge are merged; SelectField has not migrated to every shared alias. Keep any later adoption within the separate #424 consumer-migration path.
+- Use existing shared field/theme styles only. #418 D1–D5 and the opt-in bridge are merged; SelectField has not migrated to every shared alias. Keep any later adoption within the separate #424 consumer-migration path. All three #437 Penpot boards are DESIGN APPROVED; no DRAFT design state is claimed for the accepted SelectField task. This approval does not imply broader consumer-token migration.
 - The Fluent React/Web Components comparison and deliberate API differences are recorded in the design/API contract and canonical reference; do not claim custom-element, popup-pixel or React multi-select parity.
 
 ## Current local evidence checkpoint
