@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "branch": "v3/issue-421-component-lab-coverage-completion",
+  "commit": "544a9844237aa48cc86b6ec249f203e3934656cc",
+  "origin": "http://127.0.0.1:5080",
+  "browser": "Chrome/159.0.8154.113",
+  "renderMode": "Debug WebAssembly local Demo host",
+  "renderModeFilter": "wasm",
+  "eligibleRouteCount": 100,
+  "excludedRoutes": [
+    {
+      "route": "/components/mdi-tab-lists",
+      "names": [
+        "MdiTabList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabList"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tab-toolbar-items",
+      "names": [
+        "MdiTabToolbarItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabToolbarItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabToolbarItem"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tabs",
+      "names": [
+        "MdiTab"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTab"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/media-queries",
+      "names": [
+        "MediaQuery"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/MediaQueries.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MediaQuery"
+      },
+      "renderMode": "InteractiveServer"
+    }
+  ],
+  "websocketHandshakes": [],
+  "startedAt": "2026-12-21T23:29:23.072Z",
+  "durationMs": 821,
+  "candidateRows": 106,
+  "distinctRoutesInInventory": 104,
+  "offset": 0,
+  "limit": 1,
+  "refreshChecked": true,
+  "routes": [
+    {
+      "route": "/components/accordion-panels",
+      "names": [
+        "AccordionPanel"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/AccordionPanels.razor",
+      "marker": {
+        "kind": "text",
+        "value": "AccordionPanel"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Demo host SPA entry responds",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Component Directory renders on the selected Demo host",
+      "pass": true,
+      "detail": {
+        "title": "Component directory | Bluent",
+        "heading": "Component directory",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. Each card separates compiled direct and inherited parameter counts and shows its EventCallback count. Direct API demonstrated means every non-deprecated direct parameter and callback is present on the route; inherited base APIs are counted separately and documented in their shared contract.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its",
+        "ready": "complete"
+      }
+    },
+    {
+      "name": "Component Directory separates direct and inherited API counts",
+      "pass": true,
+      "detail": {
+        "expected": "3 direct / 8 inherited · 0 callbacks",
+        "actual": "3 direct / 8 inherited · 0 callbacks"
+      }
+    },
+    {
+      "name": "Component Directory reflows at 320px without horizontal overflow",
+      "pass": true,
+      "detail": {
+        "viewportWidth": 320,
+        "documentWidth": 320,
+        "clientWidth": 320,
+        "cardWidth": 300,
+        "summaryText": "3 direct / 8 inherited · 0 callbacks",
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "direct /components/accordion-panels",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/accordion-panels",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "title": "AccordionPanel | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "AccordionPanel"
+        ],
+        "markerFound": true,
+        "expected": "AccordionPanel",
+        "kind": "text",
+        "bodyLength": 4909,
+        "errorVisible": false
+      }
+    }
+  ],
+  "signals": [],
+  "expectedSignals": [],
+  "summary": {
+    "routesPassed": 1,
+    "routesFailed": 0,
+    "directPassed": 1,
+    "refreshPassed": 1,
+    "checkPassed": 6,
+    "checkCount": 6
+  }
+}
