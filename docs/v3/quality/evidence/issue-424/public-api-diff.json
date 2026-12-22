@@ -1,0 +1,3614 @@
+{
+  "scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
+  "baseline": {
+    "2x": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/Before/bin/Release/net10.0",
+    "3x": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/After/bin/Release/net10.0"
+  },
+  "assemblies": [
+    "Bluent.Core",
+    "Bluent.UI",
+    "Bluent.UI.Charts",
+    "Bluent.UI.Diagrams",
+    "Bluent.UI.Utilities"
+  ],
+  "assemblyIdentityChanges": [
+    {
+      "assembly": "Bluent.Core",
+      "beforeIdentity": "Bluent.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "afterIdentity": "Bluent.Core, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "beforeVersion": "2.0.0.0",
+      "afterVersion": "3.0.0.0",
+      "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+    },
+    {
+      "assembly": "Bluent.UI",
+      "beforeIdentity": "Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "afterIdentity": "Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "beforeVersion": "2.0.0.0",
+      "afterVersion": "3.0.0.0",
+      "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+    },
+    {
+      "assembly": "Bluent.UI.Charts",
+      "beforeIdentity": "Bluent.UI.Charts, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "afterIdentity": "Bluent.UI.Charts, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "beforeVersion": "2.0.0.0",
+      "afterVersion": "3.0.0.0",
+      "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "beforeIdentity": "Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "afterIdentity": "Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "beforeVersion": "2.0.0.0",
+      "afterVersion": "3.0.0.0",
+      "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "beforeIdentity": "Bluent.UI.Utilities, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "afterIdentity": "Bluent.UI.Utilities, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "beforeVersion": "2.0.0.0",
+      "afterVersion": "3.0.0.0",
+      "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+    }
+  ],
+  "summary": {
+    "assemblies": 5,
+    "typesBefore": 388,
+    "typesAfter": 399,
+    "typesRemoved": 0,
+    "typesAdded": 11,
+    "membersRemoved": 0,
+    "membersAdded": 375,
+    "componentParametersRemoved": 4,
+    "componentParametersAdded": 91,
+    "componentParameterTypesChanged": 1,
+    "assemblyIdentityVersionChanges": 5,
+    "deprecatedAliasesRetained": 1
+  },
+  "changes": [
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Common.Regex.LexPath",
+      "kind": "BaseType",
+      "before": "System.Collections.Generic.List`1[[Bluent.UI.Common.Regex.RegexToken, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "System.Collections.Generic.List`1[[Bluent.UI.Common.Regex.RegexToken, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "ComponentParameter",
+      "name": "Disabled",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "ComponentParameter",
+      "name": "HeadingLevel",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Method:get_Disabled",
+      "after": "Boolean get_Disabled()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Method:get_HeadingLevel",
+      "after": "Int32 get_HeadingLevel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Method:set_Disabled",
+      "after": "Void set_Disabled(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Method:set_HeadingLevel",
+      "after": "Void set_HeadingLevel(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Property:Disabled",
+      "after": "Boolean Disabled",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.AccordionPanel",
+      "kind": "Property:HeadingLevel",
+      "after": "Int32 HeadingLevel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "ComponentParameter",
+      "name": "InitialsSeparator",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "ComponentParameter",
+      "name": "InitialsSeperator",
+      "classification": "Deprecated; retained for compatibility"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "Method:get_InitialsSeparator",
+      "after": "System.String get_InitialsSeparator()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "Method:set_InitialsSeparator",
+      "after": "Void set_InitialsSeparator(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "Property:InitialsSeparator",
+      "after": "System.String InitialsSeparator",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.BadgeColor",
+      "kind": "Field:Severe",
+      "after": "Bluent.UI.Components.BadgeColor Severe",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.CalendarComponent.Resources.CalendarResources",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "ComponentParameter",
+      "name": "Frozen",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "ComponentParameter",
+      "name": "OnSort",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[[Bluent.UI.Components.DataGridSortDirection, Bluent.UI]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "ComponentParameter",
+      "name": "SortDirection",
+      "after": "Bluent.UI.Components.DataGridSortDirection",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "ComponentParameter",
+      "name": "Sortable",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:get_Frozen",
+      "after": "Boolean get_Frozen()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:get_OnSort",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DataGridSortDirection] get_OnSort()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:get_SortDirection",
+      "after": "Bluent.UI.Components.DataGridSortDirection get_SortDirection()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:get_Sortable",
+      "after": "Boolean get_Sortable()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:set_Frozen",
+      "after": "Void set_Frozen(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:set_OnSort",
+      "after": "Void set_OnSort(Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DataGridSortDirection])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:set_SortDirection",
+      "after": "Void set_SortDirection(Bluent.UI.Components.DataGridSortDirection)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Method:set_Sortable",
+      "after": "Void set_Sortable(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Property:Frozen",
+      "after": "Boolean Frozen",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Property:OnSort",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DataGridSortDirection] OnSort",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Property:SortDirection",
+      "after": "Bluent.UI.Components.DataGridSortDirection SortDirection",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridColumn`1",
+      "kind": "Property:Sortable",
+      "after": "Boolean Sortable",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "ColumnIndex",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "FrozenOffset",
+      "after": "System.Double",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "GridId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "IsActive",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "IsHeader",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "ComponentParameter",
+      "name": "RowIndex",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_ColumnIndex",
+      "after": "Int32 get_ColumnIndex()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_FrozenOffset",
+      "after": "Double get_FrozenOffset()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_GridId",
+      "after": "System.String get_GridId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_IsActive",
+      "after": "Boolean get_IsActive()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_IsHeader",
+      "after": "Boolean get_IsHeader()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:get_RowIndex",
+      "after": "Int32 get_RowIndex()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_ColumnIndex",
+      "after": "Void set_ColumnIndex(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_FrozenOffset",
+      "after": "Void set_FrozenOffset(Double)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_GridId",
+      "after": "Void set_GridId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_IsActive",
+      "after": "Void set_IsActive(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_IsHeader",
+      "after": "Void set_IsHeader(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Method:set_RowIndex",
+      "after": "Void set_RowIndex(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:ColumnIndex",
+      "after": "Int32 ColumnIndex",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:FrozenOffset",
+      "after": "Double FrozenOffset",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:GridId",
+      "after": "System.String GridId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:IsActive",
+      "after": "Boolean IsActive",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:IsHeader",
+      "after": "Boolean IsHeader",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+      "kind": "Property:RowIndex",
+      "after": "Int32 RowIndex",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "ComponentParameter",
+      "name": "ActiveColumnIndex",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "ComponentParameter",
+      "name": "ActiveRowIndex",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "ComponentParameter",
+      "name": "GridId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "ComponentParameter",
+      "name": "IsHeader",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "ComponentParameter",
+      "name": "RowIndex",
+      "after": "System.Int32",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:get_ActiveColumnIndex",
+      "after": "Int32 get_ActiveColumnIndex()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:get_ActiveRowIndex",
+      "after": "Int32 get_ActiveRowIndex()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:get_GridId",
+      "after": "System.String get_GridId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:get_IsHeader",
+      "after": "Boolean get_IsHeader()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:get_RowIndex",
+      "after": "Int32 get_RowIndex()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:set_ActiveColumnIndex",
+      "after": "Void set_ActiveColumnIndex(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:set_ActiveRowIndex",
+      "after": "Void set_ActiveRowIndex(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:set_GridId",
+      "after": "Void set_GridId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:set_IsHeader",
+      "after": "Void set_IsHeader(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Method:set_RowIndex",
+      "after": "Void set_RowIndex(Int32)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Property:ActiveColumnIndex",
+      "after": "Int32 ActiveColumnIndex",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Property:ActiveRowIndex",
+      "after": "Int32 ActiveRowIndex",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Property:GridId",
+      "after": "System.String GridId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Property:IsHeader",
+      "after": "Boolean IsHeader",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+      "kind": "Property:RowIndex",
+      "after": "Int32 RowIndex",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridComponent.Resources.DataGridResources",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGridSortDirection",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataGrid`1",
+      "kind": "Method:HandleGridKeyDownAsync",
+      "after": "System.Threading.Tasks.Task HandleGridKeyDownAsync(System.String, Boolean, Int32, Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataListComponent.Resources.DataListResources",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DataPagerComponent.Resources.DataPagerResources",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "AccessibleDescription",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "AccessibleName",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "CloseButtonLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "EnableModalKeyboard",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "InitialFocusTargetId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "IsModal",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "ComponentParameter",
+      "name": "UseStandardTitleHeading",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:DismissOnEscape",
+      "after": "Void DismissOnEscape()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_AccessibleDescription",
+      "after": "System.String get_AccessibleDescription()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_AccessibleName",
+      "after": "System.String get_AccessibleName()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_CloseButtonLabel",
+      "after": "System.String get_CloseButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_EnableModalKeyboard",
+      "after": "Boolean get_EnableModalKeyboard()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_InitialFocusTargetId",
+      "after": "System.String get_InitialFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_IsModal",
+      "after": "Boolean get_IsModal()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:get_UseStandardTitleHeading",
+      "after": "Boolean get_UseStandardTitleHeading()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_AccessibleDescription",
+      "after": "Void set_AccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_AccessibleName",
+      "after": "Void set_AccessibleName(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_CloseButtonLabel",
+      "after": "Void set_CloseButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_EnableModalKeyboard",
+      "after": "Void set_EnableModalKeyboard(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_InitialFocusTargetId",
+      "after": "Void set_InitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_IsModal",
+      "after": "Void set_IsModal(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Method:set_UseStandardTitleHeading",
+      "after": "Void set_UseStandardTitleHeading(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:AccessibleDescription",
+      "after": "System.String AccessibleDescription",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:AccessibleName",
+      "after": "System.String AccessibleName",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:CloseButtonLabel",
+      "after": "System.String CloseButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:EnableModalKeyboard",
+      "after": "Boolean EnableModalKeyboard",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:InitialFocusTargetId",
+      "after": "System.String InitialFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:IsModal",
+      "after": "Boolean IsModal",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Dialog",
+      "kind": "Property:UseStandardTitleHeading",
+      "after": "Boolean UseStandardTitleHeading",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetAccessibleDescription",
+      "after": "Bluent.UI.Components.DialogConfigurator SetAccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetAccessibleDialog",
+      "after": "Bluent.UI.Components.DialogConfigurator SetAccessibleDialog(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetAccessibleDialog",
+      "after": "Bluent.UI.Components.DialogConfigurator SetAccessibleDialog(System.String, System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetCloseOnOverlayClick",
+      "after": "Bluent.UI.Components.DialogConfigurator SetCloseOnOverlayClick(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetInitialFocusTargetId",
+      "after": "Bluent.UI.Components.DialogConfigurator SetInitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetModalKeyboardNavigation",
+      "after": "Bluent.UI.Components.DialogConfigurator SetModalKeyboardNavigation(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetReturnFocusTargetId",
+      "after": "Bluent.UI.Components.DialogConfigurator SetReturnFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DialogConfigurator",
+      "kind": "Method:SetThemeScope",
+      "after": "Bluent.UI.Components.DialogConfigurator SetThemeScope(Bluent.UI.Components.PortalThemeScope)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DockContainer",
+      "kind": "ComponentParameter",
+      "name": "DockModeChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[[Bluent.UI.Components.DockMode, Bluent.UI]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DockContainer",
+      "kind": "Method:get_DockModeChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DockMode] get_DockModeChanged()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DockContainer",
+      "kind": "Method:set_DockModeChanged",
+      "after": "Void set_DockModeChanged(Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DockMode])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DockContainer",
+      "kind": "Property:DockModeChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[Bluent.UI.Components.DockMode] DockModeChanged",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "AccessibleDescription",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "AccessibleName",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "CloseButtonLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "EnableModalKeyboard",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "InitialFocusTargetId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "ComponentParameter",
+      "name": "IsModal",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:DismissOnEscape",
+      "after": "Void DismissOnEscape()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_AccessibleDescription",
+      "after": "System.String get_AccessibleDescription()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_AccessibleName",
+      "after": "System.String get_AccessibleName()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_CloseButtonLabel",
+      "after": "System.String get_CloseButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_EnableModalKeyboard",
+      "after": "Boolean get_EnableModalKeyboard()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_InitialFocusTargetId",
+      "after": "System.String get_InitialFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:get_IsModal",
+      "after": "Boolean get_IsModal()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_AccessibleDescription",
+      "after": "Void set_AccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_AccessibleName",
+      "after": "Void set_AccessibleName(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_CloseButtonLabel",
+      "after": "Void set_CloseButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_EnableModalKeyboard",
+      "after": "Void set_EnableModalKeyboard(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_InitialFocusTargetId",
+      "after": "Void set_InitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Method:set_IsModal",
+      "after": "Void set_IsModal(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:AccessibleDescription",
+      "after": "System.String AccessibleDescription",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:AccessibleName",
+      "after": "System.String AccessibleName",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:CloseButtonLabel",
+      "after": "System.String CloseButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:EnableModalKeyboard",
+      "after": "Boolean EnableModalKeyboard",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:InitialFocusTargetId",
+      "after": "System.String InitialFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Drawer",
+      "kind": "Property:IsModal",
+      "after": "Boolean IsModal",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_AccessibleDescription",
+      "after": "System.String get_AccessibleDescription()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_AccessibleName",
+      "after": "System.String get_AccessibleName()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_CloseButtonLabel",
+      "after": "System.String get_CloseButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_EnableModalKeyboard",
+      "after": "Boolean get_EnableModalKeyboard()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_InitialFocusTargetId",
+      "after": "System.String get_InitialFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_ReturnFocusTargetId",
+      "after": "System.String get_ReturnFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:get_ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope get_ThemeScope()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_AccessibleDescription",
+      "after": "Void set_AccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_AccessibleName",
+      "after": "Void set_AccessibleName(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_CloseButtonLabel",
+      "after": "Void set_CloseButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_EnableModalKeyboard",
+      "after": "Void set_EnableModalKeyboard(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_InitialFocusTargetId",
+      "after": "Void set_InitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_ReturnFocusTargetId",
+      "after": "Void set_ReturnFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Method:set_ThemeScope",
+      "after": "Void set_ThemeScope(Bluent.UI.Components.PortalThemeScope)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:AccessibleDescription",
+      "after": "System.String AccessibleDescription",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:AccessibleName",
+      "after": "System.String AccessibleName",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:CloseButtonLabel",
+      "after": "System.String CloseButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:EnableModalKeyboard",
+      "after": "Boolean EnableModalKeyboard",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:InitialFocusTargetId",
+      "after": "System.String InitialFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:ReturnFocusTargetId",
+      "after": "System.String ReturnFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfiguration",
+      "kind": "Property:ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope ThemeScope",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetAccessibleDescription",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetAccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetAccessibleDrawer",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetAccessibleDrawer(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetAccessibleDrawer",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetAccessibleDrawer(System.String, System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetInitialFocusTargetId",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetInitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetModalKeyboardNavigation",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetModalKeyboardNavigation(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetReturnFocusTargetId",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetReturnFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerConfigurator",
+      "kind": "Method:SetThemeScope",
+      "after": "Bluent.UI.Components.DrawerConfigurator SetThemeScope(Bluent.UI.Components.PortalThemeScope)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "ComponentParameter",
+      "name": "DismissButtonLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "ComponentParameter",
+      "name": "FooterContent",
+      "after": "Microsoft.AspNetCore.Components.RenderFragment",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Method:get_DismissButtonLabel",
+      "after": "System.String get_DismissButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Method:get_FooterContent",
+      "after": "Microsoft.AspNetCore.Components.RenderFragment get_FooterContent()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Method:set_DismissButtonLabel",
+      "after": "Void set_DismissButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Method:set_FooterContent",
+      "after": "Void set_FooterContent(Microsoft.AspNetCore.Components.RenderFragment)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Property:DismissButtonLabel",
+      "after": "System.String DismissButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DrawerContent",
+      "kind": "Property:FooterContent",
+      "after": "Microsoft.AspNetCore.Components.RenderFragment FooterContent",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.DropdownList`2",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Label",
+      "kind": "ComponentParameter",
+      "name": "InfoButtonAriaLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Label",
+      "kind": "Method:get_InfoButtonAriaLabel",
+      "after": "System.String get_InfoButtonAriaLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Label",
+      "kind": "Method:set_InfoButtonAriaLabel",
+      "after": "Void set_InfoButtonAriaLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Label",
+      "kind": "Property:InfoButtonAriaLabel",
+      "after": "System.String InfoButtonAriaLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "ComponentParameter",
+      "name": "Appearance",
+      "after": "Bluent.UI.Components.ListItemAppearance",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "ComponentParameter",
+      "name": "Size",
+      "after": "Bluent.UI.Components.ListItemSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Method:get_Appearance",
+      "after": "Bluent.UI.Components.ListItemAppearance get_Appearance()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Method:get_Size",
+      "after": "Bluent.UI.Components.ListItemSize get_Size()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Method:set_Appearance",
+      "after": "Void set_Appearance(Bluent.UI.Components.ListItemAppearance)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Method:set_Size",
+      "after": "Void set_Size(Bluent.UI.Components.ListItemSize)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Property:Appearance",
+      "after": "Bluent.UI.Components.ListItemAppearance Appearance",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItem",
+      "kind": "Property:Size",
+      "after": "Bluent.UI.Components.ListItemSize Size",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItemAppearance",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ListItemSize",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MessageBar",
+      "kind": "ComponentParameter",
+      "name": "DismissButtonLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MessageBar",
+      "kind": "Method:get_DismissButtonLabel",
+      "after": "System.String get_DismissButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MessageBar",
+      "kind": "Method:set_DismissButtonLabel",
+      "after": "Void set_DismissButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MessageBar",
+      "kind": "Property:DismissButtonLabel",
+      "after": "System.String DismissButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "ComponentParameter",
+      "name": "AccessibleTriggerState",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "ComponentParameter",
+      "name": "SurfaceAriaLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "ComponentParameter",
+      "name": "SurfaceAriaLabelledBy",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "ComponentParameter",
+      "name": "SurfaceRole",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:get_AccessibleTriggerState",
+      "after": "Boolean get_AccessibleTriggerState()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:get_SurfaceAriaLabel",
+      "after": "System.String get_SurfaceAriaLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:get_SurfaceAriaLabelledBy",
+      "after": "System.String get_SurfaceAriaLabelledBy()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:get_SurfaceRole",
+      "after": "System.String get_SurfaceRole()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:get_ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope get_ThemeScope()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:set_AccessibleTriggerState",
+      "after": "Void set_AccessibleTriggerState(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:set_SurfaceAriaLabel",
+      "after": "Void set_SurfaceAriaLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:set_SurfaceAriaLabelledBy",
+      "after": "Void set_SurfaceAriaLabelledBy(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:set_SurfaceRole",
+      "after": "Void set_SurfaceRole(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Method:set_ThemeScope",
+      "after": "Void set_ThemeScope(Bluent.UI.Components.PortalThemeScope)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Property:AccessibleTriggerState",
+      "after": "Boolean AccessibleTriggerState",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Property:SurfaceAriaLabel",
+      "after": "System.String SurfaceAriaLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Property:SurfaceAriaLabelledBy",
+      "after": "System.String SurfaceAriaLabelledBy",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Property:SurfaceRole",
+      "after": "System.String SurfaceRole",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Popover",
+      "kind": "Property:ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope ThemeScope",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PopoverComponent.PopoverContainer",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.IPopoverService, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.IPopoverService, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PopoverSettings",
+      "kind": "Method:get_AccessibleTriggerState",
+      "after": "Boolean get_AccessibleTriggerState()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PopoverSettings",
+      "kind": "Method:set_AccessibleTriggerState",
+      "after": "Void set_AccessibleTriggerState(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PopoverSettings",
+      "kind": "Property:AccessibleTriggerState",
+      "after": "Boolean AccessibleTriggerState",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PortalThemeScope",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditor",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+      "kind": "ComponentParameter",
+      "name": "IsReadOnly",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+      "kind": "Method:get_IsReadOnly",
+      "after": "Boolean get_IsReadOnly()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+      "kind": "Method:set_IsReadOnly",
+      "after": "Void set_IsReadOnly(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+      "kind": "Property:IsReadOnly",
+      "after": "Boolean IsReadOnly",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+      "kind": "ComponentParameter",
+      "name": "IsReadOnly",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+      "kind": "Method:get_IsReadOnly",
+      "after": "Boolean get_IsReadOnly()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+      "kind": "Method:set_IsReadOnly",
+      "after": "Void set_IsReadOnly(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+      "kind": "Property:IsReadOnly",
+      "after": "Boolean IsReadOnly",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Method:get_Editor",
+      "after": "Bluent.UI.Components.PropertyEditor get_Editor()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Method:get_ParentReadOnly",
+      "after": "Boolean get_ParentReadOnly()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Method:set_Editor",
+      "after": "Void set_Editor(Bluent.UI.Components.PropertyEditor)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Method:set_ParentReadOnly",
+      "after": "Void set_ParentReadOnly(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Property:Editor",
+      "after": "Bluent.UI.Components.PropertyEditor Editor",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+      "kind": "Property:ParentReadOnly",
+      "after": "Boolean ParentReadOnly",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "ComponentParameter",
+      "name": "InputId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "ComponentParameter",
+      "name": "IsReadOnly",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Method:get_InputId",
+      "after": "System.String get_InputId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Method:get_IsReadOnly",
+      "after": "Boolean get_IsReadOnly()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Method:set_InputId",
+      "after": "Void set_InputId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Method:set_IsReadOnly",
+      "after": "Void set_IsReadOnly(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Property:InputId",
+      "after": "System.String InputId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+      "kind": "Property:IsReadOnly",
+      "after": "Boolean IsReadOnly",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+      "kind": "ComponentParameter",
+      "name": "InputId",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+      "kind": "Method:get_InputId",
+      "after": "System.String get_InputId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+      "kind": "Method:set_InputId",
+      "after": "Void set_InputId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+      "kind": "Property:InputId",
+      "after": "System.String InputId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "Disabled",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "Label",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "MaxThumbLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "MaxValueText",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "MinThumbLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "MinValueText",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "Orientation",
+      "after": "Bluent.UI.Components.Orientation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "ShowValue",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "Size",
+      "after": "Bluent.UI.Components.SliderSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "ComponentParameter",
+      "name": "Step",
+      "after": null,
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_Disabled",
+      "after": "Boolean get_Disabled()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_Label",
+      "after": "System.String get_Label()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_MaxThumbLabel",
+      "after": "System.String get_MaxThumbLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_MaxValueText",
+      "after": "System.String get_MaxValueText()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_MinThumbLabel",
+      "after": "System.String get_MinThumbLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_MinValueText",
+      "after": "System.String get_MinValueText()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_Orientation",
+      "after": "Bluent.UI.Components.Orientation get_Orientation()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_ShowValue",
+      "after": "Boolean get_ShowValue()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_Size",
+      "after": "Bluent.UI.Components.SliderSize get_Size()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:get_Step",
+      "after": "TValue get_Step()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_Disabled",
+      "after": "Void set_Disabled(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_Label",
+      "after": "Void set_Label(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_MaxThumbLabel",
+      "after": "Void set_MaxThumbLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_MaxValueText",
+      "after": "Void set_MaxValueText(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_MinThumbLabel",
+      "after": "Void set_MinThumbLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_MinValueText",
+      "after": "Void set_MinValueText(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_Orientation",
+      "after": "Void set_Orientation(Bluent.UI.Components.Orientation)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_ShowValue",
+      "after": "Void set_ShowValue(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_Size",
+      "after": "Void set_Size(Bluent.UI.Components.SliderSize)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Method:set_Step",
+      "after": "Void set_Step(TValue)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:Disabled",
+      "after": "Boolean Disabled",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:Label",
+      "after": "System.String Label",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:MaxThumbLabel",
+      "after": "System.String MaxThumbLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:MaxValueText",
+      "after": "System.String MaxValueText",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:MinThumbLabel",
+      "after": "System.String MinThumbLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:MinValueText",
+      "after": "System.String MinValueText",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:Orientation",
+      "after": "Bluent.UI.Components.Orientation Orientation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:ShowValue",
+      "after": "Boolean ShowValue",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:Size",
+      "after": "Bluent.UI.Components.SliderSize Size",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.RangeSlider`1",
+      "kind": "Property:Step",
+      "after": "TValue Step",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Skeleton",
+      "kind": "ComponentParameter",
+      "name": "Animation",
+      "after": "Bluent.UI.Components.SkeletonAnimation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Skeleton",
+      "kind": "Method:get_Animation",
+      "after": "Bluent.UI.Components.SkeletonAnimation get_Animation()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Skeleton",
+      "kind": "Method:set_Animation",
+      "after": "Void set_Animation(Bluent.UI.Components.SkeletonAnimation)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Skeleton",
+      "kind": "Property:Animation",
+      "after": "Bluent.UI.Components.SkeletonAnimation Animation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SkeletonAnimation",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "Disabled",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "Label",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "Orientation",
+      "after": "Bluent.UI.Components.Orientation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "ShowValue",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "Size",
+      "after": "Bluent.UI.Components.SliderSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "Step",
+      "after": null,
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "ComponentParameter",
+      "name": "ValueText",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:DisposeAsync",
+      "after": "System.Threading.Tasks.ValueTask DisposeAsync()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_Disabled",
+      "after": "Boolean get_Disabled()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_Label",
+      "after": "System.String get_Label()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_Orientation",
+      "after": "Bluent.UI.Components.Orientation get_Orientation()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_ShowValue",
+      "after": "Boolean get_ShowValue()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_Size",
+      "after": "Bluent.UI.Components.SliderSize get_Size()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_Step",
+      "after": "TValue get_Step()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:get_ValueText",
+      "after": "System.String get_ValueText()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_Disabled",
+      "after": "Void set_Disabled(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_Label",
+      "after": "Void set_Label(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_Orientation",
+      "after": "Void set_Orientation(Bluent.UI.Components.Orientation)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_ShowValue",
+      "after": "Void set_ShowValue(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_Size",
+      "after": "Void set_Size(Bluent.UI.Components.SliderSize)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_Step",
+      "after": "Void set_Step(TValue)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Method:set_ValueText",
+      "after": "Void set_ValueText(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:Disabled",
+      "after": "Boolean Disabled",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:Label",
+      "after": "System.String Label",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:Orientation",
+      "after": "Bluent.UI.Components.Orientation Orientation",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:ShowValue",
+      "after": "Boolean ShowValue",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:Size",
+      "after": "Bluent.UI.Components.SliderSize Size",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:Step",
+      "after": "TValue Step",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Slider`1",
+      "kind": "Property:ValueText",
+      "after": "System.String ValueText",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "BottomMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "EndMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "EndSideMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "FooterMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "HeaderMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "StartMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "StartSideMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "ComponentParameter",
+      "name": "TopMinSize",
+      "after": "System.Nullable`1[[System.Int32, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_BottomMinSize",
+      "after": "System.Nullable`1[System.Int32] get_BottomMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_EndMinSize",
+      "after": "System.Nullable`1[System.Int32] get_EndMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_EndSideMinSize",
+      "after": "System.Nullable`1[System.Int32] get_EndSideMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_FooterMinSize",
+      "after": "System.Nullable`1[System.Int32] get_FooterMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_HeaderMinSize",
+      "after": "System.Nullable`1[System.Int32] get_HeaderMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_StartMinSize",
+      "after": "System.Nullable`1[System.Int32] get_StartMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_StartSideMinSize",
+      "after": "System.Nullable`1[System.Int32] get_StartSideMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:get_TopMinSize",
+      "after": "System.Nullable`1[System.Int32] get_TopMinSize()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_BottomMinSize",
+      "after": "Void set_BottomMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_EndMinSize",
+      "after": "Void set_EndMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_EndSideMinSize",
+      "after": "Void set_EndSideMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_FooterMinSize",
+      "after": "Void set_FooterMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_HeaderMinSize",
+      "after": "Void set_HeaderMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_StartMinSize",
+      "after": "Void set_StartMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_StartSideMinSize",
+      "after": "Void set_StartSideMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Method:set_TopMinSize",
+      "after": "Void set_TopMinSize(System.Nullable`1[System.Int32])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:BottomMinSize",
+      "after": "System.Nullable`1[System.Int32] BottomMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:EndMinSize",
+      "after": "System.Nullable`1[System.Int32] EndMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:EndSideMinSize",
+      "after": "System.Nullable`1[System.Int32] EndSideMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:FooterMinSize",
+      "after": "System.Nullable`1[System.Int32] FooterMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:HeaderMinSize",
+      "after": "System.Nullable`1[System.Int32] HeaderMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:StartMinSize",
+      "after": "System.Nullable`1[System.Int32] StartMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:StartSideMinSize",
+      "after": "System.Nullable`1[System.Int32] StartSideMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SplitPanelContainer",
+      "kind": "Property:TopMinSize",
+      "after": "System.Nullable`1[System.Int32] TopMinSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "ComponentParameter",
+      "name": "HorizontalGap",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "ComponentParameter",
+      "name": "VerticalGap",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Method:get_HorizontalGap",
+      "after": "System.String get_HorizontalGap()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Method:get_VerticalGap",
+      "after": "System.String get_VerticalGap()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Method:set_HorizontalGap",
+      "after": "Void set_HorizontalGap(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Method:set_VerticalGap",
+      "after": "Void set_VerticalGap(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Property:HorizontalGap",
+      "after": "System.String HorizontalGap",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Stack",
+      "kind": "Property:VerticalGap",
+      "after": "System.String VerticalGap",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "after": "Bluent.UI.Components.BluentInputComponentBase`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameter",
+      "name": "Circular",
+      "before": "System.Boolean",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameter",
+      "name": "IndeterminateLabel",
+      "before": "System.String",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameter",
+      "name": "Size",
+      "before": "Bluent.UI.Components.CheckboxSize",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameter",
+      "name": "UncheckedLabel",
+      "before": "System.String",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameterType",
+      "name": "LabelPosition",
+      "before": "Bluent.UI.Components.LabelPosition",
+      "after": "Bluent.UI.Components.SwitchLabelPosition",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:get_Label",
+      "after": "System.String get_Label()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:get_LabelPosition",
+      "after": "Bluent.UI.Components.SwitchLabelPosition get_LabelPosition()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:get_Required",
+      "after": "System.String get_Required()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:set_Label",
+      "after": "Void set_Label(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:set_LabelPosition",
+      "after": "Void set_LabelPosition(Bluent.UI.Components.SwitchLabelPosition)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Method:set_Required",
+      "after": "Void set_Required(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Property:Label",
+      "after": "System.String Label",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Property:LabelPosition",
+      "after": "Bluent.UI.Components.SwitchLabelPosition LabelPosition",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "Property:Required",
+      "after": "System.String Required",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.SwitchLabelPosition",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Tag",
+      "kind": "ComponentParameter",
+      "name": "DismissButtonAriaLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Tag",
+      "kind": "Method:get_DismissButtonAriaLabel",
+      "after": "System.String get_DismissButtonAriaLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Tag",
+      "kind": "Method:set_DismissButtonAriaLabel",
+      "after": "Void set_DismissButtonAriaLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Tag",
+      "kind": "Property:DismissButtonAriaLabel",
+      "after": "System.String DismissButtonAriaLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ToolbarButton",
+      "kind": "ComponentParameter",
+      "name": "Size",
+      "after": "Bluent.UI.Components.ButtonSize",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ToolbarButton",
+      "kind": "Method:get_Size",
+      "after": "Bluent.UI.Components.ButtonSize get_Size()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ToolbarButton",
+      "kind": "Method:set_Size",
+      "after": "Void set_Size(Bluent.UI.Components.ButtonSize)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.ToolbarButton",
+      "kind": "Property:Size",
+      "after": "Bluent.UI.Components.ButtonSize Size",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.TooltipComponent.TooltipContainer",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.ITooltipService, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.ITooltipService, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.WizardComponent.Resources.WizardResources",
+      "kind": "Type",
+      "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DockAreaUpdateEventArgs",
+      "kind": "Constructor:.ctor",
+      "after": "Void .ctor(System.String, System.Nullable`1[Bluent.UI.Components.DockMode])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DockAreaUpdateEventArgs",
+      "kind": "Method:get_DockMode",
+      "after": "System.Nullable`1[Bluent.UI.Components.DockMode] get_DockMode()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DockAreaUpdateEventArgs",
+      "kind": "Property:DockMode",
+      "after": "System.Nullable`1[Bluent.UI.Components.DockMode] DockMode",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DomRect",
+      "kind": "Method:get_Direction",
+      "after": "System.String get_Direction()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DomRect",
+      "kind": "Method:set_Direction",
+      "after": "Void set_Direction(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.DomRect",
+      "kind": "Property:Direction",
+      "after": "System.String Direction",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.IDomHelper",
+      "kind": "Method:RegisterSplitPanelSeparatorKeyboardHandlerAsync",
+      "after": "System.Threading.Tasks.Task RegisterSplitPanelSeparatorKeyboardHandlerAsync(Microsoft.AspNetCore.Components.ElementReference)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Services.Abstractions.IDomHelper",
+      "kind": "Method:UnregisterSplitPanelSeparatorKeyboardHandlerAsync",
+      "after": "System.Threading.Tasks.Task UnregisterSplitPanelSeparatorKeyboardHandlerAsync(Microsoft.AspNetCore.Components.ElementReference)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_AccessibleDescription",
+      "after": "System.String get_AccessibleDescription()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_AccessibleName",
+      "after": "System.String get_AccessibleName()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_CloseButtonLabel",
+      "after": "System.String get_CloseButtonLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_CloseOnOverlayClick",
+      "after": "Boolean get_CloseOnOverlayClick()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_EnableModalKeyboard",
+      "after": "Boolean get_EnableModalKeyboard()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_InitialFocusTargetId",
+      "after": "System.String get_InitialFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_ReturnFocusTargetId",
+      "after": "System.String get_ReturnFocusTargetId()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:get_ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope get_ThemeScope()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_AccessibleDescription",
+      "after": "Void set_AccessibleDescription(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_AccessibleName",
+      "after": "Void set_AccessibleName(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_CloseButtonLabel",
+      "after": "Void set_CloseButtonLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_CloseOnOverlayClick",
+      "after": "Void set_CloseOnOverlayClick(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_EnableModalKeyboard",
+      "after": "Void set_EnableModalKeyboard(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_InitialFocusTargetId",
+      "after": "Void set_InitialFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_ReturnFocusTargetId",
+      "after": "Void set_ReturnFocusTargetId(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Method:set_ThemeScope",
+      "after": "Void set_ThemeScope(Bluent.UI.Components.PortalThemeScope)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:AccessibleDescription",
+      "after": "System.String AccessibleDescription",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:AccessibleName",
+      "after": "System.String AccessibleName",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:CloseButtonLabel",
+      "after": "System.String CloseButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:CloseOnOverlayClick",
+      "after": "Boolean CloseOnOverlayClick",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:EnableModalKeyboard",
+      "after": "Boolean EnableModalKeyboard",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:InitialFocusTargetId",
+      "after": "System.String InitialFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:ReturnFocusTargetId",
+      "after": "System.String ReturnFocusTargetId",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "DialogConfiguration",
+      "kind": "Property:ThemeScope",
+      "after": "Bluent.UI.Components.PortalThemeScope ThemeScope",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Components.DrawingCanvas",
+      "kind": "Method:FitToViewportAsync",
+      "after": "System.Threading.Tasks.Task`1[System.Boolean] FitToViewportAsync(Double)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawBoundaryCircleNodeTool",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.BoundaryCircleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.BoundaryCircleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawCircleNodeTool",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.CircleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.CircleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawRectangleContainerNodeTool",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleContainerNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleContainerNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawRectangleNodeTool",
+      "kind": "BaseType",
+      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+      "classification": "Breaking candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.Abstractions.IBusyIndicator",
+      "kind": "Method:get_IsBusy",
+      "after": "Boolean get_IsBusy()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.Abstractions.IBusyIndicator",
+      "kind": "Property:IsBusy",
+      "after": "Boolean IsBusy",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.AppBusyIndicator",
+      "kind": "ComponentParameter",
+      "name": "AriaLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.AppBusyIndicator",
+      "kind": "Method:get_AriaLabel",
+      "after": "System.String get_AriaLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.AppBusyIndicator",
+      "kind": "Method:set_AriaLabel",
+      "after": "Void set_AriaLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.AppBusyIndicator",
+      "kind": "Property:AriaLabel",
+      "after": "System.String AriaLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "BackButtonTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "DeleteButtonTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "ForwardButtonTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "ItemsListTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "NavigationTreeTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "NewItemNameLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "PathNavigationTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "RenameButtonTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "RenameItemNameLabel",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "ComponentParameter",
+      "name": "UpButtonTitle",
+      "after": "System.String",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_BackButtonTitle",
+      "after": "System.String get_BackButtonTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_DeleteButtonTitle",
+      "after": "System.String get_DeleteButtonTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_ForwardButtonTitle",
+      "after": "System.String get_ForwardButtonTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_ItemsListTitle",
+      "after": "System.String get_ItemsListTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_NavigationTreeTitle",
+      "after": "System.String get_NavigationTreeTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_NewItemNameLabel",
+      "after": "System.String get_NewItemNameLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_PathNavigationTitle",
+      "after": "System.String get_PathNavigationTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_RenameButtonTitle",
+      "after": "System.String get_RenameButtonTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_RenameItemNameLabel",
+      "after": "System.String get_RenameItemNameLabel()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:get_UpButtonTitle",
+      "after": "System.String get_UpButtonTitle()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_BackButtonTitle",
+      "after": "Void set_BackButtonTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_DeleteButtonTitle",
+      "after": "Void set_DeleteButtonTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_ForwardButtonTitle",
+      "after": "Void set_ForwardButtonTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_ItemsListTitle",
+      "after": "Void set_ItemsListTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_NavigationTreeTitle",
+      "after": "Void set_NavigationTreeTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_NewItemNameLabel",
+      "after": "Void set_NewItemNameLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_PathNavigationTitle",
+      "after": "Void set_PathNavigationTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_RenameButtonTitle",
+      "after": "Void set_RenameButtonTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_RenameItemNameLabel",
+      "after": "Void set_RenameItemNameLabel(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Method:set_UpButtonTitle",
+      "after": "Void set_UpButtonTitle(System.String)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:BackButtonTitle",
+      "after": "System.String BackButtonTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:DeleteButtonTitle",
+      "after": "System.String DeleteButtonTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:ForwardButtonTitle",
+      "after": "System.String ForwardButtonTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:ItemsListTitle",
+      "after": "System.String ItemsListTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:NavigationTreeTitle",
+      "after": "System.String NavigationTreeTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:NewItemNameLabel",
+      "after": "System.String NewItemNameLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:PathNavigationTitle",
+      "after": "System.String PathNavigationTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:RenameButtonTitle",
+      "after": "System.String RenameButtonTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:RenameItemNameLabel",
+      "after": "System.String RenameItemNameLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+      "kind": "Property:UpButtonTitle",
+      "after": "System.String UpButtonTitle",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "ComponentParameter",
+      "name": "Reorderable",
+      "after": "System.Boolean",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "ComponentParameter",
+      "name": "TabOrder",
+      "after": "System.Collections.Generic.IReadOnlyList`1[[System.String, System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "ComponentParameter",
+      "name": "TabOrderChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[[System.Collections.Generic.IReadOnlyList`1[[System.String, System.Private.CoreLib]], System.Private.CoreLib]]",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:get_Reorderable",
+      "after": "Boolean get_Reorderable()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:get_TabOrder",
+      "after": "System.Collections.Generic.IReadOnlyList`1[System.String] get_TabOrder()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:get_TabOrderChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[System.Collections.Generic.IReadOnlyList`1[System.String]] get_TabOrderChanged()",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:set_Reorderable",
+      "after": "Void set_Reorderable(Boolean)",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:set_TabOrder",
+      "after": "Void set_TabOrder(System.Collections.Generic.IReadOnlyList`1[System.String])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Method:set_TabOrderChanged",
+      "after": "Void set_TabOrderChanged(Microsoft.AspNetCore.Components.EventCallback`1[System.Collections.Generic.IReadOnlyList`1[System.String]])",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Property:Reorderable",
+      "after": "Boolean Reorderable",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Property:TabOrder",
+      "after": "System.Collections.Generic.IReadOnlyList`1[System.String] TabOrder",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTabList",
+      "kind": "Property:TabOrderChanged",
+      "after": "Microsoft.AspNetCore.Components.EventCallback`1[System.Collections.Generic.IReadOnlyList`1[System.String]] TabOrderChanged",
+      "classification": "Additive candidate"
+    }
+  ]
+}

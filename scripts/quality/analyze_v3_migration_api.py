@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Normalize the five compiled Bluent assembly snapshots into migration candidates.
+
+This is an inventory/comparison aid. Candidate labels require source and consumer
+review; it does not certify Razor, CSS, JS, runtime, browser or accessibility parity.
+"""
+from __future__ import annotations
+import argparse
+import json
+import re
+from pathlib import Path
+
+PARAM = "Microsoft.AspNetCore.Components.ParameterAttribute"
+CASCADING = "Microsoft.AspNetCore.Components.CascadingParameterAttribute"
+OBSOLETE = "System.ObsoleteAttribute"
+
+
+def load(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("Failures"):
+        raise SystemExit(f"Assembly-load failures in {path}: {data['Failures']}")
+    return data
+
+
+def normalize_type_identity(value: str | None) -> str | None:
+    """Remove CLR assembly binding metadata embedded in generic type names.
+
+    The snapshots intentionally have different assembly versions. Comparing
+    `IconDefinition, Version=2...` with `Version=3...` as a changed component
+    parameter type is a false positive; assembly identities are recorded apart.
+    """
+    if value is None:
+        return None
+    return re.sub(r", Version=[^,]+, Culture=[^,]+, PublicKeyToken=[^,\]]+", "", value)
+
+
+def effective_parameters(type_info: dict) -> dict[str, dict]:
+    result = {}
+    for item in type_info.get("ComponentParameters", []):
+        attrs = set(item.get("Attributes") or [])
+        if PARAM not in attrs or CASCADING in attrs:
+            continue
+        result[item["Name"]] = {"type": normalize_type_identity(item.get("Type")), "rawType": item.get("Type"), "declaringType": item.get("Declaring"), "obsolete": OBSOLETE in attrs}
+    return result
+
+
+def compare(before: dict, after: dict) -> dict:
+    old_assemblies = {x["Name"]: x for x in before["Assemblies"]}
+    new_assemblies = {x["Name"]: x for x in after["Assemblies"]}
+    changes: list[dict] = []
+    assembly_identity_changes: list[dict] = []
+    totals = {"assemblies": 0, "typesBefore": 0, "typesAfter": 0,
+              "typesRemoved": 0, "typesAdded": 0, "membersRemoved": 0,
+              "membersAdded": 0, "componentParametersRemoved": 0,
+              "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
+              "deprecatedAliasesRetained": 0}
+    for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
+        old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
+        if old_assembly is None or new_assembly is None:
+            changes.append({"assembly": assembly_name, "kind": "Assembly", "change": "Added" if old_assembly is None else "Removed",
+                            "classification": "Additive candidate" if old_assembly is None else "Breaking candidate"})
+            continue
+        totals["assemblies"] += 1
+        old_identity, new_identity = old_assembly.get("Identity"), new_assembly.get("Identity")
+        old_version, new_version = old_assembly.get("Version"), new_assembly.get("Version")
+        if old_identity != new_identity:
+            assembly_identity_changes.append({
+                "assembly": assembly_name, "beforeIdentity": old_identity, "afterIdentity": new_identity,
+                "beforeVersion": old_version, "afterVersion": new_version,
+                "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
+            })
+        old_types = {x["Name"]: x for x in old_assembly["Types"]}
+        new_types = {x["Name"]: x for x in new_assembly["Types"]}
+        totals["typesBefore"] += len(old_types); totals["typesAfter"] += len(new_types)
+        for type_name in sorted(old_types.keys() | new_types.keys()):
+            old_type, new_type = old_types.get(type_name), new_types.get(type_name)
+            if old_type is None or new_type is None:
+                removed = old_type is not None
+                totals["typesRemoved" if removed else "typesAdded"] += 1
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": "Type",
+                                "change": "Removed" if removed else "Added",
+                                "classification": "Breaking candidate" if removed else "Additive candidate"})
+                continue
+            if old_type.get("Base") != new_type.get("Base"):
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": "BaseType",
+                                "before": old_type.get("Base"), "after": new_type.get("Base"),
+                                "classification": "Breaking candidate"})
+            old_members = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])) for m in old_type.get("Members", [])}
+            new_members = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])) for m in new_type.get("Members", [])}
+            removed_members, added_members = old_members - new_members, new_members - old_members
+            totals["membersRemoved"] += len(removed_members); totals["membersAdded"] += len(added_members)
+            for kind, name, signature in sorted(removed_members):
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": f"{kind}:{name}",
+                                "before": signature, "classification": "Breaking candidate"})
+            for kind, name, signature in sorted(added_members):
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": f"{kind}:{name}",
+                                "after": signature, "classification": "Additive candidate"})
+            old_params, new_params = effective_parameters(old_type), effective_parameters(new_type)
+            for param_name in sorted(old_params.keys() | new_params.keys()):
+                old_param, new_param = old_params.get(param_name), new_params.get(param_name)
+                if old_param is not None and new_param is None:
+                    totals["componentParametersRemoved"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
+                                    "name": param_name, "before": old_param["type"], "classification": "Breaking candidate"})
+                elif old_param is None and new_param is not None:
+                    totals["componentParametersAdded"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
+                                    "name": param_name, "after": new_param["type"], "classification": "Additive candidate"})
+                    if new_param["obsolete"]: totals["deprecatedAliasesRetained"] += 1
+                elif old_param and new_param and old_param["type"] != new_param["type"]:
+                    totals["componentParameterTypesChanged"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameterType",
+                                    "name": param_name, "before": old_param["type"], "after": new_param["type"],
+                                    "classification": "Breaking candidate"})
+                elif old_param and new_param and not old_param["obsolete"] and new_param["obsolete"]:
+                    totals["deprecatedAliasesRetained"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
+                                    "name": param_name, "classification": "Deprecated; retained for compatibility"})
+    totals["assemblyIdentityVersionChanges"] = len(assembly_identity_changes)
+    changes.sort(key=lambda x: (x.get("assembly", ""), x.get("type", ""), x.get("kind", ""), x.get("name", "")))
+    return {"scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
+            "baseline": {"2x": before.get("ConsumerOutput"), "3x": after.get("ConsumerOutput")},
+            "assemblies": sorted(old_assemblies.keys() | new_assemblies.keys()), "assemblyIdentityChanges": assembly_identity_changes, "summary": totals, "changes": changes}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--before", type=Path, required=True)
+    parser.add_argument("--after", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    report = compare(load(args.before), load(args.after))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+    print(f"API comparison written to {args.output}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

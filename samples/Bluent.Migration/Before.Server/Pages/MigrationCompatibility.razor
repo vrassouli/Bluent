@@ -1,0 +1,16 @@
+@page "/migration-compatibility"
+
+<PageTitle>2.x consumer API</PageTitle>
+
+<section class="page-heading"><div><p class="eyebrow">MIGRATION SNAPSHOT · BEFORE</p><h1>Existing 2.x usage</h1><p class="muted">This page compiles against the pinned 2.x NuGet packages.</p></div></section>
+<section class="panel">
+    <h2>Switch</h2>
+    <p>The 2.x Switch inherits Checkbox parameters, including UncheckedLabel and LabelPosition.</p>
+    <Switch @bind-Value="_enabled" Label="Live updates" UncheckedLabel="Live updates off" LabelPosition="LabelPosition.Before" />
+</section>
+<section class="panel">
+    <h2>Avatar</h2>
+    <p>The original misspelled parameter is accepted in 2.x.</p>
+    <Avatar Initials="VR" InitialsSeperator="." />
+</section>
+@code { private bool _enabled = true; }
