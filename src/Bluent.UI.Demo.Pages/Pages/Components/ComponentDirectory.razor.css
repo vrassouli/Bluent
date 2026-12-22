@@ -24,6 +24,7 @@
 .status-embedded { color: var(--bs-secondary-color); }
 .status-missing { color: var(--bs-danger); }
 .status-exception { color: var(--bs-warning-text-emphasis, var(--bs-warning)); }
+.status-owner-composed { color: var(--bs-secondary-color); }
 .component-directory-meta { display: grid; grid-template-columns: auto 1fr; gap: .35rem .75rem; font-size: .82rem; }
 .component-directory-meta dt { color: var(--bs-secondary-color); font-weight: 500; }
 .component-directory-meta dd { margin: 0; overflow-wrap: anywhere; }

@@ -182,18 +182,38 @@ try {
     const card = [...document.querySelectorAll('.component-directory-card')]
       .find(element => element.querySelector('h2')?.innerText.trim() === 'Accordion');
     if (!card) return null;
-    const label = [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'Compiled API');
+    const label = [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'API coverage / consumer surface');
     return label?.nextElementSibling?.innerText.trim() || null;
   })()`);
   check('Component Directory separates direct and inherited API counts',
     accordionSummary === '3 direct / 8 inherited · 0 callbacks',
     { expected: '3 direct / 8 inherited · 0 callbacks', actual: accordionSummary });
+  const ownerComposition = await js(`(() => {
+    const read = (name) => {
+      const card = [...document.querySelectorAll('.component-directory-card')]
+        .find(element => element.querySelector('h2')?.innerText.trim() === name);
+      if (!card) return null;
+      const status = card.querySelector('.component-directory-status')?.innerText.trim() || null;
+      const label = [...card.querySelectorAll('dt')]
+        .find(element => element.innerText.trim() === 'API coverage / consumer surface');
+      return { status, consumerSurface: label?.nextElementSibling?.innerText.trim() || null };
+    };
+    return { dialog: read('Dialog'), mdiTab: read('MdiTab') };
+  })()`);
+  check('Dialog directory entry shows its public service consumer API',
+    ownerComposition?.dialog?.status === 'Owner composition · contextual Demo' &&
+      ownerComposition.dialog.consumerSurface === 'Consumer surface · IDialogService',
+    ownerComposition?.dialog);
+  check('MdiTab directory entry shows its public parent composition',
+    ownerComposition?.mdiTab?.status === 'Owner composition · contextual Demo' &&
+      ownerComposition.mdiTab.consumerSurface === 'Consumer surface · MdiTabList / MDI workspace',
+    ownerComposition?.mdiTab);
   await cdp('Emulation.setDeviceMetricsOverride', { width: 320, height: 900, deviceScaleFactor: 1, mobile: true });
   await sleep(350);
   const mobileDirectory = await js(`(() => {
     const card = [...document.querySelectorAll('.component-directory-card')]
       .find(element => element.querySelector('h2')?.innerText.trim() === 'Accordion');
-    const label = card && [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'Compiled API');
+    const label = card && [...card.querySelectorAll('dt')].find(element => element.innerText.trim() === 'API coverage / consumer surface');
     const summary = label?.nextElementSibling;
     return {
       viewportWidth: window.innerWidth,

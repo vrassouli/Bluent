@@ -17,11 +17,12 @@
     "nonPublicReviewRecords": 34,
     "publicStatuses": {
       "dedicated-route-direct-api-verified": 102,
-      "exception-review-required": 4
+      "owner-composed-context-verified": 4
     },
     "allStatuses": {
       "dedicated-route-direct-api-verified": 102,
-      "exception-review-required": 38
+      "exception-review-required": 34,
+      "owner-composed-context-verified": 4
     },
     "dedicatedRoute": 102,
     "directApiVerified": 102,
@@ -29,7 +30,8 @@
     "embeddedOnly": 0,
     "missing": 0,
     "routeTagMissing": 0,
-    "publicExceptionCandidates": 4,
+    "publicOwnerComposedContextVerified": 4,
+    "publicExceptionCandidates": 0,
     "nonPublicExceptionReview": 34
   },
   "routeAudit": {
@@ -2480,10 +2482,10 @@
       "undemonstratedParameters": [],
       "undemonstratedEventParameters": [],
       "apiCoveragePercent": 0.0,
-      "status": "exception-review-required",
+      "status": "owner-composed-context-verified",
       "exception": {
-        "disposition": "exception_candidate",
-        "reviewStatus": "owner-disposition-required",
+        "disposition": "approved_architecture_pattern",
+        "reviewStatus": "owner-approved",
         "reason": "Containers is the shared overlay host and must be registered/rendered once per interactive DI scope. The dedicated Demo route documents the registration and layout composition contract and exercises a real IToastService request through the already-mounted host. Rendering another Containers instance on the page would violate its singleton-host guard and test an invalid consumer composition.",
         "evidence": [
           "src/Bluent.UI.Demo.Pages/Pages/Components/ContainersShowcase.razor",
@@ -2491,7 +2493,14 @@
           "src/Bluent.UI/Components/ContainersComponent/Containers.razor",
           "docs/v3/inventory/public-component-contracts.json"
         ],
-        "approval": null
+        "approval": {
+          "decision": "approved",
+          "approver": "vrassouli",
+          "approvedOn": "2026-12-22",
+          "record": "Explicit maintainer approval in the ChatGPT conversation on 2026-12-22: demonstrate the supported public consumer composition rather than constructing the internal surface directly. Component: Containers."
+        },
+        "approvedPattern": "Shared host",
+        "consumerEntryPoint": "One Containers host per interactive DI scope"
       },
       "runtime": {
         "directUrl": "not-run",
@@ -3607,17 +3616,24 @@
         "OnClose"
       ],
       "apiCoveragePercent": 0.0,
-      "status": "exception-review-required",
+      "status": "owner-composed-context-verified",
       "exception": {
-        "disposition": "exception_candidate",
-        "reviewStatus": "owner-disposition-required",
+        "disposition": "approved_architecture_pattern",
+        "reviewStatus": "owner-approved",
         "reason": "Dialog is a service-owned overlay surface. The documented consumer contract is IDialogService.ShowAsync/ShowMessageBoxAsync; the route provides real interactive service samples for typed content, RenderFragment, modal settings, action results and sizes. Directly constructing the internal rendered surface is not the supported consumer entry point.",
         "evidence": [
           "src/Bluent.UI.Demo.Pages/Pages/Components/Dialogs.razor",
           "src/Bluent.UI/Services/Abstractions/IDialogService.cs",
           "docs/v3/inventory/public-component-contracts.json"
         ],
-        "approval": null
+        "approval": {
+          "decision": "approved",
+          "approver": "vrassouli",
+          "approvedOn": "2026-12-22",
+          "record": "Explicit maintainer approval in the ChatGPT conversation on 2026-12-22: demonstrate the supported public consumer composition rather than constructing the internal surface directly. Component: Dialog."
+        },
+        "approvedPattern": "Service API",
+        "consumerEntryPoint": "IDialogService"
       },
       "runtime": {
         "directUrl": "not-run",
@@ -11074,17 +11090,24 @@
         "OnClose"
       ],
       "apiCoveragePercent": 0.0,
-      "status": "exception-review-required",
+      "status": "owner-composed-context-verified",
       "exception": {
-        "disposition": "exception_candidate",
-        "reviewStatus": "owner-disposition-required",
+        "disposition": "approved_architecture_pattern",
+        "reviewStatus": "owner-approved",
         "reason": "Toast is a service-owned notification surface. The supported consumer API is IToastService.ShowAsync; the dedicated Demo route exercises the service with configuration, intents, placements, custom RenderFragment/component results and the single shared Containers host. A directly instantiated Toast surface is not the consumer-facing usage pattern.",
         "evidence": [
           "src/Bluent.UI.Demo.Pages/Pages/Components/Toasts.razor",
           "src/Bluent.UI/Services/Abstractions/IToastService.cs",
           "docs/v3/inventory/public-component-contracts.json"
         ],
-        "approval": null
+        "approval": {
+          "decision": "approved",
+          "approver": "vrassouli",
+          "approvedOn": "2026-12-22",
+          "record": "Explicit maintainer approval in the ChatGPT conversation on 2026-12-22: demonstrate the supported public consumer composition rather than constructing the internal surface directly. Component: Toast."
+        },
+        "approvedPattern": "Service API",
+        "consumerEntryPoint": "IToastService"
       },
       "runtime": {
         "directUrl": "not-run",
@@ -14858,10 +14881,10 @@
       ],
       "undemonstratedEventParameters": [],
       "apiCoveragePercent": 80.0,
-      "status": "exception-review-required",
+      "status": "owner-composed-context-verified",
       "exception": {
-        "disposition": "exception_candidate",
-        "reviewStatus": "owner-disposition-required",
+        "disposition": "approved_architecture_pattern",
+        "reviewStatus": "owner-approved",
         "reason": "MdiTab is the internal document-tab renderer owned by MdiTabList. Its required Parent is a cascading MdiTabList instance and MdiTabList creates the MdiTab rows from documents opened through IMdiService; the consumer cannot supply MdiTab child markup or independently set its Class parameter through the public host component. The /components/mdi-tabs route demonstrates this child through the real MdiTabList workspace. Treat Class as an internal composition parameter, not as consumer-configurable standalone demo API, unless the MDI public API is deliberately expanded in a separate issue.",
         "evidence": [
           "src/Bluent.UI.Utilities/MdiTab/MdiTab.razor",
@@ -14870,7 +14893,14 @@
           "src/Bluent.UI.Utilities/MdiTab/MdiTabList.razor.cs",
           "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiWorkspace.razor"
         ],
-        "approval": null
+        "approval": {
+          "decision": "approved",
+          "approver": "vrassouli",
+          "approvedOn": "2026-12-22",
+          "record": "Explicit maintainer approval in the ChatGPT conversation on 2026-12-22: demonstrate the supported public consumer composition rather than constructing the internal surface directly. Component: MdiTab."
+        },
+        "approvedPattern": "Owner composition",
+        "consumerEntryPoint": "MdiTabList / MDI workspace"
       },
       "runtime": {
         "directUrl": "not-run",

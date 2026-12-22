@@ -8,10 +8,10 @@
                         Purpose="Find every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim."
                         Package="Bluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities"
                         Namespace="Public component API inventory"
-                        ApiSummary="Search by component, family, package or owning Issue. Filter by family and Demo status. Each card separates compiled direct and inherited parameter counts and shows its EventCallback count. Direct API demonstrated means every non-deprecated direct parameter and callback is present on the route; inherited base APIs are counted separately and documented in their shared contract."
+                        ApiSummary="Search by component, family, package or owning Issue. Filter by family and Demo status. Direct routes show compiled direct/inherited parameter and EventCallback counts. Owner-composed entries instead identify the supported service, shared host or owning parent used by consumers; they do not imply that an internal renderer is directly instantiated."
                         SourcePath="ComponentDirectory.razor"
                         SourceBranch="v3/issue-421-component-lab-coverage-completion"
-                        Notes="Dedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are silently accepted here." />
+                        Notes="Dedicated Demo routes may still have partial API coverage. Owner composition means the supported service/host/parent consumer surface is demonstrated instead of directly constructing an internal renderer. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Any future exception still requires a documented reason and explicit owner disposition." />
         <section class="component-directory-filters p-4 p-md-6 rounded-4 shadow-2 mb-5" aria-label="Component directory filters">
             <div class="row g-3 align-items-end">
                 <div class="col-12 col-lg-5">
@@ -35,6 +35,7 @@
                         <option value="dedicated-route-api-partial">Dedicated route · API partial</option>
                         <option value="embedded-only">Parent page only</option>
                         <option value="missing">Missing route</option>
+                        <option value="owner-composed-context-verified">Owner composition · contextual Demo</option>
                         <option value="exception-review-required">Exception review</option>
                     </select>
                 </div>
@@ -48,6 +49,7 @@
             <span class="component-directory-status status-route">Dedicated route · API partial</span>
             <span class="component-directory-status status-embedded">Parent page only</span>
             <span class="component-directory-status status-missing">Missing route</span>
+            <span class="component-directory-status status-owner-composed">Owner composition · contextual Demo</span>
             <span class="component-directory-status status-exception">Exception review</span>
         </div>
         <div class="component-directory-grid">
@@ -61,7 +63,7 @@
                     <p class="small text-muted mb-3">@item.Family · @item.Package</p>
                     <dl class="component-directory-meta mb-3">
                         <div><dt>Issue</dt><dd><a href="https://github.com/vrassouli/Bluent/issues/@item.Issue" target="_blank" rel="noopener">#@item.Issue</a></dd></div>
-                        <div><dt>Compiled API</dt><dd>@item.ApiSummary</dd></div>
+                        <div><dt>API coverage / consumer surface</dt><dd>@item.ApiSummary</dd></div>
                     </dl>
                     @if (!string.IsNullOrWhiteSpace(item.Route))
                     {
@@ -107,6 +109,7 @@
         "dedicated-route-api-partial" => "Dedicated route · API partial",
         "embedded-only" => "Parent page only",
         "missing" => "Missing route",
+        "owner-composed-context-verified" => "Owner composition · contextual Demo",
         "exception-review-required" => "Exception review",
         "route-tag-missing" => "Route needs repair",
         _ => "Needs review"
@@ -118,6 +121,7 @@
         "dedicated-route-api-partial" => "status-route",
         "embedded-only" => "status-embedded",
         "missing" => "status-missing",
+        "owner-composed-context-verified" => "status-owner-composed",
         _ => "status-exception"
     };
 }

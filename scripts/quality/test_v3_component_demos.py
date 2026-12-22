@@ -23,7 +23,9 @@ class ComponentDemoAuditTests(unittest.TestCase):
         statuses = self.ledger["counts"]["publicStatuses"]
         self.assertEqual(statuses.get("dedicated-route-direct-api-verified"), 102)
         self.assertEqual(statuses.get("dedicated-route-api-partial", 0), 0)
-        self.assertEqual(statuses.get("exception-review-required"), 4)
+        self.assertEqual(statuses.get("owner-composed-context-verified"), 4)
+        self.assertEqual(statuses.get("exception-review-required", 0), 0)
+        self.assertEqual(self.ledger["counts"]["publicOwnerComposedContextVerified"], 4)
 
     def test_directory_summary_separates_direct_and_inherited_api_counts(self) -> None:
         accordion = next(row for row in self.ledger["families"] if row["markupName"] == "Accordion")
@@ -37,6 +39,23 @@ class ComponentDemoAuditTests(unittest.TestCase):
         probe = (audit.ROOT / "scripts/quality/probe_v3_component_demos.mjs").read_text(encoding="utf-8")
         self.assertIn("Component Directory separates direct and inherited API counts", probe)
         self.assertIn("accordionSummary === '3 direct / 8 inherited · 0 callbacks'", probe)
+
+    def test_directory_shows_public_consumer_surfaces_for_approved_compositions(self) -> None:
+        catalog = audit.catalog_source(self.ledger)
+        self.assertIn('"Consumer surface · IDialogService"', catalog)
+        self.assertIn('"Consumer surface · IToastService"', catalog)
+        self.assertIn('"Consumer surface · One Containers host per interactive DI scope"', catalog)
+        self.assertIn('"Consumer surface · MdiTabList / MDI workspace"', catalog)
+        component = (audit.ROOT / "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentDirectory.razor").read_text(encoding="utf-8")
+        self.assertIn('API coverage / consumer surface', component)
+
+    def test_browser_probe_checks_visible_owner_composition_contracts(self) -> None:
+        probe = (audit.ROOT / "scripts/quality/probe_v3_component_demos.mjs").read_text(encoding="utf-8")
+        self.assertIn("Dialog directory entry shows its public service consumer API", probe)
+        self.assertIn("MdiTab directory entry shows its public parent composition", probe)
+        self.assertIn("Consumer surface · IDialogService", probe)
+        self.assertIn("Consumer surface · MdiTabList / MDI workspace", probe)
+
 
     def test_browser_probe_checks_mobile_directory_reflow_without_overflow(self) -> None:
         probe = (audit.ROOT / "scripts/quality/probe_v3_component_demos.mjs").read_text(encoding="utf-8")
@@ -134,21 +153,34 @@ class ComponentDemoAuditTests(unittest.TestCase):
                 _, errors = audit.build()
         self.assertTrue(any("source file missing" in error for error in errors))
 
-    def test_undocumented_public_exception_fails_the_audit(self) -> None:
+    def test_approved_composition_requires_complete_owner_disposition(self) -> None:
         overrides = json.loads(audit.OVERRIDES.read_text(encoding="utf-8"))
-        overrides["exceptions"]["492"]["reason"] = ""
-        overrides["exceptions"]["492"]["evidence"] = []
+        overrides["exceptions"]["492"]["consumerEntryPoint"] = ""
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "overrides.json"
             path.write_text(json.dumps(overrides), encoding="utf-8")
             with patch.object(audit, "OVERRIDES", path):
                 _, errors = audit.build()
-        self.assertTrue(any("exception lacks documented reason/evidence" in error for error in errors))
+        self.assertTrue(any("approved architecture pattern has incomplete owner approval" in error for error in errors))
 
-    def test_public_exception_approval_is_never_fabricated(self) -> None:
-        exceptions = [row for row in self.ledger["families"] if row["classification"] == "public-candidate" and row["status"] == "exception-review-required"]
-        self.assertEqual(len(exceptions), 4)
-        self.assertTrue(all(row["exception"]["approval"] is None for row in exceptions))
+    def test_four_public_compositions_reflect_explicit_owner_approval(self) -> None:
+        approved = [row for row in self.ledger["families"] if row["classification"] == "public-candidate" and row["status"] == "owner-composed-context-verified"]
+        self.assertEqual({row["componentIssue"] for row in approved}, {459, 470, 492, 544})
+        self.assertEqual(len(approved), 4)
+        for row in approved:
+            approval = row["exception"]["approval"]
+            self.assertEqual(row["exception"]["disposition"], "approved_architecture_pattern")
+            self.assertEqual(row["exception"]["reviewStatus"], "owner-approved")
+            self.assertEqual(approval["decision"], "approved")
+            self.assertEqual(approval["approver"], "vrassouli")
+            self.assertEqual(approval["approvedOn"], "2026-12-22")
+            self.assertTrue(row["exception"]["consumerEntryPoint"])
+
+    def test_unapproved_exception_remains_pending(self) -> None:
+        default = audit.default_exception({"classification": "abstract-public-api", "source": "src/Example/Example.cs"})
+        self.assertEqual(default["disposition"], "exception_candidate")
+        self.assertEqual(default["reviewStatus"], "owner-disposition-required")
+        self.assertIsNone(default["approval"])
 
 
 if __name__ == "__main__":

@@ -238,6 +238,12 @@ def build():
         inherited_used=sorted(set(used).intersection(inherited_params))
         exception=overrides.get("exceptions",{}).get(str(issue)) if issue is not None else None
         if cls!="public-candidate": status="exception-review-required"; exception=exception or default_exception(c)
+        elif exception and exception.get("disposition")=="approved_architecture_pattern":
+            approval=exception.get("approval")
+            valid_approval=(exception.get("reviewStatus")=="owner-approved" and isinstance(approval,dict)
+                and approval.get("decision")=="approved" and bool(approval.get("approver"))
+                and bool(approval.get("approvedOn")) and bool(exception.get("consumerEntryPoint")))
+            status="owner-composed-context-verified" if valid_approval else "exception-review-required"
         elif exception: status="exception-review-required"
         elif requested and requested in routes and tag_found:
             # Direct API is measured per component. Inherited APIs are documented in the shared base contract.
@@ -249,7 +255,7 @@ def build():
         rows.append({"package":c.get("package"),"family":c.get("family"),"markupName":c.get("markupName"),"componentIssue":issue,"familyIssue":c.get("familyIssue"),"classification":cls,"sourceKind":c.get("sourceKind"),"source":c.get("source"),"sourceExists":source.is_file(),"sourceSha256":sha(source) if source.is_file() else None,"contractKey":key,"apiParameters":params,"directApiParameters":direct_params,"inheritedApiParameters":inherited_params,"cascadingParameters":cascade,"eventParameters":callbacks,"apiParameterCount":len(params),"directApiParameterCount":len(direct_params),"requiredDirectApiParameterCount":len(required_direct_params),"deprecatedDirectApiParameterCount":len(deprecated_direct_params),"deprecatedDirectParameters":deprecated_direct_params,"inheritedApiParameterCount":len(inherited_params),"eventParameterCount":len(callbacks),"requestedRoute":requested,"route":actual,"routeOrigin":origin,"pageFile":page.relative_to(ROOT).as_posix() if page else None,"pageExists":bool(page),"componentTagFound":tag_found,"demonstratedParameters":used,"demonstratedParameterCount":len(used),"demonstratedDirectParameters":direct_used,"undemonstratedDirectParameters":sorted(set(required_direct_params)-set(direct_used)),"directApiCoveragePercent":round(len(direct_used)/len(required_direct_params)*100,1) if required_direct_params else (100.0 if tag_found else 0.0),"demonstratedInheritedParameters":inherited_used,"undemonstratedInheritedParameters":sorted(set(inherited_params)-set(inherited_used)),"inheritedApiCoveragePercent":round(len(inherited_used)/len(inherited_params)*100,1) if inherited_params else 100.0,"undemonstratedParameters":sorted(set(params)-set(used)-set(deprecated_direct_params)),"undemonstratedEventParameters":sorted(set(callbacks)-set(used)),"apiCoveragePercent":round(len(direct_used)/len(required_direct_params)*100,1) if required_direct_params else (100.0 if tag_found else 0.0),"status":status,"exception":exception,"runtime":{"directUrl":"not-run","refresh":"not-run","renderModes":[],"browsers":[]},"evidence":{"demoRouteHint":c.get("demoRoute"),"consumerExampleHint":c.get("consumerExample"),"documentationRoute":c.get("documentationRoute"),"skillRoute":c.get("skillRoute"),"designRoute":c.get("designRoute")}})
     nav=re.findall(r'\bHref="([^"]+)"',SIDE.read_text(encoding="utf-8-sig")); broken=sorted({h for h in nav if h.startswith("components/") and "/"+h.strip("/") not in routes})
     public=[r for r in rows if r["classification"]=="public-candidate"]; pub=Counter(r["status"] for r in public); allc=Counter(r["status"] for r in rows)
-    ledger={"schemaVersion":2,"issue":421,"baseBranch":"bluent-v3","sourceInventory":repo_relative(INV),"sourceInventoryStatus":inventory.get("status"),"sourceInventoryRecordCount":len(inventory["components"]),"sourceInventoryFamilyCount":inventory.get("retrievalFamiliesTotal"),"compiledContractSource":repo_relative(CONTRACTS),"compiledContractRecordCount":len(contracts),"pilotCount":18,"pilotFamilyQueueCount":66,"pilotAcceptanceStatus":"pilot_incomplete","counts":{"allSourceRecords":len(rows),"publicCandidates":len(public),"nonPublicReviewRecords":len(rows)-len(public),"publicStatuses":dict(pub),"allStatuses":dict(allc),"dedicatedRoute":pub["dedicated-route-api-partial"]+pub["dedicated-route-direct-api-verified"],"directApiVerified":pub["dedicated-route-direct-api-verified"],"apiPartial":pub["dedicated-route-api-partial"],"embeddedOnly":pub["embedded-only"],"missing":pub["missing"],"routeTagMissing":pub["route-tag-missing"],"publicExceptionCandidates":pub["exception-review-required"],"nonPublicExceptionReview":sum(r["status"]=="exception-review-required" and r["classification"]!="public-candidate" for r in rows)},"routeAudit":{"totalDemoRoutes":len(routes),"duplicateRoutes":duplicates,"navigationComponentLinkCount":len([h for h in nav if h.startswith("components/")]),"brokenNavigationLinks":broken},"decision":"incomplete_not_accepted","families":rows}
+    ledger={"schemaVersion":2,"issue":421,"baseBranch":"bluent-v3","sourceInventory":repo_relative(INV),"sourceInventoryStatus":inventory.get("status"),"sourceInventoryRecordCount":len(inventory["components"]),"sourceInventoryFamilyCount":inventory.get("retrievalFamiliesTotal"),"compiledContractSource":repo_relative(CONTRACTS),"compiledContractRecordCount":len(contracts),"pilotCount":18,"pilotFamilyQueueCount":66,"pilotAcceptanceStatus":"pilot_incomplete","counts":{"allSourceRecords":len(rows),"publicCandidates":len(public),"nonPublicReviewRecords":len(rows)-len(public),"publicStatuses":dict(pub),"allStatuses":dict(allc),"dedicatedRoute":pub["dedicated-route-api-partial"]+pub["dedicated-route-direct-api-verified"],"directApiVerified":pub["dedicated-route-direct-api-verified"],"apiPartial":pub["dedicated-route-api-partial"],"embeddedOnly":pub["embedded-only"],"missing":pub["missing"],"routeTagMissing":pub["route-tag-missing"],"publicOwnerComposedContextVerified":pub["owner-composed-context-verified"],"publicExceptionCandidates":pub["exception-review-required"],"nonPublicExceptionReview":sum(r["status"]=="exception-review-required" and r["classification"]!="public-candidate" for r in rows)},"routeAudit":{"totalDemoRoutes":len(routes),"duplicateRoutes":duplicates,"navigationComponentLinkCount":len([h for h in nav if h.startswith("components/")]),"brokenNavigationLinks":broken},"decision":"incomplete_not_accepted","families":rows}
     errors=[]
     if len(contracts)!=EXPECTED_COMPILED_CONTRACT_COUNT: errors.append(f"compiled contract record count changed: expected {EXPECTED_COMPILED_CONTRACT_COUNT}, found {len(contracts)}")
     if duplicates: errors.append(f"duplicate Razor routes: {sorted(duplicates)}")
@@ -262,6 +268,11 @@ def build():
         if r["status"]=="exception-review-required":
             e=r.get("exception")
             if not e or not e.get("reason") or not e.get("evidence"): errors.append(f"exception lacks documented reason/evidence: issue #{r['componentIssue']} {r['markupName']}")
+            if e and e.get("disposition")=="approved_architecture_pattern": errors.append(f"approved architecture pattern has incomplete owner approval: issue #{r['componentIssue']} {r['markupName']}")
+        if r["status"]=="owner-composed-context-verified":
+            e=r.get("exception") or {}; approval=e.get("approval") or {}
+            if not e.get("reason") or not e.get("evidence") or not e.get("consumerEntryPoint") or approval.get("decision")!="approved":
+                errors.append(f"owner-composed route lacks approved consumer contract evidence: issue #{r['componentIssue']} {r['markupName']}")
     return ledger,errors
 def catalog_source(ledger):
     entries=[r for r in ledger["families"] if r["classification"]=="public-candidate"]
@@ -285,7 +296,12 @@ def catalog_source(ledger):
             str(int(row["componentIssue"] or 0)),
             json.dumps(row["route"] or "", ensure_ascii=False),
             json.dumps(row["status"], ensure_ascii=False),
-            json.dumps(f"{row['directApiParameterCount']} direct / {row['inheritedApiParameterCount']} inherited · {row['eventParameterCount']} callbacks", ensure_ascii=False)
+            json.dumps(
+                f"Consumer surface · {row['exception'].get('consumerEntryPoint', 'approved composition')}"
+                if row["status"] == "owner-composed-context-verified"
+                else f"{row['directApiParameterCount']} direct / {row['inheritedApiParameterCount']} inherited · {row['eventParameterCount']} callbacks",
+                ensure_ascii=False,
+            )
         ]
         out.append("        new(" + ", ".join(values) + "),")
     out.extend(["    ];", "}", ""])
