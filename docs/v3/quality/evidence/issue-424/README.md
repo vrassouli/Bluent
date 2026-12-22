@@ -171,3 +171,16 @@ No package was published, no tag/release/deployment was created, and no 2.x bran
 - **Chrome + WASM:** Before (2.x) exposed the same named checkbox and was set to unchecked. After (v3) exposed the switch and pointer activation changed it from on to off. With the switch focused, pressing Space changed it from off to on; before/after screenshots showed both states. Browser diagnostics returned no console errors or page exceptions.
 - **Chrome responsive/theme/RTL:** Both Before and After were viewed at 390x844 with Dark mode and RTL toggled. The root content width was 375px (remaining space is the vertical scrollbar); the snapshot found no visible element extending outside the 390px viewport. Screenshots were inspected in-session. This is a focused horizontal-overflow/layout smoke, not touch testing, pixel-diff, or parity approval.
 - These checks complete a **focused four-pair smoke** across Edge/Chrome and WASM/InteractiveServer for the OrderDesk Before/After consumer. They do not prove complete callbacks/events, navigation/history, validation/error paths, overlay dismissal/focus restoration, full keyboard coverage, lifecycle/disposal, all responsive breakpoints, native forced-colors/reduced-motion/assistive technology, or screenshot parity. Browser screenshots from this session are not persisted in the repository.
+
+
+## 2026-12-22 — latest reproducible Dev01 validation (`fddc4037ad5bbad4d7b782084d452189b056d4c8`)
+
+The task branch was fast-forwarded from MacBook and the consolidated runner was executed on the dedicated Windows Dev01 worktree with its pinned local NuGet feeds (`C:/Projects/_issue424-clean/v2` and `/v3`). Results:
+
+- Before WASM, After WASM, Before InteractiveServer and After InteractiveServer each restored and Release-built with **0 warnings and 0 errors**.
+- The five-assembly compiled API audit completed with zero reflection failures: 388 → 399 exported types, 0 removed types, 0 declared public member removals, 11 added types, 91 added effective component parameters, 4 removed inherited Switch parameters and one component-parameter type change.
+- Static asset audit reproduced 33 → 42 package asset entries and 105 → 132 endpoints; stylesheet order remained unchanged. The ten named brand theme bundles retain matching hashes for the pinned sample.
+- Migration regression tests passed **16/16**; the focused identity/crosswalk ledger suite passed **3/3**. The ledger now contains **129 unique, contiguous IDs (M01–M129)**, with Issue #424 recorded as M129.
+- Docs contract: **0 findings**. Skills contract: **8 files, 0 errors**. Dev01 local Markdown links: **675 files**; the MacBook check covered **692 files**. `git diff --check` passed and the Dev01 task worktree remained clean after regeneration.
+
+This validation is reproducible build/API/asset evidence; it does not add browser, native accessibility, pixel-parity, CSS computed-style, full lifecycle or per-record source reconciliation evidence. Exact-head GitHub Actions for `fddc4037` were Documentation Contract **success**, Skill Routing Contract **success**, Baseline Quality Gate **in progress**, and Real Compatibility Browsers **queued** at the observation time. Issue #424 remains In Progress and PR #745 remains Draft.
