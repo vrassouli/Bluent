@@ -1,5 +1,7 @@
 # Issue #424 — migration validation evidence
 
+AI-performed review record: [issue-424.md](../../reviews/issue-424.md). The review is not an acceptance decision; see the open gates below.
+
 > **Status: partial evidence; not an acceptance record.** This evidence is scoped to the pinned source baselines and the OrderDesk consumer. It is not a full public API compatibility certificate, browser sign-off, human design approval or v3 release approval. Issue #424 remains In progress.
 
 ## Baselines and design provenance
