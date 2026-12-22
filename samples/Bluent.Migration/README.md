@@ -24,7 +24,7 @@ five Bluent packages into separate local feeds:
 - 2.x: `dde46873cbc5cd388b91e73bfa7ef199267e0136` (`origin/dev` snapshot)
 - v3: `1b111fd666d3b0e6ed73decfa91a54a8b63ec9b6` (`origin/bluent-v3` snapshot)
 
-The package projects are `Bluent.Core`, `Bluent.UI`, `Bluent.UI.Charts`,
+The Before and After WebAssembly host dependencies (`Microsoft.AspNetCore.Components.WebAssembly`, `Microsoft.AspNetCore.Components.WebAssembly.DevServer` and `Microsoft.AspNetCore.WebUtilities`) are pinned to patched `10.0.16`. This affects only the fixture host/toolchain; all five Bluent PackageReferences in Before remain at the pinned 2.x package version. The package projects are `Bluent.Core`, `Bluent.UI`, `Bluent.UI.Charts`,
 `Bluent.UI.Diagrams` and `Bluent.UI.Utilities`. The `Bluent.Core` project emits
 the `Bluent.UI.Core` package. The feeds default to
 `/private/tmp/issue424-packages/v2` and `/private/tmp/issue424-packages/v3` on

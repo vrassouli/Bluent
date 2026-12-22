@@ -16,14 +16,14 @@ The sample is based on the existing customer/order management app `Bluent.OrderD
 
 - Five local NuGet packages were packed from each pinned source snapshot: `Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`.
 - Test-only package versions: `2.0.0-issue424` in `/private/tmp/issue424-packages/v2`, `3.0.0-issue424` in `/private/tmp/issue424-packages/v3`. The feeds are outside the repository and no package was published.
-- The consumer projects use PackageReference, not Bluent ProjectReference. All five Bluent PackageIds, assembly names, root namespaces and inspected target frameworks (`net10.0`) remain unchanged in the two snapshots. Sample ASP.NET Core package references change `10.0.7` → `10.0.16`.
+- The consumer projects use PackageReference, not Bluent ProjectReference. All five Bluent PackageIds, assembly names, root namespaces and inspected target frameworks (`net10.0`) remain unchanged in the two snapshots. The Before and After host toolchain packages (`Microsoft.AspNetCore.Components.WebAssembly`, `Microsoft.AspNetCore.Components.WebAssembly.DevServer` and `Microsoft.AspNetCore.WebUtilities`) are pinned to patched `10.0.16`; the five Bluent package versions remain the original 2.x/v3 snapshots.
 
 ### Build results observed
 
 | Consumer | Result | Notes |
 | --- | --- | --- |
 | Original 2.x `Bluent.OrderDesk` baseline | Build succeeded, 0 errors | 7 NuGet advisory warnings were observed in the old dependency graph |
-| `samples/Bluent.Migration/Before` (WASM, package references) | Restore + Release Build succeeded, 0 errors | 2 NuGet security advisory warnings from the pinned 2.x dependency set |
+| `samples/Bluent.Migration/Before` (WASM, package references) | Restore + Release Build succeeded, 0 warnings, 0 errors | Pinned Bluent 2.x packages; hosting/toolchain and WebUtilities dependencies patched to 10.0.16 |
 | `samples/Bluent.Migration/After` (WASM, package references) | Restore + Release Build succeeded, 0 errors, 0 warnings | Pinned current v3 snapshot |
 | `Before.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Uses `AddBluentUI`, `MapStaticAssets`, InteractiveServer |
 | `After.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Same host setup against v3 packages |
@@ -121,7 +121,7 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 
 ## Commands used / reproduction
 
-The consolidated entry point `scripts/quality/run_v3_migration_validation.sh` completed successfully on Dev01 from freshly packed, pinned local feeds. It packs both source snapshots when feeds are missing, clears only the five private Issue #424 package/version entries from the NuGet global cache, restores with temporary per-feed NuGet.Config files, builds all four PackageReference consumers, regenerates both API snapshots and the API/static-asset reports, and runs 13 Python regression tests (including portable asset-identity regression checks). The 2.x consumer emits two NU1903 high-severity dependency advisories; they are not suppressed. The runner does not execute browser/runtime/native accessibility or hosted CI checks. The lower-level commands are:
+The consolidated entry point `scripts/quality/run_v3_migration_validation.sh` completed successfully on Dev01 from freshly packed, pinned local feeds. It packs both source snapshots when feeds are missing, clears only the five private Issue #424 package/version entries from the NuGet global cache, restores with temporary per-feed NuGet.Config files, builds all four PackageReference consumers, regenerates both API snapshots and the API/static-asset reports, and runs 13 Python regression tests (including portable asset-identity regression checks). The Before WASM fixture uses patched ASP.NET Core host dependencies (`10.0.16`) while leaving its Bluent 2.x package versions unchanged; all four consumer builds complete with zero warnings and zero errors. The runner does not execute browser/runtime/native accessibility or hosted CI checks. The lower-level commands are:
 
 ```bash
 python3 -m unittest discover -s scripts/quality -p "test_v3_migration_*.py" -v
