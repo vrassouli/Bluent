@@ -10,6 +10,65 @@ class MigrationApiNormalizationTests(unittest.TestCase):
         after = 'System.Nullable`1[[Bluent.UI.Icons.IconDefinition, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]'
         self.assertEqual(normalize_type_identity(before), normalize_type_identity(after))
 
+    def test_reports_added_and_removed_component_tags(self):
+        before = {"Assemblies": [{"Name": "Demo", "Types": [], "ComponentTags": [
+            {"Type": "Demo.OldControl", "TagName": "OldControl", "IsGeneric": False}
+        ]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [], "ComponentTags": [
+            {"Type": "Demo.NewControl", "TagName": "NewControl", "IsGeneric": False}
+        ]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["componentTagsAdded"], 1)
+        self.assertEqual(report["summary"]["componentTagsRemoved"], 1)
+        tag_changes = [change for change in report["changes"] if change["kind"] == "ComponentTag"]
+        self.assertEqual({(change["type"], change["change"]) for change in tag_changes}, {
+            ("Demo.NewControl", "Added"), ("Demo.OldControl", "Removed")
+        })
+
+    def test_reports_type_interface_changes(self):
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Interfaces": ["System.IDisposable"],
+            "Members": [], "ComponentParameters": [], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Interfaces": ["System.IAsyncDisposable"],
+            "Members": [], "ComponentParameters": [], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        changed = next(item for item in report["changes"] if item["kind"] == "Interfaces")
+        self.assertEqual(changed["removed"], ["System.IDisposable"])
+        self.assertEqual(changed["added"], ["System.IAsyncDisposable"])
+
+    def test_reports_component_parameter_metadata_changes(self):
+        parameter = {
+            "Name": "Value", "Type": "System.String", "Declaring": "Demo.Control",
+            "Attributes": ["Microsoft.AspNetCore.Components.ParameterAttribute"],
+            "DefaultValueMetadata": [], "EditorRequired": False,
+            "RequiredMember": False, "Writable": True, "InitOnly": False, "EventCallback": False
+        }
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after_parameter = {**parameter,
+            "Attributes": parameter["Attributes"] + ["Microsoft.AspNetCore.Components.EditorRequiredAttribute"],
+            "EditorRequired": True
+        }
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [after_parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["componentParameterMetadataChanged"], 1)
+        changed = next(item for item in report["changes"] if item["kind"] == "ComponentParameterMetadata")
+        self.assertTrue(changed["metadata"]["editorRequired"]["after"])
+        self.assertIn("source initializer", changed["classification"])
+        after_parameter = {**after_parameter, "Writable": False, "InitOnly": True}
+        after["Assemblies"][0]["Types"][0]["ComponentParameters"] = [after_parameter]
+        combined = compare(before, after)
+        metadata = next(item for item in combined["changes"] if item["kind"] == "ComponentParameterMetadata")
+        self.assertTrue(metadata["metadata"]["initOnly"]["after"])
+
     def test_reports_type_generic_constraint_changes(self):
         before = {"Assemblies": [{"Name": "Demo", "Types": [{
             "Name": "Demo.Container`1", "Base": "System.Object", "Members": [],

@@ -191,3 +191,12 @@ Keep the last known-good 2.x package lock and app artifact unchanged. Test migra
 The current sample and reports are under `samples/Bluent.Migration/` and `docs/v3/quality/evidence/issue-424/`. The compiled API and asset comparison tools are `tools/Bluent.MigrationAudit/`, `scripts/quality/analyze_v3_migration_api.py` and `scripts/quality/audit_v3_migration_assets.py`. The exact run commands and remaining acceptance gates are in the evidence README.
 
 This guide is a source-backed migration work product for an unreleased v3 integration branch. It does not publish packages, make a release recommendation, change branch protection, modify any 2.x source or authorize a deployment. Existing 2.x consumer documentation remains authoritative until the v3 release process approves a version.
+
+
+## Extended compiled API inventory — Issue #424 follow-up
+
+The five-assembly reflection snapshot includes a separate inventory of exported concrete CLR classes assignable to `IComponent`: fully qualified type, namespace, CLR name, candidate tag name and generic status. It compares component candidates added/removed between the pinned 2.x and v3 snapshots. This is not a resolved Razor tag/alias inventory: consumer `_Imports.razor`, `@using`, aliases, tag-name collisions and actual markup usage must still be inspected.
+
+For inherited/direct effective `[Parameter]` properties, the snapshot now captures the declaring type, attributes, `DefaultValueAttribute` metadata, `[EditorRequired]`, required-member metadata, public-setter availability, `init`-only setter state and `EventCallback` marker alongside the complete property type. Public interface additions/removals are compared separately from base-type changes.
+
+`DefaultValueAttribute` is not a substitute for inspecting C# property initializers; reflection does not prove runtime defaults, `@bind` expansion, binding conventions, callback ordering, JS interop or lifecycle/disposal. Parameter metadata changes are therefore reported as review candidates. Complete binding/default semantics and actual Razor usage require source and consumer verification.

@@ -46,13 +46,42 @@ foreach (var name in names)
     try
     {
         var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(path);
-        var types = assembly.GetExportedTypes().OrderBy(x => x.FullName).Select(type =>
+        var exportedTypes = assembly.GetExportedTypes().OrderBy(x => x.FullName).ToArray();
+        var componentTags = exportedTypes
+            .Where(type => type.IsClass && !type.IsAbstract &&
+                type.GetInterfaces().Any(contract => contract.FullName == "Microsoft.AspNetCore.Components.IComponent"))
+            .Select(type => new
+            {
+                Type = type.FullName,
+                Namespace = type.Namespace,
+                ClrName = type.Name,
+                TagName = type.Name.Split('`')[0],
+                IsGeneric = type.IsGenericTypeDefinition
+            })
+            .ToArray();
+        var types = exportedTypes.Select(type =>
         {
             var parameters = type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
                 .Where(p => p.CustomAttributes.Any(a =>
                     a.AttributeType.FullName == "Microsoft.AspNetCore.Components.ParameterAttribute" ||
                     a.AttributeType.FullName == "Microsoft.AspNetCore.Components.CascadingParameterAttribute"))
-                .Select(p => new { p.Name, Type = p.PropertyType.FullName, Attributes = p.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x) });
+                .Select(p => new
+                {
+                    p.Name,
+                    Type = p.PropertyType.FullName,
+                    Declaring = p.DeclaringType?.FullName,
+                    Attributes = p.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x),
+                    DefaultValueMetadata = p.CustomAttributes
+                        .Where(a => a.AttributeType.FullName == "System.ComponentModel.DefaultValueAttribute")
+                        .Select(a => a.ConstructorArguments.Select(argument =>
+                            Convert.ToString(argument.Value, System.Globalization.CultureInfo.InvariantCulture)).ToArray()),
+                    EditorRequired = p.CustomAttributes.Any(a => a.AttributeType.FullName == "Microsoft.AspNetCore.Components.EditorRequiredAttribute"),
+                    RequiredMember = p.CustomAttributes.Any(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.RequiredMemberAttribute"),
+                    Writable = p.SetMethod?.IsPublic == true,
+                    InitOnly = p.SetMethod?.ReturnParameter.GetRequiredCustomModifiers().Any(modifier => modifier.FullName == "System.Runtime.CompilerServices.IsExternalInit") == true,
+                    EventCallback = p.PropertyType.FullName == "Microsoft.AspNetCore.Components.EventCallback" ||
+                        (p.PropertyType.IsGenericType && p.PropertyType.GetGenericTypeDefinition().FullName == "Microsoft.AspNetCore.Components.EventCallback`1")
+                });
             var members = type.GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
                 .Where(m => m.MemberType is MemberTypes.Method or MemberTypes.Property or MemberTypes.Event or MemberTypes.Field or MemberTypes.Constructor)
                 .Select(m => new
@@ -86,6 +115,7 @@ foreach (var name in names)
             Identity = assembly.GetName().FullName,
             Version = assembly.GetName().Version?.ToString(),
             References = assembly.GetReferencedAssemblies().OrderBy(x => x.Name).Select(x => new { x.Name, Version = x.Version?.ToString() }),
+            ComponentTags = componentTags,
             Types = types
         });
     }

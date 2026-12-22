@@ -40,7 +40,19 @@ def effective_parameters(type_info: dict) -> dict[str, dict]:
         attrs = set(item.get("Attributes") or [])
         if PARAM not in attrs or CASCADING in attrs:
             continue
-        result[item["Name"]] = {"type": normalize_type_identity(item.get("Type")), "rawType": item.get("Type"), "declaringType": item.get("Declaring"), "obsolete": OBSOLETE in attrs}
+        result[item["Name"]] = {
+            "type": normalize_type_identity(item.get("Type")),
+            "rawType": item.get("Type"),
+            "declaringType": item.get("Declaring"),
+            "attributes": sorted(attrs),
+            "defaultValueMetadata": item.get("DefaultValueMetadata", []),
+            "editorRequired": bool(item.get("EditorRequired", False)),
+            "requiredMember": bool(item.get("RequiredMember", False)),
+            "writable": bool(item.get("Writable", True)),
+            "initOnly": bool(item.get("InitOnly", False)),
+            "eventCallback": bool(item.get("EventCallback", False)),
+            "obsolete": OBSOLETE in attrs,
+        }
     return result
 
 
@@ -70,6 +82,7 @@ def compare(before: dict, after: dict) -> dict:
               "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
               "genericConstraintsChanged": 0, "methodGenericConstraintsChanged": 0, "enumValueSetsChanged": 0,
               "enumValuesAdded": 0, "enumValuesRemoved": 0, "enumValueConstantsChanged": 0,
+              "componentTags2x": 0, "componentTags3x": 0, "componentTagsAdded": 0, "componentTagsRemoved": 0, "interfacesChanged": 0, "componentParameterMetadataChanged": 0,
               "deprecatedAliasesRetained": 0}
     for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
         old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
@@ -86,6 +99,24 @@ def compare(before: dict, after: dict) -> dict:
                 "beforeVersion": old_version, "afterVersion": new_version,
                 "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
             })
+        old_component_tag_list = old_assembly.get("ComponentTags", [])
+        new_component_tag_list = new_assembly.get("ComponentTags", [])
+        totals["componentTags2x"] += len(old_component_tag_list)
+        totals["componentTags3x"] += len(new_component_tag_list)
+        old_component_tags = {x["Type"]: x for x in old_component_tag_list}
+        new_component_tags = {x["Type"]: x for x in new_component_tag_list}
+        for component_type in sorted(old_component_tags.keys() | new_component_tags.keys()):
+            old_tag = old_component_tags.get(component_type)
+            new_tag = new_component_tags.get(component_type)
+            if old_tag is None:
+                totals["componentTagsAdded"] += 1
+                changes.append({"assembly": assembly_name, "type": component_type, "kind": "ComponentTag",
+                                "change": "Added", "after": new_tag, "classification": "Additive candidate"})
+            elif new_tag is None:
+                totals["componentTagsRemoved"] += 1
+                changes.append({"assembly": assembly_name, "type": component_type, "kind": "ComponentTag",
+                                "change": "Removed", "before": old_tag, "classification": "Breaking candidate"})
+
         old_types = {x["Name"]: x for x in old_assembly["Types"]}
         new_types = {x["Name"]: x for x in new_assembly["Types"]}
         totals["typesBefore"] += len(old_types); totals["typesAfter"] += len(new_types)
@@ -102,6 +133,15 @@ def compare(before: dict, after: dict) -> dict:
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "BaseType",
                                 "before": old_type.get("Base"), "after": new_type.get("Base"),
                                 "classification": "Breaking candidate"})
+            old_interfaces = set(old_type.get("Interfaces", []))
+            new_interfaces = set(new_type.get("Interfaces", []))
+            removed_interfaces = sorted(old_interfaces - new_interfaces)
+            added_interfaces = sorted(new_interfaces - old_interfaces)
+            if removed_interfaces or added_interfaces:
+                totals["interfacesChanged"] += 1
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": "Interfaces",
+                                "removed": removed_interfaces, "added": added_interfaces,
+                                "classification": "Review candidate; verify inherited contracts and assignability"})
             old_generic_parameters = old_type.get("GenericParameters", [])
             new_generic_parameters = new_type.get("GenericParameters", [])
             if old_generic_parameters != new_generic_parameters:
@@ -164,17 +204,39 @@ def compare(before: dict, after: dict) -> dict:
                     totals["componentParametersRemoved"] += 1
                     changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
                                     "name": param_name, "before": old_param["type"], "classification": "Breaking candidate"})
-                elif old_param is None and new_param is not None:
+                    continue
+                if old_param is None and new_param is not None:
                     totals["componentParametersAdded"] += 1
                     changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
                                     "name": param_name, "after": new_param["type"], "classification": "Additive candidate"})
-                    if new_param["obsolete"]: totals["deprecatedAliasesRetained"] += 1
-                elif old_param and new_param and old_param["type"] != new_param["type"]:
+                    if new_param["obsolete"]:
+                        totals["deprecatedAliasesRetained"] += 1
+                    continue
+                if old_param is None or new_param is None:
+                    continue
+
+                if old_param["type"] != new_param["type"]:
                     totals["componentParameterTypesChanged"] += 1
                     changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameterType",
                                     "name": param_name, "before": old_param["type"], "after": new_param["type"],
                                     "classification": "Breaking candidate"})
-                elif old_param and new_param and not old_param["obsolete"] and new_param["obsolete"]:
+
+                metadata_fields = (
+                    "declaringType", "attributes", "defaultValueMetadata", "editorRequired",
+                    "requiredMember", "writable", "initOnly", "eventCallback"
+                )
+                metadata_changes = {
+                    field: {"before": old_param.get(field), "after": new_param.get(field)}
+                    for field in metadata_fields
+                    if old_param.get(field) != new_param.get(field)
+                }
+                if metadata_changes:
+                    totals["componentParameterMetadataChanged"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name,
+                                    "kind": "ComponentParameterMetadata", "name": param_name,
+                                    "metadata": metadata_changes,
+                                    "classification": "Review candidate; verify source initializer and consumer binding semantics"})
+                if not old_param["obsolete"] and new_param["obsolete"]:
                     totals["deprecatedAliasesRetained"] += 1
                     changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
                                     "name": param_name, "classification": "Deprecated; retained for compatibility"})
@@ -185,7 +247,13 @@ def compare(before: dict, after: dict) -> dict:
                 "2x": portable_consumer_output(before.get("ConsumerOutput")),
                 "3x": portable_consumer_output(after.get("ConsumerOutput")),
             },
-            "assemblies": sorted(old_assemblies.keys() | new_assemblies.keys()), "assemblyIdentityChanges": assembly_identity_changes, "summary": totals, "changes": changes}
+            "assemblies": sorted(old_assemblies.keys() | new_assemblies.keys()),
+            "assemblyIdentityChanges": assembly_identity_changes,
+            "componentTagInventory": {
+                "2x": {name: old_assemblies[name].get("ComponentTags", []) for name in sorted(old_assemblies)},
+                "3x": {name: new_assemblies[name].get("ComponentTags", []) for name in sorted(new_assemblies)},
+            },
+            "summary": totals, "changes": changes}
 
 
 def main() -> int:
