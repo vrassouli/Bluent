@@ -1,5 +1,8 @@
-<div @key="RouteKey" class="demo-page-transition">
-    <div class="demo-page-transition-content anim-slide-in-end anim-fade-in">
+@using Microsoft.JSInterop
+@inject IJSRuntime Js
+
+<div class="demo-page-transition">
+    <div @ref="_transitionContent" class="demo-page-transition-content anim-slide-in-end anim-fade-in">
         @ChildContent
     </div>
 </div>
@@ -10,4 +13,34 @@
 
     [Parameter, EditorRequired]
     public RenderFragment? ChildContent { get; set; }
+
+    private ElementReference _transitionContent;
+    private string? _previousRouteKey;
+    private bool _hasRouteKey;
+    private bool _playTransition;
+
+    protected override void OnParametersSet()
+    {
+        if (!_hasRouteKey)
+        {
+            _previousRouteKey = RouteKey;
+            _hasRouteKey = true;
+            return;
+        }
+
+        if (!string.Equals(_previousRouteKey, RouteKey, StringComparison.OrdinalIgnoreCase))
+        {
+            _previousRouteKey = RouteKey;
+            _playTransition = true;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_playTransition)
+            return;
+
+        _playTransition = false;
+        await Js.InvokeVoidAsync("bluentDemo.playPageTransition", _transitionContent);
+    }
 }
