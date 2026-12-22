@@ -276,3 +276,36 @@ M06 and M07 retain their reviewed consumer parameters/binding APIs; their princi
 ### M09–M10 review decision
 
 The interim font source contract and the ten static brand theme bundles are verified. The accepted opt-in token bridge, portal scope contract and reduced-motion behavior are backed by source, renderer and real-browser evidence. The old 0.25s reduced-motion finding is closed at source/compiled/published runtime level, but the wider visual/cascade and platform font gates are not. **M09 and M10 have source/evidence coverage for these bounded contracts only; they do not close the overall Issue #424 CSS/typography migration.**
+
+
+## 2026-12-23 — Responsive and advanced-component migration audit (M11–M12)
+
+### M11 — responsive layout: measured evidence, not blanket certification
+
+The former M11 note only called out Button geometry at selected widths. It is now expanded using retained real-browser evidence from component issues. Each result below belongs to its named component, host and commit; it is not represented as a single universal v3 responsive matrix.
+
+| Area | Retained evidence | Exact scope / limit |
+| --- | --- | --- |
+| ActionCard | **64/64** across Chrome/Edge × WebAssembly/production-published InteractiveServer. 320px LTR and RTL, screenshot artifacts and browser errors zero. Native Windows Contrast Themes also **8/8** for its tested route. | Covers ActionCard card/group, disclosure/actions, no page overflow at 320px. Images passed integrity checks, not baseline pixel diff. Native OS test is specific to this route. |
+| MediaQuery | **32/32** production Chrome InteractiveServer + **31/31** production Chrome WebAssembly; six thresholds, 17 viewport widths, callback/resize and listener disposal. | Confirms MediaQuery breakpoint contract and 320px no-overflow for that fixture. Does not certify all component breakpoints or the production Edge pair. |
+| Chart | **43/43** local Edge/WebAssembly on the Chart showcase. Responsive `bui-chart-container`/canvas, 320px, Persian RTL, Light/Dark, table alternative and chart interactions. Separate #486 compatibility probes cover 200%/400% CSS text scaling and browser site zoom 200%/400% on the WebAssembly compatibility host. | This is local Debug WebAssembly, not a fully green Chrome/Edge × production InteractiveServer matrix; the generic Server fixture's unrelated TextField binding assertion remains explicitly failed in one diagnostic. Chart canvas geometry itself passed. No screenshot pixel-diff or spoken AT claim. |
+| DrawingCanvas / Diagram | **12/12** Edge/WebAssembly runtime checks at 1440px, 390px and 320px, no document overflow, RTL viewport containment, fit/pan/resize and touch-emulated toolbar activation. | Edge local Debug WebAssembly only. Chrome/InteractiveServer, physical-device touch, spoken AT and pixel diff are not covered. |
+| DataGrid | **80/80** Chrome/Edge × WebAssembly/production InteractiveServer; viewport 320px, RTL navigation, frozen/scrollable cells and synchronized header/body scroll. | Component-specific and includes internal scroll behavior; does not assert every descendant scroll region is overflow-free. |
+
+Additional per-component records exist for SelectField/DateField, ComboBox, RangeSlider/Slider, List, DataList, DockBar, Chart child components and others. For example, SelectField records narrow 320px screenshots in LTR/fa-IR; DateField has 320/390px Light/Dark and RTL captures; ComboBox tests 320px page overflow but explicitly does not certify every internal shell/sidebar scroller. The canonical review links the retained reports rather than treating those individual tests as a global pass.
+
+**M11 decision:** replace the prior Button-only framing with a component-evidence index and explicit scope limits. Existing consumer utilities remain supported; responsive behavior is owned per component/host. Remaining gaps: all component × browser × render-mode combinations, full 200–400% reflow, touch on physical devices, internal-scroll edge cases, comprehensive CSS computed-style comparison and controlled Penpot screenshot/pixel-diff baseline. Therefore M11 has substantial bounded evidence, not blanket completion.
+
+### M12 — advanced components: preserve domain-specific functionality
+
+M12 is a cross-cutting retention rule, not one single component API. Fluent 2 is a design reference; absence of a direct upstream equivalent is not a reason to delete the Chart or Diagram domain packages. The current v3 separation is explicit:
+
+- **Charts:** `Bluent.UI.Charts` provides Chart.js composition and typed child components (`Chart`, `Dataset`, `Title`, `Subtitle`, `Legend`, `Tooltip`, `Scale`/X/Y scales, `Colors`) plus a separate SVG `Gauge`. Composition owns data reconciliation, category ordering, keyboard/accessibility alternative, theme/RTL, responsive canvas and JS disposal. #486's retained Edge/WASM showcase run is **43/43** and includes 13 live canvas surfaces, mixed Bar/Line/Target, the demo-only Dynamic Chart Builder, an HTML data table, 320px, RTL, Light/Dark and browser-emulated media preferences. Chart Title #533 has **11/11** production-published InteractiveServer and **42/42** actual WebAssembly gallery assertions. Chart child APIs have their own migration rows (M81 and M104–M108); do not infer those child rows are closed solely by this umbrella review.
+- **Diagrams:** `Bluent.UI.Diagrams` owns SVG DrawingCanvas/Diagram model, node/container/boundary/connector geometry, selection, tools, command operations and viewport. #503's additive `DrawingCanvas.FitToViewportAsync` is the only method addition pinned by the reviewed CLR diff; the feature's focused tests **6/6**, full Release solution tests **817/817** at that base, and browser/runtime **12/12** are retained. The demo tested model fit, center/padding, connector/marker/stroke extents, nested containers, pointer pan/resize, keyboard toolbar and RTL at 320/390/1440px. The broader Diagram package and shapes are separately maintained; no attempt is made to turn the canvas into a semantic DOM grid/tree.
+- **Consumer alternatives and boundaries:** Chart canvas does not expose every plotted value as DOM; the semantic companion table/trend summary is required in the demo. DrawingCanvas remains an SVG drawing surface with its own interaction model; it is not a Fluent DataGrid or a generic HTML layout component. Keep package JS and async lifecycle ownership in those packages.
+
+**M12 decision:** the evidence supports retaining these specialized packages and their documented APIs. This review does not certify every Chart type, all child APIs, every diagram tool/geometry case, every browser/render-mode pair, native spoken AT or human design approval. The umbrella M12 ledger is updated to state this preservation rule and direct readers to component-level rows and evidence.
+
+### M11–M12 residual acceptance
+
+The responsive records are heterogeneous, across issue-specific commits and hosts. The exact limitations above remain open; no global responsive parity, 400%-zoom certification, physical touch coverage, universal WCAG result, Penpot pixel-diff or human designer sign-off is claimed. M11–M12 are now documented as evidence-backed bounded domains, not marked complete for the whole library.
