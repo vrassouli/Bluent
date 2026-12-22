@@ -44,6 +44,10 @@ Reflection snapshots were produced from the two compiled consumers, then normali
 | Effective component parameters added | 91 | — | Across the five assemblies; the per-component inventory is in `public-api-diff.json` |
 | Effective component parameter type changes | 1 | — | `Switch.LabelPosition`: `LabelPosition` → `SwitchLabelPosition` |
 | Assembly identity versions changed | 5 | — | Each package assembly reports `2.0.0.0` → `3.0.0.0`; recorded separately from source-level type signatures |
+| Type generic constraints changed | 0 | — | No change found across the five compiled assemblies |
+| Method generic constraints changed | 0 | — | No change found across the five compiled assemblies |
+| Enum types with changed member sets | 1 | — | `Bluent.UI.Components.BadgeColor`; one additive member |
+| Enum values added / removed / constant changes | 1 / 0 / 0 | — | `BadgeColor.Severe = 8` added; `Sever = 4` retained unchanged |
 | Obsolete aliases retained | 1 | — | `Avatar.InitialsSeperator` remains and is marked obsolete |
 
 The 375 reflected member rows are **not 375 independent migration findings**: property records overlap the separately reported effective Razor-parameter inventory. The comparison normalizes assembly binding metadata inside generic type names, so a referenced `IconDefinition` changing its assembly version from 2.0.0.0 to 3.0.0.0 is not falsely described as a different generic parameter type. The five assembly identity changes are retained separately for package/runtime binding validation. Do not infer binary drop-in compatibility from source-level type normalization alone.
@@ -209,4 +213,9 @@ The compiled reflection exporter now captures, for all five compared assemblies:
 - direct and inherited effective Razor `[Parameter]` properties, excluding cascading parameters;
 - assembly identities/references and the distinct assembly-version delta.
 
-The comparison normalizes assembly binding version text embedded inside generic signatures, but it does not normalize away semantic type changes. It classifies changed type/method generic constraints and enum value sets as breaking candidates for manual/source review. New regression tests cover generic type constraints, generic method constraints, enum value changes and portable output paths. The current analyzer test suite passes **9/9**; the complete Migration suite passes **21/21**. Parameter default/binding semantics, all Razor tag parsing and runtime/event timing still require separate source/consumer verification; this reflection inventory is not a binary-compatibility certificate.
+The comparison normalizes assembly binding version text embedded inside generic signatures, but it does not normalize away semantic type changes. Changed type/method generic constraints, removed enum names and changed enum constants are reported as breaking candidates; an enum-only additive member is reported as an additive candidate. New regression tests cover generic type constraints, generic method constraints, enum additions/removals/constant changes and portable output paths. The current analyzer test suite passes **9/9**; the complete Migration suite passes **21/21**. Parameter default/binding semantics, all Razor tag parsing and runtime/event timing still require separate source/consumer verification; this reflection inventory is not a binary-compatibility certificate.
+
+
+## 2026-12-22 — enum/API analyzer classification result
+
+The refreshed compiled snapshots identify exactly one enum member-set delta across the five assemblies: `Bluent.UI.Components.BadgeColor` adds `Severe = 8`. Existing `Brand = 0`, `Danger = 1`, `Important = 2`, `Informative = 3`, `Sever = 4`, `Subtle = 5`, `Success = 6` and `Warning = 7` are retained with the same numeric values. The difference is classified **Additive candidate**, not breaking. No generic type constraints or generic method constraints changed; no enum member was removed and no existing enum constant changed.

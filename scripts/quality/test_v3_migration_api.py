@@ -38,6 +38,44 @@ class MigrationApiNormalizationTests(unittest.TestCase):
         report = compare(before, after)
         self.assertEqual(report["summary"]["enumValueSetsChanged"], 1)
         self.assertEqual(report["changes"][0]["kind"], "EnumValues")
+        self.assertEqual(report["changes"][0]["classification"], "Breaking candidate")
+
+    def test_additive_enum_value_keeps_existing_values_compatible(self):
+        before_values = [
+            {"Name": "Brand", "Value": "0"}, {"Name": "Danger", "Value": "1"},
+            {"Name": "Important", "Value": "2"}, {"Name": "Informative", "Value": "3"},
+            {"Name": "Sever", "Value": "4"}, {"Name": "Subtle", "Value": "5"},
+            {"Name": "Success", "Value": "6"}, {"Name": "Warning", "Value": "7"},
+        ]
+        after_values = before_values + [{"Name": "Severe", "Value": "8"}]
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.BadgeColor", "Base": "System.Enum", "Members": [],
+            "ComponentParameters": [], "EnumValues": before_values
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.BadgeColor", "Base": "System.Enum", "Members": [],
+            "ComponentParameters": [], "EnumValues": after_values
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["enumValuesAdded"], 1)
+        self.assertEqual(report["summary"]["enumValuesRemoved"], 0)
+        self.assertEqual(report["summary"]["enumValueConstantsChanged"], 0)
+        self.assertEqual(report["changes"][0]["classification"], "Additive candidate")
+        self.assertEqual(report["changes"][0]["removed"], [])
+
+    def test_reports_changed_enum_constant_as_breaking_candidate(self):
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Mode", "Base": "System.Enum", "Members": [],
+            "ComponentParameters": [], "EnumValues": [{"Name": "Active", "Value": "1"}]
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Mode", "Base": "System.Enum", "Members": [],
+            "ComponentParameters": [], "EnumValues": [{"Name": "Active", "Value": "2"}]
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["enumValueConstantsChanged"], 1)
+        self.assertEqual(report["changes"][0]["classification"], "Breaking candidate")
+        self.assertEqual(report["changes"][0]["constantChanges"], [{"Name": "Active", "before": "1", "after": "2"}])
 
     def test_reports_method_generic_constraint_changes(self):
         before = {"Assemblies": [{"Name": "Demo", "Types": [{

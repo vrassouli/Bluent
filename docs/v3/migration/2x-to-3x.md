@@ -113,6 +113,10 @@ v3 retains `InitialsSeperator` as an `[Obsolete]` compatibility alias. The corre
 
 The v3 `DataGridColumn<TItem>` adds `Frozen`; the existing `Freezed` parameter is retained and still contributes to frozen-column behavior. Existing consumers do not need a mechanical rename. Prefer `Frozen` for new code, but test the DataGrid family as a whole because its internal DOM and virtualization structure changed (see CSS/DOM section).
 
+### BadgeColor — additive enum member, old spelling retained
+
+The compiled 2.x and v3 snapshots show the same existing `BadgeColor` names and numeric values. v3 adds `BadgeColor.Severe = 8` as the canonical Fluent spelling while retaining the legacy `BadgeColor.Sever = 4` member and its existing `.sever` class. This is additive: existing enum names and ordinals are unchanged, so consumers do not need to rename existing `Sever` references during the upgrade. Prefer `Severe` for new code.
+
 ## 4. CSS, themes and assets
 
 Keep the normal package stylesheet links and preserve the consumer's cascade order. In the tested hosts, the package order is:

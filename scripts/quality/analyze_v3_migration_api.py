@@ -69,6 +69,7 @@ def compare(before: dict, after: dict) -> dict:
               "membersAdded": 0, "componentParametersRemoved": 0,
               "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
               "genericConstraintsChanged": 0, "methodGenericConstraintsChanged": 0, "enumValueSetsChanged": 0,
+              "enumValuesAdded": 0, "enumValuesRemoved": 0, "enumValueConstantsChanged": 0,
               "deprecatedAliasesRetained": 0}
     for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
         old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
@@ -111,10 +112,29 @@ def compare(before: dict, after: dict) -> dict:
             old_enum_values = old_type.get("EnumValues", [])
             new_enum_values = new_type.get("EnumValues", [])
             if old_enum_values != new_enum_values:
+                old_enum_by_name = {value["Name"]: str(value["Value"]) for value in old_enum_values}
+                new_enum_by_name = {value["Name"]: str(value["Value"]) for value in new_enum_values}
+                added_enum_values = [value for value in new_enum_values if value["Name"] not in old_enum_by_name]
+                removed_enum_values = [value for value in old_enum_values if value["Name"] not in new_enum_by_name]
+                changed_enum_constants = [
+                    {"Name": name, "before": old_enum_by_name[name], "after": new_enum_by_name[name]}
+                    for name in sorted(old_enum_by_name.keys() & new_enum_by_name.keys())
+                    if old_enum_by_name[name] != new_enum_by_name[name]
+                ]
                 totals["enumValueSetsChanged"] += 1
+                totals["enumValuesAdded"] += len(added_enum_values)
+                totals["enumValuesRemoved"] += len(removed_enum_values)
+                totals["enumValueConstantsChanged"] += len(changed_enum_constants)
+                enum_classification = (
+                    "Breaking candidate"
+                    if removed_enum_values or changed_enum_constants
+                    else "Additive candidate"
+                )
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "EnumValues",
                                 "before": old_enum_values, "after": new_enum_values,
-                                "classification": "Breaking candidate"})
+                                "added": added_enum_values, "removed": removed_enum_values,
+                                "constantChanges": changed_enum_constants,
+                                "classification": enum_classification})
             old_member_map = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])): m for m in old_type.get("Members", [])}
             new_member_map = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])): m for m in new_type.get("Members", [])}
             old_members, new_members = set(old_member_map), set(new_member_map)
