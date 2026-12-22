@@ -1,9 +1,9 @@
 # Issue #424 — AI-performed migration review
 
-**Review type:** AI-performed technical, documentation and focused browser review  
-**Reviewed head:** `ec036f998f43c0673a0036739f6ebfb503bd77aa`  
-**Branch:** `v3/issue-424-migration-path`  
-**Pull request:** [#745](https://github.com/vrassouli/Bluent/pull/745), draft, targeting `bluent-v3`  
+**Review type:** AI-performed technical, documentation and focused browser review
+**Reviewed head:** `ec036f998f43c0673a0036739f6ebfb503bd77aa`
+**Branch:** `v3/issue-424-migration-path`
+**Pull request:** [#745](https://github.com/vrassouli/Bluent/pull/745), draft, targeting `bluent-v3`
 **Issue status:** In Progress; this record is not a human approval or acceptance/merge decision.
 
 ## Sources and scope reviewed
