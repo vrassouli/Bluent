@@ -1,7 +1,7 @@
 # Issue #424 — AI-performed migration review
 
 **Review type:** AI-performed technical, documentation and focused browser review
-**Reviewed head:** `ec036f998f43c0673a0036739f6ebfb503bd77aa`
+**Reviewed head:** `d5c6a061` (latest API exporter/analyzer); refreshed compiled evidence regenerated on this exact head
 **Branch:** `v3/issue-424-migration-path`
 **Pull request:** [#745](https://github.com/vrassouli/Bluent/pull/745), draft, targeting `bluent-v3`
 **Issue status:** In Progress; this record is not a human approval or acceptance/merge decision.
@@ -26,10 +26,10 @@
 | Consumer compilation | Pass | Before/After WASM and Before/After InteractiveServer Release builds; 0 warnings, 0 errors on the final local run. |
 | Public API comparison | Pass for inspected assemblies | Five assemblies; 388 → 399 exported types, 0 removed types, 0 declared public member removals, 11 added types, 91 added effective component parameters, 4 inherited Switch parameters removed, one Switch parameter type change, five assembly version changes. Reflection-row counts overlap the Razor parameter inventory and are not additive. |
 | Static asset audit | Pass for sample manifests | 33 → 42 package assets, 105 → 132 endpoints; 10 matching theme CSS hashes unchanged and stylesheet order preserved. JSON identities are package-relative and contain no machine-local roots. |
-| Python migration tests | Pass | 16/16, including API normalization, codemod, portable asset identities and ledger ID checks (reconfirmed on the latest head). |
+| Python migration tests | Pass | 32/32 total, including 20/20 API analyzer tests, codemod, asset checks and ledger identity/crosswalk checks. |
 | Migration ledger identifiers | Pass | 129 definitions, 129 unique IDs, no numeric gaps M01–M129. Nine later duplicate definitions were renumbered to M120–M128 without deleting historical content; #424 is M129. |
 | Quality-gate source contract | Pass | 56/56 regression tests. |
-| Docs / Skills / links | Pass | Docs contract 0 findings; Skills contract 8 files/0 errors; 691 Markdown files' local links checked. |
+| Docs / Skills / links | Pass | Docs contract 0 findings; Skills contract 8 files/0 errors; 692 Markdown files' local links checked on MacBook (675 on Dev01). |
 | Edge WASM smoke | Focused pass | Before checkbox and After switch semantics; v3 pointer activation; Dark mode and RTL controls; 390px no-overflow scan; no diagnostics after restoring fixture `app.css`. |
 | Edge published InteractiveServer | Pass for focused pointer smoke | Both post-fix published hosts returned HTTP 200. Edge exposed the named 2.x checkbox and v3 switch; the 2.x checkbox was changed to unchecked and a before/after screenshot confirmed the v3 switch changed from on to off. Diagnostics after the v3 interaction were empty. Chrome consumer execution and broader lifecycle coverage remain open. |
 | Hosted CI at the original reviewed head | Historical checkpoint | At `ec036f998f43c0673a0036739f6ebfb503bd77aa`, workflows were still running when this initial review was written. A dated exact-head follow-up for `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e` below supersedes that CI status. |
@@ -148,3 +148,33 @@ The reflection exporter now records candidate component tags by package assembly
 The parameter inventory additionally records declaring type, all custom attributes, `DefaultValueAttribute` metadata, `[EditorRequired]`, required-member metadata, public-setter and init-only state, and an `EventCallback` marker (the full property type preserves generic arguments). Public interface additions/removals are compared independently from base type changes. Metadata changes are reported as review candidates even when the property type also changes.
 
 Reflection cannot establish C# initializer/runtime defaults from `DefaultValueAttribute`, nor prove Razor `@bind`, event ordering, JS interop or lifecycle/disposal. Those remain explicit source/consumer/browser acceptance requirements. MacBook validation: **26/26 Migration tests**, including **14/14 API analyzer tests**; MigrationAudit Release build **0 warnings / 0 errors**; Docs contract **0 findings**, Skills contract **8 files / 0 errors**, Markdown links **692 files**, and v3 public inventory contract pass. Dev01 snapshot regeneration is still needed before quoting actual tag and parameter metadata delta counts.
+
+
+## 2026-12-23 — final reference-nullability, interface and source contract review (`d5c6a061`)
+
+The final analyzer refinement replaces raw nullable-attribute byte comparison with `NullabilityInfoContext` type trees. Only reference-type nodes are compared; nested references under value-type wrappers are retained; value-type-only `Nullable<T>`/numeric properties are excluded. Effective ReadState and WriteState transitions are classified by direction. Interface names embedded in Bluent generic arguments are normalized for assembly version, so version-only identity differences do not masquerade as public interface changes.
+
+**Exact Dev01 result across five pinned assemblies:**
+
+- 388 → 399 exported types; 11 added, 0 removed; 0 declared public member removals.
+- 91 effective Razor parameters added, 4 removed inherited Switch parameters, and one parameter type change (`Switch.LabelPosition`).
+- 139 candidate concrete `IComponent` tags in each version; 0 additions / removals. This is still a CLR candidate inventory, not resolved consumer Razor imports/aliases.
+- 11 added public interface edges across 9 types; 0 removed. All are additive: `Checkbox<TValue>`, `MaskedField`, `MediaQuery`, `NumericField<TValue>`, `PropertyEditor` and `TextField` add `IAsyncDisposable`; `Containers` adds `IDisposable`; `DrawingCanvas` and derived `Diagram` add both. The source implementations dispose the module/listener, host lease, command-manager subscription or viewport interop they own. Direct lifecycle assertions exist for Checkbox, Containers, MediaQuery, DrawingCanvas and Diagram; other cleanup paths were source-inspected, not separately claimed as dedicated disposal tests.
+- 5 reference-nullability widenings, 0 narrowings, 0 annotation-only add/remove and 0 mixed. They are `NumericField<TValue>.ParsingErrorMessage`, `MinimumErrorMessage`, `MaximumErrorMessage`, `OverflowErrorMessage`, and the value type of `MdiTab.Parameters` (`object` → `object?`).
+- 4 non-nullability metadata records: `Avatar.InitialsSeperator` becomes Obsolete but is retained; `Switch.Label`, `LabelPosition` and `Required` move their declaring type from `Checkbox<bool>` to `Switch`. No `EditorRequired`, `DefaultValueAttribute`, public setter, init-only, or `EventCallback` metadata changed.
+- 0 type generic-constraint changes; 0 method generic-constraint changes; `BadgeColor.Severe = 8` is the sole enum addition and is additive, retaining `Sever = 4` and all existing values. Five assembly identity versions change 2.0.0.0 → 3.0.0.0, recorded separately.
+
+### Source-level interpretation of the five nullable widenings
+
+1. Four NumericField error-message properties were non-nullable `string` values with hard-coded English initializers in 2.x. v3 declares them `string?` without an inline initializer and formats validation using `property ?? GetResource(...)`. A non-null consumer override remains supported; null intentionally selects the localized resource. Consumer code that dereferences these public properties should account for nullable annotations.
+2. `MdiTab.Parameters` changes from `Dictionary<string, object>?` to `Dictionary<string, object?>?`. The outer dictionary remains optional; the value type now explicitly allows null. v3 clones it into a `Dictionary<string, object?>` before adding the `CommandManager` and forwarding it to the dynamic component. CLR generic identity is unchanged; this is nullable-reference metadata and flow-analysis guidance.
+
+The analyzer now reports these as five read/write nullability widenings rather than breaking CLR signatures. This does not claim that compile-time nullable warnings are irrelevant: consumers compiling with nullable analysis may see new flow warnings when reading the affected properties or dictionary values.
+
+### Exact-head local verification
+
+- Dev01 runner: all four Before/After WASM and InteractiveServer consumers restored and Release-built with **0 warnings / 0 errors each**; five-assembly reflection had zero failures; static asset audit 33 → 42 assets and 105 → 132 endpoints, stylesheet order unchanged.
+- Python Migration tests **32/32** (API analyzer **20/20**); focused Ledger tests **3/3**. The API evidence JSON files are portable repository-relative snapshots.
+- MacBook quality gates previously passed: Docs contract 0 findings, Skills 8 files / 0 errors, 692 Markdown links, public inventory drift check clean, MigrationAudit Release build 0 warnings / 0 errors. Re-run after documentation edits before the next commit.
+
+**Residual acceptance gates remain:** per-record source/history/compatibility evidence for M01–M119; actual consumer Razor tag/import reconciliation; CSS computed-style/cascade and screenshot pixel parity; exhaustive keyboard/focus/callback/lifecycle/overlay/navigation and more viewport coverage; native forced-colors/reduced-motion/spoken AT; and actual parity review of the DRAFT Penpot #424 board. No human designer sign-off, native AT result or pixel-diff is claimed. Keep PR #745 Draft and Issue #424 In Progress.

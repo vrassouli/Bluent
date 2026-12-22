@@ -120,7 +120,7 @@ At this earlier checkpoint this was a focused Edge smoke, not a full cross-brows
 - Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **113 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
 - Corrected 36 stale per-record lifecycle annotations where the previously recorded “in progress/review/PR pending” state no longer matched the merged PR history. Multi-PR implementation/documentation follow-ups are kept distinct.
 - MenuList records #607 as superseded and closed without merge, with #611 as the actual merged replacement. Chart Legend #700 is explicitly test/verification-only; it is not claimed as a new runtime implementation. M83 and M106-M107 are omitted from the positive crosswalk because a matching direct merged-PR record was not established.
-- Added regression coverage so the migration ID parser ignores the lifecycle crosswalk as reference data, then validates the 96 crosswalk rows for uniqueness and the intentional omissions. The migration test suite now passes 16/16.
+- Added regression coverage so the migration ID parser ignores the lifecycle crosswalk as reference data, then validates the 113 crosswalk rows for uniqueness and the intentional omissions. The migration test suite now passes 16/16.
 - This confirms integration history only. It does **not** complete the per-record source/API/compatibility/evidence reconciliation of M01-M119, the CSS/theme source-to-output audit, the full Chrome consumer matrix, native accessibility testing, Penpot parity or human designer sign-off. The AI review decision remains **Not accepted / not ready to close**.
 
 ## Current validation matrix and remaining gates
@@ -136,7 +136,7 @@ At this earlier checkpoint this was a focused Edge smoke, not a full cross-brows
 | CSS computed style / screenshot regression | Open | Static manifest/hash/source evidence only; no screenshot pixel-diff or computed-style parity report |
 | RTL / responsive layout | Partial | v3 fixture inspected at 390px and RTL toggled in Chrome; no complete cross-version/browser matrix |
 | Forced-colors / reduced-motion | Open | No #424 browser assertion; native OS/AT not claimed |
-| Full M01–M119 per-record source reconciliation | Open | All 128 ledger IDs (M01–M128) are now unique and gap-free; nine duplicate definitions were renumbered without deleting history. Each M01–M119 record still needs individual source/history evidence review |
+| Full M01–M119 per-record source reconciliation | Open | All 129 ledger IDs (M01–M129) are now unique and gap-free; nine duplicate definitions were renumbered without deleting history. Each M01–M119 record still needs individual source/history evidence review |
 | Migration guide / CSS ledger / sample documentation | Partial complete | Draft guide and compiled CSS section written; still needs complete review against remaining API/runtime records |
 | Penpot / design review | Partial complete | Editable engineering board exists and is DRAFT; no human sign-off or rendered parity review claimed |
 | Exact-head CI / PR / merge | CI passed; PR remains open | On `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e`, Baseline Quality Gate, Documentation Contract and Real Compatibility Browsers all completed successfully. Browser workflow: 18 successful jobs, 4 intentional skips, 0 failures. This repository component matrix is separate from the OrderDesk consumer matrix. Draft PR #745 targets `bluent-v3` and is not merged. |
@@ -263,3 +263,32 @@ Each direct or inherited effective Razor `[Parameter]` record now includes its d
 **Important boundary:** `DefaultValueAttribute` is metadata, not proof of a C# property initializer or runtime default. Reflection does not evaluate parameter initializers, Razor `@bind` expansion, two-way binding conventions, event timing, JS interop, callback ordering, or lifecycle/disposal behavior. Those require source inspection and real consumer/runtime checks. The analyzer labels parameter-metadata deltas as review candidates rather than asserting compatibility.
 
 Latest regression checkpoint: **26/26 Migration tests**, including **14/14 API analyzer tests**, plus the focused Ledger suite **3/3**. The exporter compiles with `-warnaserror`; Docs contract, Skills contract, Markdown links and the v3 public inventory checks pass. The refreshed component-tag and parameter metadata counts will be recorded from the next Dev01 snapshot run before their values are treated as evidence.
+
+
+## 2026-12-23 — final normalized public API / component contract comparison (`d5c6a061`)
+
+The latest exporter uses `NullabilityInfoContext` and inspects the actual CLR type tree. It compares only reference-type nodes (including nested reference arguments inside value-type wrappers such as `EventCallback<T>`), classifies read/write directions, and ignores nullable-context declaration scope when the effective type shape is unchanged. Value-type-only properties no longer produce nullable-reference findings. Interface identities are normalized for Bluent assembly binding versions; public interface additions/removals are counted separately.
+
+**Latest compiled comparison (five assemblies, pinned 2.x `dde46873` vs v3 `1b111fd6`):**
+
+| Measure | Result |
+| --- | ---: |
+| Exported CLR types | 388 → 399 (11 added / 0 removed) |
+| Declared public members removed | 0 |
+| Effective component parameters added / removed | 91 / 4 |
+| Component parameter type changes | 1 (`Switch.LabelPosition`) |
+| Candidate component tags | 139 in 2.x / 139 in v3; 0 added / 0 removed |
+| Public interface edges added / removed | 11 / 0, across 9 types |
+| Reference-nullability changes | 5 widened / 0 narrowed / 0 annotation-only additions/removals / 0 mixed |
+| Other parameter metadata records | 4 (Avatar obsolete alias; 3 Switch declaring-type moves) |
+| Type / method generic-constraint changes | 0 / 0 |
+| Enum difference | 1 additive member: `BadgeColor.Severe = 8`; 0 removed / 0 constant changes |
+| Assembly identity versions | 5 changed from 2.0.0.0 to 3.0.0.0 |
+
+The five nullability deltas are precisely `NumericField<TValue>.ParsingErrorMessage`, `MinimumErrorMessage`, `MaximumErrorMessage`, `OverflowErrorMessage`, and `MdiTab.Parameters`' second generic argument (`object` → `object?`). The NumericField v2 properties had hard-coded English initializers; in v3 they are nullable with a localized resource fallback when null. MdiTab retains the same dictionary CLR shape and now documents that dictionary values may be null. These are source-level nullable annotation widenings, not a runtime CLR type replacement.
+
+The 11 additive interface edges are: `Checkbox<TValue>` → `IAsyncDisposable`; `Containers` → `IDisposable`; `MaskedField`, `MediaQuery`, `NumericField<TValue>`, `PropertyEditor`, `TextField` → `IAsyncDisposable`; `DrawingCanvas` and its derived `Diagram` → `IDisposable` + `IAsyncDisposable`. No public interface was removed. Source review confirms cleanup paths: JS module/listener disposal, the Containers host lease, PropertyEditor command-manager unsubscription, and DrawingCanvas viewport interop disposal. Existing focused tests directly assert lifecycle behavior for Checkbox, Containers, MediaQuery, DrawingCanvas and Diagram; the other implementations were inspected in source but are not claimed as individually covered by dedicated disposal tests.
+
+**Reproducibility on Dev01:** the consolidated runner restored and Release-built all four Before/After WASM and InteractiveServer consumers with **0 warnings and 0 errors each**; five assemblies reflected with zero failures; asset audit reproduced **33 → 42 assets**, **105 → 132 endpoints**, stylesheet order unchanged. The Python Migration suite passed **32/32** (including **20/20 API analyzer tests**); the focused Ledger suite passed **3/3**. The three refreshed API JSON files use repository-relative paths only; no workstation or temporary root appears in them.
+
+This materially completes the compiled type/tag/parameter/interface/nullability inventory for the pinned sample. It does **not** close source initializer and `@bind`/runtime behavior for every M01–M119 row, the full Razor import/alias resolution inventory, exhaustive lifecycle/callback/navigation/overlay browser tests, CSS computed-style/pixel parity, native forced-colors/reduced-motion/spoken AT, or the DRAFT Penpot #424 design parity gate.

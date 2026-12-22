@@ -117,6 +117,22 @@ The v3 `DataGridColumn<TItem>` adds `Frozen`; the existing `Freezed` parameter i
 
 The compiled 2.x and v3 snapshots show the same existing `BadgeColor` names and numeric values. v3 adds `BadgeColor.Severe = 8` as the canonical Fluent spelling while retaining the legacy `BadgeColor.Sever = 4` member and its existing `.sever` class. This is additive: existing enum names and ordinals are unchanged, so consumers do not need to rename existing `Sever` references during the upgrade. Prefer `Severe` for new code.
 
+### Nullable reference annotations and disposal contracts
+
+The refreshed five-assembly reflection comparison reports five reference-nullability widenings. They are source-level nullable annotations; they do not change the CLR property type identity or by themselves alter runtime behavior. The concrete changes are:
+
+| Property | 2.x contract | v3 contract | Consumer guidance |
+| --- | --- | --- | --- |
+| `NumericField<TValue>.ParsingErrorMessage` | `string`, initialized to an inline English message | `string?`, no inline initializer; null falls back to the component's localized resource | Existing non-null overrides continue to work. Code that reads the property should now handle null. Leave it null to use localized defaults. |
+| `NumericField<TValue>.MinimumErrorMessage` | `string`, initialized to an inline English message | `string?`, resource fallback when null | Same guidance; v3 default wording is localized and uses the inclusive lower-bound message. |
+| `NumericField<TValue>.MaximumErrorMessage` | `string`, initialized to an inline English message | `string?`, resource fallback when null | Same guidance; v3 default wording is localized and uses the inclusive upper-bound message. |
+| `NumericField<TValue>.OverflowErrorMessage` | `string`, initialized to an inline English message | `string?`, resource fallback when null | Same guidance; v3 default wording covers out-of-range and non-finite numeric values. |
+| `MdiTab.Parameters` value type | `Dictionary<string, object>?` | `Dictionary<string, object?>?` | Null remains permitted for the outer dictionary; v3 also annotates each value as nullable. Consumers reading entries should null-check values before casting/dereferencing. The CLR generic type identity is unchanged because nullable-reference annotations are compile-time metadata. |
+
+For the four NumericField message parameters, supplying a custom non-null string remains the supported override. Passing or retaining null now deliberately selects the localized resource fallback. A consumer that reads the parameter property as a guaranteed non-null string may receive new nullable-flow warnings and should use a fallback or null check. For `MdiTab.Parameters`, no key or dictionary container contract changed; only the value's nullability annotation is widened.
+
+The audit also finds 11 additive disposal-interface edges across nine exported types: `Checkbox<TValue>`, `Containers`, `MaskedField`, `MediaQuery`, `NumericField<TValue>`, `PropertyEditor`, `TextField`, `DrawingCanvas` and `Diagram`. There are **zero removed public interfaces** in the compared set. `Diagram` inherits the `IDisposable` and `IAsyncDisposable` contracts through `DrawingCanvas`. The implementations release their owned JS modules/listeners, host lease, or command-manager subscription as applicable. These additions make cleanup contracts explicit; they do not require consumers to add manual disposal when Blazor owns the component lifecycle.
+
 ## 4. CSS, themes and assets
 
 Keep the normal package stylesheet links and preserve the consumer's cascade order. In the tested hosts, the package order is:
