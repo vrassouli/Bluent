@@ -113,7 +113,7 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 
 ## 2026-12-22 follow-up - GitHub lifecycle reconciliation
 
-- Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **96 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
+- Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **113 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
 - Corrected 36 stale per-record lifecycle annotations where the previously recorded “in progress/review/PR pending” state no longer matched the merged PR history. Multi-PR implementation/documentation follow-ups are kept distinct.
 - MenuList records #607 as superseded and closed without merge, with #611 as the actual merged replacement. Chart Legend #700 is explicitly test/verification-only; it is not claimed as a new runtime implementation. M83 and M106-M107 are omitted from the positive crosswalk because a matching direct merged-PR record was not established.
 - Added regression coverage so the migration ID parser ignores the lifecycle crosswalk as reference data, then validates the 96 crosswalk rows for uniqueness and the intentional omissions. The migration test suite now passes 16/16.
@@ -184,3 +184,10 @@ The task branch was fast-forwarded from MacBook and the consolidated runner was 
 - Docs contract: **0 findings**. Skills contract: **8 files, 0 errors**. Dev01 local Markdown links: **675 files**; the MacBook check covered **692 files**. `git diff --check` passed and the Dev01 task worktree remained clean after regeneration.
 
 This validation is reproducible build/API/asset evidence; it does not add browser, native accessibility, pixel-parity, CSS computed-style, full lifecycle or per-record source reconciliation evidence. Exact-head GitHub Actions for `fddc4037` were Documentation Contract **success**, Skill Routing Contract **success**, Baseline Quality Gate **in progress**, and Real Compatibility Browsers **queued** at the observation time. Issue #424 remains In Progress and PR #745 remains Draft.
+
+
+## 2026-12-22 — lifecycle crosswalk expansion
+
+The migration ledger's positive GitHub lifecycle crosswalk now contains **113 unique record-to-issue/merged-PR rows**: M01-M08, M10, M13-M82, M84-M105 and M108-M119. The new direct mappings for the first 20 records are: M01-M05 and M13-M18 → #428 / PR #554 (2026-10-30); M06 → #432 / PR #562 (2026-11-14); M07 → #434 / PR #564 (2026-11-18); M08 → #435 / PR #565 (2026-11-18); M10 → #417/#418 / PRs #498/#575 (2026-10-11 / 2026-11-29); M19 → #429 / PR #558 (2026-11-04); M20 → #430 / PR #560 (2026-11-08). These PRs were confirmed closed/merged with `bluent-v3` as their base.
+
+M09, M11 and M12 remain cross-cutting planning risks without one direct merged-PR mapping; M83 and M106-M107 remain excluded without direct merged-PR evidence. This update is lifecycle metadata only and does not replace source/history/API/compatibility review of each M01-M119 entry. Issue #424 remains In Progress and PR #745 remains Draft.

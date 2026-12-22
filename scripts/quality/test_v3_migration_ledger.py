@@ -50,8 +50,10 @@ class MigrationLedgerIdentityTests(unittest.TestCase):
         section = text[start:end]
         rows = [line for line in section.splitlines() if line.startswith("| M")]
         ids = [line.split("|", 2)[1].strip().split()[0] for line in rows]
-        self.assertEqual(len(ids), 96)
+        self.assertEqual(len(ids), 113)
         self.assertEqual(len(ids), len(set(ids)), "Lifecycle crosswalk contains duplicate IDs")
+        self.assertEqual(ids[:9], ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10"])
+        self.assertEqual(ids[9:17], ["M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20"])
         self.assertNotIn("M83", ids)
         self.assertNotIn("M106", ids)
         self.assertNotIn("M107", ids)

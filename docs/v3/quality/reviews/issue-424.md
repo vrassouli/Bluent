@@ -71,7 +71,7 @@
 
 ## Lifecycle follow-up - 2026-12-22
 
-The Ledger now includes a 96-row GitHub lifecycle crosswalk (M21-M82, M84-M105, M108-M119). Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83 and M106-M107 are excluded without direct merged-PR evidence. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
+The Ledger now includes a 113-row GitHub lifecycle crosswalk: M01-M08, M10, M13-M82, M84-M105 and M108-M119. This includes the verified merged PRs #554, #562, #564, #565, #498, #575, #558 and #560 for the respective early records. Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83 and M106-M107 are excluded without direct merged-PR evidence. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
 
 This does not substitute for checking each record's original source/defect, API and compatibility classification, actual merged diff, demo, design, or evidence. The original source/history audit remains open. The decision remains **Not accepted / not ready to close**; PR #745 stays Draft and Issue #424 stays In Progress.
 
@@ -102,3 +102,22 @@ This does not substitute for checking each record's original source/defect, API 
 - Dev01 Python migration tests passed **16/16**; the focused Ledger suite passed **3/3**. Docs contract passed with 0 findings; Skills contract passed with 8 files and 0 errors; Markdown links were checked in 675 files. The worktree remained clean after evidence regeneration and `git diff --check`. MacBook independently passed the same 16/16 migration tests, Docs/Skills contracts, and link validation across 692 Markdown files.
 - Exact-head GitHub Actions for `fddc4037` were checked: Documentation Contract **success**, Skill Routing Contract **success**, Baseline Quality Gate **in progress**, Real Compatibility Browsers **queued** at the observation time. No all-green claim is made until the latter two finish. The previous `613d7f91` browser workflow had an unrelated Native Zoom browser-cleanup error under #425 after its product assertions passed; the new head's browser workflow must be checked independently.
 - **Decision remains Not accepted / not ready to close.** Full source/history/API/compatibility reconciliation of M01–M119; computed CSS/cascade and screenshot parity; broader runtime lifecycle/callback/overlay/keyboard coverage; forced-colors/reduced-motion and native accessibility; and actual parity review of the DRAFT Penpot #424 board remain open. PR #745 stays Draft and Issue #424 stays In Progress.
+
+
+## 2026-12-22 — expanded lifecycle reconciliation (113 rows)
+
+The first twenty ledger entries were checked against GitHub issue state and actual PR metadata, then added to the lifecycle crosswalk only where a direct merged integration PR was established:
+
+| Ledger rows | Issue(s) | Merged PR(s) | Merge date(s) |
+| --- | --- | --- | --- |
+| M01-M05, M13-M18 | #428 Button | #554 | 2026-10-30 |
+| M06 | #432 TextField | #562 | 2026-11-14 |
+| M07 | #434 Checkbox | #564 | 2026-11-18 |
+| M08 | #435 Switch | #565 | 2026-11-18 |
+| M10 | #417 CSS architecture; #418 token/theme foundation | #498; #575 | 2026-10-11; 2026-11-29 |
+| M19 | #429 Icon | #558 | 2026-11-04 |
+| M20 | #430 Label | #560 | 2026-11-08 |
+
+The positive crosswalk now has **113 unique rows** covering M01-M08, M10, M13-M82, M84-M105 and M108-M119. M09 (typography), M11 (responsive layout) and M12 (advanced components) remain cross-cutting planning risks without a single direct merged PR mapping. M83 and M106-M107 remain excluded because a matching direct merged-PR record was not established. The existing note that PR #700 is verification/tests only and M50's #607 was superseded by #611 remains unchanged.
+
+This remains a **lifecycle-only** reconciliation. It establishes integration status, not per-record re-verification of source/API/compatibility, merged diff, CSS runtime, design, or accessibility evidence. It does not close the M01-M119 source/history review gate. The review decision remains **Not accepted / not ready to close**.
