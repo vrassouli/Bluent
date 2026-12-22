@@ -27,8 +27,8 @@ The sample is based on the existing customer/order management app `Bluent.OrderD
 | Original 2.x `Bluent.OrderDesk` baseline | Build succeeded, 0 errors | 7 NuGet advisory warnings were observed in the old dependency graph |
 | `samples/Bluent.Migration/Before` (WASM, package references) | Restore + Release Build succeeded, 0 warnings, 0 errors | Pinned Bluent 2.x packages; hosting/toolchain and WebUtilities dependencies patched to 10.0.16 |
 | `samples/Bluent.Migration/After` (WASM, package references) | Restore + Release Build succeeded, 0 errors, 0 warnings | Pinned current v3 snapshot |
-| `Before.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Uses `AddBluentUI`, `MapStaticAssets`, InteractiveServer |
-| `After.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Same host setup against v3 packages |
+| `Before.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Uses `AddBluentUI`, `MapStaticAssets`, InteractiveServer; post-fix production Edge interaction evidence added 2026-12-22 |
+| `After.Server` (InteractiveServer PackageReference host) | Restore + Release Build succeeded, 0 errors, 0 warnings | Same host setup against v3 packages; post-fix production Edge interaction evidence added 2026-12-22 |
 
 ## Compiled public API comparison
 
@@ -92,7 +92,7 @@ In addition to the static HTTP checks above, the migration fixtures were exercis
 - **WebAssembly / 2.x Before:** `/migration-compatibility` rendered the 2.x Switch as a named checkbox (`Live updates`). Browser diagnostics were cleared and remained empty after reload once the fixture stylesheet was restored.
 - **WebAssembly / v3 After:** `/migration-compatibility` rendered the v3 Switch as a named switch (`Live updates`). Pointer activation was exercised and the state changed. At a 390px viewport, the fixture remained within the viewport; the overflow scan found no visible element extending beyond the viewport.
 - **Interactive shell controls:** Dark mode and RTL controls were activated in the OrderDesk WASM shell. The dark-mode control changed state, and RTL moved the primary navigation to the opposite side as expected.
-- **Production-published InteractiveServer:** Before and After host routes were loaded in Edge before the final CSS-copy adjustment; the semantic difference (`checkbox` in 2.x, `switch` in v3) was visible in the rendered accessibility roles. Those initial Server loads still showed the missing `app.css` 404. The fixture stylesheet was subsequently restored for both Server hosts and both were republished; a complete post-fix Edge Server interaction pass remains outstanding.
+- **Production-published InteractiveServer (post-fix Edge pass, 2026-12-22):** Both Before and After hosts were republished after restoring the fixture `app.css`, and `/migration-compatibility` returned HTTP 200 on each. Edge exposed a named `checkbox` (`Live updates`) in 2.x and a named `switch` (`Live updates`) in v3. The 2.x checkbox was changed from checked to unchecked using the semantic browser control. The v3 switch was clicked; a before/after viewport screenshot showed the switch changing from on to off. Browser diagnostics after the v3 interaction contained no console errors or page exceptions. This verifies one pointer interaction per Server fixture in Edge; it is not a full consumer browser matrix or a screenshot pixel-parity result.
 
 The local package assets for Bluent UI component CSS, theme CSS, global JS and the Blazor runtime returned HTTP 200 in the Server smoke. The only identified missing asset was the fixture-owned `app.css`, not a missing package asset. The WASM reload after the stylesheet fix had no network/console/runtime diagnostic entries.
 
@@ -103,6 +103,14 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 - Old Switch `UncheckedLabel`, `IndeterminateLabel`, `Circular`, `Size` and unknown enum expressions are preserved and emit manual-review diagnostics. The tool defaults to dry-run.
 - `python3 -m unittest discover -s scripts/quality -p "test_v3_migration_*.py" -v` passed **7/7 tests**.
 
+## 2026-12-22 follow-up — exact-head CI and post-fix Server interaction
+
+- Exact PR head at this checkpoint: `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e` (`v3/issue-424-migration-path`).
+- Hosted workflows for that exact head all completed successfully: **Baseline Quality Gate**, **Documentation Contract**, and **Real Compatibility Browsers**. The browser workflow completed with **18 successful jobs, 4 skipped jobs, 0 failed jobs**. The skipped jobs are conditional matrix entries; the hosted component matrix is not a substitute for running this OrderDesk consumer in every browser/render-mode combination.
+- On Dev01, both production-published InteractiveServer fixtures were rebuilt from this worktree and launched at `http://127.0.0.1:5191/migration-compatibility` (Before) and `http://127.0.0.1:5192/migration-compatibility` (After); each returned HTTP 200.
+- In Edge, the Before fixture exposed the named `Live updates` checkbox; setting it unchecked succeeded. The After fixture exposed the named `Live updates` switch; pointer activation changed the screenshot from on to off. Browser diagnostics after the v3 interaction reported no console errors or page exceptions.
+- This closes the narrow post-fix Edge InteractiveServer pointer-smoke gap. It does **not** close the Chrome consumer run, complete callback/lifecycle/overlay coverage, CSS computed-style or pixel-diff review, native OS/assistive-technology testing, full ledger reconciliation, or the DRAFT Penpot parity gate.
+
 ## Current validation matrix and remaining gates
 
 | Gate | State | Evidence / limitation |
@@ -110,16 +118,16 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 | Pinned 2.x/v3 package identity and framework comparison | Partial complete | Evaluated project metadata; all five identities inspected |
 | Public CLR/type/component-parameter diff | Partial complete | Five-assembly reflection snapshots; methods' generic constraints and every nullable/runtime behavior are not a complete API compatibility proof |
 | WASM consumer restore/build and focused Edge smoke | Complete for the pinned sample | Before/After Release builds; both fixtures loaded in Edge; Switch roles and pointer interaction checked; 390px overflow checked on v3 |
-| InteractiveServer SSR/static asset smoke | Complete for local published smoke | Both published hosts rendered in Chrome; package assets and Blazor runtime endpoints returned HTTP 200/MIME/payload |
+| InteractiveServer SSR/static asset smoke | Complete for local published smoke | Both published hosts return HTTP 200; package assets and Blazor runtime endpoints returned HTTP 200/MIME/payload. Post-fix Edge interaction is recorded above. |
 | JS interop/runtime lifecycle behavior | Partial | Named Switch pointer state was toggled in v3 InteractiveServer; no exhaustive event/callback/overlay/disposal browser suite |
-| Cross-browser WASM + production-published InteractiveServer | Partial | Edge WASM Before/After smoke and initial Edge published-Server semantic smoke; a full post-fix Server interaction pass and comprehensive runtime assertions remain open |
+| Cross-browser WASM + production-published InteractiveServer | Partial | Edge WASM Before/After smoke and post-fix Edge published-Server interaction for both versions are verified. The OrderDesk migration consumer has not yet been exercised in Chrome; broader runtime assertions remain open. |
 | CSS computed style / screenshot regression | Open | Static manifest/hash/source evidence only; no screenshot pixel-diff or computed-style parity report |
 | RTL / responsive layout | Partial | v3 fixture inspected at 390px and RTL toggled in Chrome; no complete cross-version/browser matrix |
 | Forced-colors / reduced-motion | Open | No #424 browser assertion; native OS/AT not claimed |
 | Full M01–M119 per-record source reconciliation | Open | All 128 ledger IDs (M01–M128) are now unique and gap-free; nine duplicate definitions were renumbered without deleting history. Each M01–M119 record still needs individual source/history evidence review |
 | Migration guide / CSS ledger / sample documentation | Partial complete | Draft guide and compiled CSS section written; still needs complete review against remaining API/runtime records |
 | Penpot / design review | Partial complete | Editable engineering board exists and is DRAFT; no human sign-off or rendered parity review claimed |
-| Exact-head CI / PR / merge | Open | Draft PR #745 targets `bluent-v3`; exact-head hosted CI is not yet verified and the PR is not merged |
+| Exact-head CI / PR / merge | CI passed; PR remains open | On `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e`, Baseline Quality Gate, Documentation Contract and Real Compatibility Browsers all completed successfully. Browser workflow: 18 successful jobs, 4 intentional skips, 0 failures. This repository component matrix is separate from the OrderDesk consumer matrix. Draft PR #745 targets `bluent-v3` and is not merged. |
 
 ## Commands used / reproduction
 

@@ -31,8 +31,8 @@
 | Quality-gate source contract | Pass | 56/56 regression tests. |
 | Docs / Skills / links | Pass | Docs contract 0 findings; Skills contract 8 files/0 errors; 691 Markdown files' local links checked. |
 | Edge WASM smoke | Focused pass | Before checkbox and After switch semantics; v3 pointer activation; Dark mode and RTL controls; 390px no-overflow scan; no diagnostics after restoring fixture `app.css`. |
-| Edge published InteractiveServer | Partial pass | Before/After routes and expected checkbox/switch roles verified after `app.css` fix and republish. Post-fix server-side toggle was not verified because the browser interaction tool failed on that pass. |
-| Hosted CI at this head | In progress / not yet confirmed | Documentation Contract passed; Baseline Quality Gate Evidence policy passed; Release build/tests job in progress; Compatibility Browser workflow started with 6 jobs completed, 2 successful, 4 skipped, 14 in progress and 10 queued at the time of this review. No failing job had been reported at that checkpoint. |
+| Edge published InteractiveServer | Pass for focused pointer smoke | Both post-fix published hosts returned HTTP 200. Edge exposed the named 2.x checkbox and v3 switch; the 2.x checkbox was changed to unchecked and a before/after screenshot confirmed the v3 switch changed from on to off. Diagnostics after the v3 interaction were empty. Chrome consumer execution and broader lifecycle coverage remain open. |
+| Hosted CI at the original reviewed head | Historical checkpoint | At `ec036f998f43c0673a0036739f6ebfb503bd77aa`, workflows were still running when this initial review was written. A dated exact-head follow-up for `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e` below supersedes that CI status. |
 
 ## Findings and remediation
 
@@ -47,8 +47,7 @@
 
 - The full source-by-source reconciliation of M01–M119 is not complete. Unique IDs are an identifier-integrity result, not proof that each historical entry has been checked against source/history and current GitHub state.
 - CSS/Theme reconciliation still needs full source-backed consumer impact analysis, cascade and portal/overlay checks, and computed-style/screenshot parity. Lexical selector counts alone are not compatibility proof.
-- The complete Chrome/Edge × WASM/production-published InteractiveServer matrix and exact-head hosted CI are not yet confirmed.
-- A post-fix Edge InteractiveServer control-toggle pass remains outstanding.
+- The hosted repository component matrix is green, but it does not exercise this OrderDesk migration consumer as a complete Chrome/Edge × WASM/production-published InteractiveServer matrix. The consumer has focused Edge WASM and Edge published-Server evidence; Chrome consumer execution remains open.
 - Broader JS/runtime lifecycle/disposal coverage, native Windows Contrast Themes, native reduced-motion settings and spoken screen-reader acceptance have not been performed.
 - The owned Penpot migration board remains DRAFT; no independent human designer sign-off or pixel-diff acceptance is claimed.
 - Codemod transformations must continue to be assessed for semantic ambiguity; uncertain runtime/behavior changes require explicit manual-review diagnostics rather than speculative rewrites.
@@ -56,3 +55,15 @@
 ## Review decision
 
 **Not accepted / not ready to close.** The current changes provide a reproducible migration baseline, sample compile evidence, API/asset comparison, focused Edge smoke, and unique ledger identifiers. The open gates above remain material to Issue #424's acceptance criteria. Keep PR #745 Draft and Issue #424 In Progress until those gates are closed and exact-head CI is confirmed.
+
+
+## 2026-12-22 follow-up review
+
+**Follow-up head:** `0b0c6d1e25bea907a320fa72619c0ed5b4bb498e`. This is a follow-up to the original review above; the original reviewed-head field is intentionally retained as historical provenance.
+
+- Re-queried the exact PR-head workflow runs. **Baseline Quality Gate**, **Documentation Contract**, and **Real Compatibility Browsers** all completed successfully. The browser workflow reported 18 successful jobs, 4 skipped jobs and 0 failures. This hosted component matrix is not claimed as the OrderDesk consumer's own cross-browser acceptance matrix.
+- Re-published and launched the Before and After InteractiveServer fixtures from this worktree. Both `/migration-compatibility` routes returned HTTP 200. In Edge, the Before `Live updates` checkbox was successfully set to unchecked. The After `Live updates` switch was pointer-activated; a before/after screenshot showed its visible state changing from on to off. The subsequent browser diagnostics were empty.
+- This resolves the prior narrow post-fix Edge InteractiveServer interaction gap. It does not certify Chrome execution of the migration consumer, complete callback/event/lifecycle/overlay behavior, CSS computed-style/pixel parity, native Windows Contrast Themes, native reduced-motion settings, spoken assistive technology or full per-record ledger reconciliation.
+- The owned Penpot #424 board remains DRAFT. No human designer sign-off, pixel-diff approval or native assistive-technology result is claimed.
+
+**Updated decision: Not accepted / not ready to close.** Exact-head hosted CI and focused post-fix Edge Server interactions now pass, but the remaining acceptance gates above and the full source/history reconciliation of M01–M119 are still material. Keep PR #745 Draft and Issue #424 In Progress.
