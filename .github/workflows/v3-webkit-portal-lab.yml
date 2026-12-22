@@ -22,11 +22,16 @@ permissions:
 jobs:
   webkit-interactive-server:
     name: WebKit / macOS / InteractiveServer / D2-D5
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Checkout isolated v3 revision
         uses: actions/checkout@v4
+      - name: Record macOS hosted runner architecture
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner architecture: $(uname -m)"
+          sw_vers
       - name: Install .NET 10
         uses: actions/setup-dotnet@v4
         with:
