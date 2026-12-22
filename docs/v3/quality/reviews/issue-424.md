@@ -340,3 +340,12 @@ The responsive records are heterogeneous, across issue-specific commits and host
 ### Cross-row decision
 
 The API analyzer's DataGrid interop and internal Row/Cell records are explicitly classified so they do not get mistaken for new consumer APIs. DataGrid root and Tree/TreeItem consumer surfaces are retained; the distinct DataGridColumn changes are additive and belong to M83. The larger migrations are DOM semantics, virtualization, keyboard/focus, async lifecycle and provider behavior. The exact evidence and boundaries above have been added to the relevant Migration Ledger rows. This review does not certify human designer approval or complete the remainder of M01–M119.
+
+
+## 2026-12-23 — API analyzer base-type identity normalization correction
+
+A complete pass over the generated `BaseType` changes found seven false-positive breaking candidates. They were caused solely by the referenced Bluent assembly version embedded inside generic type arguments (one `LexPath` collection, `PopoverContainer`, `TooltipContainer`, and four `Draw*NodeTool` classes), even though the generic definition/argument type identity was unchanged. Interface and ordinary generic-member comparison already applied `normalize_type_identity`; the base-type branch did not.
+
+Corrected `scripts/quality/analyze_v3_migration_api.py` to normalize both before/after base-type identity strings before comparing them. Added `baseTypeChanges` and `breakingCandidates` summary counters so these dimensions are visible rather than requiring readers to infer them from rows. Added a positive/negative regression: Bluent assembly version 2→3 inside a generic base is ignored, but an actual `Demo.GenericBase<T>` → `Demo.OtherBase` change remains a Breaking candidate.
+
+Rebuilt `public-api-diff.json` from the exact pinned five-assembly snapshots. Result: **baseTypeChanges = 1** (Switch only); **breakingCandidates = 6** (Switch base type, four removed inherited parameters and one parameter-type change); the seven false positives are gone. The five assembly identity changes remain separately reported. API analyzer unit suite: **21/21**. This is a report/analyzer correctness fix; it does not change library source or alter the actual Switch migration. The existing per-row Switch guidance remains valid.

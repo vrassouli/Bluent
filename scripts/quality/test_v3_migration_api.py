@@ -25,6 +25,33 @@ class MigrationApiNormalizationTests(unittest.TestCase):
             ("Demo.NewControl", "Added"), ("Demo.OldControl", "Removed")
         })
 
+    def test_base_type_assembly_version_only_change_is_ignored_but_real_change_is_reported(self):
+        before_base = "Demo.GenericBase`1[[Demo.Item, Demo, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+        after_base = "Demo.GenericBase`1[[Demo.Item, Demo, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+
+        def snapshot(base):
+            return {
+                "Assemblies": [{"Name": "Demo", "Types": [{
+                    "Name": "Demo.Control", "Base": base, "Interfaces": [], "Members": [],
+                    "ComponentParameters": [], "GenericParameters": [], "EnumValues": []
+                }]}],
+                "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"
+            }
+
+        report = compare(snapshot(before_base), snapshot(after_base))
+        self.assertFalse(any(item["kind"] == "BaseType" for item in report["changes"]))
+        self.assertEqual(report["summary"]["baseTypeChanges"], 0)
+        self.assertEqual(report["summary"]["breakingCandidates"], 0)
+
+        changed = compare(snapshot(before_base), snapshot("Demo.OtherBase"))
+        base_changes = [item for item in changed["changes"] if item["kind"] == "BaseType"]
+        self.assertEqual(len(base_changes), 1)
+        self.assertEqual(base_changes[0]["classification"], "Breaking candidate")
+        self.assertEqual(changed["summary"]["baseTypeChanges"], 1)
+        self.assertEqual(changed["summary"]["breakingCandidates"], 1)
+        self.assertEqual(base_changes[0]["before"], normalize_type_identity(before_base))
+        self.assertEqual(base_changes[0]["after"], "Demo.OtherBase")
+
     def test_interface_assembly_version_only_change_is_ignored(self):
         before_interface = "System.IEquatable`1[[Demo.Value, Demo, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]"
         after_interface = "System.IEquatable`1[[Demo.Value, Demo, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]"

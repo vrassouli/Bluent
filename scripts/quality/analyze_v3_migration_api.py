@@ -147,7 +147,7 @@ def compare(before: dict, after: dict) -> dict:
     changes: list[dict] = []
     assembly_identity_changes: list[dict] = []
     totals = {"assemblies": 0, "typesBefore": 0, "typesAfter": 0,
-              "typesRemoved": 0, "typesAdded": 0, "membersRemoved": 0,
+              "typesRemoved": 0, "typesAdded": 0, "baseTypeChanges": 0, "breakingCandidates": 0, "membersRemoved": 0,
               "membersAdded": 0, "componentParametersRemoved": 0,
               "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
               "genericConstraintsChanged": 0, "methodGenericConstraintsChanged": 0, "enumValueSetsChanged": 0,
@@ -204,9 +204,12 @@ def compare(before: dict, after: dict) -> dict:
                                 "change": "Removed" if removed else "Added",
                                 "classification": "Breaking candidate" if removed else "Additive candidate"})
                 continue
-            if old_type.get("Base") != new_type.get("Base"):
+            old_base = normalize_type_identity(old_type.get("Base"))
+            new_base = normalize_type_identity(new_type.get("Base"))
+            if old_base != new_base:
+                totals["baseTypeChanges"] += 1
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "BaseType",
-                                "before": old_type.get("Base"), "after": new_type.get("Base"),
+                                "before": old_base, "after": new_base,
                                 "classification": "Breaking candidate"})
             old_interfaces = {normalize_type_identity(value) for value in old_type.get("Interfaces", [])}
             new_interfaces = {normalize_type_identity(value) for value in new_type.get("Interfaces", [])}
@@ -343,6 +346,7 @@ def compare(before: dict, after: dict) -> dict:
                     changes.append({"assembly": assembly_name, "type": type_name, "kind": "ComponentParameter",
                                     "name": param_name, "classification": "Deprecated; retained for compatibility"})
     totals["assemblyIdentityVersionChanges"] = len(assembly_identity_changes)
+    totals["breakingCandidates"] = sum(change.get("classification") == "Breaking candidate" for change in changes)
     changes.sort(key=lambda x: (x.get("assembly", ""), x.get("type", ""), x.get("kind", ""), x.get("name", "")))
     return {"scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
             "baseline": {

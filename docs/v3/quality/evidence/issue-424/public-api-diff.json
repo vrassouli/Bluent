@@ -2029,6 +2029,8 @@
     "typesAfter": 399,
     "typesRemoved": 0,
     "typesAdded": 11,
+    "baseTypeChanges": 1,
+    "breakingCandidates": 6,
     "membersRemoved": 0,
     "membersAdded": 375,
     "componentParametersRemoved": 4,
@@ -2058,14 +2060,6 @@
     "deprecatedAliasesRetained": 1
   },
   "changes": [
-    {
-      "assembly": "Bluent.UI",
-      "type": "Bluent.UI.Common.Regex.LexPath",
-      "kind": "BaseType",
-      "before": "System.Collections.Generic.List`1[[Bluent.UI.Common.Regex.RegexToken, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "System.Collections.Generic.List`1[[Bluent.UI.Common.Regex.RegexToken, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
-    },
     {
       "assembly": "Bluent.UI",
       "type": "Bluent.UI.Components.AccordionPanel",
@@ -3980,14 +3974,6 @@
     },
     {
       "assembly": "Bluent.UI",
-      "type": "Bluent.UI.Components.PopoverComponent.PopoverContainer",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.IPopoverService, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.IPopoverService, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
-    },
-    {
-      "assembly": "Bluent.UI",
       "type": "Bluent.UI.Components.PopoverSettings",
       "kind": "Method:get_AccessibleTriggerState",
       "after": "Boolean get_AccessibleTriggerState()",
@@ -5055,8 +5041,8 @@
       "assembly": "Bluent.UI",
       "type": "Bluent.UI.Components.Switch",
       "kind": "BaseType",
-      "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-      "after": "Bluent.UI.Components.BluentInputComponentBase`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+      "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib]]",
+      "after": "Bluent.UI.Components.BluentInputComponentBase`1[[System.Boolean, System.Private.CoreLib]]",
       "classification": "Breaking candidate"
     },
     {
@@ -5282,14 +5268,6 @@
       "kind": "Property:Size",
       "after": "Bluent.UI.Components.ButtonSize Size",
       "classification": "Additive candidate"
-    },
-    {
-      "assembly": "Bluent.UI",
-      "type": "Bluent.UI.Components.TooltipComponent.TooltipContainer",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.ITooltipService, Bluent.UI, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1[[Bluent.UI.Services.Abstractions.ITooltipService, Bluent.UI, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
     },
     {
       "assembly": "Bluent.UI",
@@ -5550,38 +5528,6 @@
       "kind": "Method:FitToViewportAsync",
       "after": "System.Threading.Tasks.Task`1[System.Boolean] FitToViewportAsync(Double)",
       "classification": "Additive candidate"
-    },
-    {
-      "assembly": "Bluent.UI.Diagrams",
-      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawBoundaryCircleNodeTool",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.BoundaryCircleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.BoundaryCircleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
-    },
-    {
-      "assembly": "Bluent.UI.Diagrams",
-      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawCircleNodeTool",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.CircleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.CircleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
-    },
-    {
-      "assembly": "Bluent.UI.Diagrams",
-      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawRectangleContainerNodeTool",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleContainerNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleContainerNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
-    },
-    {
-      "assembly": "Bluent.UI.Diagrams",
-      "type": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawRectangleNodeTool",
-      "kind": "BaseType",
-      "before": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleNode, Bluent.UI.Diagrams, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "after": "Bluent.UI.Diagrams.Tools.Drawings.Diagram.DrawDiagramNodeTool`1[[Bluent.UI.Diagrams.Elements.Diagram.RectangleNode, Bluent.UI.Diagrams, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-      "classification": "Breaking candidate"
     },
     {
       "assembly": "Bluent.UI.Utilities",
