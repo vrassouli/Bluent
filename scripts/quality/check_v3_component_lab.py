@@ -50,6 +50,109 @@ def validate_selectfield_source_contract(sel_source: str) -> None:
     )
 
 
+
+def validate_fluent_parity_retro_audit(
+    retro: dict,
+    original_families: list[dict],
+    live_queue: list[dict],
+    doc_text: str,
+    root: Path = ROOT,
+) -> None:
+    """Validate the v2 retrospective audit without promoting its residual gaps."""
+    assert retro.get("schemaVersion") == 2, "Fluent parity retrospective audit must use schema v2"
+    audit = retro.get("audit")
+    assert isinstance(audit, dict), "schema v2 audit metadata is required"
+    assert audit.get("issue") == 552 and audit.get("epic") == 416
+    assert audit.get("baselineBranch") == "bluent-v3"
+    assert audit.get("taskBranch") == "v3/issue-552-fluent-parity-audit-rebuild"
+    assert "first 18" in audit.get("scope", "")
+
+    families = retro.get("families")
+    assert isinstance(families, list) and len(families) == 18
+    original_names = [entry["family"] for entry in original_families]
+    assert set(entry.get("family") for entry in families) == set(original_names)
+    assert len(set(original_names)) == 18
+
+    issue_by_family = {entry["family"]: entry["issue"] for entry in live_queue}
+    assert len(issue_by_family) == len(live_queue), "live Component Lab issue mapping must be unique"
+    definitions = audit.get("dispositionDefinitions")
+    assert isinstance(definitions, dict)
+    expected_dispositions = {"verified_scoped", "evidence_or_approval_gap", "implementation_gap"}
+    assert set(definitions) == expected_dispositions
+
+    counts = {name: 0 for name in expected_dispositions}
+    seen_issues: set[int] = set()
+    required_text_fields = (
+        "implementation", "fluentMapping", "design", "api", "accessibilityKeyboard",
+        "rtl", "demo", "tests", "nextAction",
+    )
+    required_file_fields = ("source", "testFiles", "demoFiles", "evidence")
+    update_fields = {
+        "implementation", "fluentMapping", "design", "api", "accessibilityKeyboard",
+        "rtl", "demo", "tests", "evidence", "disposition", "gaps", "nextAction",
+    }
+
+    for entry in families:
+        family = entry["family"]
+        assert family in issue_by_family
+        assert entry.get("issue") == issue_by_family[family], f"{family}: audit issue must match live queue"
+        assert entry["issue"] not in seen_issues, "retrospective issue mapping must be one-to-one"
+        seen_issues.add(entry["issue"])
+        assert entry.get("wave") in {"A", "B", "C", "D"}
+        assert isinstance(entry.get("pullRequests"), list) and entry["pullRequests"]
+        assert all(isinstance(pr, int) and pr > 0 for pr in entry["pullRequests"])
+
+        disposition = entry.get("disposition")
+        assert disposition in definitions, f"{family}: unknown audit disposition"
+        counts[disposition] += 1
+        for field in required_text_fields:
+            assert isinstance(entry.get(field), str) and entry[field].strip(), f"{family}: {field} is required"
+        assert isinstance(entry.get("gaps"), list)
+        assert all(isinstance(gap, str) and gap.strip() for gap in entry["gaps"])
+
+        for field in required_file_fields:
+            paths = entry.get(field)
+            assert isinstance(paths, list) and paths, f"{family}: {field} must name retained evidence files"
+            for relative_path in paths:
+                assert isinstance(relative_path, str) and relative_path.strip()
+                assert (root / relative_path).is_file(), f"{family}: missing {field} file {relative_path}"
+
+    summary = audit.get("summary")
+    assert isinstance(summary, dict)
+    assert summary.get("familyCount") == 18
+    assert summary.get("productIssuesClosedAndProjectDone") == 18
+    assert summary.get("verifiedScoped") == counts["verified_scoped"] == 5
+    assert summary.get("evidenceOrApprovalGap") == counts["evidence_or_approval_gap"] == 13
+    assert summary.get("confirmedImplementationGap") == counts["implementation_gap"] == 0
+    assert summary.get("fluentParityGloballyApproved") == 0
+    assert summary.get("newProductIssuesCreated") == 0
+
+    review = audit.get("review")
+    assert isinstance(review, dict)
+    assert review.get("reviewType") == "delegated_ai_acceptance_review"
+    assert review.get("familyCount") == summary["familyCount"]
+    assert review.get("verifiedScoped") == summary["verifiedScoped"]
+    assert review.get("evidenceOrApprovalGap") == summary["evidenceOrApprovalGap"]
+    assert review.get("confirmedImplementationGap") == summary["confirmedImplementationGap"]
+    assert review.get("blanketFluentParityApproved") == summary["fluentParityGloballyApproved"]
+    assert isinstance(review.get("record"), str) and (root / review["record"]).is_file()
+
+    review_fields = audit.get("updatePolicy", {}).get("reviewFields")
+    assert isinstance(review_fields, list) and set(review_fields) == update_fields
+    penpot = audit.get("penpot")
+    assert isinstance(penpot, dict)
+    assert penpot.get("fileId") == "b64f6665-c9ab-80b5-8008-c4ac99d9d000"
+    assert penpot.get("auditBoardId")
+
+    # The human-readable audit must state the same bounded disposition and never overclaim parity.
+    for claim in (
+        "18/18 families", "5 are verified within bounded scope",
+        "13 retain explicitly assigned evidence/approval gaps",
+        "0 confirmed source defects", "0/18 have blanket Fluent parity approval",
+    ):
+        assert claim in doc_text, f"retrospective audit documentation is missing: {claim}"
+
+
 def validate_platform_gate(data: dict, queue: dict) -> None:
     """Keep shared Lab platform evidence separate from per-family acceptance."""
     gate = data.get("platformGate")
@@ -1079,78 +1182,14 @@ def check() -> int:
     assert 'Class="lab-color-preview-icon" aria-hidden="true"' in source
     assert 'Class="lab-color-preview-monochrome" aria-hidden="true"' in source
     assert "browser-lab-pilot:" in flow and "mode: [WebAssembly, Server]" in flow
-    # #552: Retrospective parity planning is NOT the current API browser smoke.
-    # Anchor these 18 historical pilots in the exact canonical issue/source map.
-    # A future "verified" claim must carry real reviewed evidence and design approval.
+    # #552: Validate the current v2 retrospective audit as a separate evidence ledger.
+    # Its scoped dispositions must remain independent of representative Component Lab pilots.
     retro_path = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.json"
     retro_doc = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.md"
     retro = json.loads(retro_path.read_text(encoding="utf-8"))
-    assert retro["schemaVersion"] == 1 and retro["auditIssue"] == 552
-    assert retro["epicIssue"] == 416 and retro["labIssue"] == 421
-    assert retro["plannedFamilyCount"] == 18 and len(retro["families"]) == 18
-    # Maintainer: settle the original 18 Fluent parity debts before family 19.
-    assert retro["executionDecision"]["decision"] == "debt_first"
-    assert retro["executionDecision"]["newComponentLabFamiliesPaused"] is True
-    assert retro["executionDecision"]["firstFocus"] == [
-        "Button #428", "Slider #442", "RangeSlider #443", "FileSelect #444"
-    ]
-
-    original = data["families"][:18]
-    assert [x["family"] for x in retro["families"]] == [x["family"] for x in original]
+    retro_doc_text = retro_doc.read_text(encoding="utf-8")
     live_queue = json.loads(QUEUE.read_text(encoding="utf-8"))["families"]
-    issues = {x["family"]: x["issue"] for x in live_queue}
-    wave_names = [f for wave in retro["waves"] for f in wave["families"]]
-    assert len(wave_names) == 18 and set(wave_names) == {x["family"] for x in original}
-    assert all(wave["count"] == len(wave["families"]) for wave in retro["waves"])
-    assert len({x["productIssue"] for x in retro["families"]}) == 18
-    assert retro["rules"]["separatePilotAndFluentParity"] is True
-    assert retro["rules"]["stable2xProtected"] is True
-    assert retro["rules"]["changesOnlyTo"] == "bluent-v3"
-    assert retro_doc.is_file()
-    doc_text = retro_doc.read_text(encoding="utf-8")
-    not_reviewed_count = sum(entry["auditStatus"] == "not_reviewed" for entry in retro["families"])
-    in_progress_count = sum(entry["auditStatus"] == "verification_in_progress" for entry in retro["families"])
-    design_approved_count = sum(entry["designApproval"] == "approved" for entry in retro["families"])
-    fluent_approved_count = sum(entry["fluentParityApproval"] == "approved" for entry in retro["families"])
-    assert f"{not_reviewed_count}/18 not reviewed" in doc_text
-    if in_progress_count:
-        assert f"{in_progress_count}/18 verification in progress" in doc_text
-    assert f"{design_approved_count}/18 maintainer design-approved" in doc_text
-    assert f"{fluent_approved_count}/18 Fluent-approved" in doc_text
-    dimensions = {
-        "visual", "feature", "behavior", "accessibility", "tokenTheme",
-        "responsiveRTL", "BlazorExtensions", "designArtifact", "migrationDocs"
-    }
-    actually_approved = 0
-    for entry in retro["families"]:
-        family = entry["family"]
-        assert entry["productIssue"] == issues[family]
-        assert entry["productIssueUrl"] == f"https://github.com/vrassouli/Bluent/issues/{issues[family]}"
-        assert entry["labId"] == next(x["id"] for x in original if x["family"] == family)
-        assert entry["wave"] in ("A", "B", "C", "D")
-        assert entry["priority"] in ("P0", "P1", "P2")
-        assert entry["existingPilotStatus"].startswith("representative_only")
-        assert set(entry["dimensions"]) == dimensions
-        assert entry["auditStatus"] in retro["rules"]["allowedAuditStatuses"]
-        assert entry["fluentParityApproval"] in retro["rules"]["allowedFluentParityApprovals"]
-        if entry["auditStatus"] == "verified":
-            assert entry["designApproval"] == "approved"
-            assert entry["fluentParityApproval"] == "approved"
-            assert entry["editableDesignLocation"] and entry["evidenceBundle"]
-            assert entry["fluentReference"]["matchedUpstreamComponent"] != "unverified"
-            assert all(v != "not_reviewed" for v in entry["dimensions"].values())
-        if entry["designApproval"] == "approved":
-            assert entry["editableDesignLocation"]
-            assert entry.get("designApprovalRecord", {}).get("approvedOn")
-        if entry["fluentParityApproval"] == "approved":
-            assert entry["designApproval"] == "approved"
-            actually_approved += 1
-    assert retro["noneApproved"] == (actually_approved == 0)
-    assert retro["noneFluentParityApproved"] == (actually_approved == 0)
-    assert retro["auditComplete"] is False or (
-        all(x["auditStatus"] == "verified" for x in retro["families"])
-        and not retro["noneApproved"]
-    )
+    validate_fluent_parity_retro_audit(retro, data["families"][:18], live_queue, retro_doc_text)
     print("Fluent 2 RETRO PLAN PASS: 18/18 original pilot families issue-mapped; "
           "parity approvals remain independent of Component Lab runtime checks")
     print("Component Lab family QUEUE PASS: 66/66 source-mapped, 18 live pilot specimens, ZERO complete components")

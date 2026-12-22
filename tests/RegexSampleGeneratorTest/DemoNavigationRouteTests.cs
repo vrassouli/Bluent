@@ -47,7 +47,27 @@ public sealed class DemoNavigationRouteTests
         Assert.That(layout, Does.Contain("<DemoPageTransition RouteKey=\"@_pageTransitionKey\">"));
         Assert.That(layout, Does.Not.Contain("<DemoPageTransition RouteKey=\"_pageTransitionKey\">"),
             "The route key must be passed as a live Razor expression, not a constant string.");
-        Assert.That(sharedTransition, Does.Contain("@key=\"RouteKey\""));
+        Assert.That(sharedTransition, Does.Not.Contain("@key=\"RouteKey\""),
+            "A route transition must not key and remount the routed page subtree.");
+        Assert.That(sharedTransition, Does.Contain("OnParametersSet()"));
+        Assert.That(sharedTransition, Does.Contain("bluentDemo.playPageTransition"));
+        Assert.That(sharedTransition, Does.Contain("OnAfterRenderAsync(bool firstRender)"));
+        Assert.That(sharedTransition, Does.Contain("_playTransition = true"));
+
+        var demoScript = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.Pages", "wwwroot", "demo.js"));
+        Assert.That(demoScript, Does.Contain("playPageTransition(element)"));
+        Assert.That(demoScript, Does.Contain("anim-slide-in-end"));
+        Assert.That(demoScript, Does.Contain("anim-fade-in"));
+        Assert.That(demoScript, Does.Contain("prefers-reduced-motion: reduce"));
+
+        var ssrApp = File.ReadAllText(Path.Combine(root,
+            "src", "Bluent.UI.Demo.SSR", "Components", "App.razor"));
+        var demoScriptIndex = ssrApp.IndexOf("_content/Bluent.UI.Demo.Pages/demo.js", StringComparison.Ordinal);
+        var blazorScriptIndex = ssrApp.IndexOf("_framework/blazor.web.js", StringComparison.Ordinal);
+        Assert.That(demoScriptIndex, Is.GreaterThanOrEqualTo(0));
+        Assert.That(blazorScriptIndex, Is.GreaterThan(demoScriptIndex),
+            "The shared Demo JS helper must load before Blazor starts rendering the transition component.");
         Assert.That(sharedTransition, Does.Contain("anim-slide-in-end anim-fade-in"));
         Assert.That(sharedTransitionCss, Does.Contain("@media (prefers-reduced-motion: reduce)"));
         Assert.That(compatibilityLayout, Does.Contain("<DemoPageTransition RouteKey=\"@_pageTransitionKey\">"));

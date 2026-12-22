@@ -1,3 +1,10 @@
+## 2026-12-22 Demo Charts navigation #742 — current continuation
+
+- Continue in `C:\Projects\Bluent-issue742`, branch `v3/issue-742-demo-charts-navigation`, based on `bluent-v3`. Original checkout `C:\Projects\Bluent` remains on the unrelated #655 branch and must not be reset/cleaned. Project #5 is In progress (P2/M); PR and exact-head CI are the remaining delivery gates.
+- Root cause/fix and source locations are recorded in `.bluent/PROJECT.md` and `docs/v3/quality/evidence/issue-742/README.md`. The route key must not key/remount the wrapper containing `@Body`; replay animation on the stable wrapper only.
+- Local checks: focused route tests 2/2; full Release solution 1,105/1,105 tests and 0 warnings/errors; Docs/Skills/Markdown/diff contracts clean. Chrome and Edge WebAssembly probe reports each show 71/71 and `cleanup.profileRemoved=true` under `docs/v3/quality/evidence/issue-742/runtime/`; both verify Sliders, Trees, TreeItem, DockPanel and SplitPanel from sidebar navigation as well as Charts/Diagrams.
+- Penpot Page 140 / board `59611a4e-fe50-805d-8009-2272da940e7c` documents the confirmed cause and accepted ownership boundary. No human designer, native Contrast Themes, or spoken AT sign-off is claimed.
+- Next: final exact-head review, commit/push this task branch, open PR against `bluent-v3`, run and verify hosted CI, then update Project #5/issue according to the actual PR/merge result. Never merge to `Dev`, `main`, or 2.x/release branches.
 ## 2026-12-21 Fluent Parity Audit #552 — latest continuation checkpoint
 
 - Baseline was a clean MacBook checkout of bluent-v3 at abd09f819d5991fa8a9610429ec9289025529421; all new work is isolated on v3/issue-552-fluent-parity-audit-rebuild. dev, main and the archived issue-552-fluent-parity-audit remote branch are preserved.

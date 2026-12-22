@@ -351,7 +351,7 @@ try {
   const refreshEntrance=await waitForEntrance('Issue #667 refresh entrance');
   assertEntrancePair('Issue #667 browser refresh replays exactly one entrance pair',refreshEntrance,'slide-in-right');
 
-  // Query-only changes must not replace the keyed body or replay animation.
+  // Query-only changes preserve the routed page and stable transition wrapper; no entrance animation is replayed.
   await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
    window.__v3DemoEntranceEvents=[];
    window.Blazor.navigateTo(location.pathname+'?issue667Query=1');`);
@@ -362,7 +362,7 @@ try {
   assert('Issue #667 query-only navigation keeps the same page node and does not replay',
    queryState.sameNode&&queryState.events.length===0,queryState);
 
-  // Fragment-only changes are excluded from the route identity as well.
+  // Fragment-only changes also preserve the routed page and stable transition wrapper.
   await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
    window.__v3DemoEntranceEvents=[];
    window.Blazor.navigateTo(location.pathname+location.search+'#issue667Hash=1');`);
@@ -398,17 +398,26 @@ try {
    assertEntrancePair('Issue #667 Server navigation renders one shared entrance pair',serverRouteEntrance,'slide-in-right');
    assert('Issue #667 Server path change replaces the browser document',serverRoute.documentChanged===true,serverRoute);
   }else{
-   await cdp.js(`setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);
-    window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
-    window.__v3DemoEntranceEvents=[];`);
+   await cdp.js(`window.__v3DemoPreviousTransition=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoPreviousRouteContent=document.querySelector('#compatibility-input');
+    window.__v3DemoEntranceEvents=[];
+    setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
     !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
-    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
-    'Issue #667 internal route replaces the keyed content',90000);
+    !!document.querySelector('[data-testid=issue667-route-ready]')&&
+    document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition&&
+    window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected&&
+    document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent`),
+    'Issue #667 Router replaces page content and preserves the stable transition wrapper',90000);
+   const internalReplacement=await cdp.js(`(() => ({
+    wrapperStable:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition,
+    previousPageDetached:!!window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected,
+    nextPageRendered:!!document.querySelector('#compatibility-input')&&document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent
+   }))()`);
+   assert('Issue #667 route change replaces only the page content, not the transition wrapper',
+    internalReplacement.wrapperStable&&internalReplacement.previousPageDetached&&internalReplacement.nextPageRendered,internalReplacement);
    const internalEntrance=await waitForEntrance('Issue #667 internal route entrance');
-   assertEntrancePair('Issue #667 internal route plays exactly one entrance pair',internalEntrance,'slide-in-right');
-   const routeReplacement=await cdp.js('window.__v3DemoPreviousContent&&!window.__v3DemoPreviousContent.isConnected');
-   assert('Issue #667 client route change detaches the previous page content node',routeReplacement===true,{route:transitionRoute,routeReplacement});
+   assertEntrancePair('Issue #667 internal route plays exactly one entrance pair on the stable wrapper',internalEntrance,'slide-in-right');
   }
 
   // RTL must switch the logical end slide from right to left. WASM can verify
@@ -422,11 +431,20 @@ try {
     rtlState.animationDuration.split(',').every(x=>parseFloat(x)>0),rtlState);
   }else{
    await cdp.js(`document.documentElement.dir='rtl';
-    window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoPreviousTransition=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoPreviousRouteContent=document.querySelector('#compatibility-input');
     window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(originalRoute)}&&!!document.querySelector('#compatibility-input')&&
-    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
-    'Issue #667 RTL route navigation',90000);
+    !!document.querySelector('[data-testid=issue667-route-entry-ready]')&&
+    document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition&&
+    window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected&&
+    document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent`),
+    'Issue #667 RTL route replaces page content and preserves the stable wrapper',90000);
+   const rtlReplacement=await cdp.js(`(() => ({wrapperStable:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition,
+    previousPageDetached:!!window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected,
+    nextPageRendered:!!document.querySelector('#compatibility-input')&&document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent}))()`);
+   assert('Issue #667 RTL route change replaces page content without remounting the transition wrapper',
+    rtlReplacement.wrapperStable&&rtlReplacement.previousPageDetached&&rtlReplacement.nextPageRendered,rtlReplacement);
    const rtlEntrance=await waitForEntrance('Issue #667 RTL entrance');
    assertEntrancePair('Issue #667 RTL entrance uses the logical leftward slide',rtlEntrance,'slide-in-left');
    assert('Issue #667 RTL host direction reaches animated content',rtlEntrance.direction==='rtl',rtlEntrance);
@@ -437,12 +455,21 @@ try {
   if(mode==='Server'){
    await navigateServerDocument(originalRoute,'Issue #667 Server reduced-motion full-document navigation');
   }else{
-   await cdp.js(`window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   await cdp.js(`window.__v3DemoPreviousTransition=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoPreviousRouteContent=document.querySelector('#compatibility-input');
     window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(transitionRoute)}), 0);`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(transitionRoute)}&&
     !!document.querySelector('#compatibility-input')&&!!document.querySelector('[data-testid=observed-renderer]')&&
-    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
-    'Issue #667 reduced-motion route',90000);
+    !!document.querySelector('[data-testid=issue667-route-ready]')&&
+    document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition&&
+    window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected&&
+    document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent`),
+    'Issue #667 reduced-motion route replaces page content and preserves the stable wrapper',90000);
+   const reducedRouteReplacement=await cdp.js(`(() => ({wrapperStable:document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition,
+    previousPageDetached:!!window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected,
+    nextPageRendered:!!document.querySelector('#compatibility-input')&&document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent}))()`);
+   assert('Issue #667 reduced-motion route replaces only page content',
+    reducedRouteReplacement.wrapperStable&&reducedRouteReplacement.previousPageDetached&&reducedRouteReplacement.nextPageRendered,reducedRouteReplacement);
   }
   await wait(300);
   const reducedEntrance=await readEntrance();
@@ -464,11 +491,15 @@ try {
     }catch{return null;}
    },'Issue #667 restored Server compatibility document',90000);
   }else{
-   await cdp.js(`document.documentElement.dir='ltr';window.__v3DemoPreviousContent=document.querySelector('.demo-page-transition-content');
+   await cdp.js(`document.documentElement.dir='ltr';window.__v3DemoPreviousTransition=document.querySelector('.demo-page-transition-content');
+    window.__v3DemoPreviousRouteContent=document.querySelector('#compatibility-input');
     window.__v3DemoEntranceEvents=[];setTimeout(() => window.Blazor.navigateTo(${JSON.stringify(originalRoute)}), 0);`);
    await until(()=>cdp.js(`location.pathname===${JSON.stringify(originalRoute)}&&!!document.querySelector('#compatibility-input')&&
-    document.querySelector('.demo-page-transition-content')!==window.__v3DemoPreviousContent`),
-    'Issue #667 restore generic compatibility fixture',90000);
+    !!document.querySelector('[data-testid=issue667-route-entry-ready]')&&
+    document.querySelector('.demo-page-transition-content')===window.__v3DemoPreviousTransition&&
+    window.__v3DemoPreviousRouteContent&&!window.__v3DemoPreviousRouteContent.isConnected&&
+    document.querySelector('#compatibility-input')!==window.__v3DemoPreviousRouteContent`),
+    'Issue #667 restore original route without remounting the transition wrapper',90000);
   }
   const restoredEntrance=await waitForEntrance('Issue #667 restored LTR entrance');
   assertEntrancePair('Issue #667 restored compatibility host uses its normal LTR entrance',restoredEntrance,'slide-in-right');
