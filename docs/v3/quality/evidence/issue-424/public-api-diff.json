@@ -53,6 +53,1976 @@
       "classification": "Assembly identity/version delta; not a component parameter type change. Validate package/runtime binding separately."
     }
   ],
+  "componentTagInventory": {
+    "2x": {
+      "Bluent.Core": [],
+      "Bluent.UI": [
+        {
+          "Type": "Bluent.UI.Components.Accordion",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Accordion",
+          "TagName": "Accordion",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.AccordionPanel",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "AccordionPanel",
+          "TagName": "AccordionPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ActionCard",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ActionCard",
+          "TagName": "ActionCard",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ActionCardGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ActionCardGroup",
+          "TagName": "ActionCardGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.AudioCapture",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "AudioCapture",
+          "TagName": "AudioCapture",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Avatar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Avatar",
+          "TagName": "Avatar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Badge",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Badge",
+          "TagName": "Badge",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.BluentDynamicComponent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "BluentDynamicComponent",
+          "TagName": "BluentDynamicComponent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Breadcrumb",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Breadcrumb",
+          "TagName": "Breadcrumb",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.BreadcrumbItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "BreadcrumbItem",
+          "TagName": "BreadcrumbItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Button",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Button",
+          "TagName": "Button",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ButtonGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ButtonGroup",
+          "TagName": "ButtonGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Calendar`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Calendar`1",
+          "TagName": "Calendar",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Card",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Card",
+          "TagName": "Card",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardContent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardContent",
+          "TagName": "CardContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardFloatingAction",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardFloatingAction",
+          "TagName": "CardFloatingAction",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardFooter",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardFooter",
+          "TagName": "CardFooter",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardHeader",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardHeader",
+          "TagName": "CardHeader",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardPreview",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardPreview",
+          "TagName": "CardPreview",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Checkbox`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Checkbox`1",
+          "TagName": "Checkbox",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Containers",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Containers",
+          "TagName": "Containers",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGrid`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataGrid`1",
+          "TagName": "DataGrid",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridColumn`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataGridColumn`1",
+          "TagName": "DataGridColumn",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+          "Namespace": "Bluent.UI.Components.DataGridComponent.Internal",
+          "ClrName": "DataGridCell`1",
+          "TagName": "DataGridCell",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+          "Namespace": "Bluent.UI.Components.DataGridComponent.Internal",
+          "ClrName": "DataGridRow`1",
+          "TagName": "DataGridRow",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataList`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataList`1",
+          "TagName": "DataList",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataPager",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataPager",
+          "TagName": "DataPager",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DateField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DateField`1",
+          "TagName": "DateField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DateFieldComponent.Internal.DateFieldPicker`1",
+          "Namespace": "Bluent.UI.Components.DateFieldComponent.Internal",
+          "ClrName": "DateFieldPicker`1",
+          "TagName": "DateFieldPicker",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Dialog",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Dialog",
+          "TagName": "Dialog",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.DialogContainer",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "DialogContainer",
+          "TagName": "DialogContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.DialogDefaultContent",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "DialogDefaultContent",
+          "TagName": "DialogDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.MessageBoxDefaultContent",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "MessageBoxDefaultContent",
+          "TagName": "MessageBoxDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockBar",
+          "TagName": "DockBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockContainer",
+          "TagName": "DockContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockPanel",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockPanel",
+          "TagName": "DockPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Drawer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Drawer",
+          "TagName": "Drawer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DrawerComponent.DrawerContainer",
+          "Namespace": "Bluent.UI.Components.DrawerComponent",
+          "ClrName": "DrawerContainer",
+          "TagName": "DrawerContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DrawerContent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DrawerContent",
+          "TagName": "DrawerContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DropdownList`2",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DropdownList`2",
+          "TagName": "DropdownList",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DropdownSelect`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DropdownSelect`1",
+          "TagName": "DropdownSelect",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.FileSelect",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "FileSelect",
+          "TagName": "FileSelect",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Icon",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Icon",
+          "TagName": "Icon",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ItemsList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ItemsList",
+          "TagName": "ItemsList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Label",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Label",
+          "TagName": "Label",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Link",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Link",
+          "TagName": "Link",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ListItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ListItem",
+          "TagName": "ListItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MaskedField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MaskedField",
+          "TagName": "MaskedField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MasterContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MasterContainer",
+          "TagName": "MasterContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MediaQuery",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MediaQuery",
+          "TagName": "MediaQuery",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Menu",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Menu",
+          "TagName": "Menu",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuDivider",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuDivider",
+          "TagName": "MenuDivider",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuItem",
+          "TagName": "MenuItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuItemGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuItemGroup",
+          "TagName": "MenuItemGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuList",
+          "TagName": "MenuList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MessageBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MessageBar",
+          "TagName": "MessageBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NavItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NavItem",
+          "TagName": "NavItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NavList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NavList",
+          "TagName": "NavList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NumericField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NumericField`1",
+          "TagName": "NumericField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.OtpField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "OtpField",
+          "TagName": "OtpField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Overlay",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Overlay",
+          "TagName": "Overlay",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Popover",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Popover",
+          "TagName": "Popover",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverContainer",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverContainer",
+          "TagName": "PopoverContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverContainerBase`1",
+          "TagName": "PopoverContainerBase",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverSurface",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverSurface",
+          "TagName": "PopoverSurface",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ProgressBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ProgressBar",
+          "TagName": "ProgressBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditor",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "PropertyEditor",
+          "TagName": "PropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.BoolPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "BoolPropertyEditor",
+          "TagName": "BoolPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "ComplexTypeEditor",
+          "TagName": "ComplexTypeEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "EnumerableEditor",
+          "TagName": "EnumerableEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "EnumPropertyEditor",
+          "TagName": "EnumPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.NumericPropertyEditor`1",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "NumericPropertyEditor`1",
+          "TagName": "NumericPropertyEditor",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyDescription",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "PropertyDescription",
+          "TagName": "PropertyDescription",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "PropertyEditorItem",
+          "TagName": "PropertyEditorItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "RegisteredPropertyTypeEditor",
+          "TagName": "RegisteredPropertyTypeEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "TextPropertyEditor",
+          "TagName": "TextPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Radio`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Radio`1",
+          "TagName": "Radio",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.RadioGroup`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "RadioGroup`1",
+          "TagName": "RadioGroup",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.RangeSlider`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "RangeSlider`1",
+          "TagName": "RangeSlider",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.SelectField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "SelectField`1",
+          "TagName": "SelectField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Skeleton",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Skeleton",
+          "TagName": "Skeleton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Slider`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Slider`1",
+          "TagName": "Slider",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Spacer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Spacer",
+          "TagName": "Spacer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Spinner",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Spinner",
+          "TagName": "Spinner",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelComponent.Internal.PanelResizer",
+          "Namespace": "Bluent.UI.Components.SplitPanelComponent.Internal",
+          "ClrName": "PanelResizer",
+          "TagName": "PanelResizer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel",
+          "Namespace": "Bluent.UI.Components.SplitPanelComponent.Internal",
+          "ClrName": "SplitPanel",
+          "TagName": "SplitPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "SplitPanelContainer",
+          "TagName": "SplitPanelContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Stack",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Stack",
+          "TagName": "Stack",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Switch",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Switch",
+          "TagName": "Switch",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tab",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tab",
+          "TagName": "Tab",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TabList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TabList",
+          "TagName": "TabList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TabListComponent.TabListTabItem",
+          "Namespace": "Bluent.UI.Components.TabListComponent",
+          "ClrName": "TabListTabItem",
+          "TagName": "TabListTabItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tag",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tag",
+          "TagName": "Tag",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TextField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TextField",
+          "TagName": "TextField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TileLayout",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TileLayout",
+          "TagName": "TileLayout",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TimeField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TimeField`1",
+          "TagName": "TimeField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Toast",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Toast",
+          "TagName": "Toast",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToastComponent.ToastContainer",
+          "Namespace": "Bluent.UI.Components.ToastComponent",
+          "ClrName": "ToastContainer",
+          "TagName": "ToastContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToastComponent.ToastDefaultContent",
+          "Namespace": "Bluent.UI.Components.ToastComponent",
+          "ClrName": "ToastDefaultContent",
+          "TagName": "ToastDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Toolbar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Toolbar",
+          "TagName": "Toolbar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarButton",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ToolbarButton",
+          "TagName": "ToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem",
+          "Namespace": "Bluent.UI.Components.ToolbarComponent",
+          "ClrName": "ToolbarButtonItem",
+          "TagName": "ToolbarButtonItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarDivider",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ToolbarDivider",
+          "TagName": "ToolbarDivider",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TooltipComponent.TooltipContainer",
+          "Namespace": "Bluent.UI.Components.TooltipComponent",
+          "ClrName": "TooltipContainer",
+          "TagName": "TooltipContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TooltipComponent.TooltipSurface",
+          "Namespace": "Bluent.UI.Components.TooltipComponent",
+          "ClrName": "TooltipSurface",
+          "TagName": "TooltipSurface",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tree",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tree",
+          "TagName": "Tree",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TreeItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TreeItem",
+          "TagName": "TreeItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Wizard",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Wizard",
+          "TagName": "Wizard",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.WizardStep",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "WizardStep",
+          "TagName": "WizardStep",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Charts": [
+        {
+          "Type": "Bluent.UI.Charts.Components.Chart",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Chart",
+          "TagName": "Chart",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Colors",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Colors",
+          "TagName": "Colors",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Dataset`2",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Dataset`2",
+          "TagName": "Dataset",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Gauge",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Gauge",
+          "TagName": "Gauge",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Legend",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Legend",
+          "TagName": "Legend",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Subtitle",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Subtitle",
+          "TagName": "Subtitle",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Title",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Title",
+          "TagName": "Title",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Tooltip",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Tooltip",
+          "TagName": "Tooltip",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.XScale",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "XScale",
+          "TagName": "XScale",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.YScale",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "YScale",
+          "TagName": "YScale",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Diagrams": [
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Circle",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Circle",
+          "TagName": "Circle",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.CursorLocation",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "CursorLocation",
+          "TagName": "CursorLocation",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Diagram",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Diagram",
+          "TagName": "Diagram",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.DrawingCanvas",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "DrawingCanvas",
+          "TagName": "DrawingCanvas",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.ElementHost",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "ElementHost",
+          "TagName": "ElementHost",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.ElementSelection",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "ElementSelection",
+          "TagName": "ElementSelection",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.PointUpdater",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "PointUpdater",
+          "TagName": "PointUpdater",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.SelectionOptionsContainer",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "SelectionOptionsContainer",
+          "TagName": "SelectionOptionsContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Line",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Line",
+          "TagName": "Line",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Rect",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Rect",
+          "TagName": "Rect",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Utilities": [
+        {
+          "Type": "Bluent.UI.Utilities.AppBusyIndicator",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "AppBusyIndicator",
+          "TagName": "AppBusyIndicator",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyItemBrowser",
+          "TagName": "HierarchyItemBrowser",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyTreeBrowser",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyTreeBrowser",
+          "TagName": "HierarchyTreeBrowser",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyTreeItem",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyTreeItem",
+          "TagName": "HierarchyTreeItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTab",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTab",
+          "TagName": "MdiTab",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTabList",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTabList",
+          "TagName": "MdiTabList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTabToolbarItem",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTabToolbarItem",
+          "TagName": "MdiTabToolbarItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.RedoToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "RedoToolbarButton",
+          "TagName": "RedoToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.SaveToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "SaveToolbarButton",
+          "TagName": "SaveToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.UndoToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "UndoToolbarButton",
+          "TagName": "UndoToolbarButton",
+          "IsGeneric": false
+        }
+      ]
+    },
+    "3x": {
+      "Bluent.Core": [],
+      "Bluent.UI": [
+        {
+          "Type": "Bluent.UI.Components.Accordion",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Accordion",
+          "TagName": "Accordion",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.AccordionPanel",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "AccordionPanel",
+          "TagName": "AccordionPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ActionCard",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ActionCard",
+          "TagName": "ActionCard",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ActionCardGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ActionCardGroup",
+          "TagName": "ActionCardGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.AudioCapture",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "AudioCapture",
+          "TagName": "AudioCapture",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Avatar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Avatar",
+          "TagName": "Avatar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Badge",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Badge",
+          "TagName": "Badge",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.BluentDynamicComponent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "BluentDynamicComponent",
+          "TagName": "BluentDynamicComponent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Breadcrumb",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Breadcrumb",
+          "TagName": "Breadcrumb",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.BreadcrumbItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "BreadcrumbItem",
+          "TagName": "BreadcrumbItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Button",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Button",
+          "TagName": "Button",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ButtonGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ButtonGroup",
+          "TagName": "ButtonGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Calendar`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Calendar`1",
+          "TagName": "Calendar",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Card",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Card",
+          "TagName": "Card",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardContent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardContent",
+          "TagName": "CardContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardFloatingAction",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardFloatingAction",
+          "TagName": "CardFloatingAction",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardFooter",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardFooter",
+          "TagName": "CardFooter",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardHeader",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardHeader",
+          "TagName": "CardHeader",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.CardPreview",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "CardPreview",
+          "TagName": "CardPreview",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Checkbox`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Checkbox`1",
+          "TagName": "Checkbox",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Containers",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Containers",
+          "TagName": "Containers",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGrid`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataGrid`1",
+          "TagName": "DataGrid",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridColumn`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataGridColumn`1",
+          "TagName": "DataGridColumn",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
+          "Namespace": "Bluent.UI.Components.DataGridComponent.Internal",
+          "ClrName": "DataGridCell`1",
+          "TagName": "DataGridCell",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
+          "Namespace": "Bluent.UI.Components.DataGridComponent.Internal",
+          "ClrName": "DataGridRow`1",
+          "TagName": "DataGridRow",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataList`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataList`1",
+          "TagName": "DataList",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DataPager",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DataPager",
+          "TagName": "DataPager",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DateField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DateField`1",
+          "TagName": "DateField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DateFieldComponent.Internal.DateFieldPicker`1",
+          "Namespace": "Bluent.UI.Components.DateFieldComponent.Internal",
+          "ClrName": "DateFieldPicker`1",
+          "TagName": "DateFieldPicker",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Dialog",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Dialog",
+          "TagName": "Dialog",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.DialogContainer",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "DialogContainer",
+          "TagName": "DialogContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.DialogDefaultContent",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "DialogDefaultContent",
+          "TagName": "DialogDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DialogComponent.MessageBoxDefaultContent",
+          "Namespace": "Bluent.UI.Components.DialogComponent",
+          "ClrName": "MessageBoxDefaultContent",
+          "TagName": "MessageBoxDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockBar",
+          "TagName": "DockBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockContainer",
+          "TagName": "DockContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DockPanel",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DockPanel",
+          "TagName": "DockPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Drawer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Drawer",
+          "TagName": "Drawer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DrawerComponent.DrawerContainer",
+          "Namespace": "Bluent.UI.Components.DrawerComponent",
+          "ClrName": "DrawerContainer",
+          "TagName": "DrawerContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DrawerContent",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DrawerContent",
+          "TagName": "DrawerContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.DropdownList`2",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DropdownList`2",
+          "TagName": "DropdownList",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.DropdownSelect`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "DropdownSelect`1",
+          "TagName": "DropdownSelect",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.FileSelect",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "FileSelect",
+          "TagName": "FileSelect",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Icon",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Icon",
+          "TagName": "Icon",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ItemsList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ItemsList",
+          "TagName": "ItemsList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Label",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Label",
+          "TagName": "Label",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Link",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Link",
+          "TagName": "Link",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ListItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ListItem",
+          "TagName": "ListItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MaskedField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MaskedField",
+          "TagName": "MaskedField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MasterContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MasterContainer",
+          "TagName": "MasterContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MediaQuery",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MediaQuery",
+          "TagName": "MediaQuery",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Menu",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Menu",
+          "TagName": "Menu",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuDivider",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuDivider",
+          "TagName": "MenuDivider",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuItem",
+          "TagName": "MenuItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuItemGroup",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuItemGroup",
+          "TagName": "MenuItemGroup",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MenuList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MenuList",
+          "TagName": "MenuList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.MessageBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "MessageBar",
+          "TagName": "MessageBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NavItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NavItem",
+          "TagName": "NavItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NavList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NavList",
+          "TagName": "NavList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.NumericField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "NumericField`1",
+          "TagName": "NumericField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.OtpField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "OtpField",
+          "TagName": "OtpField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Overlay",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Overlay",
+          "TagName": "Overlay",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Popover",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Popover",
+          "TagName": "Popover",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverContainer",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverContainer",
+          "TagName": "PopoverContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverContainerBase`1",
+          "TagName": "PopoverContainerBase",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.PopoverComponent.PopoverSurface",
+          "Namespace": "Bluent.UI.Components.PopoverComponent",
+          "ClrName": "PopoverSurface",
+          "TagName": "PopoverSurface",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ProgressBar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ProgressBar",
+          "TagName": "ProgressBar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditor",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "PropertyEditor",
+          "TagName": "PropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.BoolPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "BoolPropertyEditor",
+          "TagName": "BoolPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "ComplexTypeEditor",
+          "TagName": "ComplexTypeEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "EnumerableEditor",
+          "TagName": "EnumerableEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.EnumPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "EnumPropertyEditor",
+          "TagName": "EnumPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.NumericPropertyEditor`1",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "NumericPropertyEditor`1",
+          "TagName": "NumericPropertyEditor",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyDescription",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "PropertyDescription",
+          "TagName": "PropertyDescription",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "PropertyEditorItem",
+          "TagName": "PropertyEditorItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "RegisteredPropertyTypeEditor",
+          "TagName": "RegisteredPropertyTypeEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
+          "Namespace": "Bluent.UI.Components.PropertyEditorComponent.Internal",
+          "ClrName": "TextPropertyEditor",
+          "TagName": "TextPropertyEditor",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Radio`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Radio`1",
+          "TagName": "Radio",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.RadioGroup`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "RadioGroup`1",
+          "TagName": "RadioGroup",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.RangeSlider`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "RangeSlider`1",
+          "TagName": "RangeSlider",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.SelectField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "SelectField`1",
+          "TagName": "SelectField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Skeleton",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Skeleton",
+          "TagName": "Skeleton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Slider`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Slider`1",
+          "TagName": "Slider",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Spacer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Spacer",
+          "TagName": "Spacer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Spinner",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Spinner",
+          "TagName": "Spinner",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelComponent.Internal.PanelResizer",
+          "Namespace": "Bluent.UI.Components.SplitPanelComponent.Internal",
+          "ClrName": "PanelResizer",
+          "TagName": "PanelResizer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel",
+          "Namespace": "Bluent.UI.Components.SplitPanelComponent.Internal",
+          "ClrName": "SplitPanel",
+          "TagName": "SplitPanel",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.SplitPanelContainer",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "SplitPanelContainer",
+          "TagName": "SplitPanelContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Stack",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Stack",
+          "TagName": "Stack",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Switch",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Switch",
+          "TagName": "Switch",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tab",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tab",
+          "TagName": "Tab",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TabList",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TabList",
+          "TagName": "TabList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TabListComponent.TabListTabItem",
+          "Namespace": "Bluent.UI.Components.TabListComponent",
+          "ClrName": "TabListTabItem",
+          "TagName": "TabListTabItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tag",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tag",
+          "TagName": "Tag",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TextField",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TextField",
+          "TagName": "TextField",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TileLayout",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TileLayout",
+          "TagName": "TileLayout",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TimeField`1",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TimeField`1",
+          "TagName": "TimeField",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Components.Toast",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Toast",
+          "TagName": "Toast",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToastComponent.ToastContainer",
+          "Namespace": "Bluent.UI.Components.ToastComponent",
+          "ClrName": "ToastContainer",
+          "TagName": "ToastContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToastComponent.ToastDefaultContent",
+          "Namespace": "Bluent.UI.Components.ToastComponent",
+          "ClrName": "ToastDefaultContent",
+          "TagName": "ToastDefaultContent",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Toolbar",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Toolbar",
+          "TagName": "Toolbar",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarButton",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ToolbarButton",
+          "TagName": "ToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem",
+          "Namespace": "Bluent.UI.Components.ToolbarComponent",
+          "ClrName": "ToolbarButtonItem",
+          "TagName": "ToolbarButtonItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.ToolbarDivider",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "ToolbarDivider",
+          "TagName": "ToolbarDivider",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TooltipComponent.TooltipContainer",
+          "Namespace": "Bluent.UI.Components.TooltipComponent",
+          "ClrName": "TooltipContainer",
+          "TagName": "TooltipContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TooltipComponent.TooltipSurface",
+          "Namespace": "Bluent.UI.Components.TooltipComponent",
+          "ClrName": "TooltipSurface",
+          "TagName": "TooltipSurface",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Tree",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Tree",
+          "TagName": "Tree",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.TreeItem",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "TreeItem",
+          "TagName": "TreeItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.Wizard",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "Wizard",
+          "TagName": "Wizard",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Components.WizardStep",
+          "Namespace": "Bluent.UI.Components",
+          "ClrName": "WizardStep",
+          "TagName": "WizardStep",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Charts": [
+        {
+          "Type": "Bluent.UI.Charts.Components.Chart",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Chart",
+          "TagName": "Chart",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Colors",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Colors",
+          "TagName": "Colors",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Dataset`2",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Dataset`2",
+          "TagName": "Dataset",
+          "IsGeneric": true
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Gauge",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Gauge",
+          "TagName": "Gauge",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Legend",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Legend",
+          "TagName": "Legend",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Subtitle",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Subtitle",
+          "TagName": "Subtitle",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Title",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Title",
+          "TagName": "Title",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.Tooltip",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "Tooltip",
+          "TagName": "Tooltip",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.XScale",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "XScale",
+          "TagName": "XScale",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Charts.Components.YScale",
+          "Namespace": "Bluent.UI.Charts.Components",
+          "ClrName": "YScale",
+          "TagName": "YScale",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Diagrams": [
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Circle",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Circle",
+          "TagName": "Circle",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.CursorLocation",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "CursorLocation",
+          "TagName": "CursorLocation",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Diagram",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Diagram",
+          "TagName": "Diagram",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.DrawingCanvas",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "DrawingCanvas",
+          "TagName": "DrawingCanvas",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.ElementHost",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "ElementHost",
+          "TagName": "ElementHost",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.ElementSelection",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "ElementSelection",
+          "TagName": "ElementSelection",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.PointUpdater",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "PointUpdater",
+          "TagName": "PointUpdater",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Internals.SelectionOptionsContainer",
+          "Namespace": "Bluent.UI.Diagrams.Components.Internals",
+          "ClrName": "SelectionOptionsContainer",
+          "TagName": "SelectionOptionsContainer",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Line",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Line",
+          "TagName": "Line",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Diagrams.Components.Rect",
+          "Namespace": "Bluent.UI.Diagrams.Components",
+          "ClrName": "Rect",
+          "TagName": "Rect",
+          "IsGeneric": false
+        }
+      ],
+      "Bluent.UI.Utilities": [
+        {
+          "Type": "Bluent.UI.Utilities.AppBusyIndicator",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "AppBusyIndicator",
+          "TagName": "AppBusyIndicator",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyItemBrowser",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyItemBrowser",
+          "TagName": "HierarchyItemBrowser",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyTreeBrowser",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyTreeBrowser",
+          "TagName": "HierarchyTreeBrowser",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.HierarchyTreeItem",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "HierarchyTreeItem",
+          "TagName": "HierarchyTreeItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTab",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTab",
+          "TagName": "MdiTab",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTabList",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTabList",
+          "TagName": "MdiTabList",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.MdiTabToolbarItem",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "MdiTabToolbarItem",
+          "TagName": "MdiTabToolbarItem",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.RedoToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "RedoToolbarButton",
+          "TagName": "RedoToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.SaveToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "SaveToolbarButton",
+          "TagName": "SaveToolbarButton",
+          "IsGeneric": false
+        },
+        {
+          "Type": "Bluent.UI.Utilities.UndoToolbarButton",
+          "Namespace": "Bluent.UI.Utilities",
+          "ClrName": "UndoToolbarButton",
+          "TagName": "UndoToolbarButton",
+          "IsGeneric": false
+        }
+      ]
+    }
+  },
   "summary": {
     "assemblies": 5,
     "typesBefore": 388,
@@ -71,6 +2041,20 @@
     "enumValuesAdded": 1,
     "enumValuesRemoved": 0,
     "enumValueConstantsChanged": 0,
+    "componentTags2x": 139,
+    "componentTags3x": 139,
+    "componentTagsAdded": 0,
+    "componentTagsRemoved": 0,
+    "interfacesChanged": 9,
+    "componentParameterMetadataChanged": 9,
+    "componentParameterNullabilityChanged": 5,
+    "componentParameterNullabilityWidened": 5,
+    "componentParameterNullabilityNarrowed": 0,
+    "componentParameterNullabilityAnnotationAdded": 0,
+    "componentParameterNullabilityAnnotationRemoved": 0,
+    "componentParameterNullabilityMixed": 0,
+    "interfacesAdded": 11,
+    "interfacesRemoved": 0,
     "deprecatedAliasesRetained": 1
   },
   "changes": [
@@ -154,6 +2138,26 @@
       "kind": "ComponentParameter",
       "name": "InitialsSeperator",
       "classification": "Deprecated; retained for compatibility"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Avatar",
+      "kind": "ComponentParameterMetadata",
+      "name": "InitialsSeperator",
+      "metadata": {
+        "attributes": {
+          "before": [
+            "Microsoft.AspNetCore.Components.ParameterAttribute"
+          ],
+          "after": [
+            "Microsoft.AspNetCore.Components.ParameterAttribute",
+            "System.ObsoleteAttribute"
+          ]
+        }
+      },
+      "nullabilityClassification": null,
+      "nullabilityDetails": [],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
     },
     {
       "assembly": "Bluent.UI",
@@ -274,6 +2278,26 @@
       "type": "Bluent.UI.Components.CalendarComponent.Resources.CalendarResources",
       "kind": "Type",
       "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Checkbox`1",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Containers",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IDisposable"
+      ],
       "classification": "Additive candidate"
     },
     {
@@ -1600,6 +3624,26 @@
     },
     {
       "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MaskedField",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.MediaQuery",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
       "type": "Bluent.UI.Components.MessageBar",
       "kind": "ComponentParameter",
       "name": "DismissButtonLabel",
@@ -1625,6 +3669,176 @@
       "type": "Bluent.UI.Components.MessageBar",
       "kind": "Property:DismissButtonLabel",
       "after": "System.String DismissButtonLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.NumericField`1",
+      "kind": "ComponentParameterMetadata",
+      "name": "MaximumErrorMessage",
+      "metadata": {
+        "nullableMetadata": {
+          "before": {
+            "$": {
+              "read": "NotNull",
+              "write": "NotNull"
+            }
+          },
+          "after": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            }
+          }
+        }
+      },
+      "nullabilityClassification": "widened",
+      "nullabilityDetails": [
+        {
+          "path": "$",
+          "access": "read",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        },
+        {
+          "path": "$",
+          "access": "write",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        }
+      ],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.NumericField`1",
+      "kind": "ComponentParameterMetadata",
+      "name": "MinimumErrorMessage",
+      "metadata": {
+        "nullableMetadata": {
+          "before": {
+            "$": {
+              "read": "NotNull",
+              "write": "NotNull"
+            }
+          },
+          "after": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            }
+          }
+        }
+      },
+      "nullabilityClassification": "widened",
+      "nullabilityDetails": [
+        {
+          "path": "$",
+          "access": "read",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        },
+        {
+          "path": "$",
+          "access": "write",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        }
+      ],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.NumericField`1",
+      "kind": "ComponentParameterMetadata",
+      "name": "OverflowErrorMessage",
+      "metadata": {
+        "nullableMetadata": {
+          "before": {
+            "$": {
+              "read": "NotNull",
+              "write": "NotNull"
+            }
+          },
+          "after": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            }
+          }
+        }
+      },
+      "nullabilityClassification": "widened",
+      "nullabilityDetails": [
+        {
+          "path": "$",
+          "access": "read",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        },
+        {
+          "path": "$",
+          "access": "write",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        }
+      ],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.NumericField`1",
+      "kind": "ComponentParameterMetadata",
+      "name": "ParsingErrorMessage",
+      "metadata": {
+        "nullableMetadata": {
+          "before": {
+            "$": {
+              "read": "NotNull",
+              "write": "NotNull"
+            }
+          },
+          "after": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            }
+          }
+        }
+      },
+      "nullabilityClassification": "widened",
+      "nullabilityDetails": [
+        {
+          "path": "$",
+          "access": "read",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        },
+        {
+          "path": "$",
+          "access": "write",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        }
+      ],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.NumericField`1",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
       "classification": "Additive candidate"
     },
     {
@@ -1798,6 +4012,16 @@
       "type": "Bluent.UI.Components.PortalThemeScope",
       "kind": "Type",
       "change": "Added",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.PropertyEditor",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
       "classification": "Additive candidate"
     },
     {
@@ -2870,6 +5094,51 @@
     {
       "assembly": "Bluent.UI",
       "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameterMetadata",
+      "name": "Label",
+      "metadata": {
+        "declaringType": {
+          "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "after": "Bluent.UI.Components.Switch"
+        }
+      },
+      "nullabilityClassification": null,
+      "nullabilityDetails": [],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameterMetadata",
+      "name": "LabelPosition",
+      "metadata": {
+        "declaringType": {
+          "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "after": "Bluent.UI.Components.Switch"
+        }
+      },
+      "nullabilityClassification": null,
+      "nullabilityDetails": [],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
+      "kind": "ComponentParameterMetadata",
+      "name": "Required",
+      "metadata": {
+        "declaringType": {
+          "before": "Bluent.UI.Components.Checkbox`1[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "after": "Bluent.UI.Components.Switch"
+        }
+      },
+      "nullabilityClassification": null,
+      "nullabilityDetails": [],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.Switch",
       "kind": "ComponentParameterType",
       "name": "LabelPosition",
       "before": "Bluent.UI.Components.LabelPosition",
@@ -2973,6 +5242,16 @@
       "type": "Bluent.UI.Components.Tag",
       "kind": "Property:DismissButtonAriaLabel",
       "after": "System.String DismissButtonAriaLabel",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.TextField",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable"
+      ],
       "classification": "Additive candidate"
     },
     {
@@ -3241,6 +5520,28 @@
       "type": "DialogConfiguration",
       "kind": "Property:ThemeScope",
       "after": "Bluent.UI.Components.PortalThemeScope ThemeScope",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Components.Diagram",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable",
+        "System.IDisposable"
+      ],
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Diagrams",
+      "type": "Bluent.UI.Diagrams.Components.DrawingCanvas",
+      "kind": "Interfaces",
+      "removed": [],
+      "added": [
+        "System.IAsyncDisposable",
+        "System.IDisposable"
+      ],
       "classification": "Additive candidate"
     },
     {
@@ -3614,6 +5915,62 @@
       "kind": "Property:UpButtonTitle",
       "after": "System.String UpButtonTitle",
       "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI.Utilities",
+      "type": "Bluent.UI.Utilities.MdiTab",
+      "kind": "ComponentParameterMetadata",
+      "name": "Parameters",
+      "metadata": {
+        "nullableMetadata": {
+          "before": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            },
+            "$.generic[0]": {
+              "read": "NotNull",
+              "write": "NotNull"
+            },
+            "$.generic[1]": {
+              "read": "NotNull",
+              "write": "NotNull"
+            }
+          },
+          "after": {
+            "$": {
+              "read": "Nullable",
+              "write": "Nullable"
+            },
+            "$.generic[0]": {
+              "read": "NotNull",
+              "write": "NotNull"
+            },
+            "$.generic[1]": {
+              "read": "Nullable",
+              "write": "Nullable"
+            }
+          }
+        }
+      },
+      "nullabilityClassification": "widened",
+      "nullabilityDetails": [
+        {
+          "path": "$.generic[1]",
+          "access": "read",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        },
+        {
+          "path": "$.generic[1]",
+          "access": "write",
+          "kind": "widened",
+          "before": "NotNull",
+          "after": "Nullable"
+        }
+      ],
+      "classification": "Review candidate; verify source initializer and consumer binding semantics"
     },
     {
       "assembly": "Bluent.UI.Utilities",
