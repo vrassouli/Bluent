@@ -1,6 +1,6 @@
 # Bluent v3 Demo Route Navigation — Issue #742
 
-Use this task Skill when changing, reviewing, or testing the Demo's route transition wrapper or debugging Charts/Gauge navigation lifecycle failures.
+Use this task Skill when changing, reviewing, or testing the Demo's shared route transition wrapper, or investigating navigation-time Blazor/JS failures in Charts, Sliders, Trees, TreeItem, DockPanel or SplitPanel showcases.
 
 ## Sources of truth
 
@@ -30,6 +30,6 @@ node --check scripts/quality/probe_v3_demo_route_navigation.mjs
 node scripts/quality/probe_v3_demo_route_navigation.mjs http://127.0.0.1:5080
 ```
 
-The browser probe verifies Home → Charts, repeated Charts ↔ Diagrams navigation, stable wrapper identity, chart/Gauge initialization, direct Charts URL and refresh. Run it in the installed Chrome/Edge matrix. The local Debug host may make an optional .NET hot-reload-settings request that returns 404; retain the exact URL in the evidence rather than misclassifying it as a Bluent asset failure.
+The browser probe verifies Home → Charts, then opens Sliders, Trees, TreeItem, DockPanel and SplitPanel through the sidebar. For each page it waits for the real showcase content, verifies that the shared transition wrapper remains the same DOM node, checks the Blazor fatal-error UI, captures JS/Blazor exceptions and application network failures, and then returns to Charts. It also verifies three repeated Charts ↔ Diagrams cycles, stable wrapper identity, chart/Gauge initialization, direct Charts URL and refresh. The recorded local Edge and Chrome WebAssembly runs each passed 71/71 assertions with zero JS/Blazor exceptions and successful browser-profile cleanup. The local Debug host may make an optional .NET hot-reload-settings request that returns 404; retain the exact URL in the evidence rather than misclassifying it as a Bluent asset failure. The separate #667 compatibility probe now asserts that Router replaces route page content while the transition wrapper stays stable; do not restore the former keyed-wrapper-remount expectation.
 
 Keep all v3 changes off `Dev`, `main`, and 2.x/release branches. Do not claim human designer, native contrast, or spoken AT approval unless separately performed.

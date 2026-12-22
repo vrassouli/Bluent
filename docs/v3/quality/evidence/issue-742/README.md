@@ -34,17 +34,16 @@ The focused test suite passed **2/2**. The Demo.Pages Release build, WebAssembly
 
 The repeatable Edge/Chrome WebAssembly browser probe is `scripts/quality/probe_v3_demo_route_navigation.mjs`; it is wired into `.github/workflows/v3-issue-742-demo-navigation.yml` for Chrome and Edge on pull requests targeting `bluent-v3`.
 
-Both local browser runs passed **41/41 assertions** (Edge: `runtime/BLUENT-ISSUE-742-EDGE-WASM.json`; Chrome: `runtime/BLUENT-ISSUE-742-CHROME-WASM.json`):
+Both local browser runs passed **71/71 assertions** (Edge: `runtime/BLUENT-ISSUE-742-EDGE-WASM.json`; Chrome: `runtime/BLUENT-ISSUE-742-CHROME-WASM.json`):
 
 - Home → Charts, with 16/16 visible initialized canvas elements and a rendered Gauge.
-- Charts → Diagrams → Charts repeated three times.
-- Stable transition wrapper identity across all internal route changes.
-- No Blazor fatal UI or unhandled JavaScript/Blazor exception.
-- No application static-asset or network failure during tested route transitions.
+- Five additional public routes opened through the sidebar: **Sliders**, **Trees**, **TreeItem**, **DockPanel**, and **SplitPanel**. Each route rendered its actual showcase markers, retained the same transition-wrapper DOM node, showed no Blazor fatal UI, and raised no unhandled JS/Blazor exception or application network failure.
+- Returning from all five pages to Charts preserved the wrapper and reinitialized the full chart gallery.
+- Charts → Diagrams → Charts repeated three times; stable wrapper identity and chart/Gauge initialization were retained.
 - Direct Charts URL and browser refresh both render all charts.
-- Each run produced three screenshots and removed its isolated browser profile (`cleanup.profileRemoved = true`).
+- Each run produced eight screenshots (Charts entry/repeated/refresh plus one per affected route) and removed its isolated browser profile (`cleanup.profileRemoved = true`).
 
-The local Debug host also requests `.NET`'s optional `/_framework/dotnet-browser-tools/hot-reload-settings.json`, which responds 404 when the hot-reload tooling endpoint is not hosted. Both reports record that exact optional tooling request; it is not a Bluent static asset or application request and is excluded from application network failures.
+The local Debug host also requests `.NET`'s optional `/_framework/dotnet-browser-tools/hot-reload-settings.json`, which responds 404 when the hot-reload tooling endpoint is not hosted. Both reports record that exact optional tooling request; it is not a Bluent static asset or application request and is excluded from application network failures. Both reports contain zero JS/Blazor exceptions; no application asset or route request failed.
 
 ## Design and evidence provenance
 

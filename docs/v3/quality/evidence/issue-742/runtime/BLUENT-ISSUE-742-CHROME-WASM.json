@@ -2,9 +2,9 @@
   "issue": 742,
   "browser": "Chrome",
   "renderMode": "WebAssembly",
-  "base": "http://127.0.0.1:5142",
-  "capturedAt": "2026-12-22T08:34:06.606Z",
-  "commit": "31b605b7894e9720aab9cdae5dc064b0b69e6688",
+  "base": "http://127.0.0.1:5146",
+  "capturedAt": "2026-12-22T10:04:08.622Z",
+  "commit": "333241e92186efc03cb3ee2d686c78bec0c6b5f5",
   "checks": [
     {
       "name": "Home route has the stable transition wrapper",
@@ -19,22 +19,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f60a2ec93",
-          "f2f59189e",
-          "f55932787",
-          "f1ce4ba27",
-          "f2cec1628",
-          "f29fcc43e",
-          "f417d3cf0",
-          "f44e60988",
-          "f1d6c193a",
-          "f79b010f9",
-          "f30bbbc",
-          "f7a88d5ff",
-          "f30d60b83",
-          "fad53ee6",
-          "f1bb15881",
-          "f436d4553"
+          "f6032afaf",
+          "f435ea05",
+          "f7ddd429d",
+          "f6fd64407",
+          "f7193805d",
+          "f3508ff94",
+          "f573890bd",
+          "f53cc90ad",
+          "f35e87874",
+          "f13f82ed2",
+          "f547d3bff",
+          "f17b0a8",
+          "f3ad0cded",
+          "f3cead82",
+          "f5530b7aa",
+          "f997a451"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -60,6 +60,218 @@
     },
     {
       "name": "Home → Charts: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sliders: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/sliders",
+        "heading": "Slider",
+        "markerCount": 17,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "Sliders: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Sliders: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Sliders navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Sliders navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Trees: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/trees",
+        "heading": "Trees",
+        "markerCount": 15,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "Trees: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Trees: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Trees navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Trees navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "TreeItem: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/tree-items",
+        "heading": "TreeItem",
+        "markerCount": 1,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "TreeItem: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "TreeItem: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "TreeItem navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "TreeItem navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "DockPanel: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/dock-panels",
+        "heading": "DockPanel",
+        "markerCount": 2,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "DockPanel: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "DockPanel: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "DockPanel navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "DockPanel navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "SplitPanel: showcase content rendered",
+      "passed": true,
+      "detail": {
+        "route": "/components/split-panels",
+        "heading": "SplitPanel",
+        "markerCount": 6,
+        "transitionPresent": true,
+        "transitionStable": true,
+        "fatalErrorVisible": false
+      }
+    },
+    {
+      "name": "SplitPanel: shared transition wrapper kept the same DOM identity",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "SplitPanel: no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "SplitPanel navigation: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "SplitPanel navigation: no unexpected HTTP/network failures",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Returning from all affected pages restores the Charts gallery",
+      "passed": true,
+      "detail": {
+        "title": "Charts",
+        "canvasCount": 16,
+        "visibleCanvasCount": 16,
+        "allCanvasIds": [
+          "f5583d7d",
+          "f66b2d624",
+          "f212a25ec",
+          "f7e126760",
+          "f4d249937",
+          "f6e2eeefc",
+          "f2aae4fb1",
+          "f5b836497",
+          "f56cfe2ae",
+          "f3194a124",
+          "f157f8ac0",
+          "fd97930c",
+          "f122d1285",
+          "f1044ad73",
+          "f7ba7c5c1",
+          "f52869591"
+        ],
+        "gaugeLabel": "Service availability",
+        "gaugeValue": "64",
+        "transitionPresent": true,
+        "transitionStable": true,
+        "errorUiVisible": false
+      }
+    },
+    {
+      "name": "Returning from all affected pages retains the stable transition wrapper",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "Returning from all affected pages has no Blazor fatal error UI",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "Return to Charts after affected pages: no unhandled JavaScript/Blazor errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Return to Charts after affected pages: no unexpected HTTP/network failures",
       "passed": true,
       "detail": []
     },
@@ -91,22 +303,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f7c013852",
-          "fc0b33d5",
-          "f1e816464",
-          "f187eac0a",
-          "f5e1bb71b",
-          "f78ff0f4a",
-          "f16a3593b",
-          "f6bea9baa",
-          "f4ffd8388",
-          "f5251d197",
-          "f4b21b71d",
-          "f2b48e8b5",
-          "f528e40ed",
-          "f613e579",
-          "feeeee35",
-          "f58afc9cc"
+          "f567f1d87",
+          "f265f7a0b",
+          "f4ba5c28a",
+          "f6edb81a1",
+          "f3658319a",
+          "f500f8a03",
+          "f7d36313c",
+          "f110b8f35",
+          "f36512c61",
+          "f783c6d06",
+          "f7f0b65e3",
+          "f5fc19714",
+          "f31800a97",
+          "fc8c2d25",
+          "f6f956896",
+          "f70f8e935"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -163,22 +375,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f54d97a78",
-          "f78f3b5f1",
-          "f6c6dc0a0",
-          "f7206fe9",
-          "f6e837374",
-          "f5c411e9",
-          "f214a60fd",
-          "f11b0644a",
-          "f20ce2dec",
-          "f63572137",
-          "f34816f29",
-          "f2ee2fdd",
-          "f3e1c119c",
-          "f11df3cb5",
-          "f5d1d2ca4",
-          "f26ed40ee"
+          "f5c58bed0",
+          "f4f163a82",
+          "f7de1e3a7",
+          "f167e07c4",
+          "f83d7c07",
+          "f2f3a9fd",
+          "f59fcbb2a",
+          "f45c61c6a",
+          "f531afb37",
+          "f7af38459",
+          "f5102aced",
+          "f271ae554",
+          "f570f338e",
+          "f750ab677",
+          "f7d532e4b",
+          "f35ccbb13"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -235,22 +447,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f7d4fa137",
-          "f372de96c",
-          "f15fbdc73",
-          "f4d14a075",
-          "f6323c17b",
-          "f1767f917",
-          "f7fdf65bb",
-          "f71dee3be",
-          "f6dbc94dd",
-          "f3ed82aa6",
-          "f1f57f7b6",
-          "f294de836",
-          "f4cb3f53e",
-          "f6ce996f8",
-          "f5648fa44",
-          "f65420bda"
+          "f69c09fb3",
+          "f644d4db4",
+          "f4d28d08e",
+          "f3e068f9b",
+          "f6a30f792",
+          "f431d54f8",
+          "f5bbf3db7",
+          "f7cc39a0f",
+          "f28ae41c",
+          "f3a509673",
+          "f7e7d151b",
+          "f79ea68bd",
+          "fd1235a4",
+          "f17615333",
+          "f19b8f015",
+          "f444bc83c"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -287,22 +499,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f270207bf",
-          "f2b72d8bf",
-          "f6d668def",
-          "f7c46dc47",
-          "f78337804",
-          "f77d96081",
-          "f201016dc",
-          "f1227407b",
-          "f7e6797e",
-          "f5adc472d",
-          "f34b0257c",
-          "f1e6ecdc4",
-          "f3a50f259",
-          "f4a744e35",
-          "f5eb1c6e5",
-          "f154c4982"
+          "f47a77826",
+          "f12660b78",
+          "f1cd8e4c4",
+          "f1d2fd1fd",
+          "f44bda2c",
+          "f13db356f",
+          "f7da3e334",
+          "f4c94a4a7",
+          "f3dc2f981",
+          "f6504b18e",
+          "f7916dcbf",
+          "f234cccf",
+          "f27f69255",
+          "f2686d4d5",
+          "f22224075",
+          "fe779660"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -334,22 +546,22 @@
         "canvasCount": 16,
         "visibleCanvasCount": 16,
         "allCanvasIds": [
-          "f2d193293",
-          "f46f106d1",
-          "f43400626",
-          "f7486e729",
-          "f5a8e83c",
-          "f123fa852",
-          "fbbf6f9a",
-          "f77e90adc",
-          "f2ae1ba96",
-          "f4551ef80",
-          "f11698c0f",
-          "f2ef2816e",
-          "f66d2cf39",
-          "f3ba47d6a",
-          "f49944391",
-          "f672a9142"
+          "f1c1007f",
+          "f4c896e17",
+          "f29b8df50",
+          "f7ac6c831",
+          "f415eb8d3",
+          "f29424a4e",
+          "f1bd51e11",
+          "f5c43d86b",
+          "f6e29137a",
+          "f6a1dc95d",
+          "f1b0ca345",
+          "f46ec65b0",
+          "f6db93667",
+          "f1092f4a1",
+          "f369ec8f6",
+          "f1af4189b"
         ],
         "gaugeLabel": "Service availability",
         "gaugeValue": "64",
@@ -379,15 +591,20 @@
     {
       "kind": "http",
       "status": 404,
-      "url": "http://127.0.0.1:5142/_framework/dotnet-browser-tools/hot-reload-settings.json"
+      "url": "http://127.0.0.1:5146/_framework/dotnet-browser-tools/hot-reload-settings.json"
     }
   ],
   "screenshots": [
     "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-home-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-sliders-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-trees-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-treeitem-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-dockpanel-after-navigation.png",
+    "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-splitpanel-after-navigation.png",
     "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-repeated-navigation.png",
     "C:\\Projects\\Bluent-issue742\\docs\\v3\\quality\\evidence\\issue-742\\runtime\\chrome-charts-after-direct-refresh.png"
   ],
-  "finishedAt": "2026-12-22T08:34:21.544Z",
+  "finishedAt": "2026-12-22T10:04:32.255Z",
   "cleanup": {
     "profileRemoved": true
   },

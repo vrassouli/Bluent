@@ -91,6 +91,31 @@ async function clickRoute(route) {
   if (!result) throw new Error(`Could not find visible navigation link for ${route}.`);
   await poll(() => evaluate(`location.pathname.replace(/\\/$/, "") === ${JSON.stringify(route)}`), 15000, `Route did not change to ${route}.`);
 }
+async function waitForShowcase(route, heading, markerSelector, minMarkerCount = 1) {
+  await poll(() => evaluate(`(() => {
+    const markers = [...document.querySelectorAll(${JSON.stringify(markerSelector)})]
+      .filter(element => element.getClientRects().length > 0);
+    return location.pathname === ${JSON.stringify(route)} &&
+      document.querySelector("h1")?.textContent.trim() === ${JSON.stringify(heading)} &&
+      markers.length >= ${minMarkerCount};
+  })()`), 90000, `${route} did not finish rendering its showcase content.`);
+
+  return evaluate(`(() => {
+    const markers = [...document.querySelectorAll(${JSON.stringify(markerSelector)})]
+      .filter(element => element.getClientRects().length > 0);
+    const transition = document.querySelector(".demo-page-transition-content");
+    const errorUi = document.querySelector("#blazor-error-ui");
+    return {
+      route: location.pathname,
+      heading: document.querySelector("h1")?.textContent.trim() || null,
+      markerCount: markers.length,
+      transitionPresent: !!transition,
+      transitionStable: !!window.__v3DemoTransition && window.__v3DemoTransition === transition,
+      fatalErrorVisible: !!errorUi && getComputedStyle(errorUi).display !== "none" && errorUi.getBoundingClientRect().height > 0
+    };
+  })()`);
+}
+
 function clearObservedErrors() { errors.length = 0; networkFailures.length = 0; }
 function assertNoObservedRuntimeErrors(scope) {
   check(`${scope}: no unhandled JavaScript/Blazor errors`, errors.length === 0, [...errors]);
@@ -175,6 +200,36 @@ try {
   check("Charts does not display the Blazor fatal error UI", !firstCharts.errorUiVisible, firstCharts.errorUiVisible);
   report.screenshots.push(await screenshot("charts-after-home-navigation"));
   assertNoObservedRuntimeErrors("Home → Charts");
+
+  // The transition wrapper is shared by every public component showcase. Verify
+  // the affected pages themselves, not merely that the router changed its URL.
+  const affectedShowcases = [
+    { route: "/components/sliders", heading: "Slider", marker: "[role=\"slider\"]", minMarkers: 5, label: "Sliders" },
+    { route: "/components/trees", heading: "Trees", marker: "[role=\"tree\"]", minMarkers: 1, label: "Trees" },
+    { route: "/components/tree-items", heading: "TreeItem", marker: "#treeitem-last-activated", minMarkers: 1, label: "TreeItem" },
+    { route: "/components/dock-panels", heading: "DockPanel", marker: ".dock-demo-shell .bui-split-panel", minMarkers: 2, label: "DockPanel" },
+    { route: "/components/split-panels", heading: "SplitPanel", marker: ".bui-split-panel", minMarkers: 3, label: "SplitPanel" }
+  ];
+
+  for (const showcase of affectedShowcases) {
+    clearObservedErrors();
+    await clickRoute(showcase.route);
+    const state = await waitForShowcase(showcase.route, showcase.heading, showcase.marker, showcase.minMarkers);
+    await wait(800);
+    check(`${showcase.label}: showcase content rendered`, state.markerCount >= showcase.minMarkers, state);
+    check(`${showcase.label}: shared transition wrapper kept the same DOM identity`, state.transitionStable, state.transitionStable);
+    check(`${showcase.label}: no Blazor fatal error UI`, !state.fatalErrorVisible, state.fatalErrorVisible);
+    assertNoObservedRuntimeErrors(`${showcase.label} navigation`);
+    report.screenshots.push(await screenshot(`${showcase.label.toLowerCase()}-after-navigation`));
+  }
+
+  clearObservedErrors();
+  await clickRoute("/components/charts");
+  const chartsAfterAffectedPages = await waitForCharts();
+  check("Returning from all affected pages restores the Charts gallery", chartsAfterAffectedPages.canvasCount >= 13 && chartsAfterAffectedPages.canvasCount === chartsAfterAffectedPages.visibleCanvasCount, chartsAfterAffectedPages);
+  check("Returning from all affected pages retains the stable transition wrapper", chartsAfterAffectedPages.transitionStable, chartsAfterAffectedPages.transitionStable);
+  check("Returning from all affected pages has no Blazor fatal error UI", !chartsAfterAffectedPages.errorUiVisible, chartsAfterAffectedPages.errorUiVisible);
+  assertNoObservedRuntimeErrors("Return to Charts after affected pages");
 
   for (let cycle = 1; cycle <= 3; cycle++) {
     clearObservedErrors();
