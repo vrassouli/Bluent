@@ -178,3 +178,12 @@ The analyzer now reports these as five read/write nullability widenings rather t
 - MacBook quality gates previously passed: Docs contract 0 findings, Skills 8 files / 0 errors, 692 Markdown links, public inventory drift check clean, MigrationAudit Release build 0 warnings / 0 errors. Re-run after documentation edits before the next commit.
 
 **Residual acceptance gates remain:** per-record source/history/compatibility evidence for M01–M119; actual consumer Razor tag/import reconciliation; CSS computed-style/cascade and screenshot pixel parity; exhaustive keyboard/focus/callback/lifecycle/overlay/navigation and more viewport coverage; native forced-colors/reduced-motion/spoken AT; and actual parity review of the DRAFT Penpot #424 board. No human designer sign-off, native AT result or pixel-diff is claimed. Keep PR #745 Draft and Issue #424 In Progress.
+
+
+## Penpot source/render verification — 2026-12-23
+
+The canonical editable design was inspected in Penpot itself: file `Bluent v3 Design System` (`b64f6665-c9ab-80b5-8009-c4ac99d9d000`), page `03 · Quality & migration` (`07c521b9-e441-80bd-8008-c4ad87df93c3`), board `#424 · Consumer migration path & evidence gates · DRAFT` (`59611a4e-fe50-805d-8009-22c898bce67a`). The board contains five migration phases, classification rules, four audit domains (Public C#/Razor; CSS/Theme; Runtime/Interop; Packaging/Assets), Consumer Validation, Rollback & Safety and the scope boundary.
+
+A genuine Penpot rendering defect was found: the `Eyebrow` and `Title` shape getters returned the intended text, but SVG/PNG exports still contained stale text (`18-family Fluent parity audit`). The two text shapes were re-authored in the Penpot document by writing a temporary suffix, awaiting layout, then restoring the intended wording and awaiting layout again. Final exported board SVG verification now reports **0** stale-title occurrences, **1** `A verifiable 2.x → 3.x consumer migration` title and **1** current Issue #424 eyebrow. The final exported PNG was visually inspected and shows the corrected title/eyebrow while retaining all phase cards and audit/validation/rollback panels.
+
+The board remains explicitly **DRAFT**. This agent-performed source/render correction does not constitute independent human designer approval, implementation pixel-diff acceptance or native accessibility sign-off. The PNG was inspected in-session but is not stored as a repository image artifact.
