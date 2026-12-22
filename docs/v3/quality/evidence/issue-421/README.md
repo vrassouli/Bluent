@@ -6,8 +6,10 @@
 - Issue: [#421](https://github.com/vrassouli/Bluent/issues/421)
 - Base branch: `bluent-v3`
 - Task branch: `v3/issue-421-component-lab-coverage-completion`
-- Component Directory source commit: `544a9844237aa48cc86b6ec249f203e3934656cc` (PR #743 head for the dedicated responsive DOM probe below). The retained report records the exact branch, commit and Chrome version.
-- Current checkpoint (2026-12-22): source audit, local builds, 19 focused audit tests, the Component Directory DOM probe and the delegated AI design/IA review are complete. The current implementation/probe head is `544a9844237aa48cc86b6ec249f203e3934656cc`. At the exact-head CI snapshot for this commit, 2/12 workflows had passed (Documentation Contract and Skill Routing Contract), 3/12 were running (Firefox Portal Lab, WebKit Portal Lab and Button Runtime), and 7/12 were queued. No result is inferred from earlier commits. On the preceding `dad1ed19` head, Baseline Quality, Documentation and Skill Routing contracts, and WebKit Portal Lab passed; several browser/runtime workflows were still running when the mobile-probe follow-up was pushed. Four owner exception dispositions and independent pixel-level/human design sign-off remain open.
+- Source fix commit: `dad1ed19a1785119fc6392e683288e257112b65c` (separates direct and inherited API counts).
+- Responsive browser-probe commit: `544a9844237aa48cc86b6ec249f203e3934656cc`; the retained JSON identifies this exact source SHA.
+- Evidence/report commit: `fc69c6ae3ed161bb68968ae7676ccafd29b8593f`.
+- Current checkpoint (2026-12-22): source audit, local builds, 19 focused audit tests, Component Directory responsive DOM probe and delegated AI design/IA review are complete. Exact-head hosted CI on `fc69c6ae` completed with **69 successful checks, 7 conditional skips, 0 failures and 0 pending**. The seven skips are unrelated/conditional component lanes, not failures. Four #421 owner exception dispositions remain pending; independent pixel-level/human design sign-off is not claimed.
 - Delegated review record: [AI-REVIEW.md](AI-REVIEW.md).
 
 ## Source and route evidence
@@ -15,6 +17,7 @@
 See [COMPONENT-DEMO-COVERAGE.md](../../COMPONENT-DEMO-COVERAGE.md), the generated [COMPONENT-DEMO-ROUTE-LEDGER.json](../../COMPONENT-DEMO-ROUTE-LEDGER.json), and [COMPONENT-DEMO-ROUTE-OVERRIDES.json](../../COMPONENT-DEMO-ROUTE-OVERRIDES.json).
 
 - Public census: 106 candidates; 102 dedicated direct-API routes; 4 architecture exception candidates awaiting owner disposition; 0 partial; 0 missing; 0 route-tag missing.
+- Related implementation/architecture tasks are already accepted and merged into `bluent-v3`: Dialog #459 via [PR #604](https://github.com/vrassouli/Bluent/pull/604), Toast #470 via [PR #623](https://github.com/vrassouli/Bluent/pull/623), Containers #544 via [PR #712](https://github.com/vrassouli/Bluent/pull/712), and MdiTab/MdiTabList #492 via [PR #659](https://github.com/vrassouli/Bluent/pull/659). These merged task decisions corroborate the service/host/composition architecture, but do not by themselves replace the separate #421 exception disposition explicitly left owner-pending in the PR discussion; the ledger `approval` values therefore remain `null`.
 - Demo project: 134 routes; no duplicate Razor routes; 66 Component navigation links and no broken links.
 - Component Lab remains 18 representative pilots / 66 family queue / 0 fully accepted families.
 - Related field follow-up [#668](https://github.com/vrassouli/Bluent/issues/668) is integrated by [PR #723](https://github.com/vrassouli/Bluent/pull/723): `/components/fields` is a navigation-only index for nine dedicated field routes. The nine component routes remain counted only under their existing public candidates; #668 does not add a tenth component candidate.
@@ -53,7 +56,7 @@ This is a delegated AI source-informed review of information architecture and re
 
 1. Obtain owner disposition for the four architecture exceptions in `COMPONENT-DEMO-ROUTE-OVERRIDES.json` (Dialog #459, Toast #470, Containers #544, MdiTab #492); do not infer approval from technical rationale.
 2. Pixel-level implementation parity and independent human design approval remain unclaimed. The AI source-informed information-architecture review and Penpot exports are complete; no automated image diff or independent human signature was performed.
-3. Complete the applicable hosted CI set on the current implementation/probe head `544a9844`; at the recorded snapshot, 2/12 had passed (Documentation and Skill Routing), 3/12 were running (Firefox, WebKit and Button Runtime), and 7/12 were queued. Earlier successful checks on `dad1ed19` and `b0c650ec` are historical evidence only and do not satisfy exact-head acceptance for `544a9844`.
+3. Exact-head hosted CI on `fc69c6ae` is complete: 69 successful checks, 7 conditional skips, 0 failures, 0 pending. This supersedes the earlier in-progress snapshot recorded during the previous run. A new source/evidence commit will require a fresh exact-head CI evaluation.
 4. Only mark Done after PR acceptance and merge into `bluent-v3`.
 
 No native Windows Contrast Themes, spoken screen-reader session, deployment or release is claimed. Issue #421 remains In progress.
