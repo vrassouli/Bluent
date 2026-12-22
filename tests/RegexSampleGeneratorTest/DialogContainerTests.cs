@@ -452,6 +452,44 @@ public class DialogContainerTests
         Assert.That((object?)await pending, Is.Null);
     }
 
+    [Test]
+    public async Task ThemeScopeIsAppliedToDetachedDialogWrapperWithoutChangingHost()
+    {
+        await using var services = CreateServices();
+        await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var container = await renderer.RenderComponentAsync<DialogContainer>();
+            var service = services.GetRequiredService<IDialogService>();
+            _ = service.ShowAsync(
+                TextContent("Scoped RTL dialog"),
+                new DialogConfiguration
+                {
+                    ThemeScope = new PortalThemeScope("dark", "rtl", "compact", true, "word")
+                });
+            await container.QuiescenceTask;
+
+            var markup = container.ToHtmlString();
+            var wrapperStart = markup.IndexOf("<div class=\"dialog-wrapper\"", StringComparison.Ordinal);
+            Assert.That(wrapperStart, Is.GreaterThanOrEqualTo(0), markup);
+            var wrapperEnd = markup.IndexOf('>', wrapperStart);
+            Assert.That(wrapperEnd, Is.GreaterThan(wrapperStart), markup);
+            var wrapper = markup[wrapperStart..(wrapperEnd + 1)];
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(wrapper, Does.Contain("data-bui-theme=\"dark\""));
+                Assert.That(wrapper, Does.Contain("data-bui-brand=\"word\""));
+                Assert.That(wrapper, Does.Contain("data-density=\"compact\""));
+                Assert.That(wrapper, Does.Contain("dir=\"rtl\""));
+                Assert.That(wrapper, Does.Contain("data-bui-v3-tokens=\"\""));
+                Assert.That(markup, Does.Contain("Scoped RTL dialog"));
+                Assert.That(markup, Does.Not.Contain("<html"));
+            });
+        });
+    }
+
     private DialogContainer? _capturedContainer;
 
     private sealed class DialogContainerHost : ComponentBase

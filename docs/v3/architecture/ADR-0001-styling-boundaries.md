@@ -1,5 +1,8 @@
 # ADR-0001 — Bluent v3 styling boundaries, token bridge and CSS migration
 
+> **Execution update (2026-12-23):** this ADR's D1–D5 decisions were explicitly accepted on 2026-10-11 and PR #498 merged that architecture into `bluent-v3` the same day. The subsequent #418 foundation is complete: PR #500 merged 2026-11-25 and PR #575 merged 2026-11-29. See the [#418 completion record](../tokens/ISSUE418-COMPLETION-READINESS-2026-11-29.md). The lower “component foundation and phase gates” and “known limitations” sections retain their original historical handoff context; their pre-#418 “not started / owner #418” statements are superseded. Current implementation evidence and residual boundaries are recorded in the completion record and Issue #424 review. Architectural acceptance does not mean every component has adopted aliases, full consumer CSS parity is proven, or v3 may be released into `Dev`.
+
+
 - **Status:** **Accepted — explicitly approved by the maintainer on 2026-10-11**. This accepts the architectural direction D1–D5, **not** an implemented v3 styling engine, final token vocabulary, full accessibility compliance or permission to release into `Dev`.
 - **Date:** 2026-10-11
 - **Issue:** [#417](https://github.com/vrassouli/Bluent/issues/417), review in [PR #498](https://github.com/vrassouli/Bluent/pull/498)
@@ -44,15 +47,15 @@ The full measurements, source paths, browser reproduction commands and limitatio
 | Phase / owner | Permitted work | Must prove before proceeding |
 | --- | --- | --- |
 | **#417 accepted architecture** | Audit, proof-of-concept Button/Input/Overlay, decisions D1–D5, package and migration baseline | Maintainer explicitly accepted D1–D5 on 2026-10-11; record evidence, tests and this decision before integrating #417 **into `bluent-v3` only** |
-| **#418 token task (not started)** | Semantic/global/brand/mode token implementation **only after Ready** | Approved ADR, versioned token schema + Light/Dark/brand/forced-colors/RTL/motion matrix and contrasts, clear alias precedence |
+| **#418 foundation (completed 2026-11-29)** | Opt-in semantic/brand/mode token bridge, PortalThemeScope ownership, dark foreground and detached Popover surface contract; see completion record and PR #575 | #418 contract suites, 1,285/1,285 Penpot TokenSet assertions, 20 brand/mode source combinations, focused real-browser and AX evidence. Remaining platform/native gates transferred to #427/#457/#459 as recorded; component adoption and full #424 consumer parity remain separate. |
 | **Individual component issue** | Independent Penpot design, Blazor implementation, CSS, demos, component docs/skill and tests | Complete public API mapping, keyboard/AT/reflow/SSR, migration and visual coverage; no implicit approval of Fluent source parity |
 | **#424 migration** | Consumer upgrade guide and deprecated-name adapters | `Default` vs `Secondary`, Danger, custom CSS overrides, Bootstrap utilities, theme nesting/portal and static assets accounted for |
 | **Final Epic #416 review** | Accepted work merged to **`bluent-v3`**; stable branch still protected | Full integration regression, maintainer-authorized v3 release plan, **separate explicit permission** before touching `Dev` |
 
 ## Known limitations / follow-up owner
 
-- **D1:** Token naming and default brand candidates are reviewed as source-aligned drafts, not approved v3 variable APIs. **Owner #418** through its own Ready/design/implementation gates.
-- **D2:** Dialog/portal CSS mode gap is reproduced, not repaired in production code. **Owner #420 / Dialog/component issues** under their own Ready gates.
+- **D1:** The opt-in v3 token bridge and its source vocabulary were implemented and verified by #418. This does not authorize removal/renaming of legacy variables or imply every component has adopted private aliases; remaining consumer migration is tracked by #424 and individual component issues.
+- **D2:** Explicit detached-surface theme ownership is implemented through immutable `PortalThemeScope` on Dialog/Drawer service configuration and live nearest-owner Popover scope. Dialog/Drawer renderer and Popover real-browser evidence are recorded by #418/#457/#459/#460. Full nested host/brand component pixel parity remains part of #424; no global theme mutation is permitted.
 - **D3:** Representative **real compiled Bluent CSS** browser override/cascade fixture has passed **7/7** checks, but combined utility conflicts and broad external consumer compatibility remain open. **Owner #424 / individual migration issues**, not blanket permission to enable layers.
 - **D4:** No removal of Bootstrap until consumer/utility parity and build size/code cleanup proofs. **Owner later explicit migration task**.
 - **D5:** Forced-colors and reduced-motion need AT/browser acceptance, especially Overlay and focused control states. **Owner individual component/a11y tasks**.

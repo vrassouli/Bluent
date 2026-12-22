@@ -65,7 +65,13 @@ availability, screen-reader handling or native Windows Contrast Themes.
    that malformed family resolves as Segoe,UI. It is a format-integrity
    repair, not a decision to replace an application font.
 
-**Still open:** target-machine optical Persian baseline, native Windows
-Contrast Themes, named screen readers, 200% and 400% application zoom/
-reflow, migration/public API signoff. PR #500 remains Draft; issue #418
-In progress. Only isolated v3 task branch -> bluent-v3 is permitted.
+**Current completion status (2026-12-23):** PR #500 merged to `bluent-v3`
+on 2026-11-25 and PR #575 completed Issue #418 on 2026-11-29. The older
+Draft / In progress lifecycle sentence is superseded by the
+[completion record](ISSUE418-COMPLETION-READINESS-2026-11-29.md).
+
+**Still open for typography/platform acceptance:** target-machine optical
+Persian baseline, native OS Persian IME composition, 200% and 400%
+application zoom/reflow and spoken assistive-technology sessions. The
+approved interim Segoe UI-first policy is not a final Persian glyph/fallback
+approval. Only isolated v3 task branch -> `bluent-v3` is permitted.
