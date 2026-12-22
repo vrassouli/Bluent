@@ -1,0 +1,18 @@
+@page "/components/mdi-tabs"
+@using Bluent.UI.Demo.Pages.Pages.Mdi
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+@layout Bluent.UI.Demo.Pages.Layout.MdiInteractiveLayout
+
+<PageTitle>MdiTab | Bluent</PageTitle>
+<div class="container-fluid pt-3">
+    <h1 class="h3">MdiTab</h1>
+    <p class="text-secondary">A document tab is rendered by MdiTabList for each open IMdiDocument. Open documents below to inspect selection, activation, close behavior, overflow, the stable TabId identity and command-manager state.</p>
+    <nav class="d-flex flex-wrap gap-3 small mb-3" aria-label="MDI component demos">
+        <a href="/components">All components</a>
+        <a href="/components/mdi-tabs">MdiTab</a>
+        <a href="/components/mdi-tab-lists">MdiTabList</a>
+        <a href="/components/mdi-tab-toolbar-items">MdiTabToolbarItem</a>
+    </nav>
+</div>
+<MdiWorkspace />

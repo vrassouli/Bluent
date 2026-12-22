@@ -1,0 +1,27 @@
+@page "/components/menu-dividers"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>MenuDivider | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="MenuDivider" Purpose="A non-interactive visual separator between MenuList command groups." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="No direct component parameters. It inherits the standard Bluent component attribute/style surface and separates adjacent MenuItem content." SourcePath="MenuDividers.razor" Notes="MenuDivider is structural and non-interactive. Its correct usage is between MenuItem entries inside a MenuList." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <h2 class="h4 mt-5">Separating command groups</h2>
+    <section class="p-4 rounded-4 shadow-2"><MenuList aria-label="Separated commands">
+        <MenuItem Title="Open" Icon="@FluentIcons.FolderOpen" OnClick="@(() => Select("Open"))" />
+        <MenuItem Title="Save" Icon="@FluentIcons.Save" OnClick="@(() => Select("Save"))" />
+        <MenuDivider />
+        <MenuItem Title="Share" Icon="@FluentIcons.Share" OnClick="@(() => Select("Share"))" />
+        <MenuItem Title="Copy link" Icon="@FluentIcons.Copy" OnClick="@(() => Select("Copy link"))" />
+    </MenuList><p class="small mt-3 mb-0" role="status" aria-live="polite">@_status</p></section>
+    <h2 class="h4 mt-5">RTL menu separator</h2>
+    <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa"><MenuList aria-label="فرمان‌ها">
+        <MenuItem Title="باز کردن" OnClick="@(() => Select("باز کردن"))" />
+        <MenuDivider Class="menu-divider-rtl-demo" Style="margin-block: 8px" title="پایان گروه اول" />
+        <MenuItem Title="راهنما" OnClick="@(() => Select("راهنما"))" />
+    </MenuList></section>
+    <p class="small text-muted mt-4">MenuDivider is structural and non-interactive. Do not assign a click handler or use it as a focus stop. Its placement and visual treatment are controlled by the enclosing MenuList.</p>
+</div></div>
+@code {
+    private string _status = "Choose a command to verify the separator does not intercept activation.";
+    private void Select(string item) => _status = $"{item} selected.";
+}

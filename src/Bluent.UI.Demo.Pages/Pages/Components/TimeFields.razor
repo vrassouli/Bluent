@@ -1,4 +1,4 @@
-@page "/components/time-fields"
+﻿@page "/components/time-fields"
 @namespace Bluent.UI.Demo.Pages.Components
 @using System.ComponentModel.DataAnnotations
 @using System.Globalization
@@ -22,6 +22,7 @@
                 <TimeField TValue="TimeOnly?" Style="width: 100%;" @bind-Value="_clockModel.Appointment"
                            id="timefield-clock"
                            Size="FieldSize.Medium"
+                           ParsingErrorMessage="Enter a valid time using HH:mm."
                            aria-describedby="timefield-clock-help">
                     <EndAddon><span aria-hidden="true">24 HOUR</span></EndAddon>
                 </TimeField>

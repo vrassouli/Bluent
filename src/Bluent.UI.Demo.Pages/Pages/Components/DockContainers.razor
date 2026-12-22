@@ -1,0 +1,11 @@
+@page "/components/dock-containers"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>DockContainer | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="DockContainer" Purpose="Presents the active DockPanel registered for a named area. A SplitPanel parent may provide resize/floating context; the IDockService owns active panel state and shared dock mode." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="DockName (required), DefaultSize, DockMode and DockModeChanged. SplitPanel is an optional cascading parameter, not a consumer-settable parameter." SourcePath="DockContainers.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="This route reuses the accepted DockPanel family workspace. Use the same DockName on DockBar and DockContainer to observe shared state. DockContainer itself does not own region geometry or resize keyboard behavior; SplitPanel does." />
+    <h2 class="h4 mt-5">Active content, pinning and floating</h2>
+    <p>The real DockPanel workspace below includes DockContainer instances in SplitPanel regions and shared dock areas. Change theme, direction and panel state to inspect the composed container behavior.</p>
+    <section class="p-3 rounded-4 shadow-2"><DockPanels /></section>
+    <p class="small text-muted mt-4">The component is deliberately shown in its production composition. A standalone DockContainer without matching DockPanel registrations would demonstrate an empty host rather than the consumer workflow.</p>
+</div></div>

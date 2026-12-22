@@ -1,4 +1,4 @@
-@page "/components/trees"
+﻿@page "/components/trees"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Demo.Pages.Components.ViewModels
 @using Bluent.UI.Demo.Pages.Pages.Components.SubComponents
@@ -76,7 +76,9 @@
                           OnItemDrop="HandleTreeItemDrop"
                           OnInsertAfter="HandleInsertAfter"
                           CanDrop="OnCanDrop"
-                          CanDrag="OnCanDrag" aria-label="Draggable computer tree">
+                          CanDrag="OnCanDrag"
+                          CanReorder="OnCanReorder"
+                          OnClick="HandleTreeItemClick" aria-label="Draggable computer tree">
                         <TreeItem Title="My Computer" Icon="@FluentIcons.Desktop" Expanded>
                             <TreeItem Title="Drive C" Icon="@FluentIcons.HardDrive" Expanded>
                                 @foreach (var item in _myComputerDataSource)
@@ -96,6 +98,7 @@
                             </TreeItem>
                         </TreeItem>
                     </Tree>
+                    <p class="small mt-3 mb-0" role="status" aria-live="polite">@_treeClickStatus</p>
                 </div>
             </div>
         </section>
@@ -787,6 +790,16 @@
 
         return false;
     }
+
+    private string _treeClickStatus = "Activate a tree row to observe Tree.OnClick.";
+
+    private Task HandleTreeItemClick(TreeItem item)
+    {
+        _treeClickStatus = $"Tree.OnClick received: {item.Title}.";
+        return Task.CompletedTask;
+    }
+
+    private bool OnCanReorder(object item) => item is TreeItemViewModel;
 
     private bool OnCanDrag(object item)
     {

@@ -1,6 +1,8 @@
-@page "/components/wizards"
+﻿@page "/components/wizards"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Components
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
 
 <PageTitle>Wizards</PageTitle>
 
@@ -155,20 +157,35 @@
             <p class="text-secondary">
                 The progress rail sits at inline-start and reflows above the panel on narrow screens.
             </p>
-            <Wizard Orientation="@Orientation.Vertical" OnDone="FinishVerticalAsync">
-                <WizardStep Title="Configure">
-                    <h3 class="mt-0">Configure</h3>
-                    <p>Choose the options required by your application.</p>
-                </WizardStep>
-                <WizardStep Title="Verify">
-                    <h3 class="mt-0">Verify</h3>
-                    <p>Check the configuration before finishing.</p>
-                </WizardStep>
-                <WizardStep Title="Complete">
-                    <h3 class="mt-0">Complete</h3>
-                    <p>The parent receives the completion callback.</p>
-                </WizardStep>
-            </Wizard>
+            <EditForm Model="_verticalWizardModel" OnValidSubmit="FinishVerticalAsync">
+                <DataAnnotationsValidator />
+                <Wizard Orientation="@Orientation.Vertical"
+                        AllowPrevious="false"
+                        DisplayStepTitles="false"
+                        LabelCancel="Exit setup"
+                        LabelDone="Create workspace"
+                        StepTitleClass="fw-semibold"
+                        SubmitWhenDone="true"
+                        CanCancel="true"
+                        OnCancel="CancelVerticalAsync">
+                    <WizardStep Title="Configure">
+                        <h3 class="mt-0">Configure</h3>
+                        <label class="d-block" for="wizard-vertical-workspace">Workspace name</label>
+                        <InputText id="wizard-vertical-workspace" class="form-control" @bind-Value="_verticalWizardModel.WorkspaceName" />
+                        <ValidationMessage For="@(() => _verticalWizardModel.WorkspaceName)" />
+                        <p class="small text-secondary mt-2">This one-way setup flow keeps Previous disabled and hides step titles visually while retaining the accessible progress labels.</p>
+                    </WizardStep>
+                    <WizardStep Title="Verify">
+                        <h3 class="mt-0">Verify</h3>
+                        <p>Workspace: @_verticalWizardModel.WorkspaceName</p>
+                        <p>Check the configuration before finishing.</p>
+                    </WizardStep>
+                    <WizardStep Title="Complete">
+                        <h3 class="mt-0">Complete</h3>
+                        <p>The Done button submits the surrounding EditForm.</p>
+                    </WizardStep>
+                </Wizard>
+            </EditForm>
             <p class="mt-3 mb-0" role="status" aria-live="polite">@_verticalStatus</p>
         </section>
     </div>
@@ -186,6 +203,7 @@
     private string _memberEmails = string.Empty;
     private string _status = "Complete the account step to begin.";
     private string _verticalStatus = "Ready.";
+    private VerticalWizardModel _verticalWizardModel = new();
 
     private bool CanContinue =>
         _currentStep != 1 || !string.IsNullOrWhiteSpace(_workspaceName);
@@ -220,10 +238,22 @@
         return Task.CompletedTask;
     }
 
-    private Task FinishVerticalAsync()
+    private Task FinishVerticalAsync(EditContext _)
     {
-        _verticalStatus = "Vertical workflow completed.";
+        _verticalStatus = $"EditForm submitted for workspace: {_verticalWizardModel.WorkspaceName}.";
         return Task.CompletedTask;
+    }
+
+    private Task CancelVerticalAsync()
+    {
+        _verticalStatus = "Vertical setup cancelled.";
+        return Task.CompletedTask;
+    }
+
+    private sealed class VerticalWizardModel
+    {
+        [Required(ErrorMessage = "Enter a workspace name before creating the workspace.")]
+        public string WorkspaceName { get; set; } = string.Empty;
     }
 
     private Task ResetAsync()

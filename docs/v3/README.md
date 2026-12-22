@@ -1,4 +1,4 @@
-# Bluent v3 — canonical documentation entry
+﻿# Bluent v3 — canonical documentation entry
 
 > **Work in progress.** This documentation describes the isolated `bluent-v3` program, not a released product. The supported 2.x packages and usage instructions remain under [current documentation](../README.md). Do **not** treat a draft design token, Penpot variant, or research demo as a supported v3 consumer API.
 
@@ -173,3 +173,13 @@ The Chart Legend reference (components/chart-legend.md), design/API contract (de
 The independent [YScale reference](components/chart-y-scale.md), [design/API contract](design/CHART-Y-SCALE-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/CHART-Y-SCALE-API-ASSET-INVENTORY.md), [migration M113](design/MIGRATION-IMPACT-LEDGER.md), [evidence](quality/evidence/issue-536/README.md), [AI review](quality/reviews/issue-536.md) and [task Skill](../../.agents/skills/bluent-v3-chart-y-scale/SKILL.md) document the Chart.js vertical value-axis child. YScale preserves the existing inherited Display/Text API and ChartScale key `y`, adds no standalone markup or axis-specific assets, and delegates canvas semantics, focus, keyboard, theme, RTL and responsive behavior to Chart. Owned Penpot Page 129 includes editable API/anatomy, vertical numeric values, RTL and accessibility-ownership boards. This is isolated unreleased v3 work; existing 2.x consumer docs remain authoritative for released packages.
 - **Rect (#538, implementation and delegated AI review complete; in Review; exact-head CI pending after base sync; unreleased):** [canonical reference](components/rect.md), [design/API contract](design/RECT-DESIGN-AND-API-CONTRACT.md), [API inventory](design/RECT-API-ASSET-INVENTORY.md), [evidence](quality/evidence/issue-538/README.md), [AI review](quality/reviews/issue-538.md) and [task Skill](../../.agents/skills/bluent-v3-rect/SKILL.md). Preserves the nine source-backed parameters; fixes pointer-down origin loss in shared ElementSelection. Reuses /components/basic-shapes. Owned Penpot Page 134 has three editable boards reviewed by AI; design acceptance is recorded as AI REVIEWED · DESIGN ACCEPTED.
 - **MasterContainer (#548, implementation in progress; unreleased):** [canonical reference](components/master-container.md), [design/API contract](design/MASTERCONTAINER-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](design/MASTERCONTAINER-API-ASSET-INVENTORY.md), [migration M116](design/MIGRATION-IMPACT-LEDGER.md), [quality evidence](quality/evidence/issue-548/README.md) and [task Skill](../../.agents/skills/bluent-v3-mastercontainer/SKILL.md). It preserves the existing seven direct parameters and adds no service host. The dedicated /components/master-containers showcase demonstrates both fragments, controlled responsive Drawer behavior, inherited root attributes and RTL. OnClose is awaited; no modal semantics are inferred from DrawerHeader. Existing 2.x reference remains authoritative for released consumers.
+
+
+## Component Demo coverage and discovery (Issue #421)
+
+- [Component directory information architecture](design/COMPONENT-DEMO-INFORMATION-ARCHITECTURE.md)
+- [Dedicated Demo route/API coverage](quality/COMPONENT-DEMO-COVERAGE.md)
+- [Generated route/API ledger](quality/COMPONENT-DEMO-ROUTE-LEDGER.json)
+- [Issue #421 evidence checkpoint](quality/evidence/issue-421/README.md)
+
+The route/API inventory is separate from the Component Lab representative-pilot and 66-family acceptance ledgers.

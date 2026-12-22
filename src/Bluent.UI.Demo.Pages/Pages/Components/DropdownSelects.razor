@@ -1,4 +1,4 @@
-@page "/components/dropdown-selects"
+﻿@page "/components/dropdown-selects"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Demo.Pages.Components.ViewModels
 @using Microsoft.AspNetCore.Components.Web.Virtualization
@@ -126,6 +126,7 @@
             <DropdownSelect @ref="_customDropdown"
                             TValue="string"
                             Options="_customOptions"
+                            EmptyMessage="No workstreams available"
                             ClearOption="ClearCustomSelection"
                             Class="w-100"
                             aria-label="Choose a workstream">

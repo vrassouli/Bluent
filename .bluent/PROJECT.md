@@ -1,11 +1,10 @@
-## 2026-12-22 Demo Charts navigation #742 — fix and local acceptance
+﻿## 2026-12-22 Demo Charts navigation #742 — completed integration
 
-- Issue #742 is **In progress** in GitHub Project #5 (P2 / M). Work is isolated on `v3/issue-742-demo-charts-navigation`, created from `bluent-v3`; PR base is `bluent-v3` only. No `Dev`, `main`, stable/2.x, package release or deployment changes.
-- Root cause: `DemoPageTransition` keyed the wrapper containing `@Body` from `RouteKey`, causing a second full routed-subtree remount on each route change in addition to Router ownership. The Charts/Gauge asynchronous JS initializers could then query a removed canvas/host. The source fix keeps the wrapper stable and replays its existing entrance animation on the wrapper after render; reduced-motion is respected. No Chart/Gauge API or Chart.js changes.
-- Validation: focused `DemoNavigationRouteTests` 2/2; Demo.Pages Release build, WebAssembly Demo Debug build and SSR Demo Debug build all 0 warnings / 0 errors; full Release solution build 0 warnings / 0 errors; full Release tests 1,105/1,105; Docs contract 0 findings; Skills contract 0 errors; Markdown links 684 files; diff check clean.
-- Edge/WebAssembly and Chrome/WebAssembly runtime probes each passed **71/71**: Home → Charts; Sliders, Trees, TreeItem, DockPanel and SplitPanel; return to Charts; three Charts ↔ Diagrams cycles; stable wrapper identity; 16 live chart canvases and Gauge; direct URL and refresh. Every page rendered its real showcase content, the wrapper stayed the same DOM node, there were zero JS/Blazor exceptions or application network failures, and both isolated browser profiles were cleaned. The local .NET hot-reload-settings 404 is an optional tooling endpoint, not an application asset failure. Reports/screenshots: `docs/v3/quality/evidence/issue-742/runtime/`.
-- Editable route/lifecycle flow map: owned Penpot **Bluent v3 Design System**, Page 140, board `59611a4e-fe50-805d-8009-2272da940e7c`. Review/design notes are AI-performed, not independent human designer sign-off, pixel-diff, native Windows Contrast Themes, or spoken screen-reader acceptance.
-- Dedicated Chrome/Edge hosted browser workflow: `.github/workflows/v3-issue-742-demo-navigation.yml`. Keep the actual Project #5 status **In progress** until the task PR and exact-head hosted CI are ready; then advance through Review. Merge only into `bluent-v3` after acceptance.
+- PR #742 is merged into `bluent-v3` at `2f64ca53d7ada07079ad2b86c57579a67d8eb358`; scope and acceptance evidence are retained in `docs/v3/quality/evidence/issue-742/README.md`.
+- Stable-wrapper lifecycle fix prevents route transitions from remounting the subtree containing `@Body`, while replaying the existing entrance animation and honoring reduced motion. No Chart/Gauge public API or Chart.js change.
+- Chrome and Edge WebAssembly probes each passed 71/71; full Release solution tests passed 1,105/1,105. Evidence is specific to those tested environments; no native Contrast Themes or spoken screen-reader certification is claimed.
+- Only `bluent-v3` was changed. Existing 2.x, `Dev`, `main`, package publication and deployment remain untouched.
+
 ## 2026-12-21 Fluent parity audit #552 — closeout review checkpoint
 
 - Retrospective audit deliverable is complete and has a delegated AI acceptance record at `docs/v3/quality/reviews/issue-552.md`; matrix/report/README cross-link it. All 18 families have issue/PR/source/API/upstream/design/evidence references, a bounded disposition and next action.
@@ -1687,3 +1686,11 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Delegated AI source/design review is recorded on PR #731; this is not represented as a human reviewer or independent designer sign-off. Penpot was read structurally because export failed; no pixel-diff certification is claimed. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance were not performed.
 - Task branch was automatically deleted after merge. No `Dev`, `main`, stable/2.x merge, package publication, release or deployment occurred.
 - Evidence: `docs/v3/quality/evidence/issue-667/README.md`; task Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
+
+## 2026-12-22 Issue #421 — Component Demo route/API final delivery checkpoint
+
+- Task branch `v3/issue-421-component-lab-coverage-completion` and PR #743 target `bluent-v3`; final integration is gated on successful exact-head CI after reconciling PR #742.
+- Completed census: 106 public candidates, comprising 102 direct API routes and four explicitly approved consumer-composition specimens (Dialog, Toast, Containers and MdiTab); zero missing, partial or pending candidates. This is distinct from the shared Component Lab’s 18 representative pilots / 66-family queue and does not claim all 66 families accepted.
+- Delivered the Component Directory and detailed route pages, machine-readable coverage ledger, fail-closed audit/regression suite, documentation, approved composition overrides and retained design/runtime/review evidence (`docs/v3/quality/evidence/issue-421/`).
+- Pre-reconciliation PR head: 69 hosted checks passed, seven conditional skips, zero failures. Exact-head validation must be repeated after integration-base reconciliation.
+- Keep the task limited to `bluent-v3`; no `Dev`, `main`, 2.x, stable package, release or deployment changes.

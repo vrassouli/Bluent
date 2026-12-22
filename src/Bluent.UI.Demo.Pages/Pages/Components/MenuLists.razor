@@ -1,0 +1,40 @@
+@page "/components/menu-lists"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>MenuList | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="MenuList" Purpose="A menu surface that owns cascading context and coordinates its MenuItem, MenuItemGroup and MenuDivider children." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="ChildContent (RenderFragment). MenuItem receives MenuList and Popover as cascading parameters; do not set these manually." SourcePath="MenuLists.razor" Notes="MenuList provides cascading menu/popover context to its child entries. It is the required parent for the child components demonstrated here." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <h2 class="h4 mt-5">Nested menu composition</h2>
+    <section class="p-4 rounded-4 shadow-2"><MenuList aria-label="Project actions">
+        <MenuItem Title="Create document" Icon="@FluentIcons.DocumentAdd" OnClick="CreateDocument" />
+        <MenuItemGroup Title="Organize">
+            <MenuItem Title="Move to folder" Icon="@FluentIcons.Folder" OnClick="MoveDocument" />
+            <MenuItem Title="Share" Icon="@FluentIcons.Share" OnClick="ShareDocument" />
+        </MenuItemGroup>
+        <MenuDivider />
+        <MenuItem Title="More options" Icon="@FluentIcons.MoreHorizontal">
+            <MenuList aria-label="More project options">
+                <MenuItem Title="Archive" OnClick="ArchiveDocument" />
+                <MenuItem Title="Delete" OnClick="DeleteDocument" />
+            </MenuList>
+        </MenuItem>
+    </MenuList>
+    <p class="small mt-3 mb-0" role="status" aria-live="polite">@_lastAction</p></section>
+    <h2 class="h4 mt-5">RTL menu</h2>
+    <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa"><MenuList aria-label="دستورهای پرونده">
+        <MenuItem Title="ایجاد پرونده" OnClick="CreateDocument" />
+        <MenuItem Title="اشتراک‌گذاری" OnClick="ShareDocument" />
+        <MenuDivider />
+        <MenuItem Title="بایگانی" OnClick="ArchiveDocument" />
+    </MenuList></section>
+    <p class="small text-muted mt-4">The component owns the menu role and CascadingValue. Keep focus traversal, submenu popover positioning and dismissal in the menu family; do not recreate those behaviors in the consumer.</p>
+</div></div>
+@code {
+    private string _lastAction = "Choose a menu command.";
+    private void CreateDocument() => _lastAction = "Create document selected.";
+    private void MoveDocument() => _lastAction = "Move to folder selected.";
+    private void ShareDocument() => _lastAction = "Share selected.";
+    private void ArchiveDocument() => _lastAction = "Archive selected.";
+    private void DeleteDocument() => _lastAction = "Delete selected.";
+}

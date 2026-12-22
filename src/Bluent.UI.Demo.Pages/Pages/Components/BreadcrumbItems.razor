@@ -1,0 +1,23 @@
+@page "/components/breadcrumb-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>BreadcrumbItem | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="BreadcrumbItem" Purpose="A single location in a Breadcrumb trail. The parent owns list semantics, separators and the current-location boundary; each item supplies its title, optional route and icon." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title (required), Href, Target and Icon. Inherited component attributes remain available. A current item has no Href; linked ancestors use native navigation." SourcePath="BreadcrumbItems.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="BreadcrumbItem has no click EventCallback. Use Href for navigation and let the parent Breadcrumb render the current item as text. External targets should be paired with rel=noopener noreferrer at the application link boundary." />
+    <h2 class="h4 mt-5">Navigation trail</h2>
+    <section class="p-4 rounded-4 shadow-2"><Breadcrumb aria-label="Location in workspace" Size="BreadcrumbSize.Large">
+        <BreadcrumbItem Title="Home" Href="/" Icon="@FluentIcons.Home" />
+        <BreadcrumbItem Title="Projects" Href="/projects" Icon="@FluentIcons.Folder" />
+        <BreadcrumbItem Title="Design system" Href="/projects/design-system" />
+        <BreadcrumbItem Title="ASP.NET Core docs" Href="https://learn.microsoft.com/aspnet/core/blazor/components" Target="_blank" />
+        <BreadcrumbItem Title="Component review" />
+    </Breadcrumb></section>
+    <h2 class="h4 mt-5">RTL trail</h2>
+    <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa"><Breadcrumb aria-label="مسیر صفحه">
+        <BreadcrumbItem Title="خانه" Href="/" Icon="@FluentIcons.Home" />
+        <BreadcrumbItem Title="کتابخانهٔ کامپوننت‌ها" Href="/components" />
+        <BreadcrumbItem Title="آیتم مسیر" />
+    </Breadcrumb></section>
+    <p class="small text-muted mt-4">Target is the native anchor target attribute. The current item intentionally has no Href, preventing a misleading self-link and preserving the parent list's current-page semantics.</p>
+</div></div>

@@ -1,10 +1,11 @@
-## 2026-12-22 Demo Charts navigation #742 — current continuation
+﻿## 2026-12-22 Demo Charts navigation #742 — completed integration
 
-- Continue in `C:\Projects\Bluent-issue742`, branch `v3/issue-742-demo-charts-navigation`, based on `bluent-v3`. Original checkout `C:\Projects\Bluent` remains on the unrelated #655 branch and must not be reset/cleaned. Project #5 is In progress (P2/M); PR and exact-head CI are the remaining delivery gates.
-- Root cause/fix and source locations are recorded in `.bluent/PROJECT.md` and `docs/v3/quality/evidence/issue-742/README.md`. The route key must not key/remount the wrapper containing `@Body`; replay animation on the stable wrapper only.
-- Local checks: focused route tests 2/2; full Release solution 1,105/1,105 tests and 0 warnings/errors; Docs/Skills/Markdown/diff contracts clean. Chrome and Edge WebAssembly probe reports each show 71/71 and `cleanup.profileRemoved=true` under `docs/v3/quality/evidence/issue-742/runtime/`; both verify Sliders, Trees, TreeItem, DockPanel and SplitPanel from sidebar navigation as well as Charts/Diagrams.
-- Penpot Page 140 / board `59611a4e-fe50-805d-8009-2272da940e7c` documents the confirmed cause and accepted ownership boundary. No human designer, native Contrast Themes, or spoken AT sign-off is claimed.
-- Next: final exact-head review, commit/push this task branch, open PR against `bluent-v3`, run and verify hosted CI, then update Project #5/issue according to the actual PR/merge result. Never merge to `Dev`, `main`, or 2.x/release branches.
+- Merged into `bluent-v3` via PR #742 at `2f64ca53d7ada07079ad2b86c57579a67d8eb358`.
+- Root cause was a keyed route-transition wrapper remounting the subtree containing `@Body`; the fix keeps the wrapper stable and replays its existing entrance animation after render, respecting reduced motion. No Chart/Gauge API or Chart.js behavior was changed.
+- Chrome and Edge WebAssembly navigation probes passed 71/71 each; full Release solution validation recorded 1,105/1,105 tests. Retained details and captures: `docs/v3/quality/evidence/issue-742/README.md` and its `runtime/` folder.
+- Penpot Page 140 documents the route/lifecycle ownership boundary. Review notes are AI-performed; no independent human designer, native Contrast Themes, or spoken assistive-technology sign-off is claimed.
+- The change is confined to `bluent-v3`; no `Dev`, `main`, stable/2.x, package release, or deployment action was taken.
+
 ## 2026-12-21 Fluent Parity Audit #552 — latest continuation checkpoint
 
 - Baseline was a clean MacBook checkout of bluent-v3 at abd09f819d5991fa8a9610429ec9289025529421; all new work is isolated on v3/issue-552-fluent-parity-audit-rebuild. dev, main and the archived issue-552-fluent-parity-audit remote branch are preserved.
@@ -428,3 +429,11 @@ Restored the stable Toolbar demo dropdown name Open menu because the shared Menu
 - Docs contract: 0 findings; Skills contract: 0 errors; Markdown links: 506 files; Sass and git diff --check pass.
 - Browser acceptance: 96/96 across Chrome/Edge x WebAssembly/production InteractiveServer, with zero runtime errors and failed network responses.
 - Only exact-head hosted CI and the separate maintainer-approved final integration into bluent-v3 remain; no Dev/main/v2.x merge, NuGet publish or deployment is authorized.
+
+## 2026-12-22 Issue #421 — Component Demo route/API final delivery checkpoint
+
+- Task branch: `v3/issue-421-component-lab-coverage-completion`; PR #743 targets `bluent-v3`. The branch is being reconciled with the latest `bluent-v3` integration commit before final exact-head CI.
+- The source-driven census covers 106 public component candidates: 102 direct-API routes and four explicitly approved consumer-composition specimens (Dialog, Toast, Containers and MdiTab). There are no remaining missing, partial or pending candidates. The shared Component Lab’s 18 representative pilots / 66-family queue remain a separate measure and are not represented as full-family acceptance.
+- Dedicated routes, Component Directory, machine-readable coverage ledger, fail-closed auditor/regressions, documentation, approved composition overrides and retained browser/design/review evidence are delivered. See `docs/v3/quality/evidence/issue-421/README.md` and `AI-REVIEW.md`.
+- The pre-reconciliation exact head passed 69 hosted checks with seven conditional skips and no failures. Because `bluent-v3` advanced with PR #742, rerun the full relevant checks on the reconciled PR head before merge.
+- No changes to `Dev`, `main`, stable/2.x packages, releases or deployments are in scope.

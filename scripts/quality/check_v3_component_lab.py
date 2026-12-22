@@ -50,7 +50,6 @@ def validate_selectfield_source_contract(sel_source: str) -> None:
     )
 
 
-
 def validate_fluent_parity_retro_audit(
     retro: dict,
     original_families: list[dict],
@@ -92,6 +91,8 @@ def validate_fluent_parity_retro_audit(
         "rtl", "demo", "tests", "evidence", "disposition", "gaps", "nextAction",
     }
 
+    wave_counts = {name: 0 for name in ("A", "B", "C", "D")}
+
     for entry in families:
         family = entry["family"]
         assert family in issue_by_family
@@ -99,6 +100,7 @@ def validate_fluent_parity_retro_audit(
         assert entry["issue"] not in seen_issues, "retrospective issue mapping must be one-to-one"
         seen_issues.add(entry["issue"])
         assert entry.get("wave") in {"A", "B", "C", "D"}
+        wave_counts[entry["wave"]] += 1
         assert isinstance(entry.get("pullRequests"), list) and entry["pullRequests"]
         assert all(isinstance(pr, int) and pr > 0 for pr in entry["pullRequests"])
 
@@ -116,6 +118,8 @@ def validate_fluent_parity_retro_audit(
             for relative_path in paths:
                 assert isinstance(relative_path, str) and relative_path.strip()
                 assert (root / relative_path).is_file(), f"{family}: missing {field} file {relative_path}"
+
+    assert wave_counts == {"A": 5, "B": 6, "C": 4, "D": 3}
 
     summary = audit.get("summary")
     assert isinstance(summary, dict)
@@ -151,7 +155,6 @@ def validate_fluent_parity_retro_audit(
         "0 confirmed source defects", "0/18 have blanket Fluent parity approval",
     ):
         assert claim in doc_text, f"retrospective audit documentation is missing: {claim}"
-
 
 def validate_platform_gate(data: dict, queue: dict) -> None:
     """Keep shared Lab platform evidence separate from per-family acceptance."""
@@ -1182,8 +1185,8 @@ def check() -> int:
     assert 'Class="lab-color-preview-icon" aria-hidden="true"' in source
     assert 'Class="lab-color-preview-monochrome" aria-hidden="true"' in source
     assert "browser-lab-pilot:" in flow and "mode: [WebAssembly, Server]" in flow
-    # #552: Validate the current v2 retrospective audit as a separate evidence ledger.
-    # Its scoped dispositions must remain independent of representative Component Lab pilots.
+    # #552: Validate the schema-v2 retrospective audit as a separate evidence ledger.
+    # Its bounded dispositions must remain independent of representative Component Lab pilots.
     retro_path = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.json"
     retro_doc = ROOT / "docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.md"
     retro = json.loads(retro_path.read_text(encoding="utf-8"))

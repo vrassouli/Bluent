@@ -60,7 +60,20 @@
                 Reorderable="@_reorderable"
                 TabOrder="_tabOrder"
                 TabOrderChanged="OnTabOrderChanged"
-                Class="h-100 overflow-auto mdi-document-tabs" />
+                Class="h-100 overflow-auto mdi-document-tabs">
+        <EmptyContent>
+            <div class="p-4 text-secondary" role="status">
+                @if (_rtl)
+                {
+                    <span>هنوز سندی باز نیست. برای بازکردن سند موجود یا ساخت سند جدید از فرمان‌های نوار ابزار استفاده کنید.</span>
+                }
+                else
+                {
+                    <span>No documents are open. Use the toolbar actions above to open an existing document or create a new one.</span>
+                }
+            </div>
+        </EmptyContent>
+    </MdiTabList>
 </div>
 
 <Containers />

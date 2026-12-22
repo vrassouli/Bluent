@@ -432,7 +432,25 @@
             </TabList>
         </section>
 
-        <h3>Urls</h3>
+        <h3>Empty state and dynamic tab registration</h3>
+        <section class="p-7 rounded-5 shadow-3 mb-6">
+            <Button Text="Add workspace tab" OnClick="AddDynamicTab" Disabled="@_dynamicTabAdded" />
+            <TabList OnTabAdded="OnDynamicTabAdded" aria-label="Dynamic workspace tab example">
+                <EmptyContent>
+                    <p class="p-3 mb-0 text-body-secondary">No workspace tabs have been opened yet.</p>
+                </EmptyContent>
+                <ChildContent>
+                    @if (_dynamicTabAdded)
+                    {
+                        <Tab Text="New workspace">
+                            <p class="mb-0">This tab was added by the parent and registered with TabList.</p>
+                        </Tab>
+                    }
+                </ChildContent>
+            </TabList>
+            <p class="small mt-3 mb-0" role="status">@_dynamicTabStatus</p>
+        </section>
+
         <p>These are route links, not panel tabs. Each anchor keeps native navigation and an accessible name from MenuLabel.</p>
         <section class="p-7 rounded-5 shadow-3">
             <TabList Orientation="Orientation.Vertical">
@@ -449,9 +467,19 @@
 
 @code {
     int _selectedTabIndex;
+    bool _dynamicTabAdded;
+    string _dynamicTabStatus = "The list is empty. Add a tab to observe OnTabAdded.";
     int? _horizontalTablistWidth;
     int? _verticalTablistHeight;
 
-    string? HorizontalTablistWidth => _horizontalTablistWidth == null ? "" : $"width: {_horizontalTablistWidth}px";
+    private void AddDynamicTab() => _dynamicTabAdded = true;
+
+    private Task OnDynamicTabAdded(int index)
+    {
+        _dynamicTabStatus = $"OnTabAdded received index {index}.";
+        return Task.CompletedTask;
+    }
+
+        string? HorizontalTablistWidth => _horizontalTablistWidth == null ? "" : $"width: {_horizontalTablistWidth}px";
     string? VerticalTablistHeight => _verticalTablistHeight == null ? "" : $"height: {_verticalTablistHeight}px";
 }

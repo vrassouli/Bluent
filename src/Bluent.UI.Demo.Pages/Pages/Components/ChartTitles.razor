@@ -1,0 +1,21 @@
+@page "/components/chart-titles"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Title | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Title" Purpose="Configures the title plugin inside a parent Chart. The chart remains the owning visualization and accessibility surface." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Text (required), Display, Family, Size, Weight, Style, Bottom, Left, Right and Top. Chart is the required cascading parent." SourcePath="ChartTitles.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Title is a child configuration for Chart.js. Keep the chart's aria-label descriptive even when the visible title is hidden. Chart.js controls the layout and typography rendering." />
+    <h2 class="h4 mt-5">Live title properties</h2>
+    <section class="p-4 rounded-4 shadow-2"><div class="row g-3 mb-3"><div class="col-12"><label for="chart-title-text" class="form-label">Text</label><input id="chart-title-text" class="form-control" @bind="_text" @bind:event="oninput" /></div><div class="col-6"><label for="chart-title-size" class="form-label">Size</label><input id="chart-title-size" class="form-control" type="number" min="8" max="36" @bind="_size" /></div><div class="col-6"><label for="chart-title-weight" class="form-label">Weight</label><select id="chart-title-weight" class="form-select" @bind="_weight"><option>normal</option><option>bold</option></select></div></div>
+        <label class="form-check mb-3"><input class="form-check-input" type="checkbox" @bind="_display" /> Display title</label>
+        <Chart role="img" aria-label="Chart with configurable title"><Title Text="@_text" Display="@_display" Family="Arial" Size="@_size" Weight="@_weight" Style="normal" Bottom="12" Left="4" Right="4" Top="4" /><Dataset Data="@_values" Label="Requests" BorderColor="#1267B4" BackgroundColor="rgba(18,103,180,.25)" /></Chart>
+    </section>
+</div></div>
+@code {
+    private string _text = "Monthly requests";
+    private int _size = 18;
+    private string _weight = "bold";
+    private bool _display = true;
+    private readonly Dictionary<string,double> _values = new() { ["Jan"] = 120, ["Feb"] = 146, ["Mar"] = 132, ["Apr"] = 178, ["May"] = 195 };
+}

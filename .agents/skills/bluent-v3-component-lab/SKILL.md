@@ -1,4 +1,4 @@
-# Component Lab (#421) contributor guide
+﻿# Component Lab (#421) contributor guide
 
 Follow GitHub Project #5 Backlog to Ready to In progress lifecycle.
 Only develop on task branches targeting bluent-v3; never stable Dev.
@@ -199,3 +199,18 @@ Fluent design/user approval, Penpot source mutation,
 public API migration, named OS AT or release readiness.
 
 For the current platform-vs-family boundary and exact merged platform evidence, read [COMPONENT-LAB-ACCEPTANCE.md](../../../docs/v3/quality/COMPONENT-LAB-ACCEPTANCE.md). A representative pilot must never be reported as accepted Fluent v3 component work.
+
+
+## Issue #421 dedicated Demo route/API audit (2026-12-21)
+
+The 18 representative Lab pilots, 66-family roadmap queue, and 106 public-candidate route/API inventory are three distinct datasets. Never copy one count into another or label a family accepted because it has a route. The issue-specific audit artifacts are:
+
+- `docs/v3/quality/COMPONENT-DEMO-ROUTE-LEDGER.json` (generated source of truth)
+- `docs/v3/quality/COMPONENT-DEMO-ROUTE-OVERRIDES.json` (documented candidate exceptions; approval must remain null until real owner disposition)
+- `docs/v3/quality/COMPONENT-DEMO-COVERAGE.md` (human-readable status)
+- `docs/v3/design/COMPONENT-DEMO-INFORMATION-ARCHITECTURE.md` (route/navigation design decisions and design provenance)
+- `docs/v3/quality/evidence/issue-421/README.md` (commands and evidence boundaries)
+
+Run `python3 scripts/quality/audit_v3_component_demos.py --write` after intentional route/API changes, `--check` in CI, and `python3 -m unittest discover -s scripts/quality -p 'test_v3_component_demos.py' -v`. The auditor derives direct and inherited `[Parameter]` declarations separately from cascading context, recognizes binding triples, boolean attributes and named RenderFragment slots, traces local wrappers/package Razor children, and records `[Obsolete]` compatibility aliases without requiring a new example to promote them. Keep the compiled contract count pinned and update it only with an intentional census change and corresponding review. Exceptions require a source-backed reason and evidence; never invent approval.
+
+The 2026-12-21 source checkpoint is 102/106 public candidates with direct API coverage and four exception candidates (Dialog service surface, Toast service surface, singleton Containers host, internal MdiTab child renderer). It is not a browser, refresh, published Pages, visual parity, native contrast or spoken AT pass. The Component Lab root status remains `pilot_incomplete`; family acceptance remains `representative_only`; accepted family count remains zero.

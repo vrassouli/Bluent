@@ -1,6 +1,7 @@
-@page "/components/drawing-canvases"
+﻿@page "/components/drawing-canvases"
 @namespace Bluent.UI.Demo.Pages.Components
 @using Bluent.UI.Demo.Pages.Pages.Components.DrawingCanvasComponents
+@using Bluent.UI.Diagrams.Elements
 @using Bluent.UI.Diagrams.Tools
 @using Bluent.UI.Diagrams.Tools.Drawings.Basic
 
@@ -50,8 +51,11 @@
                    Tool="Tool"
                    Selection="Core.SelectionMode.Multiple"
                    OnToolOperationCompleted="ToolOperationCompleted"
+                   OnSelectionChanged="OnDrawingSelectionChanged"
                    CommandManager="_commandManager"
                    SnapSize="10"
+                   SelectionPadding="12"
+                   AllowOptions
                    aria-label="Freeform drawing canvas"
                    AllowDrag
                    AllowPan
@@ -71,5 +75,17 @@
 
         </ChildContent>
     </DrawingCanvas>
+    <p class="small mt-2 mb-0" role="status" aria-live="polite">@_selectionStatus</p>
 </Stack>
 </div>
+
+@code {
+    private string _selectionStatus = "Select one or more shapes to observe OnSelectionChanged.";
+
+    private Task OnDrawingSelectionChanged(IEnumerable<IDrawingShape> selectedElements)
+    {
+        var selectedCount = selectedElements.Count();
+        _selectionStatus = $"OnSelectionChanged reported {selectedCount} selected shape(s).";
+        return Task.CompletedTask;
+    }
+}

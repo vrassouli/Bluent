@@ -1,0 +1,25 @@
+@page "/components/chart-legends"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Charts.Components
+@using Bluent.UI.Charts.ChartJs
+
+<PageTitle>Legend | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="Legend" Purpose="Configures the legend plugin for a parent Chart. Dataset labels supply legend entries; Legend controls placement and visibility." Package="Bluent.UI.Charts" Namespace="Bluent.UI.Charts.Components" ApiSummary="Display (bool) and Position (Chart.js Position enum). Chart is the required cascading parent." SourcePath="ChartLegends.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Legend is not an independent chart surface. The chart owner and datasets provide accessible naming and semantic data alternatives; hiding the legend does not remove series values." />
+    <h2 class="h4 mt-5">Position and visibility</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <div class="row g-3 mb-3"><div class="col-6"><label class="form-label" for="legend-position">Position</label><select id="legend-position" class="form-select" @bind="_position"><option value="Top">Top</option><option value="Bottom">Bottom</option><option value="Left">Left</option><option value="Right">Right</option></select></div><div class="col-6 d-flex align-items-end"><label class="form-check"><input class="form-check-input" type="checkbox" @bind="_display" /> Display legend</label></div></div>
+        <Chart role="img" aria-label="Revenue chart with configurable legend location">
+            <Title Text="Quarterly revenue" /><Legend Position="@PositionValue" Display="@_display" /><XScale Text="Quarter" /><YScale Text="Revenue" />
+            <Dataset Data="@_actual" Label="Actual" ChartType="ChartType.Bar" BorderColor="#1267B4" BackgroundColor="rgba(18,103,180,.25)" />
+            <Dataset Data="@_forecast" Label="Forecast" ChartType="ChartType.Line" BorderColor="#A33A85" Smooth />
+        </Chart>
+    </section>
+</div></div>
+@code {
+    private string _position = "Bottom";
+    private bool _display = true;
+    private Position PositionValue => Enum.Parse<Position>(_position);
+    private readonly Dictionary<string,double> _actual = new() { ["Q1"] = 12, ["Q2"] = 18, ["Q3"] = 16, ["Q4"] = 23 };
+    private readonly Dictionary<string,double> _forecast = new() { ["Q1"] = 14, ["Q2"] = 17, ["Q3"] = 20, ["Q4"] = 22 };
+}

@@ -1,4 +1,4 @@
-@using Bluent.UI.Components
+﻿@using Bluent.UI.Components
 
 
 
@@ -28,8 +28,19 @@
                     <TreeItem Title="Ruzin" Icon="@FluentIcons.Folder" />
                 </TreeItem>
                 <TreeItem Title="Shared workspace" Icon="@FluentIcons.Folder" />
+                <TreeItem Title="Lazy project record"
+                          Data="@_lazyProjectData"
+                          DragData="GetLazyProjectDragData"
+                          Expandable
+                          @bind-Expanded="_lazyProjectExpanded">
+                    @if (_lazyProjectExpanded)
+                    {
+                        <TreeItem Title="Loaded child record" />
+                    }
+                </TreeItem>
             </Tree>
             <p id="treeitem-last-activated" class="mt-4 mb-0" role="status">@_lastActivated</p>
+            <p class="small mt-2 mb-0" role="status">Data: @_lazyProjectData · ExpandedChanged: @(_lazyProjectExpanded ? "expanded" : "collapsed")</p>
         </section>
 
         <h2>Checkbox modes</h2>
@@ -99,6 +110,10 @@
 
 @code {
     private bool? _sourceChecked;
+    private readonly object _lazyProjectData = new { Id = 42, Name = "Lazy project record" };
+    private bool _lazyProjectExpanded;
+
+    private object GetLazyProjectDragData() => _lazyProjectData;
     private string _lastActivated = "Activate Release notes to see the item callback.";
     private string _checkMessage = "Toggle Review source to see the nullable check-state callback.";
 

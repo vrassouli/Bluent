@@ -1,0 +1,42 @@
+@page "/components/menu-items"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>MenuItem | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-md-75 m-auto">
+    <ShowcaseHeader Title="MenuItem" Purpose="A command, navigation entry or submenu trigger rendered inside its cascading MenuList." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title (required), OnClick, ChildContent, Icon, Checked, Data and Href. MenuList and Popover are cascading context, not public settable parameters." SourcePath="MenuItems.razor" Notes="MenuItem is a consumer child of MenuList. The examples distinguish commands, links, checked state and a nested submenu." SourceBranch="v3/issue-421-component-lab-coverage-completion" />
+    <h2 class="h4 mt-5">Command, link, checked and submenu patterns</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <MenuList aria-label="MenuItem API patterns">
+            <MenuItem Title="Run report" Icon="@FluentIcons.Play" Data="@_reportContext" OnClick="RunReport" />
+            <MenuItem Title="Show totals" Icon="@FluentIcons.Calculator" Checked="@_showTotals" OnClick="ToggleTotals" />
+            <MenuItem Title="Open documentation" Icon="@FluentIcons.Document" Href="/components/menus#menulist-keyboard-showcase" />
+            <MenuItem Title="Export" Icon="@FluentIcons.Save">
+                <ChildContent>
+                <MenuList aria-label="Export formats">
+                    <MenuItem Title="CSV" OnClick="@(() => SelectExport("CSV"))" />
+                    <MenuItem Title="Excel" OnClick="@(() => SelectExport("Excel"))" />
+                </MenuList>
+                </ChildContent>
+            </MenuItem>
+        </MenuList>
+        <p class="small mt-3 mb-0" role="status" aria-live="polite">@_status</p>
+    </section>
+    <h2 class="h4 mt-5">Disabled and RTL</h2>
+    <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa">
+        <MenuList aria-label="فرمان‌های کاربری">
+            <MenuItem Title="نمایش پرونده" OnClick="RunReport" />
+            <MenuItem Title="فرمان غیرفعال" disabled />
+            <MenuItem Title="اشتراک‌گذاری" OnClick="@(() => SelectExport("اشتراک‌گذاری"))" />
+        </MenuList>
+    </section>
+    <p class="small text-muted mt-4">When ChildContent is present, MenuItem becomes a submenu trigger. For links, use Href; for commands, use OnClick. Checked represents the component's visual checked state, while Data carries the consumer's associated item context.</p>
+</div></div>
+@code {
+    private readonly object _reportContext = new { ReportId = "monthly-summary" };
+    private bool _showTotals = true;
+    private string _status = "Choose a menu item.";
+    private void RunReport() => _status = "Report command invoked.";
+    private void ToggleTotals() { _showTotals = !_showTotals; _status = $"Show totals: {_showTotals}."; }
+    private void SelectExport(string format) => _status = $"Selected: {format}.";
+}

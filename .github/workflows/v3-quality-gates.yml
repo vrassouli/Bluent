@@ -27,6 +27,10 @@ jobs:
           python scripts/quality/check_v3_quality_gate_contract.py
           python -m unittest discover -s scripts/quality -p 'test_v3_quality_gate_contract.py' -v
           python -m unittest discover -s scripts/quality -p 'test_v3_foundation_integration_logs.py' -v
+      - name: Audit per-component Demo routes and public APIs
+        run: |
+          python scripts/quality/audit_v3_component_demos.py --check
+          python -m unittest discover -s scripts/quality -p 'test_v3_component_demos.py' -v
       - name: Validate component docs and Skills
         run: |
           python scripts/quality/check_v3_docs_contract.py

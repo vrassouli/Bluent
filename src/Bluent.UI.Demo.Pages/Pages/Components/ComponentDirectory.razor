@@ -1,0 +1,127 @@
+@page "/components"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<PageTitle>Component directory | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-xl-90 m-auto">
+        <ShowcaseHeader Title="Component directory"
+                        Purpose="Find every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim."
+                        Package="Bluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities"
+                        Namespace="Public component API inventory"
+                        ApiSummary="Search by component, family, package or owning Issue. Filter by family and Demo status. Direct routes show compiled direct/inherited parameter and EventCallback counts. Owner-composed entries instead identify the supported service, shared host or owning parent used by consumers; they do not imply that an internal renderer is directly instantiated."
+                        SourcePath="ComponentDirectory.razor"
+                        SourceBranch="v3/issue-421-component-lab-coverage-completion"
+                        Notes="Dedicated Demo routes may still have partial API coverage. Owner composition means the supported service/host/parent consumer surface is demonstrated instead of directly constructing an internal renderer. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Any future exception still requires a documented reason and explicit owner disposition." />
+        <section class="component-directory-filters p-4 p-md-6 rounded-4 shadow-2 mb-5" aria-label="Component directory filters">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-5">
+                    <label class="form-label" for="component-directory-search">Search components</label>
+                    <input id="component-directory-search" class="form-control" type="search"
+                           placeholder="Name, package, family or issue number"
+                           @bind="_query" @bind:event="oninput" autocomplete="off" />
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label" for="component-directory-family">Family</label>
+                    <select id="component-directory-family" class="form-select" @bind="_family">
+                        <option value="">All families</option>
+                        @foreach (var family in Families) { <option value="@family">@family</option> }
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label class="form-label" for="component-directory-status">Demo status</label>
+                    <select id="component-directory-status" class="form-select" @bind="_status">
+                        <option value="">All statuses</option>
+                        <option value="dedicated-route-direct-api-verified">Dedicated route · direct API demonstrated</option>
+                        <option value="dedicated-route-api-partial">Dedicated route · API partial</option>
+                        <option value="embedded-only">Parent page only</option>
+                        <option value="missing">Missing route</option>
+                        <option value="owner-composed-context-verified">Owner composition · contextual Demo</option>
+                        <option value="exception-review-required">Exception review</option>
+                    </select>
+                </div>
+            </div>
+            <p class="small text-muted mt-3 mb-0" role="status" aria-live="polite">
+                Showing @Filtered.Count() of @ComponentDirectoryData.Entries.Length inventory candidates. No row in this directory implies acceptance.
+            </p>
+        </section>
+        <div class="component-directory-legend d-flex flex-wrap gap-2 mb-4" aria-label="Demo status legend">
+            <span class="component-directory-status status-verified">Dedicated route · direct API demonstrated</span>
+            <span class="component-directory-status status-route">Dedicated route · API partial</span>
+            <span class="component-directory-status status-embedded">Parent page only</span>
+            <span class="component-directory-status status-missing">Missing route</span>
+            <span class="component-directory-status status-owner-composed">Owner composition · contextual Demo</span>
+            <span class="component-directory-status status-exception">Exception review</span>
+        </div>
+        <div class="component-directory-grid">
+            @foreach (var item in Filtered)
+            {
+                <article class="component-directory-card p-4 rounded-4 shadow-1" @key="(item.Package, item.Name)">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="h5 mb-1">@item.Name</h2>
+                        <span class="component-directory-status @StatusClass(item.Status)">@StatusLabel(item.Status)</span>
+                    </div>
+                    <p class="small text-muted mb-3">@item.Family · @item.Package</p>
+                    <dl class="component-directory-meta mb-3">
+                        <div><dt>Issue</dt><dd><a href="https://github.com/vrassouli/Bluent/issues/@item.Issue" target="_blank" rel="noopener">#@item.Issue</a></dd></div>
+                        <div><dt>API coverage / consumer surface</dt><dd>@item.ApiSummary</dd></div>
+                    </dl>
+                    @if (!string.IsNullOrWhiteSpace(item.Route))
+                    {
+                        <a class="component-directory-link" href="@item.Route">Open current Demo route <span aria-hidden="true">→</span></a>
+                    }
+                    else { <span class="small text-muted">No Demo route assigned</span> }
+                </article>
+            }
+        </div>
+        @if (!Filtered.Any()) { <p class="py-8 text-center text-muted" role="status">No components match the current filters.</p> }
+        <p class="small text-muted mt-5">Data source: <code>docs/v3/quality/COMPONENT-DEMO-ROUTE-LEDGER.json</code>. Pilot results from <code>/component-lab</code> are tracked separately and are not counted as Issue-specific acceptance.</p>
+    </div>
+</div>
+
+@code {
+    private string _query = string.Empty;
+    private string _family = string.Empty;
+    private string _status = string.Empty;
+
+    private static string[] Families => ComponentDirectoryData.Entries.Select(entry => entry.Family)
+        .Distinct(StringComparer.Ordinal).OrderBy(family => family, StringComparer.OrdinalIgnoreCase).ToArray();
+
+    private IEnumerable<ComponentDirectoryEntry> Filtered => ComponentDirectoryData.Entries
+        .Where(entry => string.IsNullOrEmpty(_family) || entry.Family == _family)
+        .Where(entry => string.IsNullOrEmpty(_status) || entry.Status == _status)
+        .Where(MatchesQuery)
+        .OrderBy(entry => entry.Family, StringComparer.OrdinalIgnoreCase)
+        .ThenBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase);
+
+    private bool MatchesQuery(ComponentDirectoryEntry entry)
+    {
+        if (string.IsNullOrWhiteSpace(_query)) return true;
+        var query = _query.Trim();
+        return entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Family.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Package.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Issue.ToString(System.Globalization.CultureInfo.InvariantCulture).Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string StatusLabel(string status) => status switch
+    {
+        "dedicated-route-direct-api-verified" => "Dedicated route · direct API demonstrated",
+        "dedicated-route-api-partial" => "Dedicated route · API partial",
+        "embedded-only" => "Parent page only",
+        "missing" => "Missing route",
+        "owner-composed-context-verified" => "Owner composition · contextual Demo",
+        "exception-review-required" => "Exception review",
+        "route-tag-missing" => "Route needs repair",
+        _ => "Needs review"
+    };
+
+    private static string StatusClass(string status) => status switch
+    {
+        "dedicated-route-direct-api-verified" => "status-verified",
+        "dedicated-route-api-partial" => "status-route",
+        "embedded-only" => "status-embedded",
+        "missing" => "status-missing",
+        "owner-composed-context-verified" => "status-owner-composed",
+        _ => "status-exception"
+    };
+}

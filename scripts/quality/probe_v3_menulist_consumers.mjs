@@ -153,7 +153,7 @@ try {
   await poll(async () => cdp.evaluate(`!!document.querySelector('[data-testid="consumer-dock"] .bui-dock-container.open')`), 'Dock dynamic panel activates');
   const dockButtons = await cdp.evaluate(`(() => [...document.querySelectorAll('[data-testid="consumer-dock"] .bui-dock-container.open button')].map(x=>({text:x.textContent.trim(),aria:x.getAttribute('aria-label'),cls:x.className,describedBy:x.getAttribute('aria-describedby')})))()`);
   check('Dock activates a panel with a real action header', dockButtons.length >= 2, dockButtons);
-  await cdp.click('button', 'document.querySelector("[data-testid=\\"consumer-dock\\"] .bui-dock-container.open")');
+  await cdp.click('button[aria-haspopup=\"menu\"]', 'document.querySelector("[data-testid=\\"consumer-dock\\"] .bui-dock-container.open .header")');
   await assertMenuHasItemsAndKeyboard('Dock consumer', x => x.items.some(item => ['Pinned','Floating'].includes(item.text)), 'Pinned');
 
   const drawingButtons = await cdp.evaluate(`(() => {const root=document.querySelector('[data-testid="consumer-drawing"]');return [...root.querySelectorAll('button')].map(x=>({text:x.textContent.trim(),id:x.id,cls:x.className,icons:[...x.querySelectorAll('[class]')].map(y=>y.className).filter(c=>String(c).toLowerCase().includes('line')||String(c).toLowerCase().includes('thickness')).slice(0,5)}));})()`);

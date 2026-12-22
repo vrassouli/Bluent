@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "issue": 421,
+  "branch": "v3/issue-421-component-lab-coverage-completion",
+  "commit": "9d58675ffca734af7e8c8f4abde2eca814964472",
+  "origin": "http://127.0.0.1:5189",
+  "browser": "Chrome/159.0.8154.112",
+  "renderMode": "Debug WebAssembly local Demo host",
+  "renderModeFilter": "wasm",
+  "eligibleRouteCount": 100,
+  "excludedRoutes": [
+    {
+      "route": "/components/mdi-tab-lists",
+      "names": [
+        "MdiTabList"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabLists.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabList"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tab-toolbar-items",
+      "names": [
+        "MdiTabToolbarItem"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabToolbarItems.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTabToolbarItem"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/mdi-tabs",
+      "names": [
+        "MdiTab"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Mdi/MdiTabs.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MdiTab"
+      },
+      "renderMode": "InteractiveServer"
+    },
+    {
+      "route": "/components/media-queries",
+      "names": [
+        "MediaQuery"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/MediaQueries.razor",
+      "marker": {
+        "kind": "text",
+        "value": "MediaQuery"
+      },
+      "renderMode": "InteractiveServer"
+    }
+  ],
+  "websocketHandshakes": [],
+  "startedAt": "2026-12-21T17:44:03.437Z",
+  "durationMs": 10343,
+  "candidateRows": 106,
+  "distinctRoutesInInventory": 104,
+  "offset": 20,
+  "limit": 10,
+  "refreshChecked": true,
+  "routes": [
+    {
+      "route": "/components/chart-datasets",
+      "names": [
+        "Dataset"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartDatasets.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Dataset"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-datasets",
+        "title": "Dataset | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Dataset<T>"
+        ],
+        "markerFound": true,
+        "expected": "Dataset",
+        "kind": "text",
+        "bodyLength": 2009,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-datasets",
+        "title": "Dataset | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Dataset<T>"
+        ],
+        "markerFound": true,
+        "expected": "Dataset",
+        "kind": "text",
+        "bodyLength": 2009,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-legends",
+      "names": [
+        "Legend"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartLegends.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Legend"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-legends",
+        "title": "Legend | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Legend"
+        ],
+        "markerFound": true,
+        "expected": "Legend",
+        "kind": "text",
+        "bodyLength": 1694,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-legends",
+        "title": "Legend | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Legend"
+        ],
+        "markerFound": true,
+        "expected": "Legend",
+        "kind": "text",
+        "bodyLength": 1694,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-subtitles",
+      "names": [
+        "Subtitle"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartSubtitles.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Subtitle"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-subtitles",
+        "title": "Subtitle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Subtitle"
+        ],
+        "markerFound": true,
+        "expected": "Subtitle",
+        "kind": "text",
+        "bodyLength": 1752,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-subtitles",
+        "title": "Subtitle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Subtitle"
+        ],
+        "markerFound": true,
+        "expected": "Subtitle",
+        "kind": "text",
+        "bodyLength": 1752,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-titles",
+      "names": [
+        "Title"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartTitles.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Title"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-titles",
+        "title": "Title | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Title"
+        ],
+        "markerFound": true,
+        "expected": "Title",
+        "kind": "text",
+        "bodyLength": 1709,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-titles",
+        "title": "Title | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Title"
+        ],
+        "markerFound": true,
+        "expected": "Title",
+        "kind": "text",
+        "bodyLength": 1709,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-tooltips",
+      "names": [
+        "Tooltip"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartTooltips.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Tooltip"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-tooltips",
+        "title": "Tooltip | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Tooltip"
+        ],
+        "markerFound": true,
+        "expected": "Tooltip",
+        "kind": "text",
+        "bodyLength": 1724,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-tooltips",
+        "title": "Tooltip | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Tooltip"
+        ],
+        "markerFound": true,
+        "expected": "Tooltip",
+        "kind": "text",
+        "bodyLength": 1724,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-x-scales",
+      "names": [
+        "XScale"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartXScales.razor",
+      "marker": {
+        "kind": "text",
+        "value": "XScale"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-x-scales",
+        "title": "XScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "XScale"
+        ],
+        "markerFound": true,
+        "expected": "XScale",
+        "kind": "text",
+        "bodyLength": 1764,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-x-scales",
+        "title": "XScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "XScale"
+        ],
+        "markerFound": true,
+        "expected": "XScale",
+        "kind": "text",
+        "bodyLength": 1764,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/chart-y-scales",
+      "names": [
+        "YScale"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ChartYScales.razor",
+      "marker": {
+        "kind": "text",
+        "value": "YScale"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/chart-y-scales",
+        "title": "YScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "YScale"
+        ],
+        "markerFound": true,
+        "expected": "YScale",
+        "kind": "text",
+        "bodyLength": 1751,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/chart-y-scales",
+        "title": "YScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "YScale"
+        ],
+        "markerFound": true,
+        "expected": "YScale",
+        "kind": "text",
+        "bodyLength": 1751,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/charts",
+      "names": [
+        "Chart"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Charts.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Charts"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/charts",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Charts"
+        ],
+        "markerFound": true,
+        "expected": "Charts",
+        "kind": "text",
+        "bodyLength": 5688,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/charts",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Charts"
+        ],
+        "markerFound": true,
+        "expected": "Charts",
+        "kind": "text",
+        "bodyLength": 5688,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/checkboxes",
+      "names": [
+        "Checkbox"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Checkboxes.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Checkbox"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/checkboxes",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Checkbox"
+        ],
+        "markerFound": true,
+        "expected": "Checkbox",
+        "kind": "text",
+        "bodyLength": 2659,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/checkboxes",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Checkbox"
+        ],
+        "markerFound": true,
+        "expected": "Checkbox",
+        "kind": "text",
+        "bodyLength": 2659,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    },
+    {
+      "route": "/components/circles",
+      "names": [
+        "Circle"
+      ],
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/Circles.razor",
+      "marker": {
+        "kind": "text",
+        "value": "Circle"
+      },
+      "renderMode": "HostDefault",
+      "direct": {
+        "href": "http://127.0.0.1:5189/components/circles",
+        "title": "Circle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Circle"
+        ],
+        "markerFound": true,
+        "expected": "Circle",
+        "kind": "text",
+        "bodyLength": 1998,
+        "errorVisible": false
+      },
+      "refresh": {
+        "href": "http://127.0.0.1:5189/components/circles",
+        "title": "Circle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Circle"
+        ],
+        "markerFound": true,
+        "expected": "Circle",
+        "kind": "text",
+        "bodyLength": 1998,
+        "errorVisible": false
+      },
+      "directInteraction": null,
+      "refreshInteraction": null,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Demo host SPA entry responds",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "Component Directory renders on the selected Demo host",
+      "pass": true,
+      "detail": {
+        "title": "Component directory | Bluent",
+        "heading": "Component directory",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. The API summary shows compiled direct parameter and EventCallback counts; per-parameter coverage remains visible in the Issue #421 route ledger.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its own route. Missing means no Demo route was found. Exception candidates require a documented technical reason and separate acceptance; none are sil",
+        "ready": "complete"
+      }
+    },
+    {
+      "name": "direct /components/chart-datasets",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-datasets",
+        "title": "Dataset | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Dataset<T>"
+        ],
+        "markerFound": true,
+        "expected": "Dataset",
+        "kind": "text",
+        "bodyLength": 2009,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-datasets",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-datasets",
+        "title": "Dataset | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Dataset<T>"
+        ],
+        "markerFound": true,
+        "expected": "Dataset",
+        "kind": "text",
+        "bodyLength": 2009,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-legends",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-legends",
+        "title": "Legend | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Legend"
+        ],
+        "markerFound": true,
+        "expected": "Legend",
+        "kind": "text",
+        "bodyLength": 1694,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-legends",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-legends",
+        "title": "Legend | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Legend"
+        ],
+        "markerFound": true,
+        "expected": "Legend",
+        "kind": "text",
+        "bodyLength": 1694,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-subtitles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-subtitles",
+        "title": "Subtitle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Subtitle"
+        ],
+        "markerFound": true,
+        "expected": "Subtitle",
+        "kind": "text",
+        "bodyLength": 1752,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-subtitles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-subtitles",
+        "title": "Subtitle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Subtitle"
+        ],
+        "markerFound": true,
+        "expected": "Subtitle",
+        "kind": "text",
+        "bodyLength": 1752,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-titles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-titles",
+        "title": "Title | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Title"
+        ],
+        "markerFound": true,
+        "expected": "Title",
+        "kind": "text",
+        "bodyLength": 1709,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-titles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-titles",
+        "title": "Title | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Title"
+        ],
+        "markerFound": true,
+        "expected": "Title",
+        "kind": "text",
+        "bodyLength": 1709,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-tooltips",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-tooltips",
+        "title": "Tooltip | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Tooltip"
+        ],
+        "markerFound": true,
+        "expected": "Tooltip",
+        "kind": "text",
+        "bodyLength": 1724,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-tooltips",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-tooltips",
+        "title": "Tooltip | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Tooltip"
+        ],
+        "markerFound": true,
+        "expected": "Tooltip",
+        "kind": "text",
+        "bodyLength": 1724,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-x-scales",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-x-scales",
+        "title": "XScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "XScale"
+        ],
+        "markerFound": true,
+        "expected": "XScale",
+        "kind": "text",
+        "bodyLength": 1764,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-x-scales",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-x-scales",
+        "title": "XScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "XScale"
+        ],
+        "markerFound": true,
+        "expected": "XScale",
+        "kind": "text",
+        "bodyLength": 1764,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/chart-y-scales",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-y-scales",
+        "title": "YScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "YScale"
+        ],
+        "markerFound": true,
+        "expected": "YScale",
+        "kind": "text",
+        "bodyLength": 1751,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/chart-y-scales",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/chart-y-scales",
+        "title": "YScale | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "YScale"
+        ],
+        "markerFound": true,
+        "expected": "YScale",
+        "kind": "text",
+        "bodyLength": 1751,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/charts",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/charts",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Charts"
+        ],
+        "markerFound": true,
+        "expected": "Charts",
+        "kind": "text",
+        "bodyLength": 5688,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/charts",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/charts",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Charts"
+        ],
+        "markerFound": true,
+        "expected": "Charts",
+        "kind": "text",
+        "bodyLength": 5688,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/checkboxes",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/checkboxes",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Checkbox"
+        ],
+        "markerFound": true,
+        "expected": "Checkbox",
+        "kind": "text",
+        "bodyLength": 2659,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/checkboxes",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/checkboxes",
+        "title": "Bluent.UI.Demo",
+        "ready": "complete",
+        "h1s": [
+          "Checkbox"
+        ],
+        "markerFound": true,
+        "expected": "Checkbox",
+        "kind": "text",
+        "bodyLength": 2659,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "direct /components/circles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/circles",
+        "title": "Circle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Circle"
+        ],
+        "markerFound": true,
+        "expected": "Circle",
+        "kind": "text",
+        "bodyLength": 1998,
+        "errorVisible": false
+      }
+    },
+    {
+      "name": "refresh /components/circles",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:5189/components/circles",
+        "title": "Circle | Bluent",
+        "ready": "complete",
+        "h1s": [
+          "Circle"
+        ],
+        "markerFound": true,
+        "expected": "Circle",
+        "kind": "text",
+        "bodyLength": 1998,
+        "errorVisible": false
+      }
+    }
+  ],
+  "signals": [],
+  "expectedSignals": [],
+  "summary": {
+    "routesPassed": 10,
+    "routesFailed": 0,
+    "directPassed": 10,
+    "refreshPassed": 10,
+    "checkPassed": 22,
+    "checkCount": 22
+  }
+}

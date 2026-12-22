@@ -1,0 +1,39 @@
+@page "/components/wizard-steps"
+@namespace Bluent.UI.Demo.Pages.Components
+@using Bluent.UI.Components
+
+<PageTitle>WizardStep | Bluent</PageTitle>
+<div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
+    <ShowcaseHeader Title="WizardStep" Purpose="A named step panel registered with its parent Wizard. Wizard owns progress order, current step, navigation and focus; WizardStep owns its stable panel shell and defers the child subtree when requested." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title, ChildContent, DeferredLoading, Index and IndexChanged. Wizard is a required cascading parent; the step cannot be rendered independently." SourcePath="WizardSteps.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="Exactly five direct parameters are supported. Do not invent per-step Disabled, Valid, Completed or Loading flags. Consumer validation and durable state belong to the parent/application. This example shows the parent's normalized registration index through IndexChanged." />
+    <h2 class="h4 mt-5">Index registration, child content and DeferredLoading</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <Wizard @bind-CurrentStep="_currentStep" DisplayNavigationButtons="true" LabelNext="Continue" LabelPrevious="Back" OnDone="OnDone">
+            <WizardStep Title="Account" Index="1" IndexChanged="@(index => OnStepIndexChanged("Account", index))">
+                <h3 class="h5 mt-0">Account details</h3>
+                <label for="wizardstep-owner" class="form-label">Owner name</label>
+                <input id="wizardstep-owner" class="form-control" @bind="_owner" @bind:event="oninput" />
+            </WizardStep>
+            <WizardStep Title="Workspace" Index="2" IndexChanged="@(index => OnStepIndexChanged("Workspace", index))" DeferredLoading>
+                <h3 class="h5 mt-0">Workspace details</h3>
+                <label for="wizardstep-workspace" class="form-label">Workspace name</label>
+                <input id="wizardstep-workspace" class="form-control" @bind="_workspace" @bind:event="oninput" />
+                <p class="small text-secondary mt-2">This child subtree mounts when the step becomes active.</p>
+            </WizardStep>
+            <WizardStep Title="Review"><h3 class="h5 mt-0">Review</h3><p>Owner: @_owner</p><p>Workspace: @_workspace</p></WizardStep>
+        </Wizard>
+        <p class="small mt-3 mb-0" role="status" aria-live="polite">Current step: @(_currentStep + 1) · @_stepStatus · @_status</p>
+    </section>
+    <section class="p-4 rounded-4 shadow-2 mt-4" dir="rtl" lang="fa"><Wizard DisplayNavigationButtons="true" LabelNext="بعدی" LabelPrevious="قبلی">
+        <WizardStep Title="اطلاعات"><p>محتوای مرحلهٔ اول.</p></WizardStep>
+        <WizardStep Title="بازبینی" DeferredLoading><p>این محتوا هنگام فعال شدن مرحله ساخته می‌شود.</p></WizardStep>
+    </Wizard></section>
+</div></div>
+@code {
+    private int _currentStep;
+    private string _owner = "A. User";
+    private string _workspace = "Operations";
+    private string _stepStatus = "Waiting for step registration.";
+    private string _status = "Complete the wizard to invoke OnDone.";
+    private void OnStepIndexChanged(string name, int? index) => _stepStatus = $"{name} registered at index {index}.";
+    private Task OnDone() { _status = "Parent OnDone callback received."; return Task.CompletedTask; }
+}
