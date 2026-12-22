@@ -92,7 +92,7 @@ In addition to the static HTTP checks above, the migration fixtures were exercis
 - **WebAssembly / 2.x Before:** `/migration-compatibility` rendered the 2.x Switch as a named checkbox (`Live updates`). Browser diagnostics were cleared and remained empty after reload once the fixture stylesheet was restored.
 - **WebAssembly / v3 After:** `/migration-compatibility` rendered the v3 Switch as a named switch (`Live updates`). Pointer activation was exercised and the state changed. At a 390px viewport, the fixture remained within the viewport; the overflow scan found no visible element extending beyond the viewport.
 - **Interactive shell controls:** Dark mode and RTL controls were activated in the OrderDesk WASM shell. The dark-mode control changed state, and RTL moved the primary navigation to the opposite side as expected.
-- **Production-published InteractiveServer (post-fix Edge pass, 2026-12-22):** Both Before and After hosts were republished after restoring the fixture `app.css`, and `/migration-compatibility` returned HTTP 200 on each. Edge exposed a named `checkbox` (`Live updates`) in 2.x and a named `switch` (`Live updates`) in v3. The 2.x checkbox was changed from checked to unchecked using the semantic browser control. The v3 switch was clicked; a before/after viewport screenshot showed the switch changing from on to off. Browser diagnostics after the v3 interaction contained no console errors or page exceptions. This verifies one pointer interaction per Server fixture in Edge; it is not a full consumer browser matrix or a screenshot pixel-parity result.
+- **Production-published InteractiveServer (post-fix Edge + Chrome focused pass, 2026-12-22):** Both Before and After hosts were republished after restoring the fixture `app.css`; both `/migration-compatibility` routes returned HTTP 200. In Edge and Chrome, 2.x exposed a named `checkbox` (`Live updates`) and v3 exposed a named `switch` (`Live updates`). The 2.x checkbox was set from checked to unchecked in each browser. The v3 switch was pointer-activated in each browser; before/after viewport screenshots visibly showed on -> off. Browser diagnostics after the v3 interactions contained no console errors or page exceptions. This verifies one focused interaction per Server fixture in each browser; it is not the full Chrome/Edge x WASM/Server consumer matrix or screenshot pixel-parity acceptance. The Chrome screenshots were inspected during the session but are not stored as image artifacts in the repository.
 
 The local package assets for Bluent UI component CSS, theme CSS, global JS and the Blazor runtime returned HTTP 200 in the Server smoke. The only identified missing asset was the fixture-owned `app.css`, not a missing package asset. The WASM reload after the stylesheet fix had no network/console/runtime diagnostic entries.
 
@@ -109,7 +109,7 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 - Hosted workflows for that exact head all completed successfully: **Baseline Quality Gate**, **Documentation Contract**, and **Real Compatibility Browsers**. The browser workflow completed with **18 successful jobs, 4 skipped jobs, 0 failed jobs**. The skipped jobs are conditional matrix entries; the hosted component matrix is not a substitute for running this OrderDesk consumer in every browser/render-mode combination.
 - On Dev01, both production-published InteractiveServer fixtures were rebuilt from this worktree and launched at `http://127.0.0.1:5191/migration-compatibility` (Before) and `http://127.0.0.1:5192/migration-compatibility` (After); each returned HTTP 200.
 - In Edge, the Before fixture exposed the named `Live updates` checkbox; setting it unchecked succeeded. The After fixture exposed the named `Live updates` switch; pointer activation changed the screenshot from on to off. Browser diagnostics after the v3 interaction reported no console errors or page exceptions.
-- This closes the narrow post-fix Edge InteractiveServer pointer-smoke gap. It does **not** close the Chrome consumer run, complete callback/lifecycle/overlay coverage, CSS computed-style or pixel-diff review, native OS/assistive-technology testing, full ledger reconciliation, or the DRAFT Penpot parity gate.
+- This closes the narrow post-fix Edge and Chrome InteractiveServer pointer-smoke gaps. It does **not** close Chrome WASM consumer execution or the full Chrome/Edge x WASM/Server matrix, callback/lifecycle/overlay coverage, CSS computed-style or pixel-diff review, native OS/assistive-technology testing, full ledger source reconciliation, or the DRAFT Penpot parity gate.
 
 ## 2026-12-22 follow-up - GitHub lifecycle reconciliation
 
@@ -128,7 +128,7 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 | WASM consumer restore/build and focused Edge smoke | Complete for the pinned sample | Before/After Release builds; both fixtures loaded in Edge; Switch roles and pointer interaction checked; 390px overflow checked on v3 |
 | InteractiveServer SSR/static asset smoke | Complete for local published smoke | Both published hosts return HTTP 200; package assets and Blazor runtime endpoints returned HTTP 200/MIME/payload. Post-fix Edge interaction is recorded above. |
 | JS interop/runtime lifecycle behavior | Partial | Named Switch pointer state was toggled in v3 InteractiveServer; no exhaustive event/callback/overlay/disposal browser suite |
-| Cross-browser WASM + production-published InteractiveServer | Partial | Edge WASM Before/After smoke and post-fix Edge published-Server interaction for both versions are verified. The OrderDesk migration consumer has not yet been exercised in Chrome; broader runtime assertions remain open. |
+| Cross-browser WASM + production-published InteractiveServer | Partial | Edge WASM Before/After smoke plus Edge and Chrome published-Server pointer interactions for both versions are verified. Chrome WASM consumer execution and the full four-way browser/render-mode matrix remain open; broader runtime assertions remain open |
 | CSS computed style / screenshot regression | Open | Static manifest/hash/source evidence only; no screenshot pixel-diff or computed-style parity report |
 | RTL / responsive layout | Partial | v3 fixture inspected at 390px and RTL toggled in Chrome; no complete cross-version/browser matrix |
 | Forced-colors / reduced-motion | Open | No #424 browser assertion; native OS/AT not claimed |
@@ -154,3 +154,12 @@ python3 scripts/quality/audit_v3_migration_assets.py \
 ```
 
 No package was published, no tag/release/deployment was created, and no 2.x branch was modified. #424 must remain **In progress** until the browser/runtime/CSS/RTL gates, full ledger reconciliation, exact-head CI and PR merge are genuinely complete.
+
+
+## 2026-12-22 follow-up - Chrome InteractiveServer consumer smoke
+
+- On Dev01, the production-published Before/After Server outputs were launched at `http://127.0.0.1:5191/migration-compatibility` and `http://127.0.0.1:5192/migration-compatibility`; both returned HTTP 200.
+- Chrome Before (2.x): the named `Live updates` checkbox was found and changed from checked to unchecked through the semantic browser control.
+- Chrome After (v3): the named `Live updates` switch was found and pointer-activated. The viewport screenshot before activation showed the switch on; the screenshot after activation showed it off. A subsequent browser diagnostics read returned no console errors or page exceptions.
+- The focused Chrome Server pointer smoke now complements the equivalent Edge Server pass. Temporary Server hosts were stopped and the Chrome browser session was closed; no listener remains on ports 5191/5192.
+- Remaining browser gap: Chrome WebAssembly consumer execution and complete callback/lifecycle/overlay/keyboard and viewport assertions. The hosted repository component matrix is separate evidence and is not substituted for this OrderDesk consumer test.

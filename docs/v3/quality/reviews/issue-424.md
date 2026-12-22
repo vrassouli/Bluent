@@ -47,7 +47,7 @@
 
 - The full source-by-source reconciliation of M01–M119 is not complete. Unique IDs are an identifier-integrity result, not proof that each historical entry has been checked against source/history and current GitHub state.
 - CSS/Theme reconciliation still needs full source-backed consumer impact analysis, cascade and portal/overlay checks, and computed-style/screenshot parity. Lexical selector counts alone are not compatibility proof.
-- The hosted repository component matrix is green, but it does not exercise this OrderDesk migration consumer as a complete Chrome/Edge × WASM/production-published InteractiveServer matrix. The consumer has focused Edge WASM and Edge published-Server evidence; Chrome consumer execution remains open.
+- The hosted repository component matrix is separate from this OrderDesk migration consumer. The consumer now has focused Edge WASM and Edge + Chrome production-published InteractiveServer interaction evidence; Chrome WASM consumer execution and the complete Chrome/Edge x WASM/Server matrix remain open.
 - Broader JS/runtime lifecycle/disposal coverage, native Windows Contrast Themes, native reduced-motion settings and spoken screen-reader acceptance have not been performed.
 - The owned Penpot migration board remains DRAFT; no independent human designer sign-off or pixel-diff acceptance is claimed.
 - Codemod transformations must continue to be assessed for semantic ambiguity; uncertain runtime/behavior changes require explicit manual-review diagnostics rather than speculative rewrites.
@@ -74,3 +74,12 @@
 The Ledger now includes a 96-row GitHub lifecycle crosswalk (M21-M82, M84-M105, M108-M119). Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83 and M106-M107 are excluded without direct merged-PR evidence. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
 
 This does not substitute for checking each record's original source/defect, API and compatibility classification, actual merged diff, demo, design, or evidence. The original source/history audit remains open. The decision remains **Not accepted / not ready to close**; PR #745 stays Draft and Issue #424 stays In Progress.
+
+## Chrome InteractiveServer follow-up - 2026-12-22
+
+**Verified commit:** `6d273c2d4c32d1e6066bebb44db1bb5359f422d1` (this evidence follow-up is pending a subsequent commit).
+
+- Re-launched the production-published Before/After InteractiveServer fixtures in Chrome. Both routes returned HTTP 200. Before exposed the named `Live updates` checkbox; setting it unchecked succeeded. After exposed the named `Live updates` switch; pointer activation changed the screenshot from on to off. Browser diagnostics after the v3 interaction returned no entries.
+- This adds a focused Chrome Server pass to the previous Edge Server evidence. The screenshots were visually inspected in-session; they are not checked in as files or treated as pixel-parity approval.
+- The browser matrix for the prior code head showed 44 checks: 4 successful, 7 skipped, 19 in progress and 14 queued, with no failures. On that same head the Documentation Contract passed and Baseline Quality Gate remained in progress. This snapshot is provisional and will be superseded by checks on the next documentation/evidence commit.
+- Chrome WASM consumer execution, a complete four-way browser/render-mode matrix, exhaustive lifecycle/callback/overlay/keyboard coverage, pixel parity, native accessibility testing and source/API reconciliation remain open. The review decision remains **Not accepted / not ready to close**.
