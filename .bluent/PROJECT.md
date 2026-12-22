@@ -1,4 +1,11 @@
-﻿## 2026-12-21 Fluent parity audit #552 — closeout review checkpoint
+﻿## 2026-12-22 Demo Charts navigation #742 — completed integration
+
+- PR #742 is merged into `bluent-v3` at `2f64ca53d7ada07079ad2b86c57579a67d8eb358`; scope and acceptance evidence are retained in `docs/v3/quality/evidence/issue-742/README.md`.
+- Stable-wrapper lifecycle fix prevents route transitions from remounting the subtree containing `@Body`, while replaying the existing entrance animation and honoring reduced motion. No Chart/Gauge public API or Chart.js change.
+- Chrome and Edge WebAssembly probes each passed 71/71; full Release solution tests passed 1,105/1,105. Evidence is specific to those tested environments; no native Contrast Themes or spoken screen-reader certification is claimed.
+- Only `bluent-v3` was changed. Existing 2.x, `Dev`, `main`, package publication and deployment remain untouched.
+
+## 2026-12-21 Fluent parity audit #552 — closeout review checkpoint
 
 - Retrospective audit deliverable is complete and has a delegated AI acceptance record at `docs/v3/quality/reviews/issue-552.md`; matrix/report/README cross-link it. All 18 families have issue/PR/source/API/upstream/design/evidence references, a bounded disposition and next action.
 - Honest disposition: 5 families verified within bounded accepted scope; 13 retain explicit family-level evidence/approval gaps or separately owned follow-up; 0 confirmed untracked source defects; 0/18 blanket Fluent parity approvals. These 13 residuals are not counted as passes or silently closed.
@@ -1680,12 +1687,10 @@ At that historical checkpoint, PR #604 was Ready for review and #459 had just mo
 - Task branch was automatically deleted after merge. No `Dev`, `main`, stable/2.x merge, package publication, release or deployment occurred.
 - Evidence: `docs/v3/quality/evidence/issue-667/README.md`; task Skill: `.agents/skills/bluent-v3-demo-page-transition/SKILL.md`.
 
+## 2026-12-22 Issue #421 — Component Demo route/API final delivery checkpoint
 
-## 2026-12-21 — Bluent #421 Component Demo route/API continuation
-
-- Active branch: `v3/issue-421-component-lab-coverage-completion` targeting `bluent-v3`. Initial head for this continuation was `8c7e54bd`; no commit/PR exists yet.
-- Separate #494 source-census route/API ledger: 106 public candidates; 102 dedicated routes with direct API/callback coverage; four architecture exception candidates remain owner-disposition-required; 0 partial, 0 missing and 0 route-tag missing. 134 Demo routes / 0 duplicates / 66 Component nav links / 0 broken links.
-- New directory/index and component-child routes, common inherited API reference, direct callback/slot specimens and audit generator/regression suite added.
-- Local Demo.Pages Release build passed 0 warnings / 0 errors. Auditor tests pass 16/16; generated-ledger `--check` passes.
-- Remaining: CI workflow gate, docs/Skill/Markdown checks, focused and full .NET tests, Demo runtime build, direct-route/refresh and GitHub Pages fallback browser checks, exact-head CI, final review, commit/push/PR. The source ledger still sets browser/render-mode runtime to `not-run`. Penpot Page 42 is existing design provenance, not a component route visual signoff.
-- Do not change the separate Component Lab family state: 18 representative pilots / 66 source families / 0 accepted families. No changes to #424/#427 or stable/release branches. Issue #421 remains In progress.
+- Task branch `v3/issue-421-component-lab-coverage-completion` and PR #743 target `bluent-v3`; final integration is gated on successful exact-head CI after reconciling PR #742.
+- Completed census: 106 public candidates, comprising 102 direct API routes and four explicitly approved consumer-composition specimens (Dialog, Toast, Containers and MdiTab); zero missing, partial or pending candidates. This is distinct from the shared Component Lab’s 18 representative pilots / 66-family queue and does not claim all 66 families accepted.
+- Delivered the Component Directory and detailed route pages, machine-readable coverage ledger, fail-closed audit/regression suite, documentation, approved composition overrides and retained design/runtime/review evidence (`docs/v3/quality/evidence/issue-421/`).
+- Pre-reconciliation PR head: 69 hosted checks passed, seven conditional skips, zero failures. Exact-head validation must be repeated after integration-base reconciliation.
+- Keep the task limited to `bluent-v3`; no `Dev`, `main`, 2.x, stable package, release or deployment changes.

@@ -1,4 +1,12 @@
-﻿## 2026-12-21 Fluent Parity Audit #552 — latest continuation checkpoint
+﻿## 2026-12-22 Demo Charts navigation #742 — completed integration
+
+- Merged into `bluent-v3` via PR #742 at `2f64ca53d7ada07079ad2b86c57579a67d8eb358`.
+- Root cause was a keyed route-transition wrapper remounting the subtree containing `@Body`; the fix keeps the wrapper stable and replays its existing entrance animation after render, respecting reduced motion. No Chart/Gauge API or Chart.js behavior was changed.
+- Chrome and Edge WebAssembly navigation probes passed 71/71 each; full Release solution validation recorded 1,105/1,105 tests. Retained details and captures: `docs/v3/quality/evidence/issue-742/README.md` and its `runtime/` folder.
+- Penpot Page 140 documents the route/lifecycle ownership boundary. Review notes are AI-performed; no independent human designer, native Contrast Themes, or spoken assistive-technology sign-off is claimed.
+- The change is confined to `bluent-v3`; no `Dev`, `main`, stable/2.x, package release, or deployment action was taken.
+
+## 2026-12-21 Fluent Parity Audit #552 — latest continuation checkpoint
 
 - Baseline was a clean MacBook checkout of bluent-v3 at abd09f819d5991fa8a9610429ec9289025529421; all new work is isolated on v3/issue-552-fluent-parity-audit-rebuild. dev, main and the archived issue-552-fluent-parity-audit remote branch are preserved.
 - Rebuilt docs/v3/quality/FLUENT-PARITY-RETRO-AUDIT.md and .json against the merged source, child Issues #428–#445, their integrated PRs, retained browser/native evidence and current Penpot pages. The former 2026-10-19 matrix was stale and treated all families as unreviewed.
@@ -422,12 +430,10 @@ Restored the stable Toolbar demo dropdown name Open menu because the shared Menu
 - Browser acceptance: 96/96 across Chrome/Edge x WebAssembly/production InteractiveServer, with zero runtime errors and failed network responses.
 - Only exact-head hosted CI and the separate maintainer-approved final integration into bluent-v3 remain; no Dev/main/v2.x merge, NuGet publish or deployment is authorized.
 
+## 2026-12-22 Issue #421 — Component Demo route/API final delivery checkpoint
 
-## 2026-12-21 — Issue #421 dedicated Demo route/API continuation
-
-- Task branch: `v3/issue-421-component-lab-coverage-completion`, base `bluent-v3`; local head at the beginning of this continuation was `8c7e54bd`. Changes remain local and uncommitted at this checkpoint.
-- The #494 compiled source census is audited independently from the Component Lab pilot: 106 public candidates, 102 direct-API-covered dedicated routes, four source-backed exception candidates awaiting owner disposition, zero partial and zero missing routes. Across 134 Demo routes there are no duplicates; 66 Component navigation links were checked and none is broken.
-- Added ComponentDirectory, independent route pages for previously embedded/missing candidates and the common inherited API reference. Added direct API and callback specimens for the remaining route gaps. The auditor distinguishes direct/inherited/cascading members, binding triples, boolean attributes, named RenderFragment slots and obsolete aliases.
-- Demo.Pages Release build passed with 0 warnings / 0 errors. Dedicated route-audit regression tests passed 16/16; audit `--check` passed.
-- Still pending: workflow CI integration, full docs/Skill/handoff checks, focused/full .NET tests, Demo host build, browser direct URL/refresh and GitHub Pages fallback, exact-head hosted CI, diff review, commit, push and PR. The ledger runtime fields remain `not-run`. Penpot Page 42 is recorded as provenance only; no export-based visual parity or design approval is claimed.
-- The shared Component Lab remains 18 representative pilots / 66 family queue / 0 fully accepted families. No #424/#427, Dev/main/2.x, release, deploy or publish work was included. Issue #421 remains In progress.
+- Task branch: `v3/issue-421-component-lab-coverage-completion`; PR #743 targets `bluent-v3`. The branch is being reconciled with the latest `bluent-v3` integration commit before final exact-head CI.
+- The source-driven census covers 106 public component candidates: 102 direct-API routes and four explicitly approved consumer-composition specimens (Dialog, Toast, Containers and MdiTab). There are no remaining missing, partial or pending candidates. The shared Component Lab’s 18 representative pilots / 66-family queue remain a separate measure and are not represented as full-family acceptance.
+- Dedicated routes, Component Directory, machine-readable coverage ledger, fail-closed auditor/regressions, documentation, approved composition overrides and retained browser/design/review evidence are delivered. See `docs/v3/quality/evidence/issue-421/README.md` and `AI-REVIEW.md`.
+- The pre-reconciliation exact head passed 69 hosted checks with seven conditional skips and no failures. Because `bluent-v3` advanced with PR #742, rerun the full relevant checks on the reconciled PR head before merge.
+- No changes to `Dev`, `main`, stable/2.x packages, releases or deployments are in scope.
