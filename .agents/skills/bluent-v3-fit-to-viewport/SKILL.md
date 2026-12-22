@@ -1,4 +1,4 @@
-﻿# Bluent v3 DrawingCanvas FitToViewport — Issue #503 task Skill
+# Bluent v3 DrawingCanvas FitToViewport — Issue #503 task Skill
 
 > Unreleased v3 API. This Skill applies only to v3/issue-503-fit-to-viewport targeting bluent-v3. The existing 2.x Diagram docs and consumer Skill remain authoritative for released packages.
 
@@ -10,7 +10,7 @@
 - Design/API contract: docs/v3/design/DIAGRAM-FIT-TO-VIEWPORT-DESIGN-AND-API-CONTRACT.md.
 - API/asset inventory: docs/v3/design/DIAGRAM-API-ASSET-INVENTORY.md.
 - Compiled CLR compatibility review: docs/v3/design/DIAGRAM-API-MIGRATION-REVIEW-503.md.
-- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M83.
+- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M128.
 - Evidence: docs/v3/quality/evidence/issue-503/README.md.
 - Owned Penpot file Bluent v3 Design System, page 97; Fit board 98b14eb3-7de9-80c9-8009-1a0ff0321426.
 - Source: src/Bluent.UI.Diagrams/Components/DrawingCanvas.razor(.cs).

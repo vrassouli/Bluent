@@ -8,7 +8,7 @@
 - Canonical v3 reference: `docs/v3/components/app-busy-indicator.md`
 - Design/API contract: `docs/v3/design/APPBUSYINDICATOR-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/APPBUSYINDICATOR-API-ASSET-INVENTORY.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M74
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M127
 - Evidence: `docs/v3/quality/evidence/issue-490/README.md`
 - Owned Penpot: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page `cc9c0965-9d7a-8047-8009-181bab1bb890`; boards `cc9c0965-9d7a-8047-8009-181bdad83006`, `cc9c0965-9d7a-8047-8009-181bdc1cf523`, `cc9c0965-9d7a-8047-8009-181bddc8cf27`. All three boards carry **AI REVIEWED · ENGINEERING ACCEPTED (DELEGATED)**. The shell-anatomy board was visually exported and inspected; the other two were inspected via Penpot shape/text/geometry readback because their export endpoint returned blank canvases. All 13 progress track/active/highlight shapes were corrected to the existing ProgressBar Large 4px height. No pixel-diff or independent human designer sign-off is claimed.
 - Component source: `src/Bluent.UI.Utilities/AppBusyIndicator.razor(.cs)`.

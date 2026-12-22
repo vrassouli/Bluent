@@ -1,0 +1,61 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LEDGER = ROOT / "docs/v3/design/MIGRATION-IMPACT-LEDGER.md"
+
+
+def definitions():
+    found = []
+    in_identifier_crosswalk = False
+    for line_number, line in enumerate(LEDGER.read_text(encoding="utf-8-sig").splitlines(), 1):
+        if line.startswith("## Identifier reconciliation"):
+            in_identifier_crosswalk = True
+            continue
+        if in_identifier_crosswalk and line.startswith("## "):
+            in_identifier_crosswalk = False
+        if in_identifier_crosswalk:
+            continue
+        if line.startswith("## M"):
+            candidate = line[3:].strip()
+        elif line.startswith("| M"):
+            candidate = line[2:].strip()
+        else:
+            continue
+        token = candidate.split()[0].rstrip(":-—–") if candidate else ""
+        if token.startswith("M") and token[1:].isdigit():
+            found.append((token, line_number, line))
+    return found
+
+
+class MigrationLedgerIdentityTests(unittest.TestCase):
+    def test_all_ledger_record_ids_are_unique_and_contiguous(self):
+        records = definitions()
+        ids = [record[0] for record in records]
+        expected = [f"M{number:02d}" for number in range(1, len(ids) + 1)]
+        self.assertEqual(len(ids), len(set(ids)), "Migration ledger contains duplicate record IDs")
+        self.assertEqual(sorted(ids, key=lambda value: int(value[1:])), expected)
+        self.assertEqual(len(ids), 128)
+
+    def test_renumbered_records_and_consumer_references_are_consistent(self):
+        text = LEDGER.read_text(encoding="utf-8-sig")
+        for record_id, title in (
+            ("M120", "Calendar selection"),
+            ("M121", "Calendar month view"),
+            ("M122", "Popover click ARIA"),
+            ("M123", "Popover child lifetime"),
+            ("M124", "Native acceptance"),
+            ("M125", "DateField"),
+            ("M126", "Calendar bounded"),
+            ("M127", "AppBusyIndicator service"),
+            ("M128", "Diagram / DrawingCanvas responsive FitToViewport"),
+        ):
+            self.assertIn(record_id, text)
+            self.assertIn(title, text)
+        self.assertIn("Calendar M120/M121 records above", text)
+        self.assertIn("M127", (ROOT / ".agents/skills/bluent-v3-appbusyindicator/SKILL.md").read_text(encoding="utf-8-sig"))
+        self.assertIn("M128", (ROOT / ".agents/skills/bluent-v3-fit-to-viewport/SKILL.md").read_text(encoding="utf-8-sig"))
+
+
+if __name__ == "__main__":
+    unittest.main()

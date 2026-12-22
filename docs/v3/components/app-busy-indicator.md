@@ -17,7 +17,7 @@
 | Design boards | Anatomy/shell `cc9c0965-9d7a-8047-8009-181bdad83006`; placement/theme/direction `cc9c0965-9d7a-8047-8009-181bdc1cf523`; accessibility/lifecycle `cc9c0965-9d7a-8047-8009-181bddc8cf27` |
 | Design/API contract | [APPBUSYINDICATOR-DESIGN-AND-API-CONTRACT.md](../design/APPBUSYINDICATOR-DESIGN-AND-API-CONTRACT.md) |
 | API / asset inventory | [APPBUSYINDICATOR-API-ASSET-INVENTORY.md](../design/APPBUSYINDICATOR-API-ASSET-INVENTORY.md) |
-| Migration | [M74](../design/MIGRATION-IMPACT-LEDGER.md) |
+| Migration | [M127](../design/MIGRATION-IMPACT-LEDGER.md) |
 | Issue / branch | [#490](https://github.com/vrassouli/Bluent/issues/490) / `v3/issue-490-appbusyindicator` |
 | Integration target | `bluent-v3` only |
 

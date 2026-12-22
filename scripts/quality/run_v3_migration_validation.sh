@@ -84,4 +84,5 @@ dotnet run --project "$repo_root/tools/Bluent.MigrationAudit/Bluent.MigrationAud
   --output "$repo_root/docs/v3/quality/evidence/issue-424/static-assets-diff.json"
 "${python_cmd[@]}" -m unittest discover -s "$repo_root/scripts/quality" -p "test_v3_migration_*.py" -v
 
+"${python_cmd[@]}" -m unittest discover -s "$repo_root/scripts/quality" -p "test_v3_migration_ledger.py" -v
 echo 'Migration PackageReference compile/API/static-asset checks completed. This script does not perform interactive browser, native accessibility, pixel-diff or CI acceptance.'

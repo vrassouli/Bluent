@@ -1,4 +1,4 @@
-﻿# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
+# Bluent v3 — initial consumer migration-impact ledger for Penpot #419
 
 **Draft risk ledger, not an approved migration instruction.** Prepared from the existing Bluent 2.x source and the verified Penpot design/library research on 2026-10-11. It documents **potential** consumer impact for later #424 migration planning and component-specific issues. **No runtime component API, CSS, public package or stable v2 feature was changed under #419.**
 
@@ -38,15 +38,15 @@ examples, implementation links and exact acceptance limits appear in
 
 | Ref | V3 task-branch behavior | Risk | Acceptance needed |
 | --- | --- | --- | --- |
-| M13 - Calendar selection | Awaitable Task handlers for MonthSelect/YearSelect; SelectedDateChanged public signature unchanged | Callback completion, async exception propagation | Controlled async consumer plus real browser |
-| M14 - Calendar month view | MonthChanged awaited in navigation and external SelectedDate parameter update; same-month duplicate suppressed | Behavioral timing, callback reentrancy | Slow callback and parent update integration |
-| M15 - Popover click ARIA | Managed expanded/controls only when attributes absent; Tooltip hover/focus excluded | Semantics for existing custom-ARIA consumers | Actual browser AX + named screen reader |
-| M16 - Popover child lifetime | Remove only destroyed child JS handles/observers/ARIA; sibling stays open | Fast unmount/remount and trigger reuse | Real sibling Escape/focus and resource cleanup |
-| M17 - Native acceptance | Forced-colors browser emulation and Chromium AX are measured, native Windows OS/AT not verified | Release evidence blocker, not breaking API | Windows Contrast Themes, UIA, Narrator/NVDA and accepted design |
+| M120 - Calendar selection | Awaitable Task handlers for MonthSelect/YearSelect; SelectedDateChanged public signature unchanged | Callback completion, async exception propagation | Controlled async consumer plus real browser |
+| M121 - Calendar month view | MonthChanged awaited in navigation and external SelectedDate parameter update; same-month duplicate suppressed | Behavioral timing, callback reentrancy | Slow callback and parent update integration |
+| M122 - Popover click ARIA | Managed expanded/controls only when attributes absent; Tooltip hover/focus excluded | Semantics for existing custom-ARIA consumers | Actual browser AX + named screen reader |
+| M123 - Popover child lifetime | Remove only destroyed child JS handles/observers/ARIA; sibling stays open | Fast unmount/remount and trigger reuse | Real sibling Escape/focus and resource cleanup |
+| M124 - Native acceptance | Forced-colors browser emulation and Chromium AX are measured, native Windows OS/AT not verified | Release evidence blocker, not breaking API | Windows Contrast Themes, UIA, Narrator/NVDA and accepted design |
 
 ### Calendar implementation delta — Issue #478 (2026-12-13; unreleased)
 
-This adds evidence to the existing Calendar M13/M14 records above; it is not a new public API migration or a duplicate migration ID.
+This adds evidence to the existing Calendar M120/M121 records above; it is not a new public API migration or a duplicate migration ID.
 
 - The Calendar<TValue> direct parameter surface and CalendarMode values remain unchanged. Supported date value shapes remain DateTime, DateTime?, DateOnly and DateOnly?.
 - Adjacent-month selection now awaits the month-view transition notification before committing SelectedDate and invoking SelectedDateChanged. This preserves the parent's async notification order while keeping the parent-owned value uncommitted until the preceding callback completes.
@@ -54,6 +54,25 @@ This adds evidence to the existing Calendar M13/M14 records above; it is not a n
 - The existing DateField-specific three-column month/year selector and its focus lifecycle are retained; standalone Calendar continues to use four columns. No Calendar provider, event collection, virtualization or global token is added.
 - Local browser evidence is recorded in [Issue #478 evidence](../quality/evidence/issue-478/README.md): Chrome/Edge × WebAssembly/production InteractiveServer, 54/54 assertions (13 per WebAssembly cell, 14 per Server cell). The new checks also verify post-callback selected-day focus, one enabled day Tab stop and ArrowLeft focus movement without selection change. Canonical Penpot source is verified (Bluent v3 Design System, revision 1208); delegated AI review compared its three DRAFT boards with the live demo in Light/Dark, LTR/Persian RTL and desktop/390px. The page awaits maintainer sign-off and has no pixel-diff certification; this row does not indicate human design approval or release.
 - 2.x source/docs/packages and stable branches remain unchanged. Work stays isolated to v3/issue-478-calendar, targeting bluent-v3.
+
+
+## Identifier reconciliation — 2026-12-22
+
+The duplicate definition IDs identified during Issue #424 reconciliation were resolved without deleting their historical records. The original definitions keep their IDs; the later definitions are renumbered as follows:
+
+| Previous duplicate | Canonical ID | Record |
+| --- | --- | --- |
+| M13 | M120 | Calendar selection callback ordering |
+| M14 | M121 | Calendar month-view transition timing |
+| M15 | M122 | Popover click ARIA synchronization |
+| M16 | M123 | Popover child lifetime and resource cleanup |
+| M17 | M124 | Native accessibility acceptance boundary |
+| M21 | M125 | DateField |
+| M69 | M126 | Calendar (#478) |
+| M74 | M127 | AppBusyIndicator (#490) |
+| M83 | M128 | DrawingCanvas FitToViewport (#503) |
+
+All original record content and historical rationale are retained. The ID namespace is now unique through M128. This repairs identifier collisions; it does **not** substitute for the remaining source-by-source reconciliation of M01–M119 or imply that every historical status has been refreshed against current GitHub state.
 
 ## Non-breaking default proposal
 
@@ -158,7 +177,7 @@ Page 59 of the owned Penpot file records the fieldset / legend, shared native na
 
 The #437 local Chrome/Edge × WebAssembly/production-published InteractiveServer matrix passes 23 checks per cell (92/92); extra Chrome/InteractiveServer runs pass 23/23 under de-DE and 23/23 under fa-IR (138/138 total across six sessions); focused HtmlRenderer tests pass 12/12. The four core hosted browser cells on the previous head fc96090d71a673c6c2c02d65457b1f3287afdc77 passed the earlier 19 checks each (76/76); the expanded 23-check and locale matrix on the current working tree requires fresh exact-head CI after push. Component Lab and RadioGroup passed 4/4 each; Baseline Quality, Documentation, Skills, Public Census and Interaction Source passed. The overall compatibility workflow is still non-green only because of separate Button menu/Tab focus restoration and NumericField Chrome/Server Forced Colors failures; neither is a SelectField job. The related TextField Hot Reload signal was narrowed to the exact optional Development endpoint, with other HTTP failures still fatal. Four core JSON reports/twelve PNGs plus two culture-specific JSON reports/six PNGs are retained under docs/v3/quality/evidence/BLUENT-SELECTFIELD-*. This does not imply maintainer design approval, native Windows Contrast Themes or spoken AT acceptance. The owned Penpot Page 60 boards remain DRAFT; #418 retains global token ownership. The 2.x source and consumer docs remain authoritative for released packages.
 
-## M21 — DateField (#438, review-ready)
+## M125 — DateField (#438, review-ready)
 
 | Existing 2.x consumer exposure | Current v3 task-branch behavior | Change risk | Compatibility and acceptance gate |
 | --- | --- | --- | --- |
@@ -772,7 +791,7 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 | Design / docs | No task-scoped v3 contract or complete three-board design. | Penpot page 90 covers anatomy/API, constraints/RTL/responsive and keyboard/accessibility/lifecycle; canonical v3 doc, design contract, asset inventory and task Skill record decisions. | Design is AI-reviewed engineering proposal, not independent human design approval or pixel certification. |
 | Verification | Existing source only. | Focused HtmlRenderer tests validate all 8 separators, axis styles for 16 bounds, negative bounds, invalid intervals, Fixed and Center-only cases. Add library/demo/solution builds, full suite and local browser checks. | Evidence and exact result counts are retained under `docs/v3/quality/evidence/issue-480/`; no native OS contrast or spoken AT claim unless exercised. |
 
-## M69 — Calendar bounded date selection and keyboard focus lifecycle (#478; implementation and delegated acceptance complete; integration pending; unreleased)
+## M126 — Calendar bounded date selection and keyboard focus lifecycle (#478; implementation and delegated acceptance complete; integration pending; unreleased)
 
 - Preserve the eight direct `Calendar<TValue>` parameters: `SelectedDate`, `SelectedDateChanged`, `MonthChanged`, `Culture`, `Mode`, `DateClass`, `Min` and `Max`. Supported value shapes remain `DateTime`, `DateTime?`, `DateOnly` and `DateOnly?`. No provider/event-source, range/multi-select, density, loading/empty/error or virtualization API is introduced.
 - Use the active culture calendar for month/year/day arithmetic and localized names, including calendars with 13 months in leap years. `Min`/`Max` are inclusive date boundaries. Adjacent-month selection awaits `MonthChanged` before committing the controlled selected value; focus is restored after the asynchronous `SelectedDateChanged` callback completes.
@@ -843,7 +862,7 @@ Design provenance: owned Penpot file Bluent v3 Design System, Page 84 (68e15949-
 - Focused renderer/API/CSS tests and deterministic fake MediaRecorder tests cover public-surface preservation, MIME negotiation/fallback, permission failure, runtime error, track cleanup and async-disposal race. These probes do not replace actual Chrome/Edge microphone permission, real MIME, production InteractiveServer/WebAssembly, native OS contrast or spoken assistive-technology acceptance; those remain separate evidence gates until exercised.
 
 
-## M74 — AppBusyIndicator service snapshot, concurrency and accessible composition (#490; implementation in progress; unreleased)
+## M127 — AppBusyIndicator service snapshot, concurrency and accessible composition (#490; implementation in progress; unreleased)
 
 - Preserve the existing `AppBusyIndicator.Style`, `IBusyIndicator.StatusChanged`, `SetBusy()`, historically spelled `SetIdeal()`, and event-args contract. Add only an optional `AppBusyIndicator.AriaLabel` parameter plus a default-interface `IBusyIndicator.IsBusy` snapshot (default `false`, so existing custom implementations remain source-compatible).
 - The built-in reference-counted service ignores unmatched releases at zero, publishes only aggregate `0→1` / `1→0` transitions, serializes concurrent/reentrant event delivery and does not invoke subscribers while holding the counter lock.
@@ -952,7 +971,7 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - Design provenance: owned Penpot Bluent v3 Design System, page 102, with anatomy/API, dynamic geometry/styles, and responsive/RTL/theme/accessibility boards. All remain engineering drafts until parity review; do not claim human sign-off or pixel-diff certification.
 - Migration is documentation/demo discoverability and behavior clarification, not public CLR API change. No stable Dev/main/2.x source, NuGet package, tag, deployment or release changes.
 
-## M83 — Diagram / DrawingCanvas responsive FitToViewport and initial centering (#503; implementation in progress; unreleased)
+## M128 — Diagram / DrawingCanvas responsive FitToViewport and initial centering (#503; implementation in progress; unreleased)
 
 - Add the additive DrawingCanvas.FitToViewportAsync(double padding = 32) method. It measures the actual SVG viewport and applies one bounded uniform scale/translation through the existing DrawingCanvas transform; ScreenToDiagram and DiagramToScreen continue to use that same transform. No component parameter or second renderer is introduced.
 - Derive bounds from finite root and recursively nested diagram/boundary elements, shape stroke extents, connector endpoints and routed waypoints. Use reference-identity traversal protection for cyclic/repeated nested model references, include default marker extents, and handle negative origins, single-axis geometry, empty models and non-measurable/too-large viewports without claiming a successful fit.

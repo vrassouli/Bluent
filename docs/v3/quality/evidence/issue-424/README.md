@@ -114,14 +114,14 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 | CSS computed style / screenshot regression | Open | Static manifest/hash/source evidence only; no screenshot pixel-diff or computed-style parity report |
 | RTL / responsive layout | Partial | v3 fixture inspected at 390px and RTL toggled in Chrome; no complete cross-version/browser matrix |
 | Forced-colors / reduced-motion | Open | No #424 browser assertion; native OS/AT not claimed |
-| Full M01–M119 per-record source reconciliation | Open | ID collisions repaired and selected historical state reconciled; remaining records need individual source/history evidence review |
+| Full M01–M119 per-record source reconciliation | Open | All 128 ledger IDs (M01–M128) are now unique and gap-free; nine duplicate definitions were renumbered without deleting history. Each M01–M119 record still needs individual source/history evidence review |
 | Migration guide / CSS ledger / sample documentation | Partial complete | Draft guide and compiled CSS section written; still needs complete review against remaining API/runtime records |
 | Penpot / design review | Partial complete | Editable engineering board exists and is DRAFT; no human sign-off or rendered parity review claimed |
 | Exact-head CI / PR / merge | Open | Draft PR #745 targets `bluent-v3`; exact-head hosted CI is not yet verified and the PR is not merged |
 
 ## Commands used / reproduction
 
-The consolidated entry point `scripts/quality/run_v3_migration_validation.sh` completed successfully on Dev01 from freshly packed, pinned local feeds. It packs both source snapshots when feeds are missing, clears only the five private Issue #424 package/version entries from the NuGet global cache, restores with temporary per-feed NuGet.Config files, builds all four PackageReference consumers, regenerates both API snapshots and the API/static-asset reports, and runs 13 Python regression tests (including portable asset-identity regression checks). The Before WASM fixture uses patched ASP.NET Core host dependencies (`10.0.16`) while leaving its Bluent 2.x package versions unchanged; all four consumer builds complete with zero warnings and zero errors. The runner does not execute browser/runtime/native accessibility or hosted CI checks. The lower-level commands are:
+The consolidated entry point `scripts/quality/run_v3_migration_validation.sh` completed successfully on Dev01 from freshly packed, pinned local feeds. It packs both source snapshots when feeds are missing, clears only the five private Issue #424 package/version entries from the NuGet global cache, restores with temporary per-feed NuGet.Config files, builds all four PackageReference consumers, regenerates both API snapshots and the API/static-asset reports, and runs 15 Python regression tests (API normalization, codemod, portable asset identities and migration-ledger identity). The Before WASM fixture uses patched ASP.NET Core host dependencies (`10.0.16`) while leaving its Bluent 2.x package versions unchanged; all four consumer builds complete with zero warnings and zero errors. The runner does not execute browser/runtime/native accessibility or hosted CI checks. The lower-level commands are:
 
 ```bash
 python3 -m unittest discover -s scripts/quality -p "test_v3_migration_*.py" -v
