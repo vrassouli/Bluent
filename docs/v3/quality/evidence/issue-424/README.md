@@ -219,3 +219,16 @@ The comparison normalizes assembly binding version text embedded inside generic 
 ## 2026-12-22 — enum/API analyzer classification result
 
 The refreshed compiled snapshots identify exactly one enum member-set delta across the five assemblies: `Bluent.UI.Components.BadgeColor` adds `Severe = 8`. Existing `Brand = 0`, `Danger = 1`, `Important = 2`, `Informative = 3`, `Sever = 4`, `Subtle = 5`, `Success = 6` and `Warning = 7` are retained with the same numeric values. The difference is classified **Additive candidate**, not breaking. No generic type constraints or generic method constraints changed; no enum member was removed and no existing enum constant changed.
+
+
+## Final compiled API regeneration — 2026-12-22 (`fabb1bba`)
+
+The Dev01 runner regenerated both five-assembly reflection snapshots and the comparison using the updated exporter/analyzer. Verified results:
+
+- Consumer output identities are portable repository-relative paths: `samples/Bluent.Migration/Before/bin/Release/net10.0` and `samples/Bluent.Migration/After/bin/Release/net10.0`. No Windows checkout root, user home or temporary worktree path remains in any of the three JSON evidence files.
+- **Generic constraints:** 0 type-level changes and 0 generic-method constraint changes across the compared five assemblies.
+- **Enum comparison:** one enum type changed: `Bluent.UI.Components.BadgeColor`; 1 member added, 0 removed, 0 numeric constants changed. The single addition is `Severe = 8`; `Sever = 4` and every other old name/value pair remain unchanged. The analyzer classifies this as **Additive candidate**.
+- The comparison still reports 388 → 399 exported types (11 added, 0 removed), 0 declared public member removals, 375 added reflected member rows (overlap with the component-parameter inventory), 4 inherited Switch parameters removed, 91 effective parameters added, one component parameter type change, five assembly identity version changes, and one retained obsolete alias.
+- Dev01 Release builds of all four Before/After WASM and InteractiveServer consumers passed with **0 warnings and 0 errors each**. Migration tests passed **23/23**, focused Ledger tests **3/3**, Docs contract **0 findings**, Skills contract **8 files / 0 errors**, Markdown links **675 files**, and `git diff --check` passed.
+
+This closes the earlier absolute-path portability defect and improves API-delta classification. It does not turn the reflection report into a binary compatibility certificate; parameter defaults/binding semantics, runtime behavior, CSS parity, native accessibility and complete per-record source reconciliation remain separate gates.
