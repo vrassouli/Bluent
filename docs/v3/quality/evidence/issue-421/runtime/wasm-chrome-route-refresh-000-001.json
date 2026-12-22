@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "issue": 421,
   "branch": "v3/issue-421-component-lab-coverage-completion",
-  "commit": "544a9844237aa48cc86b6ec249f203e3934656cc",
-  "origin": "http://127.0.0.1:5080",
+  "commit": "c01e8b6ee86478171acdbd9c84f40a1f30713bf5",
+  "origin": "http://127.0.0.1:5189",
   "browser": "Chrome/159.0.8154.113",
   "renderMode": "Debug WebAssembly local Demo host",
   "renderModeFilter": "wasm",
@@ -59,8 +59,8 @@
     }
   ],
   "websocketHandshakes": [],
-  "startedAt": "2026-12-21T23:29:23.072Z",
-  "durationMs": 821,
+  "startedAt": "2026-12-22T07:58:41.307Z",
+  "durationMs": 814,
   "candidateRows": 106,
   "distinctRoutesInInventory": 104,
   "offset": 0,
@@ -79,7 +79,7 @@
       },
       "renderMode": "HostDefault",
       "direct": {
-        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
         "title": "AccordionPanel | Bluent",
         "ready": "complete",
         "h1s": [
@@ -92,7 +92,7 @@
         "errorVisible": false
       },
       "refresh": {
-        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
         "title": "AccordionPanel | Bluent",
         "ready": "complete",
         "h1s": [
@@ -124,7 +124,7 @@
       "detail": {
         "title": "Component directory | Bluent",
         "heading": "Component directory",
-        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. Each card separates compiled direct and inherited parameter counts and shows its EventCallback count. Direct API demonstrated means every non-deprecated direct parameter and callback is present on the route; inherited base APIs are counted separately and documented in their shared contract.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Embedded-only means the component is shown in a family/parent page, not on its",
+        "body": "Bluent\nDark theme\nRight-to-left layout\nHome\nGetting started\nComponent Lab (v3)\nAll components\nCharts\nDiagrams\nENTERPRISE SCENARIOS\nCustomer profile\nOperations dashboard\nConfirmation flow\nACTIONS\nButtons\nLinks\nToolbars\nToolbar buttons\nRedoToolbarButton\nToolbarButtonItem (legacy)\nINPUTS AND FORMS\nFields\nText fields\nMasked fields\nOTP field\nTimeField\nDateField\nNumeric fields\nSelectField\nCheckboxes\nSwitch\nRadio\nDropdowns\nDropdown lists\nCalendar\nSliders\nFile selects\nNAVIGATION\nAccordion panels\nBreadcrumbs\nMenus\nNav lists\nTab lists\nTabs\nTrees\nTree items\nWizards\nMULTI-DOCUMENT TABS\nMdiTab\nMdiTabList\nMdiTabToolbarItem\nFEEDBACK AND OVERLAYS\nDialogs\nDrawers\nOverlays\nMessage bars\nPopovers\nToasts\nTooltips\nDATA DISPLAY\nData grids\nProperty editor\nData pagers\nData lists\nLists\nCards\nLAYOUT\nDock panels\nSplit panels\nMaster–detail\nStacks\nTile layouts\nSpacer\nSTATUS AND VISUALS\nAvatars\nBadges\nIcons\nLabels\nTags\nProgress bars\nSkeletons\nSpinners\nApp busy indicator\nRICH CAPABILITIES\nDrawing\nBasic shapes\n\nCOMPONENT SHOWCASE\n\nComponent directory\n\nFind every source-inventoried Bluent V3 consumer component and open its current Demo route. This directory is generated from the source/API ledger; a listed route is not an acceptance claim.\n\nPACKAGE\nBluent.UI · Bluent.UI.Charts · Bluent.UI.Diagrams · Bluent.UI.Utilities\nNAMESPACE\nPublic component API inventory\nIMPORTANT API\nSearch by component, family, package or owning Issue. Filter by family and Demo status. Direct routes show compiled direct/inherited parameter and EventCallback counts. Owner-composed entries instead identify the supported service, shared host or owning parent used by consumers; they do not imply that an internal renderer is directly instantiated.\nIMPLEMENTATION\nView this runnable demo source\n\nInherited component API and cascading-context reference\n\nEvaluation notes\nDedicated Demo routes may still have partial API coverage. Owner composition means the supported service/host/parent consumer surface is demonstrated instead of direct",
         "ready": "complete"
       }
     },
@@ -134,6 +134,22 @@
       "detail": {
         "expected": "3 direct / 8 inherited · 0 callbacks",
         "actual": "3 direct / 8 inherited · 0 callbacks"
+      }
+    },
+    {
+      "name": "Dialog directory entry shows its public service consumer API",
+      "pass": true,
+      "detail": {
+        "status": "Owner composition · contextual Demo",
+        "consumerSurface": "Consumer surface · IDialogService"
+      }
+    },
+    {
+      "name": "MdiTab directory entry shows its public parent composition",
+      "pass": true,
+      "detail": {
+        "status": "Owner composition · contextual Demo",
+        "consumerSurface": "Consumer surface · MdiTabList / MDI workspace"
       }
     },
     {
@@ -152,7 +168,7 @@
       "name": "direct /components/accordion-panels",
       "pass": true,
       "detail": {
-        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
         "title": "AccordionPanel | Bluent",
         "ready": "complete",
         "h1s": [
@@ -169,7 +185,7 @@
       "name": "refresh /components/accordion-panels",
       "pass": true,
       "detail": {
-        "href": "http://127.0.0.1:5080/components/accordion-panels",
+        "href": "http://127.0.0.1:5189/components/accordion-panels",
         "title": "AccordionPanel | Bluent",
         "ready": "complete",
         "h1s": [
@@ -190,7 +206,7 @@
     "routesFailed": 0,
     "directPassed": 1,
     "refreshPassed": 1,
-    "checkPassed": 6,
-    "checkCount": 6
+    "checkPassed": 8,
+    "checkCount": 8
   }
 }

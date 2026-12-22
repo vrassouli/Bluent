@@ -1,6 +1,6 @@
 # Issue #421 — component Demo route and API coverage
 
-**State: implementation and local runtime evidence complete; design-tool parity and four owner dispositions remain open.** This report describes the dedicated Demo route and compiled public API inventory work for Issue [#421](https://github.com/vrassouli/Bluent/issues/421). It is separate from the representative Component Lab pilot and the 66-family roadmap queue.
+**State: public route/API dispositions and delegated design review recorded; refreshed exact-head CI is required before the Review transition.** This report describes the dedicated Demo route and compiled public API inventory work for Issue [#421](https://github.com/vrassouli/Bluent/issues/421). It is separate from the representative Component Lab pilot and the 66-family roadmap queue.
 
 ## Current inventory result
 
@@ -9,9 +9,9 @@ The source census and compiled contract contain 140 records: 106 public componen
 | Public candidate disposition | Count |
 | --- | ---: |
 | Dedicated route with direct API and callback coverage | 102 |
+| Owner-approved public consumer composition | 4 |
 | Dedicated route/API partial | 0 |
-| Explicit architecture exception candidate (approval pending) | 4 |
-| Missing route or component tag | 0 |
+| Pending public exception, missing route or component tag | 0 |
 
 The Demo project contains 134 routes. The audit found no duplicate Razor routes and no broken Component navigation links across the 66 links it checked. The route/API ledger records source path, compiled contract key, direct and inherited parameters, cascading context, event callbacks, route, Razor page, and disposition. The Component Directory card summary keeps direct and inherited parameter counts separate so the direct-API demonstration status cannot be mistaken for a claim that every inherited base member is demonstrated on each route.
 
@@ -27,16 +27,18 @@ python3 -m unittest discover -s scripts/quality -p 'test_v3_component_demos.py' 
 
 The auditor distinguishes direct `[Parameter]` members from inherited base parameters and `[CascadingParameter]` context. It recognizes `@bind-*` value/change/expression triplets, boolean attributes, named `RenderFragment` slots, and callback members. It follows local showcase wrappers and package Razor sources so an internal child is counted only when it appears in the actual parent composition. Explicitly `[Obsolete]` compatibility aliases are recorded but are not treated as parameters that a new sample should promote.
 
-## Four exception candidates
+## Four owner-approved public consumer compositions
 
-These four public-census names do not currently have independently configurable standalone consumer surfaces. Their reasons and source evidence are in [COMPONENT-DEMO-ROUTE-OVERRIDES.json](COMPONENT-DEMO-ROUTE-OVERRIDES.json). Each has `approval: null` and `reviewStatus: owner-disposition-required`; none is silently accepted or excluded.
+The four cases below are included in the 106-public-candidate census, but their public demonstration surface is the supported consumer composition—not direct construction of a service-owned or parent-owned implementation detail. The maintainer explicitly approved this interpretation on 2026-12-22. The decision, evidence, and consumer entry point are recorded per component in [COMPONENT-DEMO-ROUTE-OVERRIDES.json](COMPONENT-DEMO-ROUTE-OVERRIDES.json). The generated ledger classifies these as `owner-composed-context-verified`; they are not counted among the 102 direct-API routes, and they are not pending exceptions.
 
-| Issue | Candidate | Reason for separate disposition |
-| ---: | --- | --- |
-| #459 | Dialog | Service-owned surface configured through `IDialogService`; use the Dialog service showcase. |
-| #470 | Toast | Service-owned surface configured through `IToastService`; use the Toast service showcase. |
-| #544 | Containers | Singleton overlay host already owned by the active app layout; a second standalone host would duplicate infrastructure. |
-| #492 | MdiTab | Internal document-tab renderer requiring cascading `MdiTabList` ownership; its public host creates the child rows from MDI documents. The `/components/mdi-tabs` route shows the real composition. |
+| Issue | Component | Supported consumer entry point | Demo evidence |
+| ---: | --- | --- | --- |
+| #459 | Dialog | `IDialogService` | `/components/dialogs` exercises the service API, fragments and modal settings. |
+| #470 | Toast | `IToastService` | `/components/toasts` exercises options, intents, placements, custom fragments and results through the shared host. |
+| #544 | Containers | One shared Containers host per interactive DI scope | The route demonstrates host registration/layout composition and a real toast request through the mounted host; a second host would duplicate the scope-owned infrastructure. |
+| #492 | MdiTab | `MdiTabList` / MDI workspace | `/components/mdi-tabs` renders the internal tab through its actual cascading owner and workspace. |
+
+A future candidate without an approved consumer composition remains `exception-review-required`; the auditor does not infer owner approval from technical rationale. The 34 non-public review records remain outside the 106 public component-candidate acceptance count.
 
 `Avatar.InitialsSeperator` is a source-backed `[Obsolete]` misspelling retained as a compatibility alias. The ledger records it as deprecated and excludes it from the required new-example checklist; new usage should use `InitialsSeparator`.
 
@@ -63,6 +65,6 @@ The `COMPONENT-LAB-COVERAGE.json` acceptance state remains `pilot_incomplete`; i
 
 ## Design provenance and acceptance boundary
 
-The source-owned design workspace is **Bluent v3 Design System**, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 42 `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`. Two editable AI-authored route-directory boards were added: Desktop `a48a01d2-f644-807b-8008-21b4083d2711` and Mobile `a48a01d2-f644-807b-8008-21b40ecb14b1`. Both boards were exported and visually inspected; their retained PNGs are [Desktop](evidence/issue-421/design/component-directory-desktop.png) and [Mobile](evidence/issue-421/design/component-directory-mobile.png). The review reconciled the board content with `ComponentDirectory.razor`: the desktop layout has search, Family and Demo status filters, result context, five status chips and a three-column card grid; mobile stacks the same controls and uses a single-column card layout. The boards document information architecture and responsive composition, not a component-by-component visual specification. This is a delegated AI visual/source review; automated screenshot pixel-diff parity, independent human designer signature and maintainer sign-off are not claimed.
+The source-owned design workspace is **Bluent v3 Design System**, Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 42 `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`. Two editable AI-authored route-directory boards are maintained on that page: Desktop `a48a01d2-f644-807b-8008-21b4083d2711` and Mobile `a48a01d2-f644-807b-8008-21b40ecb14b1`. Both boards were updated, exported and visually inspected; retained PNGs are [Desktop](evidence/issue-421/design/component-directory-desktop.png) and [Mobile](evidence/issue-421/design/component-directory-mobile.png). The boards now show six distinct states: direct API, partial API, parent page only, missing route, owner composition and exception review. Cards for Dialog and MdiTab identify `IDialogService` and `MdiTabList` as their consumer surfaces. Desktop includes search, Family and Demo status filters, result context and a three-column card grid; mobile stacks the filters, wraps all six states into two rows and uses a single-column card layout. This is a delegated AI visual/source review of information architecture and responsive composition, not a component-by-component visual specification or automated screenshot pixel-diff certification.
 
-No native Windows Contrast Themes or spoken screen-reader session is claimed, and no deployment or release was performed. At the 2026-12-22 checkpoint, exact-head CI on `b0c650ec9784a3b02e891722f7735d01ab5e2158` has 68 successful checks and 7 conditional skips; one WebKit Portal Lab job was cancelled at its 15-minute limit; its failed-job-only rerun is queued. The PR remains Draft while that rerun and the four public-candidate exception dispositions are pending. The issue remains **In progress** until the owner dispositions are recorded, the remaining exact-head CI check succeeds, and the PR passes the required review/merge gate into `bluent-v3`.
+The four public consumer-composition decisions were explicitly approved and recorded on 2026-12-22; see `COMPONENT-DEMO-ROUTE-OVERRIDES.json`. Predecessor PR head `5e5b041d` completed hosted CI with 69 successful checks, 7 conditional skips, 0 failures and 0 pending. Source commit `c01e8b6ee86478171acdbd9c84f40a1f30713bf5` adds the approved composition classification, UI and regression tests; its exact-head GitHub Actions run must complete successfully before moving Issue #421 to Review. The PR remains Draft and the issue remains In progress pending that exact-head CI gate. No deployment, release, native Windows Contrast Themes test or spoken screen-reader session is claimed.
