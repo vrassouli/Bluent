@@ -44,6 +44,21 @@ def effective_parameters(type_info: dict) -> dict[str, dict]:
     return result
 
 
+def portable_consumer_output(value: str | None) -> str:
+    """Return a repository-relative consumer output path, never a machine root."""
+    if not value:
+        raise ValueError("Missing ConsumerOutput in compiled API snapshot")
+    normalized = str(value).replace("\\", "/")
+    marker = "samples/Bluent.Migration/"
+    index = normalized.casefold().find(marker.casefold())
+    if index < 0:
+        raise ValueError(
+            "ConsumerOutput must point inside the checked-in migration sample; "
+            f"received {value!r}"
+        )
+    return normalized[index:]
+
+
 def compare(before: dict, after: dict) -> dict:
     old_assemblies = {x["Name"]: x for x in before["Assemblies"]}
     new_assemblies = {x["Name"]: x for x in after["Assemblies"]}
@@ -53,6 +68,7 @@ def compare(before: dict, after: dict) -> dict:
               "typesRemoved": 0, "typesAdded": 0, "membersRemoved": 0,
               "membersAdded": 0, "componentParametersRemoved": 0,
               "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
+              "genericConstraintsChanged": 0, "methodGenericConstraintsChanged": 0, "enumValueSetsChanged": 0,
               "deprecatedAliasesRetained": 0}
     for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
         old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
@@ -85,8 +101,23 @@ def compare(before: dict, after: dict) -> dict:
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "BaseType",
                                 "before": old_type.get("Base"), "after": new_type.get("Base"),
                                 "classification": "Breaking candidate"})
-            old_members = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])) for m in old_type.get("Members", [])}
-            new_members = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])) for m in new_type.get("Members", [])}
+            old_generic_parameters = old_type.get("GenericParameters", [])
+            new_generic_parameters = new_type.get("GenericParameters", [])
+            if old_generic_parameters != new_generic_parameters:
+                totals["genericConstraintsChanged"] += 1
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": "GenericConstraints",
+                                "before": old_generic_parameters, "after": new_generic_parameters,
+                                "classification": "Breaking candidate"})
+            old_enum_values = old_type.get("EnumValues", [])
+            new_enum_values = new_type.get("EnumValues", [])
+            if old_enum_values != new_enum_values:
+                totals["enumValueSetsChanged"] += 1
+                changes.append({"assembly": assembly_name, "type": type_name, "kind": "EnumValues",
+                                "before": old_enum_values, "after": new_enum_values,
+                                "classification": "Breaking candidate"})
+            old_member_map = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])): m for m in old_type.get("Members", [])}
+            new_member_map = {(m["Kind"], m["Name"], normalize_type_identity(m["Signature"])): m for m in new_type.get("Members", [])}
+            old_members, new_members = set(old_member_map), set(new_member_map)
             removed_members, added_members = old_members - new_members, new_members - old_members
             totals["membersRemoved"] += len(removed_members); totals["membersAdded"] += len(added_members)
             for kind, name, signature in sorted(removed_members):
@@ -95,6 +126,17 @@ def compare(before: dict, after: dict) -> dict:
             for kind, name, signature in sorted(added_members):
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": f"{kind}:{name}",
                                 "after": signature, "classification": "Additive candidate"})
+            for member_key in sorted(old_members & new_members):
+                old_member = old_member_map[member_key]
+                new_member = new_member_map[member_key]
+                old_method_parameters = old_member.get("GenericParameters", [])
+                new_method_parameters = new_member.get("GenericParameters", [])
+                if old_method_parameters != new_method_parameters:
+                    totals["methodGenericConstraintsChanged"] += 1
+                    changes.append({"assembly": assembly_name, "type": type_name,
+                                    "kind": f"MethodGenericConstraints:{member_key[1]}",
+                                    "before": old_method_parameters, "after": new_method_parameters,
+                                    "classification": "Breaking candidate"})
             old_params, new_params = effective_parameters(old_type), effective_parameters(new_type)
             for param_name in sorted(old_params.keys() | new_params.keys()):
                 old_param, new_param = old_params.get(param_name), new_params.get(param_name)
@@ -119,7 +161,10 @@ def compare(before: dict, after: dict) -> dict:
     totals["assemblyIdentityVersionChanges"] = len(assembly_identity_changes)
     changes.sort(key=lambda x: (x.get("assembly", ""), x.get("type", ""), x.get("kind", ""), x.get("name", "")))
     return {"scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
-            "baseline": {"2x": before.get("ConsumerOutput"), "3x": after.get("ConsumerOutput")},
+            "baseline": {
+                "2x": portable_consumer_output(before.get("ConsumerOutput")),
+                "3x": portable_consumer_output(after.get("ConsumerOutput")),
+            },
             "assemblies": sorted(old_assemblies.keys() | new_assemblies.keys()), "assemblyIdentityChanges": assembly_identity_changes, "summary": totals, "changes": changes}
 
 

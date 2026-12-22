@@ -4,6 +4,33 @@ using System.Text.Json;
 
 var folder = Path.GetFullPath(args[0]);
 var output = Path.GetFullPath(args[1]);
+var repositoryRoot = Path.GetFullPath(Directory.GetCurrentDirectory());
+var consumerOutput = Path.GetRelativePath(repositoryRoot, folder).Replace('\\', '/');
+if (consumerOutput == ".." || consumerOutput.StartsWith("../", StringComparison.Ordinal))
+    throw new InvalidOperationException("Consumer output must be inside the repository migration sample.");
+static object[] GenericParameterDetails(IEnumerable<Type> parameters) => parameters
+    .Select(parameter => (object)new
+    {
+        Name = parameter.Name,
+        Attributes = parameter.GenericParameterAttributes.ToString(),
+        Constraints = parameter.GetGenericParameterConstraints()
+            .Select(constraint => constraint.FullName ?? constraint.ToString())
+            .OrderBy(constraint => constraint)
+    })
+    .ToArray();
+
+static object[] EnumValueDetails(Type type) => type.IsEnum
+    ? type.GetFields(BindingFlags.Public | BindingFlags.Static)
+        .Where(field => field.IsLiteral)
+        .OrderBy(field => field.Name)
+        .Select(field => (object)new
+        {
+            Name = field.Name,
+            Value = Convert.ToString(field.GetRawConstantValue(), System.Globalization.CultureInfo.InvariantCulture)
+        })
+        .ToArray()
+    : Array.Empty<object>();
+
 var names = new[] { "Bluent.UI", "Bluent.Core", "Bluent.UI.Charts", "Bluent.UI.Diagrams", "Bluent.UI.Utilities" };
 AssemblyLoadContext.Default.Resolving += (_, name) =>
 {
@@ -28,7 +55,16 @@ foreach (var name in names)
                 .Select(p => new { p.Name, Type = p.PropertyType.FullName, Attributes = p.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x) });
             var members = type.GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)
                 .Where(m => m.MemberType is MemberTypes.Method or MemberTypes.Property or MemberTypes.Event or MemberTypes.Field or MemberTypes.Constructor)
-                .Select(m => new { Kind = m.MemberType.ToString(), m.Name, Signature = m.ToString(), Attributes = m.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x) });
+                .Select(m => new
+                {
+                    Kind = m.MemberType.ToString(),
+                    m.Name,
+                    Signature = m.ToString(),
+                    Attributes = m.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x),
+                    GenericParameters = m is MethodInfo method && method.IsGenericMethodDefinition
+                        ? GenericParameterDetails(method.GetGenericArguments())
+                        : Array.Empty<object>()
+                });
             return new
             {
                 Name = type.FullName,
@@ -36,6 +72,10 @@ foreach (var name in names)
                 Base = type.BaseType?.FullName,
                 Interfaces = type.GetInterfaces().Select(i => i.FullName).OrderBy(x => x),
                 Attributes = type.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x),
+                GenericParameters = type.IsGenericTypeDefinition
+                    ? GenericParameterDetails(type.GetGenericArguments())
+                    : Array.Empty<object>(),
+                EnumValues = EnumValueDetails(type),
                 ComponentParameters = parameters,
                 Members = members
             };
@@ -54,7 +94,7 @@ foreach (var name in names)
         failures.Add(name + ": " + string.Join(" | ", ex.LoaderExceptions.Where(x => x != null).Select(x => x!.Message)));
     }
 }
-var report = new { Scope = "Reflection export of the five named Bluent assemblies. This is a CLR/API surface inventory, not a semantic Razor/CSS/JS/runtime compatibility verdict.", ConsumerOutput = folder, Assemblies = assemblies, Failures = failures };
+var report = new { Scope = "Reflection export of the five named Bluent assemblies. This is a CLR/API surface inventory, not a semantic Razor/CSS/JS/runtime compatibility verdict.", ConsumerOutput = consumerOutput, Assemblies = assemblies, Failures = failures };
 Directory.CreateDirectory(Path.GetDirectoryName(output)!);
 await File.WriteAllTextAsync(output, JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine("Assemblies: " + assemblies.Count + "; failures: " + failures.Count + "; output: " + output);
