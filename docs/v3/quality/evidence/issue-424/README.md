@@ -232,3 +232,23 @@ The Dev01 runner regenerated both five-assembly reflection snapshots and the com
 - Dev01 Release builds of all four Before/After WASM and InteractiveServer consumers passed with **0 warnings and 0 errors each**. Migration tests passed **23/23**, focused Ledger tests **3/3**, Docs contract **0 findings**, Skills contract **8 files / 0 errors**, Markdown links **675 files**, and `git diff --check` passed.
 
 This closes the earlier absolute-path portability defect and improves API-delta classification. It does not turn the reflection report into a binary compatibility certificate; parameter defaults/binding semantics, runtime behavior, CSS parity, native accessibility and complete per-record source reconciliation remain separate gates.
+
+
+## Published InteractiveServer browser follow-up — Dev01 / Chrome / 2026-12-22
+
+The Before/After migration consumers were **published** from task-branch commit `0dada7c1ad1a50dd10e37c79fa4e57e2f60546a3` into separate temporary output folders outside the repository and then launched from each published working directory. This is intentionally distinct from launching `bin/Release` output: a non-published launch does not load the ASP.NET Core static-web-assets manifest and is not acceptance evidence.
+
+| Check | 2.x Before | v3 After |
+| --- | --- | --- |
+| `/migration-compatibility` | HTTP 200 | HTTP 200 |
+| `/app.css` | HTTP 200; 11,781 bytes | HTTP 200; 11,781 bytes |
+| `_content/Bluent.UI/bluent.ui.theme.default.min.css` | HTTP 200; 166,423 bytes | HTTP 200; 166,423 bytes |
+| `_content/Bluent.UI/bluent.ui.components.min.css` | HTTP 200; 117,963 bytes | HTTP 200; 215,756 bytes |
+| Switch semantics | named `checkbox`, “Live updates” | named `switch`, “Live updates” |
+| Switch geometry in the inspected fixture | 56×36px | 56×24px |
+| Avatar root semantics | generic container | `img` role |
+| Visible element bounds at 320px and 390px | no element exceeded viewport | no element exceeded viewport |
+
+At a 1440px viewport, both pages computed the expected Fluent/Segoe UI body font stack and the same 1440px section width with 20px inline padding. On each version, Chrome pointer activation toggled the named Live updates control from on to off; the captured in-session screenshots showed the changed state. Browser diagnostics after these interactions were empty.
+
+This validates correct Published static-asset delivery, a focused real-browser semantic interaction and a narrow responsive overflow scan for this consumer fixture. The 56×36 checkbox-to-56×24 switch geometry and the Avatar role change are visible v3 differences, not claimed pixel parity. Screenshots were inspected during the session but are not retained as image files in the repository. This is **not** a screenshot pixel-diff, a complete per-component computed-style/cascade audit, exhaustive keyboard/focus/callback/navigation/lifecycle/overlay coverage, additional responsive breakpoints, native Windows Contrast Themes, reduced-motion OS preference, or spoken screen-reader acceptance. The local Edge browser UI could not be opened in this follow-up; Edge coverage must be taken from hosted jobs and the earlier retained Edge evidence, not from this manual Chrome session.
