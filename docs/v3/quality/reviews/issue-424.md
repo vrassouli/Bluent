@@ -47,7 +47,7 @@
 
 - The full source-by-source reconciliation of M01–M119 is not complete. Unique IDs are an identifier-integrity result, not proof that each historical entry has been checked against source/history and current GitHub state.
 - CSS/Theme reconciliation still needs full source-backed consumer impact analysis, cascade and portal/overlay checks, and computed-style/screenshot parity. Lexical selector counts alone are not compatibility proof.
-- The hosted repository component matrix is separate from this OrderDesk migration consumer. The consumer now has focused Edge WASM and Edge + Chrome production-published InteractiveServer interaction evidence; Chrome WASM consumer execution and the complete Chrome/Edge x WASM/Server matrix remain open.
+- The hosted repository component matrix is separate from this OrderDesk migration consumer. Focused Before/After interaction evidence now covers all four browser/render-mode pairings (Edge/Chrome x WASM/production-published InteractiveServer). Chrome WASM also has Space-key v3 activation and a 390x844 Dark+RTL responsive smoke. Exhaustive lifecycle/callback/overlay/keyboard and native accessibility coverage remain open.
 - Broader JS/runtime lifecycle/disposal coverage, native Windows Contrast Themes, native reduced-motion settings and spoken screen-reader acceptance have not been performed.
 - The owned Penpot migration board remains DRAFT; no independent human designer sign-off or pixel-diff acceptance is claimed.
 - Codemod transformations must continue to be assessed for semantic ambiguity; uncertain runtime/behavior changes require explicit manual-review diagnostics rather than speculative rewrites.
@@ -83,3 +83,12 @@ This does not substitute for checking each record's original source/defect, API 
 - This adds a focused Chrome Server pass to the previous Edge Server evidence. The screenshots were visually inspected in-session; they are not checked in as files or treated as pixel-parity approval.
 - The browser matrix for the prior code head showed 44 checks: 4 successful, 7 skipped, 19 in progress and 14 queued, with no failures. On that same head the Documentation Contract passed and Baseline Quality Gate remained in progress. This snapshot is provisional and will be superseded by checks on the next documentation/evidence commit.
 - Chrome WASM consumer execution, a complete four-way browser/render-mode matrix, exhaustive lifecycle/callback/overlay/keyboard coverage, pixel parity, native accessibility testing and source/API reconciliation remain open. The review decision remains **Not accepted / not ready to close**.
+
+## WASM consumer browser follow-up - 2026-12-22
+
+**Verified source:** the Release `Before` and `After` WASM fixtures were published from `v3/issue-424-migration-path` to temporary local directories and served as static hosts. Both `/migration-compatibility` routes returned HTTP 200.
+
+- Edge and Chrome both exposed the 2.x `Live updates` control as a checkbox and the v3 control as a switch. The 2.x checkbox was set unchecked and the v3 switch was pointer-activated to off in each browser; Edge diagnostics and Chrome diagnostics after the v3 actions were empty.
+- In Chrome, Space-key activation changed the focused v3 switch from off to on; screenshots show the off/on states. Both Before and After were also inspected at 390x844 in Dark+RTL. Snapshot geometry found no visible element outside the viewport (root width 375px alongside the vertical scrollbar).
+- Together with the prior Edge + Chrome production-published InteractiveServer smoke, this gives focused interaction evidence for all four browser/render-mode pairings. It is not complete callback/navigation/history/error/lifecycle/overlay/keyboard coverage, pixel parity, native contrast/reduced-motion/assistive-technology acceptance, or Penpot sign-off. Screenshots were inspected in-session but are not stored in the repository.
+- The AI review remains **Not accepted / not ready to close** pending the outstanding source-by-source ledger validation, actual design comparison and broader accessibility/runtime acceptance.
