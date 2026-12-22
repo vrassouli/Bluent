@@ -44,7 +44,21 @@ def effective_parameters(type_info: dict) -> dict[str, dict]:
             "type": normalize_type_identity(item.get("Type")),
             "rawType": item.get("Type"),
             "declaringType": item.get("Declaring"),
-            "attributes": sorted(attrs),
+            "attributes": sorted(attribute for attribute in attrs if attribute not in {
+                "System.Runtime.CompilerServices.NullableAttribute",
+                "System.Runtime.CompilerServices.NullableContextAttribute",
+            }),
+            "nullableMetadata": {
+                "typeFlags": item.get("NullableMetadata", []),
+                # Explicit property flags override the nullable context. When
+                # flags are absent, compare only the effective context byte;
+                # the declaration scope itself is not part of the API contract.
+                "effectiveContext": (
+                    None
+                    if item.get("NullableMetadata")
+                    else (item.get("NullableContextMetadata") or {}).get("Arguments")
+                ),
+            },
             "defaultValueMetadata": item.get("DefaultValueMetadata", []),
             "editorRequired": bool(item.get("EditorRequired", False)),
             "requiredMember": bool(item.get("RequiredMember", False)),
@@ -82,7 +96,8 @@ def compare(before: dict, after: dict) -> dict:
               "componentParametersAdded": 0, "componentParameterTypesChanged": 0, "assemblyIdentityVersionChanges": 0,
               "genericConstraintsChanged": 0, "methodGenericConstraintsChanged": 0, "enumValueSetsChanged": 0,
               "enumValuesAdded": 0, "enumValuesRemoved": 0, "enumValueConstantsChanged": 0,
-              "componentTags2x": 0, "componentTags3x": 0, "componentTagsAdded": 0, "componentTagsRemoved": 0, "interfacesChanged": 0, "componentParameterMetadataChanged": 0,
+              "componentTags2x": 0, "componentTags3x": 0, "componentTagsAdded": 0, "componentTagsRemoved": 0, "interfacesChanged": 0,
+              "componentParameterMetadataChanged": 0, "componentParameterNullabilityChanged": 0,
               "deprecatedAliasesRetained": 0}
     for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
         old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
@@ -133,8 +148,8 @@ def compare(before: dict, after: dict) -> dict:
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "BaseType",
                                 "before": old_type.get("Base"), "after": new_type.get("Base"),
                                 "classification": "Breaking candidate"})
-            old_interfaces = set(old_type.get("Interfaces", []))
-            new_interfaces = set(new_type.get("Interfaces", []))
+            old_interfaces = {normalize_type_identity(value) for value in old_type.get("Interfaces", [])}
+            new_interfaces = {normalize_type_identity(value) for value in new_type.get("Interfaces", [])}
             removed_interfaces = sorted(old_interfaces - new_interfaces)
             added_interfaces = sorted(new_interfaces - old_interfaces)
             if removed_interfaces or added_interfaces:
@@ -222,7 +237,7 @@ def compare(before: dict, after: dict) -> dict:
                                     "classification": "Breaking candidate"})
 
                 metadata_fields = (
-                    "declaringType", "attributes", "defaultValueMetadata", "editorRequired",
+                    "declaringType", "attributes", "nullableMetadata", "defaultValueMetadata", "editorRequired",
                     "requiredMember", "writable", "initOnly", "eventCallback"
                 )
                 metadata_changes = {
@@ -232,6 +247,8 @@ def compare(before: dict, after: dict) -> dict:
                 }
                 if metadata_changes:
                     totals["componentParameterMetadataChanged"] += 1
+                    if "nullableMetadata" in metadata_changes:
+                        totals["componentParameterNullabilityChanged"] += 1
                     changes.append({"assembly": assembly_name, "type": type_name,
                                     "kind": "ComponentParameterMetadata", "name": param_name,
                                     "metadata": metadata_changes,

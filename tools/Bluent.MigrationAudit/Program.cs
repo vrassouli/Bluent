@@ -19,6 +19,44 @@ static object[] GenericParameterDetails(IEnumerable<Type> parameters) => paramet
     })
     .ToArray();
 
+static string FormatAttributeArgument(CustomAttributeTypedArgument argument)
+{
+    if (argument.Value is IEnumerable<CustomAttributeTypedArgument> values)
+        return "[" + string.Join(",", values.Select(FormatAttributeArgument)) + "]";
+    if (argument.Value is Type argumentType)
+        return argumentType.FullName ?? argumentType.Name;
+    return Convert.ToString(argument.Value, System.Globalization.CultureInfo.InvariantCulture) ?? "null";
+}
+
+static object? NullableContextDetails(PropertyInfo property, Assembly assembly)
+{
+    var scopes = new (string Name, IEnumerable<CustomAttributeData> Attributes)[]
+    {
+        ("Property", CustomAttributeData.GetCustomAttributes(property)),
+        ("DeclaringType", property.DeclaringType is null
+            ? Array.Empty<CustomAttributeData>()
+            : CustomAttributeData.GetCustomAttributes(property.DeclaringType)),
+        ("Module", CustomAttributeData.GetCustomAttributes(property.Module)),
+        ("Assembly", CustomAttributeData.GetCustomAttributes(assembly))
+    };
+
+    foreach (var scope in scopes)
+    {
+        var attribute = scope.Attributes.FirstOrDefault(item =>
+            item.AttributeType.FullName == "System.Runtime.CompilerServices.NullableContextAttribute");
+        if (attribute is null)
+            continue;
+
+        return new
+        {
+            Scope = scope.Name,
+            Arguments = attribute.ConstructorArguments.Select(FormatAttributeArgument).ToArray()
+        };
+    }
+
+    return null;
+}
+
 static object[] EnumValueDetails(Type type) => type.IsEnum
     ? type.GetFields(BindingFlags.Public | BindingFlags.Static)
         .Where(field => field.IsLiteral)
@@ -71,6 +109,15 @@ foreach (var name in names)
                     Type = p.PropertyType.FullName,
                     Declaring = p.DeclaringType?.FullName,
                     Attributes = p.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x),
+                    NullableMetadata = p.CustomAttributes
+                        .Where(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.NullableAttribute")
+                        .Select(a => new
+                        {
+                            Name = a.AttributeType.FullName,
+                            Arguments = a.ConstructorArguments.Select(FormatAttributeArgument).ToArray()
+                        })
+                        .OrderBy(a => a.Name),
+                    NullableContextMetadata = NullableContextDetails(p, assembly),
                     DefaultValueMetadata = p.CustomAttributes
                         .Where(a => a.AttributeType.FullName == "System.ComponentModel.DefaultValueAttribute")
                         .Select(a => a.ConstructorArguments.Select(argument =>
@@ -99,7 +146,7 @@ foreach (var name in names)
                 Name = type.FullName,
                 Kind = type.IsInterface ? "interface" : type.IsEnum ? "enum" : type.IsValueType ? "struct" : "class",
                 Base = type.BaseType?.FullName,
-                Interfaces = type.GetInterfaces().Select(i => i.FullName).OrderBy(x => x),
+                Interfaces = type.GetInterfaces().Where(i => i.IsVisible).Select(i => i.FullName).OrderBy(x => x),
                 Attributes = type.CustomAttributes.Select(a => a.AttributeType.FullName).OrderBy(x => x),
                 GenericParameters = type.IsGenericTypeDefinition
                     ? GenericParameterDetails(type.GetGenericArguments())
