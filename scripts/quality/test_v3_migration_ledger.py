@@ -8,13 +8,19 @@ LEDGER = ROOT / "docs/v3/design/MIGRATION-IMPACT-LEDGER.md"
 def definitions():
     found = []
     in_identifier_crosswalk = False
+    in_lifecycle_crosswalk = False
     for line_number, line in enumerate(LEDGER.read_text(encoding="utf-8-sig").splitlines(), 1):
         if line.startswith("## Identifier reconciliation"):
             in_identifier_crosswalk = True
             continue
         if in_identifier_crosswalk and line.startswith("## "):
             in_identifier_crosswalk = False
-        if in_identifier_crosswalk:
+        if line.startswith("## GitHub issue / PR lifecycle reconciliation"):
+            in_lifecycle_crosswalk = True
+            continue
+        if in_lifecycle_crosswalk and line.startswith("## Actual issue #420 interaction changes"):
+            in_lifecycle_crosswalk = False
+        if in_identifier_crosswalk or in_lifecycle_crosswalk:
             continue
         if line.startswith("## M"):
             candidate = line[3:].strip()
@@ -36,6 +42,21 @@ class MigrationLedgerIdentityTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)), "Migration ledger contains duplicate record IDs")
         self.assertEqual(sorted(ids, key=lambda value: int(value[1:])), expected)
         self.assertEqual(len(ids), 128)
+
+    def test_lifecycle_crosswalk_is_unique_and_keeps_unverified_rows_out(self):
+        text = LEDGER.read_text(encoding="utf-8-sig")
+        start = text.index("## GitHub issue / PR lifecycle reconciliation")
+        end = text.index("## Actual issue #420 interaction changes", start)
+        section = text[start:end]
+        rows = [line for line in section.splitlines() if line.startswith("| M")]
+        ids = [line.split("|", 2)[1].strip().split()[0] for line in rows]
+        self.assertEqual(len(ids), 96)
+        self.assertEqual(len(ids), len(set(ids)), "Lifecycle crosswalk contains duplicate IDs")
+        self.assertNotIn("M83", ids)
+        self.assertNotIn("M106", ids)
+        self.assertNotIn("M107", ids)
+        self.assertTrue(any(line.startswith("| M50 ") and "#607" in line and "#611" in line for line in rows))
+        self.assertTrue(any(line.startswith("| M101 ") and "verification/tests only" in line for line in rows))
 
     def test_renumbered_records_and_consumer_references_are_consistent(self):
         text = LEDGER.read_text(encoding="utf-8-sig")

@@ -67,3 +67,10 @@
 - The owned Penpot #424 board remains DRAFT. No human designer sign-off, pixel-diff approval or native assistive-technology result is claimed.
 
 **Updated decision: Not accepted / not ready to close.** Exact-head hosted CI and focused post-fix Edge Server interactions now pass, but the remaining acceptance gates above and the full source/history reconciliation of M01–M119 are still material. Keep PR #745 Draft and Issue #424 In Progress.
+
+
+## Lifecycle follow-up - 2026-12-22
+
+The Ledger now includes a 96-row GitHub lifecycle crosswalk (M21-M82, M84-M105, M108-M119). Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83 and M106-M107 are excluded without direct merged-PR evidence. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
+
+This does not substitute for checking each record's original source/defect, API and compatibility classification, actual merged diff, demo, design, or evidence. The original source/history audit remains open. The decision remains **Not accepted / not ready to close**; PR #745 stays Draft and Issue #424 stays In Progress.

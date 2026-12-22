@@ -111,6 +111,14 @@ This is a focused Edge smoke, not a full cross-browser acceptance matrix. It doe
 - In Edge, the Before fixture exposed the named `Live updates` checkbox; setting it unchecked succeeded. The After fixture exposed the named `Live updates` switch; pointer activation changed the screenshot from on to off. Browser diagnostics after the v3 interaction reported no console errors or page exceptions.
 - This closes the narrow post-fix Edge InteractiveServer pointer-smoke gap. It does **not** close the Chrome consumer run, complete callback/lifecycle/overlay coverage, CSS computed-style or pixel-diff review, native OS/assistive-technology testing, full ledger reconciliation, or the DRAFT Penpot parity gate.
 
+## 2026-12-22 follow-up - GitHub lifecycle reconciliation
+
+- Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **96 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
+- Corrected 36 stale per-record lifecycle annotations where the previously recorded “in progress/review/PR pending” state no longer matched the merged PR history. Multi-PR implementation/documentation follow-ups are kept distinct.
+- MenuList records #607 as superseded and closed without merge, with #611 as the actual merged replacement. Chart Legend #700 is explicitly test/verification-only; it is not claimed as a new runtime implementation. M83 and M106-M107 are omitted from the positive crosswalk because a matching direct merged-PR record was not established.
+- Added regression coverage so the migration ID parser ignores the lifecycle crosswalk as reference data, then validates the 96 crosswalk rows for uniqueness and the intentional omissions. The migration test suite now passes 16/16.
+- This confirms integration history only. It does **not** complete the per-record source/API/compatibility/evidence reconciliation of M01-M119, the CSS/theme source-to-output audit, the full Chrome consumer matrix, native accessibility testing, Penpot parity or human designer sign-off. The AI review decision remains **Not accepted / not ready to close**.
+
 ## Current validation matrix and remaining gates
 
 | Gate | State | Evidence / limitation |
