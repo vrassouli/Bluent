@@ -3,7 +3,7 @@
 - Repository: `vrassouli/Bluent`
 - Branch: `v3/issue-421-component-lab-coverage-completion`
 - Base: `bluent-v3`
-- Reviewed source commit: `c01e8b6ee86478171acdbd9c84f40a1f30713bf5`
+- Reviewed implementation/workflow head: `7be509a1af5cdda642f328d850c42d7f1f6fd9a0`.
 - Focused browser evidence: `runtime/wasm-chrome-route-refresh-000-001.json`, pinned to the same commit and Chrome 159.0.8154.113.
 - Reviewer: ChatGPT agent (delegated AI implementation, design and acceptance review; no human designer signature is claimed).
 
@@ -25,7 +25,7 @@
 | InteractiveServer MDI / MediaQuery | Pass with stated limit | Three production-published MDI routes passed 42/42 checks; MediaQuery fixture passed 32/32. The separate 30-cycle MDI lifecycle soak timed out on both new and legacy routes and is not included in the passing totals. |
 | GitHub Pages fallback | Pass locally | Release-published static output with `/Bluent/` base path and `404.html` fallback passed 6/6 local Chrome checks; no actual deployment was performed. |
 | Penpot / responsive design review | Pass — delegated AI review | Correct owned Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 42 `e775e67c-d9da-804b-8008-cc7c2dd7ecf7`; editable Desktop and Mobile directory boards were updated, exported and visually inspected. The six status states, direct-vs-consumer card data, and responsive arrangement match the source implementation. Exports and SHA-256 values are retained in the README. This is an information-architecture/responsive review, not automated screenshot pixel-diff certification. |
-| Hosted CI | Runner-pool remediation; fresh exact-head run required | On PR head `0e965d25`, 68 checks passed and 7 conditionally skipped. The only failure was the WebKit job being cancelled after 15 minutes without a runner: Actions API reports `runner_id=0`, empty `runner_name`, and `steps=[]`. The same symptom is documented by the GitHub runner-images maintainers as intermittent macOS ARM64 host-acquisition capacity ([#15291](https://github.com/actions/runner-images/issues/15291)). The workflow now uses the supported `macos-15-intel` label, remains a real macOS/WebKit run, and emits `uname -m`/`sw_vers` for traceability. The new head must pass its hosted run before Review. |
+| Hosted CI | Pass — exact head | PR head `7be509a1af5cdda642f328d850c42d7f1f6fd9a0`: **69 checks passed, 7 conditional skips, 0 failures, 0 pending**. Official WebKit D2-D5 passed on `macos-15-intel` ([run 51030247308](https://github.com/vrassouli/Bluent/actions/runs/51030247308)). Real Browser Lab passed Chrome/Edge × Server/WASM ([run 51030247478](https://github.com/vrassouli/Bluent/actions/runs/51030247478)); the initial Edge/Server attempt had one transient focus-timing failure, and the complete failed-job-only rerun (attempt 2) passed all checks. The macOS ARM64 host-acquisition issue was addressed by pinning the retained WebKit lane to `macos-15-intel`; the runner diagnostic confirms the Intel pool executed the test. The seven skips are conditional, unrelated component jobs.
 
 ## Findings and remediation
 
@@ -37,10 +37,10 @@
 6. **P3 — MDI 30-cycle lifecycle soak unverified.** Both the new and legacy control routes timed out in the separate soak. Normal MDI direct navigation, refresh and circuit checks passed. The soak is explicitly excluded from passing totals.
 7. **P3 — native accessibility/OS evidence not claimed.** No native Windows Contrast Themes session or spoken screen-reader test was performed. Source review confirms labelled search/filter controls, semantic headings/articles, native route links and a polite live result count. No browser forced-colors test is represented as a native OS test.
 8. **P3 — visual pixel parity not claimed.** The Penpot board review covers information architecture and responsive composition; no screenshot pixel-diff suite or independent human designer signature was performed.
-9. **P3 — hosted macOS ARM64 runner acquisition (remediated in workflow).** The PR WebKit check was cancelled twice before any step with `runner_id=0`, empty runner name and `steps=[]`. This matches the documented intermittent GitHub-hosted ARM64 macOS acquisition issue. The lane now targets supported `macos-15-intel` rather than removing or skipping WebKit; exact-head hosted verification is pending.
+9. **Resolved — hosted macOS ARM64 runner acquisition.** The macOS ARM64 pool cancelled two WebKit runs before runner acquisition (`runner_id=0`, no steps); the WebKit workflow now uses `macos-15-intel`, which executed and passed the full D2-D5 probe. No lane was removed or skipped.
 
-## Decision
+## Decision — accepted for Review
 
 **The public component route/API inventory is technically reviewed and owner-disposition-complete.** The source audit, 22 focused tests, Demo builds, repository quality contracts, 8/8 live Chrome checks and updated Penpot boards pass. The 34 non-public review-only source records and the separate 18-pilot/66-family Component Lab acceptance state remain distinct and are not represented as fully accepted component families.
 
-Keep PR #743 Draft and Issue #421 In progress until the updated `macos-15-intel` WebKit lane and all exact-head GitHub Actions checks complete successfully with no failures or pending required jobs. Once they pass, the issue can move to Review and the PR can be marked ready for review. Do not mark Done until PR acceptance and merge into `bluent-v3`. No deployment, release or merge to `Dev`, `main` or a v2.x line is authorized by this review.
+Exact-head CI and delegated AI acceptance are complete on `7be509a1af5cdda642f328d850c42d7f1f6fd9a0`: 69 pass, 7 conditional skips, 0 failures and 0 pending. With the evidence committed and repository checks green, advance Project #5 Issue #421 to `Review` and mark PR #743 ready for review. Do not mark Done until PR acceptance and merge into `bluent-v3`. No deployment, release or merge to `Dev`, `main` or a v2.x line is authorized by this review.
