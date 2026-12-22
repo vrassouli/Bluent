@@ -41,7 +41,7 @@ class MigrationLedgerIdentityTests(unittest.TestCase):
         expected = [f"M{number:02d}" for number in range(1, len(ids) + 1)]
         self.assertEqual(len(ids), len(set(ids)), "Migration ledger contains duplicate record IDs")
         self.assertEqual(sorted(ids, key=lambda value: int(value[1:])), expected)
-        self.assertEqual(len(ids), 128)
+        self.assertEqual(len(ids), 129)
 
     def test_lifecycle_crosswalk_is_unique_and_keeps_unverified_rows_out(self):
         text = LEDGER.read_text(encoding="utf-8-sig")
@@ -70,6 +70,7 @@ class MigrationLedgerIdentityTests(unittest.TestCase):
             ("M126", "Calendar bounded"),
             ("M127", "AppBusyIndicator service"),
             ("M128", "Diagram / DrawingCanvas responsive FitToViewport"),
+            ("M129", "Bluent 2.x → 3.x consumer migration path"),
         ):
             self.assertIn(record_id, text)
             self.assertIn(title, text)
