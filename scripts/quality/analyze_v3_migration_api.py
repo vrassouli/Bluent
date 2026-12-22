@@ -34,6 +34,68 @@ def normalize_type_identity(value: str | None) -> str | None:
     return re.sub(r", Version=[^,]+, Culture=[^,]+, PublicKeyToken=[^,\]]+", "", value)
 
 
+def nullable_state_map(shape: dict | None) -> dict[str, dict[str, str]]:
+    """Return nullability states only for reference-type nodes in a CLR type tree."""
+    result: dict[str, dict[str, str]] = {}
+    if not shape:
+        return result
+
+    def visit(node: dict | None, path: str) -> None:
+        if not node:
+            return
+        if node.get("ReferenceTypeNode"):
+            result[path] = {
+                "read": node.get("ReadState", "Unknown"),
+                "write": node.get("WriteState", "Unknown"),
+            }
+        visit(node.get("ElementType"), f"{path}.element")
+        for index, child in enumerate(node.get("GenericTypeArguments", [])):
+            visit(child, f"{path}.generic[{index}]")
+
+    visit(shape, "$")
+    return result
+
+
+def nullability_directions(before: dict[str, dict[str, str]], after: dict[str, dict[str, str]]) -> tuple[set[str], list[dict]]:
+    """Classify effective nullable-reference annotation changes by direction."""
+    directions: set[str] = set()
+    details: list[dict] = []
+    for path in sorted(before.keys() | after.keys()):
+        old_states = before.get(path)
+        new_states = after.get(path)
+        if old_states is None or new_states is None:
+            directions.add("shapeChanged")
+            details.append({"path": path, "kind": "shapeChanged", "before": old_states, "after": new_states})
+            continue
+        for access in ("read", "write"):
+            old_state, new_state = old_states.get(access, "Unknown"), new_states.get(access, "Unknown")
+            if old_state == new_state:
+                continue
+            if old_state == "NotNull" and new_state == "Nullable":
+                direction = "widened"
+            elif old_state == "Nullable" and new_state == "NotNull":
+                direction = "narrowed"
+            elif old_state == "Unknown" and new_state in ("NotNull", "Nullable"):
+                direction = "annotationAdded"
+            elif old_state in ("NotNull", "Nullable") and new_state == "Unknown":
+                direction = "annotationRemoved"
+            else:
+                direction = "mixed"
+            directions.add(direction)
+            details.append({"path": path, "access": access, "kind": direction,
+                            "before": old_state, "after": new_state})
+    return directions, details
+
+
+def classify_nullability(before: dict[str, dict[str, str]], after: dict[str, dict[str, str]]) -> tuple[str | None, list[dict]]:
+    directions, details = nullability_directions(before, after)
+    if not directions:
+        return None, []
+    if "shapeChanged" in directions or len(directions) != 1:
+        return "mixed", details
+    return next(iter(directions)), details
+
+
 def effective_parameters(type_info: dict) -> dict[str, dict]:
     result = {}
     for item in type_info.get("ComponentParameters", []):
@@ -48,17 +110,11 @@ def effective_parameters(type_info: dict) -> dict[str, dict]:
                 "System.Runtime.CompilerServices.NullableAttribute",
                 "System.Runtime.CompilerServices.NullableContextAttribute",
             }),
-            "nullableMetadata": {
-                "typeFlags": item.get("NullableMetadata", []),
-                # Explicit property flags override the nullable context. When
-                # flags are absent, compare only the effective context byte;
-                # the declaration scope itself is not part of the API contract.
-                "effectiveContext": (
-                    None
-                    if item.get("NullableMetadata")
-                    else (item.get("NullableContextMetadata") or {}).get("Arguments")
-                ),
-            },
+            "nullableMetadata": (
+                nullable_state_map(item.get("NullabilityShape"))
+                if item.get("NullabilityRelevant", bool(item.get("NullabilityShape")))
+                else None
+            ),
             "defaultValueMetadata": item.get("DefaultValueMetadata", []),
             "editorRequired": bool(item.get("EditorRequired", False)),
             "requiredMember": bool(item.get("RequiredMember", False)),
@@ -98,6 +154,10 @@ def compare(before: dict, after: dict) -> dict:
               "enumValuesAdded": 0, "enumValuesRemoved": 0, "enumValueConstantsChanged": 0,
               "componentTags2x": 0, "componentTags3x": 0, "componentTagsAdded": 0, "componentTagsRemoved": 0, "interfacesChanged": 0,
               "componentParameterMetadataChanged": 0, "componentParameterNullabilityChanged": 0,
+              "componentParameterNullabilityWidened": 0, "componentParameterNullabilityNarrowed": 0,
+              "componentParameterNullabilityAnnotationAdded": 0, "componentParameterNullabilityAnnotationRemoved": 0,
+              "componentParameterNullabilityMixed": 0,
+              "interfacesAdded": 0, "interfacesRemoved": 0,
               "deprecatedAliasesRetained": 0}
     for assembly_name in sorted(old_assemblies.keys() | new_assemblies.keys()):
         old_assembly, new_assembly = old_assemblies.get(assembly_name), new_assemblies.get(assembly_name)
@@ -154,9 +214,17 @@ def compare(before: dict, after: dict) -> dict:
             added_interfaces = sorted(new_interfaces - old_interfaces)
             if removed_interfaces or added_interfaces:
                 totals["interfacesChanged"] += 1
+                totals["interfacesAdded"] += len(added_interfaces)
+                totals["interfacesRemoved"] += len(removed_interfaces)
+                interface_classification = (
+                    "Review candidate; verify inherited contracts and assignability"
+                    if removed_interfaces and added_interfaces
+                    else "Breaking candidate" if removed_interfaces
+                    else "Additive candidate"
+                )
                 changes.append({"assembly": assembly_name, "type": type_name, "kind": "Interfaces",
                                 "removed": removed_interfaces, "added": added_interfaces,
-                                "classification": "Review candidate; verify inherited contracts and assignability"})
+                                "classification": interface_classification})
             old_generic_parameters = old_type.get("GenericParameters", [])
             new_generic_parameters = new_type.get("GenericParameters", [])
             if old_generic_parameters != new_generic_parameters:
@@ -247,11 +315,28 @@ def compare(before: dict, after: dict) -> dict:
                 }
                 if metadata_changes:
                     totals["componentParameterMetadataChanged"] += 1
+                    nullability_classification = None
+                    nullability_details = []
                     if "nullableMetadata" in metadata_changes:
                         totals["componentParameterNullabilityChanged"] += 1
+                        nullability_classification, nullability_details = classify_nullability(
+                            old_param.get("nullableMetadata") or {}, new_param.get("nullableMetadata") or {}
+                        )
+                        counter_name = {
+                            "widened": "componentParameterNullabilityWidened",
+                            "narrowed": "componentParameterNullabilityNarrowed",
+                            "annotationAdded": "componentParameterNullabilityAnnotationAdded",
+                            "annotationRemoved": "componentParameterNullabilityAnnotationRemoved",
+                            "mixed": "componentParameterNullabilityMixed",
+                            "shapeChanged": "componentParameterNullabilityMixed",
+                        }.get(nullability_classification)
+                        if counter_name:
+                            totals[counter_name] += 1
                     changes.append({"assembly": assembly_name, "type": type_name,
                                     "kind": "ComponentParameterMetadata", "name": param_name,
                                     "metadata": metadata_changes,
+                                    "nullabilityClassification": nullability_classification,
+                                    "nullabilityDetails": nullability_details,
                                     "classification": "Review candidate; verify source initializer and consumer binding semantics"})
                 if not old_param["obsolete"] and new_param["obsolete"]:
                     totals["deprecatedAliasesRetained"] += 1

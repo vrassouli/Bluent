@@ -28,6 +28,38 @@ static string FormatAttributeArgument(CustomAttributeTypedArgument argument)
     return Convert.ToString(argument.Value, System.Globalization.CultureInfo.InvariantCulture) ?? "null";
 }
 
+static bool IsReferenceTypeNode(Type type)
+{
+    if (type.IsPointer || type.IsByRef)
+        return false;
+
+    if (type.IsGenericParameter)
+        return (type.GenericParameterAttributes & GenericParameterAttributes.NotNullableValueTypeConstraint) == 0;
+
+    return !type.IsValueType;
+}
+
+static bool HasNullableReferenceNode(Type type)
+{
+    if (IsReferenceTypeNode(type))
+        return true;
+
+    if (type.HasElementType && type.GetElementType() is { } elementType && HasNullableReferenceNode(elementType))
+        return true;
+
+    return type.IsGenericType && type.GetGenericArguments().Any(HasNullableReferenceNode);
+}
+
+static object NullabilityShape(NullabilityInfo info) => new
+{
+    Type = info.Type.FullName ?? info.Type.Name,
+    ReferenceTypeNode = IsReferenceTypeNode(info.Type),
+    ReadState = info.ReadState.ToString(),
+    WriteState = info.WriteState.ToString(),
+    ElementType = info.ElementType is null ? null : NullabilityShape(info.ElementType),
+    GenericTypeArguments = info.GenericTypeArguments.Select(NullabilityShape).ToArray()
+};
+
 static object? NullableContextDetails(PropertyInfo property, Assembly assembly)
 {
     var scopes = new (string Name, IEnumerable<CustomAttributeData> Attributes)[]
@@ -118,6 +150,8 @@ foreach (var name in names)
                         })
                         .OrderBy(a => a.Name),
                     NullableContextMetadata = NullableContextDetails(p, assembly),
+                    NullabilityRelevant = HasNullableReferenceNode(p.PropertyType),
+                    NullabilityShape = NullabilityShape(new NullabilityInfoContext().Create(p)),
                     DefaultValueMetadata = p.CustomAttributes
                         .Where(a => a.AttributeType.FullName == "System.ComponentModel.DefaultValueAttribute")
                         .Select(a => a.ConstructorArguments.Select(argument =>

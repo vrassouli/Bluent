@@ -46,6 +46,12 @@ class MigrationApiNormalizationTests(unittest.TestCase):
             "Attributes": ["Microsoft.AspNetCore.Components.ParameterAttribute", "System.Runtime.CompilerServices.NullableAttribute"],
             "NullableMetadata": [{"Name": "System.Runtime.CompilerServices.NullableAttribute", "Arguments": ["1"]}],
             "NullableContextMetadata": {"Scope": "DeclaringType", "Arguments": ["1"]},
+            "NullabilityRelevant": True,
+            "NullabilityShape": {
+                "Type": "System.String", "ReferenceTypeNode": True,
+                "ReadState": "NotNull", "WriteState": "NotNull",
+                "ElementType": None, "GenericTypeArguments": []
+            },
             "DefaultValueMetadata": [], "EditorRequired": False,
             "RequiredMember": False, "Writable": True, "InitOnly": False, "EventCallback": False
         }
@@ -53,19 +59,85 @@ class MigrationApiNormalizationTests(unittest.TestCase):
             "Name": "Demo.Control", "Base": "System.Object", "Members": [],
             "ComponentParameters": [base_parameter], "GenericParameters": [], "EnumValues": []
         }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
-        after_parameter = {**base_parameter, "NullableMetadata": [{"Name": "System.Runtime.CompilerServices.NullableAttribute", "Arguments": ["2"]}]}
+        after_parameter = {
+            **base_parameter,
+            "NullableMetadata": [{"Name": "System.Runtime.CompilerServices.NullableAttribute", "Arguments": ["2"]}],
+            "NullabilityShape": {**base_parameter["NullabilityShape"], "ReadState": "Nullable", "WriteState": "Nullable"}
+        }
         after = {"Assemblies": [{"Name": "Demo", "Types": [{
             "Name": "Demo.Control", "Base": "System.Object", "Members": [],
             "ComponentParameters": [after_parameter], "GenericParameters": [], "EnumValues": []
         }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
         report = compare(before, after)
         self.assertEqual(report["summary"]["componentParameterNullabilityChanged"], 1)
+        self.assertEqual(report["summary"]["componentParameterNullabilityWidened"], 1)
+        self.assertEqual(report["summary"]["componentParameterNullabilityNarrowed"], 0)
         changed = next(item for item in report["changes"] if item["kind"] == "ComponentParameterMetadata")
         self.assertIn("nullableMetadata", changed["metadata"])
         self.assertNotIn("attributes", changed["metadata"])
-        before_nullable = changed["metadata"]["nullableMetadata"]["before"]
-        self.assertEqual(before_nullable["typeFlags"], [{"Name": "System.Runtime.CompilerServices.NullableAttribute", "Arguments": ["1"]}])
-        self.assertIsNone(before_nullable["effectiveContext"])
+        self.assertEqual(changed["nullabilityClassification"], "widened")
+        self.assertEqual(changed["nullabilityDetails"], [
+            {"path": "$", "access": "read", "kind": "widened", "before": "NotNull", "after": "Nullable"},
+            {"path": "$", "access": "write", "kind": "widened", "before": "NotNull", "after": "Nullable"},
+        ])
+
+    def test_value_type_nullable_context_does_not_create_reference_nullability_delta(self):
+        before_parameter = {
+            "Name": "Minimum", "Type": "System.Int32", "Declaring": "Demo.Control",
+            "Attributes": ["Microsoft.AspNetCore.Components.ParameterAttribute"],
+            "NullabilityRelevant": False,
+            "NullabilityShape": {"Type": "System.Int32", "ReferenceTypeNode": False,
+                               "ReadState": "NotNull", "WriteState": "NotNull",
+                               "ElementType": None, "GenericTypeArguments": []},
+        }
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [before_parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after_parameter = {**before_parameter, "NullabilityShape": {
+            **before_parameter["NullabilityShape"], "ReadState": "Nullable", "WriteState": "Nullable"
+        }}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [after_parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["componentParameterNullabilityChanged"], 0)
+        self.assertEqual(report["summary"]["componentParameterMetadataChanged"], 0)
+
+    def test_generic_value_type_wrapper_keeps_nested_reference_nullability(self):
+        before_shape = {
+            "Type": "Microsoft.AspNetCore.Components.EventCallback`1",
+            "ReferenceTypeNode": False, "ReadState": "NotNull", "WriteState": "NotNull",
+            "ElementType": None, "GenericTypeArguments": [{
+                "Type": "System.String", "ReferenceTypeNode": True,
+                "ReadState": "Nullable", "WriteState": "Nullable",
+                "ElementType": None, "GenericTypeArguments": []
+            }]
+        }
+        base_parameter = {
+            "Name": "ValueChanged", "Type": "Microsoft.AspNetCore.Components.EventCallback`1[[System.String]]",
+            "Declaring": "Demo.Control", "Attributes": ["Microsoft.AspNetCore.Components.ParameterAttribute"],
+            "NullabilityRelevant": True, "NullabilityShape": before_shape
+        }
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [base_parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after_parameter = {**base_parameter, "NullabilityShape": {
+            **before_shape, "GenericTypeArguments": [{
+                **before_shape["GenericTypeArguments"][0], "ReadState": "NotNull", "WriteState": "NotNull"
+            }]
+        }}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Members": [],
+            "ComponentParameters": [after_parameter], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        self.assertEqual(report["summary"]["componentParameterNullabilityNarrowed"], 1)
+        changed = next(item for item in report["changes"] if item["kind"] == "ComponentParameterMetadata")
+        self.assertEqual(changed["nullabilityClassification"], "narrowed")
+        self.assertEqual(changed["nullabilityDetails"][0]["path"], "$.generic[0]")
 
     def test_equivalent_nullable_context_at_different_scopes_is_not_a_change(self):
         base_parameter = {
@@ -73,6 +145,10 @@ class MigrationApiNormalizationTests(unittest.TestCase):
             "Attributes": ["Microsoft.AspNetCore.Components.ParameterAttribute"],
             "NullableMetadata": [],
             "NullableContextMetadata": {"Scope": "DeclaringType", "Arguments": ["2"]},
+            "NullabilityRelevant": True,
+            "NullabilityShape": {"Type": "System.String", "ReferenceTypeNode": True,
+                               "ReadState": "Nullable", "WriteState": "Nullable",
+                               "ElementType": None, "GenericTypeArguments": []},
             "DefaultValueMetadata": [], "EditorRequired": False,
             "RequiredMember": False, "Writable": True, "InitOnly": False, "EventCallback": False
         }
@@ -89,6 +165,21 @@ class MigrationApiNormalizationTests(unittest.TestCase):
         self.assertEqual(report["summary"]["componentParameterNullabilityChanged"], 0)
         self.assertEqual(report["summary"]["componentParameterMetadataChanged"], 0)
 
+    def test_added_public_interface_is_classified_as_additive(self):
+        before = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Interfaces": [],
+            "Members": [], "ComponentParameters": [], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/Before/bin/Release/net10.0"}
+        after = {"Assemblies": [{"Name": "Demo", "Types": [{
+            "Name": "Demo.Control", "Base": "System.Object", "Interfaces": ["System.IAsyncDisposable"],
+            "Members": [], "ComponentParameters": [], "GenericParameters": [], "EnumValues": []
+        }]}], "ConsumerOutput": "samples/Bluent.Migration/After/bin/Release/net10.0"}
+        report = compare(before, after)
+        changed = next(item for item in report["changes"] if item["kind"] == "Interfaces")
+        self.assertEqual(changed["classification"], "Additive candidate")
+        self.assertEqual(report["summary"]["interfacesAdded"], 1)
+        self.assertEqual(report["summary"]["interfacesRemoved"], 0)
+
     def test_reports_type_interface_changes(self):
         before = {"Assemblies": [{"Name": "Demo", "Types": [{
             "Name": "Demo.Control", "Base": "System.Object", "Interfaces": ["System.IDisposable"],
@@ -102,6 +193,9 @@ class MigrationApiNormalizationTests(unittest.TestCase):
         changed = next(item for item in report["changes"] if item["kind"] == "Interfaces")
         self.assertEqual(changed["removed"], ["System.IDisposable"])
         self.assertEqual(changed["added"], ["System.IAsyncDisposable"])
+        self.assertEqual(changed["classification"], "Review candidate; verify inherited contracts and assignability")
+        self.assertEqual(report["summary"]["interfacesAdded"], 1)
+        self.assertEqual(report["summary"]["interfacesRemoved"], 1)
 
     def test_reports_component_parameter_metadata_changes(self):
         parameter = {
