@@ -1,8 +1,8 @@
 {
   "scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
   "baseline": {
-    "2x": "C:\\Projects\\Bluent-issue424\\samples\\Bluent.Migration\\Before\\bin\\Release\\net10.0",
-    "3x": "C:\\Projects\\Bluent-issue424\\samples\\Bluent.Migration\\After\\bin\\Release\\net10.0"
+    "2x": "samples/Bluent.Migration/Before/bin/Release/net10.0",
+    "3x": "samples/Bluent.Migration/After/bin/Release/net10.0"
   },
   "assemblies": [
     "Bluent.Core",
@@ -65,6 +65,12 @@
     "componentParametersAdded": 91,
     "componentParameterTypesChanged": 1,
     "assemblyIdentityVersionChanges": 5,
+    "genericConstraintsChanged": 0,
+    "methodGenericConstraintsChanged": 0,
+    "enumValueSetsChanged": 1,
+    "enumValuesAdded": 1,
+    "enumValuesRemoved": 0,
+    "enumValueConstantsChanged": 0,
     "deprecatedAliasesRetained": 1
   },
   "changes": [
@@ -168,6 +174,92 @@
       "type": "Bluent.UI.Components.Avatar",
       "kind": "Property:InitialsSeparator",
       "after": "System.String InitialsSeparator",
+      "classification": "Additive candidate"
+    },
+    {
+      "assembly": "Bluent.UI",
+      "type": "Bluent.UI.Components.BadgeColor",
+      "kind": "EnumValues",
+      "before": [
+        {
+          "Name": "Brand",
+          "Value": "0"
+        },
+        {
+          "Name": "Danger",
+          "Value": "1"
+        },
+        {
+          "Name": "Important",
+          "Value": "2"
+        },
+        {
+          "Name": "Informative",
+          "Value": "3"
+        },
+        {
+          "Name": "Sever",
+          "Value": "4"
+        },
+        {
+          "Name": "Subtle",
+          "Value": "5"
+        },
+        {
+          "Name": "Success",
+          "Value": "6"
+        },
+        {
+          "Name": "Warning",
+          "Value": "7"
+        }
+      ],
+      "after": [
+        {
+          "Name": "Brand",
+          "Value": "0"
+        },
+        {
+          "Name": "Danger",
+          "Value": "1"
+        },
+        {
+          "Name": "Important",
+          "Value": "2"
+        },
+        {
+          "Name": "Informative",
+          "Value": "3"
+        },
+        {
+          "Name": "Sever",
+          "Value": "4"
+        },
+        {
+          "Name": "Severe",
+          "Value": "8"
+        },
+        {
+          "Name": "Subtle",
+          "Value": "5"
+        },
+        {
+          "Name": "Success",
+          "Value": "6"
+        },
+        {
+          "Name": "Warning",
+          "Value": "7"
+        }
+      ],
+      "added": [
+        {
+          "Name": "Severe",
+          "Value": "8"
+        }
+      ],
+      "removed": [],
+      "constantChanges": [],
       "classification": "Additive candidate"
     },
     {
