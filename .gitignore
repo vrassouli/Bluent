@@ -368,3 +368,6 @@ FodyWeavers.xsd
 #**/Styles/**/*.css
 **/wwwroot/**/*.css
 !**/wwwroot/**/*.min.css
+
+# Issue #424 migration fixtures preserve the original consumer stylesheet.
+!samples/Bluent.Migration/**/wwwroot/app.css

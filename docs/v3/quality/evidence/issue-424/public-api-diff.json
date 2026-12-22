@@ -1,8 +1,8 @@
 {
   "scope": "Compiled public CLR API comparison for five Bluent assemblies, including inherited effective Razor [Parameter] properties. Candidate classifications require semantic review. CSS, JS, runtime, Razor tag-helper parsing, browser and accessibility behavior are separate evidence gates.",
   "baseline": {
-    "2x": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/Before/bin/Release/net10.0",
-    "3x": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/After/bin/Release/net10.0"
+    "2x": "C:\\Projects\\Bluent-issue424\\samples\\Bluent.Migration\\Before\\bin\\Release\\net10.0",
+    "3x": "C:\\Projects\\Bluent-issue424\\samples\\Bluent.Migration\\After\\bin\\Release\\net10.0"
   },
   "assemblies": [
     "Bluent.Core",

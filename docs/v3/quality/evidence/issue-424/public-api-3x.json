@@ -1,6 +1,6 @@
 {
   "Scope": "Reflection export of the five named Bluent assemblies. This is a CLR/API surface inventory, not a semantic Razor/CSS/JS/runtime compatibility verdict.",
-  "ConsumerOutput": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/After/bin/Release/net10.0",
+  "ConsumerOutput": "C:\\Projects\\Bluent-issue424\\samples\\Bluent.Migration\\After\\bin\\Release\\net10.0",
   "Assemblies": [
     {
       "Name": "Bluent.UI",

@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, re
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 PACKAGE_PREFIXES = ("Bluent.UI", "Bluent.Core", "Bluent.UI.Charts", "Bluent.UI.Diagrams", "Bluent.UI.Utilities")
 ASSET_EXTENSIONS = {".css", ".js", ".mjs", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
 class LinkParser(HTMLParser):
@@ -24,6 +24,10 @@ def css_inventory(path: Path) -> dict:
     selectors=sorted(set(re.findall(r"(?:^|})\s*([^{}]+)\s*\{",source)))
     return {"bytes":path.stat().st_size,"sha256":digest(path),"cssVariables":variables,"classNames":classes,
             "classNameCount":len(classes),"selectorBlockCount":len(selectors)}
+def stable_asset_identity(package: str, relative: str) -> str:
+    """Return a package-relative asset ID independent of OS/cache paths."""
+    normalized = relative.replace("\\", "/")
+    return f"package://{package}/{PurePosixPath(normalized).as_posix()}"
 def snapshot(folder: Path) -> dict:
     manifest=json.loads((folder/"obj/Release/net10.0/staticwebassets.build.json").read_text())
     endpoints=json.loads((folder/"obj/Release/net10.0/staticwebassets.build.endpoints.json").read_text())
@@ -34,7 +38,7 @@ def snapshot(folder: Path) -> dict:
         relative=item.get("RelativePath","")
         if Path(relative).suffix.lower() not in ASSET_EXTENSIONS: continue
         path=Path(item["Identity"])
-        record={"package":package,"basePath":item.get("BasePath"),"relativePath":relative,"identity":str(path),"exists":path.is_file()}
+        record={"package":package,"basePath":item.get("BasePath"),"relativePath":relative.replace("\\", "/"),"identity":stable_asset_identity(package, relative),"exists":path.is_file()}
         if path.is_file():
             record.update({"bytes":path.stat().st_size,"sha256":digest(path)})
             if path.suffix.lower()==".css": record["css"]=css_inventory(path)
@@ -48,7 +52,7 @@ def snapshot(folder: Path) -> dict:
         routes[route]={"assetFile":endpoint.get("AssetFile"),"contentType":headers.get("content-type"),
                        "contentLength":headers.get("content-length"),"fingerprint":props.get("fingerprint"),"integrity":props.get("integrity")}
     parser=LinkParser(); parser.feed((folder/"wwwroot/index.html").read_text(encoding="utf-8"))
-    return {"project":str(folder),"assets":assets,"routes":routes,"consumerStylesheetOrder":parser.stylesheets,"consumerScriptOrder":parser.scripts}
+    return {"project":folder.name,"assets":assets,"routes":routes,"consumerStylesheetOrder":parser.stylesheets,"consumerScriptOrder":parser.scripts}
 def main() -> int:
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("--before",type=Path,required=True); ap.add_argument("--after",type=Path,required=True); ap.add_argument("--output",type=Path,required=True); args=ap.parse_args()
     before,after=snapshot(args.before),snapshot(args.after); old,new=before["assets"],after["assets"]; deltas=[]

@@ -1,22 +1,22 @@
 {
   "scope": "Compiled NuGet static-web-asset manifest + endpoint comparison; does not prove browser-computed cascade/layout.",
   "before": {
-    "project": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/Before",
+    "project": "Before",
     "assets": {
       "Bluent.UI.Charts/bluent.ui.charts.js": {
         "package": "Bluent.UI.Charts",
         "basePath": "_content/Bluent.UI.Charts",
         "relativePath": "bluent.ui.charts.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.charts/2.0.0-issue424/staticwebassets/bluent.ui.charts.js",
+        "identity": "package://Bluent.UI.Charts/bluent.ui.charts.js",
         "exists": true,
-        "bytes": 298673,
-        "sha256": "7c191509c64e4e0b9191278dfedd023b729a3118a3408211421092b7847668d5"
+        "bytes": 308188,
+        "sha256": "0d94113bed1b462c27bb9e117e3c8df12320650e96c4edf584d2935803b2f5fb"
       },
       "Bluent.UI.Diagrams/bluent.ui.diagrams.min.css": {
         "package": "Bluent.UI.Diagrams",
         "basePath": "_content/Bluent.UI.Diagrams",
         "relativePath": "bluent.ui.diagrams.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.diagrams/2.0.0-issue424/staticwebassets/bluent.ui.diagrams.min.css",
+        "identity": "package://Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
         "exists": true,
         "bytes": 434,
         "sha256": "0927f43c3629a9ea6cdad0c604d59f23e149f94441c2b187e89ab8e80a552862",
@@ -37,7 +37,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/archive.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/archive.svg",
+        "identity": "package://Bluent.UI/assets/file-types/archive.svg",
         "exists": true,
         "bytes": 1360,
         "sha256": "6e59fa4993db70e141c3a1ed8e817606d2e9874b398657b7fd9d1481420a3586"
@@ -46,7 +46,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/audio.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/audio.svg",
+        "identity": "package://Bluent.UI/assets/file-types/audio.svg",
         "exists": true,
         "bytes": 896,
         "sha256": "8a2456707b881f408036255926eef1160fdbc591cab8653540de048e573a66e6"
@@ -55,7 +55,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/code.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/code.svg",
+        "identity": "package://Bluent.UI/assets/file-types/code.svg",
         "exists": true,
         "bytes": 1373,
         "sha256": "7f903c86d9c1f3020d03475a6688cbdf715434ff64c339f00c433343475d309a"
@@ -64,7 +64,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/docx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/docx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/docx.svg",
         "exists": true,
         "bytes": 1305,
         "sha256": "ea44e2fc00234aba14589302ac3e9e33546d0fee7edfc22a058719c46669a300"
@@ -73,7 +73,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/exe.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/exe.svg",
+        "identity": "package://Bluent.UI/assets/file-types/exe.svg",
         "exists": true,
         "bytes": 1252,
         "sha256": "4faad794d9b119ae612d6877afb2594a076e6dc0420e03dc364f54191f54505f"
@@ -82,7 +82,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/genericfile.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/genericfile.svg",
+        "identity": "package://Bluent.UI/assets/file-types/genericfile.svg",
         "exists": true,
         "bytes": 680,
         "sha256": "daec0ac0d46d56a81d3400eeda6528d74e12bafe8b10631e78d2105c840a86cf"
@@ -91,7 +91,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/html.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/html.svg",
+        "identity": "package://Bluent.UI/assets/file-types/html.svg",
         "exists": true,
         "bytes": 1122,
         "sha256": "d6069114070f141f62cc777a9bb5315c216d22a0226835078441e2c932208fc2"
@@ -100,7 +100,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/pdf.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/pdf.svg",
+        "identity": "package://Bluent.UI/assets/file-types/pdf.svg",
         "exists": true,
         "bytes": 1291,
         "sha256": "ff9c1280a85b31ee0acd6d95e1544c522c4099711aa64931626b5b556ee5a06f"
@@ -109,7 +109,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/photo.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/photo.svg",
+        "identity": "package://Bluent.UI/assets/file-types/photo.svg",
         "exists": true,
         "bytes": 785,
         "sha256": "fbb24a0e2ce12c541dda67bab1b23e9f456d20dddf37d7e5c9431f24f620271a"
@@ -118,7 +118,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/pptx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/pptx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/pptx.svg",
         "exists": true,
         "bytes": 1396,
         "sha256": "3599c8003313c2ee1cb57930e55433e136f9446528b4a0e225484801c4380a53"
@@ -127,7 +127,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/txt.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/txt.svg",
+        "identity": "package://Bluent.UI/assets/file-types/txt.svg",
         "exists": true,
         "bytes": 966,
         "sha256": "0076b9c19de941fe12d7a5563219ccc34f7c90c1a8c0716a357f2d4c5753098b"
@@ -136,7 +136,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/video.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/video.svg",
+        "identity": "package://Bluent.UI/assets/file-types/video.svg",
         "exists": true,
         "bytes": 719,
         "sha256": "4e78115a0c5a1e432a3307eae4828e2bf1957ba55ef49ff3af0c06e83a5a7926"
@@ -145,7 +145,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/xlsx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/xlsx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/xlsx.svg",
         "exists": true,
         "bytes": 1464,
         "sha256": "e939fa50bc8b1a30d42e516294e2b9f5f05927bc9ca6b2417f8b89afce4db78c"
@@ -154,7 +154,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/xml.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/assets/file-types/xml.svg",
+        "identity": "package://Bluent.UI/assets/file-types/xml.svg",
         "exists": true,
         "bytes": 1571,
         "sha256": "eab7b743ef417882dbf5e54acef5530bf3959d26b50697f268d99c654248ce2b"
@@ -163,7 +163,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.components.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.components.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.components.min.css",
         "exists": true,
         "bytes": 117963,
         "sha256": "1021fd48ac75a58c3382d49dcba60d816cdb02f10e879bb5a4d0eda28a440c35",
@@ -524,25 +524,25 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.global.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.global.js",
+        "identity": "package://Bluent.UI/bluent.ui.global.js",
         "exists": true,
-        "bytes": 57525,
-        "sha256": "b6b7037abe31801fd79520d580bebc8875190024f25a1fb6143b01db75439ec9"
+        "bytes": 57526,
+        "sha256": "d5818e9d08877c838e552347d96aefaa3faca1196fe344a76b7a3cf0e67990bc"
       },
       "Bluent.UI/bluent.ui.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.js",
+        "identity": "package://Bluent.UI/bluent.ui.js",
         "exists": true,
-        "bytes": 57137,
-        "sha256": "bf0d4a928dd7ee037a31d7bd0aa761f511eb2c7cd11c04ec7d0893dfb0302a70"
+        "bytes": 57138,
+        "sha256": "b9f66c976faca29adbcde4b044707280bc6940252f73e59b6fde26d8d6b999d8"
       },
       "Bluent.UI/bluent.ui.theme.default.min.css": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.default.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.default.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.default.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "ef6876a3b9f0580121614efcb51b868ae5db7f79d3925791949603feada0c339",
@@ -3674,7 +3674,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.excel.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.excel.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.excel.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "ef0c091b37247627fec0762fab9f0c2254a5957cca8633c34a74ddf905c4c34a",
@@ -6806,7 +6806,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.office.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.office.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.office.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "3db7ad91e5cf74cc7c5aa0992b2bb829d56e9d4830b0401518f054ee591f269b",
@@ -9938,7 +9938,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.outlook.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.outlook.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.outlook.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "7db509d862ae8b317b03a41a7536f536eaee2464430052444c58f9237f925d69",
@@ -13070,7 +13070,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerapps.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.powerapps.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerapps.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "a34e3cdaa0c8f39dce351463bc2941fe68f2f16305d7cab92627e621bb1ea974",
@@ -16202,7 +16202,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerbi.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.powerbi.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerbi.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "217bec496c970fa970bd83d9191cc16d2d5ecff2eb5dee7c37b247a6520eaede",
@@ -19334,7 +19334,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerpoint.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.powerpoint.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerpoint.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "cab85273fca88f8900510608ddea1e30a558a287fe51253a2b85e571a7723276",
@@ -22466,7 +22466,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.stream.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.stream.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.stream.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "47928930397e634a6b9d52eb1ecb6d56837e3ee85b9f8ebbca51772891f53073",
@@ -25598,7 +25598,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.teams.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.teams.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.teams.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "bd049c4e70749b9fbece6f9cf803329a61529b57c12f8391edfbc92b95f6b3d2",
@@ -28730,7 +28730,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.word.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/bluent.ui.theme.word.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.word.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "cb49f9ed2a20bbf98358dbd48e5fbb0fe37c0e689af323de08f34adaab436ac6",
@@ -31862,13 +31862,13 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.css",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
         "exists": true,
-        "bytes": 430002,
-        "sha256": "cae162d45408b4b2e376204b26ed5f3eced60245a375ba97367c5ce5b6e75eae",
+        "bytes": 447102,
+        "sha256": "9bf26839bab8b505b7b5918905ef3cc20f939b2b92c326962b0094b9e0f9f479",
         "css": {
-          "bytes": 430002,
-          "sha256": "cae162d45408b4b2e376204b26ed5f3eced60245a375ba97367c5ce5b6e75eae",
+          "bytes": 447102,
+          "sha256": "9bf26839bab8b505b7b5918905ef3cc20f939b2b92c326962b0094b9e0f9f479",
           "cssVariables": [],
           "classNames": [
             "icon-ic_fluent_access_time_20_filled",
@@ -37577,7 +37577,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.ttf",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.ttf",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf",
         "exists": true,
         "bytes": 1581328,
         "sha256": "c981bb4758ceed8b331ed6b2119dfd6dbfb4b05ffc172044f7aa4a298b853ee7"
@@ -37586,7 +37586,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.woff",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff",
         "exists": true,
         "bytes": 550180,
         "sha256": "de2eecef40878d149c6d0d774b87c74efc5ca28cc10afbb879c6635357d16e81"
@@ -37595,38 +37595,38 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.woff2",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/2.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff2",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2",
         "exists": true,
         "bytes": 381080,
         "sha256": "4fb799fb5940992447f263cecc3aba16c2cc8af2308168c3d31c3293ba5ef275"
       }
     },
     "routes": {
-      "_content/Bluent.UI.Charts/bluent.ui.charts.8fy5xyi0kf.js": {
+      "_content/Bluent.UI.Charts/bluent.ui.charts.9t332bxsrr.js": {
         "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js",
         "contentType": "text/javascript",
-        "contentLength": "298673",
-        "fingerprint": "8fy5xyi0kf",
-        "integrity": "sha256-fBkVCcZOTguRkSeN/t0CO3KaMRijQIIRQhCSt4R2aNU="
+        "contentLength": "308188",
+        "fingerprint": "9t332bxsrr",
+        "integrity": "sha256-DZQRO+0bRiwnu54RfjyN8SMgZQ6WxO31hNKTWAOy9fs="
       },
       "_content/Bluent.UI.Charts/bluent.ui.charts.js": {
-        "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz",
+        "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js",
         "contentType": "text/javascript",
-        "contentLength": "84890",
+        "contentLength": "308188",
         "fingerprint": null,
-        "integrity": "sha256-fBkVCcZOTguRkSeN/t0CO3KaMRijQIIRQhCSt4R2aNU="
+        "integrity": "sha256-DZQRO+0bRiwnu54RfjyN8SMgZQ6WxO31hNKTWAOy9fs="
       },
       "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz": {
         "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "84890",
+        "contentLength": "85527",
         "fingerprint": null,
-        "integrity": "sha256-Oc8gDTJ79cBoVbPgK/jZPcFq88LDRxRMe1XefqmmIO0="
+        "integrity": "sha256-/ZpZlqhTcJ7D0Mo6HzqM2mkfVnHFiFpbg2OlPio4zmQ="
       },
       "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css": {
-        "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css.gz",
+        "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
         "contentType": "text/css",
-        "contentLength": "173",
+        "contentLength": "434",
         "fingerprint": null,
         "integrity": "sha256-CSf0PDYpqeps2tDGBNWfI+FJ+URBwrGH6Jq46ApVKGI="
       },
@@ -37635,7 +37635,7 @@
         "contentType": "text/css",
         "contentLength": "173",
         "fingerprint": null,
-        "integrity": "sha256-zNh7n5EWfZvfqp8wM0ycUt/jtTMF06hziGJj8V0ksTc="
+        "integrity": "sha256-67yVpTFZ3V4ejUmcZcJXF0wT9ehRQBjZn0DacpnhURg="
       },
       "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.d31itt8wrw.css": {
         "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
@@ -37652,9 +37652,9 @@
         "integrity": "sha256-bln6SZPbcOFBw6HtjoF2BtLph0s5hle3/Z0UgUIKNYY="
       },
       "_content/Bluent.UI/assets/file-types/archive.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/archive.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/archive.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "591",
+        "contentLength": "1360",
         "fingerprint": null,
         "integrity": "sha256-bln6SZPbcOFBw6HtjoF2BtLph0s5hle3/Z0UgUIKNYY="
       },
@@ -37663,7 +37663,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "591",
         "fingerprint": null,
-        "integrity": "sha256-iwLcDP46cQcKccB3H4E3QNDz/+bfyijmdFgu5YHbVck="
+        "integrity": "sha256-aN7TAVzuEjVVijrxME8jeQUQIdJDb/cxKMdu16lFHcA="
       },
       "_content/Bluent.UI/assets/file-types/audio.e2ux9j3br3.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg",
@@ -37673,9 +37673,9 @@
         "integrity": "sha256-iiRWcHuIH0CANiVZJu7xFg/bxZHKuGU1QN4Ejlc6ZuY="
       },
       "_content/Bluent.UI/assets/file-types/audio.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "436",
+        "contentLength": "896",
         "fingerprint": null,
         "integrity": "sha256-iiRWcHuIH0CANiVZJu7xFg/bxZHKuGU1QN4Ejlc6ZuY="
       },
@@ -37684,7 +37684,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "436",
         "fingerprint": null,
-        "integrity": "sha256-oUI/eRh8xhZ0DfNuhcHR3xVj5QGU/Ogmu0WOgoqi008="
+        "integrity": "sha256-WoSO6D/JJilpNQlBDAZfz/zSnzU+3+T2YJ64gjN+jF0="
       },
       "_content/Bluent.UI/assets/file-types/code.bd2q6vypy8.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/code.svg",
@@ -37694,9 +37694,9 @@
         "integrity": "sha256-f5A8htnB8wINA0daZojL33FUNP9kwznwDEMzQ0ddMJo="
       },
       "_content/Bluent.UI/assets/file-types/code.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/code.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/code.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "591",
+        "contentLength": "1373",
         "fingerprint": null,
         "integrity": "sha256-f5A8htnB8wINA0daZojL33FUNP9kwznwDEMzQ0ddMJo="
       },
@@ -37705,7 +37705,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "591",
         "fingerprint": null,
-        "integrity": "sha256-U/514rLhALuIUp5R+Vy43QAOT4qfhHtUlAww8HEYIEg="
+        "integrity": "sha256-2MAnNHrzG7ayRRnBCGdxXyy26I8/FainVsKqeQ/lddE="
       },
       "_content/Bluent.UI/assets/file-types/docx.692ey4xlia.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg",
@@ -37715,9 +37715,9 @@
         "integrity": "sha256-6kTi/AAjSroUWJMCrD6eM1RtD+5+38IqBYcZxGZpowA="
       },
       "_content/Bluent.UI/assets/file-types/docx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "562",
+        "contentLength": "1305",
         "fingerprint": null,
         "integrity": "sha256-6kTi/AAjSroUWJMCrD6eM1RtD+5+38IqBYcZxGZpowA="
       },
@@ -37726,7 +37726,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "562",
         "fingerprint": null,
-        "integrity": "sha256-ynaXQ5BiEMr44ajnptJDGpO5nKhCMJNg0vQyuM1tkC8="
+        "integrity": "sha256-xuxMlambvO0i4OK68Ui/JBEExgoQVn7EVdrOkUY2XYY="
       },
       "_content/Bluent.UI/assets/file-types/exe.fk7k3d96d2.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg",
@@ -37736,9 +37736,9 @@
         "integrity": "sha256-T6rXlNmxGa5hLWh3r7JZSgdubcBCDgPcNk9UGR9UUF8="
       },
       "_content/Bluent.UI/assets/file-types/exe.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "460",
+        "contentLength": "1252",
         "fingerprint": null,
         "integrity": "sha256-T6rXlNmxGa5hLWh3r7JZSgdubcBCDgPcNk9UGR9UUF8="
       },
@@ -37747,7 +37747,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "460",
         "fingerprint": null,
-        "integrity": "sha256-iQETmvdgCr+3ryHjeIALc4j1kAeNYHLwh+FgR1EdlC8="
+        "integrity": "sha256-pnYZOeHf7EQh2NslO3ac5E9MtnlxsjC1/5Tl8dWiqA4="
       },
       "_content/Bluent.UI/assets/file-types/genericfile.iam43k37pz.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg",
@@ -37757,9 +37757,9 @@
         "integrity": "sha256-2uwKwNRtVqgdNADu2mUo104Suv6LEGMeeNIQXIQKhs8="
       },
       "_content/Bluent.UI/assets/file-types/genericfile.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "351",
+        "contentLength": "680",
         "fingerprint": null,
         "integrity": "sha256-2uwKwNRtVqgdNADu2mUo104Suv6LEGMeeNIQXIQKhs8="
       },
@@ -37768,7 +37768,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "351",
         "fingerprint": null,
-        "integrity": "sha256-azya3rZSm6LOxBhutF2Gt7kUFkXgLAksH43rP/w2j1s="
+        "integrity": "sha256-XNH0V5mokqr2L+QZYbTQsmpBVDRuLKjhc7ShGVl4zCk="
       },
       "_content/Bluent.UI/assets/file-types/html.mo6wlqs25p.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/html.svg",
@@ -37778,9 +37778,9 @@
         "integrity": "sha256-1gaRFAcPFB9izHd6m7UxXCFtIqAiaDUHhEHiyTIgj8I="
       },
       "_content/Bluent.UI/assets/file-types/html.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/html.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/html.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "473",
+        "contentLength": "1122",
         "fingerprint": null,
         "integrity": "sha256-1gaRFAcPFB9izHd6m7UxXCFtIqAiaDUHhEHiyTIgj8I="
       },
@@ -37789,7 +37789,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "473",
         "fingerprint": null,
-        "integrity": "sha256-0RRJINnLTTZq5D4tLBvxOWUeBJHpbXTGP9YncZf230A="
+        "integrity": "sha256-YGXrxF814I3AspF1TWPffBa6dNZhG53TqrFGO8yTvDw="
       },
       "_content/Bluent.UI/assets/file-types/pdf.3jx54k5vyb.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg",
@@ -37799,9 +37799,9 @@
         "integrity": "sha256-/5wSgKhbMe4KzW2V4VRMUixAmXEapkkxYmtbVW7loG8="
       },
       "_content/Bluent.UI/assets/file-types/pdf.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "535",
+        "contentLength": "1291",
         "fingerprint": null,
         "integrity": "sha256-/5wSgKhbMe4KzW2V4VRMUixAmXEapkkxYmtbVW7loG8="
       },
@@ -37810,12 +37810,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "535",
         "fingerprint": null,
-        "integrity": "sha256-aDkNlTapaaZQN17tf0zS5dbx+u1Ej+prGGnJ5GjtIIE="
+        "integrity": "sha256-hd//3hyi4Ejrqxv2fJ7/toNEltcGQG5HakXYqqNOYS0="
       },
       "_content/Bluent.UI/assets/file-types/photo.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "417",
+        "contentLength": "785",
         "fingerprint": null,
         "integrity": "sha256-+7JKDizhLFQd2me6sbI+n0VtIN3fN9flyUMfJPYgJxo="
       },
@@ -37824,7 +37824,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "417",
         "fingerprint": null,
-        "integrity": "sha256-l0iB0ZzLne7KV5+SgKa1pCBba9IFq07R5DijIx9rQuo="
+        "integrity": "sha256-mbnnyF6xR+NqMxR9+uHVZ+w78NfpkbxDVEm+pnmeVWM="
       },
       "_content/Bluent.UI/assets/file-types/photo.vz3nv4nnv9.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg",
@@ -37841,9 +37841,9 @@
         "integrity": "sha256-NZnIADMTwu4ctXkw5VQz4Tb5RGUotKDiJUhIAcQ4ClM="
       },
       "_content/Bluent.UI/assets/file-types/pptx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/pptx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/pptx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "638",
+        "contentLength": "1396",
         "fingerprint": null,
         "integrity": "sha256-NZnIADMTwu4ctXkw5VQz4Tb5RGUotKDiJUhIAcQ4ClM="
       },
@@ -37852,7 +37852,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "638",
         "fingerprint": null,
-        "integrity": "sha256-lSp10JZg5NIl0euPz/KarkpncB+XyYK5WAlNuSfXUgs="
+        "integrity": "sha256-y46X+vy+l5Afea8v7rzRzHYp10kB9GsumDqvyFx7UGE="
       },
       "_content/Bluent.UI/assets/file-types/txt.8ugzanvd72.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg",
@@ -37862,9 +37862,9 @@
         "integrity": "sha256-AHa5wZ3pQf4S16VWMhnMw098kMGowHFqNX8tTFdTCYs="
       },
       "_content/Bluent.UI/assets/file-types/txt.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "404",
+        "contentLength": "966",
         "fingerprint": null,
         "integrity": "sha256-AHa5wZ3pQf4S16VWMhnMw098kMGowHFqNX8tTFdTCYs="
       },
@@ -37873,12 +37873,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "404",
         "fingerprint": null,
-        "integrity": "sha256-qjFATT3KE6dp1p34C6p3Uxxs6X1kkXGl8MMU7O505xA="
+        "integrity": "sha256-EfjsS57+77un7BtaYu+0rTA1Gl9OiqA4MDbc7+BA/FQ="
       },
       "_content/Bluent.UI/assets/file-types/video.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/video.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/video.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "363",
+        "contentLength": "719",
         "fingerprint": null,
         "integrity": "sha256-TngRWgxaHkMqMwfq5IKOK/GVe6Ve9J/zrwwG6DpaeSY="
       },
@@ -37887,7 +37887,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "363",
         "fingerprint": null,
-        "integrity": "sha256-uVgu5Z0ymIb6F3ZBtAFjowqgGIUqXu34OL4Y9gynti0="
+        "integrity": "sha256-u4gAVtyoUhhEDVyAwf8zO4fsDlJhY5iQsCMZc1CaOJ0="
       },
       "_content/Bluent.UI/assets/file-types/video.u4e75kkoc6.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/video.svg",
@@ -37904,9 +37904,9 @@
         "integrity": "sha256-6Tn6ULyLGjDULlFilOK59fBZJ7ycprJBf4uJr85Nt4w="
       },
       "_content/Bluent.UI/assets/file-types/xlsx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/xlsx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/xlsx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "585",
+        "contentLength": "1464",
         "fingerprint": null,
         "integrity": "sha256-6Tn6ULyLGjDULlFilOK59fBZJ7ycprJBf4uJr85Nt4w="
       },
@@ -37915,12 +37915,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "585",
         "fingerprint": null,
-        "integrity": "sha256-Y3S9RyvlvNraKEHOg/sBF2vIJ33TZzqp22KgERZjHyk="
+        "integrity": "sha256-nfzp0tbIOoK4R2nVvySSu60esPkN15gs/R2dlh6b9fc="
       },
       "_content/Bluent.UI/assets/file-types/xml.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "606",
+        "contentLength": "1571",
         "fingerprint": null,
         "integrity": "sha256-6re3Q+9BeILb9eVKzvVTC/OVnSa1BpfyaNmcZUJIzis="
       },
@@ -37929,7 +37929,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "606",
         "fingerprint": null,
-        "integrity": "sha256-uhOT+xoWUDddpsOwBUMv9PZ5ZE6neXoSdBLqc4sDDN4="
+        "integrity": "sha256-ysDDV86Q95qh+OuvStn0E8EzA1v8BJujRWpzOYcWkO4="
       },
       "_content/Bluent.UI/assets/file-types/xml.yx50aczcq1.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg",
@@ -37937,13 +37937,6 @@
         "contentLength": "1571",
         "fingerprint": "yx50aczcq1",
         "integrity": "sha256-6re3Q+9BeILb9eVKzvVTC/OVnSa1BpfyaNmcZUJIzis="
-      },
-      "_content/Bluent.UI/bluent.ui.3no0xkwsy1.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.js",
-        "contentType": "text/javascript",
-        "contentLength": "57137",
-        "fingerprint": "3no0xkwsy1",
-        "integrity": "sha256-vw1Kko3X7gN6Mde9Cqdh9RHrLHzRHATsfQiT37AwKnA="
       },
       "_content/Bluent.UI/bluent.ui.components.min.86vdi4q35t.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css",
@@ -37953,9 +37946,9 @@
         "integrity": "sha256-ECH9SKx1pYwzgtSdy6YNgWzbAvEOh5u1pNDtoopEDDU="
       },
       "_content/Bluent.UI/bluent.ui.components.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css",
         "contentType": "text/css",
-        "contentLength": "14894",
+        "contentLength": "117963",
         "fingerprint": null,
         "integrity": "sha256-ECH9SKx1pYwzgtSdy6YNgWzbAvEOh5u1pNDtoopEDDU="
       },
@@ -37964,14 +37957,21 @@
         "contentType": "text/css",
         "contentLength": "14894",
         "fingerprint": null,
-        "integrity": "sha256-+72TiuLtqu0WzBXyK8HSbZ5KM8Mn0NWU4V+fr5hmi14="
+        "integrity": "sha256-Zt9YpWe1YOA58UytyIo3yphCwCyZJKu7PW7ePSMuR8Y="
+      },
+      "_content/Bluent.UI/bluent.ui.global.b0m7byabl0.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
+        "contentType": "text/javascript",
+        "contentLength": "57526",
+        "fingerprint": "b0m7byabl0",
+        "integrity": "sha256-1YGOnQiHfIOOVSNH2Wrvqj+soRlv40Sna3o88OZ5kLw="
       },
       "_content/Bluent.UI/bluent.ui.global.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
         "contentType": "text/javascript",
-        "contentLength": "16238",
+        "contentLength": "57526",
         "fingerprint": null,
-        "integrity": "sha256-trcDer4xgB/XlSDVgL68iHUZACTyWh+2FDsB23VDnsk="
+        "integrity": "sha256-1YGOnQiHfIOOVSNH2Wrvqj+soRlv40Sna3o88OZ5kLw="
       },
       "_content/Bluent.UI/bluent.ui.global.js.gyo51ojlju.map": {
         "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map",
@@ -37983,14 +37983,14 @@
       "_content/Bluent.UI/bluent.ui.global.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.global.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "16238",
+        "contentLength": "16242",
         "fingerprint": null,
-        "integrity": "sha256-AVJCCpVSYzsWfm7ReJl2wtVVdZXGa23OKbC169ga2UE="
+        "integrity": "sha256-pe9WXI0ikUEthF4GTf2hilXvlKJCshSShMupiEuoTtM="
       },
       "_content/Bluent.UI/bluent.ui.global.js.map": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map",
         "contentType": "text/plain",
-        "contentLength": "56700",
+        "contentLength": "214002",
         "fingerprint": null,
         "integrity": "sha256-aIHe+XQS40LPBtFbnf11SAoIEsVqBERD+cZv5lmAN3Y="
       },
@@ -37999,21 +37999,14 @@
         "contentType": "text/plain",
         "contentLength": "56700",
         "fingerprint": null,
-        "integrity": "sha256-EwFZpaUSiQ/okosfJ+p8fdBTgyp7z3j/n4yc1aGJso8="
-      },
-      "_content/Bluent.UI/bluent.ui.global.qwfv2x0u45.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
-        "contentType": "text/javascript",
-        "contentLength": "57525",
-        "fingerprint": "qwfv2x0u45",
-        "integrity": "sha256-trcDer4xgB/XlSDVgL68iHUZACTyWh+2FDsB23VDnsk="
+        "integrity": "sha256-RT3c/VnO/NMGcnuM456GaYW4CzgCF9R3PCBjEsPwLTA="
       },
       "_content/Bluent.UI/bluent.ui.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.js",
         "contentType": "text/javascript",
-        "contentLength": "16150",
+        "contentLength": "57138",
         "fingerprint": null,
-        "integrity": "sha256-vw1Kko3X7gN6Mde9Cqdh9RHrLHzRHATsfQiT37AwKnA="
+        "integrity": "sha256-ufZsl2+soprbzeSwRHBygLxpQCUvc+Wbb94m2Na5mdg="
       },
       "_content/Bluent.UI/bluent.ui.js.2m4bq0mfx9.map": {
         "assetFile": "_content/Bluent.UI/bluent.ui.js.map",
@@ -38025,14 +38018,14 @@
       "_content/Bluent.UI/bluent.ui.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "16150",
+        "contentLength": "16153",
         "fingerprint": null,
-        "integrity": "sha256-56i4C0w22Z31kmtplGWiOt8ybyeHUMEFyfd2NYUxDOM="
+        "integrity": "sha256-nGU6ih+DlZMZ3Q32ERm8ZNwkbcEh8ka1ngx3iqONseI="
       },
       "_content/Bluent.UI/bluent.ui.js.map": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.js.map.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.js.map",
         "contentType": "text/plain",
-        "contentLength": "56540",
+        "contentLength": "213628",
         "fingerprint": null,
         "integrity": "sha256-5pnXkzmhNpPd42hkXq1fXK6IRJAfBclvGMgszWP5Njo="
       },
@@ -38041,12 +38034,19 @@
         "contentType": "text/plain",
         "contentLength": "56540",
         "fingerprint": null,
-        "integrity": "sha256-Vq0iQDdc2XpI7wX1xf+g6PWaRTGjfZKSlzVltoxH5NU="
+        "integrity": "sha256-5dtuj6ykQfDhb7uJsUJjvEZzXD6xeso7/VqH3j/E9js="
+      },
+      "_content/Bluent.UI/bluent.ui.ncocz43hzr.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.js",
+        "contentType": "text/javascript",
+        "contentLength": "57138",
+        "fingerprint": "ncocz43hzr",
+        "integrity": "sha256-ufZsl2+soprbzeSwRHBygLxpQCUvc+Wbb94m2Na5mdg="
       },
       "_content/Bluent.UI/bluent.ui.theme.default.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css",
         "contentType": "text/css",
-        "contentLength": "20810",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-72h2o7nwWAEhYU78tRuGiuXbf3nTkleRlJYD/q2gwzk="
       },
@@ -38055,7 +38055,7 @@
         "contentType": "text/css",
         "contentLength": "20810",
         "fingerprint": null,
-        "integrity": "sha256-ET4+RxA53EuQkeJZ1pGsr3DJ38tD8dhxSFihT3QTrj0="
+        "integrity": "sha256-8tqOKJ9BjdeQtJ3p68p68X0elDYSg0NQKd35gTFMZs8="
       },
       "_content/Bluent.UI/bluent.ui.theme.default.min.v44s5sl8ye.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css",
@@ -38065,9 +38065,9 @@
         "integrity": "sha256-72h2o7nwWAEhYU78tRuGiuXbf3nTkleRlJYD/q2gwzk="
       },
       "_content/Bluent.UI/bluent.ui.theme.excel.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css",
         "contentType": "text/css",
-        "contentLength": "20814",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-7wwJGzckdif+wHYvq58MIlSllXzKhjPDSnTd+QXEw0o="
       },
@@ -38076,7 +38076,7 @@
         "contentType": "text/css",
         "contentLength": "20814",
         "fingerprint": null,
-        "integrity": "sha256-6N1aTfo0zmCd8JFwFZ3YDMauy2clgOgUSNECGu7ph1A="
+        "integrity": "sha256-zjHyZQ5/5drmf8xzuSTxFYFKio8cVKHi3iM0EsWd4+0="
       },
       "_content/Bluent.UI/bluent.ui.theme.excel.min.pi7k8a6ft1.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css",
@@ -38093,9 +38093,9 @@
         "integrity": "sha256-PbetkeXPdMx8WqCZKyu4KdVunUgwsEAVGPBU7lkfJps="
       },
       "_content/Bluent.UI/bluent.ui.theme.office.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.office.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.office.min.css",
         "contentType": "text/css",
-        "contentLength": "20802",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-PbetkeXPdMx8WqCZKyu4KdVunUgwsEAVGPBU7lkfJps="
       },
@@ -38104,7 +38104,7 @@
         "contentType": "text/css",
         "contentLength": "20802",
         "fingerprint": null,
-        "integrity": "sha256-ngsDCp4G6HcJeR/0mF4XOS+4IaH31gy2NzZzK/QltD0="
+        "integrity": "sha256-z8ckQxIVzeZzgeA6eqDb06LXkgVn++igbVybuC3HI30="
       },
       "_content/Bluent.UI/bluent.ui.theme.outlook.min.1fajim98je.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css",
@@ -38114,9 +38114,9 @@
         "integrity": "sha256-fbUJ2GKuizF7A6QadTb1NuruJGRDAFJETFj5I3+SXWk="
       },
       "_content/Bluent.UI/bluent.ui.theme.outlook.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css",
         "contentType": "text/css",
-        "contentLength": "20806",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-fbUJ2GKuizF7A6QadTb1NuruJGRDAFJETFj5I3+SXWk="
       },
@@ -38125,12 +38125,12 @@
         "contentType": "text/css",
         "contentLength": "20806",
         "fingerprint": null,
-        "integrity": "sha256-Ft/mP4lik28rNPloP48ImL3+A8k53UXA7X2UIMbLyiw="
+        "integrity": "sha256-orXEsfd5V8ka8OikJDl2BuqxJwpQfSNXvXyH9496dho="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css",
         "contentType": "text/css",
-        "contentLength": "20812",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-o0482qDI853ONRRjvClB/mjy8WMF18q5JifmIbseqXQ="
       },
@@ -38139,7 +38139,7 @@
         "contentType": "text/css",
         "contentLength": "20812",
         "fingerprint": null,
-        "integrity": "sha256-yl7kQtsfDuEPZ2E7YbQJiDIIAbomZUxlsWLGJCXia9I="
+        "integrity": "sha256-hPv2fhDUVSZaNUVlBjEJIlIqYiTnp95CMODF4SpMrAI="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerapps.min.pdjtimw91h.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css",
@@ -38149,9 +38149,9 @@
         "integrity": "sha256-o0482qDI853ONRRjvClB/mjy8WMF18q5JifmIbseqXQ="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css",
         "contentType": "text/css",
-        "contentLength": "20800",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-IXvsSWyXD6lwvYPZGRzBbS1ez/LrXe58N7JHplIOrt4="
       },
@@ -38160,7 +38160,7 @@
         "contentType": "text/css",
         "contentLength": "20800",
         "fingerprint": null,
-        "integrity": "sha256-SehyI9+cOBd40xH9EbEj+v4KeW/hqke815qZ6RPv4oo="
+        "integrity": "sha256-EP4/UNP99CGwsGxO4PynuL0vFpC1AeznPnMXSs+LMrs="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerbi.min.lbk98p659l.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css",
@@ -38177,9 +38177,9 @@
         "integrity": "sha256-yrhSc/yoj4kAUQYI3eoeMKVYoof+USU6K4XlcadyMnY="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css",
         "contentType": "text/css",
-        "contentLength": "20798",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-yrhSc/yoj4kAUQYI3eoeMKVYoof+USU6K4XlcadyMnY="
       },
@@ -38188,12 +38188,12 @@
         "contentType": "text/css",
         "contentLength": "20798",
         "fingerprint": null,
-        "integrity": "sha256-M4Jon7GcYSWTvGEbwR5CKEniyEITZGvfq2aUpfxzwRc="
+        "integrity": "sha256-gioW2ybBCqjL7XRSiswoiyIninJ9+7xf7MlvQ1a8p1s="
       },
       "_content/Bluent.UI/bluent.ui.theme.stream.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css",
         "contentType": "text/css",
-        "contentLength": "20805",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-R5KJMDl+Y0prnVLrHsttVoN+Puhbn467ylF3KJH1MHM="
       },
@@ -38202,7 +38202,7 @@
         "contentType": "text/css",
         "contentLength": "20805",
         "fingerprint": null,
-        "integrity": "sha256-pYfDbQvzlw27Gv6+W25vrv3KrKIsyCTod5e3oyRkWB0="
+        "integrity": "sha256-vHRAnKnwTb+5hK0x5/hTHowCTG8JMwB9OTKLelXhA/E="
       },
       "_content/Bluent.UI/bluent.ui.theme.stream.min.jdafoix4es.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css",
@@ -38212,9 +38212,9 @@
         "integrity": "sha256-R5KJMDl+Y0prnVLrHsttVoN+Puhbn467ylF3KJH1MHM="
       },
       "_content/Bluent.UI/bluent.ui.theme.teams.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css",
         "contentType": "text/css",
-        "contentLength": "20811",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-vQScTnB0m5++zm+c+AMymmFSm1fBL4OR7fvJK5X2s9I="
       },
@@ -38223,7 +38223,7 @@
         "contentType": "text/css",
         "contentLength": "20811",
         "fingerprint": null,
-        "integrity": "sha256-9uj3STrDRRB8uJJ65G02aj8KeQKeYWzSwkhjVMXJGvk="
+        "integrity": "sha256-rvRHZAOgZcK91G8CSlyMwhkp6nihRGoPy1Ss1fV4xlE="
       },
       "_content/Bluent.UI/bluent.ui.theme.teams.min.ftupfxc5a3.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css",
@@ -38233,9 +38233,9 @@
         "integrity": "sha256-vQScTnB0m5++zm+c+AMymmFSm1fBL4OR7fvJK5X2s9I="
       },
       "_content/Bluent.UI/bluent.ui.theme.word.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css",
         "contentType": "text/css",
-        "contentLength": "20805",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-y0n57Sogu/mDWNvUjl+7D+N8Dmia8yPeCPNK2qtDasY="
       },
@@ -38244,7 +38244,7 @@
         "contentType": "text/css",
         "contentLength": "20805",
         "fingerprint": null,
-        "integrity": "sha256-4OAsnUpjszqqnJANSm+r8XZ9KsGjXl2E0jUszgSJ4Q0="
+        "integrity": "sha256-Uuc91eURR4J6GT5ekrbmPcNKk7kGDNCcJy8Bh0V1eK8="
       },
       "_content/Bluent.UI/bluent.ui.theme.word.min.t68vjqq9hv.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css",
@@ -38260,26 +38260,19 @@
         "fingerprint": "1qqagb855o",
         "integrity": "sha256-yYG7R1jO7YszHtayEZ39bb+0sF/8FyBE96pKKYuFPuc="
       },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.68xcrkqegb.css": {
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
         "contentType": "text/css",
-        "contentLength": "430002",
-        "fingerprint": "68xcrkqegb",
-        "integrity": "sha256-yuFi1FQItLLjdiBLJu1fPs7WAkWjdbqXNnxc5bbnXq4="
-      },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css": {
-        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz",
-        "contentType": "text/css",
-        "contentLength": "38204",
+        "contentLength": "447102",
         "fingerprint": null,
-        "integrity": "sha256-yuFi1FQItLLjdiBLJu1fPs7WAkWjdbqXNnxc5bbnXq4="
+        "integrity": "sha256-m/JoObq4tQW3tZGJBe88wg+TmyuSwyaWKwCUueD59Hk="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz",
         "contentType": "text/css",
-        "contentLength": "38204",
+        "contentLength": "38285",
         "fingerprint": null,
-        "integrity": "sha256-WUw4VtFDSUA64cHOQmewwd1Oe/zu/epUNvavCd5UFbU="
+        "integrity": "sha256-ltvj0+071xVYyWw7hyi7YNxqg6bNltglJlZD/Q32owU="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ehn53iabgw.woff": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff",
@@ -38289,18 +38282,18 @@
         "integrity": "sha256-3i7s70CHjRScbQ13S4fHTvxcoozBCvu4ecZjU1fRboE="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json": {
-        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz",
+        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json",
         "contentType": "application/json",
-        "contentLength": "36349",
+        "contentLength": "281283",
         "fingerprint": null,
-        "integrity": "sha256-JBdeU/Gbq/LM/zB+Q3cqe9E42fUOd2nMAAm8aetCOnY="
+        "integrity": "sha256-JAbUNWbHYVdn9qqq4GggyCoijVsUOLnGeA2OybFGznY="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz",
         "contentType": "application/json",
-        "contentLength": "36349",
+        "contentLength": "36698",
         "fingerprint": null,
-        "integrity": "sha256-r/KYPwjq/m16J4HrKTFKhhhHLpC7pjH++OdVu08DpeM="
+        "integrity": "sha256-HTBqqfetpjufO+pYb1B3afbUcLm671mQE5izBdx3bUQ="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.n6i1pj4y1z.woff2": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2",
@@ -38309,12 +38302,12 @@
         "fingerprint": "n6i1pj4y1z",
         "integrity": "sha256-T7eZ+1lAmSRH8mPOzDq6FsLMivIwgWjD0xwyk7pe8nU="
       },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.odvokkp9yk.json": {
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.sm3vm75p4b.json": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json",
         "contentType": "application/json",
-        "contentLength": "275588",
-        "fingerprint": "odvokkp9yk",
-        "integrity": "sha256-JBdeU/Gbq/LM/zB+Q3cqe9E42fUOd2nMAAm8aetCOnY="
+        "contentLength": "281283",
+        "fingerprint": "sm3vm75p4b",
+        "integrity": "sha256-JAbUNWbHYVdn9qqq4GggyCoijVsUOLnGeA2OybFGznY="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf",
@@ -38336,6 +38329,13 @@
         "contentLength": "381080",
         "fingerprint": null,
         "integrity": "sha256-T7eZ+1lAmSRH8mPOzDq6FsLMivIwgWjD0xwyk7pe8nU="
+      },
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.x167b67jww.css": {
+        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
+        "contentType": "text/css",
+        "contentLength": "447102",
+        "fingerprint": "x167b67jww",
+        "integrity": "sha256-m/JoObq4tQW3tZGJBe88wg+TmyuSwyaWKwCUueD59Hk="
       }
     },
     "consumerStylesheetOrder": [
@@ -38349,22 +38349,22 @@
     ]
   },
   "after": {
-    "project": "/Users/vahid/projects/Bluent/samples/Bluent.Migration/After",
+    "project": "After",
     "assets": {
       "Bluent.UI.Charts/bluent.ui.charts.js": {
         "package": "Bluent.UI.Charts",
         "basePath": "_content/Bluent.UI.Charts",
         "relativePath": "bluent.ui.charts.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.charts/3.0.0-issue424/staticwebassets/bluent.ui.charts.js",
+        "identity": "package://Bluent.UI.Charts/bluent.ui.charts.js",
         "exists": true,
-        "bytes": 337466,
-        "sha256": "1604b7cb7e3811eb5e6d629b665d3aa7b8d13b44f1bde9e9f2eb3471e546de08"
+        "bytes": 347837,
+        "sha256": "28c133ced9f5e032c371fa2487fc83fa8e7fb266dd6ea6b27dab974bde0b0ce9"
       },
       "Bluent.UI.Diagrams/bluent.ui.diagrams.min.css": {
         "package": "Bluent.UI.Diagrams",
         "basePath": "_content/Bluent.UI.Diagrams",
         "relativePath": "bluent.ui.diagrams.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.diagrams/3.0.0-issue424/staticwebassets/bluent.ui.diagrams.min.css",
+        "identity": "package://Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
         "exists": true,
         "bytes": 434,
         "sha256": "0927f43c3629a9ea6cdad0c604d59f23e149f94441c2b187e89ab8e80a552862",
@@ -38385,22 +38385,22 @@
         "package": "Bluent.UI.Diagrams",
         "basePath": "_content/Bluent.UI.Diagrams",
         "relativePath": "fitToViewport.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.diagrams/3.0.0-issue424/staticwebassets/fitToViewport.js",
+        "identity": "package://Bluent.UI.Diagrams/fitToViewport.js",
         "exists": true,
-        "bytes": 2191,
-        "sha256": "e7d14fe29ca25328e6113e3ea8d73d6ad0dc06d33e5a78434c51c7f239fc3eaf"
+        "bytes": 2266,
+        "sha256": "52a09fb66a510c172068ad5ad444676fada7c903b9b9ec9e80631e75aeeed58b"
       },
-      "Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css": {
+      "Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css": {
         "package": "Bluent.UI.Utilities",
         "basePath": "_content/Bluent.UI.Utilities",
-        "relativePath": "Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui.utilities/3.0.0-issue424/staticwebassets/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
+        "relativePath": "Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
+        "identity": "package://Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
         "exists": true,
-        "bytes": 646,
-        "sha256": "3e473692481ba5c1f2d9ea5f607fbd0a66e51d0ac8506938c588fd0171f6c0ad",
+        "bytes": 673,
+        "sha256": "885b6d3e81f37156b3eb6699dd0318795cb927128fc5c6fcb0544b43eacf5f9b",
         "css": {
-          "bytes": 646,
-          "sha256": "3e473692481ba5c1f2d9ea5f607fbd0a66e51d0ac8506938c588fd0171f6c0ad",
+          "bytes": 673,
+          "sha256": "885b6d3e81f37156b3eb6699dd0318795cb927128fc5c6fcb0544b43eacf5f9b",
           "cssVariables": [],
           "classNames": [
             "UI",
@@ -38422,7 +38422,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/archive.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/archive.svg",
+        "identity": "package://Bluent.UI/assets/file-types/archive.svg",
         "exists": true,
         "bytes": 1360,
         "sha256": "6e59fa4993db70e141c3a1ed8e817606d2e9874b398657b7fd9d1481420a3586"
@@ -38431,7 +38431,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/audio.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/audio.svg",
+        "identity": "package://Bluent.UI/assets/file-types/audio.svg",
         "exists": true,
         "bytes": 896,
         "sha256": "8a2456707b881f408036255926eef1160fdbc591cab8653540de048e573a66e6"
@@ -38440,7 +38440,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/code.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/code.svg",
+        "identity": "package://Bluent.UI/assets/file-types/code.svg",
         "exists": true,
         "bytes": 1373,
         "sha256": "7f903c86d9c1f3020d03475a6688cbdf715434ff64c339f00c433343475d309a"
@@ -38449,7 +38449,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/docx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/docx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/docx.svg",
         "exists": true,
         "bytes": 1305,
         "sha256": "ea44e2fc00234aba14589302ac3e9e33546d0fee7edfc22a058719c46669a300"
@@ -38458,7 +38458,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/exe.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/exe.svg",
+        "identity": "package://Bluent.UI/assets/file-types/exe.svg",
         "exists": true,
         "bytes": 1252,
         "sha256": "4faad794d9b119ae612d6877afb2594a076e6dc0420e03dc364f54191f54505f"
@@ -38467,7 +38467,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/genericfile.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/genericfile.svg",
+        "identity": "package://Bluent.UI/assets/file-types/genericfile.svg",
         "exists": true,
         "bytes": 680,
         "sha256": "daec0ac0d46d56a81d3400eeda6528d74e12bafe8b10631e78d2105c840a86cf"
@@ -38476,7 +38476,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/html.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/html.svg",
+        "identity": "package://Bluent.UI/assets/file-types/html.svg",
         "exists": true,
         "bytes": 1122,
         "sha256": "d6069114070f141f62cc777a9bb5315c216d22a0226835078441e2c932208fc2"
@@ -38485,7 +38485,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/pdf.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/pdf.svg",
+        "identity": "package://Bluent.UI/assets/file-types/pdf.svg",
         "exists": true,
         "bytes": 1291,
         "sha256": "ff9c1280a85b31ee0acd6d95e1544c522c4099711aa64931626b5b556ee5a06f"
@@ -38494,7 +38494,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/photo.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/photo.svg",
+        "identity": "package://Bluent.UI/assets/file-types/photo.svg",
         "exists": true,
         "bytes": 785,
         "sha256": "fbb24a0e2ce12c541dda67bab1b23e9f456d20dddf37d7e5c9431f24f620271a"
@@ -38503,7 +38503,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/pptx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/pptx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/pptx.svg",
         "exists": true,
         "bytes": 1396,
         "sha256": "3599c8003313c2ee1cb57930e55433e136f9446528b4a0e225484801c4380a53"
@@ -38512,7 +38512,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/txt.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/txt.svg",
+        "identity": "package://Bluent.UI/assets/file-types/txt.svg",
         "exists": true,
         "bytes": 966,
         "sha256": "0076b9c19de941fe12d7a5563219ccc34f7c90c1a8c0716a357f2d4c5753098b"
@@ -38521,7 +38521,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/video.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/video.svg",
+        "identity": "package://Bluent.UI/assets/file-types/video.svg",
         "exists": true,
         "bytes": 719,
         "sha256": "4e78115a0c5a1e432a3307eae4828e2bf1957ba55ef49ff3af0c06e83a5a7926"
@@ -38530,7 +38530,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/xlsx.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/xlsx.svg",
+        "identity": "package://Bluent.UI/assets/file-types/xlsx.svg",
         "exists": true,
         "bytes": 1464,
         "sha256": "e939fa50bc8b1a30d42e516294e2b9f5f05927bc9ca6b2417f8b89afce4db78c"
@@ -38539,7 +38539,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "assets/file-types/xml.svg",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/assets/file-types/xml.svg",
+        "identity": "package://Bluent.UI/assets/file-types/xml.svg",
         "exists": true,
         "bytes": 1571,
         "sha256": "eab7b743ef417882dbf5e54acef5530bf3959d26b50697f268d99c654248ce2b"
@@ -38548,25 +38548,25 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.calendar.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.calendar.js",
+        "identity": "package://Bluent.UI/bluent.ui.calendar.js",
         "exists": true,
-        "bytes": 2062,
-        "sha256": "900bf8e813c0feb59f29daa5cbd9f21a781c592dd0de4092f288681a6e665eb2"
+        "bytes": 2122,
+        "sha256": "8d868f9230b59a6736557a2634991cc48a6a3ec387dc0eab22e7583d1f00228f"
       },
       "Bluent.UI/bluent.ui.checkbox.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.checkbox.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.checkbox.js",
+        "identity": "package://Bluent.UI/bluent.ui.checkbox.js",
         "exists": true,
-        "bytes": 443,
-        "sha256": "c4b4b2b4bbf5a3144c0fb095416eb594f50819fc72bc5b4e8977f27340d42434"
+        "bytes": 456,
+        "sha256": "a84858436ed35c5f0eeb19d1a0d649d006ef32152d5edde1600e25dd3b353dd1"
       },
       "Bluent.UI/bluent.ui.components.min.css": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.components.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.components.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.components.min.css",
         "exists": true,
         "bytes": 215756,
         "sha256": "d635694f4a4128ebf0166ad4a343d03b8a5b63a90b83b396fcb9f36f5d4a7adb",
@@ -39051,52 +39051,52 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.global.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.global.js",
+        "identity": "package://Bluent.UI/bluent.ui.global.js",
         "exists": true,
-        "bytes": 121140,
-        "sha256": "c4a644cd155f03b06eeb86a21f25c23f53751796bb6bb7630b88dbeb96475d15"
+        "bytes": 121141,
+        "sha256": "fd70956a1622fadc60465201e8186fd56b60b3155a8b13bb279ab0026b475418"
       },
       "Bluent.UI/bluent.ui.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.js",
+        "identity": "package://Bluent.UI/bluent.ui.js",
         "exists": true,
-        "bytes": 120228,
-        "sha256": "9c0048dc0fdd3c178519b681ec394f9bc8e1c3be9e8eb334b207b8dd34f6f815"
+        "bytes": 120229,
+        "sha256": "75b135935b2bc0b9195dbcf935dd07be7d8d44caa713ca074e64071b92cca1cb"
       },
       "Bluent.UI/bluent.ui.numeric-field.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.numeric-field.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.numeric-field.js",
+        "identity": "package://Bluent.UI/bluent.ui.numeric-field.js",
         "exists": true,
-        "bytes": 1045,
-        "sha256": "ea62ef540f7304cad9820be7e847681ae38824c35282f090725f92e563fa4b30"
+        "bytes": 1064,
+        "sha256": "7d9d4ad2aa77d284385b6f3b3b74e9374dabc8575a94f2860f35460029fd0fd0"
       },
       "Bluent.UI/bluent.ui.range-slider.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.range-slider.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.range-slider.js",
+        "identity": "package://Bluent.UI/bluent.ui.range-slider.js",
         "exists": true,
-        "bytes": 537,
-        "sha256": "6939558287832fa772f7dc7e45b38ec2d79837a82033c3ac7f11dca323581b06"
+        "bytes": 550,
+        "sha256": "57a7acb6eb3c0bc6ac0ac06c63ba5e5dbe94b647d7559a36e104f3659f715adc"
       },
       "Bluent.UI/bluent.ui.slider.js": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.slider.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.slider.js",
+        "identity": "package://Bluent.UI/bluent.ui.slider.js",
         "exists": true,
-        "bytes": 490,
-        "sha256": "dcc73ae125172edcd2e764f0b4a149554a106bf01b1674fd69bf17378c4d41f5"
+        "bytes": 500,
+        "sha256": "fa8cd1edc49391cbe4304df8d76e124aee5cac6f46dbcd495c23a6d7a3653190"
       },
       "Bluent.UI/bluent.ui.theme.default.min.css": {
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.default.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.default.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.default.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "ef6876a3b9f0580121614efcb51b868ae5db7f79d3925791949603feada0c339",
@@ -42228,7 +42228,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.excel.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.excel.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.excel.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "ef0c091b37247627fec0762fab9f0c2254a5957cca8633c34a74ddf905c4c34a",
@@ -45360,7 +45360,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.office.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.office.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.office.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "3db7ad91e5cf74cc7c5aa0992b2bb829d56e9d4830b0401518f054ee591f269b",
@@ -48492,7 +48492,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.outlook.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.outlook.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.outlook.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "7db509d862ae8b317b03a41a7536f536eaee2464430052444c58f9237f925d69",
@@ -51624,7 +51624,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerapps.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.powerapps.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerapps.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "a34e3cdaa0c8f39dce351463bc2941fe68f2f16305d7cab92627e621bb1ea974",
@@ -54756,7 +54756,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerbi.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.powerbi.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerbi.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "217bec496c970fa970bd83d9191cc16d2d5ecff2eb5dee7c37b247a6520eaede",
@@ -57888,7 +57888,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.powerpoint.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.powerpoint.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.powerpoint.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "cab85273fca88f8900510608ddea1e30a558a287fe51253a2b85e571a7723276",
@@ -61020,7 +61020,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.stream.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.stream.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.stream.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "47928930397e634a6b9d52eb1ecb6d56837e3ee85b9f8ebbca51772891f53073",
@@ -64152,7 +64152,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.teams.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.teams.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.teams.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "bd049c4e70749b9fbece6f9cf803329a61529b57c12f8391edfbc92b95f6b3d2",
@@ -67284,7 +67284,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "bluent.ui.theme.word.min.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/bluent.ui.theme.word.min.css",
+        "identity": "package://Bluent.UI/bluent.ui.theme.word.min.css",
         "exists": true,
         "bytes": 166423,
         "sha256": "cb49f9ed2a20bbf98358dbd48e5fbb0fe37c0e689af323de08f34adaab436ac6",
@@ -70416,13 +70416,13 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.css",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
         "exists": true,
-        "bytes": 430002,
-        "sha256": "cae162d45408b4b2e376204b26ed5f3eced60245a375ba97367c5ce5b6e75eae",
+        "bytes": 447102,
+        "sha256": "9bf26839bab8b505b7b5918905ef3cc20f939b2b92c326962b0094b9e0f9f479",
         "css": {
-          "bytes": 430002,
-          "sha256": "cae162d45408b4b2e376204b26ed5f3eced60245a375ba97367c5ce5b6e75eae",
+          "bytes": 447102,
+          "sha256": "9bf26839bab8b505b7b5918905ef3cc20f939b2b92c326962b0094b9e0f9f479",
           "cssVariables": [],
           "classNames": [
             "icon-ic_fluent_access_time_20_filled",
@@ -76131,7 +76131,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.ttf",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.ttf",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf",
         "exists": true,
         "bytes": 1581328,
         "sha256": "c981bb4758ceed8b331ed6b2119dfd6dbfb4b05ffc172044f7aa4a298b853ee7"
@@ -76140,7 +76140,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.woff",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff",
         "exists": true,
         "bytes": 550180,
         "sha256": "de2eecef40878d149c6d0d774b87c74efc5ca28cc10afbb879c6635357d16e81"
@@ -76149,7 +76149,7 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "fonts/icons/FluentSystemIcons-Resizable.woff2",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/fonts/icons/FluentSystemIcons-Resizable.woff2",
+        "identity": "package://Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2",
         "exists": true,
         "bytes": 381080,
         "sha256": "4fb799fb5940992447f263cecc3aba16c2cc8af2308168c3d31c3293ba5ef275"
@@ -76158,13 +76158,13 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "v3/danger-toggle.opt-in.preview.css",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/v3/danger-toggle.opt-in.preview.css",
+        "identity": "package://Bluent.UI/v3/danger-toggle.opt-in.preview.css",
         "exists": true,
-        "bytes": 1282,
-        "sha256": "a804723b7642f3797a0ca0e3189bb49e8a5ddf8b93f77f1dc42ba66be5d55ad4",
+        "bytes": 1313,
+        "sha256": "0062f29ed8c92b726546376135e494ea300bba953920c50afe6b4bc95094d352",
         "css": {
-          "bytes": 1282,
-          "sha256": "a804723b7642f3797a0ca0e3189bb49e8a5ddf8b93f77f1dc42ba66be5d55ad4",
+          "bytes": 1313,
+          "sha256": "0062f29ed8c92b726546376135e494ea300bba953920c50afe6b4bc95094d352",
           "cssVariables": [],
           "classNames": [
             "Toggled",
@@ -76184,38 +76184,38 @@
         "package": "Bluent.UI",
         "basePath": "_content/Bluent.UI",
         "relativePath": "v3/issue-418-dialog-focus.preview.js",
-        "identity": "/Users/vahid/.nuget/packages/bluent.ui/3.0.0-issue424/staticwebassets/v3/issue-418-dialog-focus.preview.js",
+        "identity": "package://Bluent.UI/v3/issue-418-dialog-focus.preview.js",
         "exists": true,
-        "bytes": 10864,
-        "sha256": "42d04544d8b34831f679ecaf1b6deb153e42fb051f8fef13b4e7c9a7afe3b161"
+        "bytes": 11118,
+        "sha256": "22699487cc53a7a049949eb2b732e4f0a205a73fbbba7754759e411cc32e023f"
       }
     },
     "routes": {
-      "_content/Bluent.UI.Charts/bluent.ui.charts.anx7ifrzrg.js": {
+      "_content/Bluent.UI.Charts/bluent.ui.charts.js": {
         "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js",
         "contentType": "text/javascript",
-        "contentLength": "337466",
-        "fingerprint": "anx7ifrzrg",
-        "integrity": "sha256-FgS3y344EetebWKbZl06p7jRO0Txvenp8us0ceVG3gg="
-      },
-      "_content/Bluent.UI.Charts/bluent.ui.charts.js": {
-        "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz",
-        "contentType": "text/javascript",
-        "contentLength": "94940",
+        "contentLength": "347837",
         "fingerprint": null,
-        "integrity": "sha256-FgS3y344EetebWKbZl06p7jRO0Txvenp8us0ceVG3gg="
+        "integrity": "sha256-KMEzztn14DLDcfokh/yD+o5/smbdbqayfauXS94LDOk="
       },
       "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz": {
         "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "94940",
+        "contentLength": "95609",
         "fingerprint": null,
-        "integrity": "sha256-qt6vOSXF9aAc36Kn1jl2d35Ay8E7NkV6onWsDQUEl94="
+        "integrity": "sha256-77lK3xadB1b8bpdRj3ZVOKUX6qIJ/K1fgxC4iqFvvMM="
+      },
+      "_content/Bluent.UI.Charts/bluent.ui.charts.wa5sxxp7v0.js": {
+        "assetFile": "_content/Bluent.UI.Charts/bluent.ui.charts.js",
+        "contentType": "text/javascript",
+        "contentLength": "347837",
+        "fingerprint": "wa5sxxp7v0",
+        "integrity": "sha256-KMEzztn14DLDcfokh/yD+o5/smbdbqayfauXS94LDOk="
       },
       "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css": {
-        "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css.gz",
+        "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
         "contentType": "text/css",
-        "contentLength": "173",
+        "contentLength": "434",
         "fingerprint": null,
         "integrity": "sha256-CSf0PDYpqeps2tDGBNWfI+FJ+URBwrGH6Jq46ApVKGI="
       },
@@ -76224,7 +76224,7 @@
         "contentType": "text/css",
         "contentLength": "173",
         "fingerprint": null,
-        "integrity": "sha256-zNh7n5EWfZvfqp8wM0ycUt/jtTMF06hziGJj8V0ksTc="
+        "integrity": "sha256-67yVpTFZ3V4ejUmcZcJXF0wT9ehRQBjZn0DacpnhURg="
       },
       "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.d31itt8wrw.css": {
         "assetFile": "_content/Bluent.UI.Diagrams/bluent.ui.diagrams.min.css",
@@ -76233,47 +76233,47 @@
         "fingerprint": "d31itt8wrw",
         "integrity": "sha256-CSf0PDYpqeps2tDGBNWfI+FJ+URBwrGH6Jq46ApVKGI="
       },
-      "_content/Bluent.UI.Diagrams/fitToViewport.js": {
-        "assetFile": "_content/Bluent.UI.Diagrams/fitToViewport.js.gz",
+      "_content/Bluent.UI.Diagrams/fitToViewport.6jqg603jqp.js": {
+        "assetFile": "_content/Bluent.UI.Diagrams/fitToViewport.js",
         "contentType": "text/javascript",
-        "contentLength": "775",
+        "contentLength": "2266",
+        "fingerprint": "6jqg603jqp",
+        "integrity": "sha256-UqCftmpRDBcgaK1a1ERnb62nyQO5ueyegGMeda7u1Ys="
+      },
+      "_content/Bluent.UI.Diagrams/fitToViewport.js": {
+        "assetFile": "_content/Bluent.UI.Diagrams/fitToViewport.js",
+        "contentType": "text/javascript",
+        "contentLength": "2266",
         "fingerprint": null,
-        "integrity": "sha256-59FP4pyiUyjmET4+qNc9atDcBtM+WnhDTFHH8jn8Pq8="
+        "integrity": "sha256-UqCftmpRDBcgaK1a1ERnb62nyQO5ueyegGMeda7u1Ys="
       },
       "_content/Bluent.UI.Diagrams/fitToViewport.js.gz": {
         "assetFile": "_content/Bluent.UI.Diagrams/fitToViewport.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "775",
+        "contentLength": "780",
         "fingerprint": null,
-        "integrity": "sha256-XfR+kjuMeXneXICd+XXS+1rwW+GBbJ+Jss35FRcECnI="
-      },
-      "_content/Bluent.UI.Diagrams/fitToViewport.pspinttomc.js": {
-        "assetFile": "_content/Bluent.UI.Diagrams/fitToViewport.js",
-        "contentType": "text/javascript",
-        "contentLength": "2191",
-        "fingerprint": "pspinttomc",
-        "integrity": "sha256-59FP4pyiUyjmET4+qNc9atDcBtM+WnhDTFHH8jn8Pq8="
-      },
-      "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css": {
-        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
-        "contentType": "text/css",
-        "contentLength": "646",
-        "fingerprint": "a2fe9r4xrz",
-        "integrity": "sha256-Pkc2kkgbpcHy2epfYH+9CmblHQrIUGk4xYj9AXH2wK0="
-      },
-      "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css.gz": {
-        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css.gz",
-        "contentType": "text/css",
-        "contentLength": "318",
-        "fingerprint": null,
-        "integrity": "sha256-2mjUewzRYK51j/cnRyb00INPox/GmzBREaEckdxA+Ic="
+        "integrity": "sha256-SvJlo1rYtlBVDldnpChIdul4vq+BJ6IIIl+MNlIWmEI="
       },
       "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.bundle.scp.css": {
-        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css.gz",
+        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
         "contentType": "text/css",
-        "contentLength": "318",
+        "contentLength": "673",
         "fingerprint": null,
-        "integrity": "sha256-Pkc2kkgbpcHy2epfYH+9CmblHQrIUGk4xYj9AXH2wK0="
+        "integrity": "sha256-iFttPoHzcVaz62aZ3QMYeVy5JxKPxcb8sFRLQ+rPX5s="
+      },
+      "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css": {
+        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
+        "contentType": "text/css",
+        "contentLength": "673",
+        "fingerprint": "w2peqxzapa",
+        "integrity": "sha256-iFttPoHzcVaz62aZ3QMYeVy5JxKPxcb8sFRLQ+rPX5s="
+      },
+      "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css.gz": {
+        "assetFile": "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css.gz",
+        "contentType": "text/css",
+        "contentLength": "325",
+        "fingerprint": null,
+        "integrity": "sha256-jeEED9hW5RxjSD2JocjUikGN4bpJ8DS3UurLbkLq5Jk="
       },
       "_content/Bluent.UI/assets/file-types/archive.i3blecffxf.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/archive.svg",
@@ -76283,9 +76283,9 @@
         "integrity": "sha256-bln6SZPbcOFBw6HtjoF2BtLph0s5hle3/Z0UgUIKNYY="
       },
       "_content/Bluent.UI/assets/file-types/archive.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/archive.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/archive.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "591",
+        "contentLength": "1360",
         "fingerprint": null,
         "integrity": "sha256-bln6SZPbcOFBw6HtjoF2BtLph0s5hle3/Z0UgUIKNYY="
       },
@@ -76294,7 +76294,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "591",
         "fingerprint": null,
-        "integrity": "sha256-iwLcDP46cQcKccB3H4E3QNDz/+bfyijmdFgu5YHbVck="
+        "integrity": "sha256-aN7TAVzuEjVVijrxME8jeQUQIdJDb/cxKMdu16lFHcA="
       },
       "_content/Bluent.UI/assets/file-types/audio.e2ux9j3br3.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg",
@@ -76304,9 +76304,9 @@
         "integrity": "sha256-iiRWcHuIH0CANiVZJu7xFg/bxZHKuGU1QN4Ejlc6ZuY="
       },
       "_content/Bluent.UI/assets/file-types/audio.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/audio.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "436",
+        "contentLength": "896",
         "fingerprint": null,
         "integrity": "sha256-iiRWcHuIH0CANiVZJu7xFg/bxZHKuGU1QN4Ejlc6ZuY="
       },
@@ -76315,7 +76315,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "436",
         "fingerprint": null,
-        "integrity": "sha256-oUI/eRh8xhZ0DfNuhcHR3xVj5QGU/Ogmu0WOgoqi008="
+        "integrity": "sha256-WoSO6D/JJilpNQlBDAZfz/zSnzU+3+T2YJ64gjN+jF0="
       },
       "_content/Bluent.UI/assets/file-types/code.bd2q6vypy8.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/code.svg",
@@ -76325,9 +76325,9 @@
         "integrity": "sha256-f5A8htnB8wINA0daZojL33FUNP9kwznwDEMzQ0ddMJo="
       },
       "_content/Bluent.UI/assets/file-types/code.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/code.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/code.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "591",
+        "contentLength": "1373",
         "fingerprint": null,
         "integrity": "sha256-f5A8htnB8wINA0daZojL33FUNP9kwznwDEMzQ0ddMJo="
       },
@@ -76336,7 +76336,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "591",
         "fingerprint": null,
-        "integrity": "sha256-U/514rLhALuIUp5R+Vy43QAOT4qfhHtUlAww8HEYIEg="
+        "integrity": "sha256-2MAnNHrzG7ayRRnBCGdxXyy26I8/FainVsKqeQ/lddE="
       },
       "_content/Bluent.UI/assets/file-types/docx.692ey4xlia.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg",
@@ -76346,9 +76346,9 @@
         "integrity": "sha256-6kTi/AAjSroUWJMCrD6eM1RtD+5+38IqBYcZxGZpowA="
       },
       "_content/Bluent.UI/assets/file-types/docx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/docx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "562",
+        "contentLength": "1305",
         "fingerprint": null,
         "integrity": "sha256-6kTi/AAjSroUWJMCrD6eM1RtD+5+38IqBYcZxGZpowA="
       },
@@ -76357,7 +76357,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "562",
         "fingerprint": null,
-        "integrity": "sha256-ynaXQ5BiEMr44ajnptJDGpO5nKhCMJNg0vQyuM1tkC8="
+        "integrity": "sha256-xuxMlambvO0i4OK68Ui/JBEExgoQVn7EVdrOkUY2XYY="
       },
       "_content/Bluent.UI/assets/file-types/exe.fk7k3d96d2.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg",
@@ -76367,9 +76367,9 @@
         "integrity": "sha256-T6rXlNmxGa5hLWh3r7JZSgdubcBCDgPcNk9UGR9UUF8="
       },
       "_content/Bluent.UI/assets/file-types/exe.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/exe.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "460",
+        "contentLength": "1252",
         "fingerprint": null,
         "integrity": "sha256-T6rXlNmxGa5hLWh3r7JZSgdubcBCDgPcNk9UGR9UUF8="
       },
@@ -76378,7 +76378,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "460",
         "fingerprint": null,
-        "integrity": "sha256-iQETmvdgCr+3ryHjeIALc4j1kAeNYHLwh+FgR1EdlC8="
+        "integrity": "sha256-pnYZOeHf7EQh2NslO3ac5E9MtnlxsjC1/5Tl8dWiqA4="
       },
       "_content/Bluent.UI/assets/file-types/genericfile.iam43k37pz.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg",
@@ -76388,9 +76388,9 @@
         "integrity": "sha256-2uwKwNRtVqgdNADu2mUo104Suv6LEGMeeNIQXIQKhs8="
       },
       "_content/Bluent.UI/assets/file-types/genericfile.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/genericfile.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "351",
+        "contentLength": "680",
         "fingerprint": null,
         "integrity": "sha256-2uwKwNRtVqgdNADu2mUo104Suv6LEGMeeNIQXIQKhs8="
       },
@@ -76399,7 +76399,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "351",
         "fingerprint": null,
-        "integrity": "sha256-azya3rZSm6LOxBhutF2Gt7kUFkXgLAksH43rP/w2j1s="
+        "integrity": "sha256-XNH0V5mokqr2L+QZYbTQsmpBVDRuLKjhc7ShGVl4zCk="
       },
       "_content/Bluent.UI/assets/file-types/html.mo6wlqs25p.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/html.svg",
@@ -76409,9 +76409,9 @@
         "integrity": "sha256-1gaRFAcPFB9izHd6m7UxXCFtIqAiaDUHhEHiyTIgj8I="
       },
       "_content/Bluent.UI/assets/file-types/html.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/html.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/html.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "473",
+        "contentLength": "1122",
         "fingerprint": null,
         "integrity": "sha256-1gaRFAcPFB9izHd6m7UxXCFtIqAiaDUHhEHiyTIgj8I="
       },
@@ -76420,7 +76420,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "473",
         "fingerprint": null,
-        "integrity": "sha256-0RRJINnLTTZq5D4tLBvxOWUeBJHpbXTGP9YncZf230A="
+        "integrity": "sha256-YGXrxF814I3AspF1TWPffBa6dNZhG53TqrFGO8yTvDw="
       },
       "_content/Bluent.UI/assets/file-types/pdf.3jx54k5vyb.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg",
@@ -76430,9 +76430,9 @@
         "integrity": "sha256-/5wSgKhbMe4KzW2V4VRMUixAmXEapkkxYmtbVW7loG8="
       },
       "_content/Bluent.UI/assets/file-types/pdf.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/pdf.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "535",
+        "contentLength": "1291",
         "fingerprint": null,
         "integrity": "sha256-/5wSgKhbMe4KzW2V4VRMUixAmXEapkkxYmtbVW7loG8="
       },
@@ -76441,12 +76441,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "535",
         "fingerprint": null,
-        "integrity": "sha256-aDkNlTapaaZQN17tf0zS5dbx+u1Ej+prGGnJ5GjtIIE="
+        "integrity": "sha256-hd//3hyi4Ejrqxv2fJ7/toNEltcGQG5HakXYqqNOYS0="
       },
       "_content/Bluent.UI/assets/file-types/photo.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "417",
+        "contentLength": "785",
         "fingerprint": null,
         "integrity": "sha256-+7JKDizhLFQd2me6sbI+n0VtIN3fN9flyUMfJPYgJxo="
       },
@@ -76455,7 +76455,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "417",
         "fingerprint": null,
-        "integrity": "sha256-l0iB0ZzLne7KV5+SgKa1pCBba9IFq07R5DijIx9rQuo="
+        "integrity": "sha256-mbnnyF6xR+NqMxR9+uHVZ+w78NfpkbxDVEm+pnmeVWM="
       },
       "_content/Bluent.UI/assets/file-types/photo.vz3nv4nnv9.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/photo.svg",
@@ -76472,9 +76472,9 @@
         "integrity": "sha256-NZnIADMTwu4ctXkw5VQz4Tb5RGUotKDiJUhIAcQ4ClM="
       },
       "_content/Bluent.UI/assets/file-types/pptx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/pptx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/pptx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "638",
+        "contentLength": "1396",
         "fingerprint": null,
         "integrity": "sha256-NZnIADMTwu4ctXkw5VQz4Tb5RGUotKDiJUhIAcQ4ClM="
       },
@@ -76483,7 +76483,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "638",
         "fingerprint": null,
-        "integrity": "sha256-lSp10JZg5NIl0euPz/KarkpncB+XyYK5WAlNuSfXUgs="
+        "integrity": "sha256-y46X+vy+l5Afea8v7rzRzHYp10kB9GsumDqvyFx7UGE="
       },
       "_content/Bluent.UI/assets/file-types/txt.8ugzanvd72.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg",
@@ -76493,9 +76493,9 @@
         "integrity": "sha256-AHa5wZ3pQf4S16VWMhnMw098kMGowHFqNX8tTFdTCYs="
       },
       "_content/Bluent.UI/assets/file-types/txt.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/txt.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "404",
+        "contentLength": "966",
         "fingerprint": null,
         "integrity": "sha256-AHa5wZ3pQf4S16VWMhnMw098kMGowHFqNX8tTFdTCYs="
       },
@@ -76504,12 +76504,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "404",
         "fingerprint": null,
-        "integrity": "sha256-qjFATT3KE6dp1p34C6p3Uxxs6X1kkXGl8MMU7O505xA="
+        "integrity": "sha256-EfjsS57+77un7BtaYu+0rTA1Gl9OiqA4MDbc7+BA/FQ="
       },
       "_content/Bluent.UI/assets/file-types/video.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/video.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/video.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "363",
+        "contentLength": "719",
         "fingerprint": null,
         "integrity": "sha256-TngRWgxaHkMqMwfq5IKOK/GVe6Ve9J/zrwwG6DpaeSY="
       },
@@ -76518,7 +76518,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "363",
         "fingerprint": null,
-        "integrity": "sha256-uVgu5Z0ymIb6F3ZBtAFjowqgGIUqXu34OL4Y9gynti0="
+        "integrity": "sha256-u4gAVtyoUhhEDVyAwf8zO4fsDlJhY5iQsCMZc1CaOJ0="
       },
       "_content/Bluent.UI/assets/file-types/video.u4e75kkoc6.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/video.svg",
@@ -76535,9 +76535,9 @@
         "integrity": "sha256-6Tn6ULyLGjDULlFilOK59fBZJ7ycprJBf4uJr85Nt4w="
       },
       "_content/Bluent.UI/assets/file-types/xlsx.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/xlsx.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/xlsx.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "585",
+        "contentLength": "1464",
         "fingerprint": null,
         "integrity": "sha256-6Tn6ULyLGjDULlFilOK59fBZJ7ycprJBf4uJr85Nt4w="
       },
@@ -76546,12 +76546,12 @@
         "contentType": "image/svg+xml",
         "contentLength": "585",
         "fingerprint": null,
-        "integrity": "sha256-Y3S9RyvlvNraKEHOg/sBF2vIJ33TZzqp22KgERZjHyk="
+        "integrity": "sha256-nfzp0tbIOoK4R2nVvySSu60esPkN15gs/R2dlh6b9fc="
       },
       "_content/Bluent.UI/assets/file-types/xml.svg": {
-        "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg.gz",
+        "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg",
         "contentType": "image/svg+xml",
-        "contentLength": "606",
+        "contentLength": "1571",
         "fingerprint": null,
         "integrity": "sha256-6re3Q+9BeILb9eVKzvVTC/OVnSa1BpfyaNmcZUJIzis="
       },
@@ -76560,7 +76560,7 @@
         "contentType": "image/svg+xml",
         "contentLength": "606",
         "fingerprint": null,
-        "integrity": "sha256-uhOT+xoWUDddpsOwBUMv9PZ5ZE6neXoSdBLqc4sDDN4="
+        "integrity": "sha256-ysDDV86Q95qh+OuvStn0E8EzA1v8BJujRWpzOYcWkO4="
       },
       "_content/Bluent.UI/assets/file-types/xml.yx50aczcq1.svg": {
         "assetFile": "_content/Bluent.UI/assets/file-types/xml.svg",
@@ -76569,59 +76569,59 @@
         "fingerprint": "yx50aczcq1",
         "integrity": "sha256-6re3Q+9BeILb9eVKzvVTC/OVnSa1BpfyaNmcZUJIzis="
       },
-      "_content/Bluent.UI/bluent.ui.4cffk4if5y.js": {
+      "_content/Bluent.UI/bluent.ui.19byojg4am.js": {
         "assetFile": "_content/Bluent.UI/bluent.ui.js",
         "contentType": "text/javascript",
-        "contentLength": "120228",
-        "fingerprint": "4cffk4if5y",
-        "integrity": "sha256-nABI3A/dPBeFGbaB7DlPm8jhw76ejrM0sge43TT2+BU="
-      },
-      "_content/Bluent.UI/bluent.ui.calendar.4f1d4iimsx.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.calendar.js",
-        "contentType": "text/javascript",
-        "contentLength": "2062",
-        "fingerprint": "4f1d4iimsx",
-        "integrity": "sha256-kAv46BPA/rWfKdqly9nyGngcWS3Q3kCS8ohoGm5mXrI="
+        "contentLength": "120229",
+        "fingerprint": "19byojg4am",
+        "integrity": "sha256-dbE1k1srwLkZXbz5Nd0Hvn2NRMqnE8oHTmQHG5LMocs="
       },
       "_content/Bluent.UI/bluent.ui.calendar.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.calendar.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.calendar.js",
         "contentType": "text/javascript",
-        "contentLength": "669",
+        "contentLength": "2122",
         "fingerprint": null,
-        "integrity": "sha256-kAv46BPA/rWfKdqly9nyGngcWS3Q3kCS8ohoGm5mXrI="
+        "integrity": "sha256-jYaPkjC1mmc2VXomNJkcxIpqPsOH3A6rIudYPR8AIo8="
       },
       "_content/Bluent.UI/bluent.ui.calendar.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.calendar.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "669",
+        "contentLength": "676",
         "fingerprint": null,
-        "integrity": "sha256-y+VPPKl6ndCNQvwBFfOpV8o4zhnE4WbvZR5s0faQcyM="
+        "integrity": "sha256-0h8Yz0HOEDM2yZfuP+bX/3o+E72hkijhWTC43zoLt6g="
       },
-      "_content/Bluent.UI/bluent.ui.checkbox.0d7qtovyqe.js": {
+      "_content/Bluent.UI/bluent.ui.calendar.xzszl5evmx.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.calendar.js",
+        "contentType": "text/javascript",
+        "contentLength": "2122",
+        "fingerprint": "xzszl5evmx",
+        "integrity": "sha256-jYaPkjC1mmc2VXomNJkcxIpqPsOH3A6rIudYPR8AIo8="
+      },
+      "_content/Bluent.UI/bluent.ui.checkbox.88sz7ub6xw.js": {
         "assetFile": "_content/Bluent.UI/bluent.ui.checkbox.js",
         "contentType": "text/javascript",
-        "contentLength": "443",
-        "fingerprint": "0d7qtovyqe",
-        "integrity": "sha256-xLSytLv1oxRMD7CVQW61lPUIGfxyvFtOiXfyc0DUJDQ="
+        "contentLength": "456",
+        "fingerprint": "88sz7ub6xw",
+        "integrity": "sha256-qEhYQ27TXF8O6xnRoNZJ0AbvMhUtXt3hYA4l3Ts1PdE="
       },
       "_content/Bluent.UI/bluent.ui.checkbox.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.checkbox.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.checkbox.js",
         "contentType": "text/javascript",
-        "contentLength": "275",
+        "contentLength": "456",
         "fingerprint": null,
-        "integrity": "sha256-xLSytLv1oxRMD7CVQW61lPUIGfxyvFtOiXfyc0DUJDQ="
+        "integrity": "sha256-qEhYQ27TXF8O6xnRoNZJ0AbvMhUtXt3hYA4l3Ts1PdE="
       },
       "_content/Bluent.UI/bluent.ui.checkbox.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.checkbox.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "275",
+        "contentLength": "282",
         "fingerprint": null,
-        "integrity": "sha256-q8IoKRT/j3IBuMy6n/cFyzlD6RPvpxfvLv5PyY2uaRk="
+        "integrity": "sha256-0Z9O1rJ+Y4VIIMCjuGXMPM6v1yqfm1gankjH9kV66eU="
       },
       "_content/Bluent.UI/bluent.ui.components.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css",
         "contentType": "text/css",
-        "contentLength": "27120",
+        "contentLength": "215756",
         "fingerprint": null,
         "integrity": "sha256-1jVpT0pBKOvwFmrUo0PQO4pbY6kLg7OW/Lnzb11Kets="
       },
@@ -76630,7 +76630,7 @@
         "contentType": "text/css",
         "contentLength": "27120",
         "fingerprint": null,
-        "integrity": "sha256-IXYuFGk/e5/Cw2aVgVi1P9ElSGscyQEILDSSBUQanQY="
+        "integrity": "sha256-NPjULc6AORx0fJ7BecfT0W1TBrWgDPcI0zSSka2L1K4="
       },
       "_content/Bluent.UI/bluent.ui.components.min.ur4gq150jm.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.components.min.css",
@@ -76639,19 +76639,26 @@
         "fingerprint": "ur4gq150jm",
         "integrity": "sha256-1jVpT0pBKOvwFmrUo0PQO4pbY6kLg7OW/Lnzb11Kets="
       },
-      "_content/Bluent.UI/bluent.ui.global.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.gz",
+      "_content/Bluent.UI/bluent.ui.global.9d2wlmdiqj.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
         "contentType": "text/javascript",
-        "contentLength": "31072",
+        "contentLength": "121141",
+        "fingerprint": "9d2wlmdiqj",
+        "integrity": "sha256-/XCVahYi+txgRlIB6Bhv1WtgsxVaixO7J5qwAmtHVBg="
+      },
+      "_content/Bluent.UI/bluent.ui.global.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
+        "contentType": "text/javascript",
+        "contentLength": "121141",
         "fingerprint": null,
-        "integrity": "sha256-xKZEzRVfA7Bu64aiHyXCP1N1F5a7a7djC4jb65ZHXRU="
+        "integrity": "sha256-/XCVahYi+txgRlIB6Bhv1WtgsxVaixO7J5qwAmtHVBg="
       },
       "_content/Bluent.UI/bluent.ui.global.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.global.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "31072",
+        "contentLength": "31075",
         "fingerprint": null,
-        "integrity": "sha256-Lu4LafKNxETcGMqTFujVtadw0snJS2MPzcdySIMsMVY="
+        "integrity": "sha256-GEs5GR1C7qaGeOPWmuJU0QngmPNQp81NxaFdVwHTNlc="
       },
       "_content/Bluent.UI/bluent.ui.global.js.kg1bm4kfrp.map": {
         "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map",
@@ -76661,9 +76668,9 @@
         "integrity": "sha256-3L1nnA8KJ+zAlczXTQYd3SfDJ4cQY87RVy55b9Sz3hY="
       },
       "_content/Bluent.UI/bluent.ui.global.js.map": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.global.js.map",
         "contentType": "text/plain",
-        "contentLength": "107857",
+        "contentLength": "427072",
         "fingerprint": null,
         "integrity": "sha256-3L1nnA8KJ+zAlczXTQYd3SfDJ4cQY87RVy55b9Sz3hY="
       },
@@ -76672,33 +76679,26 @@
         "contentType": "text/plain",
         "contentLength": "107857",
         "fingerprint": null,
-        "integrity": "sha256-xGZvg+t82JCCHsdM/x8DxthM8Ln9xOqE2kV/y5cLwFc="
-      },
-      "_content/Bluent.UI/bluent.ui.global.wxgs2svtvt.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.global.js",
-        "contentType": "text/javascript",
-        "contentLength": "121140",
-        "fingerprint": "wxgs2svtvt",
-        "integrity": "sha256-xKZEzRVfA7Bu64aiHyXCP1N1F5a7a7djC4jb65ZHXRU="
+        "integrity": "sha256-HPgBNZzks4QIXIYQqZZvDW6bFcBfWr2tyOb1sAre32c="
       },
       "_content/Bluent.UI/bluent.ui.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.js",
         "contentType": "text/javascript",
-        "contentLength": "30918",
+        "contentLength": "120229",
         "fingerprint": null,
-        "integrity": "sha256-nABI3A/dPBeFGbaB7DlPm8jhw76ejrM0sge43TT2+BU="
+        "integrity": "sha256-dbE1k1srwLkZXbz5Nd0Hvn2NRMqnE8oHTmQHG5LMocs="
       },
       "_content/Bluent.UI/bluent.ui.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "30918",
+        "contentLength": "30922",
         "fingerprint": null,
-        "integrity": "sha256-kKzCnwmCkGZu9XEBHzz7zNrzg7ctpfplbYG1ztclk/U="
+        "integrity": "sha256-zRVdmpIEkcxp95K4LwtQITNgWO+8taqxk30IgClTUH8="
       },
       "_content/Bluent.UI/bluent.ui.js.map": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.js.map.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.js.map",
         "contentType": "text/plain",
-        "contentLength": "107701",
+        "contentLength": "426774",
         "fingerprint": null,
         "integrity": "sha256-FgT28t7h2wwxmrH97x0LPQuqxm60rBqRcpC9ZSWquZ8="
       },
@@ -76707,7 +76707,7 @@
         "contentType": "text/plain",
         "contentLength": "107701",
         "fingerprint": null,
-        "integrity": "sha256-MKD5vb+kJ8jlvDFkOWvYyNyxIxqSpK5fVIuVxfB4ut4="
+        "integrity": "sha256-a04v17JdqEMdZokDoTRsv1MIrevIdDXq6+IoKpnnoIA="
       },
       "_content/Bluent.UI/bluent.ui.js.qb7wvmwiwi.map": {
         "assetFile": "_content/Bluent.UI/bluent.ui.js.map",
@@ -76716,73 +76716,73 @@
         "fingerprint": "qb7wvmwiwi",
         "integrity": "sha256-FgT28t7h2wwxmrH97x0LPQuqxm60rBqRcpC9ZSWquZ8="
       },
-      "_content/Bluent.UI/bluent.ui.numeric-field.2995jvxk6q.js": {
+      "_content/Bluent.UI/bluent.ui.numeric-field.js": {
         "assetFile": "_content/Bluent.UI/bluent.ui.numeric-field.js",
         "contentType": "text/javascript",
-        "contentLength": "1045",
-        "fingerprint": "2995jvxk6q",
-        "integrity": "sha256-6mLvVA9zBMrZggvn6EdoGuOIJMNSgvCQcl+S5WP6SzA="
-      },
-      "_content/Bluent.UI/bluent.ui.numeric-field.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.numeric-field.js.gz",
-        "contentType": "text/javascript",
-        "contentLength": "458",
+        "contentLength": "1064",
         "fingerprint": null,
-        "integrity": "sha256-6mLvVA9zBMrZggvn6EdoGuOIJMNSgvCQcl+S5WP6SzA="
+        "integrity": "sha256-fZ1K0qp30oQ4W287O3TpN02ryFdalPKGDzVGACn9D9A="
       },
       "_content/Bluent.UI/bluent.ui.numeric-field.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.numeric-field.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "458",
+        "contentLength": "463",
         "fingerprint": null,
-        "integrity": "sha256-CTRurU2SsYP6nWe3OTHHqX1xwJJlPzMjAUSoXz3LQUo="
+        "integrity": "sha256-wG2uFF7tCoEIp8lTUleLxnDNJUzKizpwlTVbMBz38zk="
       },
-      "_content/Bluent.UI/bluent.ui.range-slider.5peg7dxnre.js": {
+      "_content/Bluent.UI/bluent.ui.numeric-field.tgaa6hmlyj.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.numeric-field.js",
+        "contentType": "text/javascript",
+        "contentLength": "1064",
+        "fingerprint": "tgaa6hmlyj",
+        "integrity": "sha256-fZ1K0qp30oQ4W287O3TpN02ryFdalPKGDzVGACn9D9A="
+      },
+      "_content/Bluent.UI/bluent.ui.range-slider.1uvuss5qok.js": {
         "assetFile": "_content/Bluent.UI/bluent.ui.range-slider.js",
         "contentType": "text/javascript",
-        "contentLength": "537",
-        "fingerprint": "5peg7dxnre",
-        "integrity": "sha256-aTlVgoeDL6dy99x+RbOOwteYN6ggM8OsfxHcoyNYGwY="
+        "contentLength": "550",
+        "fingerprint": "1uvuss5qok",
+        "integrity": "sha256-V6estus8C8asCsBsY7peXb6UtkfXVZo24QTzZZ9xWtw="
       },
       "_content/Bluent.UI/bluent.ui.range-slider.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.range-slider.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.range-slider.js",
         "contentType": "text/javascript",
-        "contentLength": "292",
+        "contentLength": "550",
         "fingerprint": null,
-        "integrity": "sha256-aTlVgoeDL6dy99x+RbOOwteYN6ggM8OsfxHcoyNYGwY="
+        "integrity": "sha256-V6estus8C8asCsBsY7peXb6UtkfXVZo24QTzZZ9xWtw="
       },
       "_content/Bluent.UI/bluent.ui.range-slider.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.range-slider.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "292",
+        "contentLength": "294",
         "fingerprint": null,
-        "integrity": "sha256-3BupUq8/up4yuUQ2K0i57v5emH3bfzPmYVaQlCdgz9Y="
+        "integrity": "sha256-7rWMx+Qo5/2Lc2gGTDUanPbMoodAN6xg5wpL9atclVE="
+      },
+      "_content/Bluent.UI/bluent.ui.slider.a3p820g08v.js": {
+        "assetFile": "_content/Bluent.UI/bluent.ui.slider.js",
+        "contentType": "text/javascript",
+        "contentLength": "500",
+        "fingerprint": "a3p820g08v",
+        "integrity": "sha256-+ozR7cSTkcvkME34124SSu5crG9G281JXCOm16NlMZA="
       },
       "_content/Bluent.UI/bluent.ui.slider.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.slider.js.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.slider.js",
         "contentType": "text/javascript",
-        "contentLength": "273",
+        "contentLength": "500",
         "fingerprint": null,
-        "integrity": "sha256-3Mc64SUXLtzS52TwtKFJVUoQa/AbFnT9ab8XN4xNQfU="
+        "integrity": "sha256-+ozR7cSTkcvkME34124SSu5crG9G281JXCOm16NlMZA="
       },
       "_content/Bluent.UI/bluent.ui.slider.js.gz": {
         "assetFile": "_content/Bluent.UI/bluent.ui.slider.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "273",
+        "contentLength": "277",
         "fingerprint": null,
-        "integrity": "sha256-EYseCaHe0wVeMvqfSHlRcVMMNCX/we/YtHT18kPoBnc="
-      },
-      "_content/Bluent.UI/bluent.ui.slider.wd7f1dzxth.js": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.slider.js",
-        "contentType": "text/javascript",
-        "contentLength": "490",
-        "fingerprint": "wd7f1dzxth",
-        "integrity": "sha256-3Mc64SUXLtzS52TwtKFJVUoQa/AbFnT9ab8XN4xNQfU="
+        "integrity": "sha256-Xh2Jv11hRd6nqZFXE2+wdFSgVuYq35TidhW+sYTBoFc="
       },
       "_content/Bluent.UI/bluent.ui.theme.default.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css",
         "contentType": "text/css",
-        "contentLength": "20810",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-72h2o7nwWAEhYU78tRuGiuXbf3nTkleRlJYD/q2gwzk="
       },
@@ -76791,7 +76791,7 @@
         "contentType": "text/css",
         "contentLength": "20810",
         "fingerprint": null,
-        "integrity": "sha256-ET4+RxA53EuQkeJZ1pGsr3DJ38tD8dhxSFihT3QTrj0="
+        "integrity": "sha256-8tqOKJ9BjdeQtJ3p68p68X0elDYSg0NQKd35gTFMZs8="
       },
       "_content/Bluent.UI/bluent.ui.theme.default.min.v44s5sl8ye.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.default.min.css",
@@ -76801,9 +76801,9 @@
         "integrity": "sha256-72h2o7nwWAEhYU78tRuGiuXbf3nTkleRlJYD/q2gwzk="
       },
       "_content/Bluent.UI/bluent.ui.theme.excel.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css",
         "contentType": "text/css",
-        "contentLength": "20814",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-7wwJGzckdif+wHYvq58MIlSllXzKhjPDSnTd+QXEw0o="
       },
@@ -76812,7 +76812,7 @@
         "contentType": "text/css",
         "contentLength": "20814",
         "fingerprint": null,
-        "integrity": "sha256-6N1aTfo0zmCd8JFwFZ3YDMauy2clgOgUSNECGu7ph1A="
+        "integrity": "sha256-zjHyZQ5/5drmf8xzuSTxFYFKio8cVKHi3iM0EsWd4+0="
       },
       "_content/Bluent.UI/bluent.ui.theme.excel.min.pi7k8a6ft1.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.excel.min.css",
@@ -76829,9 +76829,9 @@
         "integrity": "sha256-PbetkeXPdMx8WqCZKyu4KdVunUgwsEAVGPBU7lkfJps="
       },
       "_content/Bluent.UI/bluent.ui.theme.office.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.office.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.office.min.css",
         "contentType": "text/css",
-        "contentLength": "20802",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-PbetkeXPdMx8WqCZKyu4KdVunUgwsEAVGPBU7lkfJps="
       },
@@ -76840,7 +76840,7 @@
         "contentType": "text/css",
         "contentLength": "20802",
         "fingerprint": null,
-        "integrity": "sha256-ngsDCp4G6HcJeR/0mF4XOS+4IaH31gy2NzZzK/QltD0="
+        "integrity": "sha256-z8ckQxIVzeZzgeA6eqDb06LXkgVn++igbVybuC3HI30="
       },
       "_content/Bluent.UI/bluent.ui.theme.outlook.min.1fajim98je.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css",
@@ -76850,9 +76850,9 @@
         "integrity": "sha256-fbUJ2GKuizF7A6QadTb1NuruJGRDAFJETFj5I3+SXWk="
       },
       "_content/Bluent.UI/bluent.ui.theme.outlook.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.outlook.min.css",
         "contentType": "text/css",
-        "contentLength": "20806",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-fbUJ2GKuizF7A6QadTb1NuruJGRDAFJETFj5I3+SXWk="
       },
@@ -76861,12 +76861,12 @@
         "contentType": "text/css",
         "contentLength": "20806",
         "fingerprint": null,
-        "integrity": "sha256-Ft/mP4lik28rNPloP48ImL3+A8k53UXA7X2UIMbLyiw="
+        "integrity": "sha256-orXEsfd5V8ka8OikJDl2BuqxJwpQfSNXvXyH9496dho="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css",
         "contentType": "text/css",
-        "contentLength": "20812",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-o0482qDI853ONRRjvClB/mjy8WMF18q5JifmIbseqXQ="
       },
@@ -76875,7 +76875,7 @@
         "contentType": "text/css",
         "contentLength": "20812",
         "fingerprint": null,
-        "integrity": "sha256-yl7kQtsfDuEPZ2E7YbQJiDIIAbomZUxlsWLGJCXia9I="
+        "integrity": "sha256-hPv2fhDUVSZaNUVlBjEJIlIqYiTnp95CMODF4SpMrAI="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerapps.min.pdjtimw91h.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerapps.min.css",
@@ -76885,9 +76885,9 @@
         "integrity": "sha256-o0482qDI853ONRRjvClB/mjy8WMF18q5JifmIbseqXQ="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css",
         "contentType": "text/css",
-        "contentLength": "20800",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-IXvsSWyXD6lwvYPZGRzBbS1ez/LrXe58N7JHplIOrt4="
       },
@@ -76896,7 +76896,7 @@
         "contentType": "text/css",
         "contentLength": "20800",
         "fingerprint": null,
-        "integrity": "sha256-SehyI9+cOBd40xH9EbEj+v4KeW/hqke815qZ6RPv4oo="
+        "integrity": "sha256-EP4/UNP99CGwsGxO4PynuL0vFpC1AeznPnMXSs+LMrs="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerbi.min.lbk98p659l.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerbi.min.css",
@@ -76913,9 +76913,9 @@
         "integrity": "sha256-yrhSc/yoj4kAUQYI3eoeMKVYoof+USU6K4XlcadyMnY="
       },
       "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.powerpoint.min.css",
         "contentType": "text/css",
-        "contentLength": "20798",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-yrhSc/yoj4kAUQYI3eoeMKVYoof+USU6K4XlcadyMnY="
       },
@@ -76924,12 +76924,12 @@
         "contentType": "text/css",
         "contentLength": "20798",
         "fingerprint": null,
-        "integrity": "sha256-M4Jon7GcYSWTvGEbwR5CKEniyEITZGvfq2aUpfxzwRc="
+        "integrity": "sha256-gioW2ybBCqjL7XRSiswoiyIninJ9+7xf7MlvQ1a8p1s="
       },
       "_content/Bluent.UI/bluent.ui.theme.stream.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css",
         "contentType": "text/css",
-        "contentLength": "20805",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-R5KJMDl+Y0prnVLrHsttVoN+Puhbn467ylF3KJH1MHM="
       },
@@ -76938,7 +76938,7 @@
         "contentType": "text/css",
         "contentLength": "20805",
         "fingerprint": null,
-        "integrity": "sha256-pYfDbQvzlw27Gv6+W25vrv3KrKIsyCTod5e3oyRkWB0="
+        "integrity": "sha256-vHRAnKnwTb+5hK0x5/hTHowCTG8JMwB9OTKLelXhA/E="
       },
       "_content/Bluent.UI/bluent.ui.theme.stream.min.jdafoix4es.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.stream.min.css",
@@ -76948,9 +76948,9 @@
         "integrity": "sha256-R5KJMDl+Y0prnVLrHsttVoN+Puhbn467ylF3KJH1MHM="
       },
       "_content/Bluent.UI/bluent.ui.theme.teams.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css",
         "contentType": "text/css",
-        "contentLength": "20811",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-vQScTnB0m5++zm+c+AMymmFSm1fBL4OR7fvJK5X2s9I="
       },
@@ -76959,7 +76959,7 @@
         "contentType": "text/css",
         "contentLength": "20811",
         "fingerprint": null,
-        "integrity": "sha256-9uj3STrDRRB8uJJ65G02aj8KeQKeYWzSwkhjVMXJGvk="
+        "integrity": "sha256-rvRHZAOgZcK91G8CSlyMwhkp6nihRGoPy1Ss1fV4xlE="
       },
       "_content/Bluent.UI/bluent.ui.theme.teams.min.ftupfxc5a3.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.teams.min.css",
@@ -76969,9 +76969,9 @@
         "integrity": "sha256-vQScTnB0m5++zm+c+AMymmFSm1fBL4OR7fvJK5X2s9I="
       },
       "_content/Bluent.UI/bluent.ui.theme.word.min.css": {
-        "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css.gz",
+        "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css",
         "contentType": "text/css",
-        "contentLength": "20805",
+        "contentLength": "166423",
         "fingerprint": null,
         "integrity": "sha256-y0n57Sogu/mDWNvUjl+7D+N8Dmia8yPeCPNK2qtDasY="
       },
@@ -76980,7 +76980,7 @@
         "contentType": "text/css",
         "contentLength": "20805",
         "fingerprint": null,
-        "integrity": "sha256-4OAsnUpjszqqnJANSm+r8XZ9KsGjXl2E0jUszgSJ4Q0="
+        "integrity": "sha256-Uuc91eURR4J6GT5ekrbmPcNKk7kGDNCcJy8Bh0V1eK8="
       },
       "_content/Bluent.UI/bluent.ui.theme.word.min.t68vjqq9hv.css": {
         "assetFile": "_content/Bluent.UI/bluent.ui.theme.word.min.css",
@@ -76996,26 +76996,19 @@
         "fingerprint": "1qqagb855o",
         "integrity": "sha256-yYG7R1jO7YszHtayEZ39bb+0sF/8FyBE96pKKYuFPuc="
       },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.68xcrkqegb.css": {
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
         "contentType": "text/css",
-        "contentLength": "430002",
-        "fingerprint": "68xcrkqegb",
-        "integrity": "sha256-yuFi1FQItLLjdiBLJu1fPs7WAkWjdbqXNnxc5bbnXq4="
-      },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css": {
-        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz",
-        "contentType": "text/css",
-        "contentLength": "38204",
+        "contentLength": "447102",
         "fingerprint": null,
-        "integrity": "sha256-yuFi1FQItLLjdiBLJu1fPs7WAkWjdbqXNnxc5bbnXq4="
+        "integrity": "sha256-m/JoObq4tQW3tZGJBe88wg+TmyuSwyaWKwCUueD59Hk="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css.gz",
         "contentType": "text/css",
-        "contentLength": "38204",
+        "contentLength": "38285",
         "fingerprint": null,
-        "integrity": "sha256-WUw4VtFDSUA64cHOQmewwd1Oe/zu/epUNvavCd5UFbU="
+        "integrity": "sha256-ltvj0+071xVYyWw7hyi7YNxqg6bNltglJlZD/Q32owU="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ehn53iabgw.woff": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff",
@@ -77025,18 +77018,18 @@
         "integrity": "sha256-3i7s70CHjRScbQ13S4fHTvxcoozBCvu4ecZjU1fRboE="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json": {
-        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz",
+        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json",
         "contentType": "application/json",
-        "contentLength": "36349",
+        "contentLength": "281283",
         "fingerprint": null,
-        "integrity": "sha256-JBdeU/Gbq/LM/zB+Q3cqe9E42fUOd2nMAAm8aetCOnY="
+        "integrity": "sha256-JAbUNWbHYVdn9qqq4GggyCoijVsUOLnGeA2OybFGznY="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json.gz",
         "contentType": "application/json",
-        "contentLength": "36349",
+        "contentLength": "36698",
         "fingerprint": null,
-        "integrity": "sha256-r/KYPwjq/m16J4HrKTFKhhhHLpC7pjH++OdVu08DpeM="
+        "integrity": "sha256-HTBqqfetpjufO+pYb1B3afbUcLm671mQE5izBdx3bUQ="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.n6i1pj4y1z.woff2": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.woff2",
@@ -77045,12 +77038,12 @@
         "fingerprint": "n6i1pj4y1z",
         "integrity": "sha256-T7eZ+1lAmSRH8mPOzDq6FsLMivIwgWjD0xwyk7pe8nU="
       },
-      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.odvokkp9yk.json": {
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.sm3vm75p4b.json": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.json",
         "contentType": "application/json",
-        "contentLength": "275588",
-        "fingerprint": "odvokkp9yk",
-        "integrity": "sha256-JBdeU/Gbq/LM/zB+Q3cqe9E42fUOd2nMAAm8aetCOnY="
+        "contentLength": "281283",
+        "fingerprint": "sm3vm75p4b",
+        "integrity": "sha256-JAbUNWbHYVdn9qqq4GggyCoijVsUOLnGeA2OybFGznY="
       },
       "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf": {
         "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.ttf",
@@ -77073,47 +77066,54 @@
         "fingerprint": null,
         "integrity": "sha256-T7eZ+1lAmSRH8mPOzDq6FsLMivIwgWjD0xwyk7pe8nU="
       },
-      "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css": {
-        "assetFile": "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css.gz",
+      "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.x167b67jww.css": {
+        "assetFile": "_content/Bluent.UI/fonts/icons/FluentSystemIcons-Resizable.css",
         "contentType": "text/css",
-        "contentLength": "492",
+        "contentLength": "447102",
+        "fingerprint": "x167b67jww",
+        "integrity": "sha256-m/JoObq4tQW3tZGJBe88wg+TmyuSwyaWKwCUueD59Hk="
+      },
+      "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css": {
+        "assetFile": "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css",
+        "contentType": "text/css",
+        "contentLength": "1313",
         "fingerprint": null,
-        "integrity": "sha256-qARyO3ZC83l6DKDjGJu0nopd34uT938dxCuma+XVWtQ="
+        "integrity": "sha256-AGLyntjJK3JlRjdhNeSU6jALupU5IMUK/mtLyVCU01I="
       },
       "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css.gz": {
         "assetFile": "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css.gz",
         "contentType": "text/css",
-        "contentLength": "492",
+        "contentLength": "496",
         "fingerprint": null,
-        "integrity": "sha256-a0y9HFyYl7MIwhHquQAh/LkcT1Ol7MrDIED7VnuO4pE="
+        "integrity": "sha256-FN6LbPFVDCe97R60fXbZr0sUmB5NyRn9c0CspbkYJo8="
       },
-      "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.sndyjea850.css": {
+      "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.omla2twg5i.css": {
         "assetFile": "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css",
         "contentType": "text/css",
-        "contentLength": "1282",
-        "fingerprint": "sndyjea850",
-        "integrity": "sha256-qARyO3ZC83l6DKDjGJu0nopd34uT938dxCuma+XVWtQ="
+        "contentLength": "1313",
+        "fingerprint": "omla2twg5i",
+        "integrity": "sha256-AGLyntjJK3JlRjdhNeSU6jALupU5IMUK/mtLyVCU01I="
+      },
+      "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.24ha4oxs3p.js": {
+        "assetFile": "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js",
+        "contentType": "text/javascript",
+        "contentLength": "11118",
+        "fingerprint": "24ha4oxs3p",
+        "integrity": "sha256-ImmUh8xTp6BJlJ6ytzLk8KIFpz+7undUdZ5BHMMuAj8="
       },
       "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js": {
-        "assetFile": "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js.gz",
+        "assetFile": "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js",
         "contentType": "text/javascript",
-        "contentLength": "3373",
+        "contentLength": "11118",
         "fingerprint": null,
-        "integrity": "sha256-QtBFRNizSDH2eeyvG23rFT5C+wUfj+8TtOfJp6/jsWE="
+        "integrity": "sha256-ImmUh8xTp6BJlJ6ytzLk8KIFpz+7undUdZ5BHMMuAj8="
       },
       "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js.gz": {
         "assetFile": "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js.gz",
         "contentType": "text/javascript",
-        "contentLength": "3373",
+        "contentLength": "3390",
         "fingerprint": null,
-        "integrity": "sha256-5PcfMriFNsTlElQ9xcywKRJtZvjLsjWhC8qK5QP9Azk="
-      },
-      "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.yvgpuodgwk.js": {
-        "assetFile": "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js",
-        "contentType": "text/javascript",
-        "contentLength": "10864",
-        "fingerprint": "yvgpuodgwk",
-        "integrity": "sha256-QtBFRNizSDH2eeyvG23rFT5C+wUfj+8TtOfJp6/jsWE="
+        "integrity": "sha256-B74YBpcAMGIrHOfDcTVSCB3evQXyawXvItQnHhZC7o4="
       }
     },
     "consumerStylesheetOrder": [
@@ -77130,17 +77130,17 @@
     {
       "asset": "Bluent.UI.Charts/bluent.ui.charts.js",
       "change": "Content changed",
-      "beforeSha256": "7c191509c64e4e0b9191278dfedd023b729a3118a3408211421092b7847668d5",
-      "afterSha256": "1604b7cb7e3811eb5e6d629b665d3aa7b8d13b44f1bde9e9f2eb3471e546de08",
-      "beforeBytes": 298673,
-      "afterBytes": 337466
+      "beforeSha256": "0d94113bed1b462c27bb9e117e3c8df12320650e96c4edf584d2935803b2f5fb",
+      "afterSha256": "28c133ced9f5e032c371fa2487fc83fa8e7fb266dd6ea6b27dab974bde0b0ce9",
+      "beforeBytes": 308188,
+      "afterBytes": 347837
     },
     {
       "asset": "Bluent.UI.Diagrams/fitToViewport.js",
       "change": "Added"
     },
     {
-      "asset": "Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
+      "asset": "Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
       "change": "Added"
     },
     {
@@ -77162,18 +77162,18 @@
     {
       "asset": "Bluent.UI/bluent.ui.global.js",
       "change": "Content changed",
-      "beforeSha256": "b6b7037abe31801fd79520d580bebc8875190024f25a1fb6143b01db75439ec9",
-      "afterSha256": "c4a644cd155f03b06eeb86a21f25c23f53751796bb6bb7630b88dbeb96475d15",
-      "beforeBytes": 57525,
-      "afterBytes": 121140
+      "beforeSha256": "d5818e9d08877c838e552347d96aefaa3faca1196fe344a76b7a3cf0e67990bc",
+      "afterSha256": "fd70956a1622fadc60465201e8186fd56b60b3155a8b13bb279ab0026b475418",
+      "beforeBytes": 57526,
+      "afterBytes": 121141
     },
     {
       "asset": "Bluent.UI/bluent.ui.js",
       "change": "Content changed",
-      "beforeSha256": "bf0d4a928dd7ee037a31d7bd0aa761f511eb2c7cd11c04ec7d0893dfb0302a70",
-      "afterSha256": "9c0048dc0fdd3c178519b681ec394f9bc8e1c3be9e8eb334b207b8dd34f6f815",
-      "beforeBytes": 57137,
-      "afterBytes": 120228
+      "beforeSha256": "b9f66c976faca29adbcde4b044707280bc6940252f73e59b6fde26d8d6b999d8",
+      "afterSha256": "75b135935b2bc0b9195dbcf935dd07be7d8d44caa713ca074e64071b92cca1cb",
+      "beforeBytes": 57138,
+      "afterBytes": 120229
     },
     {
       "asset": "Bluent.UI/bluent.ui.numeric-field.js",
@@ -77198,44 +77198,44 @@
   ],
   "stylesheetOrderChanged": false,
   "routeChanges": [
-    "_content/Bluent.UI.Charts/bluent.ui.charts.8fy5xyi0kf.js",
-    "_content/Bluent.UI.Charts/bluent.ui.charts.anx7ifrzrg.js",
+    "_content/Bluent.UI.Charts/bluent.ui.charts.9t332bxsrr.js",
+    "_content/Bluent.UI.Charts/bluent.ui.charts.wa5sxxp7v0.js",
+    "_content/Bluent.UI.Diagrams/fitToViewport.6jqg603jqp.js",
     "_content/Bluent.UI.Diagrams/fitToViewport.js",
     "_content/Bluent.UI.Diagrams/fitToViewport.js.gz",
-    "_content/Bluent.UI.Diagrams/fitToViewport.pspinttomc.js",
-    "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css",
-    "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.a2fe9r4xrz.bundle.scp.css.gz",
     "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.bundle.scp.css",
-    "_content/Bluent.UI/bluent.ui.3no0xkwsy1.js",
-    "_content/Bluent.UI/bluent.ui.4cffk4if5y.js",
-    "_content/Bluent.UI/bluent.ui.calendar.4f1d4iimsx.js",
+    "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css",
+    "_content/Bluent.UI.Utilities/Bluent.UI.Utilities.w2peqxzapa.bundle.scp.css.gz",
+    "_content/Bluent.UI/bluent.ui.19byojg4am.js",
     "_content/Bluent.UI/bluent.ui.calendar.js",
     "_content/Bluent.UI/bluent.ui.calendar.js.gz",
-    "_content/Bluent.UI/bluent.ui.checkbox.0d7qtovyqe.js",
+    "_content/Bluent.UI/bluent.ui.calendar.xzszl5evmx.js",
+    "_content/Bluent.UI/bluent.ui.checkbox.88sz7ub6xw.js",
     "_content/Bluent.UI/bluent.ui.checkbox.js",
     "_content/Bluent.UI/bluent.ui.checkbox.js.gz",
     "_content/Bluent.UI/bluent.ui.components.min.86vdi4q35t.css",
     "_content/Bluent.UI/bluent.ui.components.min.ur4gq150jm.css",
+    "_content/Bluent.UI/bluent.ui.global.9d2wlmdiqj.js",
+    "_content/Bluent.UI/bluent.ui.global.b0m7byabl0.js",
     "_content/Bluent.UI/bluent.ui.global.js.gyo51ojlju.map",
     "_content/Bluent.UI/bluent.ui.global.js.kg1bm4kfrp.map",
-    "_content/Bluent.UI/bluent.ui.global.qwfv2x0u45.js",
-    "_content/Bluent.UI/bluent.ui.global.wxgs2svtvt.js",
     "_content/Bluent.UI/bluent.ui.js.2m4bq0mfx9.map",
     "_content/Bluent.UI/bluent.ui.js.qb7wvmwiwi.map",
-    "_content/Bluent.UI/bluent.ui.numeric-field.2995jvxk6q.js",
+    "_content/Bluent.UI/bluent.ui.ncocz43hzr.js",
     "_content/Bluent.UI/bluent.ui.numeric-field.js",
     "_content/Bluent.UI/bluent.ui.numeric-field.js.gz",
-    "_content/Bluent.UI/bluent.ui.range-slider.5peg7dxnre.js",
+    "_content/Bluent.UI/bluent.ui.numeric-field.tgaa6hmlyj.js",
+    "_content/Bluent.UI/bluent.ui.range-slider.1uvuss5qok.js",
     "_content/Bluent.UI/bluent.ui.range-slider.js",
     "_content/Bluent.UI/bluent.ui.range-slider.js.gz",
+    "_content/Bluent.UI/bluent.ui.slider.a3p820g08v.js",
     "_content/Bluent.UI/bluent.ui.slider.js",
     "_content/Bluent.UI/bluent.ui.slider.js.gz",
-    "_content/Bluent.UI/bluent.ui.slider.wd7f1dzxth.js",
     "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css",
     "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.css.gz",
-    "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.sndyjea850.css",
+    "_content/Bluent.UI/v3/danger-toggle.opt-in.preview.omla2twg5i.css",
+    "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.24ha4oxs3p.js",
     "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js",
-    "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js.gz",
-    "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.yvgpuodgwk.js"
+    "_content/Bluent.UI/v3/issue-418-dialog-focus.preview.js.gz"
   ]
 }

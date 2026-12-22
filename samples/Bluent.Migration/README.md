@@ -10,25 +10,41 @@ This folder contains a paired migration specimen based on the existing `Bluent.O
 
 ## Reproducible local validation
 
-From the repository root, first build the test-only local package feeds from the pinned snapshots. The task branch does not publish NuGet packages:
+From the repository root, run the validation entry point:
 
 ```bash
-# The 2.x detached worktree is a local read-only snapshot at the pinned origin/dev commit.
-dotnet pack /private/tmp/Bluent-2x-issue424/src/Bluent.UI.Core/Bluent.UI.Core.csproj -c Release --no-restore -o /private/tmp/issue424-packages/v2 -p:PackageVersion=2.0.0-issue424 -p:Version=2.0.0-issue424
-# Repeat the pack command for Bluent.UI, Bluent.UI.Charts, Bluent.UI.Diagrams and Bluent.UI.Utilities.
-
-# On the current v3 task branch, pack the same five projects to the v3 test feed.
-# Use PackageVersion=3.0.0-issue424 and output=/private/tmp/issue424-packages/v3.
-
-# Restore/build the two WebAssembly consumers against their respective local feeds.
-dotnet restore samples/Bluent.Migration/Before/Bluent.OrderDesk.csproj --source /private/tmp/issue424-packages/v2 --source https://api.nuget.org/v3/index.json
-dotnet build samples/Bluent.Migration/Before/Bluent.OrderDesk.csproj -c Release --no-restore
-dotnet restore samples/Bluent.Migration/After/Bluent.OrderDesk.csproj --source /private/tmp/issue424-packages/v3 --source https://api.nuget.org/v3/index.json
-dotnet build samples/Bluent.Migration/After/Bluent.OrderDesk.csproj -c Release --no-restore
-
-# Repeat with Before.Server/Bluent.OrderDesk.Server.csproj and After.Server/Bluent.OrderDesk.Server.csproj.
+bash scripts/quality/run_v3_migration_validation.sh
 ```
 
+When either local feed is missing or incomplete, the runner first calls
+`scripts/quality/prepare_v3_migration_package_feeds.sh`. That helper creates
+short-lived detached worktrees at these pinned source snapshots and packs the
+five Bluent packages into separate local feeds:
+
+- 2.x: `dde46873cbc5cd388b91e73bfa7ef199267e0136` (`origin/dev` snapshot)
+- v3: `1b111fd666d3b0e6ed73decfa91a54a8b63ec9b6` (`origin/bluent-v3` snapshot)
+
+The package projects are `Bluent.Core`, `Bluent.UI`, `Bluent.UI.Charts`,
+`Bluent.UI.Diagrams` and `Bluent.UI.Utilities`. The `Bluent.Core` project emits
+the `Bluent.UI.Core` package. The feeds default to
+`/private/tmp/issue424-packages/v2` and `/private/tmp/issue424-packages/v3` on
+macOS; override them with `V2_FEED` and `V3_FEED` when needed. The helper
+removes its temporary source worktrees after packing and does not publish
+packages to a remote feed.
+
+To prepare feeds separately from the validation runner:
+
+```bash
+V2_FEED=/tmp/issue424-packages/v2 \
+V3_FEED=/tmp/issue424-packages/v3 \
+bash scripts/quality/prepare_v3_migration_package_feeds.sh
+```
+
+The validation runner restores and Release-builds all four PackageReference
+consumers (2.x/v3 WebAssembly and InteractiveServer), then regenerates the
+compiled API and static-asset comparison evidence and runs the migration
+Python regression tests. Interactive browser, native accessibility and
+pixel-diff checks remain separate evidence gates.
 The private test versions in the sample projects are not intended for public feed use. When v3 is released, consumers must use the exact approved released version across the Bluent packages they use.
 
 See `docs/v3/migration/2x-to-3x.md` for the migration map, before/after API examples, CSS/Theme/Interop guidance, rollback and current limitations.
