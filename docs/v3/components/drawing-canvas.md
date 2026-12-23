@@ -1,6 +1,6 @@
 # DrawingCanvas — Bluent v3 (#510)
 
-> **Unreleased v3 task-branch reference.** This page describes the independent consumer contract on bluent-v3; it is not a released package API. Existing 2.x documentation remains authoritative for released consumers.
+> **Implemented and merged:** PR [#679](https://github.com/vrassouli/Bluent/pull/679) merged into `bluent-v3` on 2026-12-16; Issue #510 is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable package API. Existing 2.x documentation remains authoritative for released consumers.
 
 ## Purpose and ownership
 

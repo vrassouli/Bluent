@@ -706,3 +706,8 @@ Detailed record: [Issue #424 AI review — M83](../../reviews/issue-424.md#2026-
 Issue #518 was merged by PR #678 as `13698bff397a8d49186b78fe78b4a64e76975915`; issue closed / Project #5 Done. Exact CI 64 success / 3 skip / 0 fail. Current #424 focused tests 13/13; UI and Demo.Pages Release builds 0 warnings/errors; SCSS passed; full Release 1108/1108. Source paths unchanged after merge. Historical Chrome browser evidence remains in the issue README; no new/Edge run or separate screenshots are claimed. Native OS contrast, spoken AT, human designer sign-off and pixel-diff are not claimed.
 
 Detailed review: [Issue #424 AI review — M85](../../reviews/issue-424.md#2026-12-23--navitem-migration-audit-m85).
+## 2026-12-23 — DrawingCanvas audit (M86)
+
+Issue #510 merged via PR #679 as `a977683bdd739f70815edd193cd18b286afac841`; issue closed / Project #5 Done. Exact CI 51 success / 3 skip / 0 fail. Edge Debug WASM probe 9/9, zero runtime exceptions; JSON/PNG copied to `runtime/m86-drawing-canvas/`. Current focused tests 23/23; Diagrams and Demo.Pages Release builds 0 warnings/errors; full Release solution build 0 warnings/errors and tests 1108/1108 (0 failed / 0 skipped) on task head `a3f2208c458622a95fcbc4bad583e7fc81a8fae2`. Light/Dark and visible focus-ring visual parity remain open; native OS contrast/spoken AT/human sign-off/pixel-diff not claimed.
+
+Detailed review: [Issue #424 AI review — M86](../../reviews/issue-424.md#2026-12-23--drawingcanvas-migration-audit-m86).

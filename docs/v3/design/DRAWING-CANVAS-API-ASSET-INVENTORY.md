@@ -1,6 +1,6 @@
 # DrawingCanvas public API and asset inventory — #510
 
-> Unreleased v3 consumer inventory. This file records the existing public surface; it does not claim that #510 adds new CLR API.
+> Post-merge v3 consumer inventory: Issue #510 was integrated by PR #679 into `bluent-v3` on 2026-12-16 and is closed/Done. This file records the existing public surface; #510 adds no new CLR API and is not a stable 2.x/NuGet release.
 
 ## Public component identity
 

@@ -1,6 +1,6 @@
 # Bluent v3 DrawingCanvas — Issue #510 task Skill
 
-> **Unreleased v3 task-branch work.** This Skill applies only to Issue #510 on v3/issue-510-drawing-canvas, targeting bluent-v3. It is not a released consumer package/API. For released 2.x consumers, use the existing Diagram documentation and Bluent consumer Skill.
+> **Completed and integrated:** PR [#679](https://github.com/vrassouli/Bluent/pull/679) merged into `bluent-v3` on 2026-12-16 (final PR head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`, merge commit `a977683bdd739f70815edd193cd18b286afac841`). Issue [#510](https://github.com/vrassouli/Bluent/issues/510) is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable 2.x or NuGet release. For released 2.x consumers, use the existing Diagram documentation and Bluent consumer Skill.
 
 ## Sources of truth
 
@@ -64,4 +64,12 @@ Record the full Release solution build/test and exact-head hosted CI separately 
 
 ## Release boundary
 
-All code/docs/Skills/tests stay on v3/issue-510-drawing-canvas; PR base is bluent-v3. Do not merge to Dev/main, change released 2.x assets, publish NuGet, tag, release or deploy. Use Project #5's real Status field: Backlog → Ready → In progress → Review → Done. Done requires acceptance and merge into bluent-v3.
+Historical task branch `v3/issue-510-drawing-canvas` was merged into `bluent-v3` by PR #679. This completed issue does not authorize changes to Dev/main or released 2.x assets, NuGet publication, tagging, stable release or deployment. Any follow-up requires a separately scoped issue and branch.
+## Completion record — 2026-12-23 audit
+
+- PR #679 final head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`; merged into `bluent-v3` as `a977683bdd739f70815edd193cd18b286afac841` on 2026-12-16.
+- Exact-head hosted CI: **51 successful, 3 conditional skips, 0 failed**. Issue #510 closed on 2026-12-16; Project #5 Status is `Done`.
+- Current Issue #424 revalidation at task head `a3f2208c458622a95fcbc4bad583e7fc81a8fae2`: DrawingCanvasConsumerContractTests + DrawingCanvasFitToViewportTests + DiagramRenderSemanticsTests **23/23**; Diagrams and Demo.Pages Release builds **0 warnings / 0 errors**.
+- Retained Edge Debug WASM probe **9/9**, zero runtime exceptions; exact JSON/PNG copied to the Issue #424 M86 evidence folder.
+- Full Release solution build on the same task head: **0 warnings / 0 errors**; full Release solution tests: **1108/1108**, 0 failed / 0 skipped. Light/Dark and visible focus-ring visual parity remain unverified; native OS contrast and spoken AT are not claimed.
+- Post-merge code changes in `DrawingCanvas.razor.cs` belong to #537 Line hit-testing; showcase changes in `DrawingCanvases.razor` belong to #421. They are not attributed to #510.

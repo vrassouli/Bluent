@@ -1268,3 +1268,13 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Native Windows/macOS Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. Penpot Page 106 remains an editable engineering draft. No independent human designer sign-off or pixel-diff certification is claimed.
 
 **Disposition:** M85 is audited and integrated. This closes only M85's contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — DrawingCanvas migration audit (M86)
+
+**Integration.** PR #679 merged Issue #510 into `bluent-v3` on 2026-12-16 (final PR head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`; merge commit `a977683bdd739f70815edd193cd18b286afac841`). Issue #510 is closed and Project #5 Status is Done. Exact-head hosted CI: **51 success, 3 conditional skips, 0 failed**.
+
+- Retained Edge Debug WebAssembly probe: **9/9**, zero runtime exceptions. JSON/PNG are copied byte-for-byte into `docs/v3/quality/evidence/issue-424/runtime/m86-drawing-canvas/`.
+- Current #424 focused DrawingCanvas consumer/Fit/renderer tests: **23/23**; Diagrams and Demo.Pages Release builds 0 warnings/errors; full Release solution build 0 warnings/errors and full tests **1108/1108**, freshly rerun on task head `a3f2208c458622a95fcbc4bad583e7fc81a8fae2`.
+- Public DrawingCanvas API and package surface unchanged by #510. Later DrawingCanvas code-behind work is #537 Line hit-testing; later showcase coverage is #421.
+- Light/Dark parity and visible focus-ring visual evidence remain unchecked. Browser forced/reduced-motion and viewport sizes are emulated. No native Windows Contrast Themes, spoken AT, physical device, human designer sign-off or pixel-diff is claimed.
+
+**Disposition:** M86 is audited and integrated with its documented verification boundary. This closes only M86's contribution to Issue #424; PR #745 remains Draft.
