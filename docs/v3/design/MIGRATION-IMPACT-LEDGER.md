@@ -1232,6 +1232,8 @@ Current integration status (verified 2026-12-23): PR #669 merged into luent-v3 
 
 ## M89 — TreeItem independent child-component documentation and showcase (#520; PR #681 merged into bluent-v3 on 2026-12-16; unreleased)
 
+**Post-merge verification (2026-12-23):** PR #681 final head `6f5ed42246a5dc29ae4dedc6d181bcd3ab865a92` merged into `bluent-v3` as `41a42985da7702c1d1c7e4209d866bef907d4f75`; Issue #520 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **52 success, 4 conditional skips, 0 failures**. Current checkout `TreeRenderSemanticsTests` **8/8**; historical full Release solution build **0 warnings / 0 errors** and tests **824/824**; Demo.Pages / Demo.SSR Release builds clean. Child-route browser matrix **70/70** across Chrome/Edge × WebAssembly/production InteractiveServer. No post-merge TreeItem source/style/test/showcase route diff except `TreeItemShowcase.razor`, which belongs to PR #743 / Issue #421; no TreeItem API/CSS/JS/token/package/dependency delta is attributable to #520.
+
 **Issue #424 source/API audit (2026-12-23):** The compiled CLR diff contains zero TreeItem API delta records. The component-specific inventory lists 16 direct public parameters/cascades plus the read-only registered-child `Items` view; the direct parameter names, types/defaults, cascades and base members remain unchanged. The new child showcase is additive documentation/discoverability and safe-attribute regression coverage, not a new TreeItem selection or hierarchy API. Current family renderer suite covers the safe-attribute contract (8/8); retained child-route browser matrix is **70/70** across Chrome/Edge × WebAssembly/production InteractiveServer. Native OS contrast and spoken AT remain unverified.
 
 

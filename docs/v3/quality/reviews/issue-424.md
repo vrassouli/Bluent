@@ -1300,3 +1300,15 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: forced-colors is browser emulation, not native Windows Contrast Themes; physical pointer movement over the long caption was not reliable in the Mac CDP session. No physical-pointer, spoken Narrator/NVDA/VoiceOver, human designer sign-off or pixel-diff certification is claimed. Penpot Page 59 boards are AI-reviewed/source-aligned, not human-approved.
 
 **Disposition:** M88 is audited and integrated. This closes only M88’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — TreeItem migration audit (M89)
+
+**Integration.** PR #681 merged Issue #520 into `bluent-v3` on 2026-12-16 (final PR head `6f5ed42246a5dc29ae4dedc6d181bcd3ab865a92`; merge commit `41a42985da7702c1d1c7e4209d866bef907d4f75`). Issue #520 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **52 success, 4 conditional skips, 0 failed**.
+
+- Compiled CLR diff: **zero TreeItem API delta records**. Component inventory documents 16 direct public parameters/cascades plus read-only registered-child `Items`; parameter names/types/defaults/cascades/inherited base members remain unchanged.
+- Current checkout `TreeRenderSemanticsTests`: **8/8** including safe-attribute / protected structural-ARIA regression. Historical M89 full Release solution build: **0 warnings / 0 errors**; tests **824/824** with no skips. Demo.Pages and Demo.SSR Release builds passed.
+- Dedicated `/components/tree-items` browser matrix: **70/70**, Chrome/Edge × WebAssembly/production InteractiveServer (17/17 WASM, 18/18 Server); both Server cells verified SignalR WebSocket 101. This is child-route proof, distinct from inherited Tree #477 parent-family tests.
+- No post-merge diff exists in TreeItem implementation, styles, focused tests or `TreeItems.razor`. The sole TreeItem-adjacent source diff is `TreeItemShowcase.razor` from PR #743 / Issue #421 (Demo route/API coverage); do not attribute it to #520. No TreeItem API, CSS, JS, token, package or dependency change occurred after merge.
+- Tree remains the only owner of root semantics, name, visible order, roving focus, keyboard, hierarchy metadata and shared DnD context. TreeItem stays a child-row primitive inside Tree.
+- Residuals: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical touch, exhaustive DnD gesture coverage, pixel-diff and human designer sign-off were not performed. Page 110 boards remain AI-authored engineering proposals.
+
+**Disposition:** M89 is audited and integrated. This closes only M89’s contribution to Issue #424; PR #745 remains Draft.

@@ -2,7 +2,7 @@
 
 ## Review result
 
-**Outcome: implementation, local acceptance and hosted exact-head CI are complete for the documented TreeItem child-row contract. PR #681 is ready for review and has not yet been merged.** This is an AI-performed review. It is not a human designer signature, native assistive-technology certification or pixel-diff approval.
+**Outcome: implementation, local acceptance and exact-head hosted CI are complete; PR #681 was merged into `bluent-v3` on 2026-12-16.** Issue #520 is closed and Project #5 Status is `Done`. This is an AI-performed review. It is not a human designer signature, native assistive-technology certification or pixel-diff approval.
 
 Reviewed scope: v3/issue-520-treeitem; PR target: bluent-v3; parent behavior baseline: Tree #477.
 
@@ -60,3 +60,12 @@ The layout preserves Tree as the parent interaction owner; variants are componen
 ## Exact reviewed source revision
 
 The exact source implementation, demo, regression test and initial evidence revision reviewed are recorded at commit `4f4d6353dd02078407fe62122bbad8c0ccfb6121`. The task branch was then synchronized with `origin/bluent-v3` by integration commit `689ed8b82c10cccf704d0ce78489e1c4cefe7b33`; hosted CI passed on that exact integration head. This review record update documents the resulting evidence and does not alter component runtime code.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #681 final head `6f5ed42246a5dc29ae4dedc6d181bcd3ab865a92` merged as `41a42985da7702c1d1c7e4209d866bef907d4f75` on 2026-12-16; Issue #520 is closed and Project #5 Status is `Done`.
+- Exact-head hosted CI completed with **52 successes, 4 conditional skips, 0 failures**. This resolves the original statement that PR #681 had not yet merged.
+- The full M89 task tree passed a Release solution build with **0 warnings / 0 errors** and **824/824** Release tests. Current checkout rerun of `TreeRenderSemanticsTests` passed **8/8**. Demo.Pages and Demo.SSR Release builds passed cleanly.
+- Dedicated `/components/tree-items` matrix: **70/70** across Chrome/Edge × WebAssembly/production InteractiveServer, including SignalR WebSocket 101 for both Server cells. This is not inherited #477 Tree-root evidence.
+- Post-merge attribution: `TreeItemShowcase.razor` was updated only by PR #743 / Issue #421 (Demo route/API coverage). `TreeItem.razor(.cs)`, TreeItem styles, focused tests and `TreeItems.razor` have no post-merge diff. No TreeItem API/CSS/JS/token/package/dependency change is attributable to #520.
+- Residual limits remain unchanged: no native Windows Contrast Themes, spoken AT, touch hardware, exhaustive DnD gesture matrix, pixel-diff or independent human design sign-off.
