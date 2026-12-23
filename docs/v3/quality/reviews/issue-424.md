@@ -1312,3 +1312,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residuals: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical touch, exhaustive DnD gesture coverage, pixel-diff and human designer sign-off were not performed. Page 110 boards remain AI-authored engineering proposals.
 
 **Disposition:** M89 is audited and integrated. This closes only M89’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — CardFooter migration audit (M90)
+
+**Integration.** PR #683 merged Issue #514 into `bluent-v3` on 2026-12-16 (final PR head `c990f52c96f3465b0485f73eafee47df6ca36aea`; merge commit `6ed8b2cb0a091d88eced1147200fb85b858b5532`). Issue #514 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **52 successes, 4 conditional skips, 0 failures**.
+
+- Current checkout `CardFooterRenderTests`: **7/7**; Sass passes. Historical M90 full Release solution build **0 warnings / 0 errors**; tests **845/845**, 0 skipped.
+- Dedicated browser proof: **76/76** across Chrome/Edge × WebAssembly/production InteractiveServer, 19 per cell. 12 dedicated PNGs retained. Generic Edge/Server compatibility 101/101; real Edge native site zoom 200% and 400% each 10/10.
+- Component has exactly one direct `ChildContent : RenderFragment?` and one plain `div.card-footer`; all common attributes / Tooltip members are inherited. Parent Card owns outer spacing, size/appearance, surface and root semantics. CardFooter adds no role, focus, action, JS, localization, token or dependency.
+- No post-merge diff in `CardFooter.razor(.cs)`, `CardFooterRenderTests.cs`, `CardFooterShowcase.razor` or `CardFooters.razor`. The only post-merge `_card.scss` change is PR #690 / Issue #515 CardPreview: `.card-preview` and `.card-floating-action` only; `.card-footer` selectors remain unchanged. Attribute this to M93, not M90.
+- Residual: browser-emulated touch is not physical touch hardware; no native Windows contrast, spoken Narrator/NVDA/VoiceOver, pixel-diff or human designer sign-off was performed.
+
+**Disposition:** M90 is audited and integrated. This closes only M90’s contribution to Issue #424; PR #745 remains Draft.

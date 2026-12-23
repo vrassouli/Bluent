@@ -1244,6 +1244,8 @@ Current integration status (verified 2026-12-23): PR #669 merged into luent-v3 
 
 ## M90 — CardFooter independent composition contract and verification (#514; PR #683 merged into bluent-v3 on 2026-12-16; unreleased)
 
+**Post-merge verification (2026-12-23):** PR #683 final head `c990f52c96f3465b0485f73eafee47df6ca36aea` merged into `bluent-v3` as `6ed8b2cb0a091d88eced1147200fb85b858b5532`; Issue #514 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **52 success, 4 conditional skips, 0 failures**. Current checkout `CardFooterRenderTests` **7/7** and Sass pass; historical full Release solution build **0 warnings / 0 errors** and tests **845/845**. Dedicated browser matrix **76/76** across Chrome/Edge × WebAssembly/production InteractiveServer; generic Edge/Server 101/101 and Edge site zoom at 200%/400% each 10/10. No post-merge changes in CardFooter source/tests/showcase; sole shared `_card.scss` change belongs to PR #690 / Issue #515 CardPreview and is scoped to `.card-preview` / `.card-floating-action`, not `.card-footer`.
+
 - Preserve the existing one-parameter public surface: ChildContent: RenderFragment?. Common Id, Class, Style, AdditionalAttributes and Tooltip members remain inherited.
 - Keep the single plain div.card-footer wrapper. Empty content remains an empty wrapper. The existing parent-owned flex row, flex-wrap: wrap, min-inline-size: 0, flex-shrink: 0 and 12px child gap remain unchanged.
 - Card owns outer slot spacing, size (Small/Medium/Large), appearance (Filled/FilledAlternative/Outline/Subtle), surface/theme/root semantics and keyboard interaction. CardFooter adds no independent role, tab stop, callback, keyboard handler, focus manager, state, padding token, separator, shadow, JS or localization.

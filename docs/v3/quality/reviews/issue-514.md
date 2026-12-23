@@ -54,3 +54,12 @@ Earlier hosted failures were isolated to the shared test harness, not the CardFo
 ## Evidence limitations
 
 Penpot boards are editable engineering proposals, not human designer sign-off. Browser CDP/emulation is not physical touch hardware or native Windows Contrast Themes. DOM/AX checks are not spoken assistive-technology testing. Native Chromium per-site zoom at 200%/400% was exercised, but is distinct from OS contrast and screen-reader acceptance. No human design approval, pixel-diff certification or native AT result is claimed.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #683 final head `c990f52c96f3465b0485f73eafee47df6ca36aea` merged into `bluent-v3` as `6ed8b2cb0a091d88eced1147200fb85b858b5532` on 2026-12-16. Issue #514 is closed and Project #5 Status is `Done`.
+- Exact-head hosted PR #683 CI: **52 successes, 4 conditional skips, 0 failures**. This reconciles the previous 10/10 named workflow result with all 56 job-level results.
+- Current checkout `CardFooterRenderTests`: **7/7**, Sass build passes. Historical full Release solution build 0 warnings / 0 errors; full tests 845/845, 0 skipped.
+- 76/76 CardFooter browser assertions across Chrome/Edge × WASM/production InteractiveServer. 12 dedicated screenshots. Generic Edge/Server probe 101/101; actual Edge site zoom 200% and 400% each 10/10.
+- No post-merge diff in CardFooter component, focused tests, dedicated Showcase or route. `_card.scss` later changed only in PR #690 / Issue #515 for `.card-preview` and `.card-floating-action`; `.card-footer` selectors unchanged.
+- Review remains an AI-performed engineering review. No physical touch, native OS contrast, spoken AT, human designer sign-off or pixel-diff certification is claimed.
