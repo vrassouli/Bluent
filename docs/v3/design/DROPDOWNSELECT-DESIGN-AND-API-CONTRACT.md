@@ -1,6 +1,6 @@
 # DropdownSelect — design and API contract (#463)
 
-> Delegated AI design/API review · implementation and native accessibility verified · exact-head CI green · ready for Review · unreleased
+> Delegated AI design/API review · implementation and native accessibility verified · PR #610 merged into `bluent-v3` on 2026-12-08 · unreleased
 
 ## Design source
 
@@ -58,7 +58,7 @@ No new public Size, Density, Search, Filter, Multiple, or option-navigation para
 
 The implementation is locally verified on the current task tree:
 
-- Focused HtmlRenderer semantics: 7/7.
+- Focused HtmlRenderer semantics on the original #463 implementation/evidence head: 7/7. The current Issue #424 audit branch has an expanded `DropdownSelectRenderSemanticsTests` selection: 10/10.
 - Full Release solution build: 0 warnings / 0 errors.
 - Full solution tests: 494/494.
 - DropdownSelect real-browser matrix: 208/208 (Chrome and Edge × WebAssembly and production-published InteractiveServer; 52/52 per cell). Each cell measures all 12 public Placement values in centered LTR and scoped RTL, checks the detached surface and Floating UI computed direction, and validates safe viewport fallback geometry.
@@ -68,13 +68,13 @@ The implementation is locally verified on the current task tree:
 - NVDA 2026.3.2 / Edge / production InteractiveServer: **39/39 assertions in two consecutive runs**. The corrected probe captures 13 actual speech-engine utterances from the NVDA debug log and matches all five required announcements (`Select departments`, `Filter options`, `Options`, `Name 0`, `1 of 100`). UI Automation confirms filter/listbox/active-option transitions; Escape restores trigger focus and closes the popup (`aria-haspopup=listbox`, `aria-expanded=false`). Narrator and VoiceOver were not run.
 - All four Penpot Page 80 boards are editable and AI-reviewed. This records engineering/agent self-review, not a separate human signature or pixel-diff approval.
 
-Machine-readable reports and PNGs are retained under docs/v3/quality/evidence/issue-463/. Exact-head GitHub Actions on `e9e3df811fb02b3e6df6081ff5cb4c901a4af3e4` passed **14/14 workflows**, including **36/36** Real Compatibility Browser jobs. PR #610 is ready for Review against `bluent-v3`; no merge, stable package publication or deployment is included.
+Machine-readable reports and PNGs are retained under docs/v3/quality/evidence/issue-463/. Exact-head GitHub Actions on implementation/evidence head `e9e3df811fb02b3e6df6081ff5cb4c901a4af3e4` passed **14/14 workflows**, including **36/36** Real Compatibility Browser jobs. The final docs-sync head `0c3f649156b2864f2eeee13d0b4cecd291eab0e4` was also rechecked at **14/14 workflows**. PR #610 merged into `bluent-v3` as `4ab6b03347a36cff769e13fb2e6305a8dce02e4b`; Issue #463 is closed and Project #5 is Done. The v3 package remains unreleased; no stable package publication or deployment is included.
 
 ## Coverage boundaries
 
 - All 12 public Placement values are measured in centered LTR and scoped RTL geometry in Chrome/Edge × WebAssembly/InteractiveServer. Valid Floating UI flip/alignment fallbacks are checked against the visual viewport. Other viewport dimensions, every clipping-ancestor/scroll-position combination and exhaustive responsive reflow are not claimed.
 - The 320px assertion verifies no page-level horizontal overflow; it does not certify every internal shell/sidebar scrolling descendant as overflow-free.
-- NVDA UI Automation is verified, but the latest Speech Viewer run had no usable announcements. Narrator and VoiceOver were not run; spoken screen-reader conformance is not claimed.
+- An earlier post-Popover NVDA run captured no usable speech transcript; it was superseded by the final NVDA 2026.3.2 run on Edge / production InteractiveServer: 39/39 assertions in two consecutive runs, 13 actual speech-engine utterances and 5/5 required control announcements. Narrator and VoiceOver were not run.
 - Keyboard interactions were dispatched through the real browser automation path, not a physical hardware keyboard.
 - Browser-emulated forced-colors remains a separate cell in the four-way component matrix. Only native-windows-high-contrast/black and /white evidence is classified as native OS contrast coverage.
 - Hosted CI must be green on the final pushed commit before the PR is marked Ready for Review. No v2.x branch merge, stable package publication or deployment is part of this issue.
