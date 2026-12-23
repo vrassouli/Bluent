@@ -1,6 +1,6 @@
 # Bluent v3 AccordionPanel — Issue #507 task Skill
 
-> **Task-scoped implementation handoff · unreleased · isolated branch only.** This Skill belongs only to [AccordionPanel #507](https://github.com/vrassouli/Bluent/issues/507). It does not replace the #469 parent Accordion Skill or describe the released 2.x component.
+> **Merged into `bluent-v3` by PR #672 on 2026-12-15** (final PR head `09d830fed09386af006cf29be405d04c1a2d4549`; merge commit `4fc30dee68be412a0d79e9fa99f9554c497ba079`). Issue #507 is closed and GitHub Project #5 Status is Done. This remains unreleased v3 source integration, not a stable 2.x package or NuGet release. It does not replace the #469 parent Accordion Skill or the released 2.x consumer reference.
 
 ## Sources of truth
 
@@ -16,10 +16,10 @@
 
 ## Isolation and workflow
 
-- Task branch: `v3/issue-507-accordion-panel`, based on `bluent-v3`.
+- Historical task branch: `v3/issue-507-accordion-panel`, based on `bluent-v3`; PR #672 subsequently merged this work into `bluent-v3` on 2026-12-15.
 - PR target is `bluent-v3` only. Never merge/cherry-pick into `Dev`, `main`, stable or 2.x; do not publish NuGet or deploy stable assets.
 - The #469 Accordion implementation is the parent baseline and remains a separate issue. Keep changes limited to the child extension and shared AccordionPanel lifecycle/style surfaces required by #507.
-- Use the real GitHub Project #5 Status path: Backlog → Ready → In progress → Review → Done. Review requires a PR with evidence. Done requires acceptance and merge into `bluent-v3`.
+- The actual GitHub Project #5 Status for #507 is now `Done`, after acceptance, PR #672 merge and issue closure. This is not a release approval for 2.x.
 
 ## Public contract
 
@@ -51,4 +51,12 @@
     python scripts/quality/check_v3_docs_contract.py
     python scripts/quality/check_v3_skill_contract.py
 
-The dedicated browser runner records its JSON/PNG output under `docs/v3/quality/evidence/issue-507/browser/`. Browser-emulated forced-colors is not native OS Contrast Themes. Chromium accessibility-tree inspection is not spoken Narrator/NVDA/VoiceOver acceptance. Record every unperformed native/AT test as a residual limitation.
+The four original Chrome/Edge × WASM/InteractiveServer JSON/PNG reports remain under `docs/v3/quality/evidence/issue-507/browser/`. A later fresh native Windows 11 High Contrast Black / headed Edge / production InteractiveServer run passed 30/30, verified `GrayText` on the disabled disclosure and a visible solid 2px focus ring, with zero failed requests or JavaScript exceptions. It restored the original Windows state exactly. Current #424 copies are under `docs/v3/quality/evidence/issue-424/runtime/m80-accordion/`. Spoken Narrator/NVDA/VoiceOver acceptance was not run.
+## Post-merge and native High Contrast status (2026-12-23)
+
+- PR #672 was merged into `bluent-v3` on 2026-12-15. Final PR head: `09d830fed09386af006cf29be405d04c1a2d4549`; merge commit: `4fc30dee68be412a0d79e9fa99f9554c497ba079`. Issue #507 was closed and the real Project #5 Status is `Done`.
+- Exact-head hosted CI on PR #672 passed the Release build/tests/five-package validation, compiled CLR export baseline, Docs, Skills, Package Boundary, source/family/evidence policy, Component Lab and applicable browser matrix checks (Chrome/Edge × WASM/InteractiveServer, Firefox and WebKit). Conditional skips were limited to unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells; no executed check failed.
+- Original local browser matrix: Chrome WASM 27/27, Edge WASM 27/27, Chrome production InteractiveServer 29/29, Edge production InteractiveServer 29/29; 112/112 total with zero errors.
+- Fresh current-#424 native OS proof: headed Edge + Windows 11 High Contrast Black + production InteractiveServer, **30/30**. The disabled disclosure computed color matched the system `GrayText` (`rgb(166, 166, 166)`); the keyboard focus indicator remained visible, solid and 2px; no failed framework/static/CSS/JS request, no uncaught JS exception, live SignalR WebSocket 101. The prior OS state (`flags=126`, disabled, High Contrast White) was restored and read back exactly; no QA-owned Edge process remained.
+- The native report/screenshots and copied four-cell matrix are retained in the current Issue #424 folder `docs/v3/quality/evidence/issue-424/runtime/m80-accordion/`. The original Issue #507 snapshots were not overwritten.
+- Remaining explicit non-claims: no spoken Narrator/NVDA/VoiceOver result, no independent human designer sign-off, and no exhaustive pixel-diff certification. The native proof is one Edge/InteractiveServer OS run, not a four-cell native-contrast matrix. The #469 parent Accordion Skill and released 2.x docs remain separate.

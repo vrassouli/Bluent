@@ -667,3 +667,12 @@ Native HC restored the original OS state exactly (`flags=126`, disabled, High Co
 **M109 boundary:** accessible reorder APIs `Reorderable`, `TabOrder`, `TabOrderChanged` were added later under Issue #540 / PR #708 (merge `8b3af0ea26de5645192aa306ccf4e75bbee0a131`, 2026-12-19), and are not part of M79/#492.
 
 Detailed source/API, lifecycle, merge and evidence review: [Issue #424 AI review record — M79](../../reviews/issue-424.md#2026-12-23--mditab--mditablist-migration-audit-m79).
+## 2026-12-23 — AccordionPanel audit (M80)
+
+M80 / Issue #507 adds only `AccordionPanel.Disabled : bool` (default `false`) to the public CLR contract. It disables the native disclosure button, does not change `Expanded`, keeps a separate `HeaderAction` operable, and preserves programmatic methods. Focus returns to the disclosure trigger only when a collapsing panel removes a subtree that owned focus; collapse via the sibling action does not steal focus. The parent Accordion #469 contract remains separate and unchanged.
+
+Verification: focused Renderer tests **17/17**; UI, Demo.Pages and production SSR Release builds each **0 warnings / 0 errors**; original task branch full suite **782/782**; Chrome/Edge × WASM/production InteractiveServer **112/112** with zero browser errors; fresh native Windows 11 High Contrast Black / headed Edge / production InteractiveServer **30/30**, zero failed requests/JS exceptions, live SignalR 101, `GrayText` on the disabled button and visible solid 2px focus ring. Windows High Contrast restored exactly to disabled High Contrast White (`flags=126`).
+
+The current-source native report/screenshots plus the original four-cell matrix are retained under `runtime/m80-accordion/`. PR #672 merged into `bluent-v3` on 2026-12-15 (final head `09d830fed09386af006cf29be405d04c1a2d4549`, merge `4fc30dee68be412a0d79e9fa99f9554c497ba079`); Issue #507 is closed and Project #5 is Done. The design review is AI-performed; no independent human designer sign-off, exhaustive pixel-diff, or spoken Narrator/NVDA/VoiceOver result is claimed.
+
+Detailed source, public API, lifecycle, design, merge and evidence analysis: [Issue #424 AI review record — M80](../../reviews/issue-424.md#2026-12-23--accordionpanel-migration-audit-m80).

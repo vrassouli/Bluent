@@ -1,6 +1,6 @@
 # AccordionPanel #507 — evidence index
 
-> **Status: implementation in progress · unreleased · branch `v3/issue-507-accordion-panel`.** This is the task evidence index. It is not a completion or designer-approval statement.
+> **Completed and merged:** PR #672 merged into `bluent-v3` on 2026-12-15; Issue #507 is closed and Project #5 Status is Done. This records delegated AI engineering review and retained evidence, not human designer approval. The v3 source remains unreleased.
 
 ## Provenance
 
@@ -43,4 +43,13 @@ The three actual Penpot board exports were reviewed visually against the impleme
 
 The Release solution build passed with `-warnaserror`: **0 warnings / 0 errors**. Full solution tests passed **782/782, 0 skipped**. The compiled CLR candidate comparison found exactly one additive `AccordionPanel.Disabled : bool` `[Parameter]`, default `false`; 140 types, 8 shared bases, 139 constructors, 13 CLR events, 203 methods, and all other component contracts remained unchanged. The canonical `docs/v3/inventory/public-component-contracts.json` snapshot on this task branch is updated with the single generated property entry so the existing CI `--check-contracts` gate enforces the approved API. See `docs/v3/design/ACCORDIONPANEL-API-MIGRATION-REVIEW.md`.
 
-Native Windows Contrast Themes and spoken screen-reader acceptance are separate evidence gates and are not inferred from browser emulation or renderer tests. No Narrator/NVDA/VoiceOver or native OS Contrast Theme run is claimed.
+Native Windows Contrast Themes were initially not run during the four-cell browser matrix; a later separate headed Edge + production InteractiveServer run on Windows 11 High Contrast Black passed 30/30 and is retained in the Issue #424 M80 evidence folder. This native OS run is distinct from browser-forced-colors emulation. Spoken Narrator/NVDA/VoiceOver acceptance remains untested.
+## Post-merge status and native Windows evidence (2026-12-23)
+
+PR #672 merged into `bluent-v3` on 2026-12-15 (final head `09d830fed09386af006cf29be405d04c1a2d4549`, merge commit `4fc30dee68be412a0d79e9fa99f9554c497ba079`). Issue #507 is closed and Project #5 Status is `Done`. Earlier implementation-in-progress or pending-review wording above describes the historical pre-merge checkpoint.
+
+The four original browser probes passed 112/112: Chrome WASM 27/27; Edge WASM 27/27; Chrome production InteractiveServer 29/29; Edge production InteractiveServer 29/29. All four reports have zero errors and both Server runs retained a live SignalR 101 connection.
+
+A fresh separate native OS run used headed Microsoft Edge, Windows 11 High Contrast Black and production-published InteractiveServer on the current #424 source head `b88f254d8caba3f6cafa7e7426d411a2ffc9d66a`; the AccordionPanel source paths are unchanged from merge `4fc30dee...`. It passed **30/30**, verified native `(forced-colors: active)`, disabled disclosure color equal to system `GrayText` (`rgb(166, 166, 166)`), and visible solid 2px focus. There were zero failed framework/static/CSS/JS requests, zero uncaught JS exceptions and a live SignalR WebSocket 101. Original Windows settings were restored exactly (`flags=126`, High Contrast disabled, High Contrast White) and no QA-owned Edge process remained. Native report/screenshots are copied under `docs/v3/quality/evidence/issue-424/runtime/m80-accordion/`; original #507 screenshots and JSON were not overwritten.
+
+The Penpot Page 102 boards remain delegated AI engineering design artifacts. No independent human designer signature or exhaustive pixel-diff certification is claimed. No spoken Narrator/NVDA/VoiceOver result is claimed; the native High Contrast run is one Edge/InteractiveServer OS test, not a four-cell native OS matrix. Existing #469 parent Accordion and released 2.x references remain separate.
