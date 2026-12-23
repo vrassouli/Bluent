@@ -1258,3 +1258,13 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. Browser forced-colors is emulated. Three larger Penpot Page 103 boards did not raster-export and were inspected through editable hierarchy/text. No independent human design sign-off or pixel-diff certification is claimed.
 
 **Disposition:** M83 is audited and integrated. This closes only M83's contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — NavItem migration audit (M85)
+
+**Integration.** Issue #518 merged through PR #678 into `bluent-v3` on 2026-12-16 (final PR head `6b0c99d6c0cc22d16f8414c3521e27661b089b0c`; merge commit `13698bff397a8d49186b78fe78b4a64e76975915`). Issue #518 is closed and Project #5 Status is Done. Exact-head hosted CI: **64 success, 3 conditional skips, 0 failed**.
+
+- Current #424 focused `NavItemComponentTests` + `NavListRenderSemanticsTests`: **13/13**; `Bluent.UI` and Demo.Pages Release builds: 0 warnings/errors; SCSS passed; full Release solution build 0 warnings/errors; full solution tests **1108/1108**, 0 failed/0 skipped.
+- No post-merge diff in NavItem source/code-behind, NavLists showcase, NavList Sass or focused NavItem tests in the current checkout.
+- The retained issue evidence is consolidated in `docs/v3/quality/evidence/issue-518/README.md`: Chrome local InteractiveServer/WebAssembly interaction, keyboard disclosure, 320px RTL/long-label wrapping and production Chrome SSR semantics smoke. The folder contains no separate JSON/PNG run captures and no dedicated Edge NavItem matrix; this audit does not synthesize or claim them.
+- Native Windows/macOS Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. Penpot Page 106 remains an editable engineering draft. No independent human designer sign-off or pixel-diff certification is claimed.
+
+**Disposition:** M85 is audited and integrated. This closes only M85's contribution to Issue #424; PR #745 remains Draft.

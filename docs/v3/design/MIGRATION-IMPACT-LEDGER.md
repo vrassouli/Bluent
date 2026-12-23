@@ -1191,6 +1191,7 @@ Current integration status (verified 2026-12-23): PR #669 merged into luent-v3 
 
 
 ## M85 — NavItem current-route and disabled-state contract (#518; PR #678 merged into bluent-v3 on 2026-12-16; unreleased)
+**Post-merge verification (2026-12-23):** PR #678 final head `6b0c99d6c0cc22d16f8414c3521e27661b089b0c` merged as `13698bff397a8d49186b78fe78b4a64e76975915`; Issue #518 closed / Project #5 Status Done. Exact CI 64 pass / 3 conditional skip / 0 fail. Current #424 focused NavItem + NavList tests 13/13; UI and Demo.Pages Release builds 0 warnings/errors; SCSS passed; full Release solution build 0 warnings/errors and tests 1108/1108. NavItem owned source/style/demo/test files have no post-merge diff. Historical browser evidence remains Chrome-focused; no new Edge/wasm, native contrast, spoken AT, human design sign-off or pixel-diff is claimed.
 
 - Preserve the existing NavItem direct CLR parameters and types: `Text`, `Icon`, `Href`, `Match`, `ChildContent`, `Options`, `Expanded`, `ExpandedChanged` and `AutoCloseDrawer`; preserve inherited Bluent component/Tooltip surface. No new parameter, method, event, enum, package or JS module is introduced. `disabled` remains a native unmatched boolean attribute.
 - Re-evaluate current-route state when either `Href` or `Match` changes, including clearing the active state when Href is removed. Disabled matching destinations do not render current-route semantics or active-route visuals and do not mark an ancestor active.

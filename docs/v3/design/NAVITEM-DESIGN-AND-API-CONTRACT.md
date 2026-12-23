@@ -1,6 +1,6 @@
 # NavItem — design and API contract (#518)
 
-> **Owned working design: editable draft reviewed against source; not independent human designer sign-off or pixel-diff certification.** This contract covers the NavItem child component only. NavList #466 remains the owner of navigation-wide behavior.
+> **Implementation accepted and integrated:** PR #678 merged into `bluent-v3` on 2026-12-16 as `13698bff397a8d49186b78fe78b4a64e76975915`; Issue #518 is closed and Project #5 Status is `Done`. The Penpot boards remain editable engineering drafts, not independent human designer sign-off or pixel-diff certification. This contract covers the NavItem child component only; NavList #466 remains the owner of navigation-wide behavior.
 
 ## Design provenance
 

@@ -701,3 +701,8 @@ Issue #508 was merged by PR #673 as `10c1f1d83c515220d8aab0e1ea3150e62955033f`; 
 Current focused tests 25/25; UI and Demo.Pages Release builds zero warnings/errors; SCSS passed. Source/API unchanged since merge. Later DataGridCell active-cell work is #661; DataGrids demo coverage is #421. Native OS contrast and spoken AT are not claimed; three larger Page 103 boards did not raster-export; no human designer sign-off/pixel-diff is claimed.
 
 Detailed record: [Issue #424 AI review — M83](../../reviews/issue-424.md#2026-12-23--datagridcolumn-migration-audit-m83).
+## 2026-12-23 — NavItem audit (M85)
+
+Issue #518 was merged by PR #678 as `13698bff397a8d49186b78fe78b4a64e76975915`; issue closed / Project #5 Done. Exact CI 64 success / 3 skip / 0 fail. Current #424 focused tests 13/13; UI and Demo.Pages Release builds 0 warnings/errors; SCSS passed; full Release 1108/1108. Source paths unchanged after merge. Historical Chrome browser evidence remains in the issue README; no new/Edge run or separate screenshots are claimed. Native OS contrast, spoken AT, human designer sign-off and pixel-diff are not claimed.
+
+Detailed review: [Issue #424 AI review — M85](../../reviews/issue-424.md#2026-12-23--navitem-migration-audit-m85).
