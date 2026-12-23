@@ -4,6 +4,8 @@
 
 Issue: [#489](https://github.com/vrassouli/Bluent/issues/489) · Package: Bluent.UI.Diagrams · Namespace: Bluent.UI.Diagrams.Components · Demo: /components/basic-shapes · Parent infrastructure: [Diagram / DrawingCanvas #488](diagram.md).
 
+Implementation status: PR [#671](https://github.com/vrassouli/Bluent/pull/671) merged into luent-v3 on 2026-12-15; Issue #489 is closed and Project #5 Status is Done. This is unreleased v3 integration; released 2.x consumers must continue using the 2.x reference.
+
 Design: [Owned Bluent v3 Design System · Penpot Page 102](https://design.penpot.app/#/view/b64f6665-c9ab-80b5-8008-c4ac99d9d000?page-id=98b14eb3-7de9-80c9-8009-19c7e0e0de71). Editable boards: anatomy/API 98b14eb3-7de9-80c9-8009-19c7e1087a4d; geometry/states 98b14eb3-7de9-80c9-8009-19c7e3c09b8f; responsive/RTL/themes/accessibility 98b14eb3-7de9-80c9-8009-19c7e743491f. All are ENGINEERING DESIGN DRAFT, not human design approval or pixel-diff certification.
 
 ## Composition and ownership

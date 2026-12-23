@@ -685,3 +685,12 @@ Current #424 checks: full Release build 0 warnings/errors; full suite 1108/1108;
 Evidence and structured manifest: `runtime/m81-chart-dataset/`. The `Dataset.cs` source has no post-merge diff; parent `Chart.cs` additions later belong to #535/#530. No separate production InteractiveServer Dataset matrix, native OS contrast or spoken AT run is claimed; no human designer signature or pixel-diff certification is claimed.
 
 Detailed API, source-boundary, merge and test analysis: [Issue #424 AI review record — M81](../../reviews/issue-424.md#2026-12-23--chart-dataset-migration-audit-m81).
+## 2026-12-23 — Basic Shapes audit (M82)
+
+M82 / Issue #489 was merged by PR #671 on 2026-12-15 (merge `ef2d92ea31eec46173d81ed0449a2bc65a46b12b`; final PR head `d2804b2b84b10106819b3c6bb42f7126ac72a3bd`). Issue closed, Project #5 Status `Done`; exact-head CI 47 success / 3 unrelated skip / 0 failed.
+
+Current #424 revalidation: focused DiagramRenderer tests **16/16**; Diagrams and Demo.Pages Release builds **0 warnings / 0 errors**; full Release solution build **0 warnings / 0 errors**; full tests **1108/1108**. Circle/Line/Rect wrapper sources are unchanged after merge; later showcase edits are #537/#538.
+
+M82 manifest/README: `runtime/m82-basic-shapes/`. Historical Edge Debug WASM evidence remains under Issue #489 README; this session did not produce a fresh browser run. No native Windows contrast, spoken AT, human design sign-off or pixel-diff is claimed; Page 102 remains an engineering draft.
+
+Detailed source and ownership review: [Issue #424 AI review record — M82](../../reviews/issue-424.md#2026-12-23--basic-shapes-migration-audit-m82).

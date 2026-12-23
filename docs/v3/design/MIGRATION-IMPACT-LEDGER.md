@@ -114,6 +114,7 @@ The following rows were checked against the live GitHub issue state and the link
 | M80 AccordionPanel | #507 | #672 | 2026-12-15 |
 | M81 Chart Dataset | #509 | #674, #675 | 2026-12-15 |
 | M82 Basic Shapes | #489 | #671 | 2026-12-15 |
+- Post-merge disposition (2026-12-23): PR #671 merged into `bluent-v3` as `ef2d92ea31eec46173d81ed0449a2bc65a46b12b` (final head `d2804b2b84b10106819b3c6bb42f7126ac72a3bd`); Issue #489 closed / Project #5 `Done`; exact-head CI 47 pass, 3 conditional skip, 0 fail. Current #424 Release build 0 warnings/errors, full tests 1108/1108, focused DiagramRenderer 16/16. Circle/Line/Rect wrappers unchanged since merge; later showcase edits are #537/#538. Historical Edge WASM evidence remains at issue-489 README; native contrast/spoken AT/human design sign-off/pixel-diff not claimed.
 | M84 CardHeader | #512 | #676 | 2026-12-16 |
 | M85 NavItem | #518 | #678 | 2026-12-16 |
 | M86 DrawingCanvas | #510 | #679 | 2026-12-16 |

@@ -4,7 +4,7 @@
 File: Bluent v3 Design System · Penpot ID b64f6665-c9ab-80b5-8008-c4ac99d9d000.
 Page 102: 98b14eb3-7de9-80c9-8009-19c7e0e0de71.
 Boards: anatomy/API 98b14eb3-7de9-80c9-8009-19c7e1087a4d; geometry/states 98b14eb3-7de9-80c9-8009-19c7e3c09b8f; responsive/RTL/themes/accessibility 98b14eb3-7de9-80c9-8009-19c7e743491f.
-Status: ENGINEERING DESIGN DRAFT. Editable engineering proposal only; no independent human design sign-off or pixel-diff certification.
+Design artifact status: ENGINEERING DESIGN DRAFT (the Penpot page/boards remain editable proposals; no independent human designer sign-off or pixel-diff certification). Delegated AI design-to-code review for Issue #489 was accepted and integrated by PR #671 on 2026-12-15 (merge `ef2d92ea31eec46173d81ed0449a2bc65a46b12b`); Issue #489 is closed and Project #5 Status is `Done`.
 
 ## Scope and ownership
 This issue owns only Circle, Line and Rect public primitive contract/design/demo/docs/tests. They are SVG models registered with a cascading DrawingCanvas.

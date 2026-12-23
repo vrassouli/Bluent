@@ -1220,3 +1220,30 @@ M80 sources: [Accordion v3 reference](../../components/accordion.md), [Accordion
 ### Limitations and disposition
 
 M81 is audited and integrated, not reimplemented. No production-published InteractiveServer Dataset matrix, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical-device test, independent human designer sign-off or exhaustive pixel-diff certification is claimed. The three Page 104 Penpot boards remain engineering artifacts reviewed through delegated AI design-to-code evaluation. No stable 2.x branch, NuGet release or production deployment is authorized by this migration item. PR #745 remains Draft.
+## 2026-12-23 — Basic Shapes migration audit (M82)
+
+**Integration.** Issue #489 / M82 Basic Shapes merged through PR #671 into `bluent-v3` on 2026-12-15. Final PR head `d2804b2b84b10106819b3c6bb42f7126ac72a3bd`; merge commit `ef2d92ea31eec46173d81ed0449a2bc65a46b12b`. Issue #489 is closed and the actual Project #5 Status is `Done`. Exact-head hosted checks: **47 successful, 3 conditional skips, 0 failed** (skips are unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells).
+
+### Source/API and ownership
+
+- The only primitive wrappers in scope are `Circle`, `Line` and `Rect` in `Bluent.UI.Diagrams`. Their source-defined public parameters and model synchronization/disposal remain as recorded in the canonical reference and API inventory. No per-primitive JS/CSS, event, new dependency, or second selection/focus path is introduced.
+- All three wrapper source files are unchanged after the #489 merge. Later changes in `BasicShapes.razor` are separately owned by #537 (Line segment hit-testing) and #538 (Rect initial resize delta); they are not attributed to M82.
+- Shared DrawingCanvas/Diagram/ElementHost, coordinate system, keyboard, pointer, focus and selection ownership remains under #488 / PR #650.
+
+### Current #424 revalidation
+
+- Source task head at capture: `65d95fcc2ccc6d18df17d8f18c2668286f6e3a85`.
+- Focused `DiagramRenderSemanticsTests`: **16/16**.
+- `Bluent.UI.Diagrams` and `Bluent.UI.Demo.Pages` Release builds: each **0 warnings / 0 errors**.
+- Full Release solution build: **0 warnings / 0 errors**. Full suite: **1108/1108**, 0 failed / 0 skipped.
+- A structured manifest and README are retained under `docs/v3/quality/evidence/issue-424/runtime/m82-basic-shapes/`.
+
+### Browser/design evidence boundaries
+
+- The real Edge Debug WebAssembly browser session is historical (VHD-PC4, 2026-12-15): it verified live Circle/Line/Rect geometry updates, desktop 921×920, mobile 390×844 and one-column controls, Dark/RTL specimens without geometry mirroring, and visible keyboard focus. One generic 404 before hard reload did not recur after reload; it remains a transient observation.
+- No second current-head browser run was completed in this revalidation because the local ports tried for temporary hosts were already occupied. No unrelated listener was terminated. Historical browser results are not relabelled as current-head evidence.
+- Penpot Page 102 boards remain `ENGINEERING DESIGN DRAFT`. Delegated AI design-to-code review is recorded, but no independent human designer sign-off or pixel-diff certification is claimed. No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver or physical-device test is claimed.
+
+**Disposition:** M82 is audited and integrated; no further M82 product-source change is indicated. This closes only M82's contribution to Issue #424. PR #745 remains Draft.
+
+Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [delegated AI review](../evidence/issue-489/AI-REVIEW-2026-12-23.md), [current #424 M82 manifest](../evidence/issue-424/runtime/m82-basic-shapes/m82-validation-manifest.json), [M82 Skill](../../../../.agents/skills/bluent-v3-basic-shapes/SKILL.md), [PR #671](https://github.com/vrassouli/Bluent/pull/671).
