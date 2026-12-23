@@ -366,3 +366,12 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - **Skeleton:** adds `Animation : SkeletonAnimation` (`Wave`, `Pulse`, `None`, default Wave); shape and CSS-owned sizing remain. Browser 64/64.
 - Current-source renderer tests: **51/51** on MacBook and Dev01. Browser reports are retained task-level historical evidence, not fresh runs on this aggregate SHA. Native OS contrast/spoken AT and pixel-diff limitations remain explicit.
 - Detailed source classifications and evidence boundaries: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--badge-avatar-tag-spinner-and-skeleton-api-audit-m32m36).
+
+
+## 2026-12-23 — ButtonGroup / Card / ProgressBar API audit (M37–M39)
+
+- **M37 ButtonGroup:** no compiled API delta (one `ChildContent` parameter unchanged); root `role=group` is additive, child-native focus remains sequential. Current renderer **3/3**, retained four-cell browser matrix **96/96**.
+- **M38 Card:** eight direct params, base/member/enum and effective nullable contracts unchanged. Raw `NullableContextAttribute` encoding differs but `ChildContent` and `Href` remain nullable in both. Behavior changes include root semantic mode, Enter/Space action, disabled non-activation and whitespace-only Href becoming absent (`IsNullOrWhiteSpace`). Current renderer **18/18**, retained browser **96/96**.
+- **M39 ProgressBar:** same six direct parameters/enums; Icon referenced assembly version normalizes to the same identity. Additive ARIA/range semantics, edge-case numeric clamp, RTL, reduced-motion and browser-emulated forced-colors only. Current renderer **17/17**, retained browser **48/48**.
+- Browser runs are retained issue evidence, not fresh aggregate #424 runs. No native OS contrast, spoken AT or pixel-diff claim for this slice. PRs #589/#591/#587 and Issues #451/#452/#449 are closed/merged into the unreleased `bluent-v3` line (2026-12-05); canonical docs and Card task Skill now say so.
+- Detailed source classifications and evidence boundaries: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--buttongroup-card-and-progressbar-apisemantics-audit-m37m39).

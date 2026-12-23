@@ -401,3 +401,26 @@ The public API remains stable for Link, RadioGroup/Radio, SelectField, TimeField
 ### Review decision
 
 These five rows are now source/API-reviewed against the pinned 2.x contract. Badge’s `Severe` is additive and preserves the `Sever` ordinal; Avatar’s misspelled parameter is deprecated but retained with explicit precedence; Tag adds exactly one optional parameter; Spinner has no CLR/API delta; Skeleton adds its animation parameter/enum while remaining decorative. The changes are reflected in M32–M36 and the evidence index. This closes only this bounded source/API review slice; the rest of M01–M119, full component visual cascade/pixel parity, native OS/AT acceptance where absent and final product/design sign-off remain open.
+
+
+## 2026-12-23 — ButtonGroup, Card and ProgressBar API/semantics audit (M37–M39)
+
+**Baseline and method.** Compared the pinned five-assembly compiled API snapshots (`public-api-2x.json`, `public-api-3x.json`, `public-api-diff.json`), then checked the component source, task evidence and canonical docs. For Card, raw `NullableContextAttribute` encoding is not treated as a nullable-contract change by itself: effective `NullabilityShape` for each public component parameter was compared.
+
+| Ledger row | Compiled API result | Actual migration surface |
+| --- | --- | --- |
+| M37 ButtonGroup | Same base type; exactly one direct parameter `ChildContent : RenderFragment?`; member and inherited surface retained. Zero effective component API deltas. | Additive root `role=group`; consumers name the group using `aria-label`/`aria-labelledby`; caller role can override default through unmatched attributes. Children remain native focus targets in DOM order. No group-owned selection, roving focus, arrow-key handling, orientation, size, disabled or callback API. |
+| M38 Card | Eight direct parameters, base type, enums, callbacks, members and effective parameter nullability unchanged. `ChildContent` and `Href` are Nullable in both snapshots despite different raw nullable-context encoding. No effective API delta. | Interaction-mode root DOM/AX changes; keyboard activation and disabled semantics; Href now uses `IsNullOrWhiteSpace` instead of `IsNullOrEmpty`, so whitespace-only Href is treated as absent. Href wins over button/checkbox modes. Avoid nested interactive descendants in interactive Card roots; use static/composite Card for independent header/footer actions. |
+| M39 ProgressBar | Same six direct parameters, enum members/defaults, base type and member signatures; zero CLR/API delta. Icon type metadata differs only by assembly version inside referenced `IconDefinition`; normalized identity is unchanged. | Progress range/name semantics, determinate clamp and non-finite handling, indeterminate omits numeric value/width, decorative icon, host-owned task/busy/live announcement. Adds RTL logical fill, reduced-motion and browser-emulated forced-colors CSS. No task/cancel/callback API. |
+
+### Exact focused tests and retained runtime evidence
+
+- Current-source Release renderer tests on MacBook: ButtonGroup **3/3**, Card **18/18**, ProgressBar **17/17**; total **38/38**.
+- Retained component-owned browser matrices are separate historical issue evidence, not new runs on current aggregate #424 SHA: ButtonGroup **96/96** (Chrome/Edge × WASM/production InteractiveServer); Card **96/96** (same four-cell matrix); ProgressBar **48/48** (same four-cell matrix, 12/cell).
+- ButtonGroup matrix includes native child focus/DOM order, grouped corner/seam behavior, RTL and 320px. Card matrix covers root mode roles, Enter/Space/click, selected callbacks, native link and disabled states, tooltip focus, keyboard order, 320px, RTL and browser-emulated forced colors/reduced motion. ProgressBar covers range/name/value, non-finite values, message/icon semantics, determinate/indeterminate layout, RTL, reduced-motion and browser-emulated forced colors.
+- Native OS Contrast Themes, spoken Narrator/NVDA/VoiceOver, controlled screenshot pixel-diff and WCAG certification are not claimed for these three rows. Card Figma boards remain AI REVIEWED · V3 PROPOSAL (Roboto preview; Segoe UI typography not approved); ButtonGroup/ProgressBar Penpot boards are delegated AI-reviewed/accepted, not independent human signatures.
+- GitHub confirms the independent implementation PRs are merged into `bluent-v3` and their Issues are closed: #589 / #451 (merge `4adc0cccc7c0ece6a6ba47a242230f7dcc715685`), #591 / #452 (merge `09e1a6aa7b0ed58a96209cf49015d4b810084cbf`), #587 / #449 (merge `b946a66c422f557b09ecc751cdb6dc0bfcb23d78`), all on 2026-12-05. Those are unreleased v3 integrations, not stable NuGet releases.
+
+### Review decision
+
+M37–M39 preserve their compiled consumer API. The meaningful Card migration is DOM/keyboard/disabled behavior plus the whitespace-Href edge case; ButtonGroup and ProgressBar change semantics/rendering without adding consumer CLR surface. Canonical ButtonGroup/Card/ProgressBar docs and Card task Skill have had stale pre-merge status corrected. The source/API review slice is bounded; remaining M01–M119 reconciliation, complete cascade/pixel parity, native OS/AT and human/product release decision remain open.

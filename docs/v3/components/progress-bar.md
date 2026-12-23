@@ -1,6 +1,6 @@
 # ProgressBar — Bluent v3 component record
 
-> Implementation complete and AI design review accepted for [Issue #449](https://github.com/vrassouli/Bluent/issues/449). Work is isolated to v3/issue-449-progressbar; PR [#587](https://github.com/vrassouli/Bluent/pull/587) targets bluent-v3. The component remains unreleased; the existing [2.x reference](../../components/progress-bar.md) remains authoritative for released consumers.
+> Integrated into the unreleased v3 line. Issue #449 is closed; PR [#587](https://github.com/vrassouli/Bluent/pull/587) was squash-merged into `bluent-v3` on 2026-12-05 as `b946a66c422f557b09ecc751cdb6dc0bfcb23d78`. ProgressBar remains unreleased until the separate Bluent v3 release decision; the existing [2.x reference](../../components/progress-bar.md) remains authoritative for released consumers.
 
 ## Identity
 
@@ -80,4 +80,4 @@ Renderer tests and compilation are not browser, native OS or screen-reader accep
 
 The six direct parameters, enum members and defaults are unchanged. Invariant-culture CSS formatting is retained. DOM changes add progress range semantics and a visible-message naming relationship. Consumers depending on private descendant markup should recheck selectors. No 2.x docs, source or package is changed.
 
-Project #5 Status is Review and PR #587 is the review handoff. Penpot Page 71 boards are AI REVIEWED · DESIGN ACCEPTED after live PNG export inspection; this is delegated AI design acceptance, not a human sign-off. No automated pixel-diff, native OS contrast or spoken screen-reader acceptance is claimed. Do not mark Done until PR #587 is accepted and merged into bluent-v3.
+Issue #449 is closed and PR #587 was squash-merged into `bluent-v3` on 2026-12-05 as `b946a66c422f557b09ecc751cdb6dc0bfcb23d78`. Penpot Page 71 boards are AI REVIEWED · DESIGN ACCEPTED after live PNG export inspection; this is delegated AI design acceptance, not a human sign-off. No automated pixel-diff, native OS contrast or spoken screen-reader acceptance is claimed. ProgressBar remains part of the unreleased v3 line until the separate v3 release decision.
