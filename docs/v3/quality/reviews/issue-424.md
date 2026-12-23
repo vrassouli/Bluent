@@ -1347,3 +1347,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical touch, human designer sign-off, pixel-diff and WCAG certification are not claimed. Penpot page 112 remains an AI-reviewed editable design artifact.
 
 **Disposition:** M92 is audited and integrated. This closes only M92's contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — CardPreview migration audit (M93)
+
+**Integration.** PR #690 merged Issue #515 into `bluent-v3` on 2026-12-17 (final PR head `29bac70abe3b1fa588853bea1fb567888ae9eaaa`; merge commit `06f0fde2580ddfa9cfce50d19888305c192b06ca`). Issue #515 is closed and Project #5 Status is `Done`.
+
+- Final PR-head CI aggregation: **61 success, 4 skipped, 1 cancelled, 0 failures**. The cancelled job is WebKit/macOS InteractiveServer D2-D5 on final head `29bac70` (run 50067423908). WebKit **35/35** passed on earlier implementation head `888b41fb461a7ec2d30d4923d8126f7e8245eb94` (run 49905269944 / job 154078273799); do not attribute it to final PR head.
+- Current checkout `CardPreviewRenderTests`: **12/12**, Sass passes. Historical full Release solution build **0 warnings / 0 errors**; full solution tests **869/869**.
+- No post-merge diff in CardPreview source, `_card.scss`, focused tests, dedicated showcase or route. No CardPreview implementation/API delta was introduced after merge.
+- CardPreview remains presentational with exactly `ChildContent` and `Logo` fragment slots; parent Card owns chrome, size, appearance, orientation, theme, focus, keyboard and whole-card semantics. Media uses available inline width and clips overflow; no forced crop/aspect ratio/height.
+- Residual: native OS Contrast Themes, physical touch, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off, pixel-diff and WCAG certification are not claimed. Penpot page 114 remains an editable engineering proposal with delegated AI review only.
+
+**Disposition:** M93 is audited and integrated. This closes only M93’s contribution to Issue #424; PR #745 remains Draft.

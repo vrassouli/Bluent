@@ -1,6 +1,6 @@
 # CardPreview — v3 implementation record (#515)
 
-> Development-only, unreleased v3 task branch. This page documents the source-compatible CardPreview composition slot on v3/issue-515-cardpreview, targeting bluent-v3. It is not a stable package contract. The existing 2.x Card documentation remains authoritative for released consumers.
+> **Integrated into `bluent-v3` via PR #690 · unreleased.** Issue #515 is closed. This page documents the source-compatible CardPreview composition slot for v3; the existing 2.x Card documentation remains authoritative for released consumers.
 
 ## Identity
 
@@ -82,4 +82,4 @@ Existing 2.x source, documentation, assets, Dev, main, stable releases, deployme
 
 ## Acceptance status
 
-The current source-derived contract and focused renderer suite are recorded in [Issue #515 evidence](../quality/evidence/issue-515/README.md). Browser parity, exact-head hosted CI and final review are tracked there and must be completed before the GitHub Project item moves to Review.
+The current source-derived contract and focused renderer suite are recorded in [Issue #515 evidence](../quality/evidence/issue-515/README.md). Browser parity and exact-head hosted CI are recorded there. PR #690 is merged, Issue #515 is closed and Project #5 Status is Done; final-head WebKit cancellation and earlier successful implementation-head WebKit evidence are distinguished explicitly.

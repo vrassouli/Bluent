@@ -1,6 +1,6 @@
 # CardPreview — design and API contract (#515)
 
-> Editable engineering proposal · AI review in progress · not human designer sign-off.
+> **Integrated into `bluent-v3` via PR #690 · delegated AI review complete.** The Penpot board remains an editable engineering proposal, not independent human designer sign-off or pixel-diff certification.
 
 ## Provenance
 
