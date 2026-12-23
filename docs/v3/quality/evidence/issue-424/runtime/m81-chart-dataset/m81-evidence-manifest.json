@@ -1,0 +1,73 @@
+{
+  "issue": 424,
+  "milestone": "M81 Chart Dataset",
+  "capturedAt": "2026-12-23T17:49:34.8051275+03:30",
+  "taskBranch": "v3/issue-424-migration-path",
+  "taskHead": "25c2221e70e4fcf32cf6e505d22723275b7bbbc5",
+  "lastProductCodeCommit": "b88f254d8caba3f6cafa7e7426d411a2ffc9d66a",
+  "m81Integration": {
+    "issue": 509,
+    "project5Status": "Done",
+    "pr674": {
+      "head": "0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6",
+      "merge": "2d301902ce10d0020589700a09dfc692c8f0c009",
+      "successfulChecks": 47,
+      "skippedChecks": 3,
+      "failedChecks": 0
+    },
+    "pr675": {
+      "head": "bc956ca45b7c412b8048dcc9957614f8981c274b",
+      "merge": "c315fa9f83ae0bfdc7a01317d1c1336e0fda5592",
+      "successfulChecks": 38,
+      "skippedChecks": 3,
+      "failedChecks": 0
+    }
+  },
+  "currentValidation": {
+    "focusedDatasetAndChartComposition": {
+      "passed": 14,
+      "failed": 0
+    },
+    "fullReleaseBuild": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "fullReleaseTests": {
+      "passed": 1108,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chartsReleaseBuild": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "demoPagesReleaseBuild": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "chartTypeScriptViteBuild": "passed",
+    "npmAuditVulnerabilities": 0,
+    "edgeDebugWebAssembly": {
+      "passed": 7,
+      "failed": 0,
+      "runtimeExceptions": 0,
+      "report": "current-edge-webassembly-dataset-key-alignment.json",
+      "screenshot": "current-edge-webassembly-dataset-key-alignment.png",
+      "assertions": [
+        "Non-empty Chart.js canvas",
+        "Chart-owned canvas accessible name/role/focus",
+        "Semantic Month/Actual/Forecast companion table",
+        "Missing categories produce chart gaps and em-dash values",
+        "Native update button and table caption",
+        "Both typed Dataset snapshots update and table refreshes",
+        "No page-level horizontal overflow at 320px"
+      ]
+    }
+  },
+  "scopeNotes": [
+    "Dataset.cs has no source diff since the #509 merge.",
+    "Subsequent Chart.cs changes are owned by later #535 and #530 work; not attributed to M81.",
+    "No production-published InteractiveServer Dataset matrix, native Windows Contrast Themes, spoken AT, physical device or independent human design/pixel-diff evidence is claimed.",
+    "Original Issue #509 runtime report was independently checked and contains 7/7 assertions; the old README 8/8 figure was a typo."
+  ]
+}

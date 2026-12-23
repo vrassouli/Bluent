@@ -1,6 +1,6 @@
 # Chart Dataset design and API contract (#509)
 
-> Issue-specific engineering design proposal. The editable boards are source-owned Penpot artifacts, not human designer sign-off. Chart Dataset is an extension of Chart.js composition, not a stock Microsoft Fluent 2 control.
+> **Delegated AI engineering design review accepted and integrated:** PR #674 merged into `bluent-v3` on 2026-12-15 (merge `2d301902ce10d0020589700a09dfc692c8f0c009`); PR #675 merged the completion Skill follow-up (merge `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592`). Issue #509 is closed / Project #5 Status `Done`. The editable boards remain engineering design artifacts, not independent human designer sign-off or pixel-diff certification. Chart Dataset is an extension of Chart.js composition, not a stock Microsoft Fluent 2 control.
 
 ## Identity and design provenance
 
@@ -80,7 +80,7 @@ The source-backed showcase is `src/Bluent.UI.Demo.Pages/Pages/Components/Charts.
 
 The dedicated “Dataset key alignment” example has two series with different month keys, a Bar/Line mixed composition, nullable decimal values, a native companion table and an update action. It demonstrates the parent's shared key order and missing-key null behavior without introducing a public API.
 
-Implementation parity is judged against this contract and the three page-104 boards. Record exact tested code revisions and any mismatch in `docs/v3/quality/evidence/issue-509/README.md`. The design remains an engineering proposal until separately accepted; do not relabel the page or boards as approved merely because the implementation or build passes.
+Implementation parity is judged against this contract and the three page-104 boards. Record exact tested code revisions and any mismatch in `docs/v3/quality/evidence/issue-509/README.md`. The delegated AI engineering design review is accepted for the Issue #509 task. Do not describe the boards as independently human-approved or pixel-diff-certified.
 
 ## Acceptance checklist
 
@@ -93,4 +93,11 @@ Implementation parity is judged against this contract and the three page-104 boa
 - [x] Charts package and Demo.Pages Release builds pass with warnings as errors.
 - [x] Docs, task Skill, migration, API/asset inventory and evidence are current.
 - [x] Delegated AI source/diff/API/accessibility/design review is retained for exact implementation commit `df81934664cc7cb18d42fc42f06cf1b4f8174d7b` in [AI-REVIEW-2026-12-15.md](../quality/evidence/issue-509/AI-REVIEW-2026-12-15.md); browser/visual evidence and residual limits are recorded.
-- [ ] PR targeting `bluent-v3` passes exact-head hosted CI.
+- [x] PR #674 targeting `bluent-v3` passed exact-head hosted CI (47 successful checks, 3 unrelated conditional skips, 0 failed); PR #675 completion Skill follow-up also passed (38 successful checks, 3 unrelated conditional skips, 0 failed).
+## Post-merge and current #424 verification (2026-12-23)
+
+PR #674 merged the task into `bluent-v3` as `2d301902ce10d0020589700a09dfc692c8f0c009` (final PR head `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`); PR #675 merged the completion Skill follow-up as `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592` (final head `bc956ca45b7c412b8048dcc9957614f8981c274b`). Issue #509 is closed and Project #5 Status is Done. Exact-head CI had no failed checks on either PR.
+
+Current Issue #424 revalidation: Dataset + Chart composition focused tests **14/14**; full Release suite **1108/1108**; full Release build **0 warnings / 0 errors**; Charts and Demo.Pages Release builds **0 warnings / 0 errors**; Chart TypeScript/Vite build passed; `npm audit` found 0 vulnerabilities. A fresh Edge Debug WASM run on the current #424 source passed **7/7** and is retained with JSON/PNG at `docs/v3/quality/evidence/issue-424/runtime/m81-chart-dataset/`.
+
+`Dataset.cs` has no post-merge source delta. Parent `Chart.cs` subsequently evolved under issues #535 and #530; those parent changes are not attributed to M81. This current-suite and focused revalidation covers the present integrated parent/child state. A production-published InteractiveServer Dataset matrix, native OS contrast, spoken screen-reader run and independent human design/pixel-diff certification remain unclaimed.

@@ -676,3 +676,12 @@ Verification: focused Renderer tests **17/17**; UI, Demo.Pages and production SS
 The current-source native report/screenshots plus the original four-cell matrix are retained under `runtime/m80-accordion/`. PR #672 merged into `bluent-v3` on 2026-12-15 (final head `09d830fed09386af006cf29be405d04c1a2d4549`, merge `4fc30dee68be412a0d79e9fa99f9554c497ba079`); Issue #507 is closed and Project #5 is Done. The design review is AI-performed; no independent human designer sign-off, exhaustive pixel-diff, or spoken Narrator/NVDA/VoiceOver result is claimed.
 
 Detailed source, public API, lifecycle, design, merge and evidence analysis: [Issue #424 AI review record — M80](../../reviews/issue-424.md#2026-12-23--accordionpanel-migration-audit-m80).
+## 2026-12-23 — Chart Dataset audit (M81)
+
+M81 / Issue #509 is already integrated by PR #674 (`2d301902ce10d0020589700a09dfc692c8f0c009`) with the completion Skill follow-up PR #675 (`c315fa9f83ae0bfdc7a01317d1c1336e0fda5592`). Both exact-head CIs passed without failures; Issue #509 is closed and Project #5 Status Done.
+
+Current #424 checks: full Release build 0 warnings/errors; full suite 1108/1108; focused Dataset+Chart composition 14/14; Charts and Demo.Pages Release builds 0 warnings/errors; Chart TS/Vite build passed; npm audit 0 vulnerabilities; current-head Edge Debug WASM demo probe 7/7 with zero runtime JS exceptions. It covered canvas accessibility, semantic table, missing keys, updates and responsive 320px layout.
+
+Evidence and structured manifest: `runtime/m81-chart-dataset/`. The `Dataset.cs` source has no post-merge diff; parent `Chart.cs` additions later belong to #535/#530. No separate production InteractiveServer Dataset matrix, native OS contrast or spoken AT run is claimed; no human designer signature or pixel-diff certification is claimed.
+
+Detailed API, source-boundary, merge and test analysis: [Issue #424 AI review record — M81](../../reviews/issue-424.md#2026-12-23--chart-dataset-migration-audit-m81).

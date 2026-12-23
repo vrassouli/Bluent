@@ -1199,3 +1199,24 @@ M79 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md),
 - **M80 disposition: audited and integrated.** PR #672 merged into `bluent-v3` on 2026-12-15; Issue #507 closed and real Project #5 Status is Done. This closes only M80 within Issue #424. No spoken Narrator/NVDA/VoiceOver result is claimed; native High Contrast is a single Edge/InteractiveServer OS run, not a four-cell native OS matrix. No human designer sign-off or exhaustive pixel-diff certification is claimed. PR #745 remains Draft.
 
 M80 sources: [Accordion v3 reference](../../components/accordion.md), [AccordionPanel design/API contract](../../design/ACCORDIONPANEL-DESIGN-AND-API-CONTRACT.md), [compiled API migration review](../../design/ACCORDIONPANEL-API-MIGRATION-REVIEW.md), [task Skill](../../../../.agents/skills/bluent-v3-accordion-panel/SKILL.md), [Issue #507 evidence](../evidence/issue-507/README.md), fresh #424 evidence `../evidence/issue-424/runtime/m80-accordion/`, and [PR #672](https://github.com/vrassouli/Bluent/pull/672).
+## 2026-12-23 — Chart Dataset migration audit (M81)
+
+**Scope and integration.** M81 / Issue #509 is a previously accepted declarative Chart child whose migration impact is primarily source/API inventory, documentation, demo, tests and evidence. PR #674 merged into `bluent-v3` on 2026-12-15 as `2d301902ce10d0020589700a09dfc692c8f0c009` (final PR head `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`). PR #675 merged the completion Skill follow-up as `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592` (final head `bc956ca45b7c412b8048dcc9957614f8981c274b`). Issue #509 is closed; Project #5 Status is Done. Exact-head checks: PR #674 47 success / 3 conditional skip / 0 failed; PR #675 38 success / 3 conditional skip / 0 failed.
+
+### API and source ownership
+
+- `Dataset<Tkey,Tvalue>` remains an invisible declarative `ComponentBase` child of `Chart`, with the existing source-defined generic `Data` and visual configuration parameters. It has no standalone DOM, visual base, focus, event, JS module, CSS, new package dependency or new public API delta in #509.
+- `Dataset.cs` has no source diff after merge `2d301902...`; #509 adds no independent dataset sort. Parent Chart owns registration order, category merge, Chart.js configuration/reconciliation, canvas accessibility and lifecycle. Issue #411's ordering algorithm belongs to Chart composition #486.
+- Later parent `Chart.cs` changes after M81 came from #535 (`85b7de1457c4b67204077def1e95d41de186bbee`) and #530 (`37b5677855b7018157797cb3f046f96927aab435`); these are not attributed to M81. The resulting current state is validated by the full suite and focused parent/Dataset tests.
+
+### Current Issue #424 verification
+
+- Current task head at capture: `25c2221e70e4fcf32cf6e505d22723275b7bbbc5`; last product-code-bearing commit `b88f254d8caba3f6cafa7e7426d411a2ffc9d66a` (later #424 change was documentation/evidence-only).
+- Focused Dataset + Chart composition tests **14/14**; full Release build **0 warnings / 0 errors**; full Release suite **1108/1108**, 0 failed / 0 skipped.
+- Charts and Demo.Pages Release builds each **0 warnings / 0 errors**; Chart TypeScript/Vite build passed; `npm audit` found **0 vulnerabilities**. Generated `dist` files were restored after the build.
+- Fresh current-head Edge Debug WebAssembly demo probe **7/7**, zero runtime JS exceptions: non-empty Chart canvas; Chart-owned canvas role/name/focus; semantic native table; missing-key gap and em-dash behavior; update action and caption; both typed snapshots/table refresh; 320px no page-level horizontal overflow. JSON/PNG and manifest: `docs/v3/quality/evidence/issue-424/runtime/m81-chart-dataset/`.
+- Historical #509 JSON was inspected and contains 7 assertions (7/7); a stale 8/8 label in its README was a typo and has been corrected.
+
+### Limitations and disposition
+
+M81 is audited and integrated, not reimplemented. No production-published InteractiveServer Dataset matrix, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical-device test, independent human designer sign-off or exhaustive pixel-diff certification is claimed. The three Page 104 Penpot boards remain engineering artifacts reviewed through delegated AI design-to-code evaluation. No stable 2.x branch, NuGet release or production deployment is authorized by this migration item. PR #745 remains Draft.

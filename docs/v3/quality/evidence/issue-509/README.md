@@ -1,6 +1,6 @@
 # Issue #509 — Chart Dataset evidence
 
-> Implementation checkpoint. Focused tests, the full Release build/test suite, documentation contracts and a live Edge WebAssembly demo probe are green. This is still an active task until the exact PR head passes hosted CI and delegated review.
+> **Completed and merged:** PR #674 merged into `bluent-v3` on 2026-12-15 (final task head `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`, merge `2d301902ce10d0020589700a09dfc692c8f0c009`). PR #675 merged the completion Skill follow-up (final head `bc956ca45b7c412b8048dcc9957614f8981c274b`, merge `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592`). Issue #509 is closed and Project #5 Status is `Done`. This is v3 integration only; it is not a stable 2.x or NuGet release.
 
 ## Identity and isolation
 
@@ -8,9 +8,9 @@
 - Parent Epic: https://github.com/vrassouli/Bluent/issues/416
 - Related Chart composition: [#486](https://github.com/vrassouli/Bluent/issues/486)
 - Related ordering report: [#411](https://github.com/vrassouli/Bluent/issues/411)
-- GitHub Project: Bluent Project #5; workflow status: **In progress**
-- Branch: `v3/issue-509-chart-dataset`, created from the current `bluent-v3` head
-- PR: not yet created
+- GitHub Project: Bluent Project #5; actual workflow status: **Done** (verified after both PR merges).
+- Historical task branch: `v3/issue-509-chart-dataset`, created from `bluent-v3` and deleted after merge.
+- PRs: [#674](https://github.com/vrassouli/Bluent/pull/674) (implementation/demo/tests) and [#675](https://github.com/vrassouli/Bluent/pull/675) (completion Skill metadata); both merged into `bluent-v3`.
 - Delegated AI review: [AI-REVIEW-2026-12-15.md](AI-REVIEW-2026-12-15.md), exact reviewed implementation commit df81934664cc7cb18d42fc42f06cf1b4f8174d7b; no blocking findings, residual limits retained.
 - Stable `Dev`/main/v2.x source, generated release assets, stable NuGet, tags and deployments: unchanged
 
@@ -64,7 +64,7 @@ The boards are editable engineering design proposals. They are not independent h
 | v3 Skill contract | **Passed; 0 findings** | `check_v3_skill_contract.py`. |
 | Markdown links | **Passed; 480 files scanned** | `check_markdown_links.py`. |
 | Git whitespace check | **Passed** | `git diff --check`. |
-| Live browser probe | **8/8 passed** | Microsoft Edge headless CDP, fresh Debug Blazor WebAssembly host at `/components/charts`; see JSON/PNG in `runtime/`. |
+| Live browser probe | **7/7 passed** | Microsoft Edge headless CDP, fresh Debug Blazor WebAssembly host at `/components/charts`; see JSON/PNG in `runtime/`. |
 
 ### Live Edge WebAssembly assertions
 
@@ -80,10 +80,29 @@ Browser report: `runtime/edge-webassembly-dataset-key-alignment.json`; screensho
 
 ## Review limits and remaining gates
 
-- Browser evidence is a local Edge **Debug WebAssembly** run. A separate production-published InteractiveServer matrix is not claimed.
+- The original #509 browser evidence is a local Edge **Debug WebAssembly** run (7/7). A separate production-published InteractiveServer matrix is not claimed.
 - Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output, physical-device testing and pixel-diff design certification were not performed.
 - Penpot boards are engineering proposals, not a human designer approval.
-- Exact final commit SHA, PR link, exact-head hosted CI and delegated AI review record are to be added after push/PR.
-- Keep the issue **In progress** until the reviewable PR and evidence are attached, then move to Review. Do not mark Done or close #509 before accepted merge into `bluent-v3`.
+- Historical pre-merge checkpoint above was superseded by the merged PR records and completion addendum below.
+- Issue #509 is already closed after accepted merge into `bluent-v3`; Project #5 Status is `Done`.
 
 No merge into `Dev`/main/stable, stable package publication, tag or deployment is authorized by this task.
+## Post-merge and current #424 revalidation (2026-12-23)
+
+### Accepted delivery
+
+- PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged on 2026-12-15. Final PR head: `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`; merge commit: `2d301902ce10d0020589700a09dfc692c8f0c009`.
+- PR [#675](https://github.com/vrassouli/Bluent/pull/675) merged the documentation-only completion Skill follow-up on 2026-12-15. Final PR head: `bc956ca45b7c412b8048dcc9957614f8981c274b`; merge commit: `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592`.
+- Exact-head checks: PR #674 **47 success, 3 conditional skips, 0 failed**; PR #675 **38 success, 3 conditional skips, 0 failed**. The skips were unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells. Issue #509 closed at 2026-12-15 and Project #5 Status is `Done`.
+- The historical task branch `v3/issue-509-chart-dataset` was deleted after merge. No 2.x/stable branch, NuGet package or release was changed by this task.
+
+### Revalidation on the current Issue #424 source tree
+
+- Current task branch head at revalidation: `25c2221e70e4fcf32cf6e505d22723275b7bbbc5`; last product-code-bearing baseline: `b88f254d8caba3f6cafa7e7426d411a2ffc9d66a` (intervening #424 commit is documentation/evidence-only).
+- Focused Dataset + parent Chart composition tests: **14/14**. Full Release solution build: **0 warnings / 0 errors**. Full Release suite: **1108/1108**, 0 failed / 0 skipped.
+- `Bluent.UI.Charts` and `Bluent.UI.Demo.Pages` Release builds each passed with warnings as errors: **0 warnings / 0 errors**. Chart TypeScript/Vite bundle build passed and `npm audit` found **0 vulnerabilities**; generated `dist` output was restored and is not part of this evidence update.
+- A fresh Microsoft Edge Debug WebAssembly run on the current #424 source passed **7/7**: live Chart canvas, Chart-owned canvas naming/focus, semantic companion table, missing-key gaps/em-dash representation, native update button/caption, both Dataset snapshots/table refreshing after update, and no page-level horizontal overflow at 320px. No runtime JavaScript exception was recorded. The current report and screenshot are under `docs/v3/quality/evidence/issue-424/runtime/m81-chart-dataset/`.
+- The original #509 report also contains 7 assertions (7/7); the earlier `8/8` README figure was a documentation typo and is corrected here.
+- Scope boundary: `Dataset.cs` is unchanged after the #509 merge. Subsequent edits to the parent `Chart.cs` belong to later Chart issues #535 and #530, not to M81. The current full suite and focused parent/Dataset tests cover the resulting integrated state. No separate production-published InteractiveServer Dataset matrix, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical-device run or independent human designer/pixel-diff certification is claimed.
+
+Earlier implementation-in-progress language in this file records the pre-merge checkpoint only; the merge and current status above are authoritative.
