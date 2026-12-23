@@ -1335,3 +1335,15 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: Penpot board remains DRAFT without independent human designer sign-off/pixel-diff; native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. No full accessibility conformance or human approval is claimed.
 
 **Disposition:** M91 is audited and integrated. This closes only M91’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — ToolbarButton migration audit (M92)
+
+**Integration.** PR #686 merged Issue #522 into `bluent-v3` on 2026-12-16 (final PR head `88ce99fb6b9a445e0407b6b3a66505f89b25e077`; merge commit `0d34d5e706f10a6a0121f5d245b5438385d33298`). Issue #522 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **62 successes, 4 conditional skips, 0 failures**.
+
+- The only additive direct ToolbarButton API is `Size : ButtonSize`, default `Medium`, forwarded to primary Button only. Existing parameters and `ToolbarButtonAppearance` remain unchanged. Overflow MenuItem sizing remains menu-owned. No other component API, token, JS module or package dependency changed under #522.
+- Current `ToolbarRenderSemanticsTests`: **14/14**. Historical full Release solution build: **13 projects, 0 warnings / 0 errors**; tests **853/853**. Compiled API regression **31/31**; Issue #418 additive API ledger **8/8**. Docs/Skill contracts, 528-file Markdown links and public inventory passed. Sass passed with pre-existing legacy import/function deprecation warnings.
+- Browser acceptance **112/112**: Chrome/Edge × WebAssembly/production InteractiveServer; 27 per WASM cell, 29 per Server cell. All 3 appearances × 3 sizes and physical rendered heights 24/32/40px verified. Both Server sessions had SignalR WebSocket 101 and exercised the live Save callback. QA cleanup 11 owned / 0 remaining.
+- `ToolbarButton.cs` and focused tests have no post-merge diff. PR #697 / Issue #528 adds shared `.bui-toolbar-button` focus-visible, Dark, forced-colors and reduced-motion styles, a follow-on stylesheet change not part of #522's Size implementation. PR #687 modifies demo size interactivity, PR #703 / #529 adds ToolbarDivider demo content, and PR #743 / #421 adds route/showcase coverage; these remain separately attributed.
+- Parent Toolbar continues to own roving focus/navigation/RTL; Overflow owns relocation; Popover/MenuList own popup and menu traversal. ToolbarButton does not add duplicate keyboard/menu ownership.
+- Residual: native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical touch, human designer sign-off, pixel-diff and WCAG certification are not claimed. Penpot page 112 remains an AI-reviewed editable design artifact.
+
+**Disposition:** M92 is audited and integrated. This closes only M92's contribution to Issue #424; PR #745 remains Draft.

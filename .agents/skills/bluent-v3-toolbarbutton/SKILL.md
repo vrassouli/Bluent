@@ -1,6 +1,6 @@
 # Bluent v3 ToolbarButton — Issue #522 implementation Skill
 
-> Task-specific handoff for `v3/issue-522-toolbar-button`, targeting `bluent-v3` only. ToolbarButton v3 is unreleased; existing 2.x references remain authoritative for released packages.
+> **Completed and integrated:** PR [#686](https://github.com/vrassouli/Bluent/pull/686) merged Issue #522 into `bluent-v3` on 2026-12-16 (final head `88ce99fb6b9a445e0407b6b3a66505f89b25e077`; merge `0d34d5e706f10a6a0121f5d245b5438385d33298`). Issue #522 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; existing 2.x references remain authoritative for released packages.
 
 ## Sources of truth
 
@@ -9,7 +9,7 @@
 - Canonical ToolbarButton reference: `docs/v3/components/toolbar-button.md`
 - Design/API contract: `docs/v3/design/TOOLBAR-BUTTON-DESIGN-AND-API-CONTRACT.md`
 - API/asset inventory: `docs/v3/design/TOOLBAR-BUTTON-API-ASSET-INVENTORY.md`
-- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M91
+- Migration: `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`, M92
 - Evidence: `docs/v3/quality/evidence/issue-522/README.md`
 - Owned Penpot file: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 112 `9496bca2-43d8-8054-8008-1b00c81f6618`; boards `9496bca2-43d8-8054-8008-1b00f0a67ba6`, `9496bca2-43d8-8054-8008-1b0113eaf2e3`, `9496bca2-43d8-8054-8008-1b0118619371`.
 - Source: `src/Bluent.UI/Components/ToolbarComponent/ToolbarButton.cs`.
@@ -56,4 +56,13 @@ For runtime acceptance, exercise `/components/toolbars` in Chrome/Edge on WebAss
 
 ## Release boundary
 
-All work remains on `v3/issue-522-toolbar-button`; PR base is `bluent-v3` only. Never merge to Dev/main/stable/2.x, publish stable NuGet packages or deploy from this task. Project #5 uses Backlog → Ready → In progress → Review → Done; Review requires a reviewable PR and exact-head evidence, and Done requires accepted merge into `bluent-v3` and issue closure. AI-performed design/technical review must be labelled accurately; never claim a human designer/reviewer signed off.
+Historical task branch `v3/issue-522-toolbar-button` was merged into `bluent-v3` via PR #686; no implementation remains pending for #522. This is unreleased v3 integration, not a stable 2.x/NuGet release. Keep subsequent v3 work isolated from Dev/main/stable/2.x; never publish or deploy without explicit final approval. AI-performed design/technical review must be labelled accurately; no human designer/reviewer sign-off is claimed.
+
+## Post-merge audit (2026-12-23)
+
+- PR #686 final head `88ce99fb6b9a445e0407b6b3a66505f89b25e077` merged as `0d34d5e706f10a6a0121f5d245b5438385d33298` on 2026-12-16. Issue #522 is closed; Project #5 Status is `Done`. Exact-head hosted CI: **62 successes, 4 conditional skips, 0 failures**.
+- The sole additive public component API is `ToolbarButton.Size : ButtonSize`, default `Medium`, forwarded to the primary Button only. Existing ToolbarButton parameters and `ToolbarButtonAppearance` values remain unchanged; the Overflow MenuItem retains menu-owned sizing/semantics. Current checkout `ToolbarRenderSemanticsTests`: **14/14**.
+- Historical final Release solution build: **13 projects, 0 warnings / 0 errors**; full tests **853/853**, 0 failed / 0 skipped. Docs/Skill contracts and 528-file Markdown links passed; public API inventory passed. Compiled CLR regression **31/31** and Issue #418 additive-ledger regression **8/8**. Current Sass build passes (existing Sass deprecation notices from legacy imports remain).
+- Dedicated `/components/toolbars` browser matrix: **112/112** across Chrome/Edge × WebAssembly/production InteractiveServer (27 assertions per WASM cell, 29 per Server cell). Size heights 24/32/40px and Default/Primary/Subtle appearances verified; both Server cells established SignalR WebSocket 101 and invoked the Save callback with live status update. Browser cleanup reported 11 owned / 0 remaining.
+- Post-merge attribution: PR #697 / Issue #528 later added shared `.bui-toolbar-button` focus-visible, Dark focus, forced-colors and reduced-motion rules in `_toolbar-button.scss`; this is a follow-on shared-style change, not the `Size` API implementation from #522. `Toolbars.razor` later received demo-only updates via PR #687 (interactive size examples), PR #703 / Issue #529 (ToolbarDivider) and PR #743 / Issue #421 (component Demo coverage); `ToolbarButtonShowcase.razor` belongs to #743. `ToolbarButton.cs` and `ToolbarRenderSemanticsTests.cs` have no post-merge diff.
+- Penpot Page 112 boards were inspected as editable engineering proposals and received delegated AI design review, not human designer sign-off or pixel-diff certification. Browser evidence does not claim spoken Narrator/NVDA/VoiceOver, native Windows Contrast Themes, physical touch or WCAG certification.

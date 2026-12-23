@@ -1,6 +1,6 @@
 # ToolbarButton — Bluent v3 component reference (#522)
 
-> **Unreleased v3 component work.** This reference describes the implementation on `v3/issue-522-toolbar-button`, targeting `bluent-v3`. Existing 2.x Toolbar documentation remains authoritative for released packages.
+> **Integrated into `bluent-v3` via PR #686 · unreleased.** Issue #522 is closed. Existing 2.x Toolbar documentation remains authoritative for released packages.
 
 ## Purpose and composition
 

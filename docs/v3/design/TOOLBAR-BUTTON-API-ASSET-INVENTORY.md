@@ -1,6 +1,6 @@
 # ToolbarButton — public API and asset inventory (#522)
 
-> Source inventory for unreleased task branch `v3/issue-522-toolbar-button`.
+> Post-merge source/API inventory for Issue #522; integrated by PR #686 into `bluent-v3` on 2026-12-16. The integration remains unreleased.
 
 ## Public surface
 

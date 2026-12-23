@@ -1,6 +1,6 @@
 # ToolbarButton #522 — evidence ledger
 
-> **Implementation and delegated AI review complete locally · unreleased · task branch `v3/issue-522-toolbar-button` · PR base `bluent-v3` only.** Awaiting final hosted PR CI before moving Project #5 to Review.
+> **Completed and integrated:** PR [#686](https://github.com/vrassouli/Bluent/pull/686) merged Issue #522 into `bluent-v3` on 2026-12-16 (final head `88ce99fb6b9a445e0407b6b3a66505f89b25e077`; merge `0d34d5e706f10a6a0121f5d245b5438385d33298`). Issue #522 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration, not a stable 2.x/NuGet release.
 
 ## Design provenance and review
 
@@ -88,5 +88,14 @@ The four retained browser reports remain **112/112** successful: Chrome/Edge Web
 
 - This is delegated AI technical/design review; no human reviewer/designer signature is claimed.
 - Browser/AX inspection is not spoken Narrator/NVDA/VoiceOver acceptance, native Windows Contrast Themes testing, physical touch-device testing, pixel-diff certification or WCAG certification.
-- Exact-head hosted GitHub Actions and PR review remain before Project #5 can move to Review. Done requires accepted merge into `bluent-v3` and issue closure.
+- Exact-head hosted PR #686 CI completed on `88ce99fb6b9a445e0407b6b3a66505f89b25e077`: **62 successes, 4 conditional skips and 0 failures**. PR #686 is merged, Issue #522 is closed and Project #5 Status is `Done`.
 - Existing 2.x assets/docs/packages and stable Dev/main/deployments remain untouched.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #686 final head `88ce99fb6b9a445e0407b6b3a66505f89b25e077` merged as `0d34d5e706f10a6a0121f5d245b5438385d33298` on 2026-12-16. Issue #522 is closed and Project #5 Status is `Done`.
+- Exact-head hosted CI: **62 successes, 4 conditional skips, 0 failures**. PR #685 is a separate CardFooter documentation sync and is not the implementation PR for #522.
+- Current focused tests `ToolbarRenderSemanticsTests`: **14/14**. Historical current-snapshot Release solution build: **13 projects, 0 warnings / 0 errors**; tests **853/853**; compiled API regression **31/31**; Issue #418 additive ledger **8/8**. Current Sass build passes, with existing legacy import/function deprecation notices.
+- Four-browser/render-mode matrix: **112/112**, Chrome/Edge × WebAssembly/production InteractiveServer (27 each WASM, 29 each Server). Verified all three appearances and 24/32/40px sizes; SignalR WebSocket 101 and live Save callback in both Server sessions; runner cleanup 11 owned / 0 remaining.
+- After-merge ownership: PR #697 / Issue #528 added shared focus-visible/Dark/forced-colors/reduced-motion rules to `_toolbar-button.scss`; PR #687 made demo size examples interactive; PR #703 / #529 added ToolbarDivider demo material; PR #743 / #421 added component Demo route/showcase coverage. These do not change the `ToolbarButton.Size` implementation. `ToolbarButton.cs` and focused tests have no post-merge diff.
+- No spoken AT, native Windows Contrast Themes, physical touch, human designer sign-off, pixel-diff or WCAG certification is claimed. The Penpot Page 112 boards remain editable, AI-reviewed engineering proposals.
