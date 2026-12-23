@@ -596,3 +596,27 @@ Design provenance is the owned Bluent v3 Design System Penpot Page 95 and its th
 The original Issue #487 runtime/native evidence was restored after copying; fresh M76 files live only in this Issue #424 folder. The native Windows contrast setting was restored exactly and the isolated NVDA run is no longer active. This component-specific audit has no blocking M76 finding, but it is not a four-cell Chrome/Edge × WASM/InteractiveServer matrix, does not claim physical keyboard hardware or Narrator/VoiceOver coverage, and does not close the full Issue #424 migration, CSS/cascade, consumer matrix or full-suite gates. Issue #424 remains In Progress and PR #745 remains Draft.
 
 Detailed source/API, lifecycle, design and evidence review: [Issue #424 AI review record — M76](../../reviews/issue-424.md#2026-12-23--gauge-migration-audit-m76).
+## 2026-12-23 — Diagram / DrawingCanvas audit (M77)
+
+M77 / Issue #488 was audited against the current #424 source worktree (`0be5dacf15651967ca74b39eb754c48e68645747`) and the exact PR #650 merge diff. The key compatibility point is that **`Bluent.UI.Diagrams` was already an existing 2.x package and namespace**; M77 does not introduce a new package or package split. The same `PackageId`, namespace and `Bluent.Core` project reference are retained. The direct component parameter names/types for `DrawingCanvas`, `Diagram`, `Circle`, `Line` and `Rect` are unchanged. `DrawingCanvas` explicitly implements `IDisposable` for framework lifecycle cleanup, without exposing a new callable public `Dispose()` method. The one new direct package dependency in PR #650 is `Microsoft.Extensions.Localization`; the existing `AddBluentUI()` registration already calls `AddLocalization()`. `FitToViewportAsync` is a later M128/Issue #503 API, not part of M77.
+
+The reviewed v3 behavior fixes independent `AllowDrag`/`AllowPan`, centralizes internal tool registration/unregistration, makes pointer-up the commit boundary and cancellation/unregistration a rollback boundary, synchronizes later Circle/Line/Rect parameters into the existing models, prevents preview geometry from polluting command history, and adds localized SVG surface/element semantics with sequential keyboard discovery and bounded selection/nudge/delete. It does **not** promise a full graph editor, directional graph navigation, connector-specific keyboard editing or a full non-visual graph model. The demo toolbar remains consumer-owned.
+
+Verification and historical evidence:
+
+| Check | Result | Evidence |
+| --- | ---: | --- |
+| Current #424 `DiagramRenderSemanticsTests` (Release) | **16/16** | Focused source/renderer/lifecycle assertions on current task tree |
+| Current #424 full Release solution build | **0 warnings / 0 errors** | Full solution build recorded with M76 on this same worktree baseline |
+| Current #424 full Release solution tests | **1108/1108**, 0 failed / 0 skipped | Full Release suite recorded on this same worktree baseline |
+| Original #488 focused Diagram tests | **14/14** | Historical task acceptance run |
+| Original #488 full test project | **757/757** | Historical task acceptance run |
+| Original #488 Chrome/Edge × WASM/production InteractiveServer | **404/404**, 0 recorded errors | Four JSON reports, PNGs and SHA-256 manifest in `../evidence/issue-488/compatibility-rebased/` |
+| PR #650 exact final hosted compatibility | **36 pass / 3 conditional skips / 0 failures / 0 pending** | Run 49482336013 on `3c0d0778b2d95bd522876a767594e9c099ddba0d` |
+| PR #650 exact final hosted workflow suite | All applicable workflows passed | Baseline, Docs, Skills, Package Boundary, Component Census, Menu Runtime, Component Lab, Firefox and WebKit all successful |
+
+PR #650 merged into `bluent-v3` on **2026-12-15**; final task head `3c0d0778b2d95bd522876a767594e9c099ddba0d`, squash merge `8bed05164cdda3863612dcdb787b6a12ad2fa508`; Issue #488 is closed. This is v3-only integration. The 2.x docs and released package were not changed.
+
+Design evidence is the owned Penpot Page 97 and its implementation-review addendum. The four original boards remain `ENGINEERING PROPOSAL`, and the addendum is `AI REVIEW · NOT DESIGN APPROVAL`; the exported boards/annotation refresh were visually inspected. No human designer signature or pixel-diff certification is claimed. No physical touch device or spoken Narrator/NVDA/VoiceOver session was verified; browser emulation is not a substitute. The bounded keyboard model and all explicit non-claims remain in the original task review.
+
+Detailed API, exact diff, resource/assembly dependency, lifecycle behavior, browser evidence, merge provenance and limitations: [Issue #424 AI review record — M77](../../reviews/issue-424.md#2026-12-23--diagram--drawingcanvas-migration-audit-m77). Historical design/evidence/review details: [Issue #488 evidence](../issue-488/README.md) and [Issue #488 review](../../reviews/issue-488.md).
