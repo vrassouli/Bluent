@@ -694,3 +694,10 @@ Current #424 revalidation: focused DiagramRenderer tests **16/16**; Diagrams and
 M82 manifest/README: `runtime/m82-basic-shapes/`. Historical Edge Debug WASM evidence remains under Issue #489 README; this session did not produce a fresh browser run. No native Windows contrast, spoken AT, human design sign-off or pixel-diff is claimed; Page 102 remains an engineering draft.
 
 Detailed source and ownership review: [Issue #424 AI review record — M82](../../reviews/issue-424.md#2026-12-23--basic-shapes-migration-audit-m82).
+## 2026-12-23 — DataGridColumn audit (M83)
+
+Issue #508 was merged by PR #673 as `10c1f1d83c515220d8aab0e1ea3150e62955033f`; issue closed / Project #5 Done. Exact CI 59 success / 3 unrelated conditional skips / 0 fail. Historical browser matrix 80/80 across Chrome/Edge × WASM/production InteractiveServer is copied into `runtime/m83-datagrid-column/`.
+
+Current focused tests 25/25; UI and Demo.Pages Release builds zero warnings/errors; SCSS passed. Source/API unchanged since merge. Later DataGridCell active-cell work is #661; DataGrids demo coverage is #421. Native OS contrast and spoken AT are not claimed; three larger Page 103 boards did not raster-export; no human designer sign-off/pixel-diff is claimed.
+
+Detailed record: [Issue #424 AI review — M83](../../reviews/issue-424.md#2026-12-23--datagridcolumn-migration-audit-m83).

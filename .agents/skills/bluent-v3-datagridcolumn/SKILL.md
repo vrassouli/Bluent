@@ -1,6 +1,6 @@
 # Bluent v3 DataGridColumn — Issue #508
 
-> Active, unreleased task branch: v3/issue-508-datagrid-column → bluent-v3. Project #5 Status: In progress. Existing 2.x DataGrid/DataGridColumn reference and packages remain authoritative for released consumers.
+> **Completed and integrated:** PR [#673](https://github.com/vrassouli/Bluent/pull/673) merged into `bluent-v3` on 2026-12-15 (final PR head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`, merge commit `10c1f1d83c515220d8aab0e1ea3150e62955033f`). Issue [#508](https://github.com/vrassouli/Bluent/issues/508) is closed and Project #5 Status is `Done`. This is v3 integration only, not a stable 2.x/NuGet release.
 
 ## Sources of truth
 
@@ -67,3 +67,12 @@ Do not add a second virtualizer, grid-level sorting/query API, column chooser/re
     git diff --check
 
 HtmlRenderer tests are not real browser tests. Native Windows Contrast Themes and spoken screen-reader acceptance must be claimed only when directly exercised. A full Release solution build/test and production-hosted Chrome/Edge × WebAssembly/InteractiveServer runtime check remain separate gates.
+## Completion record — 2026-12-23 audit
+
+- PR #673 final head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`; merged into `bluent-v3` as `10c1f1d83c515220d8aab0e1ea3150e62955033f` on 2026-12-15.
+- Exact-head hosted CI: **59 successful, 3 conditional skips, 0 failed**. Conditional skips are unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells.
+- Issue #508 closed on 2026-12-15; the actual Project #5 Status is `Done`.
+- Current Issue #424 revalidation: `DataGridColumnContractTests` + `DataGridRenderSemanticsTests` **25/25**; `Bluent.UI` and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed.
+- The DataGridColumn source/API inventory is unchanged after merge. Later DataGridCell/pointer-active-cell changes are owned by #661; the later showcase coverage change belongs to #421, not #508.
+- The retained production browser matrix is **80/80** across Chrome/Edge × WebAssembly/production InteractiveServer (20 per cell), with zero console errors and zero page exceptions. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain untested.
+- The Penpot page 103 boards remain AI-authored engineering design artifacts. No independent human designer sign-off or pixel-diff certification is claimed.

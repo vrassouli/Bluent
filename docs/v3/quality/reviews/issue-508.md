@@ -29,7 +29,7 @@
 | Focused and full tests | PASS | DataGrid renderer filter 7/7; compiled contract regressions 29/29; #418 additive API ledger 8/8; full solution tests 805/805 (0 failed, 0 skipped) on the latest synchronized tree. |
 | Build and static contracts | PASS | Full Release solution build with warnaserror: 0 warnings / 0 errors. Sass, docs contract (0 findings), Skill contract (7 files, 0 errors), Markdown links (490 files) and public inventory audit (140 candidates / 66 families) pass. |
 | Production browser matrix | PASS 80/80 | Chrome + Edge × WebAssembly + production InteractiveServer; 20/20 assertions per combination, zero console errors and zero page exceptions. Four JSON reports and sixteen PNG screenshots under docs/v3/quality/evidence/issue-508/browser-final/. |
-| Exact-head hosted CI | PENDING | Must be inspected after pushing merge tree 5a3e3c46. Project #5 is already Review; only after every required job is green should PR #673 be merged and the issue move to Done. |
+| Exact-head hosted CI | PASS | PR #673 final head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`: 59 success, 3 conditional unrelated skips, 0 failed. |
 
 ## Findings and remediation
 
@@ -44,8 +44,17 @@
 - No spoken screen-reader or native assistive-technology acceptance is claimed.
 - No independent human designer sign-off or quantitative pixel-diff is claimed.
 - Three larger Penpot boards were not raster-exported; their editable source structure/text was reviewed.
-- Hosted exact-head GitHub Actions on merge tree 5a3e3c46 remain the last automated gate before PR #673 can be merged. Project #5 remains Review until merge.
+- PR #673 subsequently merged into `bluent-v3`; Issue #508 is closed and Project #5 Status is `Done`. Exact-head hosted CI: 59 success, 3 unrelated conditional skips, 0 failed.
 
 ## Decision
 
-The implementation and local delegated engineering acceptance are complete for the stated scope. Keep the issue open and unreleased and PR #673 unmerged until the exact synchronized head passes hosted CI. Project #5 is already **Review**. Once CI is green, merge PR #673 into bluent-v3, then move the actual Project #5 Status to **Done** and close #508 as completed.
+The implementation and delegated AI engineering acceptance are complete for the stated scope and were integrated by PR #673 into `bluent-v3` on 2026-12-15 (merge `10c1f1d83c515220d8aab0e1ea3150e62955033f`). Issue #508 is closed and actual Project #5 Status is **Done**. This does not claim a stable 2.x release or human designer sign-off.
+## Post-merge disposition and current Issue #424 revalidation (2026-12-23)
+
+- PR #673 final head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`; merged into `bluent-v3` as `10c1f1d83c515220d8aab0e1ea3150e62955033f` on 2026-12-15. Issue #508 closed and Project #5 Status is Done.
+- Exact-head hosted CI: **59 successful, 3 conditional skips, 0 failed**. Skips are unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells.
+- Retained production browser evidence: Chrome/Edge × WASM/InteractiveServer **80/80**, 20 per cell, zero console errors/page exceptions. The final JSON/PNG set is retained in `docs/v3/quality/evidence/issue-424/runtime/m83-datagrid-column/` as a copy of the unchanged original #508 artifacts.
+- Current #424 focused tests `DataGridColumnContractTests` + `DataGridRenderSemanticsTests`: **25/25**; `Bluent.UI` and Demo.Pages Release builds: 0 warnings / 0 errors; SCSS build passed.
+- DataGridColumn public API and its Sass contract have no post-merge source delta. Later `DataGridCell`/renderer pointer-active-cell changes are #661; later DataGrids demo coverage is #421, not #508.
+
+Remaining limitations: browser forced-colors is emulated; native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver are not tested. Three larger Penpot boards did not raster-export and were inspected via editable hierarchy/text; no independent human designer signature or pixel-diff certification is claimed. No stable 2.x/NuGet release/deployment is part of this issue.

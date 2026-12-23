@@ -1247,3 +1247,14 @@ M81 is audited and integrated, not reimplemented. No production-published Intera
 **Disposition:** M82 is audited and integrated; no further M82 product-source change is indicated. This closes only M82's contribution to Issue #424. PR #745 remains Draft.
 
 Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [delegated AI review](../evidence/issue-489/AI-REVIEW-2026-12-23.md), [current #424 M82 manifest](../evidence/issue-424/runtime/m82-basic-shapes/m82-validation-manifest.json), [M82 Skill](../../../../.agents/skills/bluent-v3-basic-shapes/SKILL.md), [PR #671](https://github.com/vrassouli/Bluent/pull/671).
+## 2026-12-23 — DataGridColumn migration audit (M83)
+
+**Integration.** PR #673 merged Issue #508 into `bluent-v3` on 2026-12-15 (final PR head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`; merge commit `10c1f1d83c515220d8aab0e1ea3150e62955033f`). Issue #508 is closed and Project #5 Status is Done. Exact-head hosted CI: **59 success, 3 unrelated conditional skips, 0 failed**.
+
+- Final production browser matrix: **80/80** (Chrome WASM 20/20, Chrome InteractiveServer 20/20, Edge WASM 20/20, Edge InteractiveServer 20/20), zero console errors and page exceptions. Four JSON and sixteen PNGs are copied to `docs/v3/quality/evidence/issue-424/runtime/m83-datagrid-column/`; original #508 snapshots remain unchanged.
+- Current #424 focused `DataGridColumnContractTests` + `DataGridRenderSemanticsTests`: **25/25**; `Bluent.UI` and Demo.Pages Release builds 0 warnings/errors; SCSS build passed. Full Release solution build/test rerun on current task head `6824f351e33def7f1290bdc6e3df0781ae7a5cf7`: **0 warnings / 0 errors; 1108/1108 tests**, 0 failed / 0 skipped.
+- Public API remains the four additive column parameters `Frozen`, `Sortable`, `SortDirection`, `OnSort`, plus `DataGridSortDirection`; legacy `Freezed` remains compatible. Actual data sorting remains provider-owned.
+- `DataGridColumn.cs`, `DataGridSortDirection.cs`, and `_data-grid.scss` have no post-merge diff. Later `DataGridCell`/renderer active-cell pointer changes are Issue #661; DataGrids showcase additions are #421 and are not attributed to M83.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. Browser forced-colors is emulated. Three larger Penpot Page 103 boards did not raster-export and were inspected through editable hierarchy/text. No independent human design sign-off or pixel-diff certification is claimed.
+
+**Disposition:** M83 is audited and integrated. This closes only M83's contribution to Issue #424; PR #745 remains Draft.
