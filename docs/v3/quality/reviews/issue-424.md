@@ -961,3 +961,68 @@ M73 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md),
 - No blocking API compatibility, MIME-handling, media-track lifecycle, object-URL disposal or current Chrome InteractiveServer finding remains in this slice. Global #424 gates remain open: all other unmapped/unreviewed ledger/API/consumer paths, broad Razor/package migration, cross-library CSS/cascade and visual parity, final full browser/runtime matrix on #424 PR head, and exact-head hosted CI.
 
 M74 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md), [AudioCapture reference](../../components/audio-capture.md), [AudioCapture design/API contract](../../design/AUDIOCAPTURE-DESIGN-AND-API-CONTRACT.md), [AudioCapture task Skill](../../../../.agents/skills/bluent-v3-audiocapture/SKILL.md), [AudioCapture task evidence](../evidence/issue-485/README.md), and current #424 browser artifacts in `../evidence/issue-424/runtime/m74-audiocapture/`.
+
+## 2026-12-23 — HierarchyTreeBrowser migration audit (M75)
+
+**Review scope.** AI-performed audit of Ledger row M75 / Issue #491 / PR #653. It covers the path-backed location hierarchy wrapper and its compatibility boundary to the shared `Tree`; it does not include `HierarchyItemBrowser` (separate Issue #539, later M105). The task is already integrated into unreleased `bluent-v3`. Historical task PR evidence and fresh current #424 worktree verification are separated below.
+
+### Public API and compatibility
+
+- `HierarchyTreeBrowser` retains exactly nine direct parameters: required `GetHierarchyItems : ReadHierarchyItemsDelegate`; `ItemIcon`; `ItemOptions`; `OnItemDeselected`; `OnItemSelected`; `OnPathSelected`; `RootItemExpandedIcon`; `RootItemIcon`; and `RootOnly`. No public parameter was added by #491.
+- Its five declared public methods are preserved: `AddItem(HierarchyTreeItem)`, `IsSelected(HierarchyTreeItem)`, `OnItemClicked(HierarchyTreeItem)`, `RefreshAsync()` and `RemoveItem(HierarchyTreeItem)`. The first, second, third and item registration methods are implementation-coupled CLR exports used by recursive renderer registration/selection; they should not be recommended as app-level data CRUD APIs. `RefreshAsync()` is the supported refresh method and retains its existing `Task` signature.
+- The existing public `HierarchyTreeItem` recursive renderer export is preserved for CLR compatibility. Its direct parameters remain required `Item` and optional `Options`; `TreeBrowser` and `ParentItem` remain cascading parameters. It is not an independently authored consumer component or replacement for the `HierarchyTreeBrowser` provider contract. Its public `Path` / `IsSelected` state and `Dispose()` behavior remain tied to the parent wrapper.
+- `ReadHierarchyItemsDelegate` continues to return `ValueTask<List<HierarchyItem>>` and accepts `null` for the root collection or a slash-separated branch path for children. `HierarchyRootItem` is an expandable branch marker; `HierarchyItem` is a leaf and its `Data` is opaque consumer metadata. Sibling names must be unique within a path because the recursive renderer's stable key and provider path use the item name; no independent stable-key parameter exists.
+- No new cancellation token, paging, virtualization, search/filter, drag-and-drop, checkbox-selection, add/rename/delete CRUD, loading/empty/error slots, provider-error API, JS module, component stylesheet, global design token or package dependency is introduced. `RootOnly` only filters the current collection to `HierarchyRootItem` records; it is not a permission/security filter.
+
+### Composition, semantics and ownership
+
+- The wrapper forwards `AdditionalAttributes` to the actual shared `Tree` root, allowing caller-supplied `aria-label`, `aria-labelledby` and `data-*` while leaving structural attributes under Tree ownership. The consuming app must provide a meaningful root accessible name. Tree filters conflicting role/tabindex/id/class/style overrides.
+- Shared `Tree` owns `role=tree`, `treeitem`/`group` semantics, level/position/set-size metadata, roving focus, the single sequential Tab stop, focus-visible styling, keyboard handling, and direction-aware Left/Right mapping (along with Up/Down/Home/End, Enter and Space). The wrapper must not create a second keyboard or ARIA model. Focus, current selection and checkbox state remain distinct; no `aria-selected` or checkbox model is inferred.
+- `ItemOptions` remains presentational metadata only. Interactive buttons, links, checkboxes, inputs or other independent controls inside a `treeitem` conflict with Tree's single focus/keyboard owner and are not supported.
+- The application owns root/child provider data, async I/O, authorization, error/loading/empty presentation, persistence and refresh timing. The component owns path construction, branch/leaf distinction, selected-node callbacks, provider invocation and recursive child rendering. Root item path is its name; descendant branch path appends `/name`; a leaf reports its parent path plus its own name through the existing item-selection payload.
+
+### Async loading, refresh and lifecycle findings
+
+- Child providers use a monotonically increasing per-node load version. Starting a newer load, collapsing a branch or disposing the node invalidates older requests. After awaiting the provider, only the latest request on a live node can replace `_items`; late responses after collapse/disposal are ignored.
+- Recursive refresh iterates `_subItems.ToArray()` instead of the mutable renderer-registration list, and stops when the node is disposed. This avoids invalid enumeration as child components register/unregister while provider calls are awaited.
+- Public `RefreshAsync()` retains its return type and routes the recursive refresh through Blazor `InvokeAsync`, so app background-thread updates enter the renderer dispatcher. The production Server probe exercises this via the worker-thread refresh action.
+- `HierarchyTreeItem.Dispose()` is idempotent, invalidates pending loads, and unregisters itself from its parent or root. The wrapper adds no JS interop or independent disposal/listener pipeline.
+- `AdditionalAttributes` forwarding was a concrete accessibility integration fix; latest-request-wins/disposal guards, snapshot iteration and dispatcher marshaling resolved identified high/medium lifecycle findings without expanding the public consumer API.
+
+### Design provenance and delegated review
+
+- Owned Penpot file **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 99 (`cc9c0965-9d7a-8047-8009-186647e86c5e`). Editable boards: anatomy/API `cc9c0965-9d7a-8047-8009-18674436d54f`; RTL/theme/responsive `cc9c0965-9d7a-8047-8009-18674684d9e6`; keyboard/accessibility/lifecycle `cc9c0965-9d7a-8047-8009-186748995d11`.
+- The boards are editable AI-authored engineering drafts and were exported/visually inspected. They are not independent human designer sign-off, maintainer approval or pixel-diff certification. Shared Tree foundations are reused rather than duplicated.
+
+### Historical task PR and merge evidence
+
+- PR #653 merged into `bluent-v3` on 2026-12-14; merge commit `631803aaa669af50a8a12dba6029aff38fc36cbd`. Exact PR head `51efdfb310b4840a35b3e9efe1e89af9e0fb86eb` passed **10/10 hosted workflows**: Baseline Quality, Documentation Contract, Local Package Boundary, Public Component Census, Component Lab Pilot, Button Runtime Contract, Real Browser Lab, Firefox Portal Lab, WebKit Portal Lab and Real Compatibility Browsers.
+- The historical full Release task suite passed **731/731** and the task Release build had 0 warnings / 0 errors. The task focused Renderer test suite was 5/5. These are original task-head results, not a fresh full-solution run on the current #424 head.
+- The retained task's four-cell hosted browser matrix on the exact task head was Chrome/Edge × WebAssembly/production InteractiveServer: 27/27 per WebAssembly cell and 24/24 per Server cell; hosted runs also exercised worker-thread `RefreshAsync()`. The task AI review recorded 30/30 successful jobs in the compatibility run and 10/10 green workflows overall. A generic Component Lab job first had an unrelated Chrome/WASM focus assertion failure on one job; its exact job retry passed, and the initial attempt remains visible in GitHub history.
+
+### Fresh current #424 worktree verification (2026-12-23)
+
+- `HierarchyTreeBrowserRenderSemanticsTests`: **5/5 Release tests passed**.
+- `Bluent.UI.Utilities`, `Bluent.UI.Demo.Pages` and `Bluent.UI.Demo.SSR` Release builds: **0 warnings / 0 errors** each.
+- The Windows CDP probe needed a runner portability fix: Chrome/Edge's Windows launcher can exit after handing off to its long-lived browser process. The previous script treated any early launcher exit (including code 0) as fatal before reading the profile's `DevToolsActivePort`. The probe now waits for that port file up to its bounded startup timeout, and only fails if the endpoint is never created. The PowerShell runner cleans processes associated with its unique QA profile prefix. This is test-harness-only, not a product-source or API change.
+- Fresh current-source browser acceptance was run with Chrome 159 and Edge on Windows/Dev01, across standalone WebAssembly and production-published InteractiveServer:
+
+| Browser | Mode | Assertions | Failed | Browser/network errors | SignalR |
+| --- | --- | ---: | ---: | ---: | --- |
+| Chrome | WebAssembly | **27/27** | 0 | 0 | — |
+| Edge | WebAssembly | **27/27** | 0 | 0 | — |
+| Chrome | Production InteractiveServer | **24/24** | 0 | 0 | WebSocket 101 |
+| Edge | Production InteractiveServer | **24/24** | 0 | 0 | WebSocket 101 |
+| **Total** | | **102/102** | **0** | **0** | |
+
+- All four runs used native CDP pointer hit-testing and keyboard input. Coverage includes composed Tree role/name and `treeitem` metadata, exactly one Tab stop, leaf/branch semantics, presentational ItemOptions, RootOnly on/off, ArrowUp/Down/Right navigation, pointer branch/leaf callbacks, selection/deselection, nested disclosure, provider data mutation followed by `RefreshAsync()`, 320px no-horizontal-overflow, RTL inheritance, and browser-emulated forced-colors/reduced-motion. Server cells additionally verified production host/circuit and background-thread refresh with SignalR WebSocket 101.
+- Twenty current-run artifacts (four JSON reports and four sets of four PNG screenshots) are retained at `docs/v3/quality/evidence/issue-424/runtime/m75-hierarchy/`. The original Issue #491 runtime files remain untouched.
+
+### Evidence boundaries and residuals
+
+- The fresh run is Chrome/Edge headless CDP, WASM/production Server; it is not a human keyboard hardware or assistive-technology session. Forced-colors/reduced-motion were browser-emulated, not native Windows Contrast Themes/OS accessibility APIs. Narrator, NVDA and VoiceOver spoken output were not run.
+- Penpot boards are AI-authored design drafts. No independent human designer sign-off, pixel-diff or blanket WCAG certification is claimed.
+- Provider sibling names must remain unique for path/key identity. The component has no stable-key, paging/cancellation, virtualization, search, CRUD or provider-error slots; consumers must not infer those capabilities.
+- No blocking current API, renderer, lifecycle, keyboard, pointer, RTL or responsive finding remains in M75. Global #424 acceptance gates remain open for the other unmapped/unreviewed ledger/API/consumer paths, broad Razor/package migration, library-wide CSS/cascade and visual parity, the complete #424 runtime matrix, and exact-head hosted CI.
+
+M75 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md), [HierarchyTreeBrowser reference](../../components/hierarchy-tree-browser.md), [HierarchyTreeBrowser design/API contract](../../design/HIERARCHY-TREE-BROWSER-DESIGN-AND-API-CONTRACT.md), [HierarchyTreeBrowser task Skill](../../../../.agents/skills/bluent-v3-hierarchy-treebrowser/SKILL.md), [HierarchyTreeBrowser task evidence](../evidence/issue-491/README.md), and fresh current #424 browser artifacts under `../evidence/issue-424/runtime/m75-hierarchy/`.

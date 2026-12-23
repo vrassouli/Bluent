@@ -1,6 +1,6 @@
 # HierarchyTreeBrowser — design and API contract (#491)
 
-**Status:** implementation draft; AI engineering review in progress. This record is not an independent human designer signature or pixel-diff certification.
+**Status:** PR #653 merged into the unreleased `bluent-v3` branch on 2026-12-14. These editable boards remain AI-authored engineering design drafts, not an independent human designer signature or pixel-diff certification.
 
 ## Authoritative design
 

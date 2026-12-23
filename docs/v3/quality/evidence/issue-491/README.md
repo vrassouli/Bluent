@@ -77,3 +77,15 @@ The other nine PR workflows also completed successfully on the same head: Docume
 
 No stable `Dev`/`main`/2.x source, package, release or deployment is changed.
 No stable `Dev`/`main`/2.x source, package, release or deployment is changed.
+
+## Merge and current-browser reconciliation (2026-12-23)
+
+GitHub confirms PR #653 merged into `bluent-v3` on 2026-12-14 as merge commit `631803aaa669af50a8a12dba6029aff38fc36cbd`. Final PR head `51efdfb310b4840a35b3e9efe1e89af9e0fb86eb` passed all 10/10 hosted workflows. Earlier text in this README that described PR #653 as open/unmerged or the Project #5 Status as still In progress is a historical pre-merge checkpoint and is superseded by this record. This is integration into the unreleased v3 branch only; no NuGet publication, stable branch merge or deployment is implied.
+
+The correct Migration Impact Ledger row is M75. `HierarchyItemBrowser` is not part of Issue #491/M75; it is the separate #539 child scope (later M105). The API ownership/compatibility statement and no-JS/no-CSS/no-new-token constraints above remain valid.
+
+A fresh current #424 worktree browser matrix on Windows/Dev01, Chrome 159 and Edge, was completed on 2026-12-23. WebAssembly: Chrome 27/27 and Edge 27/27. Production-published InteractiveServer: Chrome 24/24 and Edge 24/24; both Server runs completed the SignalR WebSocket handshake with HTTP 101. All four JSON reports have zero failed assertions, console errors, page exceptions or failed app responses. The run used native CDP pointer hit-tests/keyboard input; checked `RootOnly`, tree/ARIA structure, roving focus, nested expansion, branch/leaf selection and deselection callbacks, provider refresh (including worker-thread `RefreshAsync()` on Server), RTL, 320px viewport, and browser-emulated forced-colors/reduced-motion. Twenty current-run JSON/PNG artifacts are stored under the Issue #424 evidence directory `runtime/m75-hierarchy/`; the original Issue #491 runtime snapshots were not overwritten.
+
+The local Windows browser harness initially treated the Windows Chrome/Edge launcher process exiting after handoff as a browser startup failure. `probe_v3_hierarchy_treebrowser.mjs` now waits for `DevToolsActivePort` instead of failing immediately on the launcher exit code; the PowerShell runner still owns/cleans only the browser processes carrying its unique QA profile prefix. This is a test-harness portability correction, not a component-source change.
+
+The current browser matrix uses browser-emulated forced-colors/reduced-motion; it does not constitute native Windows Contrast Themes or native OS accessibility API testing. Narrator/NVDA/VoiceOver spoken output was not run. Penpot boards remain AI-authored drafts; no independent human designer sign-off, pixel-diff or blanket WCAG certification is claimed.

@@ -136,10 +136,13 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     try { devtoolsPort = Number((await readFile(activePortPath, 'utf8')).split(/\r?\n/)[0]); if (devtoolsPort > 0) break; }
     catch {}
-    if (chrome.exitCode !== null) throw new Error(`Chrome exited early: ${chrome.exitCode}`);
+    // On Windows the browser launcher may exit after handing the request to the
+    // long-lived browser process. Wait for DevToolsActivePort instead of treating
+    // the launcher exit as proof that Chromium failed to start. The PowerShell
+    // runner owns and cleans any browser process tied to the unique profile prefix.
     await delay(100);
   }
-  if (!devtoolsPort) throw new Error('Chrome DevToolsActivePort not created');
+  if (!devtoolsPort) throw new Error(`Chrome DevToolsActivePort not created (launcher exit code: ${chrome.exitCode})`);
   const targets = await (await fetch(`http://127.0.0.1:${devtoolsPort}/json/list`)).json();
   const target = targets.find((entry) => entry.type === 'page');
   if (!target?.webSocketDebuggerUrl) throw new Error('Chrome page target not found');
