@@ -1,6 +1,6 @@
 # Bluent v3 Radio — #519 task handoff
 
-> Unreleased child option component. Use this Skill only for v3/issue-519-radio and its PR targeting bluent-v3. Existing 2.x consumer docs remain authoritative for released packages.
+> **Completed and integrated:** PR [#682](https://github.com/vrassouli/Bluent/pull/682) merged Issue #519 into `bluent-v3` on 2026-12-16 (final head `9706a8fbeac0abac909cd17e9d7f165bbb4c27b3`; merge `c0cea55ec9f866730eb2b44b039683c9ab955873`). Issue #519 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; existing 2.x consumer docs and packages remain authoritative for released consumers.
 
 ## Source of truth
 
@@ -55,4 +55,11 @@ Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver output remain 
 
 ## Release boundary
 
-Keep all work on v3/issue-519-radio, with PR base bluent-v3. Never merge into Dev/main, change released 2.x assets, publish NuGet, tag, release or deploy from this task.
+Historical task branch `v3/issue-519-radio` was merged into `bluent-v3` via PR #682; no further implementation is pending for #519. This remains v3 integration only, not a stable 2.x release. Never merge v3 work into Dev/main, change released 2.x assets, publish NuGet, tag, release or deploy without explicit final approval.
+
+## Post-merge audit (2026-12-23)
+
+- Exact-head PR #682 CI: **61 successes, 3 conditional skips, 0 failures**. The dedicated Radio child-option matrix passed all four browser/render cells: Chrome WebAssembly, Chrome InteractiveServer, Edge WebAssembly and Edge InteractiveServer. The parent RadioGroup Chrome/Edge × WebAssembly/InteractiveServer coverage also passed.
+- Current checkout: `RadioRenderSemanticsTests` **3/3**; parent `RadioGroupRenderSemanticsTests` **9/9**; Radio and RadioGroup source contract checkers pass; RadioGroup contract mutation tests **19/19**; Sass build passes.
+- No post-merge diff in `Radio.razor(.cs)`, `_radio.scss`, `RadioRenderSemanticsTests.cs` or `Radios.razor`. Parent RadioGroup ownership and native browser radio keyboard behavior remain unchanged.
+- The local issue evidence retains Chrome WASM/InteractiveServer reports (32/32 each); hosted CI supplies the Edge matrix. This is not physical pointer testing, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human designer sign-off or pixel-diff certification.

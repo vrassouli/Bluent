@@ -1,6 +1,6 @@
 # Issue #519 — Radio option implementation evidence
 
-> Unreleased v3 task branch: `v3/issue-519-radio` → `bluent-v3`. This record distinguishes renderer, build, browser/runtime and design evidence; it does not imply stable 2.x release.
+> **Completed and integrated:** PR [#682](https://github.com/vrassouli/Bluent/pull/682) merged Issue #519 into `bluent-v3` on 2026-12-16 (final head `9706a8fbeac0abac909cd17e9d7f165bbb4c27b3`; merge `c0cea55ec9f866730eb2b44b039683c9ab955873`). Issue #519 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration, not a stable 2.x or NuGet release. This record distinguishes renderer, build, browser/runtime and design evidence.
 
 ## Scope and implementation summary
 
@@ -68,8 +68,16 @@ The CSS hover/pressed states were applied using Chrome's CDP `CSS.forcePseudoSta
 
 ## Explicit limitations
 
-- Edge is not installed on this MacBook, so the Edge cells of the standard Chrome/Edge × WebAssembly/InteractiveServer matrix were not run locally. Hosted CI should provide the additional platform/browser coverage.
+- Edge is not installed on the original MacBook, so the Edge cells were not run locally. Exact-head hosted PR #682 CI subsequently passed all four dedicated Radio child-option cells across Chrome/Edge × WebAssembly/InteractiveServer; the local and hosted evidence are distinct.
 - Forced-colors evidence is browser media emulation only. Native Windows Contrast Themes/High Contrast has not been tested for this task.
 - Browser accessibility-tree assertions are not spoken Narrator/NVDA/VoiceOver acceptance; no spoken AT certification is claimed.
 - No independent human designer signature or screenshot pixel-diff certification is claimed.
 - No stable `Dev`/`main`/2.x code, package, tag, release or deployment was changed.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #682 final head `9706a8fbeac0abac909cd17e9d7f165bbb4c27b3` merged as `c0cea55ec9f866730eb2b44b039683c9ab955873`; Issue #519 is closed and Project #5 Status is `Done`.
+- Exact-head hosted CI completed with **61 successes, 3 conditional skips and 0 failures**. The four dedicated Radio option jobs all passed: Chrome/Edge × WebAssembly/InteractiveServer. This resolves the original pending statement in the PR description.
+- Current checkout focused verification: Radio **3/3**, parent RadioGroup **9/9**, Radio and RadioGroup source contracts pass, RadioGroup contract mutation suite **19/19**, Sass pass. Full Release build/tests remain as the pre-merge M88 task-tree record: 0 warnings/errors and 837/837.
+- The option component, `_radio.scss`, focused tests and showcase have no post-merge source diff. No additional public CLR API, enum, callback, JS module, dependency or package change is present.
+- Chrome local browser evidence: 32/32 for WASM and 32/32 for Release-published InteractiveServer, with live SignalR WebSocket 101. Hosted Edge adds the two Edge cells. Native Windows contrast themes, physical pointer input, spoken AT, human design sign-off and pixel-diff remain unclaimed.

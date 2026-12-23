@@ -1289,3 +1289,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: native OS contrast themes, physical touch hardware, spoken Narrator/NVDA/VoiceOver, human design sign-off and pixel-diff certification are not claimed. Penpot page 107 remains an editable AI-authored engineering proposal, not a human sign-off.
 
 **Disposition:** M87 is audited and integrated. This closes only M87’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — Radio migration audit (M88)
+
+**Integration.** PR #682 merged Issue #519 into `bluent-v3` on 2026-12-16 (final PR head `9706a8fbeac0abac909cd17e9d7f165bbb4c27b3`; merge commit `c0cea55ec9f866730eb2b44b039683c9ab955873`). Issue #519 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **61 success, 3 conditional skips, 0 failed**.
+
+- The public `Radio<TValue>` surface is unchanged: required typed `Value`, optional `Label`, inherited base attributes/tooltip. Parent `RadioGroup<TValue>` owns fieldset/legend, shared name, binding, EditContext, validation, orientation and label position. Native input[type=radio] retains browser-native same-name keyboard/focus behavior.
+- Current checkout: `RadioRenderSemanticsTests` **3/3**, `RadioGroupRenderSemanticsTests` **9/9**; Radio/RadioGroup source contract checkers pass; parent mutation suite **19/19**; Sass build passes. Historical M88 full Release build **0 warnings / 0 errors**, full suite **837/837**.
+- Hosted exact-head Radio option matrix passed all four cells (Chrome/Edge × WebAssembly/InteractiveServer). Retained local Chrome runtime evidence is **32/32** for WASM and **32/32** for production-published InteractiveServer, with successful SignalR WebSocket 101 and zero runtime/network errors.
+- No post-merge diff exists in `Radio.razor(.cs)`, `_radio.scss`, `RadioRenderSemanticsTests.cs` or `Radios.razor`. No direct CLR parameter, enum, callback, JS module or package dependency was added. Corrective hover/pressed indicator feedback spans the whole option wrapper/caption; disabled indicator cursor is default; 320px long-label wrapping is retained.
+- Residual: forced-colors is browser emulation, not native Windows Contrast Themes; physical pointer movement over the long caption was not reliable in the Mac CDP session. No physical-pointer, spoken Narrator/NVDA/VoiceOver, human designer sign-off or pixel-diff certification is claimed. Penpot Page 59 boards are AI-reviewed/source-aligned, not human-approved.
+
+**Disposition:** M88 is audited and integrated. This closes only M88’s contribution to Issue #424; PR #745 remains Draft.
