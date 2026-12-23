@@ -643,3 +643,27 @@ The local browser evidence remains only one Chrome Debug WASM session. It also r
 PR #669 merged into `bluent-v3` on **2026-12-15** (final head `e606415f1b874b22085a6a92a88dd15cea249737`; merge commit `2a07b369136394b62e3f45c578ed3bc3f1bd2acf`) and Issue #493 was closed. This is v3-only integration; 2.x sources/docs/assets remain unchanged. Earlier open-PR and pending-CI statements in the Issue #493 evidence file are historical checkpoints superseded by its post-merge reconciliation.
 
 Detailed source/API comparison, lifecycle reasoning, review findings, CI provenance and evidence limits: [Issue #424 AI review record — M78](../../reviews/issue-424.md#2026-12-23--toolbarbuttons--commandmanager-migration-audit-m78).
+## 2026-12-23 — MdiTab / MdiTabList audit (M79)
+
+M79 / Issue #492 was reconciled against the actual PR #659 merge (`beecb54a058ea8f70c05b38eede3ab5d71b2fdac`, final PR head `cd987783800704055cd99f8270e99349d3d74362`, merged 2026-12-15; Issue #492 closed). At that merge, `MdiTabList` exposed `TabChanged`, `Class` and `EmptyContent`; `MdiTab` exposed `ComponentType`, `TabId`, `Parameters`, `CommandManager` and `Class`, plus its existing public `Document`. No new public consumer parameter/method/event/service/enum/package is introduced by #492; `IMdiServiceEvents` remains internal.
+
+M79 keeps documents correlated by stable `TabId`, clones the consumer parameter dictionary before injecting CommandManager, rebinds manager subscriptions without replacing the document, preserves active selection on inactive close, chooses a neighbor after active close, and cleans subscriptions/disposal safely. The shared TabList owns tab semantics, roving focus and keyboard traversal; Overflow/Popover/MenuList own More/menu/focus behavior. `Tab.Actions` is rendered as a sibling of the native tab button. The host application owns persistence and authorization.
+
+Verification:
+
+| Check | Result | Evidence |
+| --- | ---: | --- |
+| Current #424 `TabListRenderSemanticsTests` + `MdiTabRenderSemanticsTests` (Release) | **14/14** | Focused shared TabList and MDI tests |
+| Utilities, Demo.Pages, Demo.SSR Release builds | **0 warnings / 0 errors** | Builds with warnings-as-errors |
+| TypeScript and SCSS build pipelines | Passed | Source bundle and shared styles |
+| Chrome production InteractiveServer | **15/15**, zero runtime errors | `runtime/m79-mditab/m79-chrome-server-report.json` and PNGs; probe SHA `7f81e0d10611861dde1d29f0370ad9c2a58128b6` |
+| Edge production InteractiveServer | **15/15**, zero runtime errors | `runtime/m79-mditab/m79-edge-server-report.json` and PNGs; same probe SHA |
+| Windows 11 native High Contrast Black / headed Edge / production InteractiveServer | **18/18**, zero runtime errors | `runtime/m79-mditab/m79-native-hc-edge-report.json` and PNGs; probe SHA `2926a3e8bdcd5140ef1aaad9f255dcde510cb646`; no DevTools forced-colors emulation |
+| Lifecycle soak | 30 open/close cycles per run | Three warm-ups; stable three-tab state after soak; native HC DOM remained 669 nodes |
+| PR #659 exact-head hosted checks | All executed checks passed | Release/five-package, Baseline, Docs, Skills, Token, Census, Package Boundary, Component Lab, Chrome/Edge, Firefox, WebKit; three conditional unrelated skips |
+
+Native HC restored the original OS state exactly (`flags=126`, disabled, High Contrast White). No spoken Narrator/NVDA/VoiceOver output is claimed. The lifecycle soak is not a comprehensive memory-leak benchmark. Page 100 Penpot boards are delegated AI engineering artifacts, not independent human designer sign-off or pixel-diff certification.
+
+**M109 boundary:** accessible reorder APIs `Reorderable`, `TabOrder`, `TabOrderChanged` were added later under Issue #540 / PR #708 (merge `8b3af0ea26de5645192aa306ccf4e75bbee0a131`, 2026-12-19), and are not part of M79/#492.
+
+Detailed source/API, lifecycle, merge and evidence review: [Issue #424 AI review record — M79](../../reviews/issue-424.md#2026-12-23--mditab--mditablist-migration-audit-m79).

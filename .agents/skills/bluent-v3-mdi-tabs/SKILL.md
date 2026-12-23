@@ -1,6 +1,6 @@
 # Bluent v3 MdiTab / MdiTabList — Issue #492 task Skill
 
-> Delegated AI engineering/design review and implementation verification are recorded for unreleased v3 task `v3/issue-492-mdi-tabs`; PR #659 targets `bluent-v3`. The legacy 2.x consumer reference remains authoritative for released packages.
+> **Merged into `bluent-v3` by PR #659 on 2026-12-15** (final PR head `cd987783800704055cd99f8270e99349d3d74362`; merge commit `beecb54a058ea8f70c05b38eede3ab5d71b2fdac`). Issue #492 is closed. This is unreleased v3 source integration, not a stable 2.x package or NuGet release. The legacy 2.x consumer reference remains authoritative for released packages.
 
 ## Sources of truth
 
@@ -62,4 +62,10 @@ A Release build or HtmlRenderer test is not browser acceptance. Production-publi
 
 ## Release isolation
 
-All work remains on `v3/issue-492-mdi-tabs`; PR base is `bluent-v3` only. Do not merge to `Dev`/`main`, publish stable NuGet packages, change v2.x docs/assets, or deploy. Review requires the exact design IDs, source review, demo/docs/Skill/migration, focused/full tests and browser evidence. Done requires the accepted PR merged into `bluent-v3` and the real Project #5 status transition.
+The original task branch was `v3/issue-492-mdi-tabs`, targeting `bluent-v3`. PR #659 merged to `bluent-v3` on 2026-12-15 and Issue #492 closed; the task is not a stable 2.x merge or NuGet release. Do not cherry-pick the v3 changes to `Dev`/`main` or stable branches, change released 2.x docs/assets, publish stable NuGet packages or deploy.
+## Post-merge M79 boundary and later M109 extension (2026-12-23)
+
+- PR #659 final head: `cd987783800704055cd99f8270e99349d3d74362`; merge commit: `beecb54a058ea8f70c05b38eede3ab5d71b2fdac`; Issue #492 closed 2026-12-15.
+- At the M79 merge, `MdiTabList` direct parameters were `TabChanged`, `Class` and `EmptyContent`. `MdiTab` direct parameters were `ComponentType`, `TabId`, `Parameters`, `CommandManager` and `Class`; its public `Document` property remained available. `IMdiServiceEvents` stays internal.
+- Do not attribute M109/Issue #540 reorder parameters to #492. `Reorderable`, `TabOrder` and `TabOrderChanged` were introduced later by PR #708 (merged 2026-12-19; merge commit `8b3af0ea26de5645192aa306ccf4e75bbee0a131`).
+- This Skill describes the accepted M79 lifecycle/action composition baseline; consult the separate MdiTabList reorder Skill for M109 behavior.
