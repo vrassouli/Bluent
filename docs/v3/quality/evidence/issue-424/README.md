@@ -383,3 +383,10 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - **Stack:** exactly two additive nullable direct parameters, HorizontalGap and VerticalGap; previous eight parameters and all inherited Tooltip/common members remain. Reflection getter/setter/property repetitions are not separate parameters. Current renderer **11/11**, Stack source contract **6/6**. HorizontalGap => column-gap; VerticalGap => row-gap; null leaves existing consumer gap utilities alone.
 - PR #592/#454 and PR #595/#455 plus docs PR #596 are merged/closed in the unreleased v3 integration line (2026-12-05). Stable NuGet release remains separate. Native OS/AT, Edge and controlled pixel-diff are not claimed.
 - Detailed API classification and residuals: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--spacer-and-stack-apilayout-audit-m40m41).
+
+
+## 2026-12-23 — ActionCard native action/disclosure audit (M42)
+
+- Current-source Release ActionCard renderer selection on Dev01: **8/8**. The M42 API surface retains its existing parameter names/types; the material migration is native action/link/disclosure DOM, Href precedence, `DeferredLoading` retain-after-first-open lifecycle, native disabled semantics and independent HeaderAction.
+- The original #453 task evidence is explicitly historical: **64/64** Chrome/Edge × WebAssembly/production InteractiveServer assertions; **8/8** native Windows Contrast checks; 20 PNG integrity-checked captures; 13 hosted workflows passed on PR head `c7310e0728870470a4a342a7d4760c7eebf02f1c`. PR #594 merged to `bluent-v3` as `1e52484e67b6b9f9ba03d0f5850c81d20dd86726`; Issue #453 closed 2026-12-05.
+- No spoken Narrator/NVDA/VoiceOver result, independent human design signature, pixel-diff or blanket WCAG certification is claimed. See the [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--actioncard-native-actiondisclosure-migration-audit-m42).
