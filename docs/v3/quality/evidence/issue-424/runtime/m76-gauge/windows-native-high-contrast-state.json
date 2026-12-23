@@ -1,0 +1,37 @@
+{
+  "issue": 424,
+  "subtask": "M76 Gauge",
+  "capturedAt": "2026-12-23T11:17:53.574Z",
+  "host": "AIDEV01",
+  "os": "Microsoft Windows 11 Pro",
+  "browser": "Microsoft Edge 159 headed",
+  "renderMode": "Production-published InteractiveServer",
+  "nativeHighContrastScheme": "High Contrast Black",
+  "emulatedMedia": false,
+  "original": {
+    "success": true,
+    "flags": 126,
+    "enabled": false,
+    "scheme": "High Contrast White"
+  },
+  "testState": {
+    "success": true,
+    "flags": 127,
+    "enabled": true,
+    "scheme": "High Contrast Black"
+  },
+  "probe": {
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "report": "edge-gauge-interactive-server.json"
+  },
+  "restored": {
+    "success": true,
+    "flags": 126,
+    "enabled": false,
+    "scheme": "High Contrast White"
+  },
+  "restoredExactly": true,
+  "notes": "The native Edge/SSR probe completed 8/8. The original task runner stalled during Edge cleanup after it wrote the report. Its run-owned Edge/SSR processes were terminated by exact profile/PID matching, then the original Windows High Contrast settings were explicitly restored and read back exactly."
+}

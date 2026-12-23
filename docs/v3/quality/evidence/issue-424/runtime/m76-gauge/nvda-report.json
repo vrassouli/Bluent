@@ -1,0 +1,292 @@
+{
+  "issue": 487,
+  "browser": "Microsoft Edge headed Windows",
+  "renderMode": "Production-published InteractiveServer",
+  "nvdaVersion": "2026.3.2",
+  "nvdaProcessId": 33952,
+  "route": "http://127.0.0.1:54862/compatibility/gauge-server",
+  "before": {
+    "name": "Server CPU utilization",
+    "role": "meter",
+    "min": "0",
+    "max": "100",
+    "value": "42",
+    "text": "42 percent",
+    "svgHidden": "true"
+  },
+  "after": {
+    "value": "52",
+    "text": "52 percent",
+    "body": "52",
+    "svgHidden": "true"
+  },
+  "uiAutomation": {
+    "browserProcessId": 29008,
+    "browserWindow": "127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft​ Edge",
+    "nvdaProcessId": 33952,
+    "nvdaVersion": "2026.3.2",
+    "speechViewerWindow": "NVDA Speech Viewer",
+    "meter": {
+      "Name": "Server CPU utilization",
+      "ControlType": "ControlType.ProgressBar",
+      "LocalizedControlType": "meter",
+      "IsKeyboardFocusable": false,
+      "ClassName": " ",
+      "AutomationId": "gauge-server-meter"
+    },
+    "nativeKeyboardFocusable": false,
+    "initialSpeech": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', '￼', CallbackCommand(name=say-all:lineReached), 'out of list', 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), '￼\\n￼\\n', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', 'button', 'Color Palette (Alt+P)', CallbackCommand(name=say-all:lineReached), 'Drawing tools', 'tool bar', 'list', 'with 8 items', '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Typographies (Alt+T)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached), 'out of list']\r\nSpeaking [LangChangeCommand ('en_US'), 'clickable', CallbackCommand(name=say-all:lineReached), 'R', 'ectangle (R)\\n', CallbackCommand(name=say-all:lineReached), 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Drawing tools', 'tool bar', 'list', 'with 8 items', 'toggle button', 'pressed', 'Move (V)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Board (B)', CallbackCommand(name=say-all:lineReached), '￼']\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Rectangle (R)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Rectangle (R)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Text (T)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Image (Shift+K)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Path (P)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Path (P)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Plugins (Ctrl+Alt+P)']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'document', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']",
+    "initialViewerText": "",
+    "initialAnnouncedName": true,
+    "initialAnnouncedValue": true,
+    "initialAnnouncedMeterRole": false,
+    "incrementButtonPresent": true,
+    "incrementButtonFocus": {
+      "Name": "Increment server value",
+      "ControlType": "ControlType.Button"
+    },
+    "updatedSpeech": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', '￼', CallbackCommand(name=say-all:lineReached), 'out of list', 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), '￼\\n￼\\n', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', 'button', 'Color Palette (Alt+P)', CallbackCommand(name=say-all:lineReached), 'Drawing tools', 'tool bar', 'list', 'with 8 items', '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Typographies (Alt+T)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached), 'out of list']\r\nSpeaking [LangChangeCommand ('en_US'), 'clickable', CallbackCommand(name=say-all:lineReached), 'R', 'ectangle (R)\\n', CallbackCommand(name=say-all:lineReached), 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Drawing tools', 'tool bar', 'list', 'with 8 items', 'toggle button', 'pressed', 'Move (V)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Board (B)', CallbackCommand(name=say-all:lineReached), '￼']\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Rectangle (R)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Rectangle (R)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Text (T)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Image (Shift+K)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Path (P)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Path (P)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Plugins (Ctrl+Alt+P)']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'document', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), 'Increment server value', 'button']\r\nSpeaking [LangChangeCommand ('en_US'), '52 ']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '52 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']",
+    "updatedViewerText": "",
+    "inventory": [
+      {
+        "Name": "127.0.0.1:54862/compatibility/gauge-server - Microsoft Edge",
+        "Type": "ControlType.Pane",
+        "LocalizedType": "region",
+        "Focusable": false,
+        "Class": "BrowserRootView"
+      },
+      {
+        "Name": "Minimize",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "Restore",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "Close",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeWindowsCaptionButton"
+      },
+      {
+        "Name": "App bar",
+        "Type": "ControlType.ToolBar",
+        "LocalizedType": "tool bar",
+        "Focusable": false,
+        "Class": "EdgeToolbarView"
+      },
+      {
+        "Name": "Back",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "BackForwardButton"
+      },
+      {
+        "Name": "Refresh",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "ReloadButton"
+      },
+      {
+        "Name": "View site information",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "LocationIconView"
+      },
+      {
+        "Name": "Address and search bar",
+        "Type": "ControlType.Edit",
+        "LocalizedType": "edit",
+        "Focusable": true,
+        "Class": "OmniboxViewViews"
+      },
+      {
+        "Name": "Add this page to favorites (Ctrl+D)",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "StarView"
+      },
+      {
+        "Name": "Favorites",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "HubToggleToolbarButton"
+      },
+      {
+        "Name": "Sign in, Personal Profile",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeAvatarToolbarButton"
+      },
+      {
+        "Name": "Settings and more (Alt+F)",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "BrowserAppMenuButton"
+      },
+      {
+        "Name": "Chat",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeCopilotToolbarLabelButton"
+      },
+      {
+        "Name": "For quick access, place your favorites here on the favorites bar.",
+        "Type": "ControlType.Text",
+        "LocalizedType": "text",
+        "Focusable": false,
+        "Class": "Label"
+      },
+      {
+        "Name": "Manage favorites now",
+        "Type": "ControlType.Hyperlink",
+        "LocalizedType": "link",
+        "Focusable": true,
+        "Class": "Link"
+      },
+      {
+        "Name": "Gauge InteractiveServer compatibility probe",
+        "Type": "ControlType.Text",
+        "LocalizedType": "heading",
+        "Focusable": false,
+        "Class": ""
+      },
+      {
+        "Name": "Server CPU utilization",
+        "Type": "ControlType.ProgressBar",
+        "LocalizedType": "meter",
+        "Focusable": false,
+        "Class": " "
+      },
+      {
+        "Name": "Increment server value",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "bui-button "
+      },
+      {
+        "Name": "42",
+        "Type": "ControlType.Text",
+        "LocalizedType": "text",
+        "Focusable": false,
+        "Class": ""
+      },
+      {
+        "Name": "Tab bar",
+        "Type": "ControlType.Tab",
+        "LocalizedType": "tab",
+        "Focusable": false,
+        "Class": "EdgeTabStripRegionView"
+      },
+      {
+        "Name": "Search tabs",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeTabActionsMenuButton"
+      },
+      {
+        "Name": "127.0.0.1:54862/compatibility/gauge-server - Memory usage - 37.4 MB",
+        "Type": "ControlType.TabItem",
+        "LocalizedType": "tab item",
+        "Focusable": true,
+        "Class": "EdgeTab"
+      },
+      {
+        "Name": "Close tab",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeTabCloseButton"
+      },
+      {
+        "Name": "New Tab",
+        "Type": "ControlType.Button",
+        "LocalizedType": "button",
+        "Focusable": true,
+        "Class": "EdgeNewTabButton"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "production InteractiveServer exposes named Gauge meter before NVDA",
+      "passed": true,
+      "detail": {
+        "name": "Server CPU utilization",
+        "role": "meter",
+        "min": "0",
+        "max": "100",
+        "value": "42",
+        "text": "42 percent",
+        "svgHidden": "true"
+      }
+    },
+    {
+      "name": "actual NVDA Speech Viewer and debug speech channel produced utterances",
+      "passed": true,
+      "detail": {
+        "pid": 33952,
+        "version": "2026.3.2",
+        "viewerLength": 4485
+      }
+    },
+    {
+      "name": "browser accessibility tree exposes Gauge as named non-focusable meter",
+      "passed": true,
+      "detail": {
+        "Name": "Server CPU utilization",
+        "ControlType": "ControlType.ProgressBar",
+        "LocalizedControlType": "meter",
+        "IsKeyboardFocusable": false,
+        "ClassName": " ",
+        "AutomationId": "gauge-server-meter"
+      }
+    },
+    {
+      "name": "NVDA Browse Mode speaks Gauge accessible name and current value",
+      "passed": true,
+      "detail": {
+        "name": true,
+        "value": true,
+        "role": false,
+        "transcript": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', '￼', CallbackCommand(name=say-all:lineReached), 'out of list', 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), '￼\\n￼\\n', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', 'button', 'Color Palette (Alt+P)', CallbackCommand(name=say-all:lineReached), 'Drawing tools', 'tool bar', 'list', 'with 8 items', '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Typographies (Alt+T)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached), 'out of list']\r\nSpeaking [LangChangeCommand ('en_US'), 'clickable', CallbackCommand(name=say-all:lineReached), 'R', 'ectangle (R)\\n', CallbackCommand(name=say-all:lineReached), 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Drawing tools', 'tool bar', 'list', 'with 8 items', 'toggle button', 'pressed', 'Move (V)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Board (B)', CallbackCommand(name=say-all:lineReached), '￼']\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Rectangle (R)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Rectangle (R)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Text (T)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Image (Shift+K)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Path (P)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Path (P)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Plugins (Ctrl+Alt+P)']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'document', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']"
+      }
+    },
+    {
+      "name": "native Enter on Increment button updates live Gauge and ARIA to 52",
+      "passed": true,
+      "detail": {
+        "value": "52",
+        "text": "52 percent",
+        "body": "52",
+        "svgHidden": "true"
+      }
+    },
+    {
+      "name": "NVDA speaks updated Gauge value after rereading page",
+      "passed": true,
+      "detail": "Speaking [LangChangeCommand ('en_US'), 'Loading NVDA. Please wait...']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot - Microsoft Edge', 'region', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'graphic', '￼', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', '￼', CallbackCommand(name=say-all:lineReached), 'out of list', 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Bluent v3 Design System - Penpot', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), '￼\\n￼\\n', CallbackCommand(name=say-all:lineReached), 'clickable', 'Palette bar', 'region', 'list', 'with 2 items', 'button', 'Color Palette (Alt+P)', CallbackCommand(name=say-all:lineReached), 'Drawing tools', 'tool bar', 'list', 'with 8 items', '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Typographies (Alt+T)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached), 'out of list']\r\nSpeaking [LangChangeCommand ('en_US'), 'clickable', CallbackCommand(name=say-all:lineReached), 'R', 'ectangle (R)\\n', CallbackCommand(name=say-all:lineReached), 'out of region']\r\nSpeaking [LangChangeCommand ('en_US'), 'Drawing tools', 'tool bar', 'list', 'with 8 items', 'toggle button', 'pressed', 'Move (V)', CallbackCommand(name=say-all:lineReached), '￼', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Board (B)', CallbackCommand(name=say-all:lineReached), '￼']\r\nSpeaking [CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Rectangle (R)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Rectangle (R)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'toggle button', 'not pressed', 'Text (T)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Image (Shift+K)', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Options: Path (P)', 'grouping', 'toggle button', 'not pressed', 'collapsed', 'subMenu', 'Path (P)', CallbackCommand(name=say-all:lineReached), 'out of grouping']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Plugins (Ctrl+Alt+P)']\r\nSpeaking [LangChangeCommand ('en_US'), '127.0.0.1:54862/compatibility/gauge-server - Personal - Microsoft\\u200b Edge', 'window', CancellableSpeech (still valid)]\r\nSpeaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value', CallbackCommand(name=say-all:lineReached)]\r\nSpeaking [LangChangeCommand ('en_US'), 'document', CancellableSpeech (still valid)]\r\nSpeaking [LangChangeCommand ('en_US'), 'main landmark', 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [CallbackCommand(name=say-all:stop)]\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '42 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), '42']\r\nSpeaking [LangChangeCommand ('en_US'), 'Increment server value', 'button']\r\nSpeaking [LangChangeCommand ('en_US'), '52 ']\r\nSpeaking [LangChangeCommand ('en_US'), 'heading', 'level 1', 'Gauge InteractiveServer compatibility probe']\r\nSpeaking [LangChangeCommand ('en_US'), 'Server CPU utilization', 'progress bar', '52 percent']\r\nSpeaking [LangChangeCommand ('en_US'), 'button', 'Increment server value']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']\r\nSpeaking [LangChangeCommand ('en_US'), '52']"
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "createdAt": "2026-12-23T11:22:15.284Z"
+}

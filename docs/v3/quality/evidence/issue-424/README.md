@@ -570,3 +570,29 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - Design: owned Penpot Page 99, boards `cc9c0965-9d7a-8047-8009-18674436d54f`, `cc9c0965-9d7a-8047-8009-18674684d9e6`, `cc9c0965-9d7a-8047-8009-186748995d11`. AI-authored drafts; no independent human designer sign-off or pixel-diff certification.
 - Limits: browser-emulated forced-colors/reduced-motion only; no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical keyboard or WCAG certification. Sibling names must be unique; no stable key or provider paging/cancellation/virtualization API.
 - Detailed public API, behavior ownership, merge SHA, source/runtime review, four-cell browser matrix, Windows runner fix and evidence boundaries: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--hierarchytreebrowser-migration-audit-m75).
+
+## 2026-12-23 — Gauge migration audit (M76)
+
+The M76 / Gauge audit was performed on the current Issue #424 task worktree at source head `256c3a9524e3022e2c3447974e966d9ce10aa0b9`. Gauge is the standalone SVG meter in `Bluent.UI.Charts`, not the Chart.js Chart host. Its 15 direct parameters and existing `FormatValue` callback remain unchanged; there is no `ValueChanged` or two-way `@bind-Value` API. Configuration changes rebuild the SVG-owned subtree without replacing the named host; value updates preserve the instance. The host owns meter semantics/range/current-value ARIA; consumer naming is required, and the SVG remains decorative.
+
+Current-source verification and retained artifacts:
+
+| Check | Result | Evidence |
+| --- | ---: | --- |
+| `GaugeRenderSemanticsTests` (Release) | **11/11** | Focused renderer/API/edge-case assertions |
+| dotnet build Bluent.sln --configuration Release --no-restore -warnaserror | Passed, **0 warnings / 0 errors** | Full solution Release build after restoring missing local sample assets |
+| dotnet test Bluent.sln --configuration Release --no-build --no-restore | **1108/1108**, 0 failed / 0 skipped | Full solution Release test suite |
+| `Bluent.UI.Charts`, `Bluent.UI.Demo.Pages`, `Bluent.UI.Demo.SSR` Release builds | **0 warnings / 0 errors** each | Package/demo/SSR compilation |
+| Standalone Demo Debug build | **0 warnings / 0 errors** | Local root-based WASM host |
+| Charts Vite/TypeScript build; `npm audit` | Passed; **0 vulnerabilities** | JS bundle/dependency audit |
+| Edge 159 / local Debug WebAssembly | **24/24**, zero browser/runtime/network errors | `runtime/m76-gauge/edge-gauge-runtime.json`; `edge-initial.png`, `edge-narrow-320.png`, `edge-forced-colors-reduced-motion.png` |
+| Windows 11 native High Contrast Black / Edge 159 / production InteractiveServer | **8/8**, zero browser/runtime/network errors | `edge-gauge-interactive-server.json`, `edge-server-initial.png`, `edge-server-updated.png`, `windows-native-high-contrast-state.json` |
+| NVDA 2026.3.2 Browse Mode / Speech Viewer / Edge / production InteractiveServer | **6/6** | `nvda-report.json`, `nvda-edge-nvda-gauge-speech.txt`, `nvda-edge-nvda-gauge-uia.json`, `nvda-edge-nvda-gauge.png`, `nvda-evidence-summary.json` |
+
+The fresh native contrast run enabled actual Windows **High Contrast Black** (not browser media emulation), verified `CanvasText` for the neutral track/text and `Highlight` for the value arc, and updated the Gauge from 42 to 52. The system’s prior state (`flags=126`, disabled, `High Contrast White`) was restored and read back exactly. NVDA announced the accessible name and current value before and after the update. UIA reports localized control type `meter` and a non-keyboard-focusable host; NVDA’s Speech Viewer speaks the role as “progress bar”, so both observed representations are preserved rather than conflated. Narrator and VoiceOver were not tested.
+
+Design provenance is the owned Bluent v3 Design System Penpot Page 95 and its three anatomy, visual-state, and accessibility/lifecycle boards. They were re-exported and visually inspected; the named revision 1314 (2026-12-15) records **AI REVIEWED · DESIGN ACCEPTED (DELEGATED)**. This is delegated AI design review, not an independent human designer signature or pixel-diff certification. The stale M76 ledger claim that these boards remained DRAFT was corrected to match the canonical design contract, Issue #487 review/evidence and task Skill.
+
+The original Issue #487 runtime/native evidence was restored after copying; fresh M76 files live only in this Issue #424 folder. The native Windows contrast setting was restored exactly and the isolated NVDA run is no longer active. This component-specific audit has no blocking M76 finding, but it is not a four-cell Chrome/Edge × WASM/InteractiveServer matrix, does not claim physical keyboard hardware or Narrator/VoiceOver coverage, and does not close the full Issue #424 migration, CSS/cascade, consumer matrix or full-suite gates. Issue #424 remains In Progress and PR #745 remains Draft.
+
+Detailed source/API, lifecycle, design and evidence review: [Issue #424 AI review record — M76](../../reviews/issue-424.md#2026-12-23--gauge-migration-audit-m76).
