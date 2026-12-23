@@ -2,7 +2,7 @@
 
 ## Status and intent
 
-The editable Penpot artifact is an engineering design proposal. It is not represented as an independent designer sign-off or pixel-diff certification. Implementation remains unreleased on the isolated Bluent v3 task branch.
+The editable Penpot artifact is an engineering design proposal. It is not represented as an independent designer sign-off or pixel-diff certification. PR #651 has since merged the implementation into the unreleased `bluent-v3` integration branch on 2026-12-14; this is not a NuGet release.
 
 Preserve Chart composition and Chart.js-specific capabilities while aligning the canvas presentation with Fluent 2 theme tokens. Do not flatten the separate Gauge SVG visualization into Chart.js and do not invent a new charting abstraction.
 
@@ -80,3 +80,7 @@ The Chart host provides a shrinkable positioning context (`position: relative`, 
 Chart.js inline layout mutations are excluded from theme refresh when the changed declarations are limited to width, height, display and box-sizing. Theme classes, data-theme/data-bui-theme and meaningful style changes continue to refresh theme-derived colours and typography. This separates responsive layout from visual-theme mutation without adding a public component API or global token.
 
 Published Edge/WASM and Chrome/WASM CSS text-scaling probes check actual canvas bounds against the responsive parent and pass at 200% and 400%. The refreshed local Edge/WebAssembly Chart gallery probe passes 34/34, including the sortable table and live trend summary. The generic local InteractiveServer fixture has an independent live TextField binding failure. A separate Edge/Server diagnostic isolated that assertion and confirmed the two Chart canvas geometry checks at 200%/400%; it is not a full local Server pass. The previous pushed task head passed the full hosted Chrome/Edge × Server/WASM CI matrix. The task branch now also integrates base commit `a6e726513df9f2d9801c3b73aa4b3d4e0d47c32a` (AppBusyIndicator #490), preserving both Chart and Utilities test references and regenerating shared CSS with responsive Chart plus indeterminate ProgressBar Forced Colors rules. The merge commit's exact-head hosted CI is the remaining integration gate before PR #651 can be considered ready to merge.
+
+## Merge reconciliation (2026-12-23)
+
+GitHub confirms PR #651 merged into `bluent-v3` on 2026-12-14 (merge commit `85e5e738f621c4ab854ef463054d15f0195084b5`). Exact final PR head `384e8f48ec592115e9e1f39ec0ee85fd8d70c3cd` passed 11/11 hosted workflows. The exact-head CI gate mentioned in the earlier 2026-12-14 checkpoint was subsequently satisfied. This remains unreleased v3 source integration; no NuGet package release, stable-branch change or deployment is implied.

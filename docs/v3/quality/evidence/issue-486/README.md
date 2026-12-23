@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-This record covers the isolated v3/issue-486-chart-composition branch targeting bluent-v3. It does not represent a stable NuGet release, production deployment or any change to Dev/main/2.x.
+This record preserves the original Issue #486 implementation and acceptance evidence. PR #651 merged that work into the unreleased `bluent-v3` integration branch on 2026-12-14. It does not represent a stable NuGet release, production deployment or any change to Dev/main/2.x.
 
 - Issue: https://github.com/vrassouli/Bluent/issues/486
 - Parent Epic: https://github.com/vrassouli/Bluent/issues/416
@@ -66,7 +66,7 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - Engineering review: delegated AI-performed review of source behavior, public API boundary, generated bundles, demo, docs/Skill, tests, local Edge runtime and Penpot board parity. The sortable companion table and summary are demo composition only; no public Chart API was added. This is not a human code review or human designer sign-off.
 - Dynamic Builder follow-up (2026-12-14): the new demo-only PropertyEditor sample was implemented and exercised against the refreshed Debug WebAssembly host. Browser checks specifically cover initial render/table, title edit, data-point edit, chart-type selection, adding a new series and its table column, and Undo/Redo of that collection operation. The first run exposed a probe selector choosing a hidden navigation menu item; the probe was corrected to choose the visible `Chart builder series` menu item and the complete run then passed 43/43. The same 43/43 probe was rerun on the final 4/8 layout after the Penpot comparison, with the six screenshot artifacts and JSON regenerated. Full Release solution tests passed 738/738; Debug Demo build passed with 0 warnings / 0 errors; chart script build passed; `npm audit` reported 0 vulnerabilities; docs/Skills contracts passed.
 - Dynamic Builder design review (2026-12-14): reviewed the updated Page 95 board against `DynamicChartBuilder.razor`, including series/data parity, shared semantic table, PropertyEditor collection affordance and the 4/8 desktop composition. The Penpot board is explicitly marked `AI REVIEWED · DESIGN ACCEPTED`; the review record is retained as board plugin data. This is an AI-performed design review only, not a human designer signature or pixel-diff certification. The refreshed local Edge Debug WebAssembly probe on this exact 4/8 layout passed 43/43 and regenerated the runtime JSON plus six PNG captures.
-- The task is unreleased and remains isolated to bluent-v3; no stable Dev/main/2.x code or NuGet release is changed.
+- PR #651 is merged into `bluent-v3`; the v3 package remains unreleased. No stable Dev/main/2.x code, NuGet release or deployment is changed.
 
 ## Known limitations
 
@@ -81,7 +81,7 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - Resolved the shared test-project reference overlap by retaining both `Bluent.UI.Charts` and `Bluent.UI.Utilities` project references. The full suite now builds and passes with 738 tests, including the new AppBusyIndicator tests and Chart contracts.
 - Regenerated shared Bluent UI CSS from the merged Sass entrypoint. The resulting source and minified bundles retain the responsive `.bui-chart-container`/canvas rules from #486 and the indeterminate ProgressBar Forced Colors rules from #490; both selectors were verified in the generated outputs.
 - Post-integration local validation: Release solution build 0 warnings / 0 errors; focused Chart + AppBusyIndicator tests 20/20; full solution tests 738/738; Debug WebAssembly Demo build 0 warnings / 0 errors; local Edge Chart runtime 43/43; docs contract 0 findings; Skills contract 7 reviewed / 0 errors; Markdown links 446 files, no broken links.
-- Hosted GitHub CI for the resulting merge commit is the remaining exact-head integration gate. No PR merge, issue closure, Project #5 Done transition, stable release or deployment is claimed.
+- The pre-merge checkpoint above is superseded by the merge reconciliation below: PR #651 merged, and all 11 hosted workflows on its final PR head succeeded. The merge does not claim NuGet publication, deployment or Project #5 status transition.
 
 ## Responsive canvas sizing remediation (2026-12-14)
 
@@ -94,3 +94,7 @@ Runtime artifacts are retained under runtime/: edge-chart-composition-runtime.js
 - Release solution build after the `bluent-v3` base refresh: **0 warnings / 0 errors**. Full Release tests: **738/738**. Focused Chart composition renderer/contract tests: **12/12**; combined Chart + AppBusyIndicator focused run: **20/20**. `npm audit` for the chart script package: **0 vulnerabilities**. v3 docs contract: **0 findings**; Skills contract: **7 reviewed / 0 errors**; Markdown links: **442 files**, no broken local links.
 - Retained JSON reports, native zoom screenshots, viewport/theme screenshots and associated audit files are stored under `runtime/compatibility/` for the Edge/WASM and Chrome/WASM runs. The JSON reports include the per-check canvas and parent geometry from the 200%/400% text-scaling assertions.
 - This browser evidence establishes Chromium CSS sizing/reflow and DOM geometry only. It is not native Windows Contrast Themes, spoken screen-reader output, designer sign-off, visual pixel-diff acceptance or blanket WCAG certification.
+
+## Merge reconciliation (2026-12-23)
+
+GitHub confirms PR #651 merged into `bluent-v3` on 2026-12-14 as `85e5e738f621c4ab854ef463054d15f0195084b5`. Its final PR head `384e8f48ec592115e9e1f39ec0ee85fd8d70c3cd` passed all 11 hosted workflow runs. The pre-merge statements above that say PR merge or exact-head hosted CI remains outstanding are historical checkpoint notes and are superseded by this reconciliation. This is v3 source integration only: no NuGet package publication, stable 2.x merge, tag or deployment occurred. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off and pixel-diff certification remain unverified.

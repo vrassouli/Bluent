@@ -1,6 +1,6 @@
 # Chart composition (v3 · Issue #486)
 
-> Unreleased v3 work. Existing 2.x Chart and Gauge documentation remains authoritative for released consumers.
+> **Integrated into the unreleased `bluent-v3` branch.** PR [#651](https://github.com/vrassouli/Bluent/pull/651) merged on 2026-12-14 as `85e5e738f621c4ab854ef463054d15f0195084b5`. This v3 reference describes integrated source, not a released NuGet package. Existing 2.x Chart/Gauge docs remain authoritative for released consumers.
 
 > The independent public `Dataset<TKey,TValue>` child is documented separately in the [Chart Dataset reference](chart-dataset.md) and Issue #509; this page remains the parent Chart composition contract.
 
