@@ -1,6 +1,6 @@
 # Bluent v3 ToolbarButtons — Issue #493 implementation Skill
 
-> Unreleased v3 task handoff for v3/issue-493-toolbarbuttons, targeting bluent-v3 only. Released 2.x consumers continue to use docs/components/toolbar-buttons.md and the existing consumer Skill.
+> **Merged into `bluent-v3` by PR #669 on 2026-12-15** (final PR head `e606415f1b874b22085a6a92a88dd15cea249737`; merge commit `2a07b369136394b62e3f45c578ed3bc3f1bd2acf`). Issue #493 is closed. This is unreleased v3 source integration, not a stable 2.x package or NuGet release. Released 2.x consumers continue to use `docs/components/toolbar-buttons.md` and the existing consumer Skill.
 
 ## Sources of truth
 
@@ -66,4 +66,10 @@ Also exercise the demo in a real browser in LTR/RTL and Light/Dark, test Tab/arr
 
 ## Release boundary
 
-Keep all v3 work on v3/issue-493-toolbarbuttons; PR base is bluent-v3 only. Do not merge to Dev/main, change legacy 2.x assets, publish stable NuGet packages or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done. The 2.x consumer reference stays authoritative until a separate v3 release.
+PR #669 has already merged this v3 work into bluent-v3 only. Do not merge/cherry-pick it to Dev/main or stable 2.x, change released legacy assets, publish stable NuGet packages or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done. The 2.x consumer reference stays authoritative until a separate v3 release.
+## Post-merge integration status (2026-12-23)
+
+- PR #669 was merged into `bluent-v3` on 2026-12-15. Final PR head: `e606415f1b874b22085a6a92a88dd15cea249737`; merge commit: `2a07b369136394b62e3f45c578ed3bc3f1bd2acf`. Issue #493 closed on 2026-12-15.
+- Exact-head hosted checks on the final PR head passed the Release build/tests/five-package validation, Docs, Skills, Public Component Census, Local Package Boundary, Component Lab, Chrome/Edge × Server/WASM, Firefox, WebKit and evidence/source contracts. Three unrelated conditional cells were skipped: AppBusyIndicator, DataPager and HierarchyTreeBrowser. No hosted failure remained.
+- `ToolbarButtons` and `Bluent.UI.Utilities` are existing 2.x API/package identities. The v3 integration preserves the three helper component names, namespace, direct parameter names/types, icons and callback ownership; the changes are to event subscription behavior, renderer-dispatch safety, and forwarding the existing Text/Tooltip into `ToolbarButton.MenuLabel`. Existing released 2.x files and docs remain unchanged.
+- This is v3-only integration. No stable branch merge, NuGet publication or deployment is implied.

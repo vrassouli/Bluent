@@ -620,3 +620,26 @@ PR #650 merged into `bluent-v3` on **2026-12-15**; final task head `3c0d0778b2d9
 Design evidence is the owned Penpot Page 97 and its implementation-review addendum. The four original boards remain `ENGINEERING PROPOSAL`, and the addendum is `AI REVIEW · NOT DESIGN APPROVAL`; the exported boards/annotation refresh were visually inspected. No human designer signature or pixel-diff certification is claimed. No physical touch device or spoken Narrator/NVDA/VoiceOver session was verified; browser emulation is not a substitute. The bounded keyboard model and all explicit non-claims remain in the original task review.
 
 Detailed API, exact diff, resource/assembly dependency, lifecycle behavior, browser evidence, merge provenance and limitations: [Issue #424 AI review record — M77](../../reviews/issue-424.md#2026-12-23--diagram--drawingcanvas-migration-audit-m77). Historical design/evidence/review details: [Issue #488 evidence](../issue-488/README.md) and [Issue #488 review](../../reviews/issue-488.md).
+
+## 2026-12-23 — ToolbarButtons / CommandManager audit (M78)
+
+M78 / Issue #493 was compared against the released `origin/main` 2.x source and the exact merged PR #669 diff. The three helpers and their package/namespace already exist in 2.x. Their direct API remains unchanged: Save has required `CommandManager`, optional `Text`/`Tooltip` and `OnSave`; Undo/Redo have editor-required nullable `CommandManager` plus optional `Text`/`Tooltip`. Icons and host-owned callback semantics remain unchanged; no new package, public helper, parameter, event, service, CSS/JS asset or token is introduced.
+
+The behavioral changes are bounded: Undo/Redo now observe `SavePointChanged` as well as `CommandExecuted` so Reset clears stale enabled state; helpers detach from replaced `CommandManager` instances before subscribing to new ones; event updates marshal through `InvokeAsync` and ignore stale/disposed callbacks; and Tooltip is forwarded as the existing `ToolbarButton.MenuLabel` fallback when visible Text and caller `aria-label`/`aria-labelledby` are absent. The parent Toolbar remains the sole owner of focus, keyboard, RTL and navigation. Save still invokes only `OnSave`; the host owns persistence and `SetSavePoint()`.
+
+Verification and evidence:
+
+| Check | Result | Evidence |
+| --- | ---: | --- |
+| Current #424 `ToolbarButtonsRenderSemanticsTests` (Release) | **4/4** | Reset, manager identity replacement, icon-only naming and public API assertions |
+| Current #424 `Bluent.UI.Utilities` Release build | **0 warnings / 0 errors** | Build with warnings-as-errors |
+| Current #424 full Release solution build/tests | **0 warnings / 0 errors; 1108/1108 tests** | Full suite recorded earlier on this same task baseline |
+| Historical Issue #493 Release suite | **758/758** | Original delegated AI acceptance record |
+| Historical local browser acceptance | One Chrome Debug WASM session | Document state, manager switch, Persian RTL, shared Toolbar keyboard activation, Dark and 390×844 geometry |
+| Final PR #669 exact hosted CI | All executed checks passed | Release/five-package validation, Docs, Skills, package boundary, census, Component Lab, Chrome/Edge runtime, Firefox and WebKit |
+
+The local browser evidence remains only one Chrome Debug WASM session. It also records three static-resource HTTP 404 responses that remain unclassified because their URLs were not exposed, although the page remained interactive and no JavaScript page exception was reported. No Edge or production-published Server/WASM matrix, native Windows Contrast Themes, spoken AT, human designer signature, pixel-diff or blanket WCAG proof is claimed. The three owned Penpot Page 101 boards are AI-authored engineering artifacts, not independent human sign-off.
+
+PR #669 merged into `bluent-v3` on **2026-12-15** (final head `e606415f1b874b22085a6a92a88dd15cea249737`; merge commit `2a07b369136394b62e3f45c578ed3bc3f1bd2acf`) and Issue #493 was closed. This is v3-only integration; 2.x sources/docs/assets remain unchanged. Earlier open-PR and pending-CI statements in the Issue #493 evidence file are historical checkpoints superseded by its post-merge reconciliation.
+
+Detailed source/API comparison, lifecycle reasoning, review findings, CI provenance and evidence limits: [Issue #424 AI review record — M78](../../reviews/issue-424.md#2026-12-23--toolbarbuttons--commandmanager-migration-audit-m78).

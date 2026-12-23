@@ -1112,6 +1112,8 @@ Localization follow-up (2026-12-14): focused Diagram/localization tests 14/14; f
 - A dedicated v3 editor showcase, source-backed API reference, Penpot design/API contract, API/asset inventory, task Skill and issue evidence record are added.
 - This entry applies only to the unreleased bluent-v3 work. Existing 2.x ToolbarButtons documentation, source, package assets and releases remain unchanged.
 
+Current integration status (verified 2026-12-23): PR #669 merged into luent-v3 on 2026-12-15; final PR head 606415f1b874b22085a6a92a88dd15cea249737; merge commit 2a07b369136394b62e3f45c578ed3bc3f1bd2acf; Issue #493 closed. Exact-head hosted CI passed all applicable workflows; three conditional unrelated matrix cells (AppBusyIndicator, DataPager, HierarchyTreeBrowser) were skipped and no failure remained. This is v3-only integration, not a stable 2.x release.
+
 ## M83 — DataGridColumn declarative layout, frozen compatibility and controlled sorting (#508; implementation complete; unreleased)
 
 **Issue #424 source/API audit (2026-12-23):** The compiled API comparison resolves this column contract to exactly four additive direct parameters: `Frozen:bool`, `Sortable:bool`, `SortDirection:DataGridSortDirection`, and `OnSort:EventCallback<DataGridSortDirection>`. `DataGridSortDirection` is additive and uses `None`, `Ascending`, `Descending`. The existing `Freezed` property remains available; this is not a rename/removal. The issue's PR #673 is merged into `bluent-v3`; no corresponding DataGrid root parameter or data-provider behavior is added by this column API. Sorting is opt-in and consumer/provider-owned.
