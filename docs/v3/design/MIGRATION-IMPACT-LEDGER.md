@@ -437,6 +437,9 @@ Focused FileSelect HtmlRenderer/contract tests pass 21/21; Bluent.UI and Demo.Pa
 
 ## M32 — Badge semantics, compatibility and motion (#445; PR #582 merged into bluent-v3 on 2026-12-01; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** Badge itself has **zero component-parameter delta records**. `BadgeColor` gains the single enum field `Severe = 8`; every 2.x member/value is preserved, including the legacy spelling `Sever = 4` and its `.sever` class. This is additive, not a rename or ordinal rewrite. The current component continues to expose the same eight direct parameters; the behavior changes in this row are Tooltip-trigger focusability, decorative icon/text direction and reduced-motion styling, not new click/status/value API. Current Release renderer test selection: Badge is included in the combined **51/51** suite on MacBook and Dev01. Retained browser issue evidence: **60/60** (Chrome/Edge × WASM/production InteractiveServer). Native OS contrast and spoken AT were not run; PNGs are not a controlled pixel-diff.
+
+
 | Area | Existing 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
 | Public API | Appearance, Size, Shape, Color, IconDefinition?, Text, DropShadow, AnimateShadow and inherited base/Tooltip parameters. Sever is the existing enum spelling. | Retains current parameters and adds BadgeColor.Severe at the end, preserving Sever and its .sever class. | Additive enum name; existing enum ordinals and parameter signatures remain unchanged. |
@@ -449,6 +452,9 @@ Focused FileSelect HtmlRenderer/contract tests pass 21/21; Bluent.UI and Demo.Pa
 
 Final local evidence (2026-12-01): focused Badge HtmlRenderer tests 9/9; full Release solution build 0 warnings / 0 errors; full solution tests 372/372; Chrome/Edge × WebAssembly/production InteractiveServer 60/60; docs contract 0 findings; Skills contract 0 errors; Markdown links 280 files / 0 broken links. Exact task-head hosted CI completed 13/13 workflows and 56/56 check runs successfully, including the 30-job compatibility matrix and de-DE/fa-IR SelectField checks. The live Penpot proposal boards were inspected and reconciled with Tooltip keyboard focus semantics and the unapproved #418 Danger text foreground boundary. Penpot PNG export/pixel-diff, native OS contrast themes and spoken NVDA/Narrator/VoiceOver were not run and are not claimed.
 ## M33 — Avatar identity fallback, accessible naming and native interaction (#446; PR #583 merged into bluent-v3 on 2026-12-01; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** one correctly spelled direct parameter is added: `InitialsSeparator : string?` (default null). The existing misspelled `InitialsSeperator : string?` remains a Blazor parameter and now carries `[Obsolete("Use InitialsSeparator instead.")]`; the compiled analyzer flags that metadata as a review candidate, not a removal. Source confirms the new spelling wins whenever non-null; otherwise the legacy alias supplies the separator. Thus existing callers keep source/binary shape while new consumers should use `InitialsSeparator`. All other direct parameter types/defaults, 14 AvatarSize values and both shapes remain; no presence/activity/slot API is added. Current Release renderer tests: Avatar included in **51/51** on MacBook and Dev01. Retained browser evidence is **80/80** (20 per Chrome/Edge × WASM/production InteractiveServer cell), including all 14 dimensions, image failure fallback, naming and native button activation. Native Windows/macOS contrast and spoken Narrator/NVDA/VoiceOver were not run; screenshot captures are not a pixel-diff.
+
 
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
@@ -464,6 +470,9 @@ Final local evidence (2026-12-01): focused Badge HtmlRenderer tests 9/9; full Re
 
 **Local verification (2026-12-01):** focused Avatar HtmlRenderer tests 15/15; Chrome/Edge x WebAssembly/production-published InteractiveServer 80/80 (20 assertions per cell); exact four-cell reports and eight desktop/320px PNG captures are retained under docs/v3/quality/evidence/issue-446/. Browser assertions cover content/accessibility semantics, real broken-image fallback, all 14 rendered size dimensions, Tab focus styling, pointer/Enter/Space native button activation, actual Popover surface opening, Chromium AX tree names, RTL, 320px overflow, browser-emulated Forced Colors and zero unexpected browser errors. Release project/solution and test/build evidence is recorded in the canonical component page. Native Windows/macOS contrast themes and spoken Narrator/NVDA/VoiceOver output were not run; CDP/browser forced-colors emulation is not native OS or screen-reader certification. No stable 2.x/Dev/main merge, NuGet publication or deployment is included.
 ## M34 — Tag semantics, dismissal and InteractionTag (#447; PR #584 merged into bluent-v3 on 2026-12-02; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** exactly one direct component parameter is added: `DismissButtonAriaLabel : string?` (default null). Existing `Title`, `Dismissable`, `Icon`, `OnClick` and `OnDismiss` signatures remain; the single new parameter overrides the localized dismissal accessible name when non-blank. It does not change callback ownership or make Tag mutate its parent collection. The substantive migration is DOM semantics: informational div, single native action/dismiss button, or two sibling buttons for InteractionTag; never nested controls. Current Release renderer tests: Tag included in **51/51** on MacBook and Dev01. Retained four-cell browser evidence: **112/112** Chrome/Edge × WASM/InteractiveServer. Native OS contrast, spoken AT and pixel-diff are not claimed. The issue's PR #584 is already merged into `bluent-v3`; current Issue #424 review is only re-verifying this integrated consumer surface.
+
 
 | Area | Existing 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
@@ -485,6 +494,9 @@ Compiled API record: the canonical public-component-contracts.json snapshot reco
 
 ## M35 — Spinner: indeterminate status and motion/contrast fallback (#448; PR #586 merged into bluent-v3 on 2026-12-02; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** the five-assembly report contains **zero Spinner type, parameter, enum or member delta records**. The four direct parameters and all existing enum members/defaults remain unchanged. The migration is semantic/rendering-only: only a non-empty `Label` turns the root into `role=status` named by the visible label; an unlabeled ring is decorative. The host still owns `aria-busy`, task completion and any announcement for an unlabeled operation—Spinner adds no operation/callback API. Reduced-motion static-ring and browser-emulated forced-colors system values are additive CSS behavior. Current Release renderer tests: Spinner included in **51/51** on MacBook and Dev01; retained runtime browser matrix **48/48** (12 per Chrome/Edge × WASM/production InteractiveServer cell). The browser matrix does not certify native OS contrast or spoken AT; no pixel-diff is retained.
+
+
 | Area | Existing 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
 | Public API | Appearance, LabelPosition, Size and optional Label; inherited shared component base. | Retains all direct parameters, enum members, defaults and inherited base. All eight sizes and four label placements remain. | No direct API migration. The v3 API is unreleased; the existing 2.x reference remains authoritative. |
@@ -498,6 +510,9 @@ Design/API contract: [Spinner design and API contract](SPINNER-DESIGN-AND-API-CO
 Current local evidence (2026-12-02): focused Spinner HtmlRenderer tests 6/6; Bluent.UI.Demo.Pages Release build 0 warnings / 0 errors; Sass compilation and component CSS bundling completed. Full solution build/tests, Chrome/Edge × WebAssembly/production-published InteractiveServer, native OS contrast, spoken Narrator/NVDA/VoiceOver and exact-head hosted CI have not yet been recorded. No Dev/main/v2.x merge, stable package publication or deployment is included.
 
 ## M36 — Skeleton animation and decorative semantics (#450; PR #588 merged into bluent-v3 on 2026-12-04; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** one additive direct component parameter `Animation : SkeletonAnimation` is introduced, defaulting to `Wave`; the new enum contains `Wave`, `Pulse`, `None`. `Shape` and its `Rectangle` default remain unchanged. `None` is a static Bluent option; it does not change CSS-owned width/height/size responsibilities. The root is deliberately decorative (`aria-hidden=true`), and reserved unmatched attributes cannot add role, aria-live, aria-busy or tabindex; hosts must put busy/status semantics on the affected content region. Current Release renderer tests: Skeleton included in **51/51** on MacBook and Dev01; retained browser matrix **64/64** across Chrome/Edge × WASM/production InteractiveServer, including all six Shape × Animation combinations, reduced-motion, browser-emulated forced-colors, RTL and 320px reflow. Native OS contrast and spoken AT remain unverified; no pixel-diff or WCAG certification is claimed.
+
 
 - Existing Shape = Rectangle | Circle and its Rectangle default are unchanged. Animation = Wave | Pulse | None is additive and defaults to Wave, preserving the prior shimmer presentation; None is the new static-mode option.
 - Width/Height/Size remain CSS/layout-owned. No ChildContent, SVG pattern, Appearance, polymorphic root, loading lifecycle, completion callback or JS interop is added.

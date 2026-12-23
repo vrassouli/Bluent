@@ -377,3 +377,27 @@ Rebuilt `public-api-diff.json` from the exact pinned five-assembly snapshots. Re
 ### Review decision
 
 The public API remains stable for Link, RadioGroup/Radio, SelectField, TimeField and OtpField. NumericField and MaskedField gain async resource-disposal capability, with NumericField's four nullable error-message widenings and MaskedField's default binding-event timing change called out explicitly. Slider and RangeSlider add optional parameters without changing the existing value/binding contracts; their DisposeAsync overrides do not create new application-level usage. These findings are now reflected in the per-row Migration Ledger entries. The form-control review slice is source/test-backed, but it does not complete the entire M01–M119 reconciliation, every component's visual CSS parity, all consumer-level form integrations, Penpot pixel-diff, or universal native AT acceptance.
+
+
+## 2026-12-23 — Badge, Avatar, Tag, Spinner and Skeleton API audit (M32–M36)
+
+**Baseline and method.** Compared the pinned five-assembly API diff (`public-api-{2x,3x,diff}.json`) and current source/contract docs for each component. This section separates enum additions, actual component parameters, compatibility aliases and DOM/CSS behavior; getter/setter reflection rows are not counted as separate consumer APIs.
+
+| Ledger row | Exact compiled CLR result | Consumer-facing impact |
+| --- | --- | --- |
+| M32 Badge | No Badge parameter delta. `BadgeColor` adds `Severe = 8`; the existing values remain unchanged, including `Sever = 4`. | Additive enum spelling only. Existing `Sever` callers/class remain valid; no counter, click or status API is added. Tooltip focusability and reduced-motion pulse suppression are behavioral/CSS changes. |
+| M33 Avatar | Adds `InitialsSeparator : string?`. Keeps `InitialsSeperator : string?` as an Obsolete Blazor parameter; analyzer records a metadata review candidate for that deprecation. | No caller is forced to rename immediately. New spelling wins when non-null; legacy alias is fallback. Other parameters, 14 sizes and two shapes remain. Interactive root now uses a named native button; static/image fallback/AX behavior is a DOM migration, not additional API. |
+| M34 Tag | Adds one `DismissButtonAriaLabel : string?` parameter. | Additive localized dismissal-name override. Existing callbacks and Title/dismiss semantics stay. The migration is native action markup (one native button or two sibling buttons), not an implicit collection mutation. |
+| M35 Spinner | Zero compiled API delta records. | Existing four parameters and enums retained. Only labeled use has `role=status`; unlabelled ring is decorative. Host owns aria-busy/task lifecycle. Motion/contrast treatment is CSS-only. |
+| M36 Skeleton | Adds `Animation : SkeletonAnimation` with enum `Wave`, `Pulse`, `None`; default is Wave. Existing Shape contract is retained. | Additive control for animation/static state. Width/height remain parent/CSS-owned. Root is always decorative; move status/busy semantics to the host region instead of overriding its role/ARIA/tabindex. |
+
+### Focused verification and retained runtime evidence
+
+- Current-source Release HtmlRenderer selection: **Badge 9 + Avatar 15 + Tag 16 + Spinner 6 + Skeleton 5 = 51/51**, both MacBook and Dev01 at the current reviewed source baseline (`28f165200c56a0529021c4053d3e1fffbf91a147`). No failures/skips.
+- Retained, component-owned browser matrices (historical issue source/host, not a fresh run on the aggregate #424 SHA): Badge **60/60**; Avatar **80/80**; Tag **112/112**; Spinner **48/48**; Skeleton **64/64**.
+- Badge browser tests cover Tooltip focus, decorative icon, dir=auto, reduced motion and 320px. Avatar covers all 14 sizes, broken-image fallback, native button/Popover behavior, RTL and 320px. Tag covers all four semantic/action combinations, localized and explicit dismissal names, keyboard activation, disabled state, Tooltip and 320px. Spinner covers labelled status/unlabelled decorative state, eight sizes, four label positions, reduced-motion and forced-colors. Skeleton covers all six Shape × Animation combinations, reserved ARIA/tabindex filtering, host-owned aria-busy, reduced-motion/forced-colors and RTL/narrow reflow.
+- Native OS/accessibility limits are specific and remain open: these reports use browser forced-colors emulation and Chromium AX tree; no native Windows/macOS Contrast Themes or spoken Narrator/NVDA/VoiceOver acceptance is claimed for this slice. No controlled Penpot screenshot pixel-diff or WCAG certification is claimed. Penpot boards are AI-reviewed/approved task proposals, not independent human signatures.
+
+### Review decision
+
+These five rows are now source/API-reviewed against the pinned 2.x contract. Badge’s `Severe` is additive and preserves the `Sever` ordinal; Avatar’s misspelled parameter is deprecated but retained with explicit precedence; Tag adds exactly one optional parameter; Spinner has no CLR/API delta; Skeleton adds its animation parameter/enum while remaining decorative. The changes are reflected in M32–M36 and the evidence index. This closes only this bounded source/API review slice; the rest of M01–M119, full component visual cascade/pixel parity, native OS/AT acceptance where absent and final product/design sign-off remain open.

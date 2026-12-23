@@ -355,3 +355,14 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - **Additive controls:** Slider has seven new direct parameters plus `SliderSize` (Medium/Small); RangeSlider has ten new direct parameters. Existing Min/Max/Value/ValueChanged/ThumbSize or ValueRange payload members remain. Their reflected `DisposeAsync` overrides release owned JS/listener resources; the disposal capability is inherited from the common base and is not a new app-level call pattern.
 - Current-source focused test selection: **182/182** Release on MacBook and Dev01. Migration API analyzer suite **21/21** on Dev01. Separate component evidence stays scoped to its exact historical source/host: NumericField 160/160 browser, TimeField 84/84, OtpField 84/84, Slider 92/92, RangeSlider 84/84, plus component-specific native OS/AT reports where recorded. These historical results are not misrepresented as fresh runs on this Issue #424 head.
 - Detailed source classifications and residual gates: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--form-controls-and-value-interaction-api-audit-m21m22-m24m30).
+
+
+## 2026-12-23 — Badge / Avatar / Tag / Spinner / Skeleton API audit (M32–M36)
+
+- **Badge:** no new component parameter; `BadgeColor.Severe = 8` is additive; existing `Sever = 4` remains unchanged. Browser 60/60.
+- **Avatar:** adds correctly spelled `InitialsSeparator`; deprecated `InitialsSeperator` remains a parameter and is fallback when new spelling is null. Browser 80/80.
+- **Tag:** adds exactly `DismissButtonAriaLabel : string?`; other direct signatures/callbacks remain. Browser 112/112.
+- **Spinner:** no compiled API delta; labelled status vs unlabelled decorative semantics and CSS motion/forced-colors handling only. Browser 48/48.
+- **Skeleton:** adds `Animation : SkeletonAnimation` (`Wave`, `Pulse`, `None`, default Wave); shape and CSS-owned sizing remain. Browser 64/64.
+- Current-source renderer tests: **51/51** on MacBook and Dev01. Browser reports are retained task-level historical evidence, not fresh runs on this aggregate SHA. Native OS contrast/spoken AT and pixel-diff limitations remain explicit.
+- Detailed source classifications and evidence boundaries: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--badge-avatar-tag-spinner-and-skeleton-api-audit-m32m36).
