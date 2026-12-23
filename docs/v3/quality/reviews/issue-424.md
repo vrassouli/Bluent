@@ -1278,3 +1278,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Light/Dark parity and visible focus-ring visual evidence remain unchecked. Browser forced/reduced-motion and viewport sizes are emulated. No native Windows Contrast Themes, spoken AT, physical device, human designer sign-off or pixel-diff is claimed.
 
 **Disposition:** M86 is audited and integrated with its documented verification boundary. This closes only M86's contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — CardContent migration audit (M87)
+
+**Integration.** PR #680 merged Issue #513 into `bluent-v3` on 2026-12-16 (final PR head `c4a3f1664e44defe0daecfcf5ec7453bd3722379`; merge commit `aedf7fc17c8d9fde6289fa533c9b3eb745392d83`). Issue #513 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **52 success, 3 conditional skips, 0 failed**.
+
+- The public surface remains one direct `ChildContent : RenderFragment?`; Id/Class/Style/AdditionalAttributes/Tooltip remain inherited. Current focused `CardContentRenderTests`: **11/11**. Sass build passed on the current checkout.
+- Historical M87 pre-merge full Release solution build: **0 warnings / 0 errors**; full tests **834/834**, 0 failed / 0 skipped. Browser proof: CardContent-specific **96/96** across Chrome/Edge × WebAssembly/production InteractiveServer; post-rebase generic compatibility **404/404** (101 per browser/render-mode cell), all with zero errors; zoom 200% and 400% passed 10/10 in each cell.
+- No post-merge diff exists in `CardContent.razor(.cs)`, `CardContentRenderTests.cs` or `CardContentShowcase.razor`. The only shared `_card.scss` diff after M87 is commit `06f0fde2` / PR #690 (CardPreview): it adds media/overflow rules scoped to `.card-preview` and corner-radius rules scoped to `.card-floating-action`; `.card-content` rules remain unchanged. These changes are attributed to M93 / #515, not M87.
+- CardContent remains a plain presentational wrapper. Parent Card owns surface, size/appearance, focus and semantics. No CardContent CLR/API, CSS-token, JS, localization, package or dependency migration is present.
+- Residual: native OS contrast themes, physical touch hardware, spoken Narrator/NVDA/VoiceOver, human design sign-off and pixel-diff certification are not claimed. Penpot page 107 remains an editable AI-authored engineering proposal, not a human sign-off.
+
+**Disposition:** M87 is audited and integrated. This closes only M87’s contribution to Issue #424; PR #745 remains Draft.
