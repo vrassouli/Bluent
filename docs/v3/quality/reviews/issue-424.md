@@ -1358,3 +1358,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: native OS Contrast Themes, physical touch, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off, pixel-diff and WCAG certification are not claimed. Penpot page 114 remains an editable engineering proposal with delegated AI review only.
 
 **Disposition:** M93 is audited and integrated. This closes only M93’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — ActionCardGroup migration audit (M94)
+
+**Integration.** Issue #525 closed; Project #5 Status is `Done`. Implementation PR #691 final head `c73cf835ec1ead5ab72225ff9c4561f15e7f9a70` merged as `f3078dc6a0a5c73ba26f8272c7b2f9d6411eb184` (52 success / 4 skipped / 0 failed). Documentation PR #693 final head `64e367bafd740ebac974658d10824661efa2160a` merged as `856426939ca264f06a29a2106b499039465bf19` (40 success / 4 skipped / 0 failed).
+
+- Current `ActionCardGroupRenderSemanticsTests`: **4/4**; Sass passes. Historical full Release solution build **0 warnings / 0 errors**, tests **888/888**; Bluent.UI, Demo.Pages and Demo.SSR Release builds clean.
+- Published browser matrix: **48/48** across Chrome/Edge × WebAssembly/production InteractiveServer, 12 per cell, zero runtime/network errors. Tested role=group structure and DOM order, child-owned native controls, independent HeaderAction callback, Enter disclosure, Persian RTL, 320px no-overflow, dark, browser-emulated forced-colors/reduced-motion, and visible first/last child focus outline within the clipped group boundary.
+- No post-merge diff in `ActionCardGroup.razor(.cs)`, `_action-card-group.scss`, focused renderer tests, `ActionCardGroups.razor` or `ActionCardGroupServerProbe.razor`. No API/CSS/source delta attributed after merge.
+- Group remains structural-only `div[role=group]` with one `ChildContent : RenderFragment?` parameter. Child ActionCards own their native actions, links, disclosures and keyboard behavior; no group selection, roving focus or arrow navigation is added.
+- Residual: forced-colors/reduced-motion are browser-emulated, not native Windows Contrast Themes. No spoken Narrator/NVDA/VoiceOver, human designer sign-off, pixel-diff or WCAG certification is claimed. Penpot page 116 remains an editable AI-reviewed proposal.
+
+**Disposition:** M94 is audited and integrated. This closes only M94’s contribution to Issue #424; PR #745 remains Draft.
