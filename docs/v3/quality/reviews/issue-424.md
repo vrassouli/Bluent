@@ -1369,3 +1369,14 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: forced-colors/reduced-motion are browser-emulated, not native Windows Contrast Themes. No spoken Narrator/NVDA/VoiceOver, human designer sign-off, pixel-diff or WCAG certification is claimed. Penpot page 116 remains an editable AI-reviewed proposal.
 
 **Disposition:** M94 is audited and integrated. This closes only M94’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — Tab migration audit (M95)
+
+**Integration.** PR #689 final head `ecd62976617901488e30e8bc13d4ff47b44c341e` merged into `bluent-v3` as `24cded29cbc7db182905406aeb7330c0d05c545c` on 2026-12-17. Issue #523 closed; Project #5 Status `Done`. Exact-head hosted CI: **64 success, 4 conditional skips, 0 failures**.
+
+- Current focused Tab + TabList renderer tests **15/15**; Demo.Pages Release build **0 warnings / 0 errors**; Sass passes. Historical full Release solution build **0 warnings / 0 errors**, full tests **895/895**.
+- Browser evidence: Chrome InteractiveServer **18/18** with SignalR WebSocket, Chrome WebAssembly **16/16**, parent TabList **35/35**. Hosted exact-head CI provides Chrome/Edge compatibility coverage.
+- Tab retains 11 direct parameters and inherited common/Tooltip surface. TabList owns registration, selection, tablist/panel semantics, keyboard/focus, disabled skipping and overflow. Tab is declarative child only; `Href` remains native anchor navigation, actions remain siblings.
+- No post-merge diff in Tab component, `_tab.scss`, TabContractTests or TabShowcase. `TabItems.razor` was added by PR #743 / Issue #421 as a Demo route; do not attribute it to M95.
+- Residual: no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off or pixel-diff certification. Penpot page 113 remains an editable AI-reviewed design proposal.
+
+**Disposition:** M95 is audited and integrated. This closes only M95’s contribution to Issue #424; PR #745 remains Draft.

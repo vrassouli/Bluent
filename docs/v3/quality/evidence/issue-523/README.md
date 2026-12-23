@@ -1,6 +1,6 @@
 # Issue #523 — Tab evidence
 
-> Review complete after the latest integration rebase · task branch `v3/issue-523-tab` · unreleased. Exact-head hosted CI is being rerun after the rebase; merge remains pending.
+> **Completed and integrated:** PR [#689](https://github.com/vrassouli/Bluent/pull/689) merged Issue #523 into `bluent-v3` on 2026-12-17 (final head `
 
 ## Scope
 
@@ -24,7 +24,7 @@ Independent source/API contract, design proposal, child showcase and regression 
 | Public inventory / whitespace | 66/66 inventory checks; git diff --check passed. |
 | Chrome / Blazor WebAssembly runtime | Manual real-browser CDP verification: mobile 390px without document overflow, keyboard ArrowRight/Enter, touch activation, actual Dark/RTL header switches, reduced-motion 0s, touch activation, and browser-emulated forced-colors focus (2px Highlight-mapped outline); no runtime/console errors or failed HTTP responses. |
 | Screenshots / runtime record | chrome-ssr-desktop.png, chrome-wasm-mobile-390.png, chrome-wasm-forced-colors-390.png, chrome-wasm-brand-theme.png, and the two Chrome runtime JSON reports. An experimental standalone probe was removed after its temporary WASM host returned 404 for blazor.boot.json; it is not counted as a pass. Manual CDP runs against the actual Development WebAssembly host are the retained browser evidence. |
-| Hosted exact-head CI / review PR | Previous head `a56b0535a37f7e1756018464d0e0353b63a8d97c`: all 12 workflow runs completed successfully, including Chrome / Server 101/101. The branch was subsequently rebased onto `708b167977e213061b40e647a85e2b592c04c5de`; hosted CI for new head `30c06ca09c7d8860d5e47b44ea90d8508c3f18a0` is pending. |
+| Hosted exact-head CI / review PR | Final PR #689 head `ecd62976617901488e30e8bc13d4ff47b44c341e`: **64 successes, 4 conditional skips, 0 failures**; merged as `24cded29cbc7db182905406aeb7330c0d05c545c`. |
 
 ## Hosted PR CI follow-up (2026-12-17)
 
@@ -37,7 +37,7 @@ The exact PR head has green hosted workflows. The Chrome / Server retry passed a
 - Full Release solution build: 0 warnings, 0 errors; full solution tests: **879/879**.
 - TypeScript and SCSS builds passed; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; Markdown links 540 files / 0 broken; `git diff --check` passed.
 - Focused Tab + TabList renderer tests were separately rerun at 15/15 before the rebase; full solution test count includes the #524 additions.
-- Hosted CI for the rebased PR head must complete before exact-head CI can be called green.
+- Historical pre-merge gate: exact-head hosted CI was pending at the time; superseded by final PR #689 result **64 success / 4 conditional skips / 0 failures**.
 
 ## Limitations and truthfulness
 
@@ -63,7 +63,7 @@ Local verification on the corrected working tree:
 
 The two local generic compatibility runs used a temporary probe copy that omitted only the Windows-specific native persisted-site-zoom cleanup subtest; the committed Windows CI workflow still runs its complete native zoom contract. These Chrome runs are local macOS evidence, not an Edge result. Browser-emulated forced-colors remains distinct from native Windows Contrast Themes. No spoken screen-reader session or human designer sign-off is claimed.
 
-The GitHub exact-head Windows/Edge + Chrome matrix must be checked after this correction is pushed; no prior failure or previous-head green run is presented as current-head acceptance.
+Historical pre-merge note, superseded: the final PR #689 head received 64 successful checks, 4 conditional skips and 0 failures.
 
 ## Post-CardPreview base rebase and verification (2026-12-17)
 
@@ -77,7 +77,7 @@ The task branch was rebased again after CardPreview #515 landed on `bluent-v3` a
 - Quality-gate contract: **56/56 passed**; docs contract **0 findings**; Skills contract **7 reviewed / 0 errors**; local Markdown links **545 files / 0 broken**; public inventory check **66/66**.
 - TypeScript and SCSS builds passed; `git diff --check` passed.
 - Dedicated TabList real-browser probe rerun after this rebase in Chrome/WebAssembly: **35/35 assertions, 0 failures**, against the actual `/components/tablists` route; retained JSON evidence is under `/tmp/bluent-523-tablist-runtime-rebased` (temporary probe script removed).
-- Exact-head hosted Compatibility Browsers run for the preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` completed successfully (30 jobs: 26 success, 4 matrix skips, 0 failures). The current rebased head must receive fresh hosted CI; the previous run is not represented as exact-head acceptance.
+- Historical pre-merge run on `a071875cd4acf0e1789534eaa8d755edceab2fb9`: 30 jobs (26 success, 4 matrix skips, 0 failures). This was not final PR evidence; PR #689 final head `
 
 The minified stylesheet is rebuilt from the combined source, not copied from either side of the merge. No changes to the public Tab API or Tab behavior were needed to accommodate CardPreview. Human design approval, native Windows Contrast Themes and spoken screen-reader acceptance remain unclaimed.
 
@@ -96,7 +96,7 @@ Verified on the rebased source tree at `b0bcd27f`:
 - SCSS rebuilt and the shipped minified CSS regenerated. The output contains TabList (`.bui-tab-list`), CardPreview (`.card-preview`) and ActionCardGroup (`.bui-action-card-group`) styles together.
 - `git diff --check` passed.
 
-Fresh exact-head hosted CI is required for the rewritten task branch. The earlier green CI remains historical evidence for the previous head and is not substituted for the new run. Existing limitations remain: no independent human designer sign-off, native Windows Contrast Themes run or spoken screen-reader acceptance is claimed. The existing 2.x reference/packages and stable branches remain untouched.
+Historical pre-merge note, superseded: final exact-head PR #689 CI completed with 64 successes, 4 conditional skips and 0 failures; the PR merged into `bluent-v3`. Existing limitations remain: no independent human designer sign-off, native Windows Contrast Themes run or spoken screen-reader acceptance is claimed. The existing 2.x reference/packages and stable branches remain untouched.
 
 
 ## Post-ActionCardGroup closeout rebase (2026-12-17)
@@ -105,4 +105,13 @@ After ActionCardGroup #525 closeout PR #693 merged, `bluent-v3` advanced to `856
 
 Current reviewed task source head: `d0944f7fae6d7aa142cd313fb6f4447fa40f5564`. Local checks on this tree: focused Tab + TabList **15/15**; Release solution build **0 warnings / 0 errors**; full solution tests **895/895**; quality contract suite **56/56**; docs contract **0 findings**; Skills contract **7 reviewed files / 0 errors**; Markdown links **550 files / 0 broken**; public API inventory **66/66**; inventory regression tests **20/20**; SCSS build passed; `git diff --check` passed. The regenerated combined CSS retains TabList, CardPreview and ActionCardGroup styling.
 
-The latest task head still needs a fresh exact-head GitHub Actions run. Previous green hosted runs belong to earlier heads and are not substituted. The review remains AI-performed; no independent human designer sign-off, native Windows Contrast Themes session, or spoken screen-reader acceptance is claimed. No stable branch, released 2.x package, tag or deployment is changed.
+Historical pre-merge note, superseded: final PR #689 head `ecd62976617901488e30e8bc13d4ff47b44c341e` received 64 successful checks, 4 conditional skips and 0 failures, then merged as `24cded29cbc7db182905406aeb7330c0d05c545c`. The review remains AI-performed; no independent human designer sign-off, native Windows Contrast Themes session, or spoken screen-reader acceptance is claimed. No stable branch, released 2.x package, tag or deployment is changed.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #689 final head `ecd62976617901488e30e8bc13d4ff47b44c341e` merged as `24cded29cbc7db182905406aeb7330c0d05c545c` on 2026-12-17. Issue #523 is closed and Project #5 Status is `Done`.
+- Exact-head hosted PR CI: **64 successes, 4 conditional skips, 0 failures**. This supersedes the pre-merge pending statements and earlier-head summaries above.
+- Current focused Tab + TabList tests: **15/15**; current Demo.Pages Release build **0 warnings / 0 errors**; Sass build passes. Historical full solution Release build **0 warnings / 0 errors**, tests **895/895**.
+- Browser evidence: Chrome InteractiveServer **18/18** (SignalR WebSocket connected), Chrome WebAssembly **16/16**, parent TabList **35/35**. Hosted exact-head PR CI adds Edge compatibility coverage.
+- No post-merge diff in Tab source, CSS, TabContractTests or TabShowcase. `TabItems.razor` is a later Demo route from PR #743 / Issue #421, not an M95 implementation change.
+- No native Windows Contrast Themes, spoken AT, independent human designer sign-off or pixel-diff certification is claimed.

@@ -1,6 +1,6 @@
 # Tab — Bluent v3 component reference
 
-> Unreleased · Issue #523 · task branch `v3/issue-523-tab`. This is the independently documented child-item contract for the TabList family. Released consumers must continue using the existing 2.x TabList reference.
+> **Integrated into `bluent-v3` via PR #689 · unreleased.** Issue #523 is closed. This is the independently documented child-item contract for the TabList family. Released consumers must continue using the existing 2.x TabList reference.
 
 ## Related issues and inherited guarantees
 

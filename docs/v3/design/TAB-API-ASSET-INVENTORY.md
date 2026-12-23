@@ -1,6 +1,6 @@
 # Tab — public API and asset inventory
 
-> Issue #523 · source audit · unreleased v3 task branch.
+> Post-merge source/API inventory for Issue #523, integrated into `bluent-v3` via PR #689 on 2026-12-17; the integration remains unreleased.
 
 ## Source files
 

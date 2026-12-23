@@ -1309,7 +1309,9 @@ Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews
 
 ## M95 — Tab child contract (Issue #523) (#523; PR #689 merged into bluent-v3 on 2026-12-17; unreleased)
 
-**Status:** Review · task branch v3/issue-523-tab · PR #689 targets bluent-v3.
+**Post-merge verification (2026-12-23):** PR #689 final head `ecd62976617901488e30e8bc13d4ff47b44c341e` merged as `24cded29cbc7db182905406aeb7330c0d05c545c`; Issue #523 closed / Project #5 `Done`. Exact-head hosted CI: **64 success, 4 conditional skips, 0 failures**. Current focused Tab + TabList tests **15/15**, Demo.Pages Release build **0 warnings / 0 errors**, Sass passes. Historical full Release build **0 warnings / 0 errors**, tests **895/895**. Chrome runtime retained **34/34** (InteractiveServer 18/18, WASM 16/16); parent TabList 35/35. No post-merge source/style/test/showcase delta except `TabItems.razor` from PR #743 / Issue #421 Demo route work.
+
+**Status:** Done · PR #689 merged into `bluent-v3` on 2026-12-17; Issue #523 closed / Project #5 Done.
 
 **Impact:** No new public CLR parameter, service, enum, JS module, token or package dependency. Existing Tab direct parameters and parent TabList behavior are preserved. Adds a dedicated v3 child-component reference, source/API inventory, design contract, Penpot artifact, demo route, API/renderer tests and task Skill. No change is made to the existing 2.x consumer documentation or released package assets.
 

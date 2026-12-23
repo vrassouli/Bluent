@@ -1,6 +1,6 @@
 # Tab — design and API contract
 
-> Issue #523 · Bluent v3 · unreleased · engineering proposal, not an independent human design sign-off.
+> **Integrated into `bluent-v3` via PR #689 · delegated AI design review complete.** The Penpot page 113 artifact remains an editable engineering proposal, not independent human designer sign-off or pixel-diff certification.
 
 ## Design source and provenance
 
