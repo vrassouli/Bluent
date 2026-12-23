@@ -424,3 +424,24 @@ These five rows are now source/API-reviewed against the pinned 2.x contract. Bad
 ### Review decision
 
 M37–M39 preserve their compiled consumer API. The meaningful Card migration is DOM/keyboard/disabled behavior plus the whitespace-Href edge case; ButtonGroup and ProgressBar change semantics/rendering without adding consumer CLR surface. Canonical ButtonGroup/Card/ProgressBar docs and Card task Skill have had stale pre-merge status corrected. The source/API review slice is bounded; remaining M01–M119 reconciliation, complete cascade/pixel parity, native OS/AT and human/product release decision remain open.
+
+
+## 2026-12-23 — Spacer and Stack API/layout audit (M40–M41)
+
+**Compiled baseline:** pinned 2.x/v3 five-assembly API inventories (public-api-2x.json, public-api-3x.json, public-api-diff.json) plus source, CSS, component contracts and current-source renderer tests.
+
+| Ledger row | Exact API result | Consumer-facing contract |
+| --- | --- | --- |
+| M40 Spacer | Zero Spacer-specific component parameter/member/enum/base-type deltas. | Empty div.flex-fill; no child content, event, JS, focus, role/ARIA or state API. Parent flex context owns axis/direction/free space. Inherited Id/Class/Style/unmatched attributes pass to the root. |
+| M41 Stack | Exactly **two** additive direct parameters: HorizontalGap : string? and VerticalGap : string?. All eight old direct parameters, inherited common/Tooltip surface, base, enum values and public members remain. Six extra reflection rows are getter/setter/property representations of these two properties. | HorizontalGap maps to column-gap; VerticalGap maps to row-gap. Blank/null emits no style to preserve existing gap utilities. Reverse remains explicit visual order, independent of host RTL. Stack remains generic div and adds no roving focus/role/arrow-key semantics; configured Tooltip makes root focusable unless caller tabindex overrides. |
+
+### Current-source tests and retained runtime evidence
+
+- New Spacer Release renderer tests: **2/2** on MacBook. Before this audit Spacer had no dedicated HtmlRenderer file; the new tests verify the empty flex-fill root, no generated child/role/ARIA/tabindex and inherited Id, Class, Style, dir, and data-* forwarding.
+- Stack existing Release renderer tests: **11/11** on the aggregate Issue #424 source. Stack source contract: **6/6**; Spacer source contract: **4/4**.
+- Retained, component-owned runtime reports are historical task evidence, not fresh aggregate #424 browser runs. Spacer retains Chrome WASM desktop/mobile (Light/LTR and Dark/RTL) and a production InteractiveServer hydration probe; Stack retains Chrome production InteractiveServer + WebAssembly behavior and 320px no-overflow. Edge, Dark/forced-colors beyond the named retained smoke, native OS contrast, spoken AT and pixel-diff remain unverified.
+- GitHub confirms the independent task PRs/issues are integrated/closed: Spacer PR #592 / Issue #454 merged 2026-12-05 as ead497bf2cd15968b3014550d03ae4dea656c923; Stack PR #595 / Issue #455 merged as 7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7; documentation handoff PR #596 merged as 9145040ade0a29193238de93532103efbf298e98. These remain unreleased bluent-v3 integrations, not stable NuGet releases.
+
+### Review decision
+
+Spacer has no source/API migration and now has direct renderer coverage for its simple contract. Stack adds exactly two nullable axis-gap properties while retaining prior API; its meaningful implementation delta is CSS/flex behavior (bui-stack, explicit flex-row, min-width:0) and conditional Tooltip focusability. Both canonical docs and task Skills now describe the actual merge/release state. Full M01–M119 reconciliation, CSS cascade/visual pixel parity and the remaining native accessibility/design gates remain open.

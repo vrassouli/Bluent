@@ -375,3 +375,11 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - **M39 ProgressBar:** same six direct parameters/enums; Icon referenced assembly version normalizes to the same identity. Additive ARIA/range semantics, edge-case numeric clamp, RTL, reduced-motion and browser-emulated forced-colors only. Current renderer **17/17**, retained browser **48/48**.
 - Browser runs are retained issue evidence, not fresh aggregate #424 runs. No native OS contrast, spoken AT or pixel-diff claim for this slice. PRs #589/#591/#587 and Issues #451/#452/#449 are closed/merged into the unreleased `bluent-v3` line (2026-12-05); canonical docs and Card task Skill now say so.
 - Detailed source classifications and evidence boundaries: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--buttongroup-card-and-progressbar-apisemantics-audit-m37m39).
+
+
+## 2026-12-23 — Spacer / Stack audit slice (M40–M41)
+
+- **Spacer:** zero compiled API delta; one empty div.flex-fill, no role/ARIA/focus/child content/JS contract. Added the first dedicated current-source Renderer tests: **2/2** for root and inherited attribute forwarding. Spacer source guards **4/4**. Retained issue browser evidence remains Chrome WASM desktop/mobile Light/LTR and Dark/RTL plus production InteractiveServer hydration; not a fresh aggregate four-browser run.
+- **Stack:** exactly two additive nullable direct parameters, HorizontalGap and VerticalGap; previous eight parameters and all inherited Tooltip/common members remain. Reflection getter/setter/property repetitions are not separate parameters. Current renderer **11/11**, Stack source contract **6/6**. HorizontalGap => column-gap; VerticalGap => row-gap; null leaves existing consumer gap utilities alone.
+- PR #592/#454 and PR #595/#455 plus docs PR #596 are merged/closed in the unreleased v3 integration line (2026-12-05). Stable NuGet release remains separate. Native OS/AT, Edge and controlled pixel-diff are not claimed.
+- Detailed API classification and residuals: [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--spacer-and-stack-apilayout-audit-m40m41).
