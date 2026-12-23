@@ -1,6 +1,6 @@
 # Bluent v3 MenuItem — implementation Skill (#517)
 
-> Task-branch guidance only. MenuItem v3 is unreleased; the existing 2.x consumer reference remains authoritative for released packages. Work only on `v3/issue-517-menuitem`, with PR base `bluent-v3`.
+> **Merged into `bluent-v3` by PR #612 on 2026-12-09 · unreleased.** Retained for maintenance of the merged v3 MenuItem contract; the 2.x consumer reference remains authoritative for released packages. Do not resume `v3/issue-517-menuitem`; future work requires a new scoped branch from current `bluent-v3`.
 
 ## Sources of truth
 
@@ -48,13 +48,13 @@ Run Chrome and Edge against both WebAssembly and production-published Interactiv
 
 ## Release boundary
 
-All edits and evidence remain under `v3/issue-517-menuitem` and PR `bluent-v3`. Do not merge to `Dev`/`main`, publish stable NuGet packages, alter 2.x assets or deploy. Project #5 must follow Backlog → Ready → In progress → Review → Done; Review requires a reviewable PR and exact-head evidence, and Done requires accepted merge into `bluent-v3`.
+PR #612 is already merged as `ce77f1eab84f202693ad9dc4a7dec5cf4077dd49`, and Issue #517 is closed/completed. Do not continue work on the old `v3/issue-517-menuitem` task branch. Future follow-ups require a new scoped branch from current `bluent-v3`, a reviewable PR and exact-head local/hosted evidence. Never merge to `Dev`, `main`, stable branches or 2.x; do not publish stable NuGet or deploy. Project #5 card status is not independently verified by this Skill.
 
 ## 2026-12-09 local evidence checkpoint
 
 - MenuItem renderer tests 7/7; Menu/MenuList tests 9/9; full Release tests 505/505; solution/UI/Demo.Pages builds 0 warnings / 0 errors.
 - Documentation contract 0 findings; Skills contract 0 errors; 338 Markdown files; API inventory and diff checks pass; Popover bundle 32/32 and foundation 8/8.
-- Real Chrome/Edge × WASM/production InteractiveServer MenuItem probe: 27/27 in each cell (108/108 total), with 24 PNG screenshots and four JSON reports under `docs/v3/quality/evidence/issue-517/runtime/`.
+- Historical exact-head task evidence: Chrome/Edge × Debug WASM/production-published InteractiveServer **27/27 per cell, 108/108 total**; GitHub Actions on exact PR #612 head passed **13/13 workflows**. The v3 component remains unreleased.
 - For every browser run, verify the probe-owned headless process tree and unique temporary profile have been cleaned up; normal user browser profiles must not be terminated. Exact-head hosted CI remains required after push.
 
 Local runtime commands:
