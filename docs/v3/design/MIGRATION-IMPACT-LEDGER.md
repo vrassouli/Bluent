@@ -215,6 +215,9 @@ All original record content and historical rationale are retained. The ID namesp
 
 ## M21 - Link disabled navigation and action semantics (#431; PR #561 merged into bluent-v3 on 2026-11-09; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** the pinned five-assembly comparison has **zero Link delta records**. The direct/inherited parameter and callback surface is retained; the migration remains the native navigation/action and disabled-link semantics documented below, not a new `Disabled` parameter or CLR API expansion. `LinkRenderSemanticsTests` passed in the current combined 182-test form suite on MacBook and Dev01.
+
+
 | Area | Existing behavior / consumer contract | v3 task-branch behavior | Migration impact |
 | --- | --- | --- | --- |
 | Public API | Text, nullable Href, Appearance (Default/Subtle), OnClick and inherited HTML attributes; no public Disabled parameter. | API names and types remain unchanged. Disabled continues to be supplied through inherited HTML disabled attribute. | No declared public API break or new parameter. |
@@ -242,6 +245,9 @@ Each run captured a JSON report and PNG screenshot under docs/v3/quality/evidenc
 
 A permanent Windows GitHub Actions matrix was added to v3-compatibility-browsers.yml for Chrome/Edge × InteractiveServer/WebAssembly. The job builds both hosts, runs the same CDP probe and uploads JSON/PNG artifacts. Exact-head GitHub Actions for the newly added matrix remain pending until this task-branch commit is pushed. Issue #432 remains In progress; PR #562 targets bluent-v3; Penpot pages 17–20 remain DRAFT and #418 remains Review. Stable 2.x/Dev are untouched.
 ## M22 — NumericField numeric editing, stepping and semantics (#433; accepted and merged into bluent-v3 on 2026-11-16; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** all existing declared parameters and generic binding identities remain. Four error-message parameters (`ParsingErrorMessage`, `MinimumErrorMessage`, `MaximumErrorMessage`, `OverflowErrorMessage`) widen from non-nullable `string` to `string?`; v3 consumes null via localized resource fallback, while explicit custom text still wins. The compiled diff separately records an additive `IAsyncDisposable` interface; this releases the input-scoped stepper/interop resource and does not introduce a new application callback. This is a nullable-contract/lifecycle change, not a removed parameter. NumericField focused tests are included in the **182/182** Release renderer/value-pipeline suite on MacBook and Dev01; the canonical component record retains its separate 27/27 pipeline and 14/14 mutation guards and 160/160 browser matrix.
+
 
 | Area | Existing 2.x exposure | v3 task-branch behavior | Migration impact / acceptance |
 | --- | --- | --- | --- |
@@ -275,6 +281,9 @@ Owned Penpot page 51 (e9b4dbe1-9dd3-8094-8008-f2a6fdb3c800) was exported and vis
 - Stable 2.x source, packages, NuGet, deployments and `Dev` remain unchanged. #435 is in Review on its isolated v3 task branch; it is not Done until the PR is accepted and merged into `bluent-v3`.
 ## M24 — RadioGroup native group semantics, option values and keyboard behavior (#436; PR #566 merged into bluent-v3 on 2026-11-19; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** the five-assembly diff contains **zero RadioGroup/Radio API delta records**. Existing generic binding (`Value`, `ValueChanged`, `ValueExpression`), option values, callbacks and inherited InputBase contract are retained. The migration is the browser-visible native fieldset/group semantics, shared form name, radio roles and keyboard behavior recorded below; no new CLR parameter/callback is inferred. RadioGroup/Radio renderer tests are included in the current **182/182** combined suite on MacBook and Dev01. Native Windows High Contrast evidence remains separate from browser-emulated media queries.
+
+
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 | --- | --- | --- | --- |
 | Public API and binding | RadioGroup<TValue> exposes ChildContent, Label, ItemsLabelPosition and Orientation; nested Radio<TValue> exposes Value and Label. Group binding is inherited from InputBase<TValue?>. | Retains the same direct parameters, typed Value / ValueChanged / ValueExpression binding and EditContext contract. No public parameter, enum or event is added. | No intentional public API break. Compile representative generic, enum and nullable-value consumer examples before accepting the final migration. |
@@ -288,6 +297,9 @@ Owned Penpot page 51 (e9b4dbe1-9dd3-8094-8008-f2a6fdb3c800) was exported and vis
 Page 59 of the owned Penpot file records the fieldset / legend, shared native name, option values, keyboard contract, attribute ownership, RTL and responsive states. Its three editable boards remain **DRAFT**; no visual design acceptance is inferred from the local browser matrix. The implementation uses only already-shipped theme roles; #418 remains the owner of the global token vocabulary and preview aliases are not consumed. The 2.x source and [2.x RadioGroup consumer reference](../../components/radio-group.md) remain authoritative for released packages. This entry records unreleased work on v3/issue-436-radiogroup only.
 
 ## M25 — SelectField native scalar/array binding and event behavior (#437; PR #568 merged into bluent-v3 on 2026-11-20; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** the pinned API diff contains **zero SelectField delta records**. Scalar and array binding shapes, existing parameters and inherited field members remain; no new CLR API is recorded. Any consumer-visible changes are the native select markup, form serialization/value semantics and documented event timing in the component record below. `SelectFieldRenderSemanticsTests` passed in the current **182/182** combined suite on MacBook and Dev01. The retained fa-IR/de-DE 320px browser artifacts and native UIA/contrast evidence remain distinct from that renderer result.
+
 
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 | --- | --- | --- | --- |
@@ -312,6 +324,9 @@ The sample refinement (Small DaySelect with StartAddon, default Medium MonthSele
 
 ## M26 — TimeField clock-time and elapsed-duration formatting (#439; PR #570 merged into bluent-v3 on 2026-11-28; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** **zero TimeField CLR/API delta records** were found. Existing parameters and binding types are retained; the `BindValueEvent` selector is forwarded to the nested MaskedField according to the existing shared-field contract, not exposed as a new TimeField API. The migration is in clock-time versus elapsed-duration parsing/formatting and consumer-visible native input behavior described below. TimeField renderer/parser/value-pipeline tests passed as part of the current **182/182** combined Release suite on MacBook and Dev01. Its 84/84 browser matrix and native Windows/Narrator reports are recorded in the component evidence and are not conflated with renderer tests.
+
+
 | Area | Existing 2.x consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 | --- | --- | --- | --- |
 | Public API and generic values | TimeField<TValue> with TimeOnly, DateTime, TimeSpan and nullable forms; inherited InputBase and shared Field parameters. | Preserves the same generic value family, the direct Culture / ParsingErrorMessage / Seconds parameters and inherited Value, addons, Size, BindValueEvent, Class / Style and unmatched attributes. | No direct public parameter or generic-type break is intended. Verify the full reflected API inventory before acceptance. |
@@ -325,6 +340,9 @@ The sample refinement (Small DaySelect with StartAddon, default Medium MonthSele
 See the [TimeField v3 component record](../components/time-field.md) and [design/API contract](TIMEFIELD-DESIGN-AND-API-CONTRACT.md). The existing 2.x reference remains authoritative for released packages.
 ## M27 — MaskedField formatted editing and binding event timing (#440; PR #571 merged into bluent-v3 on 2026-11-29; unreleased)
 
+**Issue #424 compiled API check (2026-12-23):** no direct parameter was added or removed. The single compiled public-surface delta is an additive `IAsyncDisposable` interface for selection/interop cleanup. More importantly, this migration has a **behavioral timing change despite the stable parameter list**: the old standalone implementation effectively updated on `input`, while v3 now honors the inherited `BindValueEvent` and defaults to `change`. To retain per-keystroke updates, consumers must set `BindValueEvent="oninput"`; DateField and TimeField forward the selector to the nested MaskedField. This is not a silent public API rename. MaskedField render/value-pipeline tests are included in the current **182/182** combined suite on MacBook and Dev01; the four browser probes remain the task-specific evidence.
+
+
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
 | Public API and bound value | Required Mask plus AsciiDigits and ArabicToPersianConversion; inherited InputBase<string?> binding. The bound value is the formatted string. | Retains the same source-backed direct parameters and formatted-string Value/ValueChanged contract. No raw-value property, new appearance, helper/error, Required or new size API is introduced. | No intended public parameter break. Preserve the formatted string when migrating bindings. |
@@ -337,6 +355,9 @@ See the [TimeField v3 component record](../components/time-field.md) and [design
 Design/API contract: [MaskedField design and API record](MASKEDFIELD-DESIGN-AND-API-CONTRACT.md). Canonical v3 reference: [MaskedField](../components/masked-field.md). Task Skill: [MaskedField handoff](../../../.agents/skills/bluent-v3-maskedfield/SKILL.md). Evidence: local Chrome/Edge × WebAssembly/production-published InteractiveServer JSON and PNG artifacts under docs/v3/quality/evidence/BLUENT-MASKEDFIELD-*; refresh the final Edge/InteractiveServer 22-assertion report before review.
 
 ## M28 — OtpField length consistency, localized ARIA, Unicode digits, JS lifecycle and responsive fit (#441; PR #572 merged into bluent-v3 on 2026-11-29; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** the five-assembly diff contains **zero OtpField API delta records**. In particular, `IAsyncDisposable`/`DisposeAsync` already exists on the pinned 2.x OtpField, so its lifecycle implementation is not a new v3 consumer API member. The substantive migration is internal lifecycle correctness (explicitly disposing the JS listeners), Unicode digit normalization, localized accessible names, duplicate-update suppression and 320px responsive fit. OtpField renderer tests passed in the combined **182/182** suite on MacBook and Dev01; the dedicated component record retains its independent 84/84 four-cell browser evidence.
+
 
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 | --- | --- | --- | --- |
@@ -357,6 +378,9 @@ Design/API contract: [OtpField design and API record](OTPFIELD-DESIGN-AND-API-CO
 - **Canonical record:** [ISSUE418-COMPLETION-READINESS-2026-11-29.md](../tokens/ISSUE418-COMPLETION-READINESS-2026-11-29.md). Human/native OS gates (spoken AT, physical keyboard, custom Windows Contrast Themes, native Safari.app, OS Persian IME) are explicitly transferred to `#427`, `#457`, and `#459`.
 
 ## M29 — Slider single-value interaction, accessibility and RTL (#442; PR #577 merged into bluent-v3 on 2026-11-30; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** exactly **seven additive direct Blazor parameters** are recorded: `Step`, `Disabled`, `Label`, `ValueText`, `ShowValue`, `Orientation` and `Size`. The new `SliderSize` enum supplies `Medium` and `Small`; existing `Min`, `Max`, `Value`, `ValueChanged` and `ThumbSize` remain. Reflection also sees a declared `DisposeAsync` override, but async-disposal capability is already inherited from the shared visual base; the override only releases Slider-owned pointer/JS resources and is not a new consumer call pattern. No `InputBase`, EditContext or HTML form-name integration is added. The new parameters are additive and the generic Slider remains a non-InputBase control.
+
 
 | Area | Existing Bluent 2.x behavior / consumer exposure | v3 task-branch behavior | Migration impact / acceptance |
 |---|---|---|---|
@@ -379,6 +403,9 @@ Acceptance limits remain explicit: no native Windows High Contrast/Contrast Them
 
 
 ## M30 — RangeSlider (#443; implementation PR #579 and decision-record PR #580 merged into bluent-v3 on 2026-11-30; unreleased)
+
+**Issue #424 compiled API check (2026-12-23):** exactly **ten additive direct parameters** are recorded: `Step`, `Disabled`, `Label`, `MinThumbLabel`, `MaxThumbLabel`, `MinValueText`, `MaxValueText`, `ShowValue`, `Orientation` and `Size`. Existing `ValueRange<TValue>`, `Min`, `Max`, `Value`, `ValueChanged` and `ThumbSize` remain unchanged. The declared `DisposeAsync` override is an implementation-level resource cleanup override of the inherited async-disposal capability, not a second application-facing dispose contract. The 10-parameter expansion is additive; it does not change the existing `ValueRange<TValue>` payload or introduce `InputBase`/EditContext/form-name semantics.
+
 
 **Status:** implemented on v3/issue-443-range-slider; PR review/merge into bluent-v3 is the task acceptance target; unreleased.
 
