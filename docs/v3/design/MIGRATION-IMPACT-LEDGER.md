@@ -1256,6 +1256,8 @@ Current integration status (verified 2026-12-23): PR #669 merged into luent-v3 
 
 ## M91 — WizardStep independent child-panel contract, design and verification (#521; PR #684 merged into bluent-v3 on 2026-12-16; unreleased)
 
+**Post-merge verification (2026-12-23):** PR #684 final head `227a85203364da4a37ac599b9070f371d3798336` merged into `bluent-v3` as `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`; Issue #521 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **63 success, 4 conditional skips, 0 failures**. Current `WizardRenderSemanticsTests` **20/20**; historical post-sync Release solution build **0 warnings / 0 errors**, solution tests **849/849**. Chrome runtime evidence **34/34** (InteractiveServer 18/18 with SignalR WebSocket; WebAssembly 16/16). No post-merge changes in WizardStep implementation/styles/tests/specific showcase; `WizardSteps.razor` is a later Demo route addition from PR #743 / Issue #421, not an M91 component change. Human designer sign-off/pixel-diff, native Windows Contrast Themes and spoken AT remain unclaimed.
+
 Delegated AI review: [`docs/v3/quality/reviews/issue-521.md`](../quality/reviews/issue-521.md). The #411 inventory was cross-checked and contains no direct WizardStep finding; the parent Wizard remains tracked by #479.
 
 - Preserve the existing five direct WizardStep parameters and inherited Bluent/Tooltip members exactly; no new public CLR type/member, token, JavaScript module, package dependency or Wizard-level API is introduced.

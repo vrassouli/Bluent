@@ -1323,3 +1323,15 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: browser-emulated touch is not physical touch hardware; no native Windows contrast, spoken Narrator/NVDA/VoiceOver, pixel-diff or human designer sign-off was performed.
 
 **Disposition:** M90 is audited and integrated. This closes only M90’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-23 — WizardStep migration audit (M91)
+
+**Integration.** PR #684 merged Issue #521 into `bluent-v3` on 2026-12-16 (final PR head `227a85203364da4a37ac599b9070f371d3798336`; merge commit `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`). Issue #521 is closed and Project #5 Status is `Done`. Exact-head hosted CI: **63 successes, 4 conditional skips, 0 failures**.
+
+- The public WizardStep contract remains exactly five direct parameters: `Title`, `ChildContent`, `DeferredLoading`, `Index`, `IndexChanged`; inherited base/Tooltip members remain inherited. No new CLR API, token, JS module or package dependency.
+- Focused Wizard renderer tests **20/20**. Historical post-sync Release solution build **0 warnings / 0 errors** and full tests **849/849**. Demo.Pages, Demo.Interactive.Client and Demo.SSR Release builds were clean.
+- Chrome route evidence: InteractiveServer **18/18** with SignalR WebSocket; WebAssembly **16/16**; total **34/34**. The additional reduced-motion/forced-colors assertions are Server-only; the expanded WASM rerun closed before its first transition and is not counted.
+- No post-merge diff in WizardStep component implementation, `_wizard.scss`, focused tests or WizardStep-specific showcase. `WizardSteps.razor` was added later by PR #743 / Issue #421 as a component directory route/API demo; it is not an M91 change. Parent Wizard behavior belongs to #479.
+- The child remains a stable named `section[role=group]` panel; parent Wizard owns progress, navigation, order and focus, while the application owns validation/data/persistence/loading/error/retry.
+- Residual: Penpot board remains DRAFT without independent human designer sign-off/pixel-diff; native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. No full accessibility conformance or human approval is claimed.
+
+**Disposition:** M91 is audited and integrated. This closes only M91’s contribution to Issue #424; PR #745 remains Draft.
