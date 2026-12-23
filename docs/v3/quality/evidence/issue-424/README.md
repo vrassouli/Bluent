@@ -455,3 +455,12 @@ The BaseType comparator now normalizes assembly-version metadata within generic 
 - Current-source Dev01 Menu family renderer selection **20/20** (Menu 5/5, MenuList 4/4, MenuItem 7/7, MenuItemGroup 4/4). MenuItem keeps seven direct parameters; enabled Href is native anchor with one callback after surface close; disabled leaf/submenu cannot activate; Checked is visual-only and Data passthrough remains.
 - Retained #517 evidence: full Release **505/505**, warning-as-error builds 0 warnings/errors, Popover bundle 32/32, foundation 8/8, Chrome/Edge × Debug WASM/production InteractiveServer **108/108**, exact-head hosted CI **13/13 workflows** on `c21089ad44355f5ff191f5f4824a6ae86fb058dc`.
 - PR #612 merged as `ce77f1eab84f202693ad9dc4a7dec5cf4077dd49`; Issue #517 metadata closed/completed. The issue body retains stale Backlog/DRAFT/pending wording. No Project #5 card status is asserted. Native Windows contrast/spoken AT, independent third-party designer sign-off and pixel-diff remain unclaimed. See the [Issue #424 review record](../../reviews/issue-424.md#2026-12-23--menuitem-disabled-activation-native-link-and-submenu-migration-audit-m51).
+
+## 2026-12-23 — DropdownList source/API and lifecycle audit (M52)
+
+- No public parameter/event/enum migration: the existing DropdownList consumer API is retained.
+- Current-source Dev01 Release renderer tests: **10/10 passed**.
+- Controlled scalar Value synchronization now avoids stale or mismatched provider results; virtualized active-item lookup is latest-wins and cancellation-aware across navigation, filtering and disposal.
+- Existing multi-value hydration remains owned by #463; #464 adds regression coverage without duplicating the implementation.
+- Retained #464 Chrome/Edge × WebAssembly/production InteractiveServer evidence: **62/62**; implementation-head hosted CI: **63/63**.
+- Native OS contrast/spoken AT, independent human design sign-off and pixel-diff are not claimed. Detailed classifications and boundaries: [Issue #424 AI review record](../../reviews/issue-424.md#2026-12-23--dropdownlist-provider-synchronization-and-active-item-lifecycle-audit-m52).
