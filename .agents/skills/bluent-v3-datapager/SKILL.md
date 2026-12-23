@@ -1,6 +1,6 @@
 # Bluent v3 DataPager — task Skill (#476)
 
-> **Status:** implementation and hosted runtime acceptance complete; PR #631 in Review on `v3/issue-476-datapager`; unreleased until merged into `bluent-v3`. The existing [2.x DataPager reference](../../../docs/components/data-pager.md) remains authoritative for released consumers. Do not use this task Skill as evidence of a released v3 package/API.
+> **Status:** implementation, design review, hosted CI and runtime acceptance complete. PR [#631](https://github.com/vrassouli/Bluent/pull/631) merged into `bluent-v3` on 2026-12-12 as `de9b8379df5b02123aac3cd50e48c730ac742c1f`. The v3 source remains unreleased as a NuGet package; the existing [2.x DataPager reference](../../../docs/components/data-pager.md) remains authoritative for released consumers. Do not use this task Skill as evidence of a released v3 package/API.
 
 ## Source of truth
 
@@ -81,5 +81,5 @@ The focused HtmlRenderer suite (20/20 at the initial implementation checkpoint) 
 - Four hosted JSON reports and sixteen screenshots are retained under `docs/v3/quality/evidence/issue-476/browser-windows/`. All reports show zero console errors, uncaught page exceptions and failed resources. All 320/390/768/1440 CSS-pixel widths passed; tests cover real CDP pointer hit-testing, Enter, parent-owned callback state, URL query preservation, native disabled buttons/anchors, RTL, dark tokens, forced-colors/reduced-motion emulation and Chromium AX named navigation landmarks.
 - The generic compatibility Chrome/Edge × Server/WASM matrix passed 4/4. All **68/68 PR checks** were SUCCESS at this checkpoint, including Release build/tests, docs, Skills, token, public census, package boundary, Component Lab, interaction source, real browser lab and Firefox/WebKit portal checks.
 - Root causes are retained chronologically above: test timeout too short; then component CSS was regenerated too late for Static Web Assets manifest; also `CHROME_PATH` was missing in the generic workflow. The 60s Server wait, pre-host `Bluent.UI` Release build/asset existence guard and dual browser env exports remediate them.
-- The issue is now in Review / the PR is ready for review; it is not Done and the unreleased v3 task is not complete until PR #631 merges into `bluent-v3`. Do not publish or merge to any 2.x branch.
+- PR #631 has since merged into `bluent-v3` on 2026-12-12 (merge commit `de9b8379df5b02123aac3cd50e48c730ac742c1f`). This is v3 source integration, not a released package; do not publish or merge to any 2.x branch.
 - Browser forced-colors/reduced-motion and AX-tree checks are emulation/DOM diagnostics, not native Windows Contrast Themes, spoken screen-reader certification, WCAG certification or a human design approval.

@@ -1,6 +1,6 @@
 # DataPager — Bluent v3 reference (#476)
 
-> **Status:** implementation and runtime acceptance complete; PR #631 is in Review on `v3/issue-476-datapager`; unreleased. The [2.x DataPager reference](../../components/data-pager.md) remains authoritative for released consumers.
+> **Status:** PR [#631](https://github.com/vrassouli/Bluent/pull/631) merged into `bluent-v3` on 2026-12-12 as `de9b8379df5b02123aac3cd50e48c730ac742c1f`. The v3 source is integrated but remains unreleased as a NuGet package. The [2.x DataPager reference](../../components/data-pager.md) remains authoritative for released consumers.
 
 ## Purpose and ownership
 
@@ -113,11 +113,11 @@ There is no page-size selector, total-item parameter, automatic data fetch, virt
 ## Design, migration and evidence
 
 - [DataPager design/API contract](../design/DATAPAGER-DESIGN-AND-API-CONTRACT.md)
-- [Migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md), M64
+- [Migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md), M65
 - [Issue #476](https://github.com/vrassouli/Bluent/issues/476)
 - [Issue evidence log](../quality/evidence/issue-476/README.md)
 
-The existing 2.x component and its reference documentation are unchanged. No breaking public parameter change is intended. The exact migration impact and private markup/behavior changes are recorded in M64.
+The existing 2.x component and its reference documentation are unchanged. No breaking public parameter change is intended. The exact migration impact and private markup/behavior changes are recorded in M65.
 
 
 ## Verification checkpoint
@@ -125,4 +125,4 @@ The existing 2.x component and its reference documentation are unchanged. No bre
 - Focused `DataPagerRenderSemanticsTests`: 20/20. Full Release solution build: 0 warnings / 0 errors; full Release solution tests: 623/623. English (`en-US`) and Persian (`fa-IR`) embedded resources were resolved through the actual ResourceManager.
 - Hosted run [#49023053971](https://github.com/vrassouli/Bluent/actions/runs/49023053971), task head `e138f17081e25d869d81f5b2053175f81bcb0072`: Chrome and Edge × WebAssembly and production InteractiveServer passed 23/23 per cell (92/92 total). The generic browser matrix passed 4/4 and all 68 PR checks passed.
 - Retained Windows JSON/screenshots: `docs/v3/quality/evidence/issue-476/browser-windows/`. Browser-emulated forced-colors/reduced-motion and Chromium accessibility-tree inspection are not native Windows Contrast Themes or spoken assistive-technology acceptance.
-- Issue-specific evidence is not counted as a Component Lab representative pilot. Work remains unreleased until PR #631 merges into `bluent-v3`; existing 2.x consumers continue using the 2.x reference.
+- Issue-specific evidence is not counted as a Component Lab representative pilot. PR #631 has merged into the unreleased `bluent-v3` integration branch; existing 2.x consumers continue using the 2.x reference.

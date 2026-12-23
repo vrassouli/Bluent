@@ -1,6 +1,6 @@
 # DataPager #476 — implementation and acceptance evidence
 
-> Status: **Implementation complete; exact-head CI green; PR entering Review / unreleased** on `v3/issue-476-datapager`. This records local and hosted evidence, AI-performed technical/accessibility review, and explicit evidence limits. It does not claim human sign-off or release.
+> Status: **PR #631 merged into `bluent-v3` on 2026-12-12** (merge commit `de9b8379df5b02123aac3cd50e48c730ac742c1f`); v3 source integrated, but not released as a NuGet package. This records local and hosted evidence, AI-performed technical/accessibility review, and explicit evidence limits. It does not claim human sign-off or package release.
 
 ## Scope and provenance
 
@@ -85,7 +85,7 @@ The stylesheet generator issue is also guarded by the fail-closed source checker
 
 - Dedicated #476 evidence is **not** a nineteenth Component Lab representative pilot. Shared #421 counters remain 18 representative specimens, 16 browser-backed samples and 0 accepted families.
 - No `Dev`, `main`, stable/2.x source, package, NuGet release or deployment was changed.
-- PR [#631](https://github.com/vrassouli/Bluent/pull/631) is advanced from Draft to ready-for-review after the exact-head matrices pass. Issue #476 moves from In progress to Review. Do not mark Done or close the issue until the PR has actually merged into `bluent-v3`.
+- PR [#631](https://github.com/vrassouli/Bluent/pull/631) subsequently merged into `bluent-v3` on 2026-12-12 (merge commit `de9b8379df5b02123aac3cd50e48c730ac742c1f`). The earlier Draft/Review state described at this checkpoint is historical; the merge does not imply publication of a v3 NuGet package.
 
 ## Delegated AI review checkpoint
 
@@ -104,9 +104,14 @@ The stylesheet generator issue is also guarded by the fail-closed source checker
 | Docs / demo / Skill / migration | Pass at the recorded checkpoint | Canonical reference, live demo, task Skill, M65 migration entry, design contract and evidence. |
 | Repository quality | Pass | 68/68 PR checks succeeded on run #49023053971; baseline Release, docs, Skill, link, inventory, token, package-boundary and browser-lab workflows passed. |
 
-**Acceptance state:** implementation, local verification, four-cell Windows browser acceptance and repository CI are complete for the recorded head. PR #631 is ready for review and Issue #476 is in Review, not Done. Final completion of the issue remains gated on the accepted PR merging into `bluent-v3`. No protected or released branch was modified.
+**Acceptance state (reconciled 2026-12-23):** implementation, local verification, four-cell Windows browser acceptance and repository CI were completed for the recorded task head. PR #631 has since merged into `bluent-v3` on 2026-12-12; the exact merged PR head is `1bbfdbfa711deb2a7c9907197238a77ce5d9f198`, and the merge commit is `de9b8379df5b02123aac3cd50e48c730ac742c1f`. The final PR head has 13/13 hosted workflows completed successfully. This integration does not constitute a v3 NuGet release; no protected or released branch was modified.
 
 
 ## Final Windows artifact inventory
 
 The committed `browser-windows/` folder contains four exact-SHA reports (`chrome-webassembly-datapager.json`, `chrome-interactiveserver-datapager.json`, `edge-webassembly-datapager.json`, `edge-interactiveserver-datapager.json`) and four captures per cell (`initial`, `320px`, `dark`, `forced-colors`). The JSON `commit` field records the tested synthetic merge SHA; the task branch SHA and Actions run are listed above.
+
+
+## Merge reconciliation (2026-12-23)
+
+GitHub confirms PR #631 merged into luent-v3 on 2026-12-12. Its final PR head 1bbfdbfa711deb2a7c9907197238a77ce5d9f198 passed 13/13 hosted workflows; merge commit de9b8379df5b02123aac3cd50e48c730ac742c1f. Older review-state descriptions in this evidence log refer to the pre-merge checkpoint and are superseded by this reconciliation. The v3 source remains unreleased as a NuGet package; the existing 2.x package/reference is unchanged.
