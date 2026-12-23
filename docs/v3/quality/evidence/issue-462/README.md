@@ -1,11 +1,11 @@
 # MenuList #462 — local implementation evidence
 
-Date: 2026-12-08
+Date: 2026-12-09 (final merged-head verification)
 Task branch: `v3/issue-462-menulist-rebased`
 Base: `bluent-v3` at `4ab6b03347a36cff769e13fb2e6305a8dce02e4b`
-Status: local implementation and verification are green. Exact-head hosted CI, independent review, spoken screen-reader acceptance and merge remain open.
+Status: replacement PR #611 merged to `bluent-v3` on 2026-12-09; Issue #462 closed as completed. This is the final task evidence; the older PR #607 and pre-rebase checkpoints below are historical/superseded.
 
-## Latest verification (2026-12-08)
+## Final merged-head verification (2026-12-09)
 
 This is the authoritative current checkpoint. Dated sections below are historical snapshots and are superseded wherever their status or counts differ.
 
@@ -60,9 +60,9 @@ The viewport geometry probe passed **15/15 in each of Chrome/Edge × WebAssembly
 - The exact prior Windows setting was restored after the native test: flags `126`, High Contrast disabled, scheme `High Contrast White`.
 - Native screenshot and JSON: [native-high-contrast/server-edge](native-high-contrast/server-edge/); emulated forced-colors evidence: [integration-menu](integration-menu/).
 
-### Remaining acceptance boundaries
+### Residual evidence limitations after merge
 
-Narrator/NVDA/VoiceOver spoken output has **not** been independently tested. No independent third-party designer sign-off or pixel-diff certification is claimed. Hosted exact-head CI, independent PR review and merge into `bluent-v3` remain pending; keep Issue #462 and Project #5 In progress until those gates are accepted.
+Narrator/NVDA/VoiceOver spoken output has **not** been independently tested. No independent third-party designer sign-off or pixel-diff certification is claimed. Native High Contrast evidence is limited to Windows High Contrast White on Edge Production InteractiveServer (40/40); High Contrast Black was not verified. These evidence limitations were explicitly recorded in the final PR #611 acceptance boundaries and do not imply a remaining hosted-CI or merge gate.
 
 ## Design provenance
 
