@@ -130,3 +130,7 @@ The demo route `/components/property-editors` includes categorized and flat mode
 ## Migration and evidence
 
 This is unreleased work isolated to `bluent-v3`. Existing 2.x source, reference pages, package assets and published NuGet packages are unchanged. See [design/API contract](../design/PROPERTYEDITOR-DESIGN-AND-API-CONTRACT.md), [API/asset inventory](../design/PROPERTYEDITOR-API-ASSET-INVENTORY.md), [migration M72](../design/MIGRATION-IMPACT-LEDGER.md), [Issue #483 evidence](../quality/evidence/issue-483/README.md) and [task Skill](../../../.agents/skills/bluent-v3-propertyeditor/SKILL.md).
+
+## Integration status (2026-12-23)
+
+PR #648 merged into the unreleased `bluent-v3` branch on 2026-12-13. This source integration is not a NuGet release. The older pre-merge status in the introductory note is superseded by this reconciliation.

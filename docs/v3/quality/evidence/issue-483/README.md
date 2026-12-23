@@ -78,3 +78,7 @@ Limits: the browser run is a local WebAssembly Debug run, not a published Intera
 Review criteria: public API and reflection behavior; collection command integrity; nested root/read-only propagation; CommandManager subscription/disposal; field label/output semantics; responsive/RTL/forced-colors stylesheet; Penpot anatomy/responsive/accessibility boards; demo coverage; migration and package-release isolation.
 
 Reviewer: delegated AI engineering/design review. No independent human reviewer or designer signature is represented. No pixel-diff certification is claimed. The local browser report and screenshots are committed with the task. PR #648 targets `bluent-v3`; exact-head hosted CI must be rerun after this rebase and final evidence update.
+
+## Merge reconciliation (2026-12-23)
+
+GitHub confirms PR #648 merged into `bluent-v3` on 2026-12-13 as `ea787390f185f4b63492eddc85a02c9735e92ef1`. Final PR head `bddfe1fb7ce4c0d134c4f27e1f046743e6cb22ee` has 64 successful hosted check-runs, zero failures, zero pending and one intentional unrelated DataPager skip. The local component-specific browser evidence remains Chrome/WebAssembly Debug 34/34, not a PropertyEditor-specific published InteractiveServer/SignalR or Edge matrix. The earlier note saying exact-head CI must rerun after rebase is superseded by this final CI result. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain unverified; v3 is integrated to `bluent-v3` only, not released as NuGet.

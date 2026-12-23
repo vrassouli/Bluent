@@ -40,3 +40,7 @@ Owned Penpot Bluent v3 Design System, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000
 ## Scope boundaries
 
 No changes to released 2.x docs/packages, stable `Dev`/`main`, NuGet publication or deployments are authorized by this task.
+
+## Merge reconciliation (2026-12-23)
+
+GitHub confirms PR #647 merged into `bluent-v3` on 2026-12-13 as `d0a0d3ff7454f089f4c09c8b98543d81cb03b39f`. Exact final PR head `9267f713b7581222dd6697d4965dedfb4702fe6c` passed the hosted compatibility workflow gates: 67 successful checks, zero failures and one unrelated DataPager skip; the workflow API reports 13/13 successful workflow runs. Chrome/Edge × InteractiveServer/WebAssembly compatibility checks passed, as did the hosted Firefox/WebKit portal checks. Historical local production Chrome evidence remains 32/32 Server and 31/31 WASM. The earlier outstanding-gates list describes the pre-PR checkpoint and is superseded by this reconciliation. Native OS Contrast Themes and spoken Narrator/NVDA/VoiceOver remain unverified; v3 is not a NuGet release.
