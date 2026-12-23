@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const baseUrl = process.argv[2] ?? 'http://127.0.0.1:5177';
 const cdpPort = Number(process.argv[3] ?? 9229);
 const mode = process.argv[4] ?? 'InteractiveServer';
-const root = path.resolve(new URL('../../', import.meta.url).pathname);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../');
 const evidenceDir = path.join(root, 'docs/v3/quality/evidence/issue-485/browser');
 fs.mkdirSync(evidenceDir, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));

@@ -1,6 +1,6 @@
 ﻿# Bluent v3 AudioCapture — Issue #485 task Skill
 
-> Unreleased task-branch guidance only. For released 2.x consumers, use the existing [AudioCapture reference](../../../docs/components/audio-capture.md).
+> **Merged into the unreleased v3 integration branch.** PR [#649](https://github.com/vrassouli/Bluent/pull/649) merged into `bluent-v3` on 2026-12-14 as `a6bd1d4bea28485ea4d08e8a1bc4eeddac0e4cd3`. Final PR head `8c295c2eed4c7f5b29ded37a037d4ff73e14af29` passed 14/14 hosted workflow runs. The v3 NuGet package remains unreleased; the 2.x reference is authoritative for released consumers.
 
 ## Sources of truth
 

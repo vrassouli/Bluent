@@ -915,3 +915,49 @@ M71–M72 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGE
 - No blocking Chart host API removal or source/runtime finding remains in this slice. The remaining #424-wide gates still include the other ledger/API/consumer rows, broad Razor/package migration, CSS/cascade and visual parity review across the whole library, full browser/runtime matrix on the #424 PR head, and exact-head hosted CI after the next commit.
 
 M73 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md), [Chart composition reference](../../components/chart-composition.md), [Chart design/API contract](../../design/CHART-COMPOSITION-DESIGN-AND-API-CONTRACT.md), [Chart task Skill](../../../../.agents/skills/bluent-v3-chart/SKILL.md), [Chart task evidence](../evidence/issue-486/README.md), and the retained current #424 Edge runtime artifacts in `../evidence/issue-424/runtime/m73-chart-composition/`.
+
+## 2026-12-23 — AudioCapture migration audit (M74)
+
+**Review scope.** AI-performed migration/API, interop lifecycle, accessibility and runtime audit of Ledger row M74 / Issue #485 / PR #649. Current source and fresh current-worktree tests are separated from the historical task PR evidence. M75 HierarchyTreeBrowser is a distinct next row. No consumer-facing product API was added by this Issue #424 audit; the only source-script edit here is a portability fix in the acceptance probe so it resolves its project root correctly on Windows.
+
+### Public API and compatibility
+
+- `AudioCapture` preserves the eight existing direct component parameters: `Text`, `Icon`, `Format`, `Appearance`, `CaptureStarted`, `CaptureEnded : EventCallback<byte[]>`, `NotSupported` and `NotAvailable`. Common identity/class/style/attribute/Tooltip configuration and lifecycle remain inherited from the shared component base.
+- The original public JSInvokable compatibility callback `OnAudioCaptured(byte[]) : void` remains unchanged. Internal async dispatch is handled through `HandleAudioCapturedAsync` and the internal `AudioCaptureEventHandler` proxy; the rebase corrected an accidental `void`→`Task` signature change before the final merged PR. No new public error-detail, device-picker, audio-format enum, duration/waveform, transcription, upload, persistence or multi-track API was added.
+- The compiled inventory snapshot records 140 public CLR types, eight shared owned bases, 854 declared component properties and 23 shared-base properties. The task's rebase review found and corrected two accidental compatibility drifts (a component-specific public `GetClasses()` override and the public callback return type). No direct consumer parameter or existing public callback signature change remains in the merged task.
+
+### MIME, media lifecycle and ownership
+
+- `Format` is a preferred `MediaRecorder` MIME type only. The browser checks `MediaRecorder.isTypeSupported`; unsupported preference falls back to browser default construction, and if a preferred constructor throws it retries without the preference. Playback Blob uses the recorder's actual MIME type (or emitted chunk MIME); the requested string is never used to mislabel output. Public `CaptureEnded` still returns `byte[]` only, not MIME metadata.
+- Browser `MediaCapture` owns `MediaRecorder`, `MediaStream`, chunks and capability/MIME selection. It stops every stream track on normal stop, recorder startup failure, runtime recorder error, and disposal. If `getUserMedia()` resolves after disposal, it stops the late stream immediately and does not create a recorder. Recorder error suppresses success callbacks even if a later stop event arrives; recorder listeners are detached during cleanup.
+- The Razor component owns the native audio player, JS module/object references and playback object URL. It revokes replaced/disposed object URLs. .NET interop asks the JS instance to dispose before releasing references and tolerates disconnected InteractiveServer circuit teardown.
+- The UI reuses shared native Bluent Button with `aria-pressed` during recording and a polite, atomic text status. Playback remains native `<audio controls>`. Native Tab/Enter/Space are preserved; there is no custom focus trap or key dispatcher. Logical sizing and inherited host `dir` support RTL; English and `fa-IR` strings are retained. Applications still own storage, transport, consent, retention and upload workflows.
+
+### Design provenance and delegated review
+
+- Owned Penpot **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, Page 96 (`1af586cb-2d33-8029-8009-177e493a2966`). Editable boards: anatomy/API `1af586cb-2d33-8029-8009-177e4966a232`, state machine/media lifecycle `1af586cb-2d33-8029-8009-177e4c25dc88`, responsive/RTL/accessibility `1af586cb-2d33-8029-8009-177e4f0fdfa1`.
+- These are editable AI-authored engineering proposals; delegated source/API/lifecycle parity was reviewed. No independent human designer/maintainer sign-off, pixel-diff certification or WCAG certification is claimed.
+
+### Historical task PR and merged integration evidence
+
+- PR #649 merged into `bluent-v3` on 2026-12-14; merge commit `a6bd1d4bea28485ea4d08e8a1bc4eeddac0e4cd3`. Final PR head `8c295c2eed4c7f5b29ded37a037d4ff73e14af29` passed **14/14 hosted GitHub workflow runs**.
+- Task-head full Release solution tests were **718/718**, with Release solution build 0 warnings / 0 errors. Focused component tests 5/5; fake MediaRecorder lifecycle 9/9; interaction source contract 36/36; compiled interop lifecycle harness 151 assertions; public inventory checks 20/20. Those task-suite totals are historical exact-task evidence, not a fresh full-solution run on the #424 head.
+- The task's earlier pre-rebase Chrome browser pass was 21/21 on SHA `126831ae9288497cd1686ea54ed865b298cf3099`; its previous post-rebase attempt failed before assertions when Chrome DevTools became unavailable. That historical statement is now supplemented by a fresh browser run on the current #424 source below.
+
+### Fresh current #424 worktree verification (2026-12-23)
+
+- Focused Release Renderer suite `AudioCaptureRenderSemanticsTests`: **5/5 passed**.
+- Current fake MediaRecorder contract probe `node scripts/quality/probe_v3_audiocapture_media.cjs`: **9/9 passed**, covering MIME preference/actual output, unsupported MIME fallback, constructor rejection fallback, insecure context, permission denial, stop/disposal races, late `getUserMedia`, runtime recorder errors and resource/listener release.
+- Production-published `Bluent.UI.Demo.SSR` Release output was launched locally from a temporary publish folder (not deployed). Current-source Chrome 159 headless CDP probe used the production InteractiveServer fixture `/compatibility/audio-captures-server` and Chrome's fake media-device/fake permission flags. **21/21 assertions passed**, with **zero page exceptions/console errors**, no failed application requests and SignalR WebSocket handshake **HTTP 101**.
+- The live browser confirmed secure `getUserMedia`/MediaRecorder capability, two enabled controls, polite live status, `aria-pressed`, focus/Tab order, Enter start, Space stop, callback events through shared Bluent Button, native `<audio controls>`, non-empty 14,584-byte Blob with actual browser MIME `audio/webm;codecs=opus`, microphone track stopped exactly once, real Blob-backed playback URL, URL revocation on component unmount, 320px layout without horizontal overflow and inherited RTL direction without overflow. Chrome reported Ogg unsupported and WebM supported, exercising truthful MIME fallback.
+- Three current-run artifacts are retained under `docs/v3/quality/evidence/issue-424/runtime/m74-audiocapture/`: JSON report, desktop screenshot and 320px screenshot. The original tracked Issue #485 browser artifacts were restored after copying; the task snapshot was not overwritten.
+- The browser harness had a Windows-only root-path bug: resolving `new URL(...).pathname` produced `C:\C:\...`. It now uses `fileURLToPath(import.meta.url)` with `path.dirname`, and `node --check` passes. This is a test-harness portability fix, not a product API/runtime change.
+
+### Evidence boundaries and residuals
+
+- Microphone input in the fresh run was Chrome's **fake media device**; no physical microphone hardware, real device permission prompt or captured user audio was used. The run verifies MediaRecorder/Blazor interaction and output construction with deterministic browser media input.
+- Production browser coverage in this fresh M74 pass is Chrome/InteractiveServer only. Edge and WebAssembly browser-specific runs were not performed on the current #424 worktree.
+- No native Windows Contrast Themes/OS accessibility API session or spoken Narrator/NVDA/VoiceOver run was performed. Browser keyboard/DOM checks do not establish spoken screen-reader acceptance; no human designer sign-off, pixel-diff or blanket WCAG certification is claimed.
+- No blocking API compatibility, MIME-handling, media-track lifecycle, object-URL disposal or current Chrome InteractiveServer finding remains in this slice. Global #424 gates remain open: all other unmapped/unreviewed ledger/API/consumer paths, broad Razor/package migration, cross-library CSS/cascade and visual parity, final full browser/runtime matrix on #424 PR head, and exact-head hosted CI.
+
+M74 sources: [Migration Impact Ledger](../../design/MIGRATION-IMPACT-LEDGER.md), [AudioCapture reference](../../components/audio-capture.md), [AudioCapture design/API contract](../../design/AUDIOCAPTURE-DESIGN-AND-API-CONTRACT.md), [AudioCapture task Skill](../../../../.agents/skills/bluent-v3-audiocapture/SKILL.md), [AudioCapture task evidence](../evidence/issue-485/README.md), and current #424 browser artifacts in `../evidence/issue-424/runtime/m74-audiocapture/`.
