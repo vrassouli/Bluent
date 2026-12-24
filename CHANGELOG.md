@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- None.
+
+### Changed
+
+- None.
+
+### Deprecated
+
+- None.
+
+### Removed
+
+- None.
+
+### Fixed
+
+- None.
+
+### Security
+
+- None.
+
+## [3.0.0-beta.1] - 2026-12-25
+
+> **Prerelease (`beta`).** First public Bluent v3 prerelease targeting `.NET 10`, cut from the isolated `bluent-v3` integration branch. Existing 2.x consumers (`2.1.2` on `Dev`) remain unaffected unless explicitly opting into prerelease packages.
+>
+> - **Synchronized packages (`3.0.0-beta.1`):** `Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`.
+> - **Migration guide & breaking changes ledger:** [`docs/v3/migration/2x-to-3x.md`](docs/v3/migration/2x-to-3x.md) · [`docs/v3/design/MIGRATION-IMPACT-LEDGER.md`](docs/v3/design/MIGRATION-IMPACT-LEDGER.md) · [`samples/Bluent.Migration/README.md`](samples/Bluent.Migration/README.md) (paired OrderDesk 2.1.2 → 3.x consumer proof).
+> - **Release strategy & Go/No-Go policy:** [`docs/v3/RELEASE-STRATEGY.md`](docs/v3/RELEASE-STRATEGY.md).
+
+### Highlights
+
+- **Fluent 2 design language & opt-in token foundation:** Opt-in `[data-bui-v3-tokens]` foundation, 10 brand themes (Light/Dark), Focus Option A (`data-bui-v3-focus-mode`), forced-colors & reduced-motion support, and RTL/Persian (`fa-IR`) support including Jalali `Calendar` localization (#666).
+- **Full component refresh across all 5 packages:** Updated inputs, navigation, overlays, data/layout (`DataGrid` unified virtualization + sticky frozen-header LTR/RTL fix #746), Charts, Diagrams, and Utilities with exhaustive demo routes (#421) and canonical v3 docs (#422).
+- **Verified 2.x → 3.x consumer migration (#424):** Paired OrderDesk `PackageReference` specimen across WebAssembly and InteractiveServer, plus native Windows High Contrast Black & White, native OS reduced-motion, and NVDA 2026.3.2 + UIA verification.
+
 ### Bluent v3 development (unreleased; isolated to `bluent-v3`)
 - DockContainer #662: explicitly use the semantic `--colorNeutralForeground1` foreground for the built-in header title while retaining the existing `--colorNeutralBackground2` surface. This restores Light/Dark contrast through theme-owned values and leaves custom `HeaderContent`, action controls, public APIs and released 2.x consumers unchanged.
 - MenuDivider #526: render menu separators as decorative `aria-hidden` visuals, block structural/interactive attribute overrides, use logical RTL-safe layout and forced-colors system borders, and add a Persian RTL demo plus API/accessibility regression coverage. No direct public parameters or stable 2.x changes.
