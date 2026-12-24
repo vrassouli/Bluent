@@ -2082,3 +2082,25 @@ The three formerly omitted records now have verified direct integration PRs and 
 - **M107 / UndoToolbarButton:** Issue #543 closed; PR #709 merged to bluent-v3 on 2026-12-19, merge commit 604d5b7fe5f3e617c40299442b95b121d338e274.
 
 The lifecycle crosswalk now contains **116 unique record-to-issue/merged-PR rows**. The ledger unit test now requires these three mappings and continues to exclude M09 (typography), M11 (responsive layout) and M12 (advanced components) because those are cross-cutting workstreams rather than one direct issue/PR each. This is strictly a lifecycle metadata correction; the detailed M83/M106/M107 source audits and their individual residual limits remain as recorded above. It does not close the wider M01–M119 source/history/API/compatibility review.
+## 2026-12-24 — Cross-cutting source review: M09, M11 and M12
+
+### M09 — Typography and font continuity
+
+Compared the pinned 2.x baseline dde46873 with the current v3 task tree:
+- All **9/9** typography/token SCSS source files have identical Git blob IDs.
+- All **20/20** emitted theme CSS files (10 brands × Light/Dark) have identical blob IDs.
+- All **3/3** existing Fluent System Icons font assets have identical blob IDs; no new body-text font binary is introduced.
+- check_v3_typography_source_contract.py passes with **20 brand/mode combinations × 17 existing typography variables**, equal across combinations, with no invented 700–1000 source scale entries.
+- audit_v3_system_font_continuity.py passes; the focused continuity suite passes **7/7**.
+
+This establishes source/package asset continuity under the maintainer-approved interim Segoe UI-first policy. It does **not** establish identical platform glyph rendering: the retained 50-glyph Persian sample reported Tahoma on WASM and Segoe UI on production InteractiveServer on Dev01. Optical Persian baseline, target-machine fallback, native IME composition, 200–400% zoom/reflow and spoken AT remain open. M09 is therefore source-compatible under the interim policy, not final Persian typography acceptance.
+
+### M11 — Responsive behavior
+
+Reconciled the current evidence logs: ActionCard 64/64; MediaQuery 63/63; Chart 43/43; DrawingCanvas Fit 12/12; DataGrid #508 80/80. These are bounded component/host scenarios, not a global responsive certification. The new paired OrderDesk probe exposes a DataGrid frozen-header mismatch after horizontal scrolling in v3 LTR and RTL; this is separately tracked as #746 and must not be considered covered by the earlier #508 80/80 assertions. Keep page overflow, internal scrollers, text scaling, physical touch and per-component minimum sizing separate in future evidence.
+
+### M12 — Advanced component families
+
+Compared the pinned package project metadata: Bluent.UI.Charts and Bluent.UI.Diagrams keep their PackageIds and net10.0 target framework in v2.x and v3. The Charts project file has no metadata diff; the Diagrams project changes Microsoft.AspNetCore.Components.Web from 10.0.7 to 10.0.16 and adds Microsoft.Extensions.Localization 10.0.16. This is a dependency delta, not evidence of a package identity or framework break. The package boundaries remain first-class; component-level migration records M81–M119 and M128 remain the source of truth for child APIs and behavior. This umbrella row is not a blanket acceptance of every child or render mode.
+
+These three reviews narrow their respective cross-cutting unknowns but do not close the overall M01–M119 per-record source/history/API/compatibility audit, CSS visual parity, broader runtime lifecycle, native accessibility or Penpot parity gates. The decision remains **Not accepted / not ready to close**.

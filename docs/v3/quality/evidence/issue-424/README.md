@@ -1024,3 +1024,10 @@ Exact measurements, source paths, likely source interaction and reproduction lim
 ## 2026-12-24 — DataGrid frozen-header follow-up tracking
 
 The paired consumer regression is now tracked independently as [Issue #746](https://github.com/vrassouli/Bluent/issues/746), related to DataGrid root #474 and DataGridColumn #508. Its actual Project #5 Status is **Backlog**. No implementation has started; the repository workflow requires the issue to satisfy its Ready gate first. The #424 migration remains In progress and frozen-column parity is still an explicit open acceptance gate. Reproduction remains in runtime/m129-datagrid-frozen-header-scroll-edge.json.
+## 2026-12-24 — Cross-cutting migration audit refresh (M09/M11/M12)
+
+- **M09 Typography:** compared pinned 2.x and current v3 source blobs: 9/9 typography/token SCSS files, 20/20 emitted theme CSS files and 3/3 existing icon-font assets are identical. The v3 source contract passes 20 combinations × 17 variables; font continuity audit passes; focused tests pass 7/7. Host-rendered Persian glyph fallback still differed (Tahoma WASM vs Segoe UI production InteractiveServer on Dev01); no universal Persian fallback/IME/spoken-AT acceptance is claimed.
+- **M11 Responsive:** existing evidence includes ActionCard 64/64, MediaQuery 63/63, Chart 43/43, DrawingCanvas Fit 12/12 and DataGrid #508 80/80. The paired OrderDesk frozen-header regression after horizontal scroll was not caught by that prior matrix and is now tracked as #746; responsive coverage remains per-component, not blanket.
+- **M12 Advanced components:** Bluent.UI.Charts and Bluent.UI.Diagrams retain PackageIds and net10.0; Charts project metadata is unchanged and Diagrams has the ASP.NET Core dependency update plus Localization dependency addition described in the AI review. No package publication is involved.
+
+The above is source/lifecycle reconciliation only. Overall migration acceptance remains open for all remaining child-record review, CSS computed-style/pixel parity, complete callback/lifecycle/overlay browser coverage, native AT/contrast and actual design parity.
