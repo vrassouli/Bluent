@@ -1,6 +1,6 @@
 # DockBar #545 - evidence ledger
 
-Status: implementation and local verification complete on v3/issue-545-dockbar; base/target bluent-v3; pending branch publication; unreleased.
+Status: PR #717 merged into bluent-v3 on 2026-12-20 as b4275527201c6d335804cf0a9a8b42c7f89af754; Issue #545 Closed; Project #5 Done; v3 remains unreleased.
 
 ## Design provenance
 
@@ -12,7 +12,7 @@ Status: implementation and local verification complete on v3/issue-545-dockbar; 
 
 ## Baseline and source-backed contract
 
-- Source/API audit baseline: fcbe99d94831a6f7374b6ca12440d90ca3e30e25. The task branch was subsequently fast-forwarded to the current bluent-v3 base 7d3513949b32a49c2c78a435b53e671ffe265d87 before final exact-base build, tests and browser verification.
+- Source/API audit baseline: fcbe99d94831a6f7374b6ca12440d90ca3e30e25. The task branch was fast-forwarded to bluent-v3 base 7d3513949b32a49c2c78a435b53e671ffe265d87 before final build, tests and browser verification; PR #717 final head is 93dce34a59fd2f9d488bd0a6b8395e650164ffa0 and merged as b4275527201c6d335804cf0a9a8b42c7f89af754.
 - Compiled public type: Bluent.UI.Components.DockBar, public in assembly Bluent.UI.
 - Direct API: DockName (EditorRequired), DisplayTitle=false, Orientation=Horizontal, RotateItems=false.
 - Inherited surface: Id, Class, Style, AdditionalAttributes, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance, DisplayTooltipArrow.

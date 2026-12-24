@@ -3,7 +3,7 @@
 **Component:** RedoToolbarButton
 **Review type:** AI-performed engineering, API, design, runtime and accessibility review
 **Target branch:** bluent-v3
-**Status:** Local implementation acceptance checks passed; hosted exact-head CI / PR acceptance pending.
+**Status:** Completed — PR #707 merged into bluent-v3; exact-head hosted CI passed (47 success / 4 skipped / 0 failures).
 **Reviewed implementation and local-evidence commit:** c55c49b06867d10eb4dedf02c2907c61780c3470
 
 ## Scope reviewed
@@ -42,7 +42,7 @@ No blocking source/API, rendering, stale-subscription, disabled-state, or access
 | Edge 159.0.4402.70 production SSR / InteractiveAuto | 29/29 assertions: LTR/RTL keyboard navigation, Home/End, Space, Tab stop, focus ring, Light/Dark tokens, forced-colors and reduced-motion emulation, 320px layout; 0 console/network errors |
 | Chrome 159.0.8154.108 production SSR / InteractiveAuto | Add/Undo/Redo/new Do/Reset/document switching, live state and Persian name manually verified |
 | 320px mobile layout | Edge document scroll width 320px; Chrome controls inspected at 320px |
-| Hosted exact-head CI | Pending after PR publication |
+| Hosted exact-head CI | 47 successful / 4 skipped / 0 failed; exact merged PR #707 head |
 
 ## Evidence and residual limitations
 

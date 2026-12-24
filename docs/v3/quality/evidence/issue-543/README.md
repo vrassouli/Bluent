@@ -3,7 +3,7 @@
 **Component:** Bluent.UI.Utilities.UndoToolbarButton
 **Task branch:** v3/issue-543-undotoolbarbutton
 **Target:** bluent-v3 only
-**Status:** local implementation, full solution verification and Edge/Chrome Production browser acceptance complete; exact-head hosted PR checks pending.
+**Status:** Completed — PR #709 merged into bluent-v3; exact-head hosted CI: 49 success / 4 skipped / 0 failures.
 
 ## Design provenance
 
@@ -48,9 +48,9 @@ Production-published Bluent.UI.Demo.SSR / InteractiveAuto at /components/undo-to
 
 Both reports cover initial disabled state, command-driven enablement, undo levels, save-point preservation, Reset, switching independent managers, Persian icon-only accessible name, LTR/RTL toolbar direction, sequential Tab stop, native Enter/Space activation, theme token resolution, browser-emulated forced-colors/reduced-motion and 320px horizontal overflow.
 
-## Pending verification
+## Historical verification boundaries after hosted closeout
 
-- Exact-head hosted CI on the PR to bluent-v3, including the general Chrome/Edge x Server/WASM compatibility baseline and the dedicated Issue #543 Production browser matrix.
+- Exact-head hosted PR #709 CI completed: 49 success / 4 skipped / 0 failures; PR #709 is merged into bluent-v3. The browser evidence remains InteractiveAuto and is not a separate forced WASM-only/Server-only matrix.
 
 ## Honest validation boundaries
 

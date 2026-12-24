@@ -1,6 +1,6 @@
 # Diagram / DrawingCanvas
 
-> **Bluent v3 task-branch reference. Unreleased.** This describes issue #488 on the isolated v3/issue-488-diagram branch. Existing 2.x consumers must continue to use [Diagram](../../components/diagram.md) and [Diagram Shapes](../../components/diagram-shapes.md).
+> **Diagram / DrawingCanvas base merged via PR #650; responsive FitToViewport extension merged via [PR #677](https://github.com/vrassouli/Bluent/pull/677) on 2026-12-16; Issue #503 is Closed and Project #5 is Done. Integrated v3 only, still unreleased.** See the [#503 acceptance review](../quality/reviews/issue-503.md) and [retained evidence](../quality/evidence/issue-503/README.md). Existing 2.x consumers must continue to use [Diagram](../../components/diagram.md) and [Diagram Shapes](../../components/diagram-shapes.md).
 
 ## Identity
 

@@ -4,7 +4,7 @@
 
 - Issue: https://github.com/vrassouli/Bluent/issues/544
 - Task branch: `v3/issue-544-containers`
-- Pull request: https://github.com/vrassouli/Bluent/pull/712 (base: `bluent-v3`; draft until the v3 review/integration gate is satisfied)
+- Pull request: https://github.com/vrassouli/Bluent/pull/712 (merged 2026-12-19 into bluent-v3; merge commit 91da3514b3c05e709580e0c496612c76ce08e291; final head afd1e0cefbe725edbe09931bcb1501ff7dc1e174)
 - Public component: `Bluent.UI.Components.Containers` in `Bluent.UI`.
 
 This task preserves the parameterless public composition host for Dialog, Drawer, Popover, Tooltip and Toast. An internal scoped, idempotent lease enforces one mounted `Containers` host per interactive DI scope. The public `AddBluentUI(ServiceLifetime lifetime = Scoped)` signature is unchanged; Scoped remains the documented supported shared-host lifetime.
@@ -64,7 +64,7 @@ Previously completed hosted runs:
 - [Run 50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047): **30/30 jobs successful**, including all four dedicated Containers browser/render-mode cells for the initial probe version.
 - [Run 50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258): **30/30 jobs successful**, including all four Chrome/Edge × Server/WASM cells with the 14-assertion keyboard-enhanced probe.
 
-Run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) ran against the superseded pre-base-sync head `f3592a21` and was cancelled when the branch was synchronized with the newer XScale (#535) base. It had no failed jobs; the interrupted browser cells are superseded by the complete local 4/4 matrix on merge commit `a8e92345`. A fresh hosted run will be dispatched against the exact final documentation head after this evidence update is committed.
+Run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) ran against the superseded pre-base-sync head `f3592a21` and was cancelled when the branch was synchronized with the newer XScale (#535) base. It had no failed jobs; the interrupted browser cells are superseded by the complete local 4/4 matrix on merge commit `a8e92345`. Superseded by final PR #712 run 50502542631 on head afd1e0cefbe725edbe09931bcb1501ff7dc1e174; all four dedicated Containers jobs passed and emitted containers-chrome-server.json, containers-chrome-wasm.json, containers-edge-server.json and containers-edge-wasm.json plus their retained screenshot artifacts.
 
 ## Accessibility and visual acceptance boundaries
 
@@ -74,4 +74,4 @@ Verified by browser-emulated runtime checks in Chrome and Edge across both rende
 
 ## Review and release boundary
 
-The delegated source/API/lifecycle/design review and implementation tests are recorded in [the review record](../../reviews/issue-544.md). The design artifact is AI-authored; no human designer approval is implied. Keep Issue #544 and Project #5 **In progress** until the final exact-head hosted CI and remaining applicable acceptance criteria are resolved. Do not merge, publish, deploy, or modify stable/2.x branches as part of this issue.
+The delegated source/API/lifecycle/design review and implementation tests are recorded in the review record. Issue #544 is Closed and Project #5 Status is Done after PR #712 merged into bluent-v3. Remaining unverified boundaries are native Windows Contrast Themes, spoken AT, Light/Dark pixel parity, exhaustive Tab/focus-ring behavior and physical touch hardware. No stable/2.x merge, package publish or deployment occurred.

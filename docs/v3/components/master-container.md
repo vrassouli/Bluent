@@ -1,6 +1,6 @@
 # MasterContainer — Bluent v3 component reference
 
-> **Unreleased v3 component work for [Issue #548](https://github.com/vrassouli/Bluent/issues/548).** This page documents the existing consumer-facing MasterContainer API and its preservation. It is not a released NuGet contract; the existing 2.x reference and installed package remain authoritative for released applications.
+> **Unreleased v3 component integrated into bluent-v3 via [PR #718](https://github.com/vrassouli/Bluent/pull/718) for [Issue #548](https://github.com/vrassouli/Bluent/issues/548).** This page documents the existing consumer-facing MasterContainer API and its preservation. It is not a released NuGet contract; the existing 2.x reference and installed package remain authoritative for released applications.
 
 ## Purpose and ownership
 

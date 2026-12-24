@@ -4,7 +4,7 @@
 **Review type:** AI-performed source, API, Fluent ownership and accessibility review
 **Task branch:** v3/issue-543-undotoolbarbutton
 **Target:** bluent-v3 only
-**Status:** local technical review and runtime verification complete; exact-head hosted PR CI pending.
+**Status:** Completed — PR #709 merged into bluent-v3; exact-head hosted CI passed (49 success / 4 skipped / 0 failures).
 
 ## Scope reviewed so far
 
@@ -38,4 +38,4 @@ Issue #543 is being delivered as independent component contract, direct regressi
 - A fresh task worktree did not contain NuGet assets; the initial --no-restore test invocation correctly failed before executing. A targeted restore was run, after which all six focused tests passed.
 - The initial demo build found that the usage snippet's @Commands was being parsed as a Razor expression. The code sample was escaped as @@Commands; the subsequent Release build passed with 0 warnings and 0 errors.
 
-No blocking product-runtime source defect is currently identified. Both production browser matrices passed with zero browser console exceptions and zero failed HTTP/network responses; retained reports and four viewport screenshots are under docs/v3/quality/evidence/issue-543/runtime/. The production browser checks use InteractiveAuto, and forced-colors/reduced-motion are browser emulations. Native Windows Contrast Themes and spoken screen-reader output are not claimed. The general Chrome/Edge × Server/WASM compatibility workflow plus the dedicated #543 Chrome/Edge workflow are part of the PR validation. This AI-performed review remains open until exact-head hosted CI and final diff review are recorded.
+No blocking product-runtime source defect is currently identified. Both production browser matrices passed with zero browser console exceptions and zero failed HTTP/network responses; retained reports and four viewport screenshots are under docs/v3/quality/evidence/issue-543/runtime/. The production browser checks use InteractiveAuto, and forced-colors/reduced-motion are browser emulations. Native Windows Contrast Themes and spoken screen-reader output are not claimed. The general Chrome/Edge × Server/WASM compatibility workflow plus the dedicated #543 Chrome/Edge workflow are part of the PR validation. Exact-head hosted PR #709 CI is now recorded as 49 successful, 4 skipped and 0 failed; PR #709 is merged into bluent-v3. Native Contrast Themes and spoken screen-reader output remain unverified as stated above.

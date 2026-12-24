@@ -1,6 +1,6 @@
-﻿# Bluent v3 DockBar — Issue #545 task Skill
+# Bluent v3 DockBar — Issue #545 task Skill
 
-> **Task-scoped, unreleased v3 work.** Use only for Issue #545 on v3/issue-545-dockbar, targeting bluent-v3. It is not a released v3 API. Existing 2.x NuGet consumers continue to use the existing DockPanel reference and 2.x Skill.
+> **Completed and merged into bluent-v3 via PR #717 on 2026-12-20** (merge commit b4275527201c6d335804cf0a9a8b42c7f89af754; final PR head 93dce34a59fd2f9d488bd0a6b8395e650164ffa0). Issue #545 is Closed and Project #5 is Done. This remains unreleased v3 integration work; existing 2.x NuGet consumers continue to use the existing DockPanel reference and 2.x Skill.
 
 ## Sources of truth
 
@@ -9,7 +9,7 @@
 - Design/API contract: docs/v3/design/DOCKBAR-DESIGN-AND-API-CONTRACT.md
 - Compiled API/asset inventory: docs/v3/design/DOCKBAR-API-ASSET-INVENTORY.md
 - Evidence: docs/v3/quality/evidence/issue-545/README.md
-- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M114
+- Migration: docs/v3/design/MIGRATION-IMPACT-LEDGER.md, M115
 - Parent family: docs/v3/components/dock-panel.md, docs/v3/design/DOCKPANEL-DESIGN-AND-API-CONTRACT.md, docs/v3/design/DOCKPANEL-API-ASSET-INVENTORY.md, M70 and .agents/skills/bluent-v3-dockpanel/SKILL.md
 - Penpot: Bluent v3 Design System, file b64f6665-c9ab-80b5-8008-c4ac99d9d000, Page 132 ece5d74f-da10-808d-8009-1f385c1828b7; boards ece5d74f-da10-808d-8009-1f385c783b86 and ece5d74f-da10-808d-8009-1f39186a7644 (DRAFT).
 - Source: src/Bluent.UI/Components/DockPanelComponent/DockBar.razor(.cs)
@@ -72,4 +72,4 @@ Before Review, run the real demo in desktop and narrow viewports, Light/Dark, LT
 
 ## Branch and issue workflow
 
-Use the real Project #5 Status: Backlog → Ready → In progress → Review → Done. Keep work on v3/issue-545-dockbar, created from bluent-v3; open the PR against bluent-v3 only. Do not merge into Dev, main or stable, and do not publish NuGet, tag or deploy. Keep the issue in Review while the PR is open; Done only after accepted merge into bluent-v3 and issue closure. This v3 work remains unreleased.
+Use the real Project #5 Status: Backlog → Ready → In progress → Review → Done. This task is complete and merged into bluent-v3. Do not merge into Dev, main or stable, and do not publish NuGet, tag or deploy. Issue #545 is Closed and Project #5 is Done; the v3 source remains unreleased.

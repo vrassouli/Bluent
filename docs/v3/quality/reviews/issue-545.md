@@ -1,12 +1,12 @@
 # Issue #545 — delegated AI engineering review
 
-**Decision:** No blocking engineering findings. The implementation/evidence commit is acceptable for a bluent-v3 pull request and exact-head hosted CI. This is an AI-performed review, not a human sign-off.
+**Decision:** Accepted and merged into bluent-v3. PR #717 final head 93dce34a59fd2f9d488bd0a6b8395e650164ffa0 merged as b4275527201c6d335804cf0a9a8b42c7f89af754. Issue #545 is Closed and Project #5 is Done. This is an AI-performed review, not a human sign-off.
 
 ## Reviewed source and scope
 
 - Issue: https://github.com/vrassouli/Bluent/issues/545
-- Reviewed implementation/evidence commit: 7261bf1c7a0bd87625e703742e36562cb9ece7f1
-- Task branch: v3/issue-545-dockbar
+- Final accepted PR head: 93dce34a59fd2f9d488bd0a6b8395e650164ffa0; merge commit: b4275527201c6d335804cf0a9a8b42c7f89af754.
+- Merged PR: #717 into bluent-v3 on 2026-12-20.
 - Target/base: bluent-v3, synchronized to 7d3513949b32a49c2c78a435b53e671ffe265d87 before final validation.
 - Source API audit was initially performed against fcbe99d94831a6f7374b6ca12440d90ca3e30e25; the task branch was fast-forwarded before final build, test and browser runs. DockBar's compiled public contract was unchanged by the upstream commits.
 - Public runtime API/source was not changed. The implementation adds consumer/API documentation, design/inventory records, migration/Skill routing, one rotated consumer demo, focused renderer assertions, a WebAssembly compatibility fixture and retained browser evidence.
@@ -29,7 +29,7 @@
 1. **Enter synthetic browser input:** The probe's CDP Input.dispatchKeyEvent diagnostic does not synthesize a click for a plain native HTML button in either Chrome or Edge (focused=true, click count 0). It is therefore not counted as a passing Enter assertion. The child remains a native Button and retains ownership of native Enter/Space semantics; no DockBar-specific keyboard handler was added. Focus and Space activation/focus retention are verified.
 2. **Native accessibility environment:** Forced-colors and reduced-motion checks use browser emulation. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver output were not run and are not claimed.
 3. **Design provenance:** The owned Penpot Page 132 has two editable DRAFT boards. They were authored and inspected during grooming; the Penpot connection was unavailable for fresh implementation-pass review. No human designer sign-off or screenshot pixel-diff certification is claimed.
-4. **Hosted CI:** Exact-head hosted CI can only run after the branch is published and PR is opened; its result is pending and is not represented as passed here.
+4. **Hosted CI:** Exact final-head hosted PR #717 CI completed with 51 success / 7 skipped / 0 failures. This is distinct from the separate 160/160 local live-browser assertions.
 
 These limitations do not indicate a blocking DockBar API, renderer, runtime, lifecycle or local quality-gate regression. No source behavior change was made to work around harness limitations.
 
@@ -42,4 +42,4 @@ These limitations do not indicate a blocking DockBar API, renderer, runtime, lif
 
 ## Review outcome
 
-**Accept for PR to bluent-v3 and exact-head hosted CI.** Keep Issue #545 and Project #5 in Review while PR/CI are active. Do not merge, close the issue, mark Done, publish a package, tag or deploy from this task branch.
+**Accepted and merged.** PR #717 is merged into bluent-v3, Issue #545 is Closed and Project #5 is Done. The remaining boundaries are native OS contrast, spoken AT, human design sign-off and Enter verification in a trusted native-keyboard harness. No package publication, tag or deployment occurred.

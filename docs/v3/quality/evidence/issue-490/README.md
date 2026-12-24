@@ -100,17 +100,17 @@ The final pre-review implementation/documentation head `c1173caa508ae0c62cdd9c10
 | Edge / InteractiveServer | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16735222551) |
 | Edge / WebAssembly | **22/22** | [JSON + PNG](https://github.com/vrassouli/Bluent/actions/runs/49250702331/artifacts/16735300986) |
 
-## Review readiness
+## Historical Review readiness checkpoint — 2026-12-14 (superseded by final merge)
 
-The Review gate is satisfied for this component task: the PR targets `bluent-v3`, the production showcase and compatibility probes are present, API/docs/Skill/migration/inventory records are linked, the delegated AI source/API/accessibility/design review is recorded below, and exact-head hosted CI is fully green. The reusable Component Lab platform prerequisite from #421 was accepted and integrated via PR #551/#557; the separate wider 66-family coverage ledger remains In progress but is **not a blocker** to an individual component moving to Review.
+At the pre-merge checkpoint, the Review gate was satisfied for this component task: the PR targets `bluent-v3`, the production showcase and compatibility probes are present, API/docs/Skill/migration/inventory records are linked, the delegated AI source/API/accessibility/design review is recorded below, and exact-head hosted CI is fully green. The reusable Component Lab platform prerequisite from #421 was accepted and integrated via PR #551/#557; the separate wider 66-family coverage ledger remains In progress but is **not a blocker** to an individual component moving to Review.
 
-Exact-head evidence is on `c1173caa508ae0c62cdd9c10941451f18cbf1a90`: the hosted compatibility workflow completed **30/30 jobs successfully**, and the four AppBusyIndicator cells each passed **22/22 assertions (88/88)**. Reports and captures are retained in the four artifacts linked below.
+Historical pre-merge evidence was on `c1173caa508ae0c62cdd9c10941451f18cbf1a90`; the final docs-only head `358e237ab1c3bbcf9932889ca9171e2872a2b1a5` has its own fresh 13-workflow hosted run, with 30/30 compatibility jobs successful and all four AppBusyIndicator cells passing 22/22 (88/88).
 
 Residual limits are explicit rather than treated as hidden passes: browser forced-colors/reduced-motion are emulation rather than native OS settings; physical mouse input was not used (CDP pointer coordinates were); no spoken Narrator/NVDA/JAWS/VoiceOver acceptance is claimed; Safari WebDriver bottoms out at 336px and therefore does not prove 320px in Safari. These do not prevent this delegated engineering task from entering Review; they remain recorded scope limitations.
 
 ## Release and workflow boundary
 
-All work remains on the task branch and PR base `bluent-v3` only. Do not merge to `Dev` / `main`, publish stable NuGet, release or deploy. #421 remains its own open coverage dependency and is not changed by this issue.
+PR #652 is merged into `bluent-v3`; this integration remains unreleased v3 work. Do not merge to `Dev` / `main`, publish stable NuGet, create a stable release or deploy without separate maintainer authorization. #421 remains a distinct demo/coverage workstream; it was not changed by #490.
 
 ## Delegated AI technical review — 2026-12-14
 
@@ -142,6 +142,20 @@ Review type: **AI-performed delegated review** of source, API, design record, do
 - **Medium — shared showcase was static SSR in the runtime test host:** fixed by adding a production `InteractiveServer` probe route that reuses the same showcase, not a second demo.
 - **Residual:** native Windows/macOS contrast-theme behavior and spoken NVDA/JAWS/VoiceOver/Narrator output have not been verified. Chrome and Edge were tested using CDP pointer-coordinate input (not physical mouse input); Safari’s 336px WebDriver viewport floor still applies. Browser-emulated reduced-motion/forced-colors and 320px reflow are verified in both Chromium browsers/render modes, but are not native OS/AT certification.
 
-### Review disposition
+### Historical review disposition (pre-merge)
 
-No unresolved source-level high-severity issue remains in the reviewed scope. The delegated AI engineering review is complete and the Review gate is met. The wider #421 66-family ledger is an independent workstream, not a blocker to #490 Review; do not mark #421 Done or change its metrics. Advance #490 to **Review** and make PR #652 ready for review, but do not mark #490 Done until the PR is accepted and merged into `bluent-v3`. No `Dev`/`main`/stable merge, package publication, release or deployment is authorized. Native OS contrast and spoken screen-reader acceptance remain unclaimed.
+This was the pre-merge disposition on 2026-12-14, when Issue #490 was in Review and PR #652 was still open. It is superseded by the Final merge closeout below: PR #652 has since merged into bluent-v3, Issue #490 is Closed, and Project #5 Status is Done. The wider #421 66-family coverage ledger remains independent and In progress; #490 did not change its scope or metrics.
+
+## Final merge closeout — 2026-12-14
+
+- PR #652 merged into `bluent-v3` at 11:43:15 UTC on 2026-12-14.
+- Final PR head: `358e237ab1c3bbcf9932889ca9171e2872a2b1a5`.
+- Merge commit: `a6e726513df9f2d9801c3b73aa4b3d4e0d47c32a`.
+- Issue #490: Closed. GitHub Project #5 actual Status field: Done.
+- Exact-final-head hosted Actions: 13/13 workflows successful. Real Compatibility Browsers: 30/30 jobs successful, including four AppBusyIndicator cells at 22/22 each (88/88 total).
+- Hosted Release: 726/726 full solution tests, 0 failed / 0 skipped; Release build 0 warnings / 0 errors.
+- Current #424 worktree focused tests: 8/8.
+- Safari smoke passed both render modes at 336px minimum viewport; this does not establish 320px Safari support.
+- Page 98's three editable Penpot boards have delegated AI engineering acceptance; no independent human designer signature or pixel-diff certification is claimed.
+- Native OS Contrast Themes and spoken Narrator/NVDA/JAWS/VoiceOver acceptance were not performed. Browser forced-colors/reduced-motion are emulation, and CDP pointer coordinates are not physical mouse input.
+- The v3 implementation is integrated but unreleased. No stable 2.x package/release/deployment was produced. #421's wider 66-family ledger remains separate and In progress.

@@ -1,6 +1,6 @@
 # Bluent v3 MasterContainer — Issue #548 task Skill
 
-> Unreleased v3 task-branch work. Use this Skill for the MasterContainer API-preservation, demo and documentation task only. Released 2.x consumers remain governed by the existing 2.x docs and installed package.
+> **Completed and merged into bluent-v3 via PR #718 on 2026-12-20 (merge commit 76595683c71e7902ee41ceed6fdd395f142218aa).** Issue #548 is Closed and Project #5 is Done. MasterContainer remains an unreleased v3 API; released 2.x consumers remain governed by the existing 2.x docs and installed package.
 
 ## Sources of truth
 
@@ -57,4 +57,4 @@ Run the dedicated /components/master-containers route in Chrome/Edge, WebAssembl
 
 ## Workflow and release boundary
 
-Use Project #5 actual Status sequence Backlog → Ready → In progress → Review → Done. PR targets bluent-v3. Keep all work on v3/issue-548-mastercontainer; do not merge/cherry-pick into Dev/main/2.x, publish NuGet, tag, release or deploy. Do not claim human design sign-off or pixel-diff approval from AI-authored Penpot boards.
+This task was completed on v3/issue-548-mastercontainer and merged into bluent-v3 via PR #718 (merge commit 76595683c71e7902ee41ceed6fdd395f142218aa). Issue #548 is Closed and Project #5 is Done. The component is still unreleased v3 work: do not merge it into Dev/main/2.x, publish NuGet, tag, create a stable release or deploy without separate maintainer authorization. Do not claim human design sign-off or pixel-diff approval from the AI-authored Penpot boards.

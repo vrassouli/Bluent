@@ -1,6 +1,6 @@
 # Bluent v3 Line — Issue #537
 
-> Unreleased v3 task work only. Keep this work on `v3/issue-537-line`, targeting `bluent-v3`. Existing 2.x consumers must continue to use the released Diagram Shapes documentation and installed package.
+> **Completed and merged into bluent-v3 via PR #716 on 2026-12-20** (merge commit 7d3513949b32a49c2c78a435b53e671ffe265d87; final head bc56e481a3f4381ae64fe4e5398f547c089f2e2a). Issue #537 is Closed and Project #5 is Done. This remains unreleased v3 integration work; existing 2.x consumers must continue to use the released Diagram Shapes documentation and installed package.
 
 ## Sources of truth
 
@@ -51,8 +51,8 @@ python scripts/quality/check_v3_skill_contract.py
 python scripts/quality/check_markdown_links.py
 ```
 
-Before Review, also run the full Release solution build/test, current-source Chrome/Edge WebAssembly and production-published InteractiveServer browser probes, visual reflow at 390px/desktop, Persian RTL, Light/Dark, forced-colors emulation, focus/selection, console/network and lifecycle. Retain all four 17-check reports and screenshots under docs/v3/quality/evidence/issue-537/runtime/. The current probes verify browser pointer interaction at the default canvas scale; 0.5×/1×/2× tolerance invariance is covered by focused tests. Native OS Contrast Themes and spoken NVDA/Narrator/VoiceOver are distinct checks and must not be claimed unless actually run. The dedicated Penpot page 131 and board IDs are recorded in `docs/v3/design/LINE-DESIGN-AND-API-CONTRACT.md`; all three remain Engineering Design Draft. Verify actual design/runtime parity before Review.
+The task is merged and its acceptance evidence is retained under docs/v3/quality/evidence/issue-537/. The 0.5x/1x/2x tolerance invariance is verified by focused tests; the four 17-check browser reports are local real-runtime probes. Native OS Contrast Themes and spoken NVDA/Narrator/VoiceOver were not run. All three Penpot page 131 boards remain Engineering Design Drafts.
 
 ## Release boundary
 
-No merge into `Dev`/`main`/stable, no 2.x source/assets/docs change, no package publication, tag, release or deployment. Done requires accepted PR merge into `bluent-v3` and all acceptance conditions.
+This task is complete and merged into bluent-v3. Do not merge into Dev/main/stable, modify 2.x source/assets/docs, publish packages, tag, release or deploy. Done and PR merge are complete for this issue.

@@ -1,6 +1,6 @@
 # Calendar #478 — implementation and acceptance evidence
 
-> Source/runtime/design and hosted CI evidence for v3/issue-478-calendar. The previous hosted-verified PR head `7787f0b95def0a374c56658d555492cb466cb202` had 64 successful checks, one unrelated DataPager matrix item skipped, and zero failures. Final local verification now includes a bounded visible-month grid regression (12 months, 28–42 grid cells, maximum 42), 10/10 focused tests, 650/650 full Release tests and a zero-warning/error Release build. The canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed delegated design decision. Current PR-head hosted CI must be green before merge. The component remains unreleased; native OS contrast, spoken assistive-technology and pixel-diff certification are not claimed.
+> Source/runtime/design and hosted CI evidence for v3/issue-478-calendar. The previous hosted-verified PR head `7787f0b95def0a374c56658d555492cb466cb202` had 64 successful checks, one unrelated DataPager matrix item skipped, and zero failures. Final local verification now includes a bounded visible-month grid regression (12 months, 28–42 grid cells, maximum 42), 10/10 focused tests, 671/671 full Release tests and a zero-warning/error Release build. The canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed delegated design decision. PR #641 merged into bluent-v3 on 2026-12-13 at 12:49:58 UTC as a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed. Issue #478 is Closed and Project #5 is Done. The component remains unreleased; native OS contrast, spoken assistive-technology and pixel-diff certification are not claimed.
 
 ## Delegated review record
 
@@ -39,7 +39,7 @@ Reports and viewport screenshots are retained under runtime/:
 
 ## Renderer/build checkpoints
 
-The focused Calendar/DateField renderer test filter now passes 10/10. It includes a 12-month grid bound check: every visible month renders a whole number of seven-day rows with 28–42 grid cells, and the sampled year exercises the 42-cell maximum. After rebasing onto the advanced bluent-v3 base (including DataList #475 and Wizard #479), the complete Release solution build passes with 0 warnings/errors and the complete suite passes 650/650. Sass and the official BundleMinify build target were rerun from the merged source; both Wizard and Calendar styles are present in the generated CSS bundles.
+The focused Calendar/DateField renderer test filter now passes 10/10. It includes a 12-month grid bound check: every visible month renders a whole number of seven-day rows with 28–42 grid cells, and the sampled year exercises the 42-cell maximum. After rebasing onto the advanced bluent-v3 base (including DataList #475 and Wizard #479), the complete Release solution build passes with 0 warnings/errors and the complete suite passes 671/671. Sass and the official BundleMinify build target were rerun from the merged source; both Wizard and Calendar styles are present in the generated CSS bundles.
 
 The exact reviewed source commit is recorded in AI-REVIEW.md. The browser evidence below was rerun after the base rebase and generated CSS reconciliation. The exact commands are:
 
@@ -87,3 +87,26 @@ This is maintainer-directed delegated AI source/design review and visual inspect
 3. The task is unreleased until the separate Bluent v3 release decision. No stable Dev/main/2.x package, release or deployment is part of this task.
 
 No stable Dev, main, v2.x branch, NuGet package, release or deployment was changed.
+
+## Final merge closeout — 2026-12-13
+
+- PR #641 merged into bluent-v3 at 12:49:58 UTC.
+- Final PR head: 0e5e2826721afe95f636e10009e78e3e7b6e12fe.
+- Merge commit: a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed.
+- Exact-head hosted checks: **65 total; 64 success / 1 skipped / 0 failures / 0 pending**. The only skip is the unrelated DataPager compatibility cell.
+- Hosted Release validation confirms **671/671** full solution tests, 0 failed, 0 skipped; Release build has 0 warnings / 0 errors. The older 650/650 entry described a prior validation snapshot and is superseded by the final exact-head job log.
+- Issue #478 is Closed and Project #5 Status is Done.
+- Retained local Calendar browser matrix: 54/54; original focused issue-level suite: 10/10; current #424 worktree focused suite: 11/11.
+- Page 89's three editable Penpot boards received maintainer-directed delegated AI review. Native OS Contrast Themes, spoken AT and screenshot pixel-diff certification are not claimed.
+- The component is integrated into bluent-v3 but remains unreleased; no Dev/main/2.x/NuGet/stable-release/deployment change was part of this task.
+## M126 — bounded grid, culture and focus lifecycle
+
+- Issue #478 / PR #641: merged into bluent-v3 on 2026-12-13; merge commit a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed. Issue Closed; Project #5 Done.
+- Hosted CI: 64 success / 1 unrelated DataPager skip / 0 failures. Hosted Release tests: 671/671; build 0 warnings / 0 errors.
+- Original bounded-grid renderer suite: 10/10; current #424 Calendar-focused tests: 11/11.
+- DaySelect uses a culture-driven seven-column grid padded to whole weeks. Tests sample all 12 Gregorian months in 2026 and require 28–42 cells. Hebrew 5784 verifies the 13th month; Persian culture verifies Saturday-first localized/RTL behavior.
+- MonthSelect is bounded by the active calendar month count (maximum 13); YearSelect pages a maximum 12-year window. Bounds are inclusive; periods without any selectable date are disabled; reversed bounds throw.
+- Grid selection semantics: aria-selected=true only on the selected gridcell, no aria-pressed on day buttons, aria-current=date for today, full localized day names, localized weekday headers and one roving day Tab stop.
+- Retained browser evidence: 54/54 across Chrome/Edge × WASM/production InteractiveServer, scoped to adjacent-month callback/focus, one enabled day Tab stop, ArrowLeft and Server SignalR HTTP 101. It is not a complete every-key/every-culture keyboard matrix.
+- No native Windows Contrast Themes or spoken AT acceptance was performed for Calendar #478; no human designer sign-off or pixel-diff certification is claimed. Three editable Page 89 Penpot boards received the maintainer-directed delegated AI review.
+- Detailed M126 criteria and limits are recorded in docs/v3/quality/reviews/issue-478.md.

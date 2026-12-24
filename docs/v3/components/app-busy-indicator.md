@@ -1,6 +1,6 @@
 # AppBusyIndicator — v3 component record
 
-> **Unreleased v3 work for Issue [#490](https://github.com/vrassouli/Bluent/issues/490).** Implementation is isolated to `v3/issue-490-appbusyindicator` and targets `bluent-v3`. This is not a released NuGet API. Existing 2.x consumers must continue to use the [2.x AppBusyIndicator reference](../../components/app-busy-indicator.md).
+> **Merged into `bluent-v3` via [PR #652](https://github.com/vrassouli/Bluent/pull/652) on 2026-12-14; Issue #490 is Closed and Project #5 is Done. Unreleased v3 only.** This page records the integrated v3 implementation, not a released NuGet API. Existing 2.x consumers must continue to use the [2.x AppBusyIndicator reference](../../components/app-busy-indicator.md). See the [acceptance review](../quality/reviews/issue-490.md) and [retained evidence](../quality/evidence/issue-490/README.md).
 
 ## Identity and provenance
 

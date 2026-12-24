@@ -1,4 +1,4 @@
-﻿# UndoToolbarButton
+# UndoToolbarButton
 
 > **Bluent v3 · Issue #543 · unreleased.** This reference describes the isolated v3 implementation and independent consumer contract. For released 2.x consumers, the existing [ToolbarButtons reference](../../components/toolbar-buttons.md) remains authoritative.
 
@@ -98,7 +98,7 @@ Related implementation and evidence:
 - Demo: src/Bluent.UI.Demo.Pages/Pages/Components/UndoToolbarButtons.razor
 - Design/API contract: [UndoToolbarButton design and API contract](../design/UNDOTOOLBARBUTTON-DESIGN-AND-API-CONTRACT.md)
 - API/asset inventory: [UndoToolbarButton API and asset inventory](../design/UNDOTOOLBARBUTTON-API-ASSET-INVENTORY.md)
-- Migration: M106 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md)
+- Migration: M107 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md)
 - Evidence and review: [Issue #543 evidence](../quality/evidence/issue-543/README.md)
 
 This reference does not make a blanket WCAG conformance claim. Browser-emulated forced-colors and browser accessibility-tree inspection are not equivalent to native OS contrast-theme or spoken assistive-technology acceptance.

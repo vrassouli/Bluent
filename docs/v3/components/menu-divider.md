@@ -1,6 +1,6 @@
 # MenuDivider v3
 
-> **Bluent v3 development reference — unreleased.** Released consumers must continue using the existing 2.x component reference until v3 is released.
+> **Integrated into `bluent-v3` via PR #694 · unreleased.** Issue #526 is closed. Released consumers must continue using the existing 2.x component reference until v3 is released.
 
 `MenuDivider` is a visual-only separator for adjacent commands inside a `MenuList`. It is not a command, a keyboard stop, or a semantic group. Use `MenuItemGroup` when a meaningful named group is required.
 

@@ -4,7 +4,7 @@
 
 - Issue: https://github.com/vrassouli/Bluent/issues/548
 - Branch: v3/issue-548-mastercontainer → bluent-v3 only.
-- Project #5 Status: Review (hosted CI and the evidence record are complete on the reviewed head).
+- Project #5 Status: **Done**; Issue #548 is **Closed** after PR #718 merged into bluent-v3 on 2026-12-20.
 - Penpot: owned Bluent v3 Design System, Page 133; four editable engineering boards are listed in docs/v3/design/MASTERCONTAINER-DESIGN-AND-API-CONTRACT.md.
 
 ## Source/API findings
@@ -75,7 +75,7 @@ Reviewed PR **#718** at head 8ba9a804b1070219aae75962610e113de3e3fd3c (base blue
 - Release/Baseline Quality run 50587153745, Documentation Contract 50587153656, Public Component Census 50587153690, Skill Routing Contract 50587153725, Local Package Boundary 50587153751, WebKit Portal Lab 50587153843, Firefox Portal Lab 50587153820, Button Runtime Contract 50587153834: all completed successfully.
 - An earlier Component Lab run (50586831107) failed before browser execution because its generated queue was stale; that run was superseded by the successful exact-head run above and is not part of the reviewed PR head's final check set.
 
-The AI review and local/hosted acceptance are complete for the tested scope. Project #5 advances to **Review**. It must remain short of Done until PR #718 is accepted and merged into bluent-v3.
+The AI review and local/hosted acceptance are complete for the tested scope. PR #718 merged into bluent-v3 on 2026-12-20 at 06:22:28 UTC as 76595683c71e7902ee41ceed6fdd395f142218aa (final head 6848d4a077ceac076b5617e6aeb8a121b9de6c4e). Exact-head checks: 63 success / 7 conditional skips / 0 failures / 0 pending. Issue #548 is Closed and Project #5 Status is Done. The v3 work remains unreleased; the existing 2.x package/reference remains authoritative for released consumers.
 
 ### Review and evidence boundaries
 
@@ -85,3 +85,12 @@ The AI review and local/hosted acceptance are complete for the tested scope. Pro
 - API compatibility is checked independently against the compiled CLR type and its seven direct parameters; no consumer usage claims are inferred from absence of old demo markup.
 
 The exact reviewed head, hosted checks and remaining evidence limits are recorded above.
+
+## Merge closeout
+
+- PR #718: merged into bluent-v3 on 2026-12-20.
+- Merge commit: 76595683c71e7902ee41ceed6fdd395f142218aa.
+- Final PR head: 6848d4a077ceac076b5617e6aeb8a121b9de6c4e.
+- GitHub checks: 70 total; 63 success, 7 conditional skips, 0 failures, 0 pending.
+- Issue #548: Closed. Project #5: Done.
+- Release boundary: unreleased v3 integration only; no Dev/main/2.x or stable NuGet/release changes.

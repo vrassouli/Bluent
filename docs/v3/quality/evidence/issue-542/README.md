@@ -3,7 +3,7 @@
 **Component:** Bluent.UI.Utilities.RedoToolbarButton
 **Task branch:** v3/issue-542-redotoolbarbutton
 **Target:** bluent-v3 only
-**Status:** implementation and local acceptance checks passed; exact-head hosted CI / PR acceptance pending
+**Status:** Completed — PR #707 merged into bluent-v3; exact-head hosted CI: 47 success / 4 skipped / 0 failures
 
 ## Design provenance
 
@@ -71,6 +71,6 @@ These runs validate the Production-published SSR host and InteractiveAuto behavi
 - The forced-colors and reduced-motion checks use browser media emulation; native Windows Contrast Themes were not exercised.
 - A separately forced WebAssembly-only versus InteractiveServer-only host matrix was not run.
 - Physical touch-device behavior and spoken screen-reader output were not independently exercised.
-- Hosted exact-head PR CI is pending.
+- Exact-head hosted PR #707 CI passed: 47 success / 4 skipped / 0 failures; PR #707 merged into bluent-v3.
 
 Browser-emulated forced-colors or accessibility-tree inspection must not be described as native OS contrast-theme or spoken assistive-technology acceptance.

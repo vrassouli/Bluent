@@ -51,3 +51,13 @@ Project #5 reaches Review only when a `bluent-v3` PR and reviewable evidence are
 - Issue [#457](https://github.com/vrassouli/Bluent/issues/457) is closed as completed; GitHub Project #5 Status is **Done**.
 - Exact-head CI: **56/56 successful**; full Release tests **467/467**; browser assertions **394/394**.
 - No merge to `Dev` / `main` / stable, no NuGet publication, release or deployment.
+
+## Issue #424 migration ledger closeout: M122-M124
+
+This existing Popover task closes three Issue #424 migration-ledger concerns under Issue #457 / PR #599. PR #599 merged into bluent-v3 on 2026-12-06 (final head fe618a0116189b5652363e7822183de8bbb61678; merge commit 784738166eae915f7dc1a34c0e3f76a914355694). Issue #457 is Closed and Project #5 is Done. Hosted PR checks: 56/56 success; full Release tests recorded here: 467/467.
+
+- M122: generic click-trigger disclosure manages aria-expanded / aria-controls only when those attributes are absent. Consumer-authored attributes are preserved. Hover/focus Tooltip triggers stay outside generic disclosure state; tooltip descriptions are separately managed. AccessibleTriggerState remains opt-in for non-click triggers.
+- M123: child teardown is scoped by triggerId. destroyPopover(triggerId) removes only that child's open-stack entry, listeners, owned ARIA, timers/focus intent, detached surface, observers and autoUpdate. Shared Escape listeners remain while a sibling surface is open; whole-manager dispose() is a different lifecycle.
+- M124: native High Contrast Black and White were tested on Windows with the Popover open; OS settings restored and read back. NVDA 2026.3.0.58174 Speech Viewer verified trigger disclosure, detached grouping, Switch name/state, Space toggle, Escape dismissal and focus return; original nvda.ini restored byte-for-byte. Do not claim Narrator/VoiceOver, an independent human designer sign-off, pixel-diff or blanket library-wide WCAG certification.
+- Local browser validation: 394/394 across Chrome/Edge x WASM/production InteractiveServer; 18 validated screenshots; browser cleanup remaining=0. JS bundle tests 34/34; foundation compatibility 8/8; current #424 Popover test filter 11/11.
+- Full issue review and retained evidence: docs/v3/quality/reviews/issue-457.md and docs/v3/quality/evidence/issue-457/README.md. Native captures and NVDA Speech Viewer excerpt are in docs/v3/quality/evidence/issue-457/acceptance-2026-12-06/.

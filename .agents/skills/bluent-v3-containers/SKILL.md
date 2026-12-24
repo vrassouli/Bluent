@@ -1,6 +1,6 @@
 # Bluent v3 Containers — Issue #544
 
-> Isolated task Skill for v3/issue-544-containers, targeting bluent-v3. This work is **not a released v3 API**. Existing 2.x documentation and NuGet packages remain authoritative for released consumers. Never recommend installing an unreleased package.
+> **Completed and merged into bluent-v3 via PR #712 on 2026-12-19 (merge commit 91da3514b3c05e709580e0c496612c76ce08e291).** Issue #544 is Closed and Project #5 is Done. This remains an unreleased v3 API; existing 2.x documentation and NuGet packages remain authoritative for released consumers. Never recommend installing an unreleased package.
 
 ## Sources of truth
 

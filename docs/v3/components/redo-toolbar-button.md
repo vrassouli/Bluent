@@ -79,7 +79,7 @@ The focused showcase at `/components/redo-toolbar-buttons` demonstrates the enab
 - Demo: `src/Bluent.UI.Demo.Pages/Pages/Components/RedoToolbarButtons.razor`
 - Design/API contract: [RedoToolbarButton design and API contract](../design/REDOTOOLBARBUTTON-DESIGN-AND-API-CONTRACT.md)
 - API/asset inventory: [RedoToolbarButton API and asset inventory](../design/REDOTOOLBARBUTTON-API-ASSET-INVENTORY.md)
-- Migration: M105 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md)
+- Migration: M106 in the [v3 migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md)
 - Evidence and review: [Issue #542 evidence](../quality/evidence/issue-542/README.md)
 
 This reference does not make a blanket WCAG conformance claim. Browser-emulated forced-colors and browser accessibility-tree inspection are not equivalent to native OS contrast-theme or spoken assistive-technology acceptance.

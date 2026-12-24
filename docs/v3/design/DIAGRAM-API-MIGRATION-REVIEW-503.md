@@ -75,3 +75,8 @@ Post-rebase validation on the combined source:
 - DataGrid / DataGridColumn focused tests: 19/19 passed.
 - Compiled CLR contract guard: PASS, 140 types / 860 properties / 204 methods.
 - Compiled contract regression suite: 30/30 passed.
+
+
+## Final merge record — 2026-12-16
+
+PR #677 merged into `bluent-v3` at 05:15:12 UTC (final head `08098436694eb3bf77608759117c48e95b0f8062`, merge commit `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`). Issue #503 Closed; Project #5 Done. Exact-head hosted workflows 9/9; Compatibility Browsers 27/30 with 3 unrelated conditional skips and no failures; Release tests 817/817; build 0 warnings/errors. The generic Edge/WASM compatibility job passed 101/101, while the dedicated Fit feature probe passed 12/12 in Edge/WASM only. Current focused tests 6/6. IAsyncDisposable remains separately reflection-tested because the compiled JSON inventory does not serialize implemented interfaces. This is integrated unreleased v3 work.

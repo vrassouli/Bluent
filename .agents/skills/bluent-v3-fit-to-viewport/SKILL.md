@@ -1,6 +1,6 @@
 # Bluent v3 DrawingCanvas FitToViewport — Issue #503 task Skill
 
-> Unreleased v3 API. This Skill applies only to v3/issue-503-fit-to-viewport targeting bluent-v3. The existing 2.x Diagram docs and consumer Skill remain authoritative for released packages.
+> **Completed and merged into `bluent-v3` via PR #677 on 2026-12-16 (merge commit `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`).** Issue #503 is Closed and Project #5 is Done. This is integrated but unreleased v3 work; the existing 2.x Diagram docs and consumer Skill remain authoritative for released packages.
 
 ## Sources of truth
 
@@ -51,3 +51,18 @@ Before changing docs/v3/inventory/public-component-contracts.json, generate a te
 The full exact-head browser matrix must cover desktop/mobile viewport sizes, resize after Fit, explicit pan/zoom exit and reactivation, RTL, keyboard access and touch emulation. Do not claim physical-device touch or spoken screen-reader acceptance from Chromium emulation. Do not claim human design approval or screenshot pixel-diff certification from the engineering proposal.
 
 Do not edit 2.x consumer docs, stable Dev/main, publish NuGet packages or deploy.
+
+## Final integration closeout — 2026-12-16
+
+- Issue #503 is Closed; GitHub Project #5 Status is Done.
+- PR #677 merged into `bluent-v3` at 05:15:12 UTC.
+- Final PR head: `08098436694eb3bf77608759117c48e95b0f8062`.
+- Merge commit: `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`.
+- Exact-final-head hosted workflows: 9/9 successful.
+- Real Compatibility Browsers: 27/30 jobs successful, 3 unrelated conditional skips, 0 failures.
+- Hosted Release tests: 817/817; build 0 warnings / 0 errors.
+- Current #424 focused DrawingCanvasFitToViewportTests: 6/6.
+- Generic Edge/WASM compatibility job: 101/101; dedicated Fit Edge/WASM feature probe: 12/12. Only Edge/WASM has a dedicated Fit-specific report; do not generalize to Chrome or Server.
+- Page 97 Penpot board remains ENGINEERING PROPOSAL, not human sign-off or pixel-diff certification.
+- No physical touch, native Windows contrast or spoken AT acceptance is claimed.
+- The v3 extension remains unreleased; no Dev/main/2.x/NuGet/stable-release/deployment change occurred.

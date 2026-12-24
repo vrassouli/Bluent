@@ -56,8 +56,16 @@ Each run retains `menudivider-rtl.png` plus Light, Dark, forced-colors and defau
 - Browser DOM/AX observations and keyboard focus probes are not spoken assistive-technology verification; **Narrator, NVDA and VoiceOver were not run**.
 - Penpot boards are editable AI-authored engineering design artifacts, not human designer sign-off or pixel-diff certification.
 - The four browser probes initially left temporary profiles locked. Only the four exact Bluent probe-owned profiles and their associated Chrome/Edge processes were terminated/removed; a follow-up check confirmed all four directories absent and zero remaining matching browser processes.
-- Latest local integration merge commit: `5b9878e60c0d8e2c673b7f4547b00fbf253665eb` (parents: prior #526 merge `3df27fe920dd83c254dd622e443b58c20eafeeef` and `bluent-v3` base `8fae69481a1eabd6e5d18244e4bdaf2330f2ee3c`). Hosted PR CI remains pending until this exact head is pushed and its workflows complete.
+- Historical local integration snapshot before hosted PR reconciliation: `5b9878e60c0d8e2c673b7f4547b00fbf253665eb` (parents: prior #526 merge `3df27fe920dd83c254dd622e443b58c20eafeeef` and `bluent-v3` base `8fae69481a1eabd6e5d18244e4bdaf2330f2ee3c`). The authoritative hosted integration is PR #694 final head `0550087a0c123d8aebef9d126c3425d8e39a4edb`, merged as `a3c6c2cb367b90a7b674308daa4f28a5f21f58ae`; exact-head checks: 63 success / 4 skipped / 1 cancelled / 0 failures.
 
 ## Delegated review record
 
-AI-performed technical, API-compatibility, semantic/accessibility and browser review was completed against the task's source, docs, owned Penpot boards and evidence above. The no-direct-parameter API is preserved; no change to released 2.x source, documentation or release assets is intended. Status remains **In progress** until the v3 task branch/PR is available and hosted checks are reconciled.
+AI-performed technical, API-compatibility, semantic/accessibility and browser review was completed against the task source, docs, owned Penpot boards and evidence above. The no-direct-parameter API is preserved; no change to released 2.x source, documentation or release assets is intended. PR #694 is merged into `bluent-v3`, Issue #526 is closed and Project #5 Status is `Done`.
+## Post-merge reconciliation (2026-12-23)
+
+- PR #694 final head `0550087a0c123d8aebef9d126c3425d8e39a4edb` merged as `a3c6c2cb367b90a7b674308daa4f28a5f21f58ae` on 2026-12-17. Issue #526 is closed and Project #5 Status is `Done`.
+- Exact final-head CI: **63 successes, 4 skips, 1 cancelled, 0 failures**. The cancelled check is WebKit/macOS InteractiveServer D2-D5 (run 50146692867 / job 154633145875). The final-head WebKit cell is not claimed as passed.
+- Current focused tests **3/3**; current Sass, Bluent.UI Release and Demo.Pages Release builds succeed (each build 0 warnings/errors). Historical full Release solution build: 0 warnings/errors; full solution tests **905/905**.
+- Four-cell Chrome/Edge × WASM/production InteractiveServer browser matrix passed **144/144** assertions; per-cell screenshots/JSON remain retained. This evidence is browser emulation, not native OS contrast or spoken AT.
+- No post-merge diff in MenuDivider component source, focused tests or implementation CSS. The later `MenuDividers.razor` demo route belongs to PR #743 / Issue #421 and is not an M96 implementation change.
+- No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human designer sign-off, pixel-diff or WCAG certification is claimed.

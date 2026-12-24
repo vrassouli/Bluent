@@ -67,7 +67,7 @@ The 12 old variable names with no same-name declaration in the v3 compiled compo
 - `--tree-item-level`
 - `--wizard-icon-size`, `--wizard-spacing`
 
-Examples of newly declared names include `--bui-checkbox-indicator-size`, `--bui-otp-cell-gap`, `--bui-otp-cell-size`, `--bui-otp-font-size`, `--hit-target-size`, `--tag-inline-padding`, `--thumb-size`, `--wizard-step-gap` and `--wizard-step-size`. **There is no approved, complete old→new alias mapping.** Treat a consumer override using an old name as `Unknown` until the component owner confirms its semantics and the consumer is tested. Do not blanket substitute similarly named tokens or add compatibility aliases without an explicit decision and regression fixture.
+Examples of newly declared names include `--bui-checkbox-indicator-size`, `--bui-otp-cell-gap`, `--bui-otp-cell-size`, `--bui-otp-font-size`, `--hit-target-size`, `--tag-inline-padding`, `--thumb-size`, `--wizard-step-gap` and `--wizard-step-size`. **There is no approved, complete old→new alias mapping.** Treat a consumer override using an old name as `Unknown` until the component owner confirms its semantics and the consumer is tested. Do not blanket substitute similarly named tokens or add compatibility aliases without an explicit decision and regression fixture. The detailed 12-property source trace and consumer upgrade procedure are in [the Issue #424 CSS variable override audit](../quality/evidence/issue-424/css-variable-override-audit.md).
 
 ### Confirmed DOM and CSS migration hotspots
 
