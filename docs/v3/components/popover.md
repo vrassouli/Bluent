@@ -1,3 +1,5 @@
+Integration: PR #599 merged into bluent-v3 on 2026-12-06 (merge 784738166eae915f7dc1a34c0e3f76a914355694); Issue #457 Closed; Project #5 Done. This remains unreleased v3 work.
+
 # Popover — v3 implementation record (#457)
 
 > **Development-only, unreleased v3 task branch.** This record describes `v3/issue-457-popover`, targeting `bluent-v3`. The existing 2.x Popover documentation remains authoritative for released consumers.

@@ -3,7 +3,7 @@
 ## Ownership and provenance
 
 - Issue: [Bluent #526](https://github.com/vrassouli/Bluent/issues/526)
-- Task branch: `v3/issue-526-menudivider` → `bluent-v3`
+- Implementation PR: [#694](https://github.com/vrassouli/Bluent/pull/694), final head `
 - Canonical reference: [MenuDivider v3](../components/menu-divider.md)
 - Evidence: [issue #526 evidence ledger](../quality/evidence/issue-526/README.md)
 - Migration: [M96](MIGRATION-IMPACT-LEDGER.md)
@@ -60,6 +60,6 @@ The caller cannot override the decorative contract through unmatched attributes.
 
 ## Validation and review limits
 
-Focused HtmlRenderer tests cover decorative semantics, structural-attribute filtering, inherited attributes, and the no-direct-parameter public contract. Full Release builds/tests, SCSS generation, docs/Skill/Markdown/inventory checks, and browser matrix must be recorded in the evidence ledger before Project #5 moves to Review.
+Focused HtmlRenderer tests cover decorative semantics, structural-attribute filtering, inherited attributes, and the no-direct-parameter public contract. Full Release builds/tests, Sass generation, docs/Skill/Markdown/inventory checks, and the 144/144 browser matrix are recorded in the evidence ledger. PR #694 is merged; Issue #526 is closed / Project #5 Done.
 
 AI-performed technical/design/accessibility review is recorded separately from human sign-off. Chromium forced-colors emulation is not native Windows Contrast Themes; browser accessibility-tree inspection is not spoken Narrator/NVDA/VoiceOver verification. Do not claim WCAG certification, native AT acceptance, independent designer sign-off, or pixel-diff certification without the corresponding test.

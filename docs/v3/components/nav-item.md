@@ -1,6 +1,6 @@
 # NavItem — Bluent v3 implementation record (#518)
 
-> **Development-only, unreleased v3 work.** This child-component record is scoped to [Issue #518](https://github.com/vrassouli/Bluent/issues/518) on `v3/issue-518-nav-item`, targeting `bluent-v3`. The existing [2.x NavList reference](../../components/nav-list.md) remains authoritative for released consumers.
+> **Implemented and merged:** PR [#678](https://github.com/vrassouli/Bluent/pull/678) merged into `bluent-v3` on 2026-12-16; Issue #518 is closed and Project #5 Status is `Done`. This is unreleased v3 integration; the existing [2.x NavList reference](../../components/nav-list.md) remains authoritative for released consumers.
 
 ## Identity and ownership
 

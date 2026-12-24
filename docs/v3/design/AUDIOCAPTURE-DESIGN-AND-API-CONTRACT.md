@@ -1,6 +1,6 @@
 ﻿# AudioCapture — design and API contract (#485)
 
-**Status:** delegated engineering proposal, implementation in progress · unreleased.
+**Status:** delegated AI engineering review recorded; PR #649 merged into the unreleased `bluent-v3` branch on 2026-12-14. The editable boards remain design proposals, not independent human designer approval or pixel-diff certification.
 **Issue:** https://github.com/vrassouli/Bluent/issues/485
 **Owned design:** Bluent v3 Design System Penpot file `b64f6665-c9ab-80b5-8008-c4ac99d9d000`, page 96 `1af586cb-2d33-8029-8009-177e493a2966`.
 

@@ -1,5 +1,7 @@
 # Issue #514 — CardFooter evidence log
 
+> **Completed and integrated:** PR [#683](https://github.com/vrassouli/Bluent/pull/683) merged Issue #514 into `bluent-v3` on 2026-12-16 (final PR head `c990f52c96f3465b0485f73eafee47df6ca36aea`; merge `6ed8b2cb0a091d88eced1147200fb85b858b5532`). Issue #514 is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable 2.x/NuGet release.
+
 ## Scope and implementation
 
 - Component: Bluent.UI.Components.CardFooter.
@@ -48,3 +50,12 @@ After rebasing onto current bluent-v3 (including TreeItem #520), the same generi
 - Browser-emulated forced-colors/reduced-motion does not certify native Windows Contrast Themes. DOM/AX checks are not spoken Narrator/NVDA/VoiceOver acceptance.
 - Penpot boards are editable AI-authored engineering proposals, not human designer sign-off or pixel-diff certification.
 - NuGet publication, stable Dev/main merge, tagging and deployment are outside this v3 task.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #683 final head `c990f52c96f3465b0485f73eafee47df6ca36aea` merged as `6ed8b2cb0a091d88eced1147200fb85b858b5532` on 2026-12-16. Issue #514 is closed and Project #5 Status is `Done`.
+- Exact-head hosted PR #683 CI: **52 successes, 4 conditional skips, 0 failures**. This is distinct from the 10/10 workflow summary in the original evidence table.
+- Historical M90 full Release solution build: **0 warnings / 0 errors**, solution tests **845/845** with 0 skipped. Current checkout focused `CardFooterRenderTests`: **7/7** and Sass build passes.
+- The dedicated CardFooter route matrix passed **76/76** across Chrome/Edge × WebAssembly/production InteractiveServer, 19/19 per cell, with zero runtime/network errors. The 12 CardFooter PNGs, generic Edge/Server compatibility (101/101) and actual Edge site zoom (10/10 at 200%, 10/10 at 400%) remain retained.
+- Post-merge source attribution: the only shared `_card.scss` diff is commit `06f0fde2` / PR #690 / Issue #515 CardPreview; it adds `.card-preview` and `.card-floating-action` styling only. `.card-footer` selectors, CardFooter component source, tests and showcase remain unchanged after #683.
+- Residual limits remain: browser-emulated touch is not physical touch; no native OS Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human design sign-off or pixel-diff certification is claimed.

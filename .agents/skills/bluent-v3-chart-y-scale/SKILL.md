@@ -1,6 +1,6 @@
 # Bluent v3 Chart YScale — Issue #536
 
-> Unreleased v3 Chart child. Use on `v3/issue-536-yscale`, targeting `bluent-v3`. Existing 2.x Chart docs and released packages remain authoritative for shipped consumers.
+> Completed and merged into bluent-v3 via PR #714 on 2026-12-19 (merge commit fcbe99d94831a6f7374b6ca12440d90ca3e30e25; final head 6804b17b365d7a377ecaab84e69a6b0660c83870). Issue #536 is Closed and Project #5 is Done. This remains unreleased v3 integration work; existing 2.x Chart docs and released packages remain authoritative for shipped consumers.
 
 ## Sources of truth
 
@@ -62,4 +62,4 @@ Do not claim native OS Contrast Themes or spoken screen-reader acceptance unless
 
 ## Release boundary
 
-Keep all work on `v3/issue-536-yscale` with PR base `bluent-v3`. Do not merge into `Dev`/`main`, publish NuGet, tag, release or deploy. No v2.x source/docs/assets are to change.
+This task is complete and merged into bluent-v3. Do not merge into Dev/main, publish NuGet, tag, release or deploy. No v2.x source/docs/assets were changed.

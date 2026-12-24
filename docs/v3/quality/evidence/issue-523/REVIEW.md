@@ -1,12 +1,12 @@
 # Issue #523 — delegated AI review and acceptance record
 
-AI-performed engineering, design and accessibility review · unreleased v3 task branch v3/issue-523-tab · PR target bluent-v3.
+AI-performed engineering, design and accessibility review · PR #689 merged into `bluent-v3` · Issue #523 closed / Project #5 Done · final head `ecd62976617901488e30e8bc13d4ff47b44c341e` · merge `24cded29cbc7db182905406aeb7330c0d05c545c`.
 
 ## Review scope and decision
 
 Reviewed the #523 working tree against the current Tab and TabList source, parent issue #465, Fluent 2/WAI-ARIA adaptations, theme tokens, Bluent architecture, source-backed API, Penpot assets, tests, builds, demo and v3 documentation.
 
-**Decision: no blocking source-level finding remains; implementation, delegated AI review, exact-head PR workflows and retained evidence are complete for the Review gate.** This is an AI-performed review, not human or designer sign-off. It is not merge or release approval.
+**Decision: no blocking source-level finding remains; implementation, delegated AI review, exact-head hosted CI and retained evidence are complete. PR #689 is merged into `bluent-v3`, Issue #523 is closed and Project #5 Status is `Done`.** This is an AI-performed review, not human or designer sign-off or stable release approval.
 
 - Branch: v3/issue-523-tab
 - Target: bluent-v3
@@ -67,7 +67,7 @@ Reviewed the #523 working tree against the current Tab and TabList source, paren
 - Exact rebased head before this evidence update: `30c06ca09c7d8860d5e47b44ea90d8508c3f18a0`.
 - Rebuilt combined SCSS and minified component CSS; Bluent.UI Release build passed with 0 warnings/errors. Full solution Release build passed with 0 warnings/errors; full solution tests passed **879/879**.
 - TypeScript build passed; docs contract 0 findings; Skill contract 7 reviewed files / 0 errors; Markdown links 540 files / 0 broken; `git diff --check` passed.
-- Exact-head hosted CI must be rerun for the rebased branch; the earlier green 12-workflow result was for the prior head `a56b0535a37f7e1756018464d0e0353b63a8d97c`, not this rebased head.
+- Historical pre-final-merge status: CI had not yet completed when this earlier subsection was authored; the final PR #689 head subsequently passed **64 checks, 4 conditional skips, 0 failures**.
 
 ## Remaining evidence limitations
 
@@ -101,7 +101,7 @@ Corrected local validation:
 
 The two 81-check local compatibility runs omitted only the Windows-specific persisted-site-zoom cleanup segment; GitHub's Windows matrix remains responsible for that native subtest and Edge. Local macOS forced-colors emulation is not native Windows Contrast Themes or spoken AT. No independent human review or designer sign-off is claimed.
 
-**Decision:** no Tab implementation blocker was found. The shared compatibility harness race has been corrected and verified locally in both renderer modes. The exact pushed PR head must pass the hosted matrix before this review evidence can be called fully CI-complete. This remains an AI-performed review, not maintainer merge approval.
+**Decision:** no Tab implementation blocker was found. The shared compatibility harness race has been corrected and verified locally in both renderer modes. Historical pre-final-merge statement superseded by final PR #689 hosted matrix (**64 success / 4 conditional skips / 0 failures**). This remains an AI-performed review, not maintainer merge approval.
 
 ## Post-CardPreview base rebase and verification (2026-12-17)
 
@@ -117,7 +117,7 @@ Verified against source head `fb25e3a8ad1206985fb9123985414875ebb0c31f`:
 - Dedicated TabList real-browser probe rerun after this rebase in Chrome/WebAssembly: **35/35 assertions, 0 failures**, against the actual `/components/tablists` route; retained JSON evidence is under `/tmp/bluent-523-tablist-runtime-rebased` (temporary probe script removed).
 - The preceding code head `a071875cd4acf0e1789534eaa8d755edceab2fb9` passed the full hosted Compatibility Browsers matrix (30 jobs; 26 success, four documented skips, zero failures). That success confirms the readiness-race correction but is not substituted for fresh CI on the new CardPreview-rebased head.
 
-No Tab source/API regression was identified during this rebase. Remaining external limitations are unchanged: there is no human designer sign-off, native OS contrast session or spoken AT session. The current rebased PR head must pass its newly triggered hosted checks before CI acceptance is considered complete.
+No Tab source/API regression was identified during this rebase. Remaining external limitations are unchanged: there is no human designer sign-off, native OS contrast session or spoken AT session. Historical pre-final-merge statement superseded by exact final PR #689 checks (**64 success / 4 conditional skips / 0 failures**).
 
 
 ## Post-ActionCardGroup #525 integration rebase (2026-12-17)
@@ -126,7 +126,7 @@ The exact task branch was rebased onto current `bluent-v3` commit `f3078dc6` aft
 
 Reviewed source tree: `b0bcd27f` (before the final evidence-only update). Post-rebase verification: focused Tab + TabList **15/15**; full Release build **0 warnings / 0 errors**; full solution tests **895/895**; quality-contract tests **56/56**; docs **0 findings**; Skills **7 reviewed / 0 errors**; Markdown links **550 / 0 broken**; public inventory **66/66**; inventory regression tests **20/20**; regenerated combined CSS contains TabList, CardPreview and ActionCardGroup styles; `git diff --check` passed.
 
-This is the delegated AI review and acceptance record, not a human designer signature or maintainer-authored review. Exact-head hosted CI must complete on the rewritten branch before merge. Native Windows Contrast Themes, independent human designer sign-off and spoken Narrator/NVDA/VoiceOver acceptance remain unclaimed. No Dev/main merge, NuGet publish, tag or deployment is part of this issue.
+This is the delegated AI review and acceptance record, not a human designer signature or maintainer-authored review. Exact-head hosted CI completed successfully on final PR #689 head (**64 success / 4 conditional skips / 0 failures**); PR #689 has since merged. Native Windows Contrast Themes, independent human designer sign-off and spoken Narrator/NVDA/VoiceOver acceptance remain unclaimed. No Dev/main merge, NuGet publish, tag or deployment is part of this issue.
 
 
 ## Final base refresh after ActionCardGroup closeout (2026-12-17)
@@ -136,3 +136,12 @@ Rebased onto the `bluent-v3` closeout commit `856426939ca264f06a29a2106b49903946
 Exact task source head: `d0944f7fae6d7aa142cd313fb6f4447fa40f5564`. Verification: Tab + TabList **15/15**; full Release build **0 warnings / 0 errors**; full solution tests **895/895**; quality contract **56/56**; docs **0 findings**; Skills **7 files / 0 errors**; Markdown **550 files / 0 broken**; API inventory **66/66**; inventory tests **20/20**; SCSS build passed; `git diff --check` passed. The combined stylesheet remains generated from sources and includes TabList, CardPreview and ActionCardGroup rules.
 
 This is an AI-performed technical/design/accessibility review, not a human design approval or formal human reviewer sign-off. Fresh exact-head hosted CI remains the final automated gate. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver sessions were not performed and are not claimed.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #689 final head `ecd62976617901488e30e8bc13d4ff47b44c341e` merged as `24cded29cbc7db182905406aeb7330c0d05c545c` on 2026-12-17. Issue #523 closed; Project #5 Status `Done`.
+- Exact-head hosted CI: **64 success, 4 conditional skips, 0 failures**.
+- Current focused Tab + TabList tests **15/15**, Demo.Pages Release build **0 warnings / 0 errors**, Sass pass. Historical full Release solution build **0 warnings / 0 errors**, tests **895/895**.
+- Chrome runtime evidence: InteractiveServer **18/18** with SignalR WebSocket and WASM **16/16**, plus parent TabList **35/35**. Hosted exact-head CI adds Edge compatibility coverage.
+- No post-merge diff in Tab component/CSS/focused tests/TabShowcase. `TabItems.razor` is PR #743 / Issue #421 Demo route coverage, not an M95 code change.
+- No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human designer sign-off or pixel-diff certification is claimed.

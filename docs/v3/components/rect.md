@@ -1,6 +1,6 @@
 # Rect
 
-> Bluent v3 task reference · unreleased. Existing 2.x consumers must continue using the released [Diagram Shapes reference](../../components/diagram-shapes.md).
+> Bluent v3 component integrated via [PR #719](https://github.com/vrassouli/Bluent/pull/719) · unreleased. Existing 2.x consumers must continue using the released [Diagram Shapes reference](../../components/diagram-shapes.md).
 
 Issue [#538](https://github.com/vrassouli/Bluent/issues/538) · Package Bluent.UI.Diagrams · Namespace Bluent.UI.Diagrams.Components · Parent [DrawingCanvas #488](diagram.md) · Demo /components/basic-shapes.
 

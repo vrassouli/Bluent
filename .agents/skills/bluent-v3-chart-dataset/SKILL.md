@@ -1,6 +1,6 @@
 # Bluent v3 Chart Dataset — Issue #509 task Skill
 
-> **Completed and integrated:** implementation, delegated AI review and acceptance are complete. PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as commit `2d301902ce10d0020589700a09dfc692c8f0c009`; Issue [#509](https://github.com/vrassouli/Bluent/issues/509) is closed and Project #5 Status is `Done`. The task branch has been deleted. This is v3 integration work, not a stable 2.x or NuGet release. Existing 2.x Chart documentation and packages remain authoritative for released consumers.
+> **Completed and integrated:** implementation, delegated AI review and acceptance are complete. PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as commit `2d301902ce10d0020589700a09dfc692c8f0c009`; PR [#675](https://github.com/vrassouli/Bluent/pull/675) merged the completion Skill follow-up as `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592`. Issue [#509](https://github.com/vrassouli/Bluent/issues/509) is closed and Project #5 Status is `Done`. The task branch has been deleted. This is v3 integration work, not a stable 2.x or NuGet release. Existing 2.x Chart documentation and packages remain authoritative for released consumers.
 
 ## Sources of truth
 
@@ -72,7 +72,8 @@ Run a live browser probe against a fresh Debug Demo host after building the exac
 
 ## Completion record — 2026-12-15
 
-- PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as `2d301902ce10d0020589700a09dfc692c8f0c009`.
+- PR [#674](https://github.com/vrassouli/Bluent/pull/674) was squash-merged into `bluent-v3` as `2d301902ce10d0020589700a09dfc692c8f0c009` (47 successful checks, 3 conditional skips, 0 failed).
+- PR [#675](https://github.com/vrassouli/Bluent/pull/675) merged the documentation-only Skill completion follow-up as `c315fa9f83ae0bfdc7a01317d1c1336e0fda5592` (38 successful checks, 3 conditional skips, 0 failed).
 - Final task head: `0b47f5c0e51432b7adb3a1f6099bb18b4f6ab1e6`.
 - Issue [#509](https://github.com/vrassouli/Bluent/issues/509) is closed as completed; Bluent Project #5 Status is **Done**.
 - The task branch was deleted locally and remotely. Dev01 is clean on `bluent-v3`.

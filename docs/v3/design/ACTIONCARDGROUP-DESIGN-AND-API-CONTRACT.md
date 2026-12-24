@@ -1,6 +1,6 @@
-﻿# ActionCardGroup — Fluent 2 design and API contract (#525)
+# ActionCardGroup — Fluent 2 design and API contract (#525)
 
-> Editable engineering proposal under delegated implementation work. It is not an independent human designer signature or pixel-diff certification.
+> **Integrated into `bluent-v3` via PR #691 · delegated AI design review complete.** The Penpot page 116 boards remain editable engineering artifacts; no independent human designer sign-off or pixel-diff certification is claimed.
 
 ## Provenance
 

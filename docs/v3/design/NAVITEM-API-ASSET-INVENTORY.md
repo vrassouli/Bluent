@@ -1,6 +1,6 @@
 # NavItem — public API and asset inventory (#518)
 
-> Source-backed inventory for the isolated v3 NavItem task. The 2.x NavList reference remains authoritative for released users.
+> Source-backed inventory for the completed v3 NavItem task, integrated by PR #678 on 2026-12-16. This remains unreleased v3 work; the 2.x NavList reference is authoritative for released users.
 
 ## Public surface
 

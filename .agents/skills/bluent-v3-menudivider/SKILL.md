@@ -1,6 +1,6 @@
 # Bluent v3 MenuDivider — implementation Skill (#526)
 
-> Task-branch guidance only. `MenuDivider` v3 is unreleased. Released consumers must continue using the existing 2.x reference until v3 is released. Work only on `v3/issue-526-menudivider`; PR base is `bluent-v3`.
+> **Completed and integrated:** PR [#694](https://github.com/vrassouli/Bluent/pull/694) merged Issue #526 into `bluent-v3` on 2026-12-17 (final head `0550087a0c123d8aebef9d126c3425d8e39a4edb`; merge `a3c6c2cb367b90a7b674308daa4f28a5f21f58ae`). Issue #526 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; released consumers continue using the existing 2.x reference until v3 is released.
 
 ## Sources of truth
 
@@ -47,4 +47,13 @@ Also verify Light/Dark, RTL, 320px reflow, forced-colors emulation, focus exclus
 
 ## Release boundary
 
-All changes remain on `v3/issue-526-menudivider` and the PR must target `bluent-v3`. Never merge into `Dev`, `main` or 2.x; never publish stable NuGet packages or deploy as part of this issue. Project #5 follows Backlog → Ready → In progress → Review → Done; only accepted merge into `bluent-v3` permits Done.
+Historical task branch `v3/issue-526-menudivider` was merged into `bluent-v3` through PR #694; no implementation remains pending for #526. This is v3 integration only, not a stable 2.x/NuGet release. Do not merge other v3 work into `Dev`/`main`, publish stable packages or deploy without explicit final approval.
+
+## Post-merge audit (2026-12-23)
+
+- PR #694 final head `0550087a0c123d8aebef9d126c3425d8e39a4edb` merged as `a3c6c2cb367b90a7b674308daa4f28a5f21f58ae` on 2026-12-17. Issue #526 is closed and Project #5 Status is `Done`.
+- Exact-head hosted checks: **63 success, 4 skipped, 1 cancelled, 0 failures**. The cancelled job is WebKit/macOS InteractiveServer D2-D5 (run 50146692867 / job 154633145875). Do not report the final-head WebKit cell as passed.
+- Current focused `MenuDividerRenderSemanticsTests`: **3/3**; Sass build passes; current Bluent.UI and Demo.Pages Release builds each have **0 warnings / 0 errors**. Historical full Release solution tests **905/905**, full Release build 0 warnings/errors.
+- Published Chrome/Edge × WebAssembly/production InteractiveServer acceptance matrix: **144/144** (36 per cell), with RTL, light/dark, forced-colors emulation, safe structural-attribute filtering, decorative semantics and keyboard exclusion. The evidence is browser emulation, not native Windows Contrast Themes.
+- No post-merge diff exists in MenuDivider source, `_menu-divider.scss` (styles remain in shared `_menu-list.scss`), focused tests or component implementation. `MenuDividers.razor` is a later Demo route update from PR #743 / Issue #421; do not attribute it to #526.
+- Residual limits: no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human designer sign-off, pixel-diff or WCAG certification is claimed. Penpot page 118 remains an editable AI-authored engineering proposal.

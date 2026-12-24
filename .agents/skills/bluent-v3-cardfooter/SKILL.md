@@ -1,6 +1,6 @@
 # Bluent v3 CardFooter — Issue #514 task Skill
 
-> **Unreleased v3 task work.** Use only with [Issue #514](https://github.com/vrassouli/Bluent/issues/514), task branch v3/issue-514-cardfooter, and PR targeting bluent-v3. This is not a stable v3 API or NuGet release. Existing 2.x Card documentation remains authoritative for released consumers.
+> **Completed and integrated:** PR [#683](https://github.com/vrassouli/Bluent/pull/683) merged Issue #514 into `bluent-v3` on 2026-12-16 (final head `c990f52c96f3465b0485f73eafee47df6ca36aea`; merge `6ed8b2cb0a091d88eced1147200fb85b858b5532`). Issue #514 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; existing 2.x Card documentation remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -47,4 +47,13 @@ Run the dedicated Chrome/Edge browser probe against /components/card-footers Int
 
 ## Review boundary
 
-Keep all changes on v3/issue-514-cardfooter and the PR base on bluent-v3. Record AI-performed review accurately. Do not claim human designer sign-off, native OS/AT acceptance or pixel-diff certification from editable engineering proposal boards or browser screenshots. Do not merge to Dev/main, publish NuGet, tag or deploy.
+Historical task branch `v3/issue-514-cardfooter` was merged into `bluent-v3` via PR #683; no implementation remains pending for #514. Record the review as AI-performed, not human sign-off. Do not claim native OS/AT acceptance or pixel-diff certification from editable engineering boards or browser screenshots. Do not merge other v3 work to Dev/main, publish NuGet, tag or deploy without explicit final approval.
+
+## Post-merge audit (2026-12-23)
+
+- Exact-head PR #683 CI: **52 successes, 4 conditional skips, 0 failures**. Issue #514 is closed and Project #5 Status is `Done`.
+- Current checkout `CardFooterRenderTests`: **7/7**; Sass build passed. Historical full Release solution build: **0 warnings / 0 errors**; full Release tests **845/845**, zero skips. Demo.Pages and Demo.SSR Release builds were clean.
+- Dedicated CardFooter acceptance matrix: **76/76** assertions across Chrome/Edge × WebAssembly/production InteractiveServer (19/19 each), zero runtime errors; 12 screenshots (desktop, Persian RTL and 320px each cell). Shared generic Edge/Server compatibility probe 101/101 and native browser site zoom 10/10 at both 200% and 400% were retained in the M90 task evidence.
+- No post-merge diff exists in `CardFooter.razor(.cs)`, `CardFooterRenderTests.cs`, `CardFooterShowcase.razor` or `CardFooters.razor`. The only later diff in the shared `_card.scss` is PR #690 / Issue #515 (CardPreview), scoped to `.card-preview` and `.card-floating-action`; `.card-footer` rules remain unchanged. Do not attribute it to M90.
+- CardFooter remains a plain `div.card-footer` with only `ChildContent`; Card owns outer spacing (8/12/16px), surface, sizes, appearances and whole-card semantics. Independent child actions are allowed only inside static/composite Card.
+- Residual limits: browser touch emulation is not physical hardware; no native OS contrast certification, spoken screen-reader acceptance, pixel-diff or independent human designer sign-off is claimed. Penpot boards are AI-authored engineering proposals.

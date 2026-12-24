@@ -1,6 +1,6 @@
 # ActionCardGroup — Bluent v3 implementation record (#525)
 
-> **Standalone v3 component contract; unreleased.** This page records the independent public surface, composition boundary, demo and verification scope for Issue [#525](https://github.com/vrassouli/Bluent/issues/525). Existing 2.x documentation and package behavior remain authoritative for released consumers.
+> **Integrated into `bluent-v3` via PR #691 · unreleased.** Issue #525 is closed. This page records the independent public surface, composition boundary, demo and verification scope. Existing 2.x documentation and package behavior remain authoritative for released consumers.
 
 ## Identity and maturity
 

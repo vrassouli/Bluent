@@ -1,4 +1,4 @@
-﻿# Issue #503 — FitToViewport evidence
+# Issue #503 — FitToViewport evidence
 
 Branch: v3/issue-503-fit-to-viewport
 Target: bluent-v3
@@ -70,3 +70,17 @@ The browser run is Edge + WebAssembly in a local Debug host; Chrome and Interact
 - Residual evidence limits: Chrome/InteractiveServer runtime cells, physical-device touch, spoken AT, native contrast mode, independent human design sign-off and screenshot pixel-diff review.
 
 2.x source/docs, Dev/main, stable NuGet packages, tags and deployments remain untouched.
+
+## Final merge closeout — 2026-12-16
+
+- PR #677 merged into `bluent-v3` at 05:15:12 UTC; final head `08098436694eb3bf77608759117c48e95b0f8062`; merge commit `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`.
+- Issue #503 Closed at 05:15:29 UTC; GitHub Project #5 Status: Done.
+- Exact-final-head hosted workflows: **9/9 successful**.
+- Real Compatibility Browsers: **27/30 jobs successful**, 3 unrelated conditional skips, 0 failures.
+- Hosted Release suite: **817/817 tests**, 0 failed / 0 skipped; Release build 0 warnings / 0 errors.
+- Current #424 focused DrawingCanvasFitToViewportTests: **6/6**.
+- Generic Edge/WASM compatibility job: **101/101** checks. Dedicated FitToViewport Edge/WASM feature probe: **12/12**. These are separate nested result counts, not additive coverage totals.
+- Fit-specific probe is retained only for Edge/WebAssembly. No equivalent Chrome or InteractiveServer Fit-specific result is claimed.
+- Penpot Page 97 board remains an editable ENGINEERING PROPOSAL, not human designer sign-off or pixel-diff certification.
+- No physical touch, native Windows Contrast Themes or spoken assistive-technology acceptance is claimed.
+- The v3 extension remains unreleased. No Dev/main/2.x/NuGet/stable-release/deployment change occurred.

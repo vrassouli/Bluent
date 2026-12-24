@@ -1,6 +1,6 @@
 # Bluent v3 MenuList — implementation Skill (#462)
 
-> Task-branch guidance only. The component is unreleased and its public consumer authority remains the existing 2.x reference until a v3 release. Work only on `v3/issue-462-menulist-rebased` targeting `bluent-v3` for the rebased closeout; do not modify `main`, `dev` or the 2.x release branches.
+> **Merged into `bluent-v3` by PR #611 on 2026-12-09 · unreleased.** This Skill is retained for understanding and maintaining the merged v3 MenuList implementation; the existing 2.x reference remains authoritative for released consumers. Do not resume the superseded `v3/issue-462-menulist` or `v3/issue-462-menulist-rebased` task branches. Future changes require a new, explicitly scoped feature branch from current `bluent-v3`; never modify `main`, `dev` or 2.x release branches.
 
 ## Sources of truth
 
@@ -64,4 +64,4 @@ The focused Button probe validates the managed dropdown in Chrome Production Int
 
 ## Workflow and release isolation
 
-Move Project #5 to Review only after the PR/evidence are ready and exact-head hosted CI is green. Done is only after accepted merge into `bluent-v3`. Never merge to `Dev`, `main`, stable/v2.x, publish NuGet, release or deploy from this task. #517's independent Checked decision does not block the MenuList public API and must not be implemented from this branch.
+PR #611 is already merged into `bluent-v3`, and Issue #462 is closed as completed. This lifecycle paragraph is a guardrail for future work only: use a new scoped PR and exact-head evidence for any follow-up, and do not infer Project #5 card status from issue closure. Never merge to `Dev`, `main`, stable/v2.x, publish NuGet, release or deploy from this component Skill. #517’s independent Checked decision does not block the MenuList public API and must not be implemented from this Skill.

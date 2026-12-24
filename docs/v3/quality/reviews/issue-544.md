@@ -23,7 +23,7 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - [x] Test-owned Chrome/Edge process cleanup verified in all four cells (`terminated=3` or `terminated=4`, always `remaining=0`); final process scan found zero remaining test-profile browser processes.
 - [x] Hosted Chrome/Edge × Server/WASM matrix passed on earlier code heads (runs 50489582047 and 50490703258); exact latest head remains a separate gate.
 - [x] Post-XScale-base-sync validation: Charts npm production build; Containers tests 5/5; XScale tests 13/13; full Release build 0 warnings/0 errors; full Release tests 1,012/1,012; docs/Skill/Markdown link contracts pass.
-- [ ] Exact-final-head hosted PR CI, including all four dedicated Containers browser cells.
+- [x] Exact-final-head hosted PR CI: 63 success / 6 skipped / 0 failures; all four dedicated Chrome/Edge × Server/WASM Containers reports are present in run 50502542631.
 - [x] RTL logical placement/slide direction, reduced-motion animation duration and browser-emulated forced-colors system colors verified in all four browser/render-mode cells; corresponding PNG evidence retained.
 - [ ] Light/Dark pixel parity; native Windows Contrast Themes; spoken assistive-technology output; exhaustive Tab-order/focus-ring behavior; physical touch hardware.
 
@@ -48,9 +48,9 @@ Audit and preserve the public Bluent v3 Containers composition host: consumer AP
 - Local runtime source commit: `a8e9234522767a6ed976b388d3868399746e5788` (after syncing latest `bluent-v3` XScale #535 base); final API/Portal Lab fixes are validated locally and will be hosted-verified on the new PR head.
 - Local reports and screenshots: `docs/v3/quality/evidence/issue-544/runtime/local/` (four JSON, twenty PNG; JSON contains SHA-256 hashes, 17 checks and cleanup result).
 - Hosted runs: [50489582047](https://github.com/vrassouli/Bluent/actions/runs/50489582047) and [50490703258](https://github.com/vrassouli/Bluent/actions/runs/50490703258), each completed 30/30 jobs successfully and included all four dedicated Containers cells.
-- Superseded run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) was dispatched against `f3592a21` and cancelled during the newer base sync; no job failed. A fresh exact-final-head run will follow this evidence/review documentation commit.
+- Superseded run [50498079272](https://github.com/vrassouli/Bluent/actions/runs/50498079272) was dispatched against `f3592a21` and cancelled during the newer base sync; no job failed. Superseded by final PR #712 run 50502542631 on head afd1e0cefbe725edbe09931bcb1501ff7dc1e174; all four dedicated Containers browser jobs passed and emitted their JSON/screenshot artifacts.
 - Design artifact: Penpot file **Bluent v3 Design System**, page 127 — Containers Host & DI Contract (three editable boards). This is AI-performed design/source review, not human designer sign-off or pixel-diff certification.
 
 ## Review identity and residual limits
 
-This is delegated AI-performed source/design/runtime review, not a human designer sign-off, accessibility certification, pixel-diff approval, native contrast result or spoken assistive-technology result. Keep Project #5 **In progress** until exact-final-head hosted CI and remaining applicable visual/accessibility acceptance criteria are complete. No merge/release/stable or v2.x changes are authorized by this task.
+This is delegated AI-performed source/design/runtime review, not human designer sign-off, accessibility certification, pixel-diff approval, native contrast or spoken assistive-technology evidence. Issue #544 is now **Closed** and Project #5 Status is **Done** after PR #712 merged into bluent-v3. Remaining unverified items are native Windows Contrast Themes, spoken AT, Light/Dark pixel parity, exhaustive Tab/focus-ring behavior and physical touch. No stable/2.x merge, package release or deployment was part of this task.

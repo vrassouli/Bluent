@@ -21,7 +21,7 @@ DiagramRenderSemanticsTests covers exact nine Rect parameters, SVG/model geometr
 - This is AI-performed design/source review, not independent human designer sign-off or pixel-diff certification.
 - Native OS Contrast Themes and spoken screen-reader sessions remain unperformed and are not claimed.
 
-The three Penpot boards were visually cleaned and re-exported; the two stale RTL Text nodes were replaced and verified in final SVG/PNG output. The page name, board names, visible board titles and status badges were synchronized to AI REVIEWED · DESIGN ACCEPTED following delegated AI review. All three official GitHub workflows completed successfully on exact head 692e2eb8932a710b1f9626be83a4a2e41640c46b; see the hosted CI section below.
+The three Penpot boards were visually cleaned and re-exported; the two stale RTL Text nodes were replaced and verified in final SVG/PNG output. The page name, board names, visible board titles and status badges were synchronized to AI REVIEWED · DESIGN ACCEPTED following delegated AI review. The original workflow run on 692e2eb8932a710b1f9626be83a4a2e41640c46b was pre-sync evidence only; final synchronized-head CI and merge closeout are recorded below.
 ## Live Debug WebAssembly browser evidence — 2026-12-20
 
 Host: Bluent.UI.Demo Debug WebAssembly DevServer at http://127.0.0.1:5081/components/basic-shapes, Edge on Dev01. This is a live Debug WASM browser check, not production deployment or production-published InteractiveServer acceptance.
@@ -57,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/quality/run_v3_rect_
 
 Penpot Page 134 and all three boards received delegated AI design review. Final exports confirm one SVG host caption, readable geometry/resize guidance, clean RTL/Theme/Responsive headings and descriptions, and synchronized AI REVIEWED · DESIGN ACCEPTED page/board titles and badges. The two stale RTL Text nodes were recreated and replaced after SVG export exposed stale serialization. This is AI design acceptance under delegated task review, not human designer sign-off or pixel-diff certification.
 
-Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. All three official hosted workflows are successful on the exact CI head recorded below. Issue #538 is in Review. Since bluent-v3 advanced after the original acceptance run, merge is held until the post-sync exact-head workflows pass. The successful workflow runs below are bound to commit 692e2eb8932a710b1f9626be83a4a2e41640c46b, not the newly synchronized branch head.
+Native OS Contrast Themes and spoken NVDA/JAWS/Narrator/VoiceOver sessions have not been run for #538. Forced-colors and reduced-motion results above are browser emulation only. All three official hosted workflows are successful on the exact CI head recorded below. Post-sync final source head a8a1a77bc48851b1869f7268d84a2dfee01c0030 passed all exact-head workflows before merge: 49 success, 7 expected conditional skips, 0 failures and 0 pending across 56 checks. PR #719 was then merged into bluent-v3 at 694653d2ec205ef79b2dc49e4ef66bb1d74365e9. Issue #538 is Closed and Project #5 is Done.
 
 ## Exact-head hosted GitHub Actions — 2026-12-20
 
@@ -67,3 +67,14 @@ All official workflow runs below completed successfully on source head 692e2eb89
 - Real Compatibility Browsers: [run 50589212288](https://github.com/vrassouli/Bluent/actions/runs/50589212288) — 43 jobs completed, 36 success, 7 expected skips, 0 failures.
 
 These hosted runs are distinct from the local build/test results and the Rect-specific Edge/Chrome production InteractiveServer probes above. The compatibility workflow is a repository-wide matrix, not a Rect-only visual acceptance suite.
+## Final merge closeout — 2026-12-20
+
+- PR #719 merged into bluent-v3 on 2026-12-20 at 07:17:11 UTC.
+- Merge commit: 694653d2ec205ef79b2dc49e4ef66bb1d74365e9.
+- Final synchronized PR head: a8a1a77bc48851b1869f7268d84a2dfee01c0030.
+- Exact-head hosted CI: 56 checks; 49 success / 7 expected conditional skips / 0 failures / 0 pending. All nine official workflows passed: Baseline Quality Gate, Documentation Contract, Skill Routing Contract, Public Component Census, Local Package Boundary, WebKit Portal Lab, Firefox Portal Lab, Component Lab Pilot and Real Compatibility Browsers.
+- Hosted Release build/test log confirms full solution 1,072/1,072 passed, 0 failed, 0 skipped; Release solution build with warnings-as-errors had 0 warnings / 0 errors.
+- Issue #538: Closed. Project #5 Status: Done.
+- The previous workflow run on 692e2eb was pre-base-sync evidence and is not the final qualification; the successful post-sync runs above are on a8a1a77.
+- No native OS Contrast Themes or spoken screen-reader session is claimed. Penpot Page 134's three editable boards are AI-reviewed engineering artifacts, not human designer sign-off or pixel-diff certification.
+- No 2.x/Dev/main/stable branch, NuGet package, release, tag or deployment was changed. Rect remains unreleased v3 work.

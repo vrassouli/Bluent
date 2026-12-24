@@ -1,5 +1,8 @@
 # Bluent v3 — CSS architecture baseline and proposed ADR
 
+> **Current execution status (2026-12-23):** this file is the original 2026-10-09 research snapshot, not the current ADR status. D1–D5 were accepted and PR #498 merged on 2026-10-11; the #418 token/theme foundation then completed through PR #500 (2026-11-25) and PR #575 (2026-11-29). See [accepted ADR-0001](ADR-0001-styling-boundaries.md), the [#418 completion record](../tokens/ISSUE418-COMPLETION-READINESS-2026-11-29.md), and the [updated theme crosswalk](theme-contract-crosswalk.md). Historical findings below retain their original dates; the reduced-motion Overlay observation is superseded by the four-cell real-browser result in [runtime probes](css-runtime-probes.md). Full component CSS/cascade and visual consumer parity is still a separate open gate under #424.
+
+
 > **Issue:** [#417](https://github.com/vrassouli/Bluent/issues/417) · **Status:** draft / source, limited browser and local package verified; ADR not approved · **Branch:** `v3/issue-417-css-architecture` · **Date:** 2026-10-09
 
 ## Purpose and guardrails

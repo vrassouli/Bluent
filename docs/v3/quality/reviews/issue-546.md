@@ -3,14 +3,14 @@
 **Review type:** AI-performed engineering, design/API, compatibility and acceptance review.
 **Task branch:** v3/issue-546-dockcontainer-api
 **Integration target:** bluent-v3 only.
-**Status at review:** Implementation and local verification complete; PR #720 is open; exact-head hosted CI is pending.
+**Final status:** PR #720 merged into bluent-v3 on 2026-12-20; Issue #546 is Closed and Project #5 Status is Done. The API inventory task remains unreleased v3 work.
 **Design provenance:** Bluent v3 Design System Penpot, Page 135, two editable DRAFT boards.
 
 ## Scope and decision
 
 Issue #546 is an API inventory and consumer-compatibility task, not permission to reimplement DockContainer. The review kept the implementation unchanged. The changes add a compiled-CLR regression guard, source-backed API documentation, a dedicated task Skill, migration/evidence records and an editable Penpot API map.
 
-**Decision:** No blocking product/API finding remains in the task's local scope. The task is ready for a PR against bluent-v3, subject to exact-head hosted CI. This is not a claim of human maintainer approval, human designer sign-off or completed native assistive-technology certification.
+**Decision:** No blocking product/API finding remains in the task's reviewed scope. PR #720 was accepted and merged into bluent-v3. This is not a claim of human maintainer approval, human designer sign-off or completed native assistive-technology certification.
 
 ## Criteria reviewed
 
@@ -50,7 +50,7 @@ The first browser run's unmodified shared probe reported 32/33 because its virtu
 2. **Browser availability — residual environment limitation.** Chrome was installed and tested. Edge was unavailable on VHD-PC4. Existing #482/#545 Chrome/Edge and InteractiveServer/WebAssembly matrices are historical family evidence, not newly rerun #546 evidence.
 3. **Assistive technology / native contrast — not certified.** Browser-emulated forced-colors and semantic browser DOM checks do not substitute for native Windows Contrast Themes or spoken Narrator/NVDA/VoiceOver testing.
 4. **Design sign-off — DRAFT.** The issue-specific editable Penpot boards are AI-authored engineering artifacts. No human designer approval, maintainer approval or screenshot pixel-diff is represented.
-5. **Hosted CI — pending PR.** Exact-head workflows have not run yet; they must be linked to the PR and recorded before moving the Project #5 Status to Review.
+5. **Hosted CI — completed.** Exact final-head checks are 40 success / 7 conditional skips / 0 failures / 0 pending. The four generic Chrome/Edge × Server/WASM checks passed; the issue-specific browser evidence remains the separately retained Chrome / InteractiveServer 33/33 local run.
 
 ## Changes deliberately not made
 
@@ -63,4 +63,13 @@ The first browser run's unmodified shared probe reported 32/33 because its virtu
 
 - Reviewed task commit: **ef571d3303ea6ed28774ad6222f04457bca345f6** (`docs(v3): inventory DockContainer consumer API (#546)`), based on `bluent-v3` at `b4275527201c6d335804cf0a9a8b42c7f89af754`.
 - Local branch: `v3/issue-546-dockcontainer-api`; PR target: `bluent-v3`.
-- PR #720: https://github.com/vrassouli/Bluent/pull/720. The source/API implementation commit reviewed is ef571d3303ea6ed28774ad6222f04457bca345f6. The subsequent metadata commit only aligns the migration-ledger sequence after #548 landed on bluent-v3. Exact-head workflow results will be recorded in the PR conversation after push.
+- PR #720: https://github.com/vrassouli/Bluent/pull/720. The source/API implementation commit reviewed is ef571d3303ea6ed28774ad6222f04457bca345f6. The subsequent metadata commit only aligns the migration-ledger sequence after #548 landed on bluent-v3. Final PR head 443cdab06d2aa39fc7799efb85fa6c85f4b63739 was merged on 2026-12-20 at 07:00:44 UTC as 020993dd3995b671562df34bd3e8648cd80a5ada. Exact-head hosted checks: 40 success / 7 conditional skips / 0 failures / 0 pending. Issue #546 is Closed; Project #5 Status is Done.
+## Merge closeout
+
+- PR #720 merged into bluent-v3 on 2026-12-20 at 07:00:44 UTC.
+- Merge commit: 020993dd3995b671562df34bd3e8648cd80a5ada.
+- Final PR head: 443cdab06d2aa39fc7799efb85fa6c85f4b63739.
+- Exact-head hosted checks: 47 total; 40 success, 7 conditional skips, 0 failures, 0 pending.
+- The hosted Release build/tests job passed and its log confirms the full solution suite 1,065/1,065; the original PR description's 1,062 figure is stale and should not be used.
+- Issue #546: Closed. Project #5 Status: Done.
+- The change is API inventory/docs/test coverage only and remains unreleased v3 work. No Dev/main/2.x, stable NuGet, stable release or deployment change was made.

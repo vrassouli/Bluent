@@ -1,6 +1,6 @@
 # WizardStep #521 — quality evidence
 
-> Task branch `v3/issue-521-wizard-step` · target `bluent-v3` · [PR #684](https://github.com/vrassouli/Bluent/pull/684) · implementation commit `5f8be44e0896bad247ff1a64d8707b44aaa5c263` · base-sync merges `ab366adb134dcfba72b58eb138c0dbd254aae649`, `fca906c61dd846ac2e79dfaf969e8114f27af53b` · unreleased v3 development work.
+> **Completed and integrated:** [PR #684](https://github.com/vrassouli/Bluent/pull/684) merged Issue #521 into `bluent-v3` on 2026-12-16 (final head `227a85203364da4a37ac599b9070f371d3798336`; merge `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`). Issue #521 is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable package.
 
 ## Scope
 
@@ -27,12 +27,12 @@ See the retained [AI design/engineering/accessibility review](../../reviews/issu
 - [x] Reduced-motion and browser forced-colors CSS behavior checked in InteractiveServer Chrome runtime.
 - [x] Dedicated WizardStep tests and existing Wizard regression suite pass (20/20).
 - [x] Demo builds and both InteractiveServer / InteractiveWebAssembly routes have successful browser evidence.
-- [x] Canonical docs, API/asset inventory, migration row M90, task Skill and evidence index added.
+- [x] Canonical docs, API/asset inventory, migration row M91, task Skill and evidence index added.
 - [x] Delegated AI source/design/accessibility review recorded; the board remains DRAFT pending human designer sign-off / pixel-diff certification.
 - [x] Six hosted workflows passed on pre-sync head `1c75443334487d58d9e3fefe9b23a30e43ac419e` (Baseline Quality Gate, Real Compatibility Browsers: 40/40 jobs completed / 0 failed, Documentation Contract, Skill Routing Contract, Public Component Census, Local Package Boundary).
 - [x] Synced current base `6ed8b2cb0a091d88eced1147200fb85b858b5532` into this task branch as `fca906c61dd846ac2e79dfaf969e8114f27af53b`. CardFooter #514 is M90; TreeItem #520 remains M89; WizardStep #521 is M91. Post-sync Release build 0 warnings/errors; full solution 849/849; focused Wizard 20/20; docs/Skill/public-inventory contracts pass; 529 Markdown files link-checked; diff check passes.
 - [x] All 12 hosted workflows passed on previous exact head `553975521e51d177cad90208badf0411015d5273` (Real Compatibility Browsers, Real Browser Lab, Button Runtime, Firefox, WebKit, Interaction Source, Component Lab, Baseline Quality Gate, Local Package Boundary, Public Census, Skill Routing and Docs).
-- [ ] Final exact-head hosted CI on the post-CardFooter-sync PR commit.
+- [x] Exact-head hosted PR #684 CI on final head `227a85203364da4a37ac599b9070f371d3798336`: **63 success, 4 conditional skip, 0 failure**.
 - [ ] Native Windows Contrast Themes and spoken screen-reader acceptance.
 
 ## Verification log
@@ -48,4 +48,13 @@ See the retained [AI design/engineering/accessibility review](../../reviews/issu
 - Chrome `159.0.8154.59`, `InteractiveWebAssembly` route `/compatibility/wizardstep-521-wasm` — **16/16** in the last successful recorded run. Verified shared child semantics, attributes, validation gate, deferred lifecycle, focus, RTL and 320px overflow. A later repeat with the expanded CSS checks was interrupted by the local browser process closing before the first transition; the existing successful 16/16 report and screenshots remain unchanged. The extra reduced-motion/forced-colors assertions are therefore only claimed for InteractiveServer, not WASM.
 - Combined retained browser evidence: **34/34** successful assertions (Server 18/18 + WASM 16/16). Retained captures: `chrome-server-desktop.png`, `chrome-server-mobile-320.png`, `chrome-server-runtime.json`, `chrome-wasm-desktop.png`, `chrome-wasm-mobile-320.png`, and `chrome-wasm-runtime.json` in this folder.
 
-HtmlRenderer/build/browser evidence does not establish native Windows Contrast Themes, spoken screen-reader acceptance, independent human design sign-off, pixel-diff certification, or a full accessibility conformance claim. The Penpot board remains an editable engineering proposal in DRAFT. Hosted workflows passed on previous head `553975521e51d177cad90208badf0411015d5273`; a new run is required for the post-CardFooter-sync head.
+HtmlRenderer/build/browser evidence does not establish native Windows Contrast Themes, spoken screen-reader acceptance, independent human design sign-off, pixel-diff certification, or a full accessibility conformance claim. The Penpot board remains an editable engineering proposal in DRAFT. Exact-head PR #684 hosted CI subsequently completed on `227a85203364da4a37ac599b9070f371d3798336` with **63 successes, 4 conditional skips and 0 failures**.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #684 final head `227a85203364da4a37ac599b9070f371d3798336` merged as `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5` on 2026-12-16. Issue #521 is closed and Project #5 Status is `Done`.
+- Exact-head hosted CI: **63 successes, 4 conditional skips, 0 failures**. This resolves the earlier pending statement and supersedes the pre-sync workflow summary.
+- Historical post-sync Release solution build: **0 warnings / 0 errors**; full solution tests **849/849**; focused Wizard tests **20/20**; the current checkout rerun is also **20/20**.
+- Retained Chrome compatibility evidence totals **34/34**: InteractiveServer 18/18 (SignalR WebSocket connected) and InteractiveWebAssembly 16/16. The expanded WASM retry closed before its first transition and adds no assertions; forced-colors/reduced-motion assertions are Server-only.
+- `WizardStep.razor(.cs)`, `_wizard.scss`, focused Wizard tests and `WizardStepShowcase.razor` have no post-merge diff. The later `WizardSteps.razor` demo route was added by PR #743 / Issue #421 and is not an M91 component change.
+- Design/AT limits remain: Penpot board DRAFT pending independent human designer sign-off/pixel-diff; native Windows Contrast Themes and spoken screen-reader acceptance not performed.

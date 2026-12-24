@@ -1,6 +1,6 @@
 # DataGridColumn #508 — quality evidence and acceptance record
 
-> Implementation and delegated AI engineering review are complete on branch v3/issue-508-datagrid-column. The task branch is synchronized with the current bluent-v3 base in merge commit 5a3e3c46391319a8aadc275998789d6ce790f07c (base parent ef2d92ea31eec46173d81ed0449a2bc65a46b12b; prior task head 0adf171ff25b671999d0df24e3f1c842f2d2f820). PR #673 targets bluent-v3 and remains open/unmerged pending exact-head hosted CI. Project #5 is already Review; move to Done and close the issue only after CI passes and the PR is merged. See the AI review record at docs/v3/quality/reviews/issue-508.md.
+> **Completed and merged:** PR #673 merged into `bluent-v3` on 2026-12-15 (final head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`, merge `10c1f1d83c515220d8aab0e1ea3150e62955033f`). Issue #508 is closed and Project #5 Status is `Done`. The pre-merge task checkpoints below are retained as historical evidence. This is unreleased v3 integration only.
 
 ## Design provenance
 
@@ -66,6 +66,32 @@ The first post-rebase browser pass correctly exposed that the checked-in minifie
 - No spoken screen-reader or native assistive-technology acceptance is claimed.
 - No independent human designer sign-off or quantitative pixel-diff is claimed.
 - The three larger Penpot boards could not be raster-exported in this session; their editable structure/text was inspected, and the specific API-copy inconsistencies found were corrected.
-- Exact-head hosted GitHub Actions for the pushed, synchronized PR head must be green before merging. Project #5 currently remains Review; Done and issue closure follow successful merge.
+- The exact PR #673 head passed hosted GitHub Actions, was merged into `bluent-v3`, and the issue/project were moved to their completed state.
 
 No stable Dev, main, release branch, v2.x package or deployed asset was changed. This issue does not authorize publishing or final integration into a stable branch.
+## Post-merge disposition and current #424 verification (2026-12-23)
+
+### Accepted merge and hosted CI
+
+- PR [#673](https://github.com/vrassouli/Bluent/pull/673), final head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`, merged into `bluent-v3` as `10c1f1d83c515220d8aab0e1ea3150e62955033f` on 2026-12-15.
+- Exact-head hosted checks: **59 SUCCESS, 3 SKIPPED, 0 failed**. The skipped entries are conditional/unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser jobs.
+- Issue #508 was closed on 2026-12-15; actual Project #5 Status is `Done`.
+
+### Browser evidence retained from the final task merge
+
+The final production browser matrix on the synchronized task tree passed **80/80**: Chrome WASM 20/20, Chrome production InteractiveServer 20/20, Edge WASM 20/20, Edge production InteractiveServer 20/20. The four JSON reports show zero console errors and zero page exceptions; sixteen PNGs record initial, narrow, dark and browser-forced-colors states for each cell. All twenty artifacts are copied into the current Issue #424 folder `docs/v3/quality/evidence/issue-424/runtime/m83-datagrid-column/`; the original #508 evidence remains unchanged.
+
+### Current Issue #424 source revalidation
+
+- Current documentation task head at capture: `6824f351e33def7f1290bdc6e3df0781ae7a5cf7`.
+- Focused `DataGridColumnContractTests` + `DataGridRenderSemanticsTests`: **25/25**.
+- `Bluent.UI` and Demo.Pages Release builds: **0 warnings / 0 errors**; SCSS build passed.
+- Full Release solution build/test rerun on current Issue #424 task head `6824f351e33def7f1290bdc6e3df0781ae7a5cf7`: **0 warnings / 0 errors; 1108/1108 tests**, 0 failed / 0 skipped.
+- `DataGridColumn.cs`, `DataGridSortDirection.cs` and `_data-grid.scss` have no post-merge source change. A later `Internal/DataGridCell.razor`/renderer test delta belongs to #661 active-cell/pointer handling; the later DataGrids showcase coverage delta belongs to #421. Those are not attributed to M83.
+- Public API scope remains four additive column parameters (`Frozen`, `Sortable`, `SortDirection`, `OnSort`) plus `DataGridSortDirection`; `Freezed` remains functional compatibility. Actual data ordering remains provider-owned; no new DataGrid root provider/sort API is introduced.
+
+### Design and accessibility limits
+
+Penpot page 103 and its four boards remain editable AI-authored engineering artifacts. The anatomy board was exported; three larger boards did not raster-export, so their editable hierarchy/text was reviewed instead. This is delegated AI design review, not an independent human designer sign-off or a pixel-diff certification. Forced-colors in the browser matrix was emulated; native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested.
+
+Earlier open/unmerged/Review wording in the dated checkpoints above describes the pre-merge state only; the PR merge and Done status above are authoritative.

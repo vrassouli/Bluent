@@ -116,6 +116,6 @@ The current provider contract has no paging, cancellation token, virtualization,
 
 - [Design and API contract](../design/HIERARCHY-ITEM-BROWSER-DESIGN-AND-API-CONTRACT.md)
 - [API and asset inventory](../design/HIERARCHY-ITEM-BROWSER-API-ASSET-INVENTORY.md)
-- [Migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md), M103
+- [Migration impact ledger](../design/MIGRATION-IMPACT-LEDGER.md), M105
 - [HierarchyTreeBrowser](hierarchy-tree-browser.md), the tree navigation primitive
 - [Issue #539](https://github.com/vrassouli/Bluent/issues/539)

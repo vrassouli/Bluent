@@ -1,5 +1,7 @@
 # CardPreview — source/API/asset inventory (#515)
 
+> Post-merge source/API inventory. Issue #515 was integrated into the Bluent v3 branch via PR #690 on 2026-12-17; this remains unreleased v3 integration.
+
 ## Direct public surface
 
 | Member | Declared here | Type | Default |

@@ -1,6 +1,6 @@
 # Bluent v3 Diagram / DrawingCanvas - task Skill (#488)
 
-> Unreleased task-branch implementation. This Skill applies only to v3/issue-488-diagram, with PR target bluent-v3. Existing 2.x Diagram documentation and the existing 2.x consumer Skill remain authoritative for released Bluent packages. Do not recommend installing or using an unreleased v3 NuGet package.
+> **Merged into `bluent-v3` by PR #650 on 2026-12-15** (final PR head `3c0d0778b2d95bd522876a767594e9c099ddba0d`; squash merge `8bed05164cdda3863612dcdb787b6a12ad2fa508`). Issue #488 is closed. This remains unreleased v3 source integration, not a stable 2.x package or NuGet release. Use this Skill as the post-merge reference; the existing 2.x Diagram documentation and consumer Skill remain authoritative for released Bluent packages.
 
 ## Sources of truth
 
@@ -15,8 +15,8 @@
 
 ## Version and workflow boundaries
 
-- This work is isolated to v3/issue-488-diagram; any task PR targets bluent-v3.
-- Do not merge to Dev, main, stable branches or 2.x. Do not publish NuGet packages or deploy.
+- The original implementation work was isolated to `v3/issue-488-diagram`; PR #650 has since merged to `bluent-v3` only. The 2.x/default branches remain unchanged.
+- PR #650 was merged only into `bluent-v3`; do not merge/cherry-pick this v3 work to Dev, main, stable branches or 2.x. Do not publish NuGet packages or deploy.
 - The exception applies to #488 only and does not resume the wider post-first-18 Component Lab queue.
 - Existing docs/components/diagram.md and docs/components/diagram-shapes.md remain the published 2.x consumer references. Do not rewrite them as v3 guidance.
 
@@ -101,7 +101,7 @@ A focused renderer/source test is not a substitute for a real browser test. Veri
 - Task branch rebased onto `bluent-v3` `631803aaa669af50a8a12dba6029aff38fc36cbd`, retaining Chart composition #486 and HierarchyTreeBrowser #491. Diagram is M77 in the migration ledger; HierarchyTreeBrowser owns M75.
 - Local post-rebase verification: Diagram tests 12/12; full test suite 755/755; full Solution Release build 0 warnings/errors; docs contract 0 findings; Skills contract 7/7; local links 456 files. Fresh hosted CI on the rebased SHA is still required.
 - Compatibility probe fix remains: native CDP `Input.insertText` rather than a synthetic DOM `InputEvent`; the four local browser/renderer cells passed 101/101 before the base rebase.
-- Keep Project #5 at Review while directional graph traversal/connector editing, spoken AT, physical touch/gesture breadth, design evidence and remaining diagnostic items are unresolved.
+- Historical pre-merge checkpoint: Project #5 remained Review while acceptance remediation was underway. This was superseded by the final delegated acceptance and merge on 2026-12-15; Issue #488 is now closed. Known non-claims (directional graph traversal/connector editing, spoken AT, physical touch/exhaustive gesture breadth, independent human design sign-off and pixel-diff) remain explicit, not blockers to the bounded accepted contract.
 
 
 - Post-rebase compatibility proof: all four Chrome/Edge × Server/WASM cells ran after base `631803aa` and passed 101/101 each. See the retained manifest at `docs/v3/quality/evidence/issue-488/compatibility-rebased/README.md`.
@@ -127,5 +127,11 @@ This latest section supersedes earlier pre-refresh statements about stale Penpot
 - The four original Penpot boards remain ENGINEERING PROPOSAL; the additive source-backed board is AI REVIEW · NOT DESIGN APPROVAL. The Interaction and Responsive/accessibility annotations were refreshed as editable layers and the exported boards inspected. This is an AI-performed delegated review, not independent human sign-off or pixel-diff certification.
 - Hosted CI on exact PR head e33d0d1099a5b88174e11b5294d20d9cc7325827: Baseline Quality, Documentation Contract, Skill Routing, Package Boundary, Public Component Census, Menu Runtime 4/4, Component Lab 4/4, Firefox 1/1, WebKit 1/1 and Real Compatibility Browsers 36 passed / 3 conditional skips / 0 failures / 0 pending. Local docs contract, Skill contract and Markdown link contract also passed.
 - Runtime and responsive interaction coverage passed. A standalone quantitative latency benchmark and screenshot pixel-diff certification were not produced; no benchmark or exact pixel-parity claim is made. The local development-host PWA/static 404s were traced to a /Bluent/ base-path mismatch on the root-mounted dev server, not a Diagram component asset. A separate local performance sample was invalid under that mismatched host and was not used as evidence.
-- **Disposition:** accept issue #488 for merge into bluent-v3. Once PR #650 is merged, close issue #488 and set the real Project #5 Status to Done. Keep the known limits above documented; do not broaden them into claims of unsupported features or test results.
+- **Disposition (completed 2026-12-15):** Issue #488 was accepted under the bounded Diagram / DrawingCanvas contract; PR #650 was merged into bluent-v3 and Issue #488 was closed. The known limits above remain documented and are not broadened into claims of unsupported features or test results.
 - Version boundary remains unchanged: merge this task only into bluent-v3; do not merge to Dev, main or stable/2.x, publish NuGet packages or deploy.
+## Post-merge integration status (2026-12-23)
+
+- PR #650 was squash-merged into `bluent-v3` on 2026-12-15. Final PR head: `3c0d0778b2d95bd522876a767594e9c099ddba0d`; merge commit: `8bed05164cdda3863612dcdb787b6a12ad2fa508`. Issue #488 closed on 2026-12-15.
+- The exact final PR head passed Baseline Quality, Documentation Contract, Skill Routing Contract, Local Package Boundary, Public Component Census, Menu Runtime, Component Lab, Firefox, WebKit and Real Compatibility Browser workflows. The compatibility matrix recorded 36 pass / 3 conditional skips / 0 failures / 0 pending; the three skips were conditional unrelated AppBusyIndicator, DataPager and HierarchyTreeBrowser cells.
+- `Bluent.UI.Diagrams` is an existing 2.x package ID and namespace, not a package introduced or split by M77. M77 preserves its package identity and the component parameters; the direct `Microsoft.Extensions.Localization` dependency and the behavioral/lifecycle fixes described above are v3 task changes. Released 2.x docs/package stay unchanged.
+- This integration is only into unreleased `bluent-v3`; it does not authorize stable-branch merge, NuGet publication or deployment.

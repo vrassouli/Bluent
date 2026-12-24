@@ -1,6 +1,6 @@
 # Bluent v3 DockContainer — Issue #546 consumer API inventory Skill
 
-> Use this Skill for the consumer-facing DockContainer CLR/API inventory and compatibility guard in [Issue #546](https://github.com/vrassouli/Bluent/issues/546). The broader DockPanel family behavior, service contract and DockBar/DockPanel interactions remain in the [family Skill #482](../bluent-v3-dockpanel/SKILL.md). This is unreleased v3 work; the existing 2.x consumer reference remains authoritative for released packages.
+> **Completed and merged into bluent-v3 via [PR #720](https://github.com/vrassouli/Bluent/pull/720) on 2026-12-20 (merge commit 020993dd3995b671562df34bd3e8648cd80a5ada).** Issue #546 is Closed and Project #5 is Done. This remains unreleased v3 API inventory/documentation work; the existing 2.x consumer reference remains authoritative for released packages. The broader DockPanel family behavior, service contract and DockBar/DockPanel interactions remain in the [family Skill #482](../bluent-v3-dockpanel/SKILL.md).
 
 ## Sources of truth
 
@@ -57,7 +57,7 @@
 - The existing scan found no DockContainer-specific public-name collision fixture. Do not invent one without a real consumer collision.
 - Do not make a negative compile test reject unknown HTML attributes: AdditionalAttributes is intentionally capture-unmatched.
 - This issue is API inventory/docs/Skill/test coverage only. Do not reimplement or alter DockContainer runtime behavior, add a product feature, change the demo redundantly, or modify released 2.x files/packages.
-- Keep changes on v3/issue-546-dockcontainer-api; PR base is bluent-v3 only. Never merge to Dev/main, release, tag, publish or deploy from this issue.
+- This task was completed on v3/issue-546-dockcontainer-api and merged into bluent-v3 via PR #720. Issue #546 is Closed and Project #5 is Done. This does not authorize a stable 2.x merge, release, tag, package publication or deployment.
 
 ## Verification
 
@@ -77,3 +77,6 @@ dotnet test Bluent.sln --configuration Release --no-build --no-restore
 ~~~
 
 Family browser results in Issues #482/#545 are historical context, not new exact-head #546 runtime acceptance. Record any freshly executed browser cells, runtime mode, browser, viewport, theme and direction separately.
+## Completion status
+
+PR #720 merged at 020993dd3995b671562df34bd3e8648cd80a5ada (final head 443cdab06d2aa39fc7799efb85fa6c85f4b63739). Issue #546 is Closed and Project #5 is Done. Hosted checks: 40 success, 7 conditional skips, 0 failures, 0 pending. Full Release tests: 1,065/1,065, confirmed by the hosted job log. The task adds compiled API reflection coverage and API/ownership documentation only; DockContainer runtime and public API are unchanged. The component remains unreleased v3 work.

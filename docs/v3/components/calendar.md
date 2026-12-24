@@ -1,6 +1,6 @@
 # Calendar — v3 component reference (#478)
 
-> Implementation and local browser verification complete; design-source identity and final acceptance remain pending; unreleased. The existing [2.x Calendar reference](../../components/calendar.md) remains authoritative for released consumers.
+> Integrated into bluent-v3 via [PR #641](https://github.com/vrassouli/Bluent/pull/641) on 2026-12-13; Issue #478 is Closed and Project #5 is Done. The v3 component remains unreleased. See the [acceptance review](../quality/reviews/issue-478.md) and [retained evidence](../quality/evidence/issue-478/README.md). The existing [2.x Calendar reference](../../components/calendar.md) remains authoritative for released consumers.
 
 ## Purpose and ownership
 

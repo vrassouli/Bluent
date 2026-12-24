@@ -58,3 +58,7 @@ dotnet test Bluent.sln -c Release --no-build
 ~~~
 
 HTML renderer evidence does not prove browser geometry or keyboard interaction. Keep browser/renderer/native accessibility results separate and identify the exact tested head. Never describe browser forced-colors emulation as native Windows High Contrast or AX inspection as spoken screen-reader acceptance.
+
+## Merge and migration reconciliation (2026-12-23)
+
+PR #648 merged into `bluent-v3` on 2026-12-13 (merge commit `ea787390f185f4b63492eddc85a02c9735e92ef1`). Final PR head `bddfe1fb7ce4c0d134c4f27e1f046743e6cb22ee` passed 64 hosted checks with zero failures/pending and one unrelated DataPager skip. The task-branch wording above is a pre-merge checkpoint; this is integration to the unreleased v3 branch, not NuGet publication. The correct Migration Impact Ledger mapping is **M72**; the earlier `M70` reference in this Skill is stale (M70 is DockPanel).

@@ -1,0 +1,30 @@
+{
+    "capturedAt":  "2026-12-24T20:56:14.7964670Z",
+    "browser":  "Microsoft Edge (headed, native Windows UIA)",
+    "renderMode":  "Published WebAssembly (Bluent.OrderDesk 3.0.0-issue424)",
+    "route":  "/migration-compatibility",
+    "nvdaVersion":  "2026.3.2",
+    "nvdaProcessId":  11536,
+    "speechViewerWindow":  "NVDA Speech Viewer",
+    "switchUia":  {
+                      "name":  "Live updates",
+                      "controlType":  "ControlType.Button",
+                      "localizedControlType":  "switch"
+                  },
+    "announcementCount":  13,
+    "speechViewerSnippet":  "",
+    "recentAnnouncements":  [
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Images - Docker Desktop\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Images - Docker Desktop\u0027, \u0027region\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Images - Docker Desktop\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027clickable\u0027, \u0027banner landmark\u0027, \u0027graphic\u0027, \u0027￼\u0027, CallbackCommand(name=say-all:lineReached), \u0027PERSONAL\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027Search\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027Ctrl+K\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027T\u0027, \u0027roubleshoot\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u00272\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027L\u0027, \u0027earning center\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027S\u0027, \u0027ettings\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027o\u0027, \u0027pen app switcher\\n\u0027, CallbackCommand(name=say-all:lineReached), \u0027button\u0027, \u0027V\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027OrderDesk - Personal - Microsoft\\u200b Edge\u0027, \u0027window\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Loading complete\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027OrderDesk\u0027, CancellableSpeech (still valid)]",
+                                "Speaking [CallbackCommand(name=say-all:lineReached), LangChangeCommand (\u0027en_US\u0027), \u0027Opening OrderDesk…\u0027]",
+                                "Speaking [CallbackCommand(name=say-all:stop)]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027main landmark\u0027, \u0027Migrated v3 usage\u0027, \u0027heading\u0027, \u0027level 1\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027Live updates\u0027, \u0027switch\u0027, \u0027on\u0027]",
+                                "Speaking [LangChangeCommand (\u0027en_US\u0027), \u0027off\u0027]"
+                            ]
+}

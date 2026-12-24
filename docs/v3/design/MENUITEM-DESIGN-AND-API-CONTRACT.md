@@ -1,8 +1,8 @@
 # MenuItem (#517) — accepted design and API contract
 
-> **Status: accepted design/API decisions · implementation in progress · unreleased.**
+> **Status: merged into `bluent-v3` by PR #612 on 2026-12-09 · unreleased.**
 
-This is the authoritative #517 component contract. The source/API decision was accepted under maintainer delegation on 2026-12-07. The public parameter surface remains unchanged; implementation is isolated on `v3/issue-517-menuitem` and the PR will target `bluent-v3`.
+This is the authoritative #517 component contract and retained design/API decision. Implementation was merged into `bluent-v3` by PR #612 from exact head `c21089ad44355f5ff191f5f4824a6ae86fb058dc`; Issue #517 is closed/completed. The v3 package remains unreleased.
 
 ## Ownership
 
@@ -71,7 +71,7 @@ Owned Penpot file **Bluent v3 Design System**: file `b64f6665-c9ab-80b5-8008-c4a
 - Visual States / Light & Dark: `6b3b1721-c479-8045-8009-0fc0e388314a`
 - Keyboard / ARIA / RTL: `6b3b1721-c479-8045-8009-0fc0ee05d262`
 
-The three editable boards were exported and visually inspected. The delegated maintainer design/API decision was accepted on 2026-12-07. This is not an independent third-party human designer signature or pixel-diff certification.
+The three editable boards were exported and visually inspected. The delegated maintainer design/API decision was accepted on 2026-12-07; this is not an independent third-party human designer signature or pixel-diff certification.
 
 ## Implementation acceptance matrix
 
@@ -88,6 +88,11 @@ The three editable boards were exported and visually inspected. The delegated ma
 | Runtime | Chrome/Edge × WebAssembly/InteractiveServer; real pointer/keyboard, AX tree, callback counts and exact SHA |
 | Migration | Intentional v3 disabled behavior documented; no stable package/release implied |
 
+## Implementation and merge verification (2026-12-09)
+
+PR #612 merged into `bluent-v3` as `ce77f1eab84f202693ad9dc4a7dec5cf4077dd49` from exact reviewed head `c21089ad44355f5ff191f5f4824a6ae86fb058dc`. Exact-head GitHub Actions passed **13/13 workflows**, including the Menu Runtime Contract and Real Compatibility Browsers. Historical task verification: focused MenuItem renderer **7/7**, Menu/MenuList regressions **9/9**, full Release solution **505/505**, warning-as-error Release builds **0 warnings / 0 errors**, Popover JS bundle **32/32**, foundation compatibility **8/8**, and four-cell Chrome/Edge × Debug WASM/production InteractiveServer **108/108** (27 assertions per cell).
+
+Issue #517 is closed/completed. Its body retains earlier planning text that calls boards DRAFT, Project #5 Backlog and keyboard decisions unaccepted; that text is stale relative to the merged PR and completed issue metadata. Project #5 card status is not independently verified here. The three Page 81 boards were accepted under maintainer-delegated design review; this is not an independent third-party human design signature or pixel-diff. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain unverified. MenuItem v3 remains unreleased; no stable package, release or deployment is implied.
 ## Related sources
 
 - [Issue #517](https://github.com/vrassouli/Bluent/issues/517)

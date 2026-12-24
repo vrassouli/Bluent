@@ -1,6 +1,6 @@
-﻿# Diagram / DrawingCanvas — FitToViewport contract (#503)
+# Diagram / DrawingCanvas — FitToViewport contract (#503)
 
-> Unreleased Bluent v3 extension. This contract belongs to Issue #503 and task branch v3/issue-503-fit-to-viewport, targeting bluent-v3. Existing 2.x source, docs, packages and default branches remain unchanged.
+> **Merged into `bluent-v3` via PR #677 on 2026-12-16; Issue #503 is Closed and Project #5 is Done.** This contract documents integrated but unreleased v3 work. Existing 2.x source, docs, packages and default branches remain unchanged.
 
 ## Identity and design source
 
@@ -54,7 +54,7 @@ The focused test suite covers:
 - empty/unmeasurable/too-large models;
 - horizontal line geometry without divide-by-zero.
 
-Live browser evidence for desktop 1440px and mobile 390/320px, resize after Fit, manual pan/zoom exit, RTL, keyboard focus and touch emulation must be recorded in docs/v3/quality/evidence/issue-503/README.md before the issue advances to Review. Browser touch emulation is not physical-device touch testing. No native spoken assistive-technology or independent design-owner approval is implied by automated checks.
+Live browser evidence for desktop 1440px and mobile 390/320px, resize after Fit, manual pan/zoom exit, RTL, keyboard focus and touch emulation must be recorded in docs/v3/quality/evidence/issue-503/README.md before the issue advances to Review (historical pre-merge acceptance checklist; the issue is now closed and merged). Browser touch emulation is not physical-device touch testing. No native spoken assistive-technology or independent design-owner approval is implied by automated checks.
 
 ## Compiled API migration review
 
@@ -63,3 +63,8 @@ The exact additive CLR signature and IAsyncDisposable lifecycle decision are rec
 ## Migration and release boundary
 
 This is additive in the unreleased v3 API. Existing DrawingCanvas component parameters and model types remain unchanged. Consumers gain the optional method and responsive-fit behavior only when they explicitly call it. The internal JS module is not a public consumer API. The existing 2.x packages, docs, Dev, main, NuGet publication and deployments are not modified.
+
+
+## Final integration closeout
+
+PR #677 merged on 2026-12-16 at 05:15:12 UTC (final head `08098436694eb3bf77608759117c48e95b0f8062`, merge commit `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`). Issue #503 is Closed and Project #5 Status is Done. Exact-final-head workflows passed 9/9; Compatibility Browsers 27/30 succeeded with 3 unrelated conditional skips and no failures. Full Release tests 817/817; build 0 warnings/errors. Current focused Fit tests 6/6. Generic Edge/WASM job 101/101 and dedicated Fit feature probe Edge/WASM 12/12; no Chrome/Server Fit-specific run is claimed. Page 97 remains an editable ENGINEERING PROPOSAL, not independent human designer approval or screenshot pixel-diff. No physical touch, native OS contrast or spoken AT acceptance is claimed. Integrated v3 remains unreleased.

@@ -1,6 +1,6 @@
-# Spacer — Bluent v3 development Skill (unreleased)
+# Spacer — Bluent v3 Skill (merged; unreleased)
 
-> This Skill describes the isolated Bluent v3 task branch only. It is not a released package/API announcement. For existing 2.x consumers, use the canonical [Spacer reference](../../../docs/components/spacer.md).
+> Issue [#454](https://github.com/vrassouli/Bluent/issues/454) is closed; PR [#592](https://github.com/vrassouli/Bluent/pull/592) was squash-merged into bluent-v3 on 2026-12-05 as ead497bf2cd15968b3014550d03ae4dea656c923. Spacer remains part of the unreleased v3 line and is not an installable stable NuGet feature. For existing 2.x consumers, use the canonical [Spacer reference](../../../docs/components/spacer.md).
 
 ## Verified contract
 
@@ -44,4 +44,9 @@ No public API or rendered behavior change is intended. Existing `<Spacer />` usa
 
 ## Evidence boundary
 
-The task issue is [#454](https://github.com/vrassouli/Bluent/issues/454). Distinguish source review, build, browser runtime, visual parity, native OS contrast and spoken assistive-technology evidence. Do not infer runtime or accessibility certification from a successful build. The task remains unreleased until its `bluent-v3` PR is accepted and merged.
+Issue #454 is closed and PR #592 is merged into bluent-v3. The component remains unreleased until the separate Bluent v3 release decision. Distinguish source review, renderer tests, browser runtime, visual parity, native OS contrast and spoken assistive-technology evidence. Do not infer runtime or accessibility certification from a successful build.
+
+
+## Issue #424 renderer audit update — 2026-12-23
+
+The aggregate migration review found no compiled public API delta for Spacer. Current-source Release renderer tests now cover the empty/flex-fill/presentational contract and inherited attribute forwarding (2/2); this test file is tests/RegexSampleGeneratorTest/SpacerRenderSemanticsTests.cs. Retained browser screenshots/runtime remain issue-level historical evidence and are not represented as a fresh four-browser matrix on the Issue #424 head.

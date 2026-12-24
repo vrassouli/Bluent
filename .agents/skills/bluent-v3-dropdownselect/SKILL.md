@@ -1,10 +1,10 @@
 # Bluent v3 DropdownSelect — Issue #463 task Skill
 
-> **Review · implementation/local/hosted verification complete · unreleased.** Use only for `v3/issue-463-dropdownselect`, targeting `bluent-v3`. The current 2.x reference remains authoritative for released consumers.
+> **Merged into `bluent-v3` by PR #610 on 2026-12-08 · unreleased.** Retained for maintenance of the merged v3 DropdownSelect/DropdownList contract; the 2.x consumer reference remains authoritative for released packages.
 
 ## Workflow gate — do not bypass
 
-The maintainer issued a narrow one-issue exception for **DropdownSelect #463 only** on 2026-12-07, recorded in [#552](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367) and [#463](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197). It permits #463 to proceed; it does not authorize #464 or resume the wider post-first-18 queue. Foundations #417/#418/#419/#420/#425 are closed. The #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 ([maintainer decision](https://github.com/vrassouli/Bluent/issues/421#issuecomment-6573052748)) and integrated via #551/#557; #421 remains In Progress for the wider 66-family ledger and is not a blocker to #463. Project #5 Status for #463 is Review. Preserve all #463-specific design-first, API/Fluent audit, full demo, browser/native accessibility, docs/Skill/migration, branch-isolation and Review/Done requirements.
+The maintainer issued a narrow one-issue exception for **DropdownSelect #463 only** on 2026-12-07, recorded in [#552](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367) and [#463](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197). PR #610 merged into `bluent-v3` on 2026-12-08 and Issue #463 is closed as completed. The exception did not authorize #464 or resume the wider post-first-18 queue. Foundations #417/#418/#419/#420/#425 are closed; the #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 and integrated via #551/#557; #421 remains In Progress for its wider 66-family ledger and was not a blocker to #463. Project #5 card status is not independently verified by this Skill.
 ## Sources of truth
 
 - Issue: https://github.com/vrassouli/Bluent/issues/463
@@ -61,7 +61,7 @@ The current browser matrix is Chrome/Edge × WebAssembly/production-published In
 
 ## Branch/release isolation
 
-All edits stay on `v3/issue-463-dropdownselect`; PR target is `bluent-v3`. Do not merge to `Dev`, `main`, stable branches or 2.x, do not publish NuGet, and do not deploy. The issue is in Review pending maintainer acceptance; Done requires an accepted/merged PR into `bluent-v3`.
+PR #610 is already merged into `bluent-v3`, and Issue #463 is closed as completed. Do not continue work on the old `v3/issue-463-dropdownselect` task branch. Future follow-up changes require a new scoped branch from current `bluent-v3`, a reviewable PR and exact-head local/hosted evidence. Never merge to `Dev`, `main`, stable branches or 2.x; do not publish NuGet or deploy.
 
 ## Internal focus-reference plumbing
 
@@ -78,4 +78,4 @@ All edits stay on `v3/issue-463-dropdownselect`; PR target is `bluent-v3`. Do no
 - Native Windows High Contrast Black and White on headed Edge / production InteractiveServer: 38/38 each. Win32 enabled both native themes; Edge exposed forced-colors: active and prefers-contrast: more, and the focused listbox showed a 2px system-colored outline. Both runs restored the initial OS state exactly (flags=126, High Contrast disabled).
 - Native NVDA 2026.3.2 on Edge / production InteractiveServer: **39/39 assertions**. The probe captures 13 actual NVDA speech-engine utterances, with all five required trigger/filter/listbox/active-option announcements matched. UI Automation confirms focus transfer to the filter and active option, Escape restores trigger focus, `aria-haspopup=listbox`, `aria-expanded=false`, and popup dismissal. Narrator/VoiceOver and physical keyboard hardware remain untested. Temporary NVDA process/profile was cleaned; the user's configuration remained unchanged.
 - Native reports/screenshots are retained under docs/v3/quality/evidence/issue-463/native-nvda/ and native-windows-high-contrast/{black,white}/. Penpot Page 80 has four editable AI-reviewed boards; this is engineering/agent self-review, not independent human signature or pixel-diff approval.
-- Coverage limits remain explicit: additional viewport sizes, all clipping-ancestor/scroll-position combinations, Narrator/VoiceOver and physical-keyboard testing are not claimed. Exact-head hosted CI passed on the current PR head; PR #610 is ready for Review.
+- Coverage limits remain explicit: additional viewport sizes, every clipping-ancestor/scroll-position combination, Narrator/VoiceOver and physical-keyboard testing are not claimed. Exact-head hosted CI passed and PR #610 merged; the component remains unreleased.

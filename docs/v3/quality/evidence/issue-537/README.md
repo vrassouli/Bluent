@@ -1,6 +1,6 @@
 # Issue #537 — Line evidence ledger
 
-> **Implementation complete on isolated unreleased v3 task branch.** Source/API, design artifacts, docs, tests and live browser/runtime evidence are recorded below. Exact-head hosted CI remains to be checked after PR creation. Native OS Contrast Themes and spoken screen-reader acceptance have not been performed.
+> **Completed and merged into bluent-v3 via PR #716 on 2026-12-20** (merge commit 7d3513949b32a49c2c78a435b53e671ffe265d87; final PR head bc56e481a3f4381ae64fe4e5398f547c089f2e2a). Issue #537 is Closed and Project #5 Status is Done. Exact hosted CI: 54 success / 7 skipped / 0 failures. Native OS Contrast Themes and spoken screen-reader acceptance have not been performed.
 
 ## Source/API and ownership audit
 
@@ -63,8 +63,12 @@ The browser pointer scenarios use the live default canvas scale. Zoom invariance
 
 The delegated review record is maintained in [issue-537.md](../../reviews/issue-537.md) and records the exact implementation commit, criteria, findings and decisions. It is an AI-performed review, not human designer or maintainer approval.
 
-Remaining external verification: obtain exact-head hosted CI from the PR after it is pushed. Project #5 stays **In progress** until a reviewable bluent-v3 PR and its exact-head checks are available. A merge into bluent-v3 is not performed by this task.
+Hosted PR #716 is merged and exact-head CI is complete (54 success / 7 skipped / 0 failures). The 68/68 browser assertions above are separate local live-runtime evidence, not a hosted four-cell matrix.
 
 ## Branch and release boundary
 
 Task branch v3/issue-537-line, created from bluent-v3 at fcbe99d94831a6f7374b6ca12440d90ca3e30e25. PR target is bluent-v3. Existing stable Dev/main/2.x branches, released packages, tags and deployments remain untouched. No package publication, release or deployment is in scope.
+
+## 2026-12-24 — Hosted merge closeout
+
+PR #716 merged into bluent-v3 as 7d3513949b32a49c2c78a435b53e671ffe265d87 from final head bc56e481a3f4381ae64fe4e5398f547c089f2e2a. Exact hosted CI: **54 success / 7 skipped / 0 failures**; Issue #537 is Closed and Project #5 is Done. The earlier hosted-CI-pending statement was a pre-PR checkpoint and is superseded. The retained 68/68 browser matrix remains separate local runtime evidence. Native OS contrast and spoken AT remain unverified.

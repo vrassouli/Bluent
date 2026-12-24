@@ -79,3 +79,7 @@ This component creates no DOM, focus target, keyboard interaction, ARIA role, or
 The editable design contract, AI-reviewed and accepted under delegated review, is in the owned Bluent v3 Penpot file, page `1af586cb-2d33-8029-8009-173384a712ae`, board `1af586cb-2d33-8029-8009-173384d852bc`. The page and board are marked AI REVIEWED · DESIGN ACCEPTED (DELEGATED). This is not an independent human designer signature or pixel-diff certification.
 
 Current automated evidence is recorded in the issue evidence log. A successful renderer test or JavaScript contract probe is not a substitute for the real Chrome/Edge × Interactive Server/WebAssembly runtime checks. Browser-emulated forced-colors is not native OS contrast certification, and DOM/AX inspection is not spoken screen-reader testing.
+
+## Integration status (2026-12-23)
+
+PR #647 merged into the unreleased `bluent-v3` branch on 2026-12-13. This source integration is not a NuGet release. The older pre-merge status in the introductory note is superseded by this reconciliation.

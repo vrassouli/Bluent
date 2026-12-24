@@ -1,6 +1,6 @@
 # Issue #518 — NavItem quality evidence
 
-> **Checkpoint: 2026-12-16 · In progress · unreleased.** This log records only actions performed in the isolated `v3/issue-518-nav-item` worktree. It does not imply merged acceptance, hosted CI, human designer sign-off or release.
+> **Completed and merged:** PR #678 merged into `bluent-v3` on 2026-12-16 (final head `6b0c99d6c0cc22d16f8414c3521e27661b089b0c`, merge `13698bff397a8d49186b78fe78b4a64e76975915`). Issue #518 is closed and Project #5 Status is `Done`. The checkpoint below records historical task-branch evidence and limitations; it is not the current in-progress status. This is unreleased v3 integration only.
 
 ## Source and design
 
@@ -42,8 +42,30 @@
 - Still pending: Edge and WebAssembly runtime; a focused small-viewport visual pass after isolating the demo shell; native keyboard focus transitions across current/regular/disabled/disclosure controls; verified theme and browser-emulated forced-colors/reduced-motion states. The existing demo has an RTL Persian host specimen, but a dedicated NavItem RTL/size matrix has not been accepted here.
 - Native Windows/macOS OS contrast and spoken Narrator/NVDA/VoiceOver testing have not been performed. AX/DOM snapshots and browser emulation do not substitute for native OS or spoken AT evidence.
 - On the previous source head `af5b7658b1267346ef9717a077a58cfd2edfa7b5`, exact-head GitHub Actions completed with **64 passing checks, 3 skipped, 0 pending and 0 failed** after rerunning two transient browser harness failures (Dialog focus timeout and native zoom cleanup). The reruns passed; they did not require changes outside the NavItem branch. The long-label wrap refinement is a subsequent local checkpoint and needs a fresh exact-head CI run after push.
-- Project #5 remains **In progress**; no merge, v2.x modification, stable publication or deployment is claimed.
+- At this historical checkpoint Project #5 was **In progress**. It was subsequently moved to **Done** after PR #678 merged on 2026-12-16. No v2.x modification, stable publication or deployment was performed.
 
 ## Review record
 
-The delegated AI review inspected all three editable Penpot boards, source/API and ownership, route recomputation, disabled semantics, current/focus/expanded states, generated styles, full Release build/test output, docs/Skill/links checks, and production-published Chrome InteractiveServer/WebAssembly probes. The focused renderer coverage guards stale `Match`/`Href` route state and disabled descendants; live probes confirm disclosure, Tab/Space/Escape, distinct focus/current indication, 320px RTL reflow and three-line wrapping for a long destination. Theme/forced-colors/reduced-motion matrix and native OS contrast/spoken AT were not independently verified. The previous head's hosted CI passed after rerunning transient failures; the final long-label refinement still requires exact-head hosted CI. Keep Project #5 In progress until that final gate is green.
+The delegated AI review inspected all three editable Penpot boards, source/API and ownership, route recomputation, disabled semantics, current/focus/expanded states, generated styles, full Release build/test output, docs/Skill/links checks, and production-published Chrome InteractiveServer/WebAssembly probes. The focused renderer coverage guards stale `Match`/`Href` route state and disabled descendants; live probes confirm disclosure, Tab/Space/Escape, distinct focus/current indication, 320px RTL reflow and three-line wrapping for a long destination. Theme/forced-colors/reduced-motion matrix and native OS contrast/spoken AT were not independently verified. PR #678 subsequently passed exact-head hosted CI (64 successful checks, 3 conditional skips, 0 failed), merged into `bluent-v3`, and Issue #518/Project #5 were closed/marked Done.
+## Post-merge disposition and current Issue #424 revalidation (2026-12-23)
+
+### Accepted integration
+
+- PR [#678](https://github.com/vrassouli/Bluent/pull/678), final head `6b0c99d6c0cc22d16f8414c3521e27661b089b0c`, merged into `bluent-v3` as `13698bff397a8d49186b78fe78b4a64e76975915` on 2026-12-16.
+- Exact-head hosted checks: **64 SUCCESS, 3 SKIPPED, 0 failed**. Issue #518 closed on 2026-12-16; actual Project #5 Status is `Done`.
+
+### Current Issue #424 revalidation
+
+- Current task head: `8c6e3570c474ac2d9ca136f03771bbbf9e1e6697`.
+- Focused `NavItemComponentTests` + `NavListRenderSemanticsTests`: **13/13**.
+- `Bluent.UI` and `Bluent.UI.Demo.Pages` Release builds: **0 warnings / 0 errors**; SCSS build passed.
+- Full Release solution build: **0 warnings / 0 errors**. Full Release tests: **1108/1108**, 0 failed / 0 skipped.
+- `NavItem.razor(.cs)`, `NavLists.razor`, `_nav-list.scss` and focused `NavItemComponentTests.cs` have no post-merge source diff in this checkout. M85 remains a corrective state/visual behavior and discovery/documentation contribution; its public CLR API has nine direct parameters and no new API after merge.
+
+### Browser and design evidence boundaries
+
+- The existing task record documents Chrome local InteractiveServer and WebAssembly interaction probes: native sibling anchor/disclosure controls, Tab/Shift+Tab, Space, Escape, disabled-item skip, visible focus outline distinct from current-route state, RTL and 320px long-label wrapping. It also documents a production-published Chrome SSR DOM/semantic smoke.
+- The old checkpoint did not record a dedicated NavItem Edge/WebAssembly matrix and did not retain per-run JSON/PNG files in the issue evidence directory. This audit did not manufacture new browser artifacts; the browser evidence remains the consolidated task log above.
+- Native Windows/macOS Contrast Themes and spoken Narrator/NVDA/VoiceOver were not tested. Browser forced-colors is emulation. Penpot Page 106 boards remain editable AI-reviewed engineering drafts; no independent human designer sign-off or pixel-diff certification is claimed.
+
+Earlier In progress / pending / unmerged wording describes only the dated pre-merge checkpoint; the accepted merge and Done status above are authoritative.

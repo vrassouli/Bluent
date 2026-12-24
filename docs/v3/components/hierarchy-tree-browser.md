@@ -2,7 +2,7 @@
 
 `HierarchyTreeBrowser` is the path-backed hierarchy browser in `Bluent.UI.Utilities`. It composes the Bluent `Tree` / `TreeItem` primitives for rendering and interaction while the consuming application owns the hierarchy data and provider.
 
-> This is the unreleased Bluent v3 reference for Issue [#491](https://github.com/vrassouli/Bluent/issues/491). The legacy `docs/components/hierarchy-utilities.md` remains the reference for released 2.x consumers. `HierarchyItemBrowser` is a separate child scope under [#539](https://github.com/vrassouli/Bluent/issues/539).
+> **Integrated into the unreleased `bluent-v3` branch.** PR [#653](https://github.com/vrassouli/Bluent/pull/653) merged on 2026-12-14. This v3 reference describes integrated source, not a released NuGet package. The legacy `docs/components/hierarchy-utilities.md` remains the reference for released 2.x consumers. `HierarchyItemBrowser` is a separate child scope under #539.
 
 ## Quick start
 

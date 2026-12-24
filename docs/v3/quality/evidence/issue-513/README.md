@@ -1,6 +1,6 @@
 # Issue #513 - CardContent verification and review evidence
 
-> Unreleased task branch: v3/issue-513-cardcontent -> bluent-v3. The records below distinguish local build/tests, real-browser emulation, hosted CI, and native-platform validation.
+> **Completed and integrated:** PR [#680](https://github.com/vrassouli/Bluent/pull/680) merged Issue #513 into `bluent-v3` on 2026-12-16 (head `c4a3f1664e44defe0daecfcf5ec7453bd3722379`; merge `aedf7fc17c8d9fde6289fa533c9b3eb745392d83`). Issue #513 is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a NuGet release. The records below distinguish local build/tests, real-browser emulation, hosted CI, and native-platform validation.
 
 ## Scope and sources
 
@@ -53,7 +53,7 @@ Browser forced-colors, reduced-motion, and touch are browser-emulation results o
 
 ## Full-solution and hosted CI gates
 
-Confirmed on the current pre-commit task-branch tree: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed 834/834 with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 510 files, Sass passed and git diff --check passed. The exact-head hosted GitHub Actions are not yet recorded; append those results after PR creation.
+Historical pre-merge M87 task-tree validation: full Bluent.sln Release build with warnings as errors succeeded with 0 warnings/0 errors; full solution Release tests passed **834/834** with 0 failed/0 skipped. Docs contract passed with 0 findings, Skills contract with 0 errors, Markdown link validation checked 510 files, Sass passed and git diff --check passed. Exact-head PR #680 hosted CI subsequently completed with **52 successes, 3 conditional skips and 0 failures**; PR #680 is merged and Issue #513 is closed / Project #5 Done.
 
 ## Delegated review and residual limits
 
@@ -73,4 +73,4 @@ After rebasing `v3/issue-513-cardcontent` onto the then-current `origin/bluent-v
 | Edge | WebAssembly | **101/101** | 0 | 200%: 10/10; 400%: 10/10 |
 | **Total** | **4 combinations** | **404/404** | **0** | **All cells passed** |
 
-Each combination retains the complete JSON report, native zoom JSON, browser screenshots and tile-layout evidence in `rebased-compatibility/{Browser}-{RenderMode}/`. All four JSON reports record 101 passing checks and zero errors. This rerun did not reproduce the earlier hosted Edge/InteractiveServer failure; the refreshed exact-head GitHub Actions run remains authoritative.
+Each combination retains the complete JSON report, native zoom JSON, browser screenshots and tile-layout evidence in `rebased-compatibility/{Browser}-{RenderMode}/`. All four JSON reports record 101 passing checks and zero errors. This rerun did not reproduce the earlier hosted Edge/InteractiveServer failure. The exact-head hosted PR #680 run completed successfully: **52 successes, 3 conditional skips, 0 failures**.

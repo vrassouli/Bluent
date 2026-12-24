@@ -64,12 +64,26 @@ In the same isolated Chrome session, the Node script navigates to the existing `
 | Simulated preference | Observed computed behavior | Interpretation |
 | --- | --- | --- |
 | `prefers-reduced-motion: reduce` | query matches; **lab Button** transition duration `0s` | Its demo-only scoped CSS has a reduced-motion rule |
-| `prefers-reduced-motion: reduce` | **real `.bui-overlay`** animation `fade-in`, duration **`0.25s`** | Overlay motion is **not suppressed** by the current demo rule. This is a concrete accessibility follow-up, not acceptable as completed reduced-motion support |
+| `prefers-reduced-motion: reduce` | **Historical 2026-10-10 observation:** real `.bui-overlay` `fade-in` duration `0.25s` | This specific finding was later corrected and re-tested against the actual Overlay and shipped CSS in Issue #457; see the superseding matrix below. |
 | `forced-colors: active` | query matches; Button background `rgb(0,0,0)`, text `rgb(255,255,255)`, surface background `rgb(0,0,0)` | Browser applied forced colors to these samples. Does **not** establish contrast, focus-outline visibility, or complete high-contrast support |
 
 **Further current Chrome evidence (2026-10-10):** after closing the overlay under forced-colors, the probe focuses the lab TextField and dispatches an actual **Shift+Tab** key event. The preceding **Preview overlay** button became active, matched `:focus-visible`, and had a computed **2px solid rgb(26,235,255)** outline. The same probe measured a ~40px high Button at desktop, a ~38px high TextField, and ~32px Button in compact mode at a **390px** viewport, with document-wide scroll width also **390px**. This demonstrates one correct forced-colors keyboard path and absence of document horizontal overflow in that scenario, **not** complete accessibility/responsiveness.
 
 The recorded `passed` from `probe_v3_dialog_theme.mjs` asserts only the **observed existing theme separation**; it must **not** be interpreted as an acceptance pass for nested themes, high contrast, keyboard behavior or reduced motion.
+
+
+### Superseding real-Overlay reduced-motion matrix (Issue #457, 2026-12-06)
+
+The October 2026 probe above is retained as a historical reproduction, not the current runtime outcome. The later Issue #457 probe opens and closes the actual Blazor Overlay using a real hit-tested pointer event and reads computed styles from the loaded/published CSS. All four retained cells pass the same three-state contract:
+
+| Browser / host | Normal preference | `prefers-reduced-motion: reduce` | Preference removed |
+| --- | --- | --- | --- |
+| Chrome / WebAssembly | `fade-in`, `0.25s` | duration `0s`, delay `0s` | restored `0.25s` |
+| Edge / WebAssembly | `fade-in`, `0.25s` | duration `0s`, delay `0s` | restored `0.25s` |
+| Chrome / production-published InteractiveServer | `fade-in`, `0.25s` | duration `0s`, delay `0s` | restored `0.25s` |
+| Edge / production-published InteractiveServer | `fade-in`, `0.25s` | duration `0s`, delay `0s` | restored `0.25s` |
+
+Each cell also verifies that the actual Overlay closes after the media-preference scenarios. The relevant assertion is named `actual Blazor Overlay honors reduced-motion in SHIPPED CSS` in each `docs/v3/quality/evidence/issue-457/{Chrome-Server,Chrome-WASM,Edge-Server,Edge-WASM}/popover-*.json` report. This closes the old reduced-motion Overlay gap for the tested component/hosts; it is not a blanket claim for every Bluent animation or native OS/AT.
 
 ## 4. Repeatable Release/Production SSR publish + static assets smoke (2026-10-11)
 

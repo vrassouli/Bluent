@@ -1,6 +1,6 @@
 # MenuItem — Bluent v3 implementation reference (#517)
 
-> **Unreleased v3 component.** This reference documents the implementation under `v3/issue-517-menuitem`, targeting `bluent-v3`. It does not replace the released 2.x consumer reference or imply a stable NuGet release.
+> **Merged into `bluent-v3` by PR #612 on 2026-12-09 · unreleased.** This reference documents the merged v3 MenuItem contract. It does not replace the released 2.x consumer reference or imply a stable NuGet release.
 
 ## Purpose and composition
 
@@ -71,4 +71,4 @@ Migration impact is recorded in [M51](../design/MIGRATION-IMPACT-LEDGER.md). The
 
 The accepted editable design is in the owned **Bluent v3 Design System** Penpot file, Page 81; board IDs and decision provenance are listed in the [design/API contract](../design/MENUITEM-DESIGN-AND-API-CONTRACT.md). Design acceptance is delegated task review, not independent human sign-off or pixel-diff certification.
 
-Focused HtmlRenderer tests cover disabled leaf/submenu semantics, enabled native links, safe attribute forwarding, visual-only Checked, Data passthrough, callback guards and unchanged public parameters. Browser evidence, exact-head CI and known limitations are tracked in the [#517 evidence ledger](../quality/evidence/issue-517/README.md).
+Focused HtmlRenderer tests cover disabled leaf/submenu semantics, enabled native links, safe attribute forwarding, visual-only Checked, Data passthrough, callback guards and unchanged public parameters. PR #612 merged from exact head `c21089ad44355f5ff191f5f4824a6ae86fb058dc`; exact-head CI passed 13/13 workflows and the four-cell Chrome/Edge × WASM/production InteractiveServer probe passed 108/108. Native Windows Contrast, spoken AT, pixel-diff and independent third-party designer sign-off are not claimed. Current and retained evidence are tracked in the [#517 evidence ledger](../quality/evidence/issue-517/README.md).

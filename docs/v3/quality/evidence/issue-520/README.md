@@ -1,5 +1,7 @@
 # Issue #520 — TreeItem acceptance evidence
 
+> **Completed and integrated:** PR [#681](https://github.com/vrassouli/Bluent/pull/681) merged Issue #520 into `bluent-v3` on 2026-12-16 (final head `6f5ed42246a5dc29ae4dedc6d181bcd3ab865a92`; merge `41a42985da7702c1d1c7e4209d866bef907d4f75`). Issue #520 is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable 2.x/NuGet release.
+
 ## Scope
 
 - Independent TreeItem row design/reference and runnable dedicated showcase.

@@ -1,6 +1,6 @@
 # Bluent v3 TileLayout — Issue #481 task Skill
 
-> **Unreleased v3 development component.** Use this Skill only for the TileLayout v3 task branch/PR targeting `bluent-v3`. The existing 2.x [TileLayout reference](../../../docs/components/tile-layout.md) remains authoritative for released consumers.
+> **Merged into the unreleased v3 integration branch.** PR [#643](https://github.com/vrassouli/Bluent/pull/643) merged into `bluent-v3` on 2026-12-13 (merge commit `839357aab37f0dc64b9881ff72cdf05b27aaca37`); evidence closeout PR [#645](https://github.com/vrassouli/Bluent/pull/645) merged the same day (merge commit `22dd0743a90fbee339795233d8f4440fda8940de`). The v3 NuGet package remains unreleased; the existing 2.x [TileLayout reference](../../../docs/components/tile-layout.md) remains authoritative for released consumers.
 
 ## Sources of truth
 

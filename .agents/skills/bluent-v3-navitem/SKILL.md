@@ -1,6 +1,6 @@
 # Bluent v3 NavItem — Issue #518 task Skill
 
-> Unreleased child-component work on `v3/issue-518-nav-item`, targeting `bluent-v3`. Do not apply this Skill to the released 2.x package; its existing NavList reference remains authoritative.
+> **Completed and integrated:** PR [#678](https://github.com/vrassouli/Bluent/pull/678) merged into `bluent-v3` on 2026-12-16 (final PR head `6b0c99d6c0cc22d16f8414c3521e27661b089b0c`, merge commit `13698bff397a8d49186b78fe78b4a64e76975915`). Issue [#518](https://github.com/vrassouli/Bluent/issues/518) is closed and Project #5 Status is `Done`. This is unreleased v3 integration, not a stable 2.x or NuGet release; existing 2.x NavList documentation remains authoritative for released consumers.
 
 ## Sources of truth
 
@@ -51,4 +51,12 @@ HtmlRenderer is not browser/focus evidence. Record real browser/renderer/viewpor
 
 ## Release boundary
 
-Keep the task isolated on `v3/issue-518-nav-item`, PR base `bluent-v3` only. Do not merge into `Dev`/`main`, publish NuGet, update stable assets or deploy. Project #5 must remain `In progress` until a reviewable PR and evidence exist; `Done` only follows accepted merge into `bluent-v3`.
+Historical task branch `v3/issue-518-nav-item` was merged through PR #678 into `bluent-v3`. This completed issue does not authorize merging to `Dev`/`main`, NuGet publication, stable assets, tags or deployment. Any further changes require a separately scoped issue/branch.
+## Completion record — 2026-12-23 audit
+
+- PR #678 final head: `6b0c99d6c0cc22d16f8414c3521e27661b089b0c`; merged into `bluent-v3` as `13698bff397a8d49186b78fe78b4a64e76975915` on 2026-12-16.
+- Exact-head hosted CI: **64 successful, 3 conditional skips, 0 failed**. Issue #518 was closed on 2026-12-16; Project #5 Status is `Done`.
+- Current Issue #424 validation at task head `8c6e3570c474ac2d9ca136f03771bbbf9e1e6697`: focused `NavItemComponentTests` + `NavListRenderSemanticsTests` **13/13**; `Bluent.UI` and Demo.Pages Release builds **0 warnings / 0 errors**; SCSS build passed; full Release solution build **0 warnings / 0 errors** and full tests **1108/1108**, 0 failed / 0 skipped.
+- NavItem source, shared NavList Sass, NavLists showcase and focused NavItem tests have no diff after merge `13698bff...` in the current #424 checkout.
+- Retained task browser evidence is Chrome-focused: local InteractiveServer and WebAssembly probes, keyboard disclosure/Tab/Space/Escape, and 320px LTR/RTL/long-label checks; a production-published Chrome SSR semantic/DOM smoke was also recorded. The issue folder contains a consolidated README, not per-run JSON/PNG captures. No Edge-specific NavItem run, native Windows/macOS Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off or pixel-diff certification is claimed.
+- Penpot Page 106 remains an editable AI-reviewed engineering draft. No stable 2.x/NuGet release or deployment is part of #518.

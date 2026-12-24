@@ -1,6 +1,6 @@
 # Bluent v3 TreeItem — Issue #520 Skill
 
-This Skill applies to the independent TreeItem child-component documentation/showcase task on v3/issue-520-treeitem, targeting bluent-v3. It does not replace the released 2.x Tree consumer reference or the parent Tree implementation delivered by #477.
+**Completed and integrated:** PR [#681](https://github.com/vrassouli/Bluent/pull/681) merged Issue #520 into `bluent-v3` on 2026-12-16 (final PR head `6f5ed42246a5dc29ae4dedc6d181bcd3ab865a92`; merge `41a42985da7702c1d1c7e4209d866bef907d4f75`). Issue #520 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; it does not replace the released 2.x Tree consumer reference or the parent Tree implementation delivered by #477.
 
 ## Sources
 
@@ -47,4 +47,13 @@ For browser acceptance, exercise /components/tree-items in Chrome and Edge with 
 
 ## Branch and release boundary
 
-All work stays on v3/issue-520-treeitem; PR base is bluent-v3 only. Do not merge to Dev/main, modify 2.x docs/assets, publish stable NuGet, tag, release or deploy. Project #5 follows Backlog -> Ready -> In progress -> Review -> Done. Do not mark Done before accepted merge into bluent-v3.
+Historical task branch `v3/issue-520-treeitem` was merged into `bluent-v3` via PR #681; no further implementation is pending for #520. This is v3 integration only, not a stable 2.x/NuGet release. Never merge other v3 work into Dev/main, modify released 2.x docs/assets, publish, tag, release or deploy without explicit final approval.
+
+## Post-merge audit (2026-12-23)
+
+- Exact-head PR #681 CI: **52 successes, 4 conditional skips, 0 failures**. Issue #520 is closed and Project #5 Status is `Done`.
+- Current checkout `TreeRenderSemanticsTests`: **8/8**; the historical M89 full Release solution build had **0 warnings / 0 errors**, and full Release solution tests passed **824/824** with no skips. Demo.Pages and Demo.SSR Release builds were clean.
+- The dedicated TreeItem child-route browser matrix remains **70/70** across Chrome/Edge × WebAssembly/production InteractiveServer (17/17 per WASM cell; 18/18 per Server cell; Server SignalR WebSocket 101). This is separate from inherited Tree #477 family coverage.
+- No post-merge diff exists in `TreeItem.razor(.cs)`, TreeItem styles, `TreeRenderSemanticsTests.cs` or `TreeItems.razor`. The only later TreeItem-related tracked source diff is `TreeItemShowcase.razor`, committed by PR #743 / Issue #421 (component Demo route/API coverage); it is not an M89 change. No CLR/API, CSS, JS, token, package or dependency change is attributable to #520.
+- Preserve Tree as sole owner of root semantics, accessible name, visible-item order, roving focus, keyboard navigation, hierarchy metadata and shared DnD context. TreeItem remains a child-row primitive.
+- Residual limits: no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical touch, exhaustive DnD gestures, screenshot pixel-diff or independent human designer sign-off. Penpot page 110 is an editable AI-authored engineering proposal, not a human approval.

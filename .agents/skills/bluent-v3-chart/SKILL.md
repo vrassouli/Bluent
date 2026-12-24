@@ -1,6 +1,6 @@
 # Bluent v3 Chart composition — task Skill
 
-> Unreleased work for Issue #486. Use only on v3/issue-486-chart-composition targeting bluent-v3. Existing 2.x Chart/Gauge documentation remains authoritative for released consumers.
+> **Merged into the unreleased v3 integration branch.** PR [#651](https://github.com/vrassouli/Bluent/pull/651) merged into `bluent-v3` on 2026-12-14 as `85e5e738f621c4ab854ef463054d15f0195084b5`; final PR head `384e8f48ec592115e9e1f39ec0ee85fd8d70c3cd` passed 11/11 hosted workflows. The v3 NuGet package is not released; existing 2.x Chart/Gauge docs remain authoritative for released consumers.
 
 ## Sources of truth
 
@@ -82,3 +82,7 @@ All code, docs, Skills, generated JS and tests remain on v3/issue-486-chart-comp
 - Keep canvas `max-inline-size: 100%`. Preserve the default aspect ratio with `block-size: auto` when consumer `Style` does not specify `height` or `block-size`. An explicit consumer height is marked with `data-bui-chart-custom-height="true"` and remains authoritative.
 - Theme MutationObserver must ignore style changes limited to Chart.js layout properties (`width`, `height`, `display`, `box-sizing`), but continue to observe genuine style/class/theme changes. Chart.js itself owns its responsive ResizeObserver; avoid adding duplicate global resize listeners.
 - The compatibility browser probe checks actual canvas bounds against the parent at 200% and 400% root-font scaling, not just document scroll width.
+
+## Merge reconciliation (2026-12-23)
+
+PR #651 is merged into `bluent-v3` as `85e5e738f621c4ab854ef463054d15f0195084b5`. The final PR head `384e8f48ec592115e9e1f39ec0ee85fd8d70c3cd` passed 11/11 hosted workflow runs. Historical branch-specific wording below describes the original task execution, not an open PR. The source remains unreleased as a NuGet package.

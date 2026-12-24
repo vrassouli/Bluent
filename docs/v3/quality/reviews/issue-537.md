@@ -2,13 +2,13 @@
 
 **Review type:** delegated AI technical, architecture, compatibility, design-contract and accessibility review. This is not a human code review, maintainer approval, independent designer sign-off, native contrast certification or spoken assistive-technology acceptance.
 
-**Reviewed branch:** v3/issue-537-line (PR target: bluent-v3).
+**Merged PR:** #716 targeting bluent-v3; final PR head bc56e481a3f4381ae64fe4e5398f547c089f2e2a; merge commit 7d3513949b32a49c2c78a435b53e671ffe265d87 (2026-12-20).
 
-**Implementation commit reviewed:** 30fe89b5b9923db91cb4681a5f658820bdd88fdb.
+**Final accepted implementation:** PR #716 final head bc56e481a3f4381ae64fe4e5398f547c089f2e2a, merged into bluent-v3 as 7d3513949b32a49c2c78a435b53e671ffe265d87.
 
 **Base commit:** fcbe99d94831a6f7374b6ca12440d90ca3e30e25.
 
-**Issue / Project:** [#537](https://github.com/vrassouli/Bluent/issues/537) · [Bluent Project #5](https://github.com/users/vrassouli/projects/5), status remains In progress pending the PR and exact-head hosted CI.
+**Issue / Project:** [#537](https://github.com/vrassouli/Bluent/issues/537) is **Closed**; Project #5 Status is **Done**.
 
 ## Review scope and criteria
 
@@ -85,8 +85,12 @@ Across the four cells: **68/68 browser assertions passed**, with zero runtime ex
 
 ## Residual acceptance gates
 
-1. Exact-head hosted GitHub CI must be obtained after the branch is pushed and its PR is created. This AI review does not claim remote CI has run.
+1. Exact final-head hosted PR #716 CI completed: **54 success / 7 skipped / 0 failures**. This is separate from the retained local real-browser matrix (68/68).
 2. The Penpot page remains Engineering Design Draft. A human design sign-off is not claimed.
 3. Native OS contrast and spoken screen-reader acceptance, and formal screenshot pixel-diff, were not performed. The retained browser checks are real DOM/runtime interaction checks plus browser media emulation.
 
-The implementation-level technical findings above are resolved. The branch must remain in Project #5 **In progress** until its bluent-v3 PR and exact-head CI are available; move it to **Review** only when those are ready. Do not mark the issue Done until the PR is accepted and merged into bluent-v3. No merge, release, package publication, tag or deployment is authorized by this review.
+The implementation-level technical findings are resolved. PR #716 is merged into bluent-v3, Issue #537 is Closed, and Project #5 is Done. This remains an unreleased v3 integration; no stable/2.x package publication, tag, release or deployment occurred. Native OS contrast, spoken AT and formal pixel-diff/human design approval remain unverified.
+
+## 2026-12-24 — Hosted merge closeout
+
+PR #716 merged into bluent-v3 on 2026-12-20 as 7d3513949b32a49c2c78a435b53e671ffe265d87 from final PR head bc56e481a3f4381ae64fe4e5398f547c089f2e2a. Exact hosted CI completed with **54 success / 7 skipped / 0 failures**. Issue #537 is Closed and Project #5 is Done. The earlier pending-hosted-CI and In-progress statements in this review are pre-merge checkpoints and are superseded. The 68/68 live browser assertions are separate local runtime evidence; they are not attributed to hosted CI.

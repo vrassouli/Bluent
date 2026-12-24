@@ -2,7 +2,7 @@
 
 ## Review status
 
-Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed. PR: [#714](https://github.com/vrassouli/Bluent/pull/714), target `bluent-v3`. Exact reviewed PR head: `22ab9e61f1dac9abde028ba4818f6c6aaf12b3e1` (branch `v3/issue-536-yscale`, base `bluent-v3` at `2c2ad004ef3506863b68bcf45e2af1acbf0e0956`). Hosted exact-head checks are all green: compatibility browser matrix, both YScale Chrome/Edge WebAssembly jobs, Component Lab Pilot (4/4 browser/render modes), Release Quality Gate, docs, skills, public inventory, package boundary and baseline browser jobs. PR merge state: CLEAN / MERGEABLE. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
+Implementation, local validation and delegated technical/design review complete. Review provenance is AI-performed. PR #714 merged into bluent-v3 on 2026-12-19 as fcbe99d94831a6f7374b6ca12440d90ca3e30e25; final PR head: 6804b17b365d7a377ecaab84e69a6b0660c83870. Issue #536 is Closed and Project #5 Status is Done. Exact final-head hosted checks: 56 success / 6 skipped / 0 failures; both YScale Chrome/Edge WebAssembly jobs and Component Lab four browser/render modes passed. No human GitHub approval, independent designer signature, native OS accessibility test or spoken AT result is claimed.
 
 ## Reviewed scope
 

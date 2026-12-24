@@ -1,8 +1,8 @@
 # MenuItem #517 — verification ledger
 
-## Implementation checkpoint — 2026-12-09
+## Final merged-head verification — 2026-12-09
 
-- Branch: `v3/issue-517-menuitem`, based on `bluent-v3` after MenuList #462 PR #611 merged as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`.
+- Implementation branch: `v3/issue-517-menuitem`, based on `bluent-v3` after MenuList #462 PR #611 merged as `d68c3335449bc3fa793ee9c1ed28f0497bf6fe0f`. PR #612 then merged this implementation on 2026-12-09 as `ce77f1eab84f202693ad9dc4a7dec5cf4077dd49` from exact head `c21089ad44355f5ff191f5f4824a6ae86fb058dc`; Issue #517 is closed/completed.
 - Focused MenuItem HtmlRenderer tests: **7/7 passed**.
 - Menu and MenuList renderer regression tests: **9/9 passed**.
 - Full Release solution test suite: **505/505 passed**.
@@ -36,9 +36,13 @@ Assertions cover:
 
 The initial probe measured the surface during its CSS entrance transform, producing a transient 5px false overflow in two RTL samples. The probe now waits for the transition to settle before measuring; all final cells pass. Root-menu setup uses a real CDP pointer click and waits for the final `aria-expanded=true` state, including InteractiveServer.
 
-## Remaining acceptance limits
+## Acceptance limits after merge
 
-- These are local real-browser results. Exact-head GitHub Actions on the pushed PR must repeat the four cells before merge.
+- Exact-head GitHub Actions for `c21089ad44355f5ff191f5f4824a6ae86fb058dc` passed **13/13 workflows**; all four Chrome/Edge × WASM/production InteractiveServer cells passed 27/27 assertions (108/108 total).
 - Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver output and pixel-diff certification are not claimed. A browser DOM/ARIA inspection is not spoken screen-reader acceptance.
 - No independent third-party human designer sign-off is claimed; the editable Penpot Page 81 boards and delegated 2026-12-07 design/API decision are recorded in the component contract.
-- No stable `Dev`/`main`, 2.x package, release or deployment is changed. MenuItem v3 remains unreleased until an accepted PR is merged into `bluent-v3`.
+- PR #612 is merged and Issue #517 is closed/completed. Project #5 card status is not independently verified in this audit. MenuItem v3 remains unreleased; no stable `Dev`/`main`, 2.x package, release or deployment is changed.
+
+## Merge and issue status reconciliation
+
+PR #612 merged into `bluent-v3` on 2026-12-09 as `ce77f1eab84f202693ad9dc4a7dec5cf4077dd49` from exact head `c21089ad44355f5ff191f5f4824a6ae86fb058dc`. GitHub Actions for that exact head completed **13/13 workflows successfully**. Issue #517 metadata is closed/completed. Its body still contains earlier draft-era wording that calls the design boards DRAFT, Project #5 Backlog and keyboard behavior unaccepted; this body text is stale relative to PR #612 and the completed issue metadata. Do not infer the Project #5 card status from issue closure. The merged PR's acceptance limits remain in force: native OS contrast, spoken AT, independent third-party designer signature and pixel-diff are not claimed.

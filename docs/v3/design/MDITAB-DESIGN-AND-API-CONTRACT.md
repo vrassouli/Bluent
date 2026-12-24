@@ -1,6 +1,6 @@
 # MdiTab / MdiTabList — design and API contract (#492)
 
-**Status:** implementation and delegated AI engineering/design review recorded; task-specific runtime checks complete; unreleased pending task-PR integration. This is an AI-authored engineering design, not an independent human designer sign-off or pixel-diff certification.
+**Status:** implementation and delegated AI engineering/design review accepted; PR #659 merged into `bluent-v3` on 2026-12-15 and Issue #492 closed. This remains unreleased v3 integration, not a stable 2.x package or NuGet release. This is an AI-authored engineering design, not an independent human designer sign-off or pixel-diff certification.
 
 ## Authoritative design artifact
 
@@ -75,3 +75,6 @@ The dedicated component extension is specified in [MDI reorder design/API contra
 - Source/shared-token review checked semantic roles, forced-colors system-value conventions and reduced-motion conventions. Native Windows High Contrast Black was also verified in headed Edge on the Production InteractiveServer host: 18/18 assertions, native forced-colors and prefers-contrast active without DevTools media emulation, visible 2px focus rings on both selected MDI tab and Close action, 30-cycle lifecycle soak, and exact restoration of the original Windows flags/scheme. Spoken assistive-technology output remains unverified.
 - The owned Penpot boards were inspected and compared with rendered runtime states as an AI-performed engineering/design review; this does not establish pixel-diff certification or independent human designer sign-off.
 - Production Chrome and Edge InteractiveServer probes pass 15/15 at product source commit `7f81e0d10611861dde1d29f0370ad9c2a58128b6`; each includes 3 warm-ups plus 30 real open/close cycles and verifies tab/DOM counts return within the documented bound. See the retained issue evidence README and JSON reports.
+## Integration status and later M109 scope (2026-12-23)
+
+PR #659 final head `cd987783800704055cd99f8270e99349d3d74362` was merged to `bluent-v3` as `beecb54a058ea8f70c05b38eede3ab5d71b2fdac`; Issue #492 closed on 2026-12-15. The M79 API baseline is the `MdiTabList` parameter set `TabChanged`, `Class`, `EmptyContent`, and the `MdiTab` parameter set `ComponentType`, `TabId`, `Parameters`, `CommandManager`, `Class`, plus public `Document`. Accessible reordering is a subsequent additive enhancement under M109 / Issue #540 / PR #708 (merge `8b3af0ea26de5645192aa306ccf4e75bbee0a131`, 2026-12-19): `Reorderable`, `TabOrder`, `TabOrderChanged`. Those parameters are not part of #492. The design remains an AI-authored engineering review, not independent human designer sign-off or pixel-diff certification.

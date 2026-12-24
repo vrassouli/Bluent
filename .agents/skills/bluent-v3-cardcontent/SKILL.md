@@ -1,6 +1,6 @@
 # Bluent v3 CardContent — Issue #513 task Skill
 
-> **Unreleased v3 task-branch work.** Use only for Issue #513 on v3/issue-513-cardcontent, targeting bluent-v3. This is not a released v3 API. For installed 2.x NuGet consumers, continue using the existing 2.x Card documentation and Bluent Skill. Never recommend installing an unreleased package.
+> **Completed and integrated:** Issue #513 was closed and Project #5 Status is `Done` after PR [#680](https://github.com/vrassouli/Bluent/pull/680) (final head `c4a3f1664e44defe0daecfcf5ec7453bd3722379`, merge `aedf7fc17c8d9fde6289fa533c9b3eb745392d83`) merged into `bluent-v3` on 2026-12-16. This remains unreleased v3 integration; existing 2.x Card documentation and packages remain authoritative for released consumers.
 
 ## Sources of truth
 
@@ -55,4 +55,4 @@ Use the actual GitHub Project #5 status sequence Backlog → Ready → In progre
 
 ## Review status
 
-The product wrapper/API/CSS remains intentionally unchanged; the issue closes the missing independent component contract, demo, design, tests and migration documentation. Eleven focused HtmlRenderer/reflection tests have passed. The live Chrome/Edge x WebAssembly/production InteractiveServer matrix passed 96/96 assertions with zero runtime errors and zero failed network responses; four JSON reports and 16 screenshots are retained under docs/v3/quality/evidence. Demo.Pages and Demo.SSR Release builds have passed with warnings treated as errors. Native OS contrast-theme, physical touch-device and spoken AT testing are not claimed. The final solution Release build passes with 0 warnings/errors and all 834 solution tests pass; docs contract, Skill contract, 510 Markdown links, Sass and diff checks pass. Exact-head hosted PR CI remains before Review.
+The product wrapper/API remains intentionally unchanged; the issue closes the missing independent component contract, demo, design, tests and migration documentation. The focused HtmlRenderer/reflection suite passed **11/11** on the current checkout. The live Chrome/Edge x WebAssembly/production InteractiveServer matrix passed **96/96**, with zero runtime errors and zero failed network responses; four JSON reports and 16 screenshots are retained under the issue evidence folders. Demo.Pages and Demo.SSR Release builds passed with warnings treated as errors. The historical full Release solution build passed with 0 warnings/errors and all **834/834** solution tests passed on the M87 task tree. Exact-head hosted PR #680 CI completed with **52 successes, 3 conditional skips and 0 failures**. Issue #513 is closed and Project #5 Status is `Done`. Native OS contrast-theme, physical touch-device and spoken AT testing are not claimed.

@@ -1,6 +1,6 @@
 # DataGridColumn — design and API contract (#508)
 
-> Working status: implementation in progress on v3/issue-508-datagrid-column; unreleased. This issue owns the declarative column contract; DataGrid root, row virtualization and keyboard semantics remain in #474.
+> **Implementation accepted and integrated:** PR #673 merged into `bluent-v3` on 2026-12-15 as `10c1f1d83c515220d8aab0e1ea3150e62955033f` (final PR head `5c51fb5633c1a0d76ab8699deaec12d1e76293f7`). Issue #508 is closed and Project #5 Status is `Done`. The Penpot boards remain editable engineering design artifacts, not independent human designer sign-off or a pixel-diff baseline.
 
 ## Design provenance
 

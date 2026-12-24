@@ -1,6 +1,6 @@
 # DrawingCanvas design and API contract — Issue #510
 
-> **Status: AI-reviewed engineering proposal.** The design boards are editable Penpot artifacts, not an independent human designer sign-off or pixel-diff baseline. This task is isolated to v3/issue-510-drawing-canvas and targets bluent-v3; it is unreleased.
+> **Implementation accepted and integrated:** PR #679 merged Issue #510 into `bluent-v3` on 2026-12-16 as `a977683bdd739f70815edd193cd18b286afac841` (final PR head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`). Issue #510 is closed and Project #5 Status is `Done`. Penpot boards remain editable AI-authored engineering proposals, not independent human designer sign-off or a pixel-diff baseline. This is unreleased v3 integration.
 
 ## Design provenance
 
@@ -68,10 +68,18 @@ Exact types/defaults, inherited attributes, runtime events/methods and consumer 
 
 - [x] Four editable issue-specific Penpot boards exist on owned page 108.
 - [x] API and component ownership are audited against the source, #488 and #503.
-- [ ] External Fit toolbar action and polite status message compile and run in /components/drawing-canvases.
-- [ ] Responsive consumer chrome is verified at 320, 390, 768 and desktop widths.
-- [ ] LTR and Persian RTL retain identical graph-space element coordinates.
-- [ ] Light/Dark, keyboard focus, forced-colors and reduced-motion evidence is recorded with exact environment boundaries.
-- [ ] Build, tests, docs/Skill contracts and exact-head hosted CI are green.
+- [x] External Fit toolbar action and polite status message compile and run in `/components/drawing-canvases` (Edge Debug WebAssembly probe, 9/9).
+- [x] Responsive consumer chrome is verified at 320, 390, 768 and desktop widths (Edge viewport emulation).
+- [x] LTR and Persian RTL retain identical graph-space element coordinates (the Edge probe compares model bounds before/after RTL).
+- [x] A named/focusable SVG host is present; browser-emulated forced-colors and reduced-motion queries activate (Edge probe, 9/9).
+- [ ] Light/Dark parity and visible focus-ring appearance are verified with retained visual evidence; these were not demonstrated by the M86 browser report.
+- [x] Build, focused/full tests, docs/Skill contracts and exact-head hosted CI are green (PR #679: 51 successful, 3 conditional skips, 0 failed).
 
 The review record must name the exact commit and list evidence separately by source, build, renderer tests, browser, OS contrast and assistive technology. Do not represent this engineering proposal as human design approval or a pixel-diff certification.
+## Post-merge disposition and current Issue #424 verification (2026-12-23)
+
+- PR #679 final head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`; merged into `bluent-v3` as `a977683bdd739f70815edd193cd18b286afac841` on 2026-12-16. Exact-head hosted CI: **51 successful, 3 conditional skips, 0 failed**. Issue #510 closed 2026-12-16; Project #5 Status is `Done`.
+- The retained Edge Debug WebAssembly probe is **9/9**, with zero runtime exceptions. JSON/PNG are retained under `docs/v3/quality/evidence/issue-510/runtime/` and copied byte-for-byte to `docs/v3/quality/evidence/issue-424/runtime/m86-drawing-canvas/`.
+- Current #424 task head at revalidation: `a3f2208c458622a95fcbc4bad583e7fc81a8fae2`. Focused DrawingCanvas consumer/Fit/renderer tests: **23/23**; `Bluent.UI.Diagrams` and Demo.Pages Release builds: **0 warnings / 0 errors**.
+- Source attribution since PR #679 merge: `DrawingCanvas.razor.cs` later changed under #537 (Line segment hit-testing); `DrawingCanvases.razor` later changed under #421 (demo route/API coverage). Neither change is attributed to #510. The #510 task itself does not add a new public DrawingCanvas CLR parameter or package dependency.
+- Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical-device touch, independent human designer sign-off and pixel-diff certification are not claimed. Forced-colors/reduced-motion and viewport widths are browser emulation. The separate Light/Dark and visible focus-ring matrix remains unchecked above.

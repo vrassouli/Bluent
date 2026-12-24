@@ -1,6 +1,6 @@
-﻿# Issue #525 — ActionCardGroup acceptance evidence
+# Issue #525 — ActionCardGroup acceptance evidence
 
-Captured on 2026-12-17 from the isolated v3/issue-525-actioncardgroup branch.
+Captured on 2026-12-17 from the isolated implementation branch `v3/issue-525-actioncardgroup`; PR #691 and its documentation follow-up PR #693 are now merged into `bluent-v3`. Issue #525 is closed and Project #5 Status is `Done`.
 
 ## Published browser matrix
 
@@ -44,4 +44,4 @@ Release builds previously completed with zero warnings/errors for Bluent.UI, Blu
 Docs/Skill/Markdown validators: zero findings.
 Sass build: passed.
 
-The full Release solution build and test run are tracked separately before this issue can enter Review.
+Post-merge closeout: implementation PR #691 final head `c73cf835ec1ead5ab72225ff9c4561f15e7f9a70` merged as `f3078dc6a0a5c73ba26f8272c7b2f9d6411eb184`; exact CI **52 success / 4 conditional skips / 0 failures**. Documentation PR #693 final head `64e367bafd740ebac974658d10824661efa2160a` merged as `856426939ca264f06a29a2106b499039465bf19`; exact CI **40 success / 4 conditional skips / 0 failures**. Historical full Release solution build **0 warnings / 0 errors**, full solution tests **888/888**. Both PRs are integrated; no stable 2.x/NuGet release is implied.

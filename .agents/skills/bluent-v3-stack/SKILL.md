@@ -59,4 +59,9 @@ Verified on this task branch: full Release solution build 0 warnings / 0 errors;
 
 - Released 2.x consumers: use the [existing 2.x Stack reference](../../../docs/components/stack.md) and [legacy consumer Skill](../bluent/SKILL.md).
 - v3 development: use the [canonical component router](../bluent-v3/COMPONENT-ROUTER.md), [v3 Stack record](../../../docs/v3/components/stack.md) and [migration impact M41](../../../docs/v3/design/MIGRATION-IMPACT-LEDGER.md).
-- Do not recommend installing a new package, invent a stable version, or claim this task is released before the PR is accepted and merged into `bluent-v3`.
+- PR #595 is already merged into `bluent-v3`; that integration does not make Stack a stable NuGet release. Do not recommend a stable package version or claim the Bluent v3 release before the separate release decision.
+
+
+## Issue #424 source/API audit update — 2026-12-23
+
+Implementation PR #595 and documentation handoff PR #596 are both merged into bluent-v3 (2026-12-05). This completes the task integration; it does not mean Stack is available in a stable NuGet release. Aggregate API review confirms the only two new direct consumer parameters are nullable HorizontalGap and VerticalGap; inherited DisposeAsync/Tooltip/base contracts are not new Stack API. Current Release Stack renderer tests are 11/11 and Stack source guards are 6/6 on the Issue #424 review baseline. Edge, Dark, browser forced-colors, native OS contrast, spoken AT and pixel-diff remain unverified in the retained issue-specific runtime evidence.

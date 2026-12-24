@@ -34,3 +34,13 @@ Each report has zero failed assertions, zero runtime errors and an owned-browser
 See the per-run reports and images in Chrome-WASM/, Edge-WASM/, Chrome-Server/ and Edge-Server/.
 
 See the design and native accessibility acceptance README for the actual Windows Contrast Themes captures, the NVDA Speech Viewer excerpt and the exact restoration checks.
+## Final merge and M122-M124 closeout
+
+- PR #599 merged into bluent-v3 on 2026-12-06 at 08:08:20 UTC; final head fe618a0116189b5652363e7822183de8bbb61678; merge 784738166eae915f7dc1a34c0e3f76a914355694.
+- Issue #457 Closed; Project #5 Done.
+- Exact-head hosted CI: 56/56 successful, 0 skipped / 0 failed / 0 pending. Task Skill records full Release tests 467/467.
+- M122: generic click-trigger disclosure state is managed only where the corresponding ARIA attribute is absent; author-owned aria-expanded / aria-controls are preserved. Hover/focus Tooltip triggers are excluded from generic disclosure state; their description association is separate.
+- M123: one child destroy removes only that trigger's handlers, owned ARIA, timers, observers and autoUpdate. Shared document Escape listener remains while any sibling is open; manager-wide dispose() is a separate final-owner operation.
+- M124: real Windows High Contrast Black/White and NVDA 2026.3.0.58174 Speech Viewer acceptance were performed; retained under acceptance-2026-12-06/. Original OS and NVDA settings were restored. No Narrator/VoiceOver or blanket library WCAG claim.
+- Four Page 76 Penpot boards received delegated AI/agent review; this is not independent human sign-off or pixel-diff certification.
+- Full review: docs/v3/quality/reviews/issue-457.md; native details: acceptance-2026-12-06/README.md.

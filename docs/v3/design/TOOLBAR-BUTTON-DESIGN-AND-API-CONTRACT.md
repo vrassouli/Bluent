@@ -1,6 +1,6 @@
 # ToolbarButton — design and API contract (#522)
 
-> **Editable Penpot design complete · delegated AI design review complete · implementation in progress · unreleased.** PR target is `bluent-v3` only.
+> **Integrated into `bluent-v3` via PR #686 · delegated AI design review complete · unreleased.** Penpot boards remain editable engineering artifacts; no independent human designer sign-off or pixel-diff certification is claimed.
 
 ## Design provenance
 

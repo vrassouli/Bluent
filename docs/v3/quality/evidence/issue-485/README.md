@@ -133,3 +133,11 @@ dotnet test tests/RegexSampleGeneratorTest/RegexSampleGeneratorTest.csproj \
 ## Release isolation
 
 All changes are confined to `v3/issue-485-audiocapture` and target `bluent-v3`. No stable `Dev`/`main` branch, released 2.x docs/assets, NuGet package, deployment or stable demo was changed or published. Issue #485 is in Review with PR #649 targeting `bluent-v3`; it remains unreleased until the rebased exact-head checks pass and the PR is accepted and merged into `bluent-v3`. Project #5 must move to Done only after that merge.
+
+## Merge and migration-ledger reconciliation (2026-12-23)
+
+GitHub confirms PR #649 merged into `bluent-v3` on 2026-12-14 as `a6bd1d4bea28485ea4d08e8a1bc4eeddac0e4cd3`. Final PR head `8c295c2eed4c7f5b29ded37a037d4ff73e14af29` passed 14/14 hosted workflows. Earlier status text above describing PR #649 as “in Review”, awaiting merge, or exact-head CI is a historical pre-merge checkpoint and is superseded by this reconciliation.
+
+The correct current Migration Impact Ledger mapping is **M74**. Older paragraphs in this evidence snapshot that attribute AudioCapture to M73 were written during an earlier ledger-number collision and are stale; M73 is Chart composition, M74 is AudioCapture, and M75 is HierarchyTreeBrowser. The migration ledger, canonical component reference, task Skill and the Issue #424 audit all use M74.
+
+The v3 source is integrated into `bluent-v3` but is not released as a NuGet package. No stable 2.x branch, package, tag or deployment was changed. This reconciliation does not claim a Project #5 status transition.

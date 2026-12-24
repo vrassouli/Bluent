@@ -1,6 +1,6 @@
 # DateField — v3 implementation record (#438)
 
-> **Merged into bluent-v3 via PR #569; unreleased.** This page records the integrated v3 source. It is not released consumer guidance. The existing [2.x DateField reference](../../components/date-field.md) remains authoritative for shipped packages.
+> **Merged into bluent-v3 via PR #569 on 2026-11-28; Issue #438 is Closed and Project #5 is Done. Unreleased v3 only.** This page records the integrated v3 source, not released consumer guidance. The existing [2.x DateField reference](../../components/date-field.md) remains authoritative for shipped packages. See the [issue acceptance review](../quality/reviews/issue-438.md) and [retained evidence index](../quality/evidence/issue-438/README.md).
 
 ## Identity and design status
 

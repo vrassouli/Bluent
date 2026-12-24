@@ -1,5 +1,8 @@
 # #418 · Existing typography token and error-state research
 
+> **Current status (2026-12-23):** the interim Segoe UI-first font-continuity policy is maintainer-approved and the #418 foundation is complete. PR #500 merged 2026-11-25 and PR #575 merged 2026-11-29 into `bluent-v3`; see the [#418 completion record](ISSUE418-COMPLETION-READINESS-2026-11-29.md). The 2026-10-11 “not approved / not implemented” and PR #500 Draft text below is historical. The source contract still does **not** approve a universal Persian fallback, optical glyph parity, OS IME composition or spoken AT.
+
+
 **Update 2026-10-15:** The formerly unavailable native editable
 Persian/Latin research board now EXISTS in the correct Penpot Bluent v3
 Design System file: page 42
@@ -54,4 +57,4 @@ The updated Chrome/CDP test passes **144/144 in both actual WebAssembly and publ
 - The editable Persian/Latin typography board has been authored, exported and inspected in the **correct Penpot file**. Still required: explicitly approve the fallback-family policy, resolve the native multiword font-token formatting defect, review optical glyph/shaping and line heights on actual systems, and accept the typography scale without assuming preview fonts are runtime fonts or redistributing files.
 - Accessibility evaluation on actual devices, including screen-reader error descriptions, forced-color native OS rendering, focus navigation across real overlays, optical glyph baseline, 200/400% text and zoom across complete applications.
 - Component-specific invalid/disabled/focus/hover visuals and design approval, real cross-engine browsers, and a migration/Skills contract. The scoped demo error styles are **not** an approved public TextField API or shipped CSS.
-- PR #500 remains Draft targeting `bluent-v3`; do not merge v3 work to `Dev` or publish the stable NuGet package.
+- **Historical lifecycle note superseded:** PR #500 merged 2026-11-25 and PR #575 completed #418 on 2026-11-29. Keep all v3 work isolated from stable `Dev` and do not publish stable NuGet from this task.

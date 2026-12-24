@@ -1,6 +1,6 @@
 # Issue #510 — DrawingCanvas evidence
 
-> **Unreleased v3 task evidence.** Results below are recorded against the exact implementation commit on `v3/issue-510-drawing-canvas`. #488 and #503 runtime results are cited as provenance, not presented as new #510 tests.
+> **Completed and merged:** PR #679 merged into `bluent-v3` on 2026-12-16 (final head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`, merge `a977683bdd739f70815edd193cd18b286afac841`). Issue #510 is closed and Project #5 Status is `Done`. The dated records below preserve the implementation/test checkpoints and limitations; this is unreleased v3 integration only.
 
 ## Scope and source
 
@@ -64,4 +64,23 @@ Reproducible runner: `scripts/quality/run_v3_drawingcanvas.ps1 -Browser Edge`; C
 - Touch input is not certified on a physical device.
 - Penpot boards are AI-authored engineering proposals; no independent human design approval or pixel-diff sign-off is claimed.
 - FitToViewport engine and JS interop belong to #503; #510 consumes the existing API. No public CLR API additions are planned in #510.
-- Exact-head hosted GitHub Actions are re-run after the synchronized merge commit is pushed; use that run, not the previous pre-sync run, for final Review.
+- The synchronized final PR #679 head subsequently passed hosted GitHub Actions (51 successful, 3 conditional skips, 0 failed) and merged into `bluent-v3` on 2026-12-16. Issue #510 is closed and Project #5 Status is `Done`.
+## Post-merge disposition and current Issue #424 verification (2026-12-23)
+
+### Accepted integration
+
+- PR [#679](https://github.com/vrassouli/Bluent/pull/679), final head `fb5fbeaff9ab1b9ab217c1b32ab3c7976d632adb`, merged into `bluent-v3` as `a977683bdd739f70815edd193cd18b286afac841` on 2026-12-16.
+- Exact-head hosted CI: **51 SUCCESS, 3 SKIPPED, 0 failed**. Issue #510 closed 2026-12-16; Project #5 actual Status is `Done`.
+
+### Current Issue #424 revalidation
+
+- Current task head: `a3f2208c458622a95fcbc4bad583e7fc81a8fae2`.
+- Focused `DrawingCanvasConsumerContractTests`, `DrawingCanvasFitToViewportTests`, `DiagramRenderSemanticsTests`: **23/23**.
+- Full Release solution build: **0 warnings / 0 errors**; full Release suite: **1108/1108**, 0 failed / 0 skipped, re-run on the same Issue #424 task head a3f2208c458622a95fcbc4bad583e7fc81a8fae2.
+- `Bluent.UI.Diagrams` and `Bluent.UI.Demo.Pages` Release builds: **0 warnings / 0 errors**.
+- The retained Edge Debug WebAssembly run is **9/9**, zero runtime exceptions; JSON/PNG are retained in `runtime/edge-wasm.json` and `runtime/edge-wasm.png`.
+- Later `DrawingCanvas.razor.cs` changes are #537 Line segment hit-testing; later `DrawingCanvases.razor` changes are #421 demo route/API coverage. Neither is attributed to #510.
+
+### Residual verification limits
+
+The Edge probe uses browser viewport/forced-colors/reduced-motion emulation. The design checklist above still leaves Light/Dark parity and visible focus-ring visual evidence unchecked. No native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, physical-device touch, independent human designer sign-off or pixel-diff certification is claimed. No stable 2.x/NuGet release or deployment is part of #510.

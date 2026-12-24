@@ -1,6 +1,6 @@
 # Bluent v3 Tab — Issue #523 task Skill
 
-> Unreleased child-component task on `v3/issue-523-tab`, targeting `bluent-v3`. The current released 2.x consumer reference remains authoritative until a stable v3 package is released.
+> **Completed and integrated:** PR [#689](https://github.com/vrassouli/Bluent/pull/689) merged Issue #523 into `bluent-v3` on 2026-12-17 (final head `ecd62976617901488e30e8bc13d4ff47b44c341e`; merge `24cded29cbc7db182905406aeb7330c0d05c545c`). Issue #523 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration; the released 2.x consumer reference remains authoritative until a stable v3 package is released.
 
 ## Sources of truth
 
@@ -64,4 +64,13 @@ HtmlRenderer and .NET compilation do not prove browser visual parity, native OS 
 
 ## Release boundary
 
-This is an unreleased task branch. Do not merge to Dev/main, modify the existing 2.x consumer reference, publish NuGet, tag or deploy. Project #5 must follow Ready → In progress → Review (with PR/evidence) → Done (only after accepted merge to bluent-v3). Never claim human design approval when only an AI-authored proposal exists.
+Historical task branch `v3/issue-523-tab` was merged into `bluent-v3` via PR #689; no further implementation is pending for #523. This is v3 integration only, not a stable 2.x/NuGet release. Do not modify the existing 2.x consumer reference, publish NuGet, tag or deploy without explicit final approval. Never claim human design approval when only an AI-authored proposal exists.
+
+## Post-merge audit (2026-12-23)
+
+- PR #689 final head `ecd62976617901488e30e8bc13d4ff47b44c341e` merged as `24cded29cbc7db182905406aeb7330c0d05c545c` on 2026-12-17. Exact-head hosted CI: **64 successes, 4 conditional skips, 0 failures**. Issue #523 is closed and Project #5 Status is `Done`.
+- Current focused Tab + TabList renderer tests: **15/15**; current Demo.Pages Release build: **0 warnings / 0 errors**; Sass build passes. Historical full Release solution build: **0 warnings / 0 errors**; full solution tests **895/895**.
+- Retained browser evidence: Chrome production InteractiveServer **18/18** (SignalR WebSocket connected), Chrome WebAssembly **16/16**, combined **34/34**. Parent TabList runtime probe: **35/35**. Hosted PR CI adds Chrome/Edge compatibility coverage on exact PR head.
+- No post-merge diff exists in Tab component source, `_tab.scss`, TabContractTests or TabShowcase. The sole Tab-related post-merge file is `TabItems.razor`, added by PR #743 / Issue #421 for Demo route/API coverage; do not attribute it to Issue #523.
+- Tab remains a declarative child of TabList. TabList owns selection, semantics, panel relationships, keyboard/focus, disabled skipping and overflow; Tab does not create a competing focus/keyboard manager.
+- Residual limits: no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off, pixel-diff or WCAG certification is claimed. Penpot page 113 is an editable AI-reviewed engineering proposal.

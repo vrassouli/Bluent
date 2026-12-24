@@ -1,6 +1,6 @@
 # Issue #513 - delegated review record
 
-**Status:** implementation and delegated AI review complete; local acceptance passes after rebasing onto current `bluent-v3`; exact-head hosted CI is pending.
+**Status:** completed and integrated. PR #680 merged to `bluent-v3` on 2026-12-16; Issue #513 is closed and Project #5 Status is `Done`. Delegated AI technical/design review is recorded below; no independent human designer sign-off is claimed.
 
 ## Findings and decisions
 
@@ -29,9 +29,9 @@
 - Demo.SSR Release build: **0 warnings / 0 errors**.
 - Real browser matrix: **96/96** (Chrome/Edge x WebAssembly/production InteractiveServer), no runtime errors and no failed network responses. JSON and screenshot evidence is retained in the four issue-513-{Browser}-{RenderMode} folders.
 
-## Remaining gates
+## Verification and residual limits
 
-Full-solution Release build passed with 0 warnings/errors; all 834 solution tests pass with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 510-file Markdown link check, Sass and git diff checks pass. The prior hosted CI run had one Edge/InteractiveServer compatibility-cell failure. That failure was not reproduced after rebasing: the same live probe now passes in all four local Chrome/Edge × Server/WebAssembly cells at 101/101 each, with 0 errors. Exact-head hosted GitHub Actions after the updated push remain the final automated gate. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.
+The pre-merge full-solution Release build passed with 0 warnings/errors; all 834 solution tests passed with 0 failed/0 skipped. Docs contract (0 findings), Skill contract (0 errors), 510-file Markdown link check, Sass and git diff checks passed. The prior hosted CI run had one Edge/InteractiveServer compatibility-cell failure. That failure was not reproduced after rebasing: the same live probe passed in all four local Chrome/Edge × Server/WebAssembly cells at 101/101 each, with 0 errors. Exact-head hosted PR #680 CI completed with **52 successes, 3 conditional skips and 0 failures**. Native OS contrast themes, physical touch hardware and spoken screen-reader sessions remain outside this browser-emulation evidence.
 
 ## Post-rebase verification (2026-12-16)
 
@@ -43,3 +43,10 @@ Full-solution Release build passed with 0 warnings/errors; all 834 solution test
 - CardContent-specific browser checks remain **96/96** across Chrome/Edge × WebAssembly/production InteractiveServer, with zero runtime errors and zero failed network responses.
 
 No native Windows Contrast Themes certification, physical-device touch test, spoken Narrator/NVDA/VoiceOver session, independent human designer sign-off or final font pixel-diff certification is claimed.
+## Post-merge reconciliation (2026-12-23)
+
+- PR #680 final head `c4a3f1664e44defe0daecfcf5ec7453bd3722379` merged as `aedf7fc17c8d9fde6289fa533c9b3eb745392d83` on 2026-12-16. Issue #513 is closed; Project #5 Status is `Done`.
+- Exact-head hosted CI: **52 successes, 3 conditional skips, 0 failures**. This resolves the pending statement in the original evidence record.
+- Current checkout `CardContentRenderTests`: **11/11**; current Sass build passed. The existing M87 task record retains the historical full Release solution build (0 warnings/errors) and **834/834** tests.
+- `CardContent.razor(.cs)`, focused tests and showcase have no post-merge diff. The later shared `_card.scss` change is PR #690 / CardPreview: it changes `.card-preview` and `.card-floating-action` rules, not `.card-content` styling or the CardContent wrapper contract.
+- Native OS contrast themes, physical touch hardware, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off and pixel-diff certification remain unclaimed.

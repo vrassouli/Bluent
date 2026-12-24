@@ -3,7 +3,7 @@
 **Review type:** delegated agent-performed source, API, design-parity and accessibility-implementation review
 **Branch:** v3/issue-478-calendar
 **Intended integration:** bluent-v3
-**Current state:** delegated AI source/API/accessibility/design review complete; canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed task decision; latest local Release build and full suite pass; PR #641 is ready for integration into bluent-v3; unreleased.
+**Current state:** delegated AI source/API/accessibility/design review complete; canonical Penpot page and three boards are ACCEPTED · AI REVIEW under the maintainer-directed task decision; latest local Release build and full suite pass; PR #641 has been merged into bluent-v3 (merge commit a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed); unreleased.
 **Implementation commit:** b427ef37dae1b30f3759a462cf69c53a29780e48
 **Previously hosted-verified PR head:** 7787f0b95def0a374c56658d555492cb466cb202 (64 SUCCESS, 1 unrelated SKIPPED, 0 failures). The final bounded-grid regression and documentation follow-up are included in the current PR head; confirm its exact SHA and hosted checks on PR #641 before merge.
 
@@ -81,4 +81,4 @@ Virtualization, asynchronous providers, event/appointment collections, loading/e
 
 ## Acceptance decision
 
-**Agent review decision:** no remaining blocking Calendar source/API/design/accessibility-implementation finding. The maintainer-directed delegated design decision is recorded in the canonical Penpot page metadata and visible labels. The bounded date grid is explicitly verified at no more than 42 cells. Merge only after the current PR head has all required hosted checks green. The task remains unreleased until the separate Bluent v3 release decision. Native Windows Contrast Themes, spoken assistive-technology testing and screenshot pixel-diff certification remain explicitly unclaimed.
+**Agent review decision:** no remaining blocking Calendar source/API/design/accessibility-implementation finding. The maintainer-directed delegated design decision is recorded in the canonical Penpot page metadata and visible labels. The bounded date grid is explicitly verified at no more than 42 cells. PR #641 merged after all required exact-head hosted checks passed: 64 success, one unrelated DataPager skip, zero failures. Issue #478 is Closed and Project #5 is Done. The task remains unreleased until the separate Bluent v3 release decision. Native Windows Contrast Themes, spoken assistive-technology testing and screenshot pixel-diff certification remain explicitly unclaimed.

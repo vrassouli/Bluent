@@ -1,6 +1,6 @@
 # Bluent v3 WizardStep — Issue #521 task Skill (unreleased)
 
-> **Task-branch handoff.** Issue [#521](https://github.com/vrassouli/Bluent/issues/521); [PR #684](https://github.com/vrassouli/Bluent/pull/684); implementation commit `5f8be44e0896bad247ff1a64d8707b44aaa5c263`; base-sync merges `ab366adb134dcfba72b58eb138c0dbd254aae649` and `fca906c61dd846ac2e79dfaf969e8114f27af53b`; task branch `v3/issue-521-wizard-step` targets `bluent-v3`. This is not a released v3 consumer API. For released 2.x users, the existing [Wizard reference](../../../docs/components/wizard.md) remains authoritative.
+> **Completed and integrated:** PR [#684](https://github.com/vrassouli/Bluent/pull/684) merged Issue #521 into `bluent-v3` on 2026-12-16 (final PR head `227a85203364da4a37ac599b9070f371d3798336`; merge `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`). Issue #521 is closed and Project #5 Status is `Done`. This remains unreleased v3 integration, not a stable package. For released 2.x users, the existing [Wizard reference](../../../docs/components/wizard.md) remains authoritative.
 
 ## Source of truth
 
@@ -24,3 +24,11 @@
 ## Verified usage and QA
 
 Use only the actual component syntax in the canonical reference and runnable `/components/wizards` showcase. Relevant source/test files and commands are listed in the reference and evidence README. Keep source, Release build, HtmlRenderer, browser runtime, Penpot parity, native OS contrast and spoken AT evidence separate. No stable NuGet version or full accessibility certification is implied.
+
+## Post-merge audit (2026-12-23)
+
+- Exact-head PR #684 hosted CI completed with **63 successes, 4 conditional skips, 0 failures** on final head `227a85203364da4a37ac599b9070f371d3798336`; merge commit `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`. Issue #521 is closed and Project #5 Status is `Done`.
+- Current checkout `WizardRenderSemanticsTests`: **20/20**. Historical post-sync full Release solution build: **0 warnings / 0 errors**; full solution tests **849/849**. Demo.Pages, Demo.Interactive.Client and Demo.SSR Release builds passed with 0 warnings/errors.
+- Retained Chrome runtime evidence is **18/18 InteractiveServer** (SignalR WebSocket connected) and **16/16 InteractiveWebAssembly**, combined **34/34**. Reduced-motion and browser-emulated forced-colors assertions belong only to the Server run; the WASM run remains the earlier 16/16 report. The later expanded WASM retry was interrupted before its first transition and is not counted.
+- No post-merge diff exists in `WizardStep.razor(.cs)`, `_wizard.scss`, focused Wizard tests or `WizardStepShowcase.razor`. The only post-merge route file `WizardSteps.razor` was added by PR #743 / Issue #421 (Demo route/API coverage), not by #521. Parent Wizard behavior remains tracked by #479.
+- The owned Penpot board remains DRAFT: its engineering structure and state intent were reviewed against source, but no independent human designer sign-off or pixel-diff certification is claimed. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance were not performed.

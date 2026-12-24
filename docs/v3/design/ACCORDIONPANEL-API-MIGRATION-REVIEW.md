@@ -1,6 +1,6 @@
 # AccordionPanel #507 — compiled public API migration review
 
-> **AI-performed CLR metadata review · 2026-12-15 · unreleased · branch `v3/issue-507-accordion-panel`.** A fresh Release metadata candidate was compared to the `bluent-v3` base snapshot. After confirming the exact additive API delta, the branch's canonical snapshot was deliberately updated through the repository generator so CI can enforce the newly reviewed contract.
+> **AI-performed CLR metadata review · accepted and integrated by PR #672 into `bluent-v3` on 2026-12-15.** Final PR head `09d830fed09386af006cf29be405d04c1a2d4549`; merge commit `4fc30dee68be412a0d79e9fa99f9554c497ba079`; Issue #507 closed / Project #5 Done. The only additive API remains `AccordionPanel.Disabled : bool` with default `false`. This is unreleased v3 integration, not a stable 2.x package or NuGet release.
 
 ## Baseline and candidate
 
@@ -47,3 +47,6 @@ No existing property was removed or changed. The branch-local canonical snapshot
 ## Scope and limitations
 
 This is an exact comparison of the tracked Release CLR metadata contract (public types, declared public properties, methods, fields, constructors, events and Bluent-owned shared public bases). As already specified by the canonical inventory, it does not flatten inherited generic substitutions or framework external ancestors. It is not a binary package-publishing test, consumer NuGet restore test, spoken assistive-technology test, or native OS accessibility certification. Those checks remain distinct.
+## Integration status (2026-12-23)
+
+The Release metadata result reviewed here was integrated by PR #672 into `bluent-v3` on 2026-12-15. The exact additive surface remains one public `[Parameter]` property `AccordionPanel.Disabled : System.Boolean`, default `false`; no other component member, base declaration, constructor, method, event or dependency was added. The canonical public-component snapshot still pins the single-property difference. The native High Contrast follow-up is behavioral/accessibility evidence, not a change to this CLR API decision.

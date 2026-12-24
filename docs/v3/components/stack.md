@@ -1,13 +1,13 @@
 # Stack — Bluent v3 implementation record (#455)
 
-> **Development-only, unreleased v3 task branch.** This page describes `v3/issue-455-stack` targeting `bluent-v3`. It does not change the 2.x consumer API or imply a stable NuGet release. The existing [2.x Stack reference](../../components/stack.md) remains authoritative for released packages.
+> **Integrated into the unreleased v3 line.** Issue [#455](https://github.com/vrassouli/Bluent/issues/455) is closed. Implementation PR [#595](https://github.com/vrassouli/Bluent/pull/595) merged 2026-12-05 as 7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7; documentation handoff PR [#596](https://github.com/vrassouli/Bluent/pull/596) merged the same day as 9145040ade0a29193238de93532103efbf298e98. Stack remains unreleased until the separate Bluent v3 release decision. The existing [2.x Stack reference](../../components/stack.md) remains authoritative for released packages.
 
 ## Identity and maturity
 
 | Field | Value |
 |---|---|
 | Family / issue | Stack / [#455](https://github.com/vrassouli/Bluent/issues/455) |
-| Task branch / target | `v3/issue-455-stack` → `bluent-v3` |
+| Integration | PR #595 merged into bluent-v3 as 7c5c9af3e0f8509ff9df7fe2dd7308fd29620cd7; PR #596 docs handoff merged as 9145040ade0a29193238de93532103efbf298e98 (2026-12-05) |
 | Package / namespace | `Bluent.UI` / `Bluent.UI.Components` |
 | Source | `src/Bluent.UI/Components/StackComponent/` |
 | Styles | `src/Bluent.UI/Styles/Components/_stack.scss` |

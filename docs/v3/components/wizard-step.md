@@ -1,6 +1,6 @@
 # WizardStep — independently documented step panel
 
-> **Bluent v3 task branch only · unreleased.** The [2.x Wizard reference](../../components/wizard.md) and released packages remain authoritative for released consumers. This page documents the independently consumable child contract; [Wizard](wizard.md) remains the source of truth for progress, navigation and workflow ownership.
+> **Integrated into `bluent-v3` via PR #684 · unreleased.** Issue #521 is closed. The [2.x Wizard reference](../../components/wizard.md) and released packages remain authoritative for released consumers. This page documents the independently consumable child contract; [Wizard](wizard.md) remains the source of truth for progress, navigation and workflow ownership.
 
 `WizardStep` is a declarative child panel registered by its enclosing `Wizard`. It renders a stable, named panel for one stage of a finite workflow. It does not render its own progress marker, navigation controls, validation policy, persistence, route state or completion state.
 

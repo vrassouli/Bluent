@@ -1,6 +1,6 @@
 # Bluent v3 HierarchyTreeBrowser — Issue #491
 
-> Active, unreleased v3 task branch: `v3/issue-491-hierarchy` → `bluent-v3`. Project #5 Status: In progress. `HierarchyItemBrowser` is separately routed to child issue #539. Do not edit the legacy `docs/components/hierarchy-utilities.md` or change stable 2.x consumers.
+> **Merged into the unreleased v3 integration branch.** PR [#653](https://github.com/vrassouli/Bluent/pull/653) merged into `bluent-v3` on 2026-12-14 as `631803aaa669af50a8a12dba6029aff38fc36cbd`. Exact PR head `51efdfb310b4840a35b3e9efe1e89af9e0fb86eb` passed 10/10 hosted workflows. The v3 NuGet package remains unreleased. `HierarchyItemBrowser` remains a separate child scope under #539.
 
 ## Sources of truth
 

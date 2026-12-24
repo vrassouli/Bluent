@@ -1,6 +1,6 @@
 # AudioCapture (v3)
 
-> **Issue #485 · unreleased v3 implementation.** This page documents the v3 task branch only. For released 2.x consumers, the existing [AudioCapture reference](../../components/audio-capture.md) remains authoritative.
+> **Integrated into the unreleased `bluent-v3` branch.** PR [#649](https://github.com/vrassouli/Bluent/pull/649) merged on 2026-12-14. This v3 reference describes integrated source, not a released NuGet package. For released 2.x consumers, the existing [AudioCapture reference](../../components/audio-capture.md) remains authoritative.
 
 ## Purpose
 

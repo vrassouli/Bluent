@@ -1,4 +1,4 @@
-﻿# Dialog — Bluent v3 implementation record (#459)
+# Dialog — Bluent v3 implementation record (#459)
 
 > **Development-only, unreleased v3 task branch.** This record describes `v3/issue-459-dialog` targeting `bluent-v3`. It does not change a released package or the 2.x consumer API. The existing [Dialog 2.x reference](../../components/dialog.md) remains authoritative for released packages.
 
@@ -20,6 +20,8 @@
 The editable Penpot page and its three boards are now titled **AI REVIEWED · V3 PROPOSAL**. This is a technical/source-parity review, not independent designer approval. The size/stack board was reconciled to the implementation: Small 300px, Medium 600px, Large 900px and FullWidth fills the available viewport while preserving 16px safe insets. No pixel-diff certification, native OS or spoken assistive-technology acceptance is claimed.
 
 ## Issue #657 — configurable overlay click dismissal
+
+**Completion:** [PR #732](https://github.com/vrassouli/Bluent/pull/732) merged into bluent-v3 on 2026-12-20 as 976b2a2b47b838c2f5a729f83d2e818dcc7a5c0f; Issue #657 is Closed and Project #5 is Done. This is unreleased v3 work and does not change the released 2.x package.
 
 The modal overlay remains a sibling owned by `DialogContainer`; the Dialog surface does not absorb or own the backdrop. Each service-created instance now has an independent `DialogConfiguration.CloseOnOverlayClick` setting, also exposed through `DialogConfigurator.SetCloseOnOverlayClick(bool enabled = true)`. The default is **true** to preserve the previous behavior. Set it to `false` to ignore pointer clicks on that instance's overlay.
 

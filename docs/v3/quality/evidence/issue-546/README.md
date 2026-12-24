@@ -86,3 +86,13 @@ The retained corrected-wait run is in browser-production-wait-corrected/ (Chrome
 The first run with the repository's unmodified shared probe is preserved in browser-production/ and reported 32/33, with the sole failure being the virtualized-feed final-row assertion. Inspection showed that the probe's wait predicate returned as soon as the initial row window existed, before the asynchronous virtualizer advanced. A temporary copy of the probe corrected only that wait predicate to await the expected final row (>=9950); the rerun passed 33/33. No checked-in probe, component, service, CSS or JavaScript file was modified for this harness correction. The product runtime had zero console/runtime errors and zero failed HTTP responses in both runs.
 
 Only Chrome was available on VHD-PC4; Edge was not installed there. The prior #482/#545 Chrome/Edge and Server/WebAssembly matrices remain historical family evidence. No native Windows Contrast Themes or spoken screen-reader output is claimed.
+## Merge closeout
+
+- PR #720 merged into bluent-v3 on 2026-12-20 at 07:00:44 UTC.
+- Merge commit: 020993dd3995b671562df34bd3e8648cd80a5ada.
+- Final PR head: 443cdab06d2aa39fc7799efb85fa6c85f4b63739.
+- Hosted checks: 47 total; 40 success / 7 conditional skips / 0 failures / 0 pending.
+- The Release validation job (run 50592085432, job 156108015532) explicitly reports Passed: 1,065, Skipped: 0, Total: 1,065. The original PR description says 1,062; that summary is stale and superseded by the hosted log.
+- Issue #546: Closed. Project #5: Done.
+- Release boundary: API inventory/docs/test-only integration into bluent-v3; no DockContainer runtime/API behavior or stable 2.x package/release change.
+- Evidence boundary: dedicated local browser run is Chrome / production InteractiveServer only, 33/33 assertions. Edge and WebAssembly counts from other DockPanel-family issues are historical reused context, not fresh #546 browser tests. Native Windows Contrast Themes, spoken assistive technology, human design sign-off and pixel-diff certification are not claimed.

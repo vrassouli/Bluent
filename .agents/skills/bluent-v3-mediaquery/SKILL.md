@@ -50,3 +50,7 @@ python scripts/quality/check_markdown_links.py
 ```
 
 `Bluent.UI.csproj` must copy generated ESM/global bundles from `Bluent.UI.Scripts/dist` into `Bluent.UI/wwwroot` in both Debug and Release; stale Release assets can make browser module imports fail even when source builds. Treat local fake-query results, HtmlRenderer tests, builds, real-browser runtime, visual parity, native OS contrast and spoken AT as different evidence classes. Do not claim browser/render-mode coverage until the production-published Chrome/Edge × WebAssembly/InteractiveServer matrix has actually run. The Penpot page and board are AI REVIEWED · DESIGN ACCEPTED (DELEGATED); this is not independent human design approval or pixel-diff evidence. Do not publish/release or merge into stable `Dev`/`main`.
+
+## Merge reconciliation (2026-12-23)
+
+PR #647 merged into `bluent-v3` on 2026-12-13 (merge commit `d0a0d3ff7454f089f4c09c8b98543d81cb03b39f`). Final PR head `9267f713b7581222dd6697d4965dedfb4702fe6c` passed 67 hosted checks with zero failures and one unrelated DataPager skip. The task-branch wording at the top of this Skill records its pre-merge checkpoint; the code is integrated to the unreleased v3 branch, not published as a NuGet package.

@@ -1,6 +1,6 @@
 # WizardStep #521 — delegated AI review record
 
-> **Review date:** 2026-12-16 · **review type:** delegated AI engineering/design/accessibility review · **branch:** `v3/issue-521-wizard-step` · **target:** `bluent-v3` · **status:** local acceptance pass after syncing the latest `bluent-v3` base; final exact-head hosted CI pending.
+> **Review date:** 2026-12-16 · **review type:** delegated AI engineering/design/accessibility review · **PR #684:** merged into `bluent-v3` · **final head:** `227a85203364da4a37ac599b9070f371d3798336` · **merge:** `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5` · **Issue #521 / Project #5:** closed / Done · **exact-head CI:** 63 success, 4 conditional skips, 0 failures.
 
 ## Reviewed scope and sources
 
@@ -43,10 +43,18 @@ No public API expansion was approved or needed. The source exposes exactly five 
 - [x] Six hosted GitHub Actions workflows completed successfully on the pre-sync PR head `1c75443334487d58d9e3fefe9b23a30e43ac419e`: Baseline Quality Gate (run 49800488723), Real Compatibility Browsers (49800496069; all 40 jobs completed, 0 failed), Documentation Contract (49800502908), Skill Routing Contract (49800510397), Public Component Census (49800521138), and Local Package Boundary (49800526754). These runs are baseline evidence but are not exact-head evidence for the synced branch.
 - [x] Synced the then-current `bluent-v3` head `6ed8b2cb0a091d88eced1147200fb85b858b5532` into the task branch with merge commit `fca906c61dd846ac2e79dfaf969e8114f27af53b`. The base now contains #514 CardFooter (M90); #521 WizardStep is M91, while #520 TreeItem remains M89. Post-sync Release build passed with 0 warnings/errors, Solution tests passed 849/849, focused Wizard tests 20/20, docs/Skill/public-inventory contracts passed, Markdown links passed across 529 files, and staged diff check was clean.
 - [x] All 12 hosted workflows passed on the immediately preceding exact head `553975521e51d177cad90208badf0411015d5273` (including Chrome/Edge WebAssembly/InteractiveServer, Firefox, WebKit, interaction contracts, quality gate, package boundary, skills and docs).
-- [ ] Final exact-head hosted CI on the post-CardFooter-sync merge commit.
+- [x] Exact-head hosted PR #684 CI on `227a85203364da4a37ac599b9070f371d3798336`: **63 success / 4 conditional skips / 0 failures**.
 - [ ] Native Windows Contrast Themes and spoken screen-reader acceptance. These cannot be claimed from Chrome emulation / browser AX assertions alone.
 - [ ] Human designer sign-off or pixel-diff certification. Delegated AI review is not a human sign-off; Penpot board remains DRAFT.
 
 ## Remaining limitations / acceptance boundary
 
-Local implementation, source review, design artifact inspection, renderer/build suite and Chrome runtime checks are complete. The board is an engineering proposal aligned to the source-owned child semantics; it is deliberately not marked as human-approved or pixel-perfect. All 12 hosted workflows passed on the previous exact head `553975521e51d177cad90208badf0411015d5273`; a fresh exact-head hosted run is required for the post-CardFooter-sync merge commit. Native Windows forced-colors behavior and spoken AT were not run in this environment. A repeat expanded WASM run closed its Chrome target before interaction; retain the earlier successful 16/16 WASM evidence and the 18/18 Server evidence separately. Hosted CI will run only after the reviewable `bluent-v3` PR is pushed. The issue must remain in Review (not Done) until the PR is accepted and integrated into `bluent-v3`; no stable `Dev`/main merge or NuGet release is authorized by #521.
+Local implementation, source review, design artifact inspection, renderer/build suite and Chrome runtime checks are complete. PR #684 merged into `bluent-v3` on 2026-12-16; Issue #521 is closed and Project #5 Status is `Done`. Exact-head hosted CI on `227a85203364da4a37ac599b9070f371d3798336` completed with **63 successes, 4 conditional skips and 0 failures**. The board remains an engineering proposal aligned to source-owned child semantics; it is not human-approved or pixel-perfect. Native Windows Contrast Themes and spoken AT were not run. A repeat expanded WASM run closed its Chrome target before interaction; retain the earlier successful 16/16 WASM evidence and 18/18 Server evidence separately. No stable `Dev`/main merge or NuGet release is authorized by #521.
+
+## Post-merge reconciliation (2026-12-23)
+
+- PR #684 final head `227a85203364da4a37ac599b9070f371d3798336` merged as `5aa1bcac4993c3262e2226a361e8b8c0870ae1b5`; Issue #521 closed and Project #5 Status `Done`.
+- Exact-head hosted CI: **63 successes / 4 conditional skips / 0 failures**. No failed jobs.
+- Focused Wizard renderer tests **20/20**; historical post-sync Release solution build **0 warnings / 0 errors**, solution tests **849/849**. Chrome runtime evidence **18/18 InteractiveServer** and **16/16 WebAssembly** (34/34 total); forced-colors/reduced-motion claims are Server-only.
+- No post-merge diff in WizardStep implementation, `_wizard.scss`, tests or WizardStep-specific showcase. `WizardSteps.razor` was added later by PR #743 / Issue #421 (Demo route coverage); do not attribute it to #521. Parent Wizard is tracked by #479.
+- Penpot remains DRAFT pending human designer sign-off/pixel-diff; native Windows Contrast Themes and spoken AT are not claimed.

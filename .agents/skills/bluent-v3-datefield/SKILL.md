@@ -38,7 +38,7 @@
 - Use node scripts/quality/probe_v3_datefield.mjs <origin> with BLUENT_DATEFIELD_ROUTE and BLUENT_DATEFIELD_RENDER_MODE set for InteractiveServer runs. For the local demo host, include its /Bluent base path in the origin because the probe appends the fixture route directly. Set BLUENT_DATEFIELD_SELECTION_GRID_CHECK=1 to include the six DateField month/year grid checks.
 
 - Earlier source checkpoint on 2026-11-27: Release build 0 warnings/errors, tests 219/219 and the DateField probe 35/35. This historical single-cell run is superseded by the 2026-11-28 current-source two-render-mode verification below.
-## Agent self-review and remaining acceptance
+## Agent self-review and acceptance boundary (historical)
 
 Agent source, migration and page-61 self-review completed on 2026-11-27 at the verified source head. The user directed that no human reviewer be involved. The review used the three approved Penpot boards, current source, the 2.x source on `origin/Dev`, retained runtime captures, Fluent 2 accessibility/Popover guidance and WAI-ARIA APG grid guidance. No concrete visual, placement, public-contract or migration gap emerged. See the [parity and migration review](../../../docs/v3/quality/evidence/BLUENT-DATEFIELD-PARITY-MIGRATION-REVIEW-2026-11-26.md). This is an agent self-review, not a separate human approval.
 
@@ -55,12 +55,22 @@ A targeted Windows Narrator + Chrome spoken-output smoke is documented at ../../
 - These local results are complemented by exact-head hosted CI on 36dea74a043d5b63e11f1506ccf75c5e95fc36cf: 13/13 workflows passed after retrying the transient NumericField / Chrome / Server forced-colors job. The product-context and Narrator evidence follow-up is included in commit 84e5bd08b1cd516faa6936e90d320260adc43836; exact-head hosted CI passed 13/13.
 - No human reviewer is claimed, consistent with the user's instruction. A targeted Narrator/Chrome smoke confirms field label/value, popup open-close speech and ArrowRight spoken date-change feedback. UIA confirms the complete four-direction day-focus sequence. NVDA and VoiceOver remain untested; this is not cross-screen-reader certification. The component remains unreleased and the 2.x consumer reference remains authoritative for shipped packages.
 
-## Review-ready acceptance checkpoint — 2026-11-28
 
-- Exact task head: `cc6d062660660f2284ea204d4166fb24ce1c6b6e`; PR #569 targets `bluent-v3`; exact-head hosted CI 13/13 succeeded.
-- Complete inherited/public API inventory, runnable/non-interactive classification, demo/fixture map, Fluent 2/APG crosswalk and known limitations: [DateField public API and acceptance coverage](../../../docs/v3/quality/evidence/BLUENT-DATEFIELD-PUBLIC-API-COVERAGE-2026-11-28.md).
-- Current verification: Release build 0 warnings/errors; .NET tests 219/219; DateField Chrome/WASM 41/41 and production-published InteractiveServer 41/41; Component Lab 290/290, acceptance regressions 12/12; docs 0 findings; Skills 6 files / 0 errors; Markdown links 257 files.
-- The eight-card demo exercises all three precision modes, all four supported value/nullability shapes, three size tiers, both addon paths, event timing, bounds, DateClass, validation/parsing feedback, disabled and native-attribute paths. The #421 Component Lab census retains `representative_only`; #438 acceptance is tracked in its own matrix.
-- Agent technical review found no concrete code, public-contract, parser/range, focus/Popover, visual-placement or migration blocker. This does not constitute independent human approval.
-- NVDA and VoiceOver remain untested. Narrator/Chrome speech and Windows UIA evidence is targeted only and must not be represented as cross-screen-reader certification.
-- Do not mark Done or merge until PR #569 is accepted and merged into `bluent-v3`; never merge to stable `Dev`/`main`, publish, release or deploy as part of this issue.
+## Pre-merge acceptance checkpoint — 2026-11-28 (historical)
+
+The earlier review-ready checkpoint and its exact-head review comment were superseded by the final merge. At that checkpoint the component had complete API inventory, design parity self-review, 219/219 Release tests, 82/82 DateField browser probes, 290/290 Component Lab assertions, 12/12 acceptance guardrails, 13/13 hosted workflows on the then-current exact head, and targeted Narrator/UIA evidence. The remaining items at that time were the final status-only head CI and integration; both were subsequently completed as recorded below.
+
+## Final integration closeout — 2026-11-28
+
+- Issue #438 is Closed; GitHub Project #5 Status is Done.
+- PR #569 merged into bluent-v3 on 2026-11-28 at 07:43:50 UTC.
+- Final PR head: faba12095f9339a513996d50779b268e676b3e53.
+- Merge commit: 3107b0396c0213319e5ca68957d27de0a3e3dd06.
+- Exact final-head hosted workflows: 13/13 successful. Real Compatibility Browsers run: 30/30 enumerated jobs successful. An older PR body says 32/32; the final run job listing contains 30 successful jobs.
+- Hosted Release validation: 219/219 full solution tests, 0 failed / 0 skipped; Release build 0 warnings / 0 errors.
+- Current #424 worktree DateField-filtered tests: 25/25. Accepted local DateField probes: Chrome/WebAssembly 41/41 and production-published InteractiveServer 41/41 (82/82); Component Lab 290/290; acceptance guardrails 12/12; owned browser cleanup 11/0.
+- Design and implementation self-review on the three editable Penpot Page 61 boards is recorded. No independent human design signature or reviewer approval is claimed.
+- Native Windows High Contrast Black/White visual checks and targeted Windows Narrator + Chrome spoken-output / UIA keyboard-focus evidence are recorded. NVDA and VoiceOver were not run; do not claim cross-screen-reader or blanket WCAG certification.
+- The canonical /components/fields NumericField<float> cast/render issue is unrelated; DateField acceptance used isolated fixtures and the interactive Component Lab.
+- Full review: ../../../docs/v3/quality/reviews/issue-438.md. Consolidated evidence: ../../../docs/v3/quality/evidence/issue-438/README.md.
+- This is integrated unreleased v3 work. The existing 2.x DateField reference and package remain authoritative for released consumers; no Dev/main/stable/NuGet/release/deployment change was part of #438.

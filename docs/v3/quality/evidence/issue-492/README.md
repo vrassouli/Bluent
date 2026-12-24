@@ -1,6 +1,6 @@
 # Issue #492 — MdiTab / MdiTabList quality evidence
 
-**Review state:** delegated AI engineering/design review and task-specific runtime verification recorded; PR [#659](https://github.com/vrassouli/Bluent/pull/659) targets `bluent-v3` only. This remains unreleased v3 work until the task PR is integrated. The released 2.x source, documentation and packages are unchanged.
+**Initial evidence checkpoint:** delegated AI engineering/design review and task-specific runtime verification were recorded while PR [#659](https://github.com/vrassouli/Bluent/pull/659) was still open. This status is historical and is superseded by the verified merge/Issue closure below. The merged code remains unreleased v3 integration; released 2.x source, documentation and packages are unchanged.
 
 Reviewed product source commit: `7f81e0d10611861dde1d29f0370ad9c2a58128b6`.
 Task branch: `v3/issue-492-mdi-tabs`.
@@ -77,4 +77,19 @@ No blocking source, API, browser-runtime, native Windows High Contrast or hosted
 
 ## Release and integration boundary
 
-All task changes remain isolated to `v3/issue-492-mdi-tabs` and PR #659 targets `bluent-v3`. Do not merge to `Dev` or `main`, publish stable NuGet packages, modify released 2.x documentation/assets or deploy from this task. Issue #492 is not Done until the task PR is accepted and merged into `bluent-v3`, followed by the real Project #5 status transition.
+The original task branch was `v3/issue-492-mdi-tabs`, targeting `bluent-v3`. PR #659 was accepted and merged to `bluent-v3` on 2026-12-15, and Issue #492 was closed. This did not authorize any merge to `Dev`/`main`, stable 2.x changes, NuGet publication or deployment.
+
+
+## Post-merge status reconciliation (2026-12-23)
+
+PR #659 merged into `bluent-v3` on **2026-12-15**. Final PR head: `cd987783800704055cd99f8270e99349d3d74362`; merge commit: `beecb54a058ea8f70c05b38eede3ab5d71b2fdac`. Issue #492 closed on 2026-12-15. Earlier progress notes in this file that describe the PR as open or hosted CI as pending are historical checkpoints before final merge.
+
+The exact final PR head passed all executed hosted checks: Release build/tests and five-package validation, Baseline Quality, Documentation, Skills, Token, Public Component Census, Local Package Boundary, evidence/source contracts, Button runtime, Component Lab, Chrome/Edge WASM and InteractiveServer matrices, Firefox and WebKit. Three unrelated conditional cells were skipped: AppBusyIndicator, DataPager and HierarchyTreeBrowser; there were no failures.
+
+Fresh retained production evidence: Chrome / Production InteractiveServer **15/15** and Edge / Production InteractiveServer **15/15** using source commit `7f81e0d10611861dde1d29f0370ad9c2a58128b6`; native Windows 11 High Contrast Black / headed Edge / Production InteractiveServer **18/18** using source commit `2926a3e8bdcd5140ef1aaad9f255dcde510cb646`. All three reports have zero runtime errors and test fixed/duplicate IDs, multiple documents, dynamic params, CommandManager replacement, 320px overflow, More menu keyboard/Escape/focus return, active-tab close focus, and 30-cycle open/close soak. The native HC run used no DevTools media emulation, recorded visible focus rings on selected tab and Close action, and restored original Windows state exactly (`flags=126`, HC disabled, High Contrast White). The reports' source commits differ from the final PR commit; the MDI/TabList implementation paths compared between each report source and merge commit have no source diff. Exact JSON/PNG snapshots are retained separately under `../issue-424/runtime/m79-mditab/`.
+
+No spoken Narrator/NVDA/VoiceOver output is claimed. This is a lifecycle smoke test, not a memory-leak/performance benchmark. Penpot Page 100 boards are AI engineering review artifacts, not independent human designer sign-off or pixel-diff certification.
+
+**Later M109 boundary:** accessible tab reordering is not part of Issue #492. It was introduced later by Issue #540 / PR #708 (merged 2026-12-19 as `8b3af0ea26de5645192aa306ccf4e75bbee0a131`) via `Reorderable`, `TabOrder`, and `TabOrderChanged`. These API additions are explicitly excluded from the M79 compatibility baseline.
+
+The M79 integration is only into unreleased `bluent-v3`; no stable 2.x source/docs/packages, NuGet or deployment was changed.

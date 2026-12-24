@@ -1,6 +1,6 @@
 # DropdownSelect — Bluent v3 (#463)
 
-> **In progress · unreleased.** This record describes the isolated `bluent-v3` task branch, not the released Bluent 2.x packages. The existing [DropdownSelect / DropdownList 2.x reference](../../components/dropdown-list.md) remains authoritative for released consumers.
+> **Merged into `bluent-v3` on 2026-12-08 · unreleased.** Issue #463 is completed; Project #5 card status was not independently verified in this audit. This v3 implementation is not part of the released Bluent 2.x packages; the existing [DropdownSelect / DropdownList 2.x reference](../../components/dropdown-list.md) remains authoritative for released consumers.
 
 ## Purpose and composition
 
@@ -115,7 +115,7 @@ Owned Penpot file: **Bluent v3 Design System**, file `b64f6665-c9ab-80b5-8008-c4
 
 ## Verification and limitations
 
-**Workflow authorization (2026-12-07):** The maintainer issued a narrow exception for **#463 DropdownSelect only** ([#552 decision](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367); [#463 readiness record](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197)). Foundations #417/#418/#419/#420/#425 are closed. The #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 ([decision](https://github.com/vrassouli/Bluent/issues/421#issuecomment-6573052748)) and integrated via #551/#557; #421 remains In Progress for its broader 66-family coverage ledger, not as a blocker to #463. Project #5 Status for #463 is Review. The exception does not authorize #464 or reopen the wider family queue, and does not waive any #463-specific acceptance, design, implementation, demo, browser/native accessibility, docs/migration, PR review or merge requirement.
+**Workflow authorization and completion (2026-12-08):** The maintainer issued a narrow exception for **#463 DropdownSelect only** ([#552 decision](https://github.com/vrassouli/Bluent/issues/552#issuecomment-7482400367); [#463 readiness record](https://github.com/vrassouli/Bluent/issues/463#issuecomment-7482504197)). Foundations #417/#418/#419/#420/#425 are closed. The #421 Component Lab platform prerequisite was independently accepted on 2026-11-02 ([decision](https://github.com/vrassouli/Bluent/issues/421#issuecomment-6573052748)) and integrated via #551/#557; #421 remains In Progress for its broader 66-family coverage ledger, not as a blocker to #463. PR #610 was merged into `bluent-v3`; Issue #463 is closed as completed; Project #5 card status was not independently verified in this audit. The narrow exception applies to #463 only; it does not authorize #464 or reopen the wider family queue. The v3 package remains unreleased.
 
 - Focused HtmlRenderer tests: 7/7 (empty/single/multiple composition, CanClear, caller naming, fa-IR clear name and external multi-value hydration).
 - Full Release solution build: 0 warnings / 0 errors; full solution tests: 494/494. Documentation and Skill guards pass with 0 findings/errors.

@@ -1,6 +1,6 @@
 # ButtonGroup — v3 implementation record (#451)
 
-> **Development-only, unreleased v3 task branch.** This record describes the implementation on `v3/issue-451-buttongroup`, targeting `bluent-v3`. It does not change the 2.x consumer API or imply a stable NuGet release. GitHub Project #5 status: Review (PR #589, open and unmerged).
+> **Integrated into the unreleased v3 line.** Issue #451 is closed; PR [#589](https://github.com/vrassouli/Bluent/pull/589) was squash-merged into `bluent-v3` on 2026-12-05 as `4adc0cccc7c0ece6a6ba47a242230f7dcc715685`. This does not imply a stable NuGet release. The released 2.x component reference remains authoritative for current consumers.
 
 ## Identity and maturity
 

@@ -1,6 +1,6 @@
-﻿# DockBar — Bluent v3 component reference (#545)
+# DockBar — Bluent v3 component reference (#545)
 
-> **Unreleased v3 task work.** This page documents the isolated v3 source contract. It is not a released package contract. Consumers of released 2.x NuGet packages must continue using the [existing DockPanel reference](../../components/dock-panel.md).
+> **Merged v3 integration, not yet released.** PR #717 merged into bluent-v3 on 2026-12-20; Issue #545 is Closed and Project #5 is Done. This page is not a released package contract. Consumers of released 2.x NuGet packages must continue using the [existing DockPanel reference](../../components/dock-panel.md).
 
 ## Identity and source
 
@@ -9,7 +9,7 @@
 | Public type | Bluent.UI.Components.DockBar |
 | Assembly / package project | Bluent.UI / src/Bluent.UI/Bluent.UI.csproj |
 | Parent family | DockPanel, coordinated with [#482](https://github.com/vrassouli/Bluent/issues/482) |
-| Task | [#545](https://github.com/vrassouli/Bluent/issues/545), branch v3/issue-545-dockbar, PR target bluent-v3 |
+| Task | [#545](https://github.com/vrassouli/Bluent/issues/545), PR [#717](https://github.com/vrassouli/Bluent/pull/717), merged as b4275527201c6d335804cf0a9a8b42c7f89af754 |
 | Source | src/Bluent.UI/Components/DockPanelComponent/DockBar.razor(.cs) |
 | Styles | src/Bluent.UI/Styles/Components/_dock-panel.scss |
 | Demo | src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor |

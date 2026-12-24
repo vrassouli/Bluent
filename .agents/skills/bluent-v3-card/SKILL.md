@@ -1,10 +1,10 @@
-# Bluent v3 Card — #452 task handoff (in progress)
+# Bluent v3 Card — #452 task handoff (merged into bluent-v3)
 
-> **Unreleased v3 task-branch implementation.** Use only with [Issue #452](https://github.com/vrassouli/Bluent/issues/452), branch `v3/issue-452-card`, and the integration target `bluent-v3`. This is not a stable v3 API or NuGet release. The released 2.x Card reference remains authoritative for current consumers.
+> **Integrated into the unreleased v3 line.** Issue [#452](https://github.com/vrassouli/Bluent/issues/452) is closed; PR [#591](https://github.com/vrassouli/Bluent/pull/591) was squash-merged into `bluent-v3` on 2026-12-05 as `09e1a6aa7b0ed58a96209cf49015d4b810084cbf`. The source implementation remains unreleased pending the separate Bluent v3 release decision. The released 2.x Card reference remains authoritative for current consumers.
 
 ## Sources of truth
 
-- Integration PR: [#591](https://github.com/vrassouli/Bluent/pull/591), base `bluent-v3`. Implementation/evidence head: `5cf8aba12782eef2a280b361a49f1deaf79a227b`; all **56/56 hosted check runs passed** on this exact SHA, including the two culture-only SelectField Chrome/InteractiveServer checks (`de-DE`, `fa-IR`). The current branch adds only this documentation/review-handoff update; keep the issue In progress and PR Draft until the updated exact-head CI passes and the delegated technical review is recorded.
+- Integration PR: [#591](https://github.com/vrassouli/Bluent/pull/591), base `bluent-v3`; merged commit `09e1a6aa7b0ed58a96209cf49015d4b810084cbf` (2026-12-05). The task issue is closed. Retained implementation/evidence head `5cf8aba12782eef2a280b361a49f1deaf79a227b` passed **56/56 hosted check runs**, including the `de-DE` and `fa-IR` SelectField Chrome/InteractiveServer checks. Do not reopen or use the old task branch for unrelated work; continue family-level migration review on its own task branch.
 
 1. [Canonical Card implementation record](../../../docs/v3/components/card.md) — source-backed API, composition, semantics, styling, demo and local evidence.
 2. [Card design/API contract](../../../docs/v3/design/CARD-DESIGN-AND-API-CONTRACT.md) — Fluent 2 mapping, semantic decisions, Figma provenance and outstanding visual acceptance gates.
@@ -92,3 +92,8 @@ Limits: browser forced-colors/reduced-motion are Chromium emulation, not native 
 The existing direct API and enum values are retained. The root output now reflects the interaction model: static cards emit a group role, whole-card actions emit button semantics, selection emits checkbox semantics, and Href emits a native anchor. Disabled links lose navigation. Consumers relying on exact root-tag snapshots, injecting root navigation/role through `AdditionalAttributes`, or nesting interactive descendants inside a clickable card must review those assumptions. The v3 work is isolated from released 2.x source/assets/packages and targets `bluent-v3` only.
 
 For released Bluent 2.x consumers, use the existing [2.x Card consumer reference and Skill](../bluent/SKILL.md), not this task-branch implementation.
+
+
+## Integration status update — 2026-12-23
+
+Issue #452 is closed and PR #591 is merged into `bluent-v3` (merge commit `09e1a6aa7b0ed58a96209cf49015d4b810084cbf`). The component remains unreleased until the separate Bluent v3 release decision. Current aggregate migration review M38 confirms no effective CLR parameter, nullability-shape, enum-value or public-member signature change; raw NullableContext metadata encoding differs but `ChildContent` and `Href` remain nullable in both compiled snapshots. The issue-specific 96/96 browser result remains historical task evidence, not a newly executed matrix on the Issue #424 head. Native OS contrast, spoken AT, Segoe UI Persian rendering and pixel-diff remain unverified.

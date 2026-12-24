@@ -1,0 +1,31 @@
+{
+  "issue": 424,
+  "milestone": "M79 MdiTab / MdiTabList",
+  "capturedAt": "2026-12-15",
+  "artifacts": {
+    "nativeHighContrastEdge": {
+      "sourceCommit": "2926a3e8bdcd5140ef1aaad9f255dcde510cb646",
+      "mode": "Native Windows High Contrast Black / Edge / Production InteractiveServer",
+      "checksPassed": 18,
+      "checksFailed": 0,
+      "report": "m79-native-hc-edge-report.json",
+      "emulatedMedia": false
+    },
+    "edge": {
+      "sourceCommit": "7f81e0d10611861dde1d29f0370ad9c2a58128b6",
+      "mode": "Production-published InteractiveServer",
+      "checksPassed": 15,
+      "checksFailed": 0,
+      "report": "m79-edge-server-report.json"
+    },
+    "chrome": {
+      "sourceCommit": "7f81e0d10611861dde1d29f0370ad9c2a58128b6",
+      "mode": "Production-published InteractiveServer",
+      "checksPassed": 15,
+      "checksFailed": 0,
+      "report": "m79-chrome-server-report.json"
+    }
+  },
+  "lifecycleSoak": "30 open/close cycles per browser and native-HC Edge; 3 warm-ups; returned to 3 tabs. Native HC DOM exact 669 nodes.",
+  "boundaries": "No spoken Narrator/NVDA/VoiceOver output; no M109 reorder additions attributed to M79."
+}
