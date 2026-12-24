@@ -1,0 +1,507 @@
+{
+  "record": "Issue #746 OrderDesk After (3.0.0-issue746) frozen header alignment verification",
+  "testedAt": "2026-12-24",
+  "status": "passed",
+  "route": "/orders",
+  "packageVersion": "3.0.0-issue746",
+  "results": [
+    {
+      "browser": "Chrome",
+      "version": "Chrome/159.0.8154.113",
+      "status": "passed",
+      "scenarios": [
+        {
+          "label": "narrow-ltr",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "dir": "ltr",
+            "overflowX": true,
+            "headerRowWidth": 740,
+            "bodyRowWidth": 740,
+            "bodyScrollLeft": 200,
+            "headerScrollLeft": 200,
+            "bodyScrollWidth": 740,
+            "bodyClientWidth": 325,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 25,
+                "bodyX": 25,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": -55,
+                "bodyX": -55,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 165,
+                "bodyX": 165,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 295,
+                "bodyX": 295,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 425,
+                "bodyX": 425,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "narrow-rtl",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "dir": "rtl",
+            "overflowX": true,
+            "headerRowWidth": 740,
+            "bodyRowWidth": 740,
+            "bodyScrollLeft": -200,
+            "headerScrollLeft": -200,
+            "bodyScrollWidth": 740,
+            "bodyClientWidth": 325,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 230,
+                "bodyX": 230,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 210,
+                "bodyX": 210,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 80,
+                "bodyX": 80,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": -50,
+                "bodyX": -50,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": -190,
+                "bodyX": -190,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "desktop-ltr",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 1440,
+              "height": 1100
+            },
+            "dir": "ltr",
+            "overflowX": false,
+            "headerRowWidth": 1119,
+            "bodyRowWidth": 1134,
+            "bodyScrollLeft": 0,
+            "headerScrollLeft": 0,
+            "bodyScrollWidth": 1134,
+            "bodyClientWidth": 1134,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 257,
+                "bodyX": 257,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 377,
+                "bodyX": 377,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 597,
+                "bodyX": 597,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 727,
+                "bodyX": 727,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 857,
+                "bodyX": 857,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "desktop-rtl",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 1440,
+              "height": 1100
+            },
+            "dir": "rtl",
+            "overflowX": false,
+            "headerRowWidth": 1119,
+            "bodyRowWidth": 1134,
+            "bodyScrollLeft": 0,
+            "headerScrollLeft": 0,
+            "bodyScrollWidth": 1134,
+            "bodyClientWidth": 1134,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 1063,
+                "bodyX": 1063,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 843,
+                "bodyX": 843,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 713,
+                "bodyX": 713,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 583,
+                "bodyX": 583,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 443,
+                "bodyX": 443,
+                "deltaX": 0
+              }
+            ]
+          }
+        }
+      ],
+      "consoleErrors": [],
+      "pageExceptions": []
+    },
+    {
+      "browser": "Edge",
+      "version": "Edg/159.0.4402.78",
+      "status": "passed",
+      "scenarios": [
+        {
+          "label": "narrow-ltr",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "dir": "ltr",
+            "overflowX": true,
+            "headerRowWidth": 740,
+            "bodyRowWidth": 740,
+            "bodyScrollLeft": 200,
+            "headerScrollLeft": 200,
+            "bodyScrollWidth": 740,
+            "bodyClientWidth": 325,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 25,
+                "bodyX": 25,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": -55,
+                "bodyX": -55,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 165,
+                "bodyX": 165,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 295,
+                "bodyX": 295,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 425,
+                "bodyX": 425,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "narrow-rtl",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "dir": "rtl",
+            "overflowX": true,
+            "headerRowWidth": 740,
+            "bodyRowWidth": 740,
+            "bodyScrollLeft": -200,
+            "headerScrollLeft": -200,
+            "bodyScrollWidth": 740,
+            "bodyClientWidth": 325,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 230,
+                "bodyX": 230,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 210,
+                "bodyX": 210,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 80,
+                "bodyX": 80,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": -50,
+                "bodyX": -50,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": -190,
+                "bodyX": -190,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "desktop-ltr",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 1440,
+              "height": 1100
+            },
+            "dir": "ltr",
+            "overflowX": false,
+            "headerRowWidth": 1119,
+            "bodyRowWidth": 1134,
+            "bodyScrollLeft": 0,
+            "headerScrollLeft": 0,
+            "bodyScrollWidth": 1134,
+            "bodyClientWidth": 1134,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 257,
+                "bodyX": 257,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 377,
+                "bodyX": 377,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 597,
+                "bodyX": 597,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 727,
+                "bodyX": 727,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 857,
+                "bodyX": 857,
+                "deltaX": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "desktop-rtl",
+          "passed": true,
+          "metrics": {
+            "viewport": {
+              "width": 1440,
+              "height": 1100
+            },
+            "dir": "rtl",
+            "overflowX": false,
+            "headerRowWidth": 1119,
+            "bodyRowWidth": 1134,
+            "bodyScrollLeft": 0,
+            "headerScrollLeft": 0,
+            "bodyScrollWidth": 1134,
+            "bodyClientWidth": 1134,
+            "pairs": [
+              {
+                "index": 0,
+                "frozen": true,
+                "text": "Order",
+                "headerX": 1063,
+                "bodyX": 1063,
+                "deltaX": 0
+              },
+              {
+                "index": 1,
+                "frozen": false,
+                "text": "Customer",
+                "headerX": 843,
+                "bodyX": 843,
+                "deltaX": 0
+              },
+              {
+                "index": 2,
+                "frozen": false,
+                "text": "Placed",
+                "headerX": 713,
+                "bodyX": 713,
+                "deltaX": 0
+              },
+              {
+                "index": 3,
+                "frozen": false,
+                "text": "Status",
+                "headerX": 583,
+                "bodyX": 583,
+                "deltaX": 0
+              },
+              {
+                "index": 4,
+                "frozen": false,
+                "text": "Total",
+                "headerX": 443,
+                "bodyX": 443,
+                "deltaX": 0
+              }
+            ]
+          }
+        }
+      ],
+      "consoleErrors": [],
+      "pageExceptions": []
+    }
+  ]
+}

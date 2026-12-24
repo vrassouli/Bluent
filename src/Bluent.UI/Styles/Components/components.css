@@ -2395,7 +2395,6 @@
   overflow: hidden;
 }
 .bui-data-grid > .header > .rowgroups {
-  display: flex;
   overflow: hidden;
 }
 .bui-data-grid > .header > .rowgroups > .data-row {
