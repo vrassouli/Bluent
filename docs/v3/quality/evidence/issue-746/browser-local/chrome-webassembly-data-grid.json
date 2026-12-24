@@ -1,0 +1,1012 @@
+{
+  "status": "passed",
+  "browserName": "Chrome",
+  "browserVersion": "Chrome/159.0.8154.113",
+  "runtimeMode": "WebAssembly",
+  "url": "http://127.0.0.1:50269/Bluent/components/data-grids",
+  "checks": [
+    {
+      "name": "three named grid instances are rendered",
+      "passed": true,
+      "details": {
+        "title": "Bluent.UI.Demo",
+        "gridCount": 3,
+        "grids": [
+          {
+            "label": "People records",
+            "rowCount": "1001",
+            "columnCount": "6",
+            "busy": "false",
+            "headerCells": 6,
+            "dataRows": 13,
+            "dataCells": 72,
+            "frozenCells": 0,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 930,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 930,
+            "frozenPosition": null
+          },
+          {
+            "label": "People records with frozen name columns",
+            "rowCount": "1001",
+            "columnCount": "6",
+            "busy": "false",
+            "headerCells": 6,
+            "dataRows": 17,
+            "dataCells": 96,
+            "frozenCells": 34,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 850,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 850,
+            "frozenPosition": "sticky"
+          },
+          {
+            "label": "People records with custom cell content",
+            "rowCount": "1001",
+            "columnCount": "5",
+            "busy": "false",
+            "headerCells": 5,
+            "dataRows": 17,
+            "dataCells": 80,
+            "frozenCells": 17,
+            "bodyRowGroups": 1,
+            "headerRowGroups": 1,
+            "bodyScrollWidth": 780,
+            "bodyClientWidth": 462,
+            "headerScrollWidth": 780,
+            "frozenPosition": "sticky"
+          }
+        ],
+        "fontFamily": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "theme": "light"
+      }
+    },
+    {
+      "name": "each grid has exactly one body virtualization row group",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 13,
+          "dataCells": 72,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "header and cells expose column semantics",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 13,
+          "dataCells": 72,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "all grid roots expose accessible names",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 13,
+          "dataCells": 72,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "frozen specimen renders sticky cells",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 13,
+          "dataCells": 72,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "provider reaches a non-busy rendered state",
+      "passed": true,
+      "details": [
+        {
+          "label": "People records",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 13,
+          "dataCells": 72,
+          "frozenCells": 0,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 930,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 930,
+          "frozenPosition": null
+        },
+        {
+          "label": "People records with frozen name columns",
+          "rowCount": "1001",
+          "columnCount": "6",
+          "busy": "false",
+          "headerCells": 6,
+          "dataRows": 17,
+          "dataCells": 96,
+          "frozenCells": 34,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 850,
+          "frozenPosition": "sticky"
+        },
+        {
+          "label": "People records with custom cell content",
+          "rowCount": "1001",
+          "columnCount": "5",
+          "busy": "false",
+          "headerCells": 5,
+          "dataRows": 17,
+          "dataCells": 80,
+          "frozenCells": 17,
+          "bodyRowGroups": 1,
+          "headerRowGroups": 1,
+          "bodyScrollWidth": 780,
+          "bodyClientWidth": 462,
+          "headerScrollWidth": 780,
+          "frozenPosition": "sticky"
+        }
+      ]
+    },
+    {
+      "name": "sortable column renders a native header button with localized action name",
+      "passed": true,
+      "details": {
+        "gridFound": true,
+        "headerFound": true,
+        "nativeButton": true,
+        "label": "Sort Birth date in ascending order",
+        "initialSort": null,
+        "initialBirthdate": "12/24/2026"
+      }
+    },
+    {
+      "name": "sortable column starts in neutral aria-sort state",
+      "passed": true,
+      "details": {
+        "gridFound": true,
+        "headerFound": true,
+        "nativeButton": true,
+        "label": "Sort Birth date in ascending order",
+        "initialSort": null,
+        "initialBirthdate": "12/24/2026"
+      }
+    },
+    {
+      "name": "sort click requests ascending and provider returns reordered data",
+      "passed": true,
+      "details": {
+        "sortInitial": {
+          "gridFound": true,
+          "headerFound": true,
+          "nativeButton": true,
+          "label": "Sort Birth date in ascending order",
+          "initialSort": null,
+          "initialBirthdate": "12/24/2026"
+        },
+        "sortAscending": {
+          "direction": "ascending",
+          "label": "Sort Birth date in descending order",
+          "firstBirthdate": "3/30/2024"
+        }
+      }
+    },
+    {
+      "name": "sortable header button can receive keyboard focus",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "label": "Sort Birth date in descending order"
+      }
+    },
+    {
+      "name": "Enter keyboard activation requests descending",
+      "passed": true,
+      "details": {
+        "direction": "descending",
+        "label": "Clear sorting for Birth date",
+        "focused": true,
+        "events": [
+          {
+            "type": "keydown",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "active": true
+          },
+          {
+            "type": "keypress",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "active": true
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "active": true
+          },
+          {
+            "type": "keyup",
+            "key": "Enter",
+            "code": "Enter",
+            "trusted": true,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enter requests descending and keeps focus on the native button",
+      "passed": true,
+      "details": {
+        "direction": "descending",
+        "label": "Clear sorting for Birth date",
+        "firstBirthdate": "12/24/2026",
+        "focused": true
+      }
+    },
+    {
+      "name": "Space clears sorting and restores provider original order",
+      "passed": true,
+      "details": {
+        "direction": null,
+        "label": "Sort Birth date in ascending order",
+        "firstBirthdate": "12/24/2026",
+        "focused": true
+      }
+    },
+    {
+      "name": "ArrowRight moves active cell and retains root focus",
+      "passed": true,
+      "details": {
+        "beforeRight": "f737793b4-cell-0-0",
+        "afterRight": {
+          "id": "f737793b4-cell-0-1",
+          "exists": true,
+          "focusOnRoot": true
+        }
+      }
+    },
+    {
+      "name": "ArrowDown moves to a rendered gridcell",
+      "passed": true,
+      "details": {
+        "beforeDown": "f737793b4-cell-0-1",
+        "afterDown": {
+          "id": "f737793b4-cell-1-1",
+          "exists": true
+        }
+      }
+    },
+    {
+      "name": "RTL ArrowLeft moves toward next logical column",
+      "passed": true,
+      "details": {
+        "beforeRtlLeft": "f737793b4-cell-1-1",
+        "afterRtlLeft": "f737793b4-cell-1-2"
+      }
+    },
+    {
+      "name": "frozen cells stay sticky and header scroll follows body",
+      "passed": true,
+      "details": {
+        "scrollBefore": {
+          "position": "sticky",
+          "inlineStart": "0px",
+          "body": 260,
+          "header": 260,
+          "overflow": true
+        },
+        "scrollAfter": {
+          "body": 260,
+          "header": 260
+        }
+      }
+    },
+    {
+      "name": "frozen header and body stay aligned after horizontal scroll (desktop-ltr)",
+      "passed": true,
+      "details": {
+        "before": {
+          "maxScroll": 388,
+          "target": 232,
+          "bodyScrollLeft": 232,
+          "headerScrollLeft": 232
+        },
+        "metrics": {
+          "dir": "ltr",
+          "headerRowWidth": 850,
+          "bodyRowWidth": 850,
+          "bodyScrollLeft": 232,
+          "headerScrollLeft": 232,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "frozenPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 613.5,
+              "bodyX": 613.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 733.5,
+              "bodyX": 733.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ],
+          "allPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 613.5,
+              "bodyX": 613.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 733.5,
+              "bodyX": 733.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 2,
+              "frozen": false,
+              "text": "Birth date",
+              "headerX": 621.5,
+              "bodyX": 621.5,
+              "deltaX": 0,
+              "headerWidth": 90,
+              "bodyWidth": 90
+            },
+            {
+              "index": 3,
+              "frozen": false,
+              "text": "Weight",
+              "headerX": 711.5,
+              "bodyX": 711.5,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 4,
+              "frozen": false,
+              "text": "Height",
+              "headerX": 911.5,
+              "bodyX": 911.5,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 5,
+              "frozen": false,
+              "text": "Nationality",
+              "headerX": 1111.5,
+              "bodyX": 1111.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "frozen header and body stay aligned after horizontal scroll (desktop-rtl)",
+      "passed": true,
+      "details": {
+        "before": {
+          "maxScroll": 388,
+          "target": 232,
+          "bodyScrollLeft": -232,
+          "headerScrollLeft": -232
+        },
+        "metrics": {
+          "dir": "rtl",
+          "headerRowWidth": 850,
+          "bodyRowWidth": 850,
+          "bodyScrollLeft": -232,
+          "headerScrollLeft": -232,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 462,
+          "frozenPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 970.5,
+              "bodyX": 970.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 850.5,
+              "bodyX": 850.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ],
+          "allPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 970.5,
+              "bodyX": 970.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 850.5,
+              "bodyX": 850.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 2,
+              "frozen": false,
+              "text": "Birth date",
+              "headerX": 992.5,
+              "bodyX": 992.5,
+              "deltaX": 0,
+              "headerWidth": 90,
+              "bodyWidth": 90
+            },
+            {
+              "index": 3,
+              "frozen": false,
+              "text": "Weight",
+              "headerX": 792.5,
+              "bodyX": 792.5,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 4,
+              "frozen": false,
+              "text": "Height",
+              "headerX": 592.5,
+              "bodyX": 592.5,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 5,
+              "frozen": false,
+              "text": "Nationality",
+              "headerX": 472.5,
+              "bodyX": 472.5,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "frozen header and body stay aligned after horizontal scroll (narrow-ltr)",
+      "passed": true,
+      "details": {
+        "before": {
+          "maxScroll": 542,
+          "target": 260,
+          "bodyScrollLeft": 260,
+          "headerScrollLeft": 260
+        },
+        "metrics": {
+          "dir": "ltr",
+          "headerRowWidth": 850,
+          "bodyRowWidth": 850,
+          "bodyScrollLeft": 260,
+          "headerScrollLeft": 260,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 308,
+          "frozenPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 26,
+              "bodyX": 26,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 146,
+              "bodyX": 146,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ],
+          "allPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 26,
+              "bodyX": 26,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 146,
+              "bodyX": 146,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 2,
+              "frozen": false,
+              "text": "Birth date",
+              "headerX": 6,
+              "bodyX": 6,
+              "deltaX": 0,
+              "headerWidth": 90,
+              "bodyWidth": 90
+            },
+            {
+              "index": 3,
+              "frozen": false,
+              "text": "Weight",
+              "headerX": 96,
+              "bodyX": 96,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 4,
+              "frozen": false,
+              "text": "Height",
+              "headerX": 296,
+              "bodyX": 296,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 5,
+              "frozen": false,
+              "text": "Nationality",
+              "headerX": 496,
+              "bodyX": 496,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "frozen header and body stay aligned after horizontal scroll (narrow-rtl)",
+      "passed": true,
+      "details": {
+        "before": {
+          "maxScroll": 542,
+          "target": 260,
+          "bodyScrollLeft": -260,
+          "headerScrollLeft": -260
+        },
+        "metrics": {
+          "dir": "rtl",
+          "headerRowWidth": 850,
+          "bodyRowWidth": 850,
+          "bodyScrollLeft": -260,
+          "headerScrollLeft": -260,
+          "bodyScrollWidth": 850,
+          "bodyClientWidth": 308,
+          "frozenPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 229,
+              "bodyX": 229,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 109,
+              "bodyX": 109,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ],
+          "allPairs": [
+            {
+              "index": 0,
+              "frozen": true,
+              "text": "Name",
+              "headerX": 229,
+              "bodyX": 229,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 1,
+              "frozen": true,
+              "text": "Last name",
+              "headerX": 109,
+              "bodyX": 109,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            },
+            {
+              "index": 2,
+              "frozen": false,
+              "text": "Birth date",
+              "headerX": 279,
+              "bodyX": 279,
+              "deltaX": 0,
+              "headerWidth": 90,
+              "bodyWidth": 90
+            },
+            {
+              "index": 3,
+              "frozen": false,
+              "text": "Weight",
+              "headerX": 79,
+              "bodyX": 79,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 4,
+              "frozen": false,
+              "text": "Height",
+              "headerX": -121,
+              "bodyX": -121,
+              "deltaX": 0,
+              "headerWidth": 200,
+              "bodyWidth": 200
+            },
+            {
+              "index": 5,
+              "frozen": false,
+              "text": "Nationality",
+              "headerX": -241,
+              "bodyX": -241,
+              "deltaX": 0,
+              "headerWidth": 120,
+              "bodyWidth": 120
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "320px viewport avoids document-level horizontal overflow",
+      "passed": true,
+      "details": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "gridWidth": 253,
+        "bodyWidth": 238,
+        "bodyScrollWidth": 930
+      }
+    },
+    {
+      "name": "dark theme mode is applied to page",
+      "passed": true,
+      "details": {
+        "theme": "dark",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "forced-colors browser emulation activated (not native OS acceptance)",
+      "passed": true,
+      "details": {
+        "active": true
+      }
+    }
+  ],
+  "initial": {
+    "title": "Bluent.UI.Demo",
+    "gridCount": 3,
+    "grids": [
+      {
+        "label": "People records",
+        "rowCount": "1001",
+        "columnCount": "6",
+        "busy": "false",
+        "headerCells": 6,
+        "dataRows": 13,
+        "dataCells": 72,
+        "frozenCells": 0,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 930,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 930,
+        "frozenPosition": null
+      },
+      {
+        "label": "People records with frozen name columns",
+        "rowCount": "1001",
+        "columnCount": "6",
+        "busy": "false",
+        "headerCells": 6,
+        "dataRows": 17,
+        "dataCells": 96,
+        "frozenCells": 34,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 850,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 850,
+        "frozenPosition": "sticky"
+      },
+      {
+        "label": "People records with custom cell content",
+        "rowCount": "1001",
+        "columnCount": "5",
+        "busy": "false",
+        "headerCells": 5,
+        "dataRows": 17,
+        "dataCells": 80,
+        "frozenCells": 17,
+        "bodyRowGroups": 1,
+        "headerRowGroups": 1,
+        "bodyScrollWidth": 780,
+        "bodyClientWidth": 462,
+        "headerScrollWidth": 780,
+        "frozenPosition": "sticky"
+      }
+    ],
+    "fontFamily": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "theme": "light"
+  },
+  "narrow": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "gridWidth": 253,
+    "bodyWidth": 238,
+    "bodyScrollWidth": 930
+  },
+  "dark": {
+    "theme": "dark",
+    "color": "rgb(255, 255, 255)"
+  },
+  "forcedColorsEmulated": true,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "evidenceDirectory": "C:\\Projects\\Bluent-issue746\\docs\\v3\\quality\\evidence\\issue-746\\browser-local"
+}
