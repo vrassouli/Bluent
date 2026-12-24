@@ -2104,3 +2104,28 @@ Reconciled the current evidence logs: ActionCard 64/64; MediaQuery 63/63; Chart 
 Compared the pinned package project metadata: Bluent.UI.Charts and Bluent.UI.Diagrams keep their PackageIds and net10.0 target framework in v2.x and v3. The Charts project file has no metadata diff; the Diagrams project changes Microsoft.AspNetCore.Components.Web from 10.0.7 to 10.0.16 and adds Microsoft.Extensions.Localization 10.0.16. This is a dependency delta, not evidence of a package identity or framework break. The package boundaries remain first-class; component-level migration records M81–M119 and M128 remain the source of truth for child APIs and behavior. This umbrella row is not a blanket acceptance of every child or render mode.
 
 These three reviews narrow their respective cross-cutting unknowns but do not close the overall M01–M119 per-record source/history/API/compatibility audit, CSS visual parity, broader runtime lifecycle, native accessibility or Penpot parity gates. The decision remains **Not accepted / not ready to close**.
+## 2026-12-24 — M120–M124 current-source cross-check (task head 387e0e77)
+
+The retained source and acceptance records were checked again against the current #424 worktree at 387e0e77da478fc7be000893fdb8cddd2e851738. This is a current-source check; the native Windows/NVDA captures referenced below remain the historical, issue-scoped execution from 2026-12-06, not a fresh Windows run today.
+
+### M120/M121 — Calendar callback ordering and view transitions
+
+- Calendar.razor.cs keeps the existing SelectedDateChanged : EventCallback<TValue> and MonthChanged : EventCallback<DateOnly> parameters.
+- OnParametersSetAsync awaits one pending MonthChanged when an external selected-date update moves the visible month.
+- ChangeViewDateAsync updates/clamps the active view and awaits MonthChanged only when MonthStart changes.
+- Adjacent-month OnSelectDate awaits that view/month notification before setting the selected value and awaiting SelectedDateChanged; focus is queued only after the controlled callback completes.
+- Previous/next month/year/range, month selection and year selection all await the common view-change path; same-month transitions suppress duplicate notification.
+- This is async sequencing over the existing public API, not a new callback or animation contract. Current Release focused DateFieldCalendarRenderSemanticsTests: **11/11**. Historical retained Chrome/Edge × WASM/production InteractiveServer acceptance: **54/54**; PR #641 exact-head hosted checks: 64 pass / 1 unrelated DataPager skip / 0 failures.
+
+### M122/M123 — Popover disclosure ownership and child lifecycle
+
+- Current Popover.ts bindDisclosure leaves consumer-authored aria-expanded and aria-controls values alone, manages missing values for click disclosure, and keeps non-click hover/focus Tooltip triggers out of generic disclosure state. Tooltip descriptions use the separate aria-describedby owner.
+- Managed trigger state follows a replacement DOM node, covering Blazor Server rerenders without leaving stale aria-expanded=true on a detached trigger.
+- Popover.Dispose() delegates to PopoverService.Destroy(triggerId). The per-trigger destroyPopover path removes only the target surface, trigger listeners, tooltip description/handlers, outside-click/focus-leave listeners and its geometry/observer resources. Shared Escape handling remains while sibling surfaces are still open; whole-manager dispose() is a separate operation.
+- Current Release focused Popover tests: **11/11**. Shipped JS bundle contract: **PASS** (4 ESM/global bundles and maps plus component CSS match). Popover JS tests: **34/34**; foundation compatibility tests: **8/8**. Retained evidence inspector: four Chrome/Edge × WASM/production InteractiveServer reports, **394/394** assertions, 18 valid PNGs and cleanup remaining **0**.
+
+### M124 — Native accessibility evidence boundary
+
+The retained Windows 11 evidence package contains High Contrast Black and White captures with the detached Popover open, plus an NVDA 2026.3.0.58174 Speech Viewer excerpt. The original report records trigger expanded/collapsed state, detached group naming, Switch name/state, Space activation, Escape dismissal and focus return; it also records restoration of the original OS and NVDA configuration. The current evidence inspector verified the package and browser records; it did not re-run Windows High Contrast or NVDA in this Dev01 session. No Narrator/VoiceOver run or blanket WCAG certification is claimed. The four Penpot Page 76 boards are delegated AI-reviewed design artifacts, not independent human designer approval or pixel-diff certification.
+
+**Migration classification:** M120/M121 are source-verified async behavior corrections with preserved public callback signatures; M122/M123 are source-verified managed-ARIA/lifecycle behaviors with consumer-ownership boundaries preserved; M124 is scoped historical native accessibility evidence, not a public API delta. These close only the Calendar and Popover contributions to #424. The overall issue remains **Not accepted / not ready to close** because frozen DataGrid parity (#746), ledger/source history review, full migration-consumer visual/runtime parity and the other outstanding acceptance gates remain.
