@@ -50,14 +50,20 @@ class MigrationLedgerIdentityTests(unittest.TestCase):
         section = text[start:end]
         rows = [line for line in section.splitlines() if line.startswith("| M")]
         ids = [line.split("|", 2)[1].strip().split()[0] for line in rows]
-        self.assertEqual(len(ids), 113)
+        self.assertEqual(len(ids), 116)
         self.assertEqual(len(ids), len(set(ids)), "Lifecycle crosswalk contains duplicate IDs")
         self.assertEqual(ids[:9], ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10"])
         self.assertEqual(ids[9:17], ["M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20"])
-        self.assertNotIn("M83", ids)
-        self.assertNotIn("M106", ids)
-        self.assertNotIn("M107", ids)
+        self.assertIn("M83", ids)
+        self.assertIn("M106", ids)
+        self.assertIn("M107", ids)
+        self.assertNotIn("M09", ids)
+        self.assertNotIn("M11", ids)
+        self.assertNotIn("M12", ids)
         self.assertTrue(any(line.startswith("| M50 ") and "#607" in line and "#611" in line for line in rows))
+        self.assertTrue(any(line.startswith("| M83 ") and "#508" in line and "#673" in line for line in rows))
+        self.assertTrue(any(line.startswith("| M106 ") and "#542" in line and "#707" in line for line in rows))
+        self.assertTrue(any(line.startswith("| M107 ") and "#543" in line and "#709" in line for line in rows))
         self.assertTrue(any(line.startswith("| M101 ") and "verification/tests only" in line for line in rows))
 
     def test_renumbered_records_and_consumer_references_are_consistent(self):

@@ -71,7 +71,7 @@
 
 ## Lifecycle follow-up - 2026-12-22
 
-The Ledger now includes a 113-row GitHub lifecycle crosswalk: M01-M08, M10, M13-M82, M84-M105 and M108-M119. This includes the verified merged PRs #554, #562, #564, #565, #498, #575, #558 and #560 for the respective early records. Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83 and M106-M107 are excluded without direct merged-PR evidence. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
+The Ledger now includes a 116-row GitHub lifecycle crosswalk: M01-M08, M10, M13-M82, M84-M105 and M108-M119. This includes the verified merged PRs #554, #562, #564, #565, #498, #575, #558 and #560 for the respective early records. Thirty-six stale lifecycle headings were refreshed against closed issues and merged PR metadata. PR #607 is recorded as superseded by merged #611; #700 is test-only. M83, M106 and M107 are now included after direct merged PRs #673, #707 and #709 were verified. The 16 migration unit tests, including the new crosswalk uniqueness/omission assertions, pass.
 
 This does not substitute for checking each record's original source/defect, API and compatibility classification, actual merged diff, demo, design, or evidence. The original source/history audit remains open. The decision remains **Not accepted / not ready to close**; PR #745 stays Draft and Issue #424 stays In Progress.
 
@@ -104,7 +104,7 @@ This does not substitute for checking each record's original source/defect, API 
 - **Decision remains Not accepted / not ready to close.** Full source/history/API/compatibility reconciliation of M01–M119; computed CSS/cascade and screenshot parity; broader runtime lifecycle/callback/overlay/keyboard coverage; forced-colors/reduced-motion and native accessibility; and actual parity review of the DRAFT Penpot #424 board remain open. PR #745 stays Draft and Issue #424 stays In Progress.
 
 
-## 2026-12-22 — expanded lifecycle reconciliation (113 rows)
+## 2026-12-22 — expanded lifecycle reconciliation (initially 113 rows; refreshed 2026-12-24 to 116)
 
 The first twenty ledger entries were checked against GitHub issue state and actual PR metadata, then added to the lifecycle crosswalk only where a direct merged integration PR was established:
 
@@ -118,7 +118,7 @@ The first twenty ledger entries were checked against GitHub issue state and actu
 | M19 | #429 Icon | #558 | 2026-11-04 |
 | M20 | #430 Label | #560 | 2026-11-08 |
 
-The positive crosswalk now has **113 unique rows** covering M01-M08, M10, M13-M82, M84-M105 and M108-M119. M09 (typography), M11 (responsive layout) and M12 (advanced components) remain cross-cutting planning risks without a single direct merged PR mapping. M83 and M106-M107 remain excluded because a matching direct merged-PR record was not established. The existing note that PR #700 is verification/tests only and M50's #607 was superseded by #611 remains unchanged.
+The positive crosswalk now has **116 unique rows** covering M01-M08, M10, M13-M82, M84-M105 and M108-M119. M09 (typography), M11 (responsive layout) and M12 (advanced components) remain cross-cutting planning risks without a single direct merged PR mapping. M83, M106 and M107 are now included after direct merged PRs #673, #707 and #709 were verified. The existing note that PR #700 is verification/tests only and M50's #607 was superseded by #611 remains unchanged.
 
 This remains a **lifecycle-only** reconciliation. It establishes integration status, not per-record re-verification of source/API/compatibility, merged diff, CSS runtime, design, or accessibility evidence. It does not close the M01-M119 source/history review gate. The review decision remains **Not accepted / not ready to close**.
 
@@ -2074,3 +2074,11 @@ Source inspection confirms that both header and body cells receive `is-frozen` a
 ## 2026-12-24 — Independent tracking for the DataGrid parity blocker
 
 Created [Issue #746](https://github.com/vrassouli/Bluent/issues/746), **[v3/Bug] DataGrid frozen header loses alignment after horizontal scroll**, to isolate the product fix from the migration-audit scope. Project #5 currently records the new issue as **Backlog**. Per docs/v3/ISSUE-WORKFLOW.md, no implementation is started until its acceptance/design prerequisites are satisfied and the actual Status reaches Ready. The issue body links the paired OrderDesk reproduction, Edge coordinates and machine-readable evidence. #424 remains **In progress** and PR #745 remains **Draft**; this regression prevents acceptance of frozen-column migration parity. No DataGrid product source, stable branch, package, release or deployment was changed by this follow-up.
+## 2026-12-24 — targeted lifecycle crosswalk refresh (M83, M106, M107)
+
+The three formerly omitted records now have verified direct integration PRs and are included in the positive lifecycle crosswalk:
+- **M83 / DataGridColumn:** Issue #508 closed; PR #673 merged to bluent-v3 on 2026-12-15, merge commit 10c1f1d83c515220d8aab0e1ea3150e62955033f.
+- **M106 / RedoToolbarButton:** Issue #542 closed; PR #707 merged to bluent-v3 on 2026-12-19, merge commit 6f82d1d5bc78e86e3654133cc60f66f220144673.
+- **M107 / UndoToolbarButton:** Issue #543 closed; PR #709 merged to bluent-v3 on 2026-12-19, merge commit 604d5b7fe5f3e617c40299442b95b121d338e274.
+
+The lifecycle crosswalk now contains **116 unique record-to-issue/merged-PR rows**. The ledger unit test now requires these three mappings and continues to exclude M09 (typography), M11 (responsive layout) and M12 (advanced components) because those are cross-cutting workstreams rather than one direct issue/PR each. This is strictly a lifecycle metadata correction; the detailed M83/M106/M107 source audits and their individual residual limits remain as recorded above. It does not close the wider M01–M119 source/history/API/compatibility review.

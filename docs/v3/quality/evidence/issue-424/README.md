@@ -119,9 +119,9 @@ At this earlier checkpoint this was a focused Edge smoke, not a full cross-brows
 
 ## 2026-12-22 follow-up - GitHub lifecycle reconciliation
 
-- Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **113 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
+- Added a dated lifecycle-only crosswalk to `docs/v3/design/MIGRATION-IMPACT-LEDGER.md`: **116 unique record-to-issue/merged-PR rows** covering M21-M82, M84-M105 and M108-M119. PR state/merge metadata was checked against GitHub; dates in the table are merge dates (UTC).
 - Corrected 36 stale per-record lifecycle annotations where the previously recorded “in progress/review/PR pending” state no longer matched the merged PR history. Multi-PR implementation/documentation follow-ups are kept distinct.
-- MenuList records #607 as superseded and closed without merge, with #611 as the actual merged replacement. Chart Legend #700 is explicitly test/verification-only; it is not claimed as a new runtime implementation. M83 and M106-M107 are omitted from the positive crosswalk because a matching direct merged-PR record was not established.
+- MenuList records #607 as superseded and closed without merge, with #611 as the actual merged replacement. Chart Legend #700 is explicitly test/verification-only; it is not claimed as a new runtime implementation. M83, M106 and M107 are now included after direct merged PRs #673, #707 and #709 were verified as merged into bluent-v3.
 - Added regression coverage so the migration ID parser ignores the lifecycle crosswalk as reference data, then validates the 113 crosswalk rows for uniqueness and the intentional omissions. The migration test suite now passes 16/16.
 - This confirms integration history only. It does **not** complete the per-record source/API/compatibility/evidence reconciliation of M01-M119, the CSS/theme source-to-output audit, the full Chrome consumer matrix, native accessibility testing, Penpot parity or human designer sign-off. The AI review decision remains **Not accepted / not ready to close**.
 
@@ -194,9 +194,9 @@ This validation is reproducible build/API/asset evidence; it does not add browse
 
 ## 2026-12-22 — lifecycle crosswalk expansion
 
-The migration ledger's positive GitHub lifecycle crosswalk now contains **113 unique record-to-issue/merged-PR rows**: M01-M08, M10, M13-M82, M84-M105 and M108-M119. The new direct mappings for the first 20 records are: M01-M05 and M13-M18 → #428 / PR #554 (2026-10-30); M06 → #432 / PR #562 (2026-11-14); M07 → #434 / PR #564 (2026-11-18); M08 → #435 / PR #565 (2026-11-18); M10 → #417/#418 / PRs #498/#575 (2026-10-11 / 2026-11-29); M19 → #429 / PR #558 (2026-11-04); M20 → #430 / PR #560 (2026-11-08). These PRs were confirmed closed/merged with `bluent-v3` as their base.
+The migration ledger's positive GitHub lifecycle crosswalk now contains **116 unique record-to-issue/merged-PR rows**: M01-M08, M10, M13-M82, M84-M105 and M108-M119. The new direct mappings for the first 20 records are: M01-M05 and M13-M18 → #428 / PR #554 (2026-10-30); M06 → #432 / PR #562 (2026-11-14); M07 → #434 / PR #564 (2026-11-18); M08 → #435 / PR #565 (2026-11-18); M10 → #417/#418 / PRs #498/#575 (2026-10-11 / 2026-11-29); M19 → #429 / PR #558 (2026-11-04); M20 → #430 / PR #560 (2026-11-08). These PRs were confirmed closed/merged with `bluent-v3` as their base.
 
-M09, M11 and M12 remain cross-cutting planning risks without one direct merged-PR mapping; M83 and M106-M107 remain excluded without direct merged-PR evidence. This update is lifecycle metadata only and does not replace source/history/API/compatibility review of each M01-M119 entry. Issue #424 remains In Progress and PR #745 remains Draft.
+M09, M11 and M12 remain cross-cutting planning risks without one direct merged-PR mapping; M83, M106 and M107 are included after direct merged PRs #673, #707 and #709 were verified. This update is lifecycle metadata only and does not replace source/history/API/compatibility review of each M01-M119 entry. Issue #424 remains In Progress and PR #745 remains Draft.
 
 
 ## Portable compiled-API evidence update
