@@ -1380,3 +1380,697 @@ Detailed records: [Issue #489 evidence](../evidence/issue-489/README.md), [deleg
 - Residual: no native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, independent human designer sign-off or pixel-diff certification. Penpot page 113 remains an editable AI-reviewed design proposal.
 
 **Disposition:** M95 is audited and integrated. This closes only M95’s contribution to Issue #424; PR #745 remains Draft.
+## 2026-12-24 — MenuDivider migration audit (M96)
+
+**Integration and source baseline.** Issue #526 / PR [#694](https://github.com/vrassouli/Bluent/pull/694) was merged into `bluent-v3` on 2026-12-17. Final PR head: `0550087a0c123d8aebef9d126c3425d8e39a4edb`; merge commit: `a3c6c2cb367b90a7b674308daa4f28a5f21f58ae`. The merge commit is an ancestor of the current #424 task head. Comparing the current task tree with that merge commit found **no subsequent changes** in `MenuDivider.cs`, `MenuDividerRenderSemanticsTests.cs`, or `_menu-list.scss`.
+
+### Consumer API and behavior
+
+- **API classification: Compatible / no component-specific public API delta.** `MenuDivider` declares no direct component parameters. Its inherited identity/style/attribute and Tooltip members remain available. No new enum, callback, JavaScript module, localization resource, package dependency or global token is added.
+- The current component renders one decorative `div.menu-divider[aria-hidden="true"]`. It does not expose `role=separator`, `role=menuitem`, or a tab stop. Case-insensitive filtering blocks caller-supplied `role`, `tabindex`, `aria-hidden`, `contenteditable`, `accesskey` and `on*` attributes; safe identity and metadata (including `id`, `title`, `data-*`, inherited class/style) remain available.
+- Responsibility remains separated: MenuList owns menu keyboard traversal; MenuItemGroup owns named logical grouping; MenuDivider is not an item or group. Toolbar's primary ToolbarDivider separator semantics are unchanged. This is a v3 semantic/rendering contract, not a new command or migration shim.
+- CSS uses logical `inline-size`, `margin-block` and `border-block-end`, preserves `--strokeWidthThin` / `--colorNeutralStroke2`, and maps the border to system `CanvasText` in forced-colors. A Persian RTL showcase is retained.
+
+### Verification and evidence boundary
+
+- Current #424 worktree focused `MenuDividerRenderSemanticsTests`: **3/3 passed**, 0 failed, 0 skipped.
+- The merged task evidence records the full Release solution suite at **905/905**, Release builds (UI, Demo.Pages and solution) with **0 warnings / 0 errors**, Sass build, documentation/Skill/link/inventory checks, and the Chrome/Edge × WebAssembly/production InteractiveServer matrix at **144/144** (36 per cell). Each browser cell includes decorative/AX semantics, keyboard exclusion, RTL, 320px layout and browser-emulated forced-colors assertions.
+- Exact final-head hosted CI for PR #694: **63 successful, 4 skipped, 1 cancelled, 0 failed**. The cancelled job is WebKit/macOS InteractiveServer D2-D5; that final-head cell is not claimed as passed.
+- Design provenance is the owned Bluent v3 Design System, Penpot page 118 and its three editable boards, listed in the #526 design contract. The boards are engineering artifacts; this audit does not claim fresh pixel-diff parity or independent human designer sign-off.
+
+**AI review decision:** no blocking source/API, decorative semantics, attribute-filtering or scoped browser finding remains in the evidence above. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human designer sign-off, pixel-diff approval and WCAG certification remain unverified/not claimed. This closes only M96's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — CardFloatingAction migration audit (M97)
+
+**Integration and source baseline.** Issue #516 / PR [#692](https://github.com/vrassouli/Bluent/pull/692) was merged into `bluent-v3` on 2026-12-17. Task head: `93a91a448117e930ba6f04ade3d4160e5bd90bf7`; merge commit: `8fae69481a1eabd6e5d18244e4bdaf2330f2ee3c`. The merge commit is an ancestor of the current #424 task head. Comparing the current task tree with that merge commit found **no subsequent changes** in the CardFloatingAction Razor/source pair, parent `_card.scss` rules, or `CardFloatingActionRenderTests.cs`.
+
+### Consumer API and responsibility boundaries
+
+- **API classification: Compatible / no component-specific public API delta.** The current source declares exactly one direct nullable parameter, `ChildContent : RenderFragment?` (default null). Common `Id`, `Class`, `Style`, `AdditionalAttributes` and Tooltip members remain inherited. No child-specific Size, Appearance, Orientation, Offset, Position, event/callback, interaction, role, tab-stop, keyboard or ARIA-state API is introduced.
+- The component remains one plain `div.card-floating-action` wrapper around caller content. A null or empty fragment still produces the wrapper without placeholder text. Child controls retain their caller-supplied order and native markup.
+- The parent Card owns the positioning context, overlay placement and stacking, size, appearance, orientation, surface and interaction semantics. The source CSS anchors the wrapper to the Card root with absolute positioning, z-index 1, and 4px block-start / logical inline-end insets. RTL mirrors only the physical corner; DOM and sequential focus order do not reverse.
+- When the fragment contains independently operable descendants, the parent must use its static/composite group composition; interactive descendants must not be nested inside an active whole-card action, selectable Card or linked Card. The actual Button/Link owns its accessible name, role, focus ring, disabled/pressed state and activation. The wrapper itself does not become a control or focus stop. No hover-only reveal is required for the only action.
+- This is primarily a composition/ownership and semantics migration. No new child package asset, JS module, localization resource or token is introduced.
+
+### Verification and evidence boundary
+
+- Current #424 worktree focused `CardFloatingActionRenderTests`: **7/7 passed**, 0 failed, 0 skipped. Tests cover exact direct parameter inventory, null/empty fragments, native descendant order/markup, inherited identity and safe attributes, RTL direction, parent Card group semantics and variant ownership, and inherited Tooltip without an independent wrapper focus stop.
+- The merged task evidence records **48/48** browser assertions across Chrome/Edge × WebAssembly/production InteractiveServer (12 per cell), with zero runtime errors and network failures. Assertions cover the parent group, exact 4px logical offsets, absence of wrapper role/tab stop, named native child Button, pointer activation, sequential Tab order, native disabled semantics, horizontal Card root anchoring, RTL mirroring, 320px no-overflow, and browser-emulated forced-colors/reduced-motion.
+- Historical local verification on the task branch records focused renderer tests 7/7, full Release solution tests **902/902**, Release builds with **0 warnings / 0 errors**, Sass, docs/Skill/public-inventory/link checks. Exact task-head hosted CI recorded **52 successes, 4 intentional skips, 0 failures, 0 pending**.
+- Design provenance is the owned Bluent v3 Design System, Penpot page 117 and four editable boards, recorded in the #516 design/API contract. The design artifacts are AI-authored engineering proposals; no independent human designer sign-off or pixel-diff certification is claimed.
+
+**AI review decision:** no blocking public API, source composition or focused browser finding was identified in the reviewed scope. Native Windows Contrast Themes and spoken screen-reader output are not established by Chromium/Edge browser probes; neither is claimed. Human designer sign-off, pixel-diff approval and WCAG certification are also not claimed. This closes only M97's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — Colors automatic Chart.js palette migration audit (M98)
+
+**Integration and baseline.** Issue #530 implementation PR [#696](https://github.com/vrassouli/Bluent/pull/696) merged into `bluent-v3` on 2026-12-18 from reviewed head `d76ff320626f161b369d66958424691d3c150783`, merge commit `37b5677855b7018157797cb3f046f96927aab435`. Documentation/evidence closeout PR [#698](https://github.com/vrassouli/Bluent/pull/698) merged the same day as `4fd2716dd531568e0ff69fa36c3993a46b21ba41`. Both merge commits are ancestors of the current #424 task head. Issue #530 is closed and Project #5 is Done; the v3 work remains unreleased.
+
+### Consumer API and source behavior
+
+- **Migration classification: source-compatible opt-in; no public component API addition/removal.** `Bluent.UI.Charts.Components.Colors` remains an invisible, parameterless child of `Chart`; reflection/source inspection confirms no direct `[Parameter]`. The cascading `ChartJs` parent is required. The component registers one `ChartColorsPlugin(true)` under the existing `colors` key and removes it on disposal. It introduces no DOM, CSS class, Tab stop, ARIA role, callback, event, token, resource, service or package dependency.
+- The opt-in only changes the chart rendering palette when `<Colors />` is present **and** no explicit color definition is found. The runtime checks dataset border/background, chart options, element defaults and global Chart.js defaults. It preserves the upstream Chart.js 4.6.3 Colors plugin's default `forceOverride = false` behavior at chart scope: if a color is explicit, it does not partially recolor remaining series or overwrite consumer values.
+- With the opt-in and no explicit colors, ordinary dataset controllers get one Fluent palette color per series (opaque border and 50%-opacity background); Pie/Doughnut get opaque per-data-item colors; PolarArea gets translucent per-item colors. The palette is resolved from each canvas's computed theme, including the existing Fluent brand/semantic roles, with system color keywords in browser Forced Colors. No global `Chart.defaults` mutation is performed.
+- **No-opt-in compatibility:** without `<Colors />`, the existing Bluent palette assignment remains. `DefaultColors` and `Gauge.Colors` are distinct contracts; the SVG Gauge API is not this Chart.js child.
+- Responsibility stays with Chart for canvas semantics, accessible naming/data alternative, keyboard/focus, live announcements, responsive sizing, theme observation, RTL legend/tooltip text flow and reduced-motion policy. Colors owns only plugin registration/cleanup. The companion semantic table remains necessary; canvas naming alone does not expose plotted values.
+- **Lifecycle:** `Colors.Dispose()` checks the plugin before removal and uses the parent's `List.Remove`; a failed parent check leaves the plugin null, and repeat cleanup is harmless. The focused regression test covers failed initialization followed by disposal.
+
+### Current-tree verification and later Chart changes
+
+- Current #424 worktree `ChartColorsRenderSemanticsTests`: **5/5 passed**, 0 failed, 0 skipped.
+- Current #424 worktree `ChartComposition` tests: **12/12 passed**, 0 failed, 0 skipped.
+- The source-backed test checks parameterless API, plugin key/enabled state/removal, parent validation/failed-init disposal, demo/table contract and the TypeScript explicit-color/theme-palette guards.
+- The merge commits are ancestors of the task tree. The current tree has no subsequent diff in `Colors.cs`, `ChartColorsPlugin.cs` or `ChartColorsRenderSemanticsTests.cs`. There are later changes in the shared `ChartJs.ts`, generated chart bundles and Charts demo; source-history attribution identifies the runtime/demo follow-up commits as separate Chart Subtitle/Title, X/Y Scale and demo-transition tasks (`e6d2d16c`, `70cb723b`, `85b7de14`, `fcbe99d9`, `d9b38f1d`). The inspected hunks add keyboard-accessibility repair/observation, subtitle foreground and title/subtitle demo controls; they do not change the Colors palette or explicit-color branch reviewed here. These later shared-file changes are not attributed to M98.
+- Historical #530 task validation: focused Colors + Chart composition renderer **11/11**; full Release solution tests **910/910**; Release build with 0 warnings / 0 errors; Chart scripts build; npm audit 0 vulnerabilities; docs contract 0 findings; Skills 7 files / 0 errors; Markdown links 564 files; public inventory 66 APIs.
+- Exact hosted checks: PR #696 **54 success / 4 conditional skips / 0 failures**. PR #698 closeout **39 success / 4 conditional skips / 0 failures**.
+- Historical browser evidence: **108/108** assertions across Chrome and Edge: WebAssembly chart gallery/Colors matrix **45/45 per browser**, production-published InteractiveServer Colors fixture **9/9 per browser**. Coverage includes theme scopes, Light/Dark, Persian RTL, dynamic theme changes, keyboard navigation/live announcements, companion table, 320px reflow, browser-emulated Forced Colors/reduced motion and absence of browser/runtime/network errors.
+
+### Design and acceptance boundary
+
+The owned Bluent v3 Design System Penpot record is page 119, with anatomy/API, theme palette and precedence/RTL/accessibility boards listed in `docs/v3/design/COLORS-DESIGN-AND-API-CONTRACT.md`. This is an AI-authored engineering design proposal. I verified provenance and source/contract mapping but did not claim a fresh visual board-to-browser pixel comparison, independent human designer sign-off, native Windows Contrast Themes, or spoken Narrator/NVDA/VoiceOver acceptance. Browser-emulated Forced Colors and DOM/accessibility-tree inspection do not establish those native results.
+
+**AI review decision:** no blocking API-compatibility, explicit-color precedence, palette-scoping, plugin ownership or focused test finding was identified in M98. The intended consumer-visible difference is limited to charts that opt in with `<Colors />` and contain no explicit colors; the no-Colors path and explicit-color charts retain their prior behavior. This closes only M98's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — ToolbarButtonItem standalone compatibility migration audit (M99)
+
+**Integration and source baseline.** Issue #528 / PR #697 merged into bluent-v3 on 2026-12-18. Final task head: 15f5828176c3e211199f0e59c669667dcffc1bc7; merge commit: 4e1c3db3a887568ccb65885713193f3b6c87bf99. The merge commit is an ancestor of the current #424 task head. The current tree has no post-merge diff in the component Razor/code-behind, focused contract tests, _toolbar-button.scss or dedicated showcase.
+
+### Consumer API and composition
+
+- **Migration classification: Compatible / no CLR API addition or removal.** The standalone public Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem still inherits BluentUiComponentBase and retains exactly six direct parameters: Text, MenuLabel, Icon, OnClick, Dropdown and Appearance. ToolbarButtonAppearance retains Default, Primary and Subtle. MenuLabel remains declared but unused by this markup; do not infer accessible-name behavior from the modern ToolbarButton.
+- This is a retained standalone component, **not** an OverflowItemComponentBase, and not a child/registration of the modern v3 Toolbar. It does not get Toolbar's roving focus, arrow/Home/End traversal, orientation or responsive Overflow relocation. Consumers building a modern Toolbar should use ToolbarButton instead; the two public contracts are not aliases.
+- Three existing render modes remain: simple native command button; dropdown-only native Popover trigger (BottomStart); and split primary command plus trailing Popover trigger (BottomEnd). Generic Dropdown content remains generic and does not implicitly become role=menu; compose MenuList/MenuItem when menu semantics are intended. Popover owns popup placement, dismissal and focus restoration.
+- In split mode the component Id is retained by the trailing Popover trigger. The primary action receives a copied/cached unmatched-attribute map excluding only lowercase id, preventing duplicate IDs without mutating the consumer dictionary. Other caller ARIA/data/Boolean attributes stay with the primary action. The native disabled state is mirrored to the trailing trigger: Boolean true and any non-null string (including the string "false") mean present/disabled; Boolean false and null do not.
+- Both CSS hooks are emitted: legacy toolbar-button remains for consumer compatibility and bui-toolbar-button activates shared v3 component styles. Existing focus-visible, Dark, browser-emulated Forced Colors and reduced-motion rules are reused; no new API, CSS token, JS, localization asset, dependency or service is introduced.
+
+### Verification and evidence boundary
+
+- Current #424 worktree ToolbarButtonItemContractTests: **10/10 passed**, 0 failed, 0 skipped. Coverage includes exact direct parameter inventory, simple/dropdown/split render paths, native attributes, unused MenuLabel boundary, distinct split IDs, non-mutating attributes and disabled Boolean semantics.
+- Exact final hosted PR #697 checks: **68 successful / 4 skipped / 0 failures**. The merge commit is in the current task tree and the reviewed component files have no post-merge source delta.
+- Historical task-local Release evidence: full solution tests **920/920**, warning-as-error Release builds, Demo WASM/SSR host builds and route checks, public inventory/20 tests, docs/Skills/link contracts and Sass build. Browser evidence is **30/30** focused assertions over Chrome Debug WASM (14/14 interaction + 8/8 focus/style) and Chrome Release InteractiveServer (8/8, SignalR WebSocket 101). It exercises all three modes, popover open/Escape, split command callbacks, split ID/disabled, class hooks, Light/Dark, RTL, 320px, focus-visible, and browser-emulated forced-colors/reduced-motion. Edge was not run for this task.
+- Penpot provenance: owned Bluent v3 Design System, page 113, one editable engineering board plus retained SVG export. This is an AI-authored engineering draft; independent human designer sign-off and pixel-diff certification are not claimed. Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver acceptance were not performed.
+
+**AI review decision:** no blocking source/API compatibility or focused test finding remains for M99. The principal migration warning is conceptual: do not treat this standalone compatibility component as a child of the modern Toolbar. This closes only M99's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — MenuItemGroup named structural grouping migration audit (M100)
+
+**Integration and source baseline.** Issue #527 / PR #695 merged into bluent-v3 on 2026-12-18. Reviewed head: bf891a1379353f106ea4cc86896ff8f06f18225a; merge commit: f63807a59540e612ce706520a317322db0ae3405. The merge commit is an ancestor of the current #424 task head. There is no post-merge diff in MenuItemGroup source, focused renderer tests, Menus showcase or _menu-list.scss.
+
+### Consumer API and semantic contract
+
+- **Migration classification: Compatible / no component-specific public API removal or addition.** Exactly two direct parameters remain: required Title : string (EditorRequired) and optional ChildContent : RenderFragment?. Inherited Id/Class/Style/AdditionalAttributes/Tooltip-family APIs remain. No new service, enum, callback, JS module, token, localization resource, package dependency or standalone style asset is introduced.
+- Root output is a single div[role=group], labelled by the visible title through aria-labelledby="{Id}-title". The header is ordinary visible text; it is not a menuitem, tab stop or focus target. Case-insensitive reserved-attribute filtering protects root id/class/style, role, competing accessible-name/hidden attributes, tabindex, contenteditable and accesskey; all on* handlers are filtered. Safe data, title, dir/lang and supplementary ARIA-description attributes remain available.
+- The group wrapper does not own action, selection, disabled state, keyboard handling, focus ring, or menu role. MenuList remains the sole owner of the parent menu's item sequence, ArrowUp/Down, Home/End and typeahead; MenuItem owns each command's role/label/activation/disabled/link/submenu behavior; Popover retains popup mechanics. Grouped MenuItem descendants remain in the parent MenuList sequence in DOM order; nested submenu descendants remain isolated by the existing nearest-role=menu boundary. MenuDivider remains a separate decorative component.
+- Existing .item-group > .title styles are reused. Host direction/language flow into the group; Persian RTL changes writing direction/layout but not DOM or keyboard order. No new group-owned animation exists, so a separate reduced-motion override would be inappropriate.
+
+### Verification and evidence boundary
+
+- Current #424 worktree MenuItemGroupRenderSemanticsTests: **4/4 passed**, 0 failed, 0 skipped.
+- Exact final hosted PR #695 checks: **63 successful / 4 skipped / 0 failures**. Merge commit is an ancestor of the current task tree; source/test/demo/style files show no post-merge changes.
+- Historical task validation: full Release solution tests **924/924**, Release solution/UI/Demo.Pages/Demo.SSR builds, docs/Skills/public-inventory/link checks and git diff --check passed. Real Chrome browser evidence: **55/55 WebAssembly + 55/55 production-published InteractiveServer**. Both cells verify group names/title IDREF, no wrapper tab stop, child command order, ArrowDown traversing the group without focusing the wrapper, 320px/390px containment, Persian RTL names/direction/child counts, Light/Dark and browser-emulated Forced Colors. The browser probe records AX-tree computed group names; this is not spoken assistive-technology evidence.
+- Owned Penpot Bluent v3 Design System, page 119, three editable boards, visually exported/inspected after correcting absolute child coordinates. This is an issue-specific engineering artifact, not independent human designer sign-off or pixel-diff certification. Native Windows Contrast Themes and spoken NVDA/Narrator/JAWS/VoiceOver remain unverified. An exploratory already-open Menu resize suggested shared Popover repositioning can be stale after viewport resize; that behavior belongs to Menu/Popover, is outside #527, and the task's acceptance only claims group containment within the menu surface (not Popover repositioning).
+
+**AI review decision:** no blocking API, group semantics, safe-attribute filtering or child-navigation finding remains in M100's scope. This closes only M100's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — Chart Legend configuration-only child migration audit (M101)
+
+**Integration and baseline.** Issue #531 / verification-test PR #700 merged into bluent-v3 on 2026-12-18. Final PR head: 905ad51e86c5f2c303728701350b8a84fa45d4a5; merge commit: 31c12bb67d3d26dcc8f23dbecef4a707fbc58d25. The merge commit is an ancestor of the current #424 task head. PR #700 is explicitly verification/test coverage; it did not introduce a new Legend runtime implementation. The current tree has no post-merge diff in Legend.cs, ChartLegendPlugin.cs or ChartLegendRenderSemanticsTests.cs.
+
+### Consumer API and Chart.js ownership
+
+- **Migration classification: additive verification/discoverability; no public CLR/API change.** The existing Legend child preserves exactly two direct parameters: Position (existing Position enum, default Bottom) and Display (bool, default true). Chart is a required cascading parent; outside Chart, OnParametersSet throws InvalidOperationException. Legend derives directly from ComponentBase and implements IDisposable; it does not inherit Bluent visual/Tooltip parameters and has no ChildContent, DOM wrapper, AdditionalAttributes, event, callback, role, tabindex, keyboard or focus API.
+- Legend is configuration-only. On each parameter set it removes the previous ChartLegendPlugin, creates a replacement from the current Position/Display and registers it with the parent. Dispose unregisters the current plugin and clears the reference. The plugin uses the unique key legend; only one Legend child is supported per Chart. A second child would contend for the same keyed option and should not be used as a way to compose multiple visible legends.
+- The four existing positions serialize to lowercase Chart.js values. With Display=true, Position and Display are emitted. With Display=false, Display=false is emitted and nullable Position is omitted from JSON. This preserves the intended hidden-legend payload instead of sending an irrelevant placement.
+- The existing Charts showcase already exercises visibility and all four positions, including a position cycle; Dynamic Chart Builder exposes the same settings through demo-only property editing. No new public API or duplicate showcase is required.
+- The visible legend is drawn inside the Chart canvas, not rendered as a DOM list. Legend entries are not independent Blazor focus stops or buttons. Chart retains ownership of canvas creation/update/disposal, keyboard point/series navigation and live announcements, accessible name plus semantic data table/text alternative, RTL text direction without data-order reversal, theme/contrast/motion and responsive resizing. An accessible canvas name alone does not expose the plotted data.
+
+### Verification and evidence boundary
+
+- Current #424 worktree focused tests: ChartLegendRenderSemanticsTests **11/11**, ChartCompositionContractTests **6/6**, and ChartCompositionRenderSemanticsTests **6/6**; all passed with 0 failed and 0 skipped.
+- Exact hosted PR #700 checks: **41 successful / 4 skipped / 0 failures**. The current task tree includes the merge commit.
+- Historical task verification: full Release solution tests **935/935**; Bluent.UI.Charts, Demo.Pages and full solution Release builds with 0 warnings / 0 errors; compiled CLR/API inventory checks 32/32; docs contract 0 findings; Skills 7 files / 0 errors; 564 Markdown files checked.
+- Historical browser evidence is **44/44** assertions on Microsoft Edge headless Chromium for /components/charts. It covered visibility and Bottom→Top→Left→Right→Bottom transitions, parent Chart keyboard navigation/live announcements and semantic data table, Persian RTL, Dark palette, 320px no-overflow, browser-emulated Forced Colors/Reduced Motion, with no runtime/console/network failures. This was a Legend-focused Edge run, not a separate Legend-specific Chrome matrix.
+- The shared Charts demo later changed in separate commits for Chart Subtitle (#532), Title (#533), XScale (#535), YScale (#536) and demo entrance motion (#667). The inspected history has no subsequent change to the Legend source, plugin or tests; those shared demo edits are not attributed to M101.
+- Owned Penpot Bluent v3 Design System page 120 has three editable engineering boards for anatomy/API, placement/lifecycle and accessibility/RTL/responsive. They were visually inspected and recorded in the task contract; this is not an independent human designer signature or pixel-diff certification. Browser-emulated Forced Colors is not native OS Contrast Themes, and no spoken Narrator/NVDA/VoiceOver result is claimed.
+
+**AI review decision:** no blocking API, plugin replacement/disposal, serialization or scoped browser finding remains for M101. The migration impact is additive documentation/discoverability and regression coverage only; no new Legend runtime implementation is attributed to PR #700. This closes only M101's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — ToolbarDivider inherited-attribute and overflow migration audit (M102)
+
+**Integration and source baseline.** Issue #529 / PR [#703](https://github.com/vrassouli/Bluent/pull/703) merged into bluent-v3 on 2026-12-18. Final PR head: 0340337c027636a39fdffd17d7c26b109234f319; merge commit: 83b359784d7803d9b6f06d595b302c4dd3b51b52. The merge commit is an ancestor of the current #424 task head. There is no post-merge diff in ToolbarDivider.cs, ToolbarDividerRenderSemanticsTests.cs or _toolbar-divider.scss; later edits to the shared Toolbars showcase belong to separate parent/demo tasks.
+
+### Consumer API and two render modes
+
+- **Migration classification: additive inherited-attribute routing and regression/documentation coverage; no component-specific public CLR parameter.** ToolbarDivider remains a public OverflowItemComponentBase implementation, not an independently configured separator. Orientation and render mode arrive from the existing Overflow.Orientation and OverflowRenderContext cascades. Do not add Orientation, Size, Label, Disabled, OnClick, selection or keyboard parameters.
+- In the primary Toolbar row it renders a div with role=separator and aria-orientation perpendicular to the parent flow: horizontal Toolbar → vertical separator; vertical Toolbar → horizontal separator. It forwards inherited Id, Class, Style and safe metadata to that real element. Component-owned role/orientation/hidden/focus/editability/accesskey and all on* attributes are filtered, so consumers cannot turn the divider into a control or remove its separator semantics. It adds no tabindex or keyboard handler.
+- In the overflow-menu rendering context it delegates to the existing MenuDivider instead of rendering a second Toolbar separator. MenuDivider is decorative and aria-hidden=true; it is not role=separator, menuitem or a focus stop. Safe Class/Style/metadata pass through, but the consumer's primary Id is intentionally not reused because both visual representations can coexist in the DOM.
+- Tooltip-family members remain inherited for compatibility, but tooltip registration only occurs for the primary Toolbar identity. The overflow representation skips trigger registration to avoid a duplicate tooltip target/destroy operation for the primary ID. A tooltip does not replace the Toolbar accessible name or a meaningful MenuItemGroup label.
+- Responsibility stays separate: Toolbar owns its role/orientation/roving focus; Overflow measures and relocates; Popover owns popup positioning/dismissal/focus restoration; MenuList owns menu traversal; MenuDivider owns the decorative overflow separator. The component reuses existing semantic tokens and logical CSS; Forced Colors source uses system CanvasText. It has no animation, JS module, global token, service, package or localization addition.
+
+### Verification and evidence boundary
+
+- Current #424 worktree ToolbarDividerRenderSemanticsTests: **5/5 passed**; parent ToolbarRenderSemanticsTests: **14/14 passed**; 0 failed and 0 skipped in each run.
+- Exact hosted PR #703 checks: **63 successful / 4 skipped / 0 failures**. Merge commit is an ancestor of the current task branch.
+- Historical task verification: full Release solution suite **940/940**, Release solution/UI/Demo.Pages builds with 0 warnings / 0 errors, Sass compilation (existing Sass/Bootstrap deprecation warnings only), compiled public API inventory with zero drift, documentation/Skill/link checks and git diff --check.
+- Historical runtime evidence: Chrome Debug WebAssembly primary horizontal/vertical Toolbar separator rendering and Chrome production-published InteractiveServer overflow at 500px. The primary separator moves out of the rendered primary row when overflow opens and the MenuDivider appears between the neighboring commands as a generic decorative element. Light/LTR and Dark/Persian RTL were visually inspected. The task browser host exposed Chrome; Edge/Firefox/WebKit are not claimed as locally exercised here. The hosted PR checks are recorded separately and do not substitute for native OS or spoken AT evidence. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain unverified; browser forced-colors media emulation was not run (CanvasText is source/build evidence only).
+- Owned Bluent v3 Design System Penpot page 121 has three editable engineering proposal boards. They were exported/visually inspected for API, semantic mapping and ownership. No independent human designer sign-off or pixel-diff certification is claimed.
+
+**AI review decision:** no blocking public API, primary separator semantics, overflow decorative mapping, inherited attribute routing, tooltip lifecycle or focused renderer finding remains in M102's reviewed scope. This closes only M102's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — Chart Subtitle secondary hierarchy and in-place plugin migration audit (M103)
+
+**Integration and baseline.** Issue #532 / PR [#704](https://github.com/vrassouli/Bluent/pull/704) merged into `bluent-v3` on 2026-12-18. Final PR head: `ae9b25db76a5bded4df723c36356cbb60f10183c`; merge commit: `e6d2d16c612c53816d0f7893e3a6db3afc8a9c61`. The merge is an ancestor of the current #424 task head. No post-merge diff exists in Subtitle.cs, ChartSubtitlePlugin.cs or ChartSubtitleRenderSemanticsTests.cs. Exact PR checks: **53 success / 4 skipped / 0 failures**.
+
+### Consumer API and ownership
+
+- **Migration classification: API-compatible; internal lifecycle and theme-default correction.** Subtitle retains exactly ten direct parameters: Display (bool, true), required Text (string), Family, Weight, Style (nullable strings), Size and Bottom/Left/Right/Top (nullable integers). Chart remains a required cascading parent. No event, callback, enum, DOM wrapper, role, focus stop, keyboard API, CSS class, package dependency, standalone stylesheet, localization asset, public plugin type or JS export is added.
+- Subtitle is a configuration-only child for Chart.js plugin key `subtitle`; one instance per Chart. It registers one internal `ChartSubtitlePlugin` with text, visibility, font and padding. Later parameter changes update that same registered instance in place; they do not append another plugin. Dispose handles an uninitialized/null plugin, removes an existing one and clears the reference, making repeated disposal harmless.
+- The consumer-visible design correction is visual hierarchy: the shared Chart.js theme adapter resolves the Title default to the Fluent primary foreground and Subtitle to the existing Fluent secondary foreground. Caller-supplied plugin options are spread after theme defaults and therefore keep higher precedence. No separate rtl/textDirection option is invented because the Chart.js subtitle options used here do not expose one.
+- Subtitle is painted into the Chart canvas, not emitted as a DOM heading. Chart remains responsible for canvas DOM, accessible name/focus/keyboard/live announcements, the semantic data alternative, theme, RTL direction and responsive lifecycle. The consumer must not interpret the painted subtitle as a second independently navigable DOM heading.
+
+### Verification and evidence boundary
+
+- Current #424 worktree: `ChartSubtitleRenderSemanticsTests` **10/10**, `ChartCompositionContractTests` **6/6**, `ChartCompositionRenderSemanticsTests` **6/6**; all passed, 0 failed and 0 skipped.
+- Historical #532 validation: full Release solution tests **950/950**; solution, Charts library, Demo.Pages and production SSR fixture builds with **0 warnings / 0 errors**; Chart TypeScript ESM/UMD build passed; npm audit reported **0 vulnerabilities**; docs contract 0 findings, Skill contract 0 errors, 590 Markdown links checked.
+- Production-published InteractiveServer with Edge 159 headless CDP: **10/10**. The retained probe covered canvas initialization, Chart-owned accessible name/focus/keyboard description, six-row data table, subtitle visibility hide/show, live text update/redraw, no duplicate subtitle DOM node, active SignalR circuit and no console/exception/HTTP errors. Historical focused Chart-family set: **33/33**.
+- Owned Penpot Bluent v3 Design System, page 122, board `#532 · Subtitle anatomy, typography & responsive states`. Export was produced and inspected. This is an AI-authored engineering proposal, not independent human designer approval or pixel-diff certification. Native Windows Contrast Themes, spoken Narrator/NVDA/JAWS/VoiceOver and native reduced-motion checks are not claimed. Parent Chart browser evidence is not substituted for Subtitle's exact production probe.
+- A later shared Chart.js TypeScript change in Issue #535 adds MutationObserver-based repair for canvas keyboard help/status and focus metadata after WebAssembly reconciliation. Its diff is parent Chart accessibility lifecycle, not Subtitle's theme color or plugin registration/update/disposal; it is not attributed to M103.
+
+**AI review decision:** no blocking component API, plugin identity/update/disposal, foreground precedence or focused production-browser finding remains for M103. The impact is compatible API plus corrected secondary theme color and hardened internal disposal. This closes only M103's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — Chart Title primary hierarchy, demo and lifecycle migration audit (M104)
+
+**Integration and baseline.** Issue #533 / PR [#706](https://github.com/vrassouli/Bluent/pull/706) merged into `bluent-v3` on 2026-12-19. Final PR head: `35c9a891a9a8764fc8f1a16cef56d9b1a4bbc76e`; merge commit: `70cb723b47196e159f5c7330d8ccf7e460478ae1`. The merge is an ancestor of the current #424 task head. No post-merge diff exists in Title.cs, ChartTitlePlugin.cs or ChartTitleRenderSemanticsTests.cs. Exact PR checks: **53 success / 4 skipped / 0 failures**.
+
+### Consumer API and Chart ownership
+
+- **Migration classification: API-compatible; lifecycle validation and demo-coverage correction.** Title retains exactly ten direct parameters: Display (bool, true), required Text (string), Family, Weight, Style (nullable strings), Size and Bottom/Left/Right/Top (nullable integers). Chart remains the required cascading parent. The pre-existing public `ChartTitlePlugin` CLR helper and its JSON property shape are preserved; this does not add a new Razor parameter, enum, event/callback, dependency, package, JS export or standalone DOM element.
+- Title is a configuration-only Chart.js child (one per Chart, key `title`). It registers its existing public plugin helper, updates the same object in place as parameters change, validates the cascading Chart, and disposes safely before registration or after repeated calls. It does not create a second DOM heading, focus target or keyboard surface.
+- Title keeps the Fluent primary foreground; Subtitle uses the secondary foreground. Consumer plugin options remain higher precedence than theme-derived defaults. The live Charts demo now binds all ten parameters, exposes visibility and typography/padding controls, and synchronizes the parent Chart's accessible name with the live title text.
+- Chart still owns canvas markup, accessible name/focus/keyboard/live-region behavior, semantic data alternative, theme/direction/responsive sizing and JS lifecycle. Title supplies painted canvas configuration only; it does not own DOM heading or separate accessibility semantics.
+
+### Verification and evidence boundary
+
+- Current #424 worktree: `ChartTitleRenderSemanticsTests` **10/10**, `ChartCompositionContractTests` **6/6**, and `ChartCompositionRenderSemanticsTests` **6/6**; all passed, 0 failed and 0 skipped.
+- Historical reconciled #533 validation: full Release solution tests **968/968**, zero warnings/errors on full solution, Demo.Pages Release and WebAssembly Demo Debug builds. The task records the same focused tests (10/10, 6/6, 6/6), 599 Markdown links and successful docs/Skill contracts.
+- Production-published InteractiveServer + Edge headless CDP: **11/11**. It verified canvas accessible name/focus/keyboard, semantic table, initial Title, hide/show, text changes while hidden, redraw after showing, live edits, no duplicate DOM heading, active SignalR and zero console/HTTP/exception errors.
+- Actual Blazor WebAssembly Demo gallery + Edge headless CDP: **42/42**, covering live PropertyEditor title/data/series editing, keyboard navigation, HTML table/sorting, Light/Dark, Persian RTL, 320px reflow, browser-emulated Forced Colors/Reduced Motion and zero browser/network errors. Reports, screenshots and host logs are retained under `docs/v3/quality/evidence/issue-533/runtime/`.
+- Owned Penpot Bluent v3 Design System page 123 / board `#533 · Title anatomy, hierarchy & behavior` was reopened, inspected and exported. It remains AI-authored engineering design evidence, not independent human designer sign-off or pixel-diff certification. Native OS Contrast Themes and spoken Narrator/NVDA/VoiceOver were not exercised; browser emulation and AX assertions are not native OS or spoken AT evidence.
+- The shared Chart.js TypeScript file has a later #535 change adding a MutationObserver to repair the parent Chart's keyboard metadata/help/status after Blazor WebAssembly reconciliation and preserve selected-point announcements. That is a parent Chart accessibility lifecycle change, not a Title parameter/plugin JSON change. The M104 Title source/plugin/tests show no post-merge changes.
+
+**AI review decision:** no blocking public API/serialization compatibility, Chart parent validation, plugin update/disposal, demo binding or documented browser acceptance finding remains for M104. The impact is compatible API plus safe internal lifecycle and demo accessibility-name synchronization. This closes only M104's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — HierarchyItemBrowser consumer migration audit (M105)
+
+**Integration and pinned baseline.** Issue #539 / PR [#705](https://github.com/vrassouli/Bluent/pull/705) merged into `bluent-v3` on 2026-12-19 at `1392bf3db16df7616f36ef289fe049f92b1d4101`. Final PR head: `393a8e2719ec5ceb9636e0a703bb85066c4089d0`; exact hosted CI: **54 success / 4 skipped / 0 failures**. The merge is an ancestor of the current #424 task head. Comparing with pinned `origin/dev` confirms the existing 2.x HierarchyItemBrowser source path and supporting selection/delegate types are present; this is a migration/rework of an existing consumer component, not a brand-new package API.
+
+### Consumer API and source compatibility
+
+- **Migration classification: additive API plus behavioral/accessibility correction; no existing direct parameter or callback removal.** The v2 direct parameter set remains: EmptyMessage, LabelTitle, SelectButtonTitle, CancelButtonTitle, CreateButtonTitle, RootTitle, RootItemIcon, RootItemExpandedIcon, ItemIcon, HideCancel, MustExist, DefaultFileName, OnSelect, OnCancel, OnCreateRootItem, OnRenameItem, OnDeleteItem and required GetHierarchyItems. The five callback signatures, provider delegate, item/selection/path model types, cascading Dialog fallback, inherited base members and public `RefreshAsync()` entry point are retained.
+- Exactly ten optional string parameters are additive for localization and accessible naming: BackButtonTitle, ForwardButtonTitle, UpButtonTitle, RenameButtonTitle, DeleteButtonTitle, NavigationTreeTitle, PathNavigationTitle, ItemsListTitle, NewItemNameLabel and RenameItemNameLabel. No new model type, delegate, storage/auth service, package dependency, JS module, CSS bundle, global token or icon/font asset is introduced. `GetClasses()` remains the existing override rather than a new public extension point.
+- The v2 provider contract remains consumer-owned: null path represents the root; child paths use logical slash-separated names, now normalized from either slash or backslash rather than platform-specific path APIs. `HierarchyRootItem` is a branch and `HierarchyItem` a leaf. Sibling names must remain unique because no new stable item-key parameter is added.
+- Path history and filename selection are now separate state. Back/Forward preserve both stacks, choosing a new path clears forward history, breadcrumbs derive from the current normalized path, and Up/breadcrumb navigation select a valid ancestor. `RefreshAsync()` now dispatches through the Blazor renderer using `InvokeAsync`, so provider refresh from a worker thread updates the UI safely.
+- `MustExist=true` now accepts an existing filename case-insensitively; create mode accepts only a name absent from the current path, also case-insensitively. The case-insensitive equality behavior is applied consistently rather than only to duplicate rejection. Delete invokes only `OnDeleteItem` and refreshes; it does not enter rename editing. Create/Rename/Delete affordances are rendered only when the corresponding callback is supplied, while authorization, persistence, domain validation and error presentation remain host responsibilities.
+
+### Semantics and ownership
+
+- The component composes a labelled `HierarchyTreeBrowser` for locations and `ItemsList SelectionMode=None` for current-path rows. The nested shared Tree retains tree/treeitem roles, arrow navigation and roving focus. The item browser does not create a second tree keyboard/ARIA engine.
+- Current-path rows use native Bluent Button semantics, not selectable listbox options. Focus and filename selection remain separate. Folder navigation is triggered by the folder button's `click.detail=0` path (the event branch expected for keyboard activation); a mouse single click selects without navigating, while double-click opens a folder or confirms a file. The documented event branch is not equivalent to a trusted keyboard hardware test.
+- Navigation buttons, path selector, tree, current-items region, edit controls and polite empty-state status receive accessible names/semantics. Persian RTL propagates without reversing provider path/data order. Narrow layout is bounded at 360px in the retained runtime evidence.
+- The public Dialog cascade remains an optional fallback when OnSelect/OnCancel are not supplied. No hidden upload, file-system persistence or server authorization behavior is implied.
+
+### Verification and evidence boundary
+
+- Current #424 worktree `HierarchyItemBrowserRenderSemanticsTests`: **8/8 passed**, 0 failed, 0 skipped. Tests cover case-insensitive must-exist and duplicate validation, async provider rendering, callback-gated edit actions, accessible names, RTL/data attributes and polite empty-state semantics.
+- Current #424 worktree Release builds: `Bluent.UI.Utilities` and `Bluent.UI.Demo.Pages`, both with **0 warnings / 0 errors**. The demo route file has a small later change from the separate #421 demo-coverage commit `1b111fd6`; it is not attributed to PR #705. The current full Demo.Pages build passes with that combined tree.
+- Historical #539 source validation: full Release solution build **0 warnings / 0 errors**, full tests **948/948**, component renderer 8/8, public inventory/docs/Skill checks, probe syntax and `git diff --check` passed.
+- Retained Edge runtime: WebAssembly **33/33** and production-published InteractiveServer **35/35**; both report zero console errors, page exceptions and failed network responses. Coverage includes labelled root/tree/path/items, tree navigation, folder single activation branch, folder double-click, file double-click confirmation, refresh/provider reread, Up/Back/Forward, file selection and callback, Delete/removal, RTL in WASM, Dark/reduced-motion screenshots and 360px overflow. The Server probe additionally calls `RefreshAsync()` from a worker thread.
+- **Explicit unverified boundary:** the headless Edge runner's CDP Enter attempt had `document.hasFocus() === false` and did not emit a trusted keyboard click. Actual Enter/Space input, physical mouse/touch hardware, native Windows forced-colors/Contrast Themes and spoken assistive technology are not established by these reports. No human designer sign-off, pixel-diff certification or WCAG certification is claimed.
+- Owned Penpot Bluent v3 Design System Page 123: anatomy, state and accessibility/keyboard boards (IDs in the task Skill and design contract). They are AI-authored engineering artifacts, not an independent human design approval or pixel-diff certificate.
+
+**AI review decision:** the prior 2.x API and callback/provider contracts remain source-compatible, with ten additive localization/accessibility string parameters. Case-insensitive filename validation, root/path history, delete routing and renderer-dispatched refresh are deliberate behavioral corrections. No blocking source/build/test finding remains in the checked scope; trusted Enter/Space, native contrast and spoken AT remain open evidence limitations. During this audit, corrected the canonical component reference's migration ledger pointer from the stale M103 to **M105**. This closes only M105's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — RedoToolbarButton CommandManager compatibility audit (M106)
+
+**Baseline and integration.** Compared the v2 component on pinned `origin/dev` with the current v3 component and accepted task history. Issue #542 / PR [#707](https://github.com/vrassouli/Bluent/pull/707) merged into `bluent-v3` as `6f82d1d5bc78e86e3654133cc60f66f220144673`; the merge is an ancestor of the current #424 task head. Exact hosted PR #707 checks: **47 success / 4 skipped / 0 failures**.
+
+### API and behavior
+
+- **Migration classification: public API compatible; event/lifecycle behavior hardened.** Preserve exactly three direct parameters: required `CommandManager : CommandManager?`, optional `Text : string?`, optional `Tooltip : string?`. Namespace remains `Bluent.UI.Utilities`, icon remains `FluentIcons.ArrowRedo`. No direct `CanRedo`, `Disabled`, callback, command, appearance, keyboard, localization-provider or service API is added.
+- `CanRedo` is derived only from the active manager; null means disabled. Activation delegates to `CommandManager.Redo()`. The shared `ToolbarButton` owns native disabled/activation/focus-visible; Tooltip supplies the accessible-name fallback when visible Text is omitted; Toolbar owns roving focus, keyboard navigation and RTL ordering.
+- **Important v2→v3 behavioral correction:** v2 listened only to `CommandExecuted` and called `StateHasChanged()` directly. v3 listens to both `CommandExecuted` and `SavePointChanged`, dispatches UI refresh through `InvokeAsync`, detaches from the prior manager when identity changes, rejects stale sender callbacks and suppresses late callbacks after disposal. `CommandManager.Reset()` clears both history stacks and raises `SavePointChanged` rather than `CommandExecuted`; the second subscription prevents a stale enabled Redo button after Reset. `SetSavePoint` also raises `SavePointChanged`, causing a harmless state refresh without changing CanRedo.
+- Subscriptions are removed idempotently on manager replacement/disposal. The host still owns CommandManager lifetime, editor/document history and persistence.
+
+### Verification and boundaries
+
+- Current #424 worktree focused `RedoToolbarButtonRenderSemanticsTests`: **5/5 passed**.
+- Current #424 Release builds: `Bluent.UI.Utilities` and `Bluent.UI.Demo.Pages`, both **0 warnings / 0 errors**.
+- Historical task full Release suite: **963/963**. Edge runtime probe: **29/29**; Chrome was manually inspected but no separate numeric assertion total is claimed. The retained demo covers initial disabled state, command/Undo/Redo, Reset and manager/document switching; LTR/RTL and narrow layout are covered in the evidence.
+- Owned Penpot Bluent v3 Design System page 124 has three editable anatomy/state/accessibility boards. This is AI-performed design/API review, not independent human designer sign-off or pixel-diff certification. Native Windows Contrast Themes, spoken AT and physical touch hardware are not claimed.
+- PR #707 is merged only into unreleased `bluent-v3`; no v2.x source/package/release or stable branch change is attributed to this audit.
+
+**AI review decision:** no blocking API, manager replacement, Reset notification, renderer-dispatch or disposal issue remains in the reviewed scope. The user-visible compatibility difference is the corrected state refresh after manager Reset and safe renderer-thread updates. This closes only M106's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — UndoToolbarButton CommandManager compatibility audit (M107)
+
+**Baseline and integration.** Compared the v2 component on pinned `origin/dev` with current v3 source and accepted task history. Issue #543 / PR [#709](https://github.com/vrassouli/Bluent/pull/709) merged into `bluent-v3` as `604d5b7fe5f3e617c40299442b95b121d338e274`; the merge is an ancestor of the current #424 task head. Exact hosted PR #709 checks: **49 success / 4 skipped / 0 failures**.
+
+### API and behavior
+
+- **Migration classification: public API compatible; event/lifecycle behavior hardened.** Preserve exactly three direct parameters: required `CommandManager : CommandManager?`, optional `Text : string?`, optional `Tooltip : string?`. Namespace remains `Bluent.UI.Utilities`, icon remains `FluentIcons.ArrowUndo`. No direct `CanUndo`, `Disabled`, callback, command, appearance, keyboard, localization-provider or service API is added.
+- `CanUndo` is derived only from the active manager; null means disabled. Activation delegates to `CommandManager.Undo()`. Shared `ToolbarButton` owns native action/disabled/focus-visible; Tooltip is the icon-only accessible-name fallback; Toolbar owns toolbar focus, navigation and RTL order.
+- v2 listened only to `CommandExecuted` and refreshed synchronously. v3 also listens to `SavePointChanged`, uses `InvokeAsync`, replaces old-manager subscriptions by identity, rejects stale senders and prevents post-disposal renderer updates. `Reset()` clears both stacks and publishes `SavePointChanged` without `CommandExecuted`, so the helper receives the reset that changes CanUndo. `SetSavePoint` does not remove Undo history; the resulting notification only triggers a harmless refresh.
+- The host owns history/persistence and manager lifetime. The helper has no parallel state store and creates no separate keyboard/focus layer.
+
+### Verification and boundaries
+
+- Current #424 worktree focused `UndoToolbarButtonRenderSemanticsTests`: **6/6 passed**.
+- Current #424 Release builds: `Bluent.UI.Utilities` and `Bluent.UI.Demo.Pages`, both **0 warnings / 0 errors**.
+- Historical task full Release suite: **979/979**. Production-published Chrome and Edge probes each passed **20/20** assertions (40 total) using InteractiveAuto. Coverage includes empty/populated history, save point, Undo, Reset, manager switching, event state, accessible name, RTL, keyboard CDP interactions, 320px layout and browser-emulated Forced Colors/Reduced Motion. The runs are recorded as InteractiveAuto; they are **not** claimed as separately forced WASM-only and Server-only matrix cells.
+- Owned Penpot Bluent v3 Design System page 126 contains editable anatomy, states and accessibility boards. This is AI engineering evidence, not independent human designer sign-off or pixel-diff certification. Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver remain unverified.
+- PR #709 is merged only into unreleased `bluent-v3`; no stable 2.x publication or deployment is part of this work.
+
+**AI review decision:** no blocking API, event subscription, manager replacement, Reset notification, renderer-dispatch or disposal issue remains in the reviewed scope. The main consumer-visible improvement is correct availability refresh after Reset, with UI updates safely marshaled to the renderer. This closes only M107's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+
+## 2026-12-24 — Chart Tooltip enabled-flag and plugin lifecycle migration audit (M108)
+
+**Integration.** Issue #534 / PR #710 merged into bluent-v3 as 4d2a3e804dc51a32fb82b884b8aed4bb69d22821 (PR head e65df4c8ab1ce04fc5b95952acbc891ae703a963). Exact hosted checks: **42 success / 5 skipped / 0 failures**; issue closed.
+
+- **API classification: compatible; one existing direct parameter.** Tooltip retains exactly Enabled: bool = true and requires cascading ChartJs. It creates no DOM tooltip, role, focus stop, keyboard handler or independent accessibility widget. It registers the existing public ChartTooltipPlugin shape, whose serialized payload remains the existing Enabled Boolean (no private component key leaks into JSON).
+- Parameter updates mutate the same registered plugin in place in both true-to-false and false-to-true directions. Dispose removes the registration, nulls the reference, and is safe before initialization or after repeated calls. The Chart owns canvas keyboard/focus/live-region/data alternative, RTL/theme and responsive behavior; Tooltip only controls the Chart.js canvas tooltip.
+- Current #424 tests: ChartTooltipRenderSemanticsTests **11/11**, ChartCompositionContractTests **6/6**, ChartCompositionRenderSemanticsTests **6/6**. The tests cover exact parameter inventory/default, payload shape, in-place toggles, cleanup, parent-required validation, no independent DOM/focus stop and Showcase toggling.
+- Browser claims remain exactly those in issue #534 evidence; this audit does not widen its historical renderer/browser coverage. Native OS Contrast, spoken AT and human design approval are not claimed.
+
+**AI review decision:** no blocking public API, plugin update/disposal, payload or focused parent-Chart contract finding remains. This closes only M108's contribution to #424; PR #745 remains Draft.
+
+## 2026-12-24 — MdiTabList stable TabId reorder migration audit (M109)
+
+**Integration.** Issue #540 / PR #708 merged into bluent-v3 as 8b3af0ea26de5645192aa306ccf4e75bbee0a131 (final PR head 945ce197ca2043ad65398d9de1bdf8b0ddae839b). Exact hosted checks: **63 success / 5 skipped / 0 failures**; issue closed.
+
+- **API classification: three additive direct parameters.** MdiTabList adds Reorderable: bool = false, controlled TabOrder: IReadOnlyList<string>?, and TabOrderChanged: EventCallback<IReadOnlyList<string>>. Existing selected-tab API/callbacks remain unchanged. Order uses stable MdiTab.TabId; null retains session opening order, duplicate supplied IDs take their first occurrence, unknown IDs are ignored, and unlisted open tabs append in opening order.
+- The implemented interaction is accessible Move Earlier/Move Later buttons for the selected tab, not drag/drop. Successful reorder emits one ordered ID snapshot and does not change selection or invoke TabChanged/activation callbacks. The host owns persistence.
+- External order changes update the local ordered documents. Internal changes synchronize both shared TabList registries (primary tabs and More-menu tabs) by data identity; selected TabId and component instances are preserved. Shared TabList remains the sole owner of tablist semantics, roving focus and keyboard navigation.
+- Current #424 tests: MdiTabOrderTests **3/3** and MdiTabRenderSemanticsTests **6/6**. Historical Chrome evidence is 28/28 for each renderer: WebAssembly was captured before rebase, InteractiveServer after rebase. This is not claimed as two final post-rebase cells; Edge was not run. Penpot Page 101 main board was inspected but the state/accessibility subboards were not fully exported or visually reconciled. Native Contrast and spoken AT remain unverified.
+
+**AI review decision:** no blocking stable-ID order, selection preservation, primary/More registry synchronization or focused renderer issue remains. The supported UX is button reordering, not drag/drop. This closes only M109's contribution to #424; PR #745 remains Draft.
+## 2026-12-24 — Chart XScale in-place configuration and WASM accessibility migration audit (M110)
+
+**Integration and exact baseline.** Issue #535 / PR #711 merged into bluent-v3 on 2026-12-19 as 85b7de1457c4b67204077def1e95d41de186bbee. Project #5 Status is **Done** and Issue #535 is closed. PR final head after the line-ending-safe parity gate and evidence-only documentation update: cfae973cb9d911a81d553a950df5b81a7046979c. The post-merge cfae commit changes only the XScale Skill, canonical reference, design contract, evidence and review; it adds no code delta after the squash merge. Exact hosted PR checks on the final head: **55 successful / 5 skipped / 0 failed**.
+
+### Consumer API, registration and ownership
+
+- **Migration classification: public API compatible; lifecycle behavior corrected and parent runtime accessibility hardened.** XScale still declares no direct parameter, event, callback, binding, child content or DOM surface. It inherits exactly Display: bool = true and Text: string? = null from Scale; Chart is the required cascading parent. ChartScale keeps its existing public constructor, Key/read-only Display/Title getters and JSON option shape; setters remain non-public (now internal for same-assembly mutation).
+- The previous base lifecycle removed and recreated a ChartScale on parameter updates. The v3 base validates Chart once, registers one object during initialization, and mutates the same scale and nested title objects as parameters change. Empty/null title omits the optional nested title; a later non-empty value restores it. Dispose is null-safe and idempotent.
+- A Chart permits one scale child per Chart.js key. A duplicate XScale for x throws a descriptive InvalidOperationException; one XScale and one YScale with distinct keys coexist. No additional axis type/tick/formatter/min/max/step/reverse/position API is introduced.
+- **Parent runtime/accessibility correction discovered during delegated review:** interactive Blazor WebAssembly reconciliation could remove JS-created canvas keyboard attributes and the hidden keyboard-help/status siblings while the existing Chart.js instance remained alive. The parent ChartJs.ts adapter now idempotently restores non-negative tabindex=0, aria-keyshortcuts, and the aria-describedby links to the scoped help/status nodes; a MutationObserver watches only the canvas accessibility attributes and immediate parent child-list, repairs moved/replaced nodes without observer feedback, preserves selected-point state/announcements, and disconnects on adapter destruction. This is a parent Chart runtime fix, not an XScale-specific parameter or JS module.
+- Chart continues to own the canvas, keyboard/focus/data-point navigation, live announcements, semantic data alternative, theme, direction and responsive sizing. XScale paints no independent DOM heading, role, focus stop or keyboard surface. Dataset owns category/numeric observation order; RTL changes text/layout direction only and does not sort/reverse Scatter values.
+
+### Current-tree verification and evidence
+
+- Current #424 worktree focused tests: XScaleRenderSemanticsTests **13/13**, YScaleRenderSemanticsTests **12/12**, ChartCompositionContractTests **6/6**, ChartCompositionRenderSemanticsTests **6/6**; zero failures/skips in each run.
+- Current #424 Release builds: Bluent.UI.Charts, Bluent.UI.Demo.Pages and Bluent.UI.Demo.SSR all passed with **0 warnings / 0 errors**.
+- Current TypeScript/Vite production build passed; node --check passed for ESM and UMD bundles. Generated ESM and shipped wwwroot ESM content are identical after CRLF/LF normalization (normalized SHA-256: 1604B7CB7E3811EB5E6D629B665D3AA7B8D13B44F1BDE9E9F2EB3471E546DE08). Generated ESM/UMD outputs were restored after the build; no generated bundle churn is retained in the task worktree.
+- Historical task-head acceptance: full Release solution tests **1,007/1,007**, full solution build 0 warnings/errors, Chart TypeScript/Vite ESM/UMD build and static ESM parity gate, API inventory (20 tests), 622 Markdown links, docs/Skill checks. The final PR-head compatibility workflow completed with 55 success / 5 conditional skips / 0 failures.
+- Real production runtime evidence: InteractiveServer on Edge **11/11**; WebAssembly on Chrome **12/12** and Edge **12/12**. The WASM tests include deliberate removal of keyboard metadata/help/status followed by recovery, live Display/Text changes on the same Chart adapter/Chart.js instance, Persian RTL, numeric Scatter point order [3, 5, 10, 12, 16], semantic table, keyboard ownership and 320px sizing. No browser/runtime/network errors were recorded in the retained reports.
+- Owned Penpot Bluent v3 Design System Page 128 has two editable XScale boards for the inherited API, axis behavior, numeric Scatter and RTL/data-order boundaries. They are AI-authored engineering proposals; no independent human designer sign-off or screenshot/pixel-diff certification is claimed.
+- **Attribution boundary:** the current worktree contains later YScale documentation and a focused YScaleRenderSemanticsTests suite from separate Issue #536 / PR #714 commit fcbe99d9. Those later M113 files must not be attributed to the XScale PR #711. The current M110-specific XScale.cs, shared Scale.cs, ChartScale.cs, Chart duplicate-key logic and XScale focused tests have no post-merge code changes.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/JAWS/VoiceOver acceptance remain unverified. Browser-emulated forced-colors/RTL and Chromium accessibility-tree probes are not substitutes for those native checks.
+
+**AI review decision:** no blocking XScale API, ChartScale serialization, same-instance update, duplicate-key, disposal, RTL/data-order or production WebAssembly keyboard-recovery finding remains in the checked scope. The migration retains the two existing inherited parameters and fixes stale dynamic axis configuration without adding an XScale-specific package or asset. This closes only M110's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — MdiTabToolbarItem icon-only accessible naming migration audit (M111)
+
+**Integration and baseline.** Issue #541 / PR #713 merged into bluent-v3 on 2026-12-19 as 2c2ad004ef3506863b68bcf45e2af1acbf0e0956; PR head: d5a3ab10d796d8fe189f502d6a296612e7527859. The merge commit is an ancestor of the current #424 task head. Issue #541 is closed and Project #5 Status is Done. Exact hosted PR #713 checks: **48 success / 6 skipped / 0 failures**.
+
+### API and semantic projection
+
+- **Migration classification: no public API change; private accessibility projection correction and independent contract coverage.** MdiTabToolbarItem remains in Bluent.UI.Utilities, with exactly one direct public parameter: Document : IMdiDocument?. Its async disposal contract, DocumentToolbarCommand and DocumentToolbarDivider public signatures remain unchanged. No public event, enum, service, CSS token, JS module, localization resource or package dependency is added.
+- Document.Items order is preserved. DocumentToolbarDivider projects to the existing shared ToolbarDivider. DocumentToolbarCommand projects to the shared ToolbarButton with its Icon, optional visible Text, Tooltip, existing async OnClick and CanExecute-to-native-disabled mapping.
+- **Label precedence:** GetMenuLabel returns non-whitespace Text first, falling back to Tooltip when Text is null/blank. The resolved value is passed to ToolbarButton.MenuLabel; that one shared path provides the icon-only primary button aria-label and the More-menu MenuItem.Title. Tooltip is also passed separately for the shared Tooltip behavior. If both Text and Tooltip are empty/whitespace, the component cannot invent a meaningful name; consumers need a localized Tooltip for unnamed icon-only commands.
+- MdiTabToolbarItem retains ownership only of projecting the active document's item collection and tracking MDI/CommandManager notifications. ToolbarButton owns native command and accessible naming; Toolbar owns toolbar semantics/roving focus; Overflow, Popover and MenuList retain measurement, popup/focus and menu traversal. MDI adds no local keyboard, popup, overflow or focus manager.
+- The component continues to track the exact subscribed CommandManager instance independently of the mutable Document reference. On replacement it detaches the old manager before subscribing to the new one; CommandExecuted and SavePointChanged request renderer-dispatched refresh via InvokeAsync. Service and manager handlers are detached on idempotent DisposeAsync; late notifications after disposal are ignored. No public IMdiServiceEvents API is introduced.
+
+### Verification and evidence boundary
+
+- Current #424 worktree tests: MdiTabToolbarItemRenderSemanticsTests **5/5** and MdiTabRenderSemanticsTests **6/6**; 0 failures and 0 skipped.
+- Current Release builds: Bluent.UI.Utilities and Bluent.UI.Demo.Pages, each **0 warnings / 0 errors**.
+- Historical full Release solution tests **999/999**, full solution build 0 warnings/errors, docs contract 0 findings, Skill contract 0 errors, Markdown links 621 files and public inventory 66/66.
+- Historical production-published Chrome InteractiveServer probe: **16/16** assertions, same source SHA as the issue implementation. It verifies the icon-only Increase command is exposed as a visible More-menu role=menuitem titled “Increase Value”, plus document/CommandManager replacement, continued command activation, 320px tab overflow, no horizontal document scroll, Escape dismissal/focus restoration and no uncaught JS/console/HTTP errors.
+- Evidence scope is intentionally narrow: the #541 probe does not claim Edge, RTL, Light/Dark, native OS high contrast or spoken screen-reader validation. It omits unrelated #492 close-focus and long soak tests that failed in the inherited broader MDI harness; those are not represented as #541 acceptance.
+- Owned Penpot Bluent v3 Design System Page 102 includes three editable issue-specific boards for anatomy/API, command states/themes/overflow, and accessibility/RTL/lifecycle. They are AI-authored design/engineering drafts, not human designer sign-off or pixel-diff certification.
+
+**AI review decision:** no blocking public API, accessible-label precedence, More-menu title, native disabled mapping, command-order or notification lifecycle issue remains in the reviewed scope. The migration is additive discoverability and accessibility behavior through the existing shared ToolbarButton API only. This closes M111's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — Containers one-host-per-interactive-scope migration audit (M112)
+
+**Integration and baseline.** Issue #544 / PR #712 merged into bluent-v3 on 2026-12-19 as 91da3514b3c05e709580e0c496612c76ce08e291; PR head afd1e0cefbe725edbe09931bcb1501ff7dc1e174. Issue #544 is Closed and Project #5 Status is Done. Exact PR checks: **63 successful / 6 skipped / 0 failed**. The dedicated Containers probe executed in that final run: Chrome/Server, Chrome/WASM, Edge/Server and Edge/WASM all produced their containers-host/containers-browser-mode JSON report and screenshot artifacts.
+
+### Consumer API and host ownership
+
+- **Migration classification: public API preserved; internal scoped host-ownership guard added.** Containers remains a parameterless ComponentBase composition host with exactly five child hosts: Drawer, Dialog, Popover, Tooltip and Toast. No public parameter, child-content slot, event, callback, public method, role, accessible name, focus target, keyboard behavior or independent visual asset is added.
+- Public AddBluentUI(ServiceLifetime lifetime = ServiceLifetime.Scoped) signature and service interfaces remain unchanged. The internal ContainersHostRegistry is always registered Scoped; the supported shared interactive host lifetime is Scoped. Although the broader service registration overload accepts other lifetimes for its services, those non-Scoped arrangements are not verified as a supported shared-host configuration.
+- Registry acquisition is atomic (Interlocked.CompareExchange); a second host in the same DI scope throws a descriptive InvalidOperationException. Each host owns an idempotent lease. Explicit IDisposable.Dispose releases that lease so replacement interactive roots may mount within the same scope. The explicit interface implementation also prevents an accidental new public CLR Dispose() method.
+- Registry lease ownership is separate from child-host ownership. Dialog/Drawer/Popover/Tooltip/Toast keep their own requests, subscriptions, JS resources, timers and cleanup. Mount exactly one Containers in the active interactive root/layout, not on every route. Static SSR markup without an attached interactive renderer is not an interactive overlay host.
+- The final Portal Lab correction removes the shared MainLayout host from its route-specific hostless layout and mounts exactly one route-local Containers inside the InteractiveServer island, avoiding duplicate ownership.
+
+### Verification and evidence
+
+- Current #424 ContainersHostTests: **6/6 passed**.
+- Current Release builds: Bluent.UI, Demo.Pages, Demo.SSR and Interactive.Client, all **0 warnings / 0 errors**.
+- Source/registry/DI registration/focused tests have no post-merge diff from merge 91da3514.
+- Historical full Release solution tests after XScale base sync: **1,013/1,013**; full solution build 0 warnings/errors; docs contract 0 findings, Skill contract 7 files/0 errors, 627 Markdown files checked.
+- Production-published local runtime matrix on VHD-PC4: Chrome/Edge × InteractiveServer/WebAssembly, **4/4 cells and 68/68 assertions** (17 per cell). Verified real pointer callback, Toast title/message and polite live region, native Button focus, trusted Enter/Space, RTL direction/placement, reduced-motion timing, browser-emulated forced-colors system colors, 320px no overflow, zero browser runtime exceptions. Each cell retained JSON, screenshots and SHA-256/process-cleanup details.
+- **Exact final-head hosted matrix:** PR #712 run 50502542631 executed the dedicated probe within the four Chrome/Edge × Server/WASM browser jobs. The job logs explicitly reference all four containers-host/containers-browser-mode JSON outputs and corresponding RTL/reduced-motion/forced-colors/desktop/320px screenshots; all four parent jobs passed. Exact hosted overall CI was 63 success / 6 conditional skip / 0 failures.
+- Penpot page 127 contains three editable AI-authored engineering proposal boards. No independent human designer sign-off or pixel-diff certification is claimed. Browser-emulated forced-colors is not native Windows Contrast Themes. Spoken Narrator/NVDA/VoiceOver, Light/Dark pixel parity, exhaustive Tab/focus-ring behavior and physical touch hardware remain unverified.
+
+**AI review decision:** no blocking public API, duplicate-host, DI scope, atomic lease/release, Portal layout, renderer build or dedicated four-cell hosted-browser finding remains. Issue #544's actual merged status supersedes its older review checkpoint wording. This closes only M112's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — Chart YScale vertical-axis contract migration audit (M113)
+
+**Integration and exact baseline.** Issue #536 / PR #714 merged into bluent-v3 on 2026-12-19 as fcbe99d94831a6f7374b6ca12440d90ca3e30e25. Final PR head: 6804b17b365d7a377ecaab84e69a6b0660c83870. Issue #536 is Closed and Project #5 Status is Done. Exact final-head hosted CI: **56 successful / 6 skipped / 0 failed**. The two YScale-specific Chrome/Edge WebAssembly jobs passed; the broader Component Lab four-mode matrix and Release Quality Gate also passed.
+
+### Consumer API, behavior and ownership
+
+- **Migration classification: public API compatible; dedicated vertical-axis verification and design/evidence added.** YScale remains a configuration-only child of Chart, with no direct parameters. It inherits exactly Display: bool = true and Text: string? = null from Scale, and configures Chart.js scale key y. Chart is the required cascading parent. No new constructor/getter/JSON option shape, event, callback, tick/formatter/step/min/max/reverse/type/position API, asset, token, localization resource or package dependency is added.
+- Shared Scale lifecycle delivered with XScale #535 is reused: validate Chart and register one ChartScale for y at initialization; mutate the same scale/title object when Display/Text change; omit the optional title for null/empty text and restore it when text becomes non-empty; reject a duplicate y key; allow one x and one y scale together; dispose safely before registration and idempotently afterward.
+- Dataset owns the Scatter point sequence and X/Y values. YScale presents only the vertical numeric axis; it does not sort, transform or reverse observations. Larger numeric Y values map toward the top of the canvas. RTL affects labels/text flow and surrounding layout, not the numeric domain or original point sequence. Do not invent unsupported axis rtl/textDirection options.
+- Chart owns canvas/Chart.js lifecycle, accessible naming, focus/keyboard/data-point navigation, live announcements, semantic data table/text alternative, theme, direction and responsive layout. YScale emits no DOM heading, role, tab stop or independent accessibility widget.
+
+### Verification and evidence
+
+- Current #424 worktree: YScaleRenderSemanticsTests **12/12**, ChartCompositionContractTests **6/6**, ChartCompositionRenderSemanticsTests **6/6**; 0 failed and 0 skipped in each run.
+- Current Release builds: Bluent.UI.Charts, Bluent.UI.Demo.Pages and Bluent.UI.Demo.SSR, all **0 warnings / 0 errors**.
+- Merge commit fcbe99d9 is an ancestor of the current #424 task branch. There is no post-merge diff in YScale.cs or YScaleRenderSemanticsTests.cs; the three-line YScale component refinement and new 12-test suite are from PR #714.
+- Historical full Release solution tests: **1,019/1,019**; full solution build 0 warnings/errors; docs contract 0 findings, Skills contract 7 reviewed / 0 errors, Markdown links 631 files and public-inventory checks passed.
+- Production InteractiveServer on Microsoft Edge: **12/12**. Production WebAssembly on Chrome: **13/13** and Edge: **13/13**. The probes verify actual Chart.js y options, same adapter/chart identity through Display/title updates and restore, Persian title, original Scatter Y sequence, larger-value-to-top pixel mapping, Chart-owned keyboard/ARIA, Persian RTL, semantic X/Y table, 320px viewport and absence of browser errors.
+- Exact final-head hosted PR #714 CI: 56 success / 6 conditional skip / 0 failures. The YScale-specific Chrome and Edge WebAssembly jobs both passed, in addition to Component Lab four render/browser modes, Release Quality Gate, docs/Skills/public inventory and baseline browser checks.
+- Owned Penpot Bluent v3 Design System Page 129 contains two editable YScale boards (vertical-axis anatomy/API/ownership and numeric Scatter/RTL states); both were exported and visually inspected. These are AI-authored engineering proposals, not independent human designer sign-off or pixel-diff certification.
+- Native Windows Contrast Themes and spoken Narrator/NVDA/VoiceOver acceptance remain unverified. Browser-emulated forced-colors and Chromium accessibility inspection are not native OS or spoken-AT evidence.
+
+**AI review decision:** no blocking inherited-API, same-instance lifecycle, duplicate-y, optional-title, X/Y coexistence, numeric direction/source-order, RTL or production browser finding remains in the reviewed scope. PR #714 is merged and Issue #536/Project #5 are Done; earlier pre-merge head/merge-state wording in the issue-specific review is superseded by this closeout. This closes only M113's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — Line public contract and finite-segment hit-testing migration audit (M114)
+
+**Integration and exact baseline.** Issue #537 / PR #716 merged into bluent-v3 on 2026-12-20 as 7d3513949b32a49c2c78a435b53e671ffe265d87. Final PR head: bc56e481a3f4381ae64fe4e5398f547c089f2e2a. Issue #537 is Closed and Project #5 Status is Done. Exact hosted PR #716 checks: **54 successful / 7 skipped / 0 failed**. The merge commit is an ancestor of the current #424 task branch; there is no post-merge source/test diff in Line.cs, LineElement.cs, DrawingCanvas.cs or LineComponentContractTests.cs.
+
+### Consumer API, model ownership and geometry
+
+- **Migration classification: public API preserved; additive reference/design/test evidence plus a targeted hit-testing correction.** Line retains exactly seven direct parameters: required X1, Y1, X2, Y2 (double, EditorRequired); optional StrokeWidth (double?), Fill (string?) and Stroke (string?). It remains ComponentBase + IDisposable, requires cascading DrawingCanvas, and exposes no additional event, callback, enum, public method, tooltip surface, custom wrapper or Line-specific CSS/JS/theme token.
+- Line owns one LineElement: create/register at initialization, synchronize that same model as parameters change, remove it on disposal. LineElement preserves endpoint order and renders a native SVG line. DrawingCanvas owns viewport/coordinate transforms, hit-test query order, pointer/keyboard dispatch, tools and selection collection. ElementHost owns the named/focusable SVG group, accessible label, focus ring and selection visuals; the inner SVG line remains presentational and has no independent role/tab stop/keyboard handler.
+- **Hit-test correction:** DrawingCanvas projects the pointer onto the finite Line segment, clamps projection to its endpoints and compares Euclidean distance to the closest point. Tolerance is (12 CSS px / canvasScale) + (max(0, StrokeWidth ?? 1) / 2). This avoids the old normalized-AABB false positives for diagonal lines, preserves endpoint hits and handles a zero-length segment as a point. Non-finite geometry/projection/limit is rejected. Selected-element-first ordering remains; Circle/Rect retain their existing AABB path. SelectionPadding remains selection-handle geometry and is not repurposed for line hit-testing.
+- Screen-space tolerance remains constant at 0.5x, 1x and 2x canvas scale. Browser probes exercise the live canvas at default scale; zoom invariance is explicitly covered by focused tests, not claimed as a browser-driven zoom gesture.
+- No independent Line role, focus, ARIA widget or interaction surface is introduced. RTL preserves X/Y coordinates and endpoint order. Light/Dark stroke colors remain caller-owned. Forced-colors focus is provided by the shared ElementHost system Highlight; the line caller-supplied stroke is not silently replaced. The primitive owns no animation or reduced-motion behavior.
+
+### Verification and evidence
+
+- Current #424 worktree: LineComponentContractTests **23/23 passed**, DiagramRenderSemanticsTests **16/16 passed**, 0 failures and 0 skips.
+- Current Release builds: Bluent.UI.Diagrams and Bluent.UI.Demo.Pages, both **0 warnings / 0 errors**.
+- Historical full Release solution acceptance: **1,057/1,057 tests**, full Release solution build 0 warnings/errors, docs contract 0 findings, Skill contract 8 reviewed files / 0 errors, 640 Markdown links and git diff checks passed.
+- Historical live browser matrix: Chrome/Edge x WebAssembly/production-published InteractiveServer, **4/4 cells and 68/68 assertions** (17 per cell), zero runtime exceptions and zero network failures. It covers named/focusable SVG host ownership, near/on/off-segment pointer selection, focus, Enter/Escape, live X1/Stroke/StrokeWidth updates, RTL endpoint invariance, desktop/390px/320px layout, dark/RTL specimens and browser-emulated forced-colors/reduced-motion. Temporary browser processes were cleaned after each run.
+- Exact final hosted PR #716 CI: **54 success / 7 skipped / 0 failures**. These are hosted PR checks; the retained 68 browser assertions are the separate live-runtime evidence above and are not represented as a new hosted four-cell matrix.
+- Owned Penpot Bluent v3 Design System Page 131 contains three editable boards (anatomy/API, geometry/hit-testing, accessibility/RTL/themes/responsive). All three were exported and visually inspected. They remain Engineering Design Drafts; no independent human designer approval or screenshot pixel-diff is claimed.
+- Native Windows Contrast Themes and spoken NVDA/Narrator/VoiceOver acceptance remain unverified. Browser forced-colors/reduced-motion are emulated media states; the retained probes do not establish native OS or spoken-AT behavior.
+
+**AI review decision:** no blocking public API, model synchronization/disposal, finite-segment geometry, scale-invariant tolerance, selected-first order, RTL endpoint preservation or scoped browser regression remains. The change preserves the seven-parameter Line API and improves only pointer hit-testing plus independent design/reference/verification evidence. PR #716 is merged and Issue #537/Project #5 are Done; old pre-merge pending-CI/branch-only notes are superseded by the exact merged status. This closes only M114 contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — DockBar host identity, group naming and service lifecycle migration audit (M115)
+
+**Integration and baseline.** Issue #545 / PR #717 merged into bluent-v3 on 2026-12-20 as b4275527201c6d335804cf0a9a8b42c7f89af754; final PR head is 93dce34a59fd2f9d488bd0a6b8395e650164ffa0. Issue #545 is Closed and Project #5 Status is Done. Exact hosted PR checks: **51 successful / 7 skipped / 0 failed**.
+
+### Consumer API and responsibilities
+
+- **Migration classification: no public API break; explicit DockBar component and lifecycle contract.** DockBar exposes four direct parameters: DockName (required domain identity for IDockService lookup/filtering), DisplayTitle (whether panel titles are visually displayed), Orientation (horizontal/vertical layout), and RotateItems (forwarded to shared toggle-button rotation behavior). Existing inherited component identity/style/AdditionalAttributes members remain available. No second DockService or new public event family is introduced.
+- DockBar is not a docking manager. It queries panels registered for DockName, renders their existing shared toggle buttons, and reflects active/registered/dock-mode state. Each child button's title follows the panel title and DisplayTitle option; the containing root is a named role=group only when the consumer supplies an accessible group name through aria-label or aria-labelledby. DockName is a service key, not an accessible name.
+- Orientation changes bar flow; RotateItems is delegated to each child button rather than changing the dock panel's persisted mode. DockPanel owns docking placement and panel state; DockBar presents actions for one named dock.
+- The bar subscribes to five IDockService notifications: PanelActivated, PanelDeactivated, PanelRegistered, PanelUnregistered and PanelDockModeChanged. Notifications are marshalled through the renderer before refreshing UI. DisposeAsync detaches every handler. The existing disposal correction came from #482 / PR #646; M115 does not duplicate that implementation.
+- DockService remains the source of truth for panel registration, activation and dock mode. DockBar adds no JavaScript module, CSS bundle, global token, localization resource, service or package dependency.
+
+### Verification and evidence
+
+- Current #424 worktree DockPanelRenderSemanticsTests: **8/8 passed**.
+- Current Release builds: Bluent.UI and Bluent.UI.Demo.Pages, both **0 warnings / 0 errors**.
+- DockBar Razor/code-behind and focused renderer tests have no post-merge diff from PR #717. The shared DockPanels demo file has later edits from separate Issue #663 and Issue #421 work; those are not attributed to M115.
+- Historical full Release solution tests: **1,058/1,058**, full Release solution build 0 warnings/errors; docs/Skill/public-inventory checks passed.
+- Historical live browser evidence: Chrome/Edge x WebAssembly/production InteractiveServer, **4/4 cells and 160/160 assertions** (40 per cell), zero runtime exceptions/network failures. Coverage includes consumer-supplied accessible group name, visible/hidden panel titles, horizontal/vertical layout, rotated item buttons, active state, docking-mode changes, service registration/unregistration, focus, Space activation/focus retention, LTR/RTL, light/dark specimens, 390px/320px layout, reduced motion and browser-emulated forced-colors.
+- **Keyboard limitation:** Enter was not counted as a passing test because the headless CDP key-dispatch harness did not produce a trusted native click on the button. Space activation is covered. This is a harness limitation, not a claim that Enter was verified. No spoken screen-reader acceptance was performed.
+- Penpot Bluent v3 Design System Page 132 has two editable boards for anatomy/API and Fluent mapping/acceptance. They remain DRAFT. The connected Penpot plugin was unavailable for a fresh implementation-pass review; no human designer sign-off or screenshot pixel-diff certification is claimed.
+- Hosted PR CI is separate from the 160/160 local live-browser matrix: **51 success / 7 skipped / 0 failures** on final PR #717 head.
+
+**AI review decision:** no blocking public API, DockName filtering, orientation/rotation propagation, accessible-group naming, panel title, event subscription/unsubscription or renderer lifecycle finding remains in the reviewed scope. PR #717 is merged and Issue #545/Project #5 are Done. The separate Demo updates from #663/#421 are not part of this component audit. This closes only M115's contribution to #424; PR #745 remains Draft and Issue #424 remains In progress.
+## 2026-12-24 — MasterContainer API-preservation migration audit (M116)
+
+**Integration and baseline.** Issue #548 / PR #718 merged into bluent-v3 on 2026-12-20 at 06:22:28 UTC. Merge commit: 76595683c71e7902ee41ceed6fdd395f142218aa; final PR head: 6848d4a077ceac076b5617e6aeb8a121b9de6c4e. Issue #548 is Closed and Project #5 Status is Done. The final PR check rollup has 70 entries: **63 success / 7 conditional skips / 0 failures / 0 pending**.
+
+### Migration contract and findings
+
+- **Classification: public API preserved; inherited root behavior restored; asynchronous close completion corrected.** The public CLR type remains Bluent.UI.Components.MasterContainer : Bluent.Core.BluentComponentBase. Its seven direct parameters remain MasterPanel, DetailPanel, Breakpoint, MasterWidth, DrawerHeader, OpenDetails and OnClose with their existing types/defaults. The focused reflection test and compiled contract evidence guard that surface; no new parameter, public member, event, enum, service or dependency was introduced.
+- The Razor root now forwards inherited AdditionalAttributes, computed Id, GetComponentClass() and GetComponentStyle(). The renderer regression verifies consumer id, class, style, data-testid, aria-label and dir on the root together with both fragments and the visible DrawerContent heading.
+- The previously unused MediaQuery observer/private breakpoint mirror and unused _openDetails mirror were removed. Responsive layout remains owned by the existing Drawer and styles. HandleDrawerClosed returns OnClose.InvokeAsync(result), allowing the Drawer close pipeline to await the consumer Task.
+- OpenDetails remains a controlled request; the host must set it false when OnClose runs to avoid re-opening. MasterWidth is a max-width with breakpoint fallback, not a fixed width. DrawerHeader is visible content, not the Drawer surface's accessible name. Consumer owns the fragments' data, navigation, authorization and semantics, and must retain a reachable dismissal path on compact screens. MasterContainer does not introduce dialog/focus-trap/Escape/focus-return semantics or a service host.
+
+### Verification and retained evidence
+
+- Current #424 worktree focused MasterContainerRenderSemanticsTests: **3/3 passed**.
+- PR-recorded Release validation: full solution build 0 warnings / 0 errors; full solution tests **1,061/1,061**; compiled CLR contract **34/34**; public inventory tests **20/20**; docs contract 0 findings; Skill contract 8 reviewed / 0 errors; 651 Markdown files checked; Sass build and public inventory audit passed.
+- Exact-head hosted PR #718 checks: **63 success / 7 conditional skips / 0 failures / 0 pending**. The seven skips are conditional matrix entries for other component workstreams, not failed MasterContainer checks. Hosted Component Lab Pilot and Real Browser Lab each passed their dedicated **4/4** browser/render-mode cells.
+- Retained task-specific browser evidence is narrower than the hosted matrix: Chrome against a production-published InteractiveServer compatibility probe verified 1280px/Md inline layout, 800px/Lg full-viewport Drawer, 390px LTR/RTL Drawer positioning and close control placement, 320px no-overflow behavior, and the OnClose result/controlled OpenDetails reset.
+- No Edge or WebAssembly browser acceptance, automated forced-colors/reduced-motion emulation, full Light/Dark matrix, native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, pixel-diff or independent human designer sign-off is claimed.
+- Owned Penpot Bluent v3 Design System Page 133 contains four editable AI-authored engineering boards. Source/design mapping is recorded, but the boards remain proposals rather than human approval.
+
+**AI review decision.** No unresolved blocking public API, root-attribute, fragment composition, Drawer callback lifecycle or tested responsive-layout finding remains for M116. The feature is integrated into bluent-v3 and remains unreleased. This closes only M116's contribution to Issue #424; Issue #424 itself remains In progress and PR #745 remains Draft.
+## 2026-12-24 — DockContainer consumer API migration audit (M117)
+
+**Integration and baseline.** Issue #546 / PR #720 merged into bluent-v3 on 2026-12-20 at 07:00:44 UTC. Merge commit: 020993dd3995b671562df34bd3e8648cd80a5ada; final PR head: 443cdab06d2aa39fc7799efb85fa6c85f4b63739. Issue #546 is Closed and Project #5 Status is Done. Exact-head hosted checks: 40 success / 7 conditional skips / 0 failures / 0 pending (47 total entries).
+
+### Consumer API contract and scope
+
+- **Classification: compiled public API inventory and regression guard only; no runtime/API change.** DockContainer remains public CLR type Bluent.UI.Components.DockContainer in assembly Bluent.UI. It declares exactly four direct parameters: DockName (string, EditorRequired), DefaultSize (int, default 150), DockMode (DockMode, default Pinned) and DockModeChanged (EventCallback<DockMode>). The API inventory records eight inherited parameters: AdditionalAttributes, Class, Style, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance and DisplayTooltipArrow.
+- Id is a computed inherited public property, not a declared [Parameter]; it consumes unmatched id or generates one. SplitPanel is a CascadingParameter. IAsyncDisposable and pointer handler interfaces / JS-invokable OnPointerUp and OnPointerMove are framework interop/lifecycle contracts, not additional consumer callbacks or parameters. DockMode values remain Pinned and Floating.
+- No DockContainer source/runtime, CSS, JS, localization, demo, package, public member or service behavior changed. Existing dock responsibilities remain separated: IDockService owns named panel registration/active/mode state; SplitPanel owns geometry and resize; Button owns native action semantics; Popover/MenuList own More-menu behavior. AdditionalAttributes intentionally accepts unmatched HTML attributes; the existing scan found no real DockContainer-specific public-name collision, so no negative compile fixture was added.
+- Fluent 2 is treated as a composed-primitives and interaction reference, not a false one-to-one DockContainer API mapping. Two editable AI-authored boards on Penpot Page 135 remain DRAFT; no human designer sign-off or pixel-diff certification is claimed.
+
+### Verification and retained evidence
+
+- Current #424 worktree focused DockContainerPublicApiTests + DockPanelRenderSemanticsTests: **12/12 passed**.
+- Hosted PR Release validation (run 50592085432, job 156108015532) explicitly reports the full Release solution suite **1,065/1,065 passed, 0 failed, 0 skipped**. The original PR description's 1,062 count is stale; the hosted job log is the authoritative count. Release solution build and five-package validation passed with 0 warnings / 0 errors.
+- PR #720 exact-head hosted checks: **40 success / 7 conditional skips / 0 failures / 0 pending**. Generic Chrome/Edge × Server/WASM jobs passed; these were not a dedicated DockContainer four-cell probe. Conditional skips are for unrelated component workflow entries.
+- Dedicated local runtime evidence is Chrome / production InteractiveServer only: **33/33 assertions**, 0 runtime errors, 0 HTTP failures. It covers hydration, accessible named groups, active labelled regions, dynamic registration/activation/removal, 10,000-row virtualized content, same-DockName synchronization, Pinned/Floating, consumer error/retry, RTL, Dark theme, 390px/320px layout, reduced motion and browser-emulated forced-colors.
+- The first unmodified shared probe reported 32/33 because its virtualizer wait predicate accepted the initial row window before the final virtualized row appeared. A temporary, wait-only correction (not committed to product or probe source) made the rerun pass 33/33; both reports are retained. This is a low-severity harness finding, not a DockContainer runtime defect.
+- No fresh Edge or WebAssembly DockContainer run is claimed. Existing #482/#545 family browser reports are historical context only. Native Windows Contrast Themes, spoken Narrator/NVDA/VoiceOver, human design approval and screenshot pixel-diff are unverified.
+
+**AI review decision.** No unresolved blocker remains in the compiled API contract, inherited-parameter inventory, ownership, or current task scope. The API surface is unchanged; the task supplies regression coverage and consumer documentation. PR #720 is merged and Issue #546/Project #5 are Done. This closes only M117's contribution to Issue #424; Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — Rect resize-origin migration audit (M118)
+
+**Integration and baseline.** Issue #538 / PR #719 merged into bluent-v3 on 2026-12-20 at 07:17:11 UTC. Merge commit: 694653d2ec205ef79b2dc49e4ef66bb1d74365e9; final synchronized source head: a8a1a77bc48851b1869f7268d84a2dfee01c0030. Issue #538 is Closed and Project #5 Status is Done. Exact-head hosted CI: 49 success / 7 expected conditional skips / 0 failures / 0 pending (56 total checks).
+
+### API, interaction and migration impact
+
+- **Classification: public API preserved; shared pointer-resize origin corrected.** Rect retains exactly nine direct parameters: X, Y, Width, Height, Rx, Ry, StrokeWidth, Fill and Stroke. Width/Height remain EditorRequired. Rect requires DrawingCanvas cascade, creates one RectElement, synchronizes it in-place and removes it on disposal. No public parameter, callback, event, role, tabindex, ARIA API, JS, CSS, token, dependency or theme resolver was added.
+- Fixed the shared ElementSelection pointer-origin defect: HandlePointUpdaterSelect now captures Canvas.ScreenToDiagram(e.ToClientPoint()) at pointer-down. Subsequent PointerMove deltas are computed against this original diagram-space point, rather than setting the origin on the first move. The first pointer displacement is therefore included. The correction applies to all IHasUpdatablePoints implementations, not a Rect-only special case.
+- RectElement retains four-corner geometry and inclusive rectangular bounds. Corner updates preserve the opposite anchor, positive dimensions and independent axis-collapse guards. DrawingCanvas owns hit-testing/selection/keyboard; ElementHost owns focusable SVG group semantics, accessible name and focus. Rect remains presentational.
+- Penpot Page 134 contains three editable boards that received delegated AI design review and are marked AI REVIEWED · DESIGN ACCEPTED. This is not human designer signature or screenshot pixel-diff certification. No Fluent 2 one-to-one Rect component is claimed; this is a Bluent Diagrams shape adapter.
+
+### Verification and retained evidence
+
+- Current #424 worktree focused RectResizeInteractionTests + DiagramRenderSemanticsTests: **23/23 passed**.
+- Hosted Release validation on final source head confirms full solution tests **1,072/1,072 passed**, 0 failures, 0 skipped; full Release solution build with warnings-as-errors: 0 warnings / 0 errors. This supersedes the earlier pre-sync 1,064/1,064 snapshot.
+- PR #719 exact-head hosted workflows: **49 success / 7 expected skips / 0 failures / 0 pending**. All nine official workflows passed, including Baseline Quality Gate, Docs Contract, Skill Routing Contract, Public Component Census, Local Package Boundary, Firefox/WebKit Portal Labs, Component Lab Pilot and Real Compatibility Browsers.
+- Dedicated production-published InteractiveServer Rect probes: **Edge 13/13 and Chrome 13/13**, zero runtime exceptions and zero network failures. They verified focusable/named SVG group, Enter selection, four handles, first-move inclusion (+12 width / +8 height), opposite-corner anchoring, live Rect width parameter, RTL invariance and no horizontal overflow at 390px/320px. Debug Edge WebAssembly manual keyboard/pointer/Dark/RTL smoke was also recorded; this is not a full automated WASM matrix.
+- No native OS Contrast Themes or spoken NVDA/JAWS/Narrator/VoiceOver session is claimed. No human design approval, independent third-party approval or pixel-diff certification is claimed.
+
+**AI review decision.** No unresolved blocking defect remains in the Rect API, geometry/selection ownership or tested pointer-resize path. PR #719 is merged; Issue #538 is Closed and Project #5 Done. This closes only M118's contribution to Issue #424; Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — Dialog per-instance overlay dismissal migration audit (M119)
+
+**Integration.** Issue #657 / PR #732 merged into bluent-v3 on 2026-12-20 at 14:18:49 UTC. Merge commit 976b2a2b47b838c2f5a729f83d2e818dcc7a5c0f; final PR head 84dba327331f31940327de61e4d60bf893b1f8c5. Issue #657 is Closed and Project #5 Status is Done. Hosted PR checks: **62 success / 7 conditional skips / 0 failures / 0 pending** (69 total).
+
+### Migration contract and findings
+
+- **Classification: additive per-instance configuration, compatibility-preserving default.** DialogConfiguration.CloseOnOverlayClick is init-only and defaults to true. DialogConfigurator.SetCloseOnOverlayClick(bool enabled = true) adds the matching fluent setting. No visual Dialog component parameter, IDialogService signature, enum member, callback, CSS token or localization resource was added or removed.
+- DialogContainer owns the built-in modal Overlay as a sibling of the Dialog surface. OverlayClickHandler checks Modal, CloseOnOverlayClick and that its captured DialogContext remains active before closing only that context's DialogReference. No global/static dismissal target is introduced.
+- Opt-out disables only that context's overlay pointer-click dismissal. Surface clicks, explicit close/Dialog.Close, the independent experimental #418 Escape path and non-modal Dialog behavior are unchanged. Non-modal contexts do not create an Overlay. Consumers must preserve an explicit reachable close path. Custom hosts that render their own Overlay sibling must honor the setting themselves.
+
+### Verification and retained evidence
+
+- Current #424 worktree focused DialogContainerTests: **18/18 passed**. The PR body records 17/17 on the original task head.
+- Hosted Release solution validation (run 50633795220, job 156238425786): **1,089/1,089 passed**, 0 failed, 0 skipped. Release builds: 0 warnings / 0 errors.
+- Exact-head PR #732 hosted checks: **62 success / 7 conditional skips / 0 failures / 0 pending**. The skipped entries are conditional matrix jobs for unrelated component issues.
+- Dedicated pointer-hit-target probe passed in all four cells: Chrome and Edge × WebAssembly and production InteractiveServer. Each report shows **31/31 passed** and runtimeErrors empty; CI retains JSON and screenshots. It uses CDP mouse events on an uncovered real Overlay point and checks default close, per-instance opt-out, surface click isolation and explicit close.
+- The InteractiveServer job logs include a "Failed to determine the https port for redirect" diagnostic. The probe still completed 31/31 and had no browser runtimeErrors; this audit does not claim the server diagnostic was independently fixed.
+- PR verification also records Docs Contract 0 findings, Skills Contract 8 reviewed / 0 errors, Markdown links 670 files, Node syntax pass and git diff --check pass.
+- Owned Penpot page 79 issue board 7a328fe9-730b-808a-8009-202bc71c4029 distinguishes enabled/disabled overlay dismissal and sibling surface/overlay ownership. It is AI-created/AI-reviewed, not human designer sign-off or pixel-diff certification. No native OS Contrast Themes, physical input device or spoken screen-reader session was performed for this issue.
+
+**AI review decision.** No blocking API compatibility, captured-context ownership or tested pointer-dismissal finding remains. The custom-host responsibility is documented. Issue #657 is Closed / Project #5 Done after PR #732 merged. This closes only M119's contribution to Issue #424; Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — Calendar selection callback ordering migration audit (M120)
+
+Issue #478 / PR #641 merged into bluent-v3 on 2026-12-13 at 12:49:58 UTC (merge a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed, final head 0e5e2826721afe95f636e10009e78e3e7b6e12fe). Issue #478 is Closed and Project #5 Done. Exact-head hosted checks: **64 success / 1 unrelated conditional DataPager skip / 0 failures / 0 pending**. Hosted Release suite: **671/671**, build 0 warnings/errors.
+
+**M120 contract:** Adjacent-month day selection awaits ChangeViewDateAsync and therefore the one MonthChanged callback before it commits and awaits SelectedDateChanged. Parent-driven parameter changes crossing months queue one awaited notification in OnParametersSetAsync; same-month updates do not create duplicates. Standalone focus is queued only after the parent-controlled selection callback completes. MonthChanged is notification-only and its DateOnly identifies a date inside the visible month, not necessarily day one. No public API change is introduced.
+
+Verification: current #424 focused DateFieldCalendarRenderSemanticsTests **11/11**; original issue snapshot **10/10**; retained local Chrome/Edge x WASM/production InteractiveServer adjacent-month/focus matrix **54/54**. Native Windows Contrast Themes, spoken AT and screenshot pixel-diff are not claimed. Full review: docs/v3/quality/reviews/issue-478.md.
+## 2026-12-24 — Calendar month-view transition timing migration audit (M121)
+
+M121 shares Issue #478 / PR #641 with M120 and has the same merged integration baseline: a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed, final head 0e5e2826721afe95f636e10009e78e3e7b6e12fe; Issue Closed / Project #5 Done; 64 success, 1 unrelated conditional skip, 0 failures; hosted Release tests 671/671.
+
+**M121 contract:** The common ChangeViewDateAsync clamps and updates the view date, then awaits MonthChanged when the visible month changes. Month/year paging, month/year selection, adjacent-month selection and keyboard callers await this common path. Their callers apply transition direction and subsequent focus only after the callback chain completes. This prevents transition/focus work from racing ahead of an asynchronous parent month callback. Same-month updates suppress duplicate notifications. There is no new animation, timing or public API surface.
+
+Current focused tests 11/11; retained local browser matrix 54/54 across Chrome/Edge x WASM/production InteractiveServer. Native OS contrast, spoken screen-reader and pixel-diff certification remain unverified. This closes M121's migration contribution only; Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — Popover click ARIA ownership migration audit (M122)
+
+Issue #457 / PR #599 merged into bluent-v3 on 2026-12-06 at 08:08:20 UTC (final head fe618a0116189b5652363e7822183de8bbb61678, merge 784738166eae915f7dc1a34c0e3f76a914355694). Issue #457 Closed; Project #5 Done. Hosted CI 56/56 success; task Skill records Release tests 467/467.
+
+M122: generic click-trigger disclosure semantics preserve author ownership. Popover manages aria-expanded / aria-controls only where absent, or where the trigger is explicitly a Bluent-owned menu/label-info disclosure. Consumer values are not overwritten or removed. Hover/focus Tooltip triggers are excluded from generic disclosure state; tooltip descriptions use separate aria-describedby ownership. AccessibleTriggerState remains opt-in for non-click disclosure.
+
+Verification: current Popover-filtered tests 11/11; JS bundle check passed; JS bundle tests 34/34; foundation compatibility 8/8; fail-closed evidence inspection passed. Browser matrix 394/394, Chrome/Edge × WASM/production InteractiveServer, 18 PNGs, cleanup remaining=0. Native High Contrast Black/White and NVDA were completed for exercised patterns. Full review: docs/v3/quality/reviews/issue-457.md.
+
+## 2026-12-24 — Popover child lifetime and sibling isolation migration audit (M123)
+
+M123 shares Issue #457 / PR #599 and the same completed baseline: final head fe618a0116189b5652363e7822183de8bbb61678, merge 784738166eae915f7dc1a34c0e3f76a914355694; Issue Closed / Project #5 Done; hosted CI 56/56; Release tests 467/467.
+
+Child Popover.Dispose() destroys only its TriggerId. The shared container removes only its matching context and queues that ID's JS destroy. destroyPopover(triggerId) removes only that child from the open stack and cleans its trigger listeners, tooltip handlers/description, timers/focus intent, outside-click/focus-leave handlers, owned ARIA, detached surface and per-ID geometry/ResizeObserver/MutationObserver/autoUpdate. Shared document/menu Escape listeners remain until the last surface closes or is destroyed; only whole-manager dispose() removes everything.
+
+Retained browser lifecycle runs and cleanup inspector passed: 394/394, 18 PNGs, cleanup remaining=0. No claim is made that every third-party host lifecycle was exhaustively stress-tested.
+
+## 2026-12-24 — Popover native Windows accessibility acceptance migration audit (M124)
+
+M124 shares the same merged Issue #457 / PR #599 baseline. Hosted CI 56/56, Release suite 467/467, local Chrome/Edge × WASM/production InteractiveServer 394/394.
+
+Native Windows High Contrast Black and White were enabled while the detached Edge Popover was open; actual computed colors and screenshots were saved, then OS settings restored and read back (disabled, flags 126, High Contrast Black scheme). NVDA 2026.3.0.58174 Speech Viewer announced expanded/collapsed trigger, detached grouping, Switch name and on/off; Space toggled the Switch; Escape removed the surface from the accessibility tree and returned focus to the trigger. Original nvda.ini restored byte-for-byte, with SHA-256 rechecked. This is issue-scoped evidence, not full-library WCAG certification or Narrator/VoiceOver acceptance. Four Penpot Page 76 boards received delegated AI/agent review; no independent human signature or pixel-diff certification is claimed.
+
+M122-M124 close only the Popover contributions to Issue #424. Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — DateField API and migration acceptance audit (M125)
+
+**Integration.** Issue #438 / PR #569 merged into bluent-v3 on 2026-11-28 at 07:43:50 UTC. Final PR head faba12095f9339a513996d50779b268e676b3e53; merge commit 3107b0396c0213319e5ca68957d27de0a3e3dd06. Issue #438 is Closed and the actual GitHub Project #5 Status field is Done. Final-head CI: 13/13 workflows successful; the Real Compatibility Browsers workflow enumerates 30/30 successful jobs. Hosted Release suite 219/219, 0 failed / 0 skipped; Release build 0 warnings / 0 errors.
+
+### Migration/API contract
+
+- DateField<TValue> retains the public component and four supported value shapes: DateTime, DateTime?, DateOnly and DateOnly?. The seven direct component parameters remain Culture, Mode, DateClass, Min, Max, DisplayCalendar and ParsingErrorMessage. InputBase<TValue> and BluentField inherited binding/validation parameters are not copied into the direct-parameter list.
+- No mechanical public parameter or generic-value migration is needed. Meaningful behavior differences are inclusive Min/Max enforcement for typed text, DateClass forwarding through the DateTime-to-DateOnly adapter, and fail-fast rejection of reversed date bounds.
+- Culture.DateTimeFormat.Calendar drives culture-aware date arithmetic and month counts (including 13-month leap years). Display precision remains year-first in Day/Month/Year modes. EndAddon replaces the default picker; DisplayCalendar=false omits the built-in calendar.
+- The popup is a named non-modal Popover dialog. It does not use aria-modal, inert background or a focus trap. Calendar owns date-grid focus/navigation; Popover owns shared popup placement/dismissal/focus return. Escape closes and restores the trigger; Tab exits naturally.
+- Existing 2.x source, package and consumer documentation remain unchanged. This integration does not release a stable package.
+
+### Review and verification
+
+- Agent source/API/migration/design/browser/accessibility review on the exact final PR head found no blocking defect. A formal GitHub COMMENT review records the findings; no APPROVE vote or independent human reviewer/designer is claimed.
+- Current #424 worktree DateField-focused tests: 25/25.
+- Accepted local-source DateField probes: Chrome/WebAssembly 41/41 and production-published InteractiveServer 41/41 (82/82 total). Component Lab 290/290; acceptance guardrails 12/12; owned browser cleanup 11 created / 0 remaining; source-linked pilot contract 18/18.
+- Final-head hosted CI: 13/13 workflows success; Real Compatibility Browsers job enumeration 30/30 success. Hosted Release: 219/219; 0 warnings/errors.
+- Native Windows High Contrast Black/White visual checks were performed with settings restored. Targeted Windows Narrator + Chrome spoke the field label/value, non-modal dialog, grid, selected date, Escape/trigger restoration and ArrowRight 18→19 October. UIA verified the four-direction focus cycle 18→19→26→25→18.
+- NVDA and VoiceOver were not run. This is targeted Narrator/Chrome and UIA evidence, not cross-screen-reader certification or blanket WCAG certification.
+- The unrelated NumericField<float> cast/render failure on /components/fields is outside #438; DateField acceptance used the isolated fixtures and interactive Component Lab.
+
+The detailed issue record is docs/v3/quality/reviews/issue-438.md; retained artifacts are indexed in docs/v3/quality/evidence/issue-438/README.md. This closes M125 only. Issue #424 remains In progress and PR #745 remains Draft.
+## 2026-12-24 — Calendar bounded grid and keyboard focus lifecycle migration audit (M126)
+
+M126 shares the completed Issue #478 / PR #641 integration with M120/M121: final head 0e5e2826721afe95f636e10009e78e3e7b6e12fe; merge a78edb3f21f9cd4dcfa477e574f3e84d2807c4ed; Issue Closed / Project #5 Done. Hosted checks: 64 success / 1 unrelated DataPager skip / 0 failures. Hosted Release suite: 671/671; build 0 warnings / 0 errors.
+
+M126 acceptance is the finite Calendar surface: eight direct parameters and DateTime/DateOnly value shapes; active-culture date arithmetic; inclusive Min/Max and reversed-bound rejection; a seven-column, whole-week day grid bounded to 28–42 cells; at most 13 month choices and 12 years in each year page; native disabled day buttons; gridcell-only aria-selected=true; no aria-pressed on day buttons; aria-current=date; localized weekday/day names; and one roving day Tab stop. Hebrew 5784 covers the 13th month, Persian covers Saturday-first RTL. Standalone Calendar selection grid stays four columns; DateField composition uses three.
+
+Verification: original bounded-grid renderer 10/10; current #424 Calendar-focused tests 11/11; retained Chrome/Edge × WASM/production InteractiveServer adjacent-selection/focus matrix 54/54. The browser probe scope is post-callback focus, one enabled day Tab stop, ArrowLeft and SignalR HTTP 101; it is not a full every-key/every-culture matrix. Native Windows contrast and spoken Narrator/NVDA/VoiceOver were not performed for this Calendar issue. Review/evidence: docs/v3/quality/reviews/issue-478.md and docs/v3/quality/evidence/issue-478/README.md. This closes M126 only; Issue #424 remains In progress and PR #745 remains Draft.
+
+## 2026-12-24 — AppBusyIndicator service concurrency and accessible composition migration audit (M127)
+
+Issue #490 / PR #652 merged into bluent-v3 on 2026-12-14 at 11:43:15 UTC. Final PR head `358e237ab1c3bbcf9932889ca9171e2872a2b1a5`; merge commit `a6e726513df9f2d9801c3b73aa4b3d4e0d47c32a`. Issue #490 is Closed and the actual GitHub Project #5 Status field is Done. Exact-final-head hosted CI: 13/13 workflows successful; Real Compatibility Browsers: 30/30 jobs successful; dedicated AppBusyIndicator matrix 22/22 per cell (88/88). Hosted Release suite: 726/726; build 0 warnings / 0 errors.
+
+**M127 API:** preserves AppBusyIndicator.Style, IBusyIndicator.StatusChanged, SetBusy(), legacy SetIdeal() and event args. It adds AppBusyIndicator.AriaLabel and a source-compatible default-interface IBusyIndicator.IsBusy=false snapshot. Existing custom implementations remain source-compatible; they should override IsBusy if they need a real initial snapshot. Default placement changes from physical to logical inset; custom Style remains the override.
+
+**M127 behavior:** the reference-counted service guards unmatched releases and emits only aggregate 0→1 / 1→0 events. A FIFO queue serializes concurrent/reentrant event delivery outside the lock. The component subscribes before reading its initial snapshot, marshals notifications with InvokeAsync, and unsubscribes/guards queued callbacks on disposal. It remains a non-modal, non-blocking top-edge indicator; the host owns aria-busy, live announcements, result/error semantics and operation identity. The nested indeterminate ProgressBar receives localized English/fa-IR aria-label and has no aria-valuenow.
+
+Verification: current #424 focused AppBusyIndicatorTests 8/8; hosted Release tests 726/726, no skips/failures, build 0 warnings/errors; exact-head workflows 13/13; compatibility matrix 30/30 jobs, four AppBusyIndicator cells 22/22 each. Safari smoke passed at 336px in both render modes; no 320px Safari claim. Browser forced-colors/reduced-motion are emulated; no native Windows Contrast or spoken Narrator/NVDA/JAWS/VoiceOver acceptance was performed. Penpot Page 98 has three delegated AI engineering-reviewed boards; no independent human designer or pixel-diff signoff. Full review/evidence: docs/v3/quality/reviews/issue-490.md and docs/v3/quality/evidence/issue-490/README.md. #421 wider family coverage remains separate and In progress. M127 closes only its contribution to Issue #424; Issue #424 remains In progress and PR #745 remains Draft.
+
+## 2026-12-24 — DrawingCanvas FitToViewport geometry, resize and disposal migration audit (M128)
+
+Issue #503 / PR #677 merged into `bluent-v3` on 2026-12-16 at 05:15:12 UTC. Final PR head `08098436694eb3bf77608759117c48e95b0f8062`; merge commit `fb100dd6810bcbd98de43d40929ccce9d7d51cc7`. Issue #503 closed at 05:15:29 UTC; GitHub Project #5 Status is Done. Exact-final-head hosted workflows: **9/9 successful**. Hosted Release suite: **817/817**, 0 failed / 0 skipped; Release build 0 warnings / 0 errors.
+
+**M128 API:** additive `DrawingCanvas.FitToViewportAsync(double padding = 32): Task<bool>` plus explicit `IAsyncDisposable` implementation for interop cleanup. The JSON public inventory reports 140 types / 860 properties / 204 methods, with exactly one additive DrawingCanvas method and no existing API removal/signature changes; the new interface implementation is separately reflection-tested because the JSON schema omits implemented interfaces.
+
+**M128 behavior:** fit measures the actual SVG viewport and applies a bounded uniform scale/translation through the existing `_scale` / `_pan`, preserving inverse screen/diagram transforms. Bounds account for nested/root shapes, negative origins, strokes, connector endpoints and waypoints, plus marker extents. Successful fit installs a ResizeObserver; resize auto-refits; explicit pan/zoom exits auto-fit until explicit Fit reactivates it. Async disposal releases observer/module/DotNetObjectReference, including disconnected-circuit tolerance. The canvas adds no toolbar; the demo composes its own accessible button.
+
+Verification: current #424 focused tests **6/6**. Hosted 9/9 workflows; Compatibility Browsers 27/30 successful with 3 unrelated conditional skips and 0 failures. Full Release 817/817; build 0 warnings/errors. Generic Edge/WASM compatibility job 101/101; dedicated Edge/WASM Fit feature probe 12/12. Do not generalize the 12 Fit assertions to Chrome or InteractiveServer: only Edge/WASM has a dedicated Fit-specific report. Penpot Page 97 is an editable ENGINEERING PROPOSAL, not human designer acceptance. No physical touch/native contrast/spoken AT certification. Full review/evidence: `docs/v3/quality/reviews/issue-503.md` and `docs/v3/quality/evidence/issue-503/README.md`. This closes M128 only; Issue #424 remains In progress and PR #745 remains Draft.
+
+
+## 2026-12-24 — source-backed reconciliation of previously crosswalk-only records (M19, M20, M23, M31, M84)
+
+Each classification below was checked against merged PR metadata/final head, canonical v3 reference and retained source/evidence. These are historical changes merged to the unreleased bluent-v3 line; they do not mean a stable package was released.
+
+### M19 — Icon (#429 / PR #558)
+
+- **Integration:** merged 2026-11-04 as 0f1df06f2e0e3dd14cefef33349fa22184f2ff71 from final head 98256eee490eddf48cfb2a52ca79c19f0dac4ed6. Issue #429 closed; exact-head CI **7/7 workflows successful**.
+- **API/migration:** PR #558 did **not** introduce the typed Icon API; Icon.cs, IconDefinition.cs and IconSource.cs already existed in the v3 base. #558 adds low-specificity 1em viewport styling for CSS/SVG/image roots, caller-style precedence, source-kind showcase/Server fixture and catalog fallback tests. Icon uses Value: IconDefinition? and Variant: IconVariant (Regular default); absent Filled source falls back to Regular. No Size/Color parameter is added by #558.
+- **Consumer guidance:** the pinned 2.x and v3 component/API sources are unchanged; v3 adds the 1em viewport stylesheet. Sizing follows parent font-size/caller CSS. Consumers own decorative-versus-informative meaning and the interactive control's accessible name; Icon does not synthesize alt/ARIA naming.
+- **Verification:** focused Icon renderer tests **7/7**; Release solution tests **38/38**, build **0 warnings / 0 errors**. Edge/Chrome × InteractiveServer/WebAssembly passed (234/234 per Server cell; 237/237 per WASM cell). BLUENT-ICON-EDGE-WASM.json is specifically Edge/WASM, not native contrast or spoken AT.
+- **Boundary:** owner-approved Penpot Page 47 covers visual direction/selected asset comparison; exhaustive 5,694-glyph pixel parity, native OS Contrast Themes, spoken AT and final Fluent parity remain partial. Classification: typed API already present; source-kind rendering/style/demo correction.
+
+### M20 — Label (#430 / PR #560)
+
+- **Integration:** merged 2026-11-08 as b2e2f67dea2f1d312ce8cf3ca92f721084eb0968 from final head 0823d0f3a76607ac7ea14ac0ccae2477181cdae0. Issue #430 closed; exact-head CI **8/8 workflows successful**.
+- **API/migration:** one additive optional parameter, InfoButtonAriaLabel: string? = null; native label association and no-Info markup path remain. When Info content exists, the Info action is a named Button sibling, not a nested interactive descendant. Empty/whitespace override falls back to localized name. Required is decorative; the associated input owns validation. An unmatched disabled attribute changes Label presentation only and does not disable the associated input.
+- **Ownership:** shared Popover owns disclosure ARIA, initial focus, Escape restoration, outside/focus-leave dismissal and listener cleanup. Label adds no second document keyboard manager. English/Persian resources included; Light/Dark and RTL use shared token/logical-layout rules.
+- **Verification:** Label source/resource/demo/CSS contract **10/10**; Popover JS/TS contract **26/26**; Chrome/Edge × en-US/fa-IR WebAssembly browser runs **72/72**; hosted exact-head CI **8/8**. Retained reports: BLUENT-LABEL-CHROME.json, BLUENT-LABEL-CHROME-FA-IR.json, BLUENT-LABEL-EDGE.json and BLUENT-LABEL-EDGE-FA-IR.json.
+- **Boundary:** browser/runtime and AX-tree checks, not spoken screen-reader or native Windows Contrast Themes acceptance. No independent manual visual sign-off or other render modes are claimed. Consumer impact is additive, not removal of native label binding.
+
+### M23 — Switch (#435 / PR #565)
+
+- **Integration:** merged 2026-11-18 as 181eedc5cc04d6909ea92f9f8121876d37d98333 from final head 44e1cfb389c37ec24c72a970b6770799fea65c86. Issue #435 closed; exact-head CI **8/8 workflows / 36/36 jobs successful**.
+- **API/migration: intentional breaking v3 contract.** Old v2 Switch inherited Checkbox-only parameters/behavior. v3 directly uses BluentInputComponentBase<bool>: Value/ValueChanged/ValueExpression, EditContext and native attributes remain; Checkbox-only UncheckedLabel, IndeterminateLabel, Circular, CheckboxSize/Size, inherited Toggle() and child content are absent. Label-position becomes SwitchLabelPosition (After/Before/Above), replacing inherited LabelPosition. The direct v3 contract is Label, decorative Required and SwitchLabelPosition; there is no public Size.
+- **Consumer guidance:** replace state-dependent labels with one stable setting name; replace old enum with SwitchLabelPosition; remove Checkbox-only size/circular/indeterminate/toggle usage rather than remapping it. Without visible label, provide non-empty aria-label or aria-labelledby. Native input[type=checkbox][role=switch] uses checked as state source and does not author competing aria-checked.
+- **Verification:** focused renderer tests **11/11**; source/API and negative-mutation tests **18/18**; full Release suite **124/124**, build **0 warnings / 0 errors**. Chrome/Edge × WebAssembly/InteractiveServer **27/27 per cell (108/108)**. Four browser JSON reports and responsive/theme screenshots retained.
+- **Boundary:** forced-colors/reduced-motion are browser emulation, not native Windows contrast; no spoken Narrator/NVDA/VoiceOver acceptance. Page 58 design review is delegated AI work, not independent human or pixel-diff sign-off. This is the only one of these five rows classified as a deliberate public API breaking change; released 2.x API/package is unchanged.
+
+### M31 — FileSelect (#444 / PR #581)
+
+- **Integration:** merged 2026-12-01 as 4057ec9d19cfd98c2272a9a27beaca3e828939f3 from final head fda941986bd387ec836b1e526cf7338296702450. Issue #444 closed; exact-head CI **11/11 workflows successful**.
+- **API/migration:** direct/inherited parameters, callbacks, methods and SelectedFile.File (IBrowserFile) are preserved. MaxFiles determines single/multiple mode; no Multiple or upload/persistence API is added. Aggregate capacity is enforced across picker openings; over-capacity batches are rejected atomically while prior selection remains. One remaining slot uses single-file picker behavior; single-file replacement remains.
+- **Behavior/accessibility:** selection awaits per-file callbacks in source order then one copied OnChange snapshot; replacement/removal/clear have ordered callback pipelines. Remove actions have filename-specific localized names and focus returns to remaining list/content. Capacity rejection is localized role=alert. Accept is only a browser/OS chooser hint, not server-side validation/security.
+- **Verification:** focused FileSelect contract tests **23/23**; full Release suite **363/363**, build **0 warnings / 0 errors**; Component Lab Chrome/Edge × WebAssembly/production InteractiveServer **4/4 cells**. Separate Windows 11 + Edge native-picker/keyboard smoke, native High Contrast Black and NVDA 2026.3.0 Speech Viewer evidence are retained in BLUENT-FILESELECT-REVIEW-2026-12-01.md and BLUENT-FILESELECT-NVDA-EDGE-2026-12-01.json.
+- **Boundary:** synthetic browser file injection is distinct from the separately recorded native OS dialog smoke. Native checks are scoped; no blanket WCAG/cross-screen-reader claim. Classification: API preserved; selection/callback/accessibility behavior corrected.
+
+### M84 — CardHeader (#512 / PR #676)
+
+- **Integration:** merged 2026-12-16 as 491285557cd09c31c20a8f69d4b97609f5db2522 from final head b2f82d3a0b5594f69b417f5b759ee9a56541152f. Issue #512 closed; exact-head CI **11/11 workflows successful** (conditional matrix cells are not implied to have run).
+- **API/migration:** CardHeader product Razor/API and shared Card SCSS were not changed. Five direct parameters remain Image, Header, Description, Action and ContextualAction; common Id/Class/Style/AdditionalAttributes/Tooltip are inherited. Slots render in logical order and CardHeader remains presentational. PR adds a demo route, six HtmlRenderer/reflection tests, docs, Skill and evidence—not public API or runtime behavior.
+- **Ownership:** parent Card owns surface, size, appearance, root interaction semantics, keyboard and focus. Independent child actions require a static/composite Card; never nest them within an interactive whole-card root. CardHeader adds no role, tab stop, keyboard handler, listener or focus manager.
+- **Verification:** focused tests **6/6**; full Release suite **811/811**; build **0 warnings / 0 errors**; Chrome/Edge × WASM/production InteractiveServer plus production InteractiveAuto route **90/90 assertions**, no runtime exceptions or unexpected failed network responses.
+- **Boundary:** Penpot Page 105 boards are AI-authored engineering proposals, not independent human sign-off or pixel-diff typography approval; forced-colors/reduced-motion are emulated; no native contrast or spoken AT claimed. Classification: no product API/runtime change; demo/docs/tests discoverability only.
+
+**Reconciliation result:** M19, M20, M23, M31 and M84 are no longer represented only by lifecycle crosswalk rows. Each now has a source/API classification, consumer guidance, exact merged PR baseline, hosted workflow result, available runtime evidence and residual boundaries. Broader CSS/computed-style, full lifecycle/browser, native accessibility, design parity and codemod gates remain open.
+
+
+### 2026-12-24 — M129 compiled CSS consumer override revalidation
+
+Edge 159.0.4402.78 loaded a static fixture containing the actual compiled theme and component CSS from this worktree, with theme before components. Browser getComputedStyle() assertions passed **7/7**: baseline Button radius 4px; unlayered consumer override 13px; borderRadiusMedium token override 14px; normal layered proposal loses to unlayered library CSS (4px); layered !important wins (7px); nested dark scope resolves inverted-neutral background rgb(41, 41, 41) and keeps the 4px radius. Exact asset sizes/hashes, raw measurements and limitations: docs/v3/quality/evidence/issue-424/runtime/m129-css-consumer-overrides-edge.json.
+
+This is a focused static CSS fixture with actual compiled package stylesheets, not a Blazor-rendered OrderDesk consumer. It does not close component-wide old/new computed-style parity, screenshot pixel diff, all breakpoints/themes/overlays, static-asset endpoint delivery, native contrast/reduced-motion, physical touch, spoken AT or human design sign-off. The broad #424 CSS/theme parity gate remains open.
+
+
+### M129 design reference inspection — Penpot board #424 (2026-12-24)
+
+The live Bluent v3 Design System Penpot project is connected in Dev01. On page **03 · Quality & migration** (page id `07c521b9-e441-80bd-8008-c4ad87df93c3`), the authoritative consumer-migration board exists as **#424 · Consumer migration path & evidence gates · DRAFT** (board id `59611a4e-fe50-805d-8009-22c898bce67a`; 1600×1260, 46 child shapes, 33 text nodes). Its five phases are baseline, classify, migrate, verify, and adopt/rollback; its four audit domains are public C#/Razor, CSS/theme, runtime/interop, and packaging/assets. It explicitly requires real 2.x/v3 source comparison, real consumer build/runtime validation, and a separate release/rollback decision.
+
+The board's content is directionally aligned with the M129 process, but the board remains **DRAFT** and predates the fresh evidence recorded in this pass. No design acceptance or human sign-off is inferred. A follow-up PNG export/visual-inspection call timed out, so this pass did not perform a new visual/pixel-level review. This does not supersede the earlier Penpot export verification recorded above, which confirmed the corrected title/eyebrow rendering; that earlier check was not full 2.x-to-3.x component parity or independent human sign-off. The existing board was left unchanged; the new source/evidence notes are recorded in this review rather than silently changing the design status.
+
+### M129 paired OrderDesk consumer validation — actual runtime evidence (2026-12-24)
+
+The existing paired migration specimen was built and run without restoring packages or preparing feeds. All four Release consumers compiled with **0 warnings / 0 errors**: Before/After WebAssembly and Before/After InteractiveServer, using the already-restored local test packages 2.0.0-issue424 / 3.0.0-issue424 for the five Bluent package IDs.
+
+In Edge 159.0.4402.78 at 980×608, both WASM apps rendered Dashboard, Customers and Orders. Customers rendered the same five active records on both sides; Orders exposed the Filter orders action. The migration-specific page rendered the 2.x and 3.x snapshots. The old Switch was exposed as role=checkbox and the new Switch as role=switch; both kept the accessible name “Live updates” and accepted a toggle/click. Dark mode and RTL toggles worked in both WASM consumers; the navigation moved to the right and the toggles changed to “Light mode” / “LTR”.
+
+Both InteractiveServer minimal hosts rendered their /migration-compatibility page with HTTP 200. Their actual package static assets (theme CSS, component CSS, global JS, icon CSS), app.css, blazor.web.js, initializers and SignalR negotiate succeeded (200/304 as applicable); the Blazor websocket upgraded with 101. The Before and After controls exposed checkbox/switch semantics respectively, with the same accessible name and successful interaction. Fresh Edge diagnostics for both valid Server routes were empty and Kestrel logs contained no server errors. The hosts were run in Development so package static-web-assets are available locally.
+
+**Fixture boundary:** the Server hosts intentionally contain only MigrationCompatibility.razor; Customers and Orders are in the paired full WASM projects. A /customers request to a Server host therefore returns 404 by design and is not part of its expected route set. Do not generalize this smoke to complete CRUD, all routes, all breakpoints, other browsers, native AT/contrast or visual sign-off. Machine-readable details: docs/v3/quality/evidence/issue-424/runtime/m129-consumer-runtime-edge.json.
+
+### M129 DataGrid frozen-header horizontal-scroll regression — high-severity parity blocker (2026-12-24)
+
+The paired OrderDesk `/orders` consumer uses a 120px frozen first column (`Order`) followed by Customer, Placed, Status and Total. Both Before and After samples now supply `aria-label="Orders"` on the grid root; four Release consumer builds after that correction passed with **0 warnings / 0 errors**.
+
+The defect is directly reproducible in Edge 159.0.4402.78 at 390×844 after horizontal scrolling:
+
+| Case | Frozen Order header | First body cell (SO-1047) | Result |
+|---|---:|---:|---|
+| 2.x, RTL after scroll | x=230, 120px | x=230, 120px | aligned |
+| v3, RTL after scroll | x=365, 120px | x=230, 120px | header outside viewport |
+| v3, LTR after scroll | x=-110, 120px | x=25, 120px | header outside viewport |
+
+The v3 mismatch is present in both writing directions: the body cell remains sticky while its header counterpart follows the horizontal scroll. The paired RTL post-scroll screenshot comparison changed **44,147 of 329,160 pixels (13.412%)** at per-channel tolerance 8. The largest changed regions intersect the grid/header area. Exact coordinates, capture metadata, source files and reproduction settings are retained in `docs/v3/quality/evidence/issue-424/runtime/m129-datagrid-frozen-header-scroll-edge.json`.
+
+Source inspection confirms that both header and body cells receive `is-frozen` and logical `inset-inline-start`, and the SCSS applies `position: sticky` to frozen cells. The v3 JS separately synchronizes horizontal scrolling from `.content > .rowgroups` to `.header > .rowgroups`; the header target sits inside overflow-hidden containers. That is a likely interaction behind the runtime defect, but the single-line root cause is not yet proven.
+
+**Disposition: high-severity migration parity blocker for consumers using frozen DataGrid columns.** No product DataGrid fix was made in this migration audit. The follow-up must correct header/body frozen-cell synchronization and add real-browser regression coverage for both LTR and RTL, after horizontal scroll. Keep #424 In progress and PR #745 Draft until this and the other acceptance gates are closed.
+
+## 2026-12-24 — Independent tracking for the DataGrid parity blocker
+
+Created [Issue #746](https://github.com/vrassouli/Bluent/issues/746), **[v3/Bug] DataGrid frozen header loses alignment after horizontal scroll**, to isolate the product fix from the migration-audit scope. Project #5 currently records the new issue as **Backlog**. Per docs/v3/ISSUE-WORKFLOW.md, no implementation is started until its acceptance/design prerequisites are satisfied and the actual Status reaches Ready. The issue body links the paired OrderDesk reproduction, Edge coordinates and machine-readable evidence. #424 remains **In progress** and PR #745 remains **Draft**; this regression prevents acceptance of frozen-column migration parity. No DataGrid product source, stable branch, package, release or deployment was changed by this follow-up.

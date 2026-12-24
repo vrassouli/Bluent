@@ -1,0 +1,202 @@
+{
+  "record": "Issue #424 M129 paired OrderDesk consumer runtime smoke",
+  "testedAt": "2026-12-24",
+  "status": "passed",
+  "source": {
+    "repo": "vrassouli/Bluent",
+    "branch": "v3/issue-424-migration-path",
+    "head": "a4374a5cadc8e7289d24c9c5bc8b417e84189d95",
+    "dotnetSdk": "11.0.100",
+    "targetFramework": "net10.0",
+    "browser": "Microsoft Edge 159.0.4402.78",
+    "viewport": {
+      "width": 980,
+      "height": 608,
+      "deviceScaleFactor": 1
+    }
+  },
+  "packages": {
+    "before": "2.0.0-issue424",
+    "after": "3.0.0-issue424",
+    "packageIds": [
+      "Bluent.UI.Core",
+      "Bluent.UI",
+      "Bluent.UI.Charts",
+      "Bluent.UI.Diagrams",
+      "Bluent.UI.Utilities"
+    ],
+    "restore": "not run; pre-existing project.assets.json and local test packages were used"
+  },
+  "releaseBuilds": [
+    {
+      "consumer": "Before WebAssembly",
+      "result": "passed",
+      "warnings": 0,
+      "errors": 0,
+      "restore": false
+    },
+    {
+      "consumer": "After WebAssembly",
+      "result": "passed",
+      "warnings": 0,
+      "errors": 0,
+      "restore": false
+    },
+    {
+      "consumer": "Before InteractiveServer",
+      "result": "passed",
+      "warnings": 0,
+      "errors": 0,
+      "restore": false
+    },
+    {
+      "consumer": "After InteractiveServer",
+      "result": "passed",
+      "warnings": 0,
+      "errors": 0,
+      "restore": false
+    }
+  ],
+  "wasmRuntime": {
+    "before": {
+      "baseUrl": "http://127.0.0.1:5211/",
+      "routes": {
+        "/": {
+          "result": "passed",
+          "title": "Dashboard · OrderDesk",
+          "headings": [
+            "Good morning",
+            "Fulfilled revenue",
+            "Order lifecycle"
+          ]
+        },
+        "/customers": {
+          "result": "passed",
+          "title": "Customers · OrderDesk",
+          "heading": "Customers",
+          "activeCustomersRendered": 5
+        },
+        "/orders": {
+          "result": "passed",
+          "title": "Orders · OrderDesk",
+          "heading": "Orders",
+          "accessibleAction": "Filter orders"
+        },
+        "/migration-compatibility": {
+          "result": "passed",
+          "title": "2.x consumer API",
+          "heading": "Existing 2.x usage",
+          "switchRole": "checkbox",
+          "switchAccessibleName": "Live updates",
+          "toggleResult": "checked true"
+        }
+      },
+      "themeAndDirection": {
+        "darkModeToggle": "passed",
+        "rtlToggle": "passed",
+        "navMovedToRight": true,
+        "toggleNamesAfterChange": [
+          "Light mode",
+          "LTR"
+        ]
+      }
+    },
+    "after": {
+      "baseUrl": "http://127.0.0.1:5212/",
+      "routes": {
+        "/": {
+          "result": "passed",
+          "title": "Dashboard · OrderDesk",
+          "headings": [
+            "Good morning",
+            "Fulfilled revenue",
+            "Order lifecycle"
+          ]
+        },
+        "/customers": {
+          "result": "passed",
+          "title": "Customers · OrderDesk",
+          "heading": "Customers",
+          "activeCustomersRendered": 5
+        },
+        "/orders": {
+          "result": "passed",
+          "title": "Orders · OrderDesk",
+          "heading": "Orders",
+          "accessibleAction": "Filter orders"
+        },
+        "/migration-compatibility": {
+          "result": "passed",
+          "title": "3.x consumer API",
+          "heading": "Migrated v3 usage",
+          "switchRole": "switch",
+          "switchAccessibleName": "Live updates",
+          "toggleResult": "click succeeded"
+        }
+      },
+      "themeAndDirection": {
+        "darkModeToggle": "passed",
+        "rtlToggle": "passed",
+        "navMovedToRight": true,
+        "toggleNamesAfterChange": [
+          "Light mode",
+          "LTR"
+        ]
+      }
+    }
+  },
+  "interactiveServerRuntime": {
+    "hostingEnvironment": "Development (required for package static-web-assets in this local sample host)",
+    "before": {
+      "baseUrl": "http://127.0.0.1:53137/",
+      "route": "/migration-compatibility",
+      "httpStatus": 200,
+      "pageTitle": "2.x consumer API",
+      "switchRole": "checkbox",
+      "switchAccessibleName": "Live updates",
+      "toggleResult": "checked true",
+      "staticAssetRequests": {
+        "themeCss": "200/304",
+        "componentCss": "200/304",
+        "globalJs": "200/304",
+        "iconFontCss": "200/304",
+        "blazorWebJs": "200/304",
+        "appCss": 200,
+        "blazorInitializers": 200,
+        "negotiate": 200,
+        "websocket": 101
+      },
+      "freshBrowserDiagnostics": 0,
+      "serverErrors": 0
+    },
+    "after": {
+      "baseUrl": "http://127.0.0.1:53138/",
+      "route": "/migration-compatibility",
+      "httpStatus": 200,
+      "pageTitle": "3.x consumer API",
+      "switchRole": "switch",
+      "switchAccessibleName": "Live updates",
+      "toggleResult": "click succeeded",
+      "staticAssetRequests": {
+        "themeCss": "200/304",
+        "componentCss": "200/304",
+        "globalJs": "200/304",
+        "iconFontCss": "200/304",
+        "blazorWebJs": "200/304",
+        "appCss": 200,
+        "blazorInitializers": 200,
+        "negotiate": 200,
+        "websocket": 101
+      },
+      "freshBrowserDiagnostics": 0,
+      "serverErrors": 0
+    },
+    "routeScope": "The Server fixture intentionally contains only MigrationCompatibility.razor; the full Customers and Orders routes live in the paired WebAssembly consumers. A Server /customers 404 is outside this host's intended route set and is not counted as a failure."
+  },
+  "limitations": [
+    "Edge only, one 980x608 viewport; no Chrome/Firefox cross-browser matrix.",
+    "This is a route/runtime smoke and paired compile check, not exhaustive consumer CRUD, validation, upload, filtering or persistence verification.",
+    "No mobile/responsive breakpoint matrix, native OS Contrast Themes, spoken screen reader, physical touch or human design sign-off is claimed.",
+    "Local private test package versions 2.0.0-issue424 and 3.0.0-issue424 were used; no package was published."
+  ]
+}

@@ -39,7 +39,7 @@ else if (_orders.Count == 0)
 else
 {
     <section class="panel data-grid-panel">
-        <DataGrid @key="_gridVersion"
+        <DataGrid @key="_gridVersion" aria-label="Orders"
                   ItemsProvider="LoadOrders"
                   Style="height: 29rem;">
             <Columns>

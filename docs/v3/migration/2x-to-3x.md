@@ -93,6 +93,29 @@ In 2.x, `Switch` inherited from `Checkbox<bool>`. The compiled v3 component deri
 
 The v3 visible/accessibility name is stable in both on and off states. Do not replace `Label` with a state-dependent label to reproduce `UncheckedLabel`; represent status separately (for example adjacent descriptive text or a separate status message) while preserving the same switch name. v3 supports `SwitchLabelPosition.Before`, `After` and `Above`. Its `Required` parameter is a decorative marker; native `required`/form validation semantics remain a separate HTML/EditContext concern. Review each old `Circular`/`Size` use manually; there is no one-to-one Switch replacement.
 
+### Icon — compiled API preserved; viewport CSS added
+
+The pinned 2.x and v3 snapshots retain the same Icon component and IconDefinition source/API; this is not a new-parameter migration. v3 adds a low-specificity root viewport: inline and block size are 1em, line-height is 1, SVG fills that root, and image artwork uses contain sizing. The effective size therefore follows the surrounding font size unless the consumer applies an explicit class/Style override. Keep consumer overrides after the package styles. Regular/Filled resolution falls back to Regular when the selected definition has no Filled source. Decorative/informative intent and image alt text remain consumer-owned; an icon-only interactive control must receive its accessible name on the control. No automatic alt/ARIA name or new public Size/Color parameter is provided.
+
+### Label — one additive accessible-name parameter
+
+The v3 Label keeps the native label/For association and the existing Info-content path. It adds optional InfoButtonAriaLabel for an explicit accessible name on the Info action. Without a non-whitespace override, the name is composed from the visible label text and localized resource. The Info action is rendered as a sibling Button, not inside the native label, and the shared Popover owns disclosure/focus/dismissal behavior. Required remains a visual marker only; the actual input owns required validation and disabled semantics. No mechanical change is required for consumers that do not use the Info action.
+
+~~~razor
+<Label Text="Account number"
+       ForExpression="@(() => Model.AccountNumber)"
+       Info="@AccountHelp"
+       InfoButtonAriaLabel="More about the account number" />
+~~~
+
+### FileSelect — public surface retained; selection behavior tightened
+
+The compared component keeps its existing parameters, callback names, public Remove/Clear methods and SelectedFile.File (IBrowserFile) model. MaxFiles continues to select single/multiple mode; there is no new Multiple parameter or upload API. The v3 behavior counts capacity across picker openings and rejects an over-capacity incoming batch as a whole while preserving the previous selection. With one slot remaining, the picker uses single-file mode. Successful selection awaits per-file callbacks in input order and then one detached OnChange snapshot; replacement, removal and clear use their documented callback order. Accept remains only a chooser hint—not file validation, authorization or server-side security. Re-test consumers that depend on partial acceptance, callback timing or mutable collection identity.
+
+### CardHeader — no component API migration
+
+CardHeader's Razor source files have identical blob hashes in the pinned 2.x and v3 snapshots. Its five existing direct parameters remain Image, Header, Description, Action and ContextualAction; the shared Id/Class/Style/AdditionalAttributes/Tooltip surface remains inherited. PR #676 adds the v3 demo/reference/tests, not a product API or runtime change. Parent Card continues to own surface, size, appearance, keyboard and whole-card interaction. CardHeader is presentational; independent child actions must not be nested inside an interactive whole-card root. No consumer rename or new package dependency is required.
+
 ### Avatar — corrected spelling, legacy alias retained
 
 **Before:**
@@ -216,3 +239,11 @@ The five-assembly reflection snapshot includes a separate inventory of exported 
 For inherited/direct effective `[Parameter]` properties, the snapshot now captures the declaring type, attributes, `DefaultValueAttribute` metadata, `[EditorRequired]`, required-member metadata, public-setter availability, `init`-only setter state and `EventCallback` marker alongside the complete property type. Public interface additions/removals are compared separately from base-type changes.
 
 `DefaultValueAttribute` is not a substitute for inspecting C# property initializers; reflection does not prove runtime defaults, `@bind` expansion, binding conventions, callback ordering, JS interop or lifecycle/disposal. Parameter metadata changes are therefore reported as review candidates. Complete binding/default semantics and actual Razor usage require source and consumer verification.
+
+### DataGrid — accessible naming and frozen-column parity gate
+
+The frozen-column defect is tracked separately in [Issue #746](https://github.com/vrassouli/Bluent/issues/746), currently Backlog; implementation must wait for that issue's Ready gate.
+
+The v3 DataGrid exposes a semantic `role="grid"` root. The consumer must give that root an accessible name through `aria-label` or `aria-labelledby`; the migration specimen uses `aria-label="Orders"`. Do not rely on a name inferred from every header and data cell.
+
+**Frozen-column migration gate:** the paired OrderDesk specimen exposed a v3 defect under horizontal scrolling: the frozen body cell remains sticky but its header scrolls away, in both LTR and RTL. The 2.x RTL baseline keeps the frozen header and body aligned. Consumers using `Freezed` / `Frozen` columns must not be treated as having verified visual parity until the DataGrid follow-up fixes the header/body behavior and real-browser regressions pass in both directions. See the #424 runtime evidence file `m129-datagrid-frozen-header-scroll-edge.json`.

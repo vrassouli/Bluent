@@ -1,0 +1,39 @@
+{
+  "record": "Issue #424 M129 CSS consumer override revalidation",
+  "testedAt": "2026-12-24",
+  "status": "passed",
+  "browser": { "name": "Microsoft Edge", "version": "159.0.4402.78", "profile": "MateMCP dedicated temporary profile", "viewport": { "width": 980, "height": 608, "deviceScaleFactor": 1 } },
+  "source": {
+    "branch": "v3/issue-424-migration-path",
+    "head": "a4374a5cadc8e7289d24c9c5bc8b417e84189d95",
+    "assets": [
+      { "path": "src/Bluent.UI/wwwroot/bluent.ui.theme.default.min.css", "bytes": 166423, "sha256": "EF6876A3B9F0580121614EFCB51B868AE5DB7F79D3925791949603FEADA0C339" },
+      { "path": "src/Bluent.UI/wwwroot/bluent.ui.components.min.css", "bytes": 215756, "sha256": "D635694F4A4128EBF0166AD4A343D03B8A5B63A90B83B396FCB9F36F5D4A7ADB" }
+    ]
+  },
+  "fixture": "Static page with actual compiled theme and component CSS inlined (theme before components), representative button roots and consumer rules. Measurements surfaced in DOM from getComputedStyle().",
+  "measurements": {
+    "baseline": { "radius": "4px", "background": "rgb(255, 255, 255)" },
+    "consumerOverride": { "radius": "13px", "background": "rgb(255, 255, 255)" },
+    "tokenOverride": { "radius": "14px", "background": "rgb(255, 255, 255)" },
+    "normalLayerProposal": { "radius": "4px", "background": "rgb(255, 255, 255)" },
+    "importantLayerProposal": { "radius": "7px", "background": "rgb(255, 255, 255)" },
+    "nestedDarkScope": { "radius": "4px", "background": "rgb(41, 41, 41)" }
+  },
+  "assertions": [
+    { "name": "baseline library radius", "expected": "4px", "actual": "4px", "passed": true },
+    { "name": "unlayered consumer override", "expected": "13px", "actual": "13px", "passed": true },
+    { "name": "token override", "expected": "14px", "actual": "14px", "passed": true },
+    { "name": "normal layered proposal loses to unlayered library", "expected": "4px", "actual": "4px", "passed": true },
+    { "name": "layered important proposal wins", "expected": "7px", "actual": "7px", "passed": true },
+    { "name": "nested dark scope radius", "expected": "4px", "actual": "4px", "passed": true },
+    { "name": "nested dark inverted background", "expected": "rgb(41, 41, 41)", "actual": "rgb(41, 41, 41)", "passed": true }
+  ],
+  "summary": { "passed": 7, "failed": 0, "skipped": 0 },
+  "limitations": [
+    "Static CSS fixture, not a rendered Blazor consumer application.",
+    "Representative Button styles only; not a component-wide computed-style/cascade or old/new pixel-diff matrix.",
+    "No Chrome rerun, native Contrast Themes, OS reduced motion, physical touch, spoken AT or human design sign-off.",
+    "CSS bytes were inlined; published static-asset endpoint delivery was not asserted."
+  ]
+}
