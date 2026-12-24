@@ -400,6 +400,96 @@ try {
         scrollBefore?.position==="sticky" && scrollBefore.overflow && Math.abs(scrollAfter.body-scrollAfter.header)<1,
         {scrollBefore,scrollAfter});
 
+    async function verifyFrozenHeaderAlignment(viewportWidth, viewportHeight, dir, label) {
+        await send("Emulation.setDeviceMetricsOverride", {
+            width: viewportWidth, height: viewportHeight, deviceScaleFactor: 1, mobile: false
+        });
+        await evaluate(`(() => {
+            const g = Array.from(document.querySelectorAll('[role="grid"]')).find(x => x.querySelectorAll('.header .cell.is-frozen').length >= 2);
+            if (!g) return false;
+            g.scrollIntoView({ block: 'center', inline: 'nearest' });
+            g.style.direction = '${dir}';
+            const b = g.querySelector(':scope > .content > .rowgroups');
+            const h = g.querySelector(':scope > .header > .rowgroups');
+            b.scrollLeft = 0;
+            h.scrollLeft = 0;
+            b.dispatchEvent(new Event('scroll'));
+            return true;
+        })()`);
+        await delay(200);
+        const before = await evaluate(`(() => {
+            const g = Array.from(document.querySelectorAll('[role="grid"]')).find(x => x.querySelectorAll('.header .cell.is-frozen').length >= 2);
+            const b = g.querySelector(':scope > .content > .rowgroups');
+            const h = g.querySelector(':scope > .header > .rowgroups');
+            const maxScroll = Math.max(0, b.scrollWidth - b.clientWidth);
+            const target = maxScroll > 0 ? Math.min(260, Math.max(120, Math.floor(maxScroll * 0.6))) : 0;
+            b.scrollLeft = '${dir}' === 'rtl' ? -target : target;
+            b.dispatchEvent(new Event('scroll'));
+            return { maxScroll, target, bodyScrollLeft: b.scrollLeft, headerScrollLeft: h.scrollLeft };
+        })()`);
+        await waitFor(async () => {
+            return await evaluate(`(() => {
+                const g = Array.from(document.querySelectorAll('[role="grid"]')).find(x => x.querySelectorAll('.header .cell.is-frozen').length >= 2);
+                const b = g.querySelector(':scope > .content > .rowgroups');
+                const h = g.querySelector(':scope > .header > .rowgroups');
+                return Math.abs(b.scrollLeft - h.scrollLeft) < 1;
+            })()`);
+        }, 5000);
+        await delay(150);
+        const metrics = await evaluate(`(() => {
+            const g = Array.from(document.querySelectorAll('[role="grid"]')).find(x => x.querySelectorAll('.header .cell.is-frozen').length >= 2);
+            const b = g.querySelector(':scope > .content > .rowgroups');
+            const h = g.querySelector(':scope > .header > .rowgroups');
+            const hRow = h.querySelector('.data-row');
+            const bRow = b.querySelector('.data-row');
+            const hCells = Array.from(hRow.querySelectorAll(':scope > .cell'));
+            const bCells = Array.from(bRow.querySelectorAll(':scope > .cell'));
+            const pairs = hCells.map((hc, idx) => {
+                const bc = bCells[idx];
+                const hr = hc.getBoundingClientRect();
+                const br = bc.getBoundingClientRect();
+                return {
+                    index: idx,
+                    frozen: hc.classList.contains('is-frozen'),
+                    text: hc.textContent?.trim(),
+                    headerX: hr.x,
+                    bodyX: br.x,
+                    deltaX: Math.abs(hr.x - br.x),
+                    headerWidth: hr.width,
+                    bodyWidth: br.width
+                };
+            });
+            return {
+                dir: getComputedStyle(g).direction,
+                headerRowWidth: hRow.getBoundingClientRect().width,
+                bodyRowWidth: bRow.getBoundingClientRect().width,
+                bodyScrollLeft: b.scrollLeft,
+                headerScrollLeft: h.scrollLeft,
+                bodyScrollWidth: b.scrollWidth,
+                bodyClientWidth: b.clientWidth,
+                frozenPairs: pairs.filter(p => p.frozen),
+                allPairs: pairs
+            };
+        })()`);
+        const scrolled = Math.abs(metrics.bodyScrollLeft) > 0;
+        const headerRowMatchesBody = Math.abs(metrics.headerRowWidth - metrics.bodyRowWidth) <= 1;
+        const frozenAligned = metrics.frozenPairs.length >= 2 && metrics.frozenPairs.every(p => p.deltaX <= 1);
+        const allAligned = metrics.allPairs.every(p => p.deltaX <= 1);
+        record(`frozen header and body stay aligned after horizontal scroll (${label})`,
+            scrolled && headerRowMatchesBody && frozenAligned && allAligned,
+            { before, metrics });
+        await screenshot(`${browserName.toLowerCase()}-${runtimeSlug}-data-grid-frozen-${label}.png`);
+    }
+
+    await verifyFrozenHeaderAlignment(1440, 1100, "ltr", "desktop-ltr");
+    await verifyFrozenHeaderAlignment(1440, 1100, "rtl", "desktop-rtl");
+    await verifyFrozenHeaderAlignment(390, 844, "ltr", "narrow-ltr");
+    await verifyFrozenHeaderAlignment(390, 844, "rtl", "narrow-rtl");
+    await evaluate(`(() => {
+        const g = Array.from(document.querySelectorAll('[role="grid"]')).find(x => x.querySelectorAll('.header .cell.is-frozen').length >= 2);
+        if (g) g.style.direction = '';
+    })()`);
+
     await send("Emulation.setDeviceMetricsOverride",{width:320,height:800,deviceScaleFactor:1,mobile:false});
     await delay(500);
     const narrow=await evaluate(`(() => {const g=document.querySelector('[role="grid"]');const b=g?.querySelector(':scope > .content > .rowgroups');return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,gridWidth:g?.getBoundingClientRect().width,bodyWidth:b?.clientWidth,bodyScrollWidth:b?.scrollWidth};})()`);
