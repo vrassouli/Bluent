@@ -189,3 +189,9 @@ The route/API inventory is separate from the Component Lab representative-pilot 
 - [Migration guide](migration/2x-to-3x.md) — source-backed API, CSS/Theme, host, validation and rollback guidance for the current v3 integration line.
 - [Migration specimen](../../samples/Bluent.Migration/README.md) — paired PackageReference consumers based on OrderDesk.
 - [Issue #424 evidence](quality/evidence/issue-424/README.md) — pinned baselines, build/runtime/API/asset evidence and remaining acceptance gates.
+
+## Release readiness and package strategy (#427, unreleased)
+
+- [Release strategy, channels, and Go/No-Go gates](RELEASE-STRATEGY.md) — v2 maintenance vs. v3 `beta`/`rc`/`stable` channels, five-package lockstep SemVer, NuGet metadata audit, `CHANGELOG.md` contract, docs/demo version selection, OrderDesk #424 migration proof, and rollback procedures.
+- [Issue #427 dry-run evidence](quality/evidence/issue-427/README.md) — local `3.0.0-beta.1` five-package pack, `release_tools.py` validation, NuGet preflight, and `Bluent.UI` boundary audit (no NuGet push, no tag, no `Dev` merge).
+- [Delegated AI technical review](quality/reviews/issue-427.md) — checklist verification and explicit maintainer Go/No-Go boundary.

@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### Release readiness and package strategy (#427)
+
+- Define the v3 `beta`, `rc`, and `stable` release channels alongside 2.x maintenance isolation (`Dev` freeze `#24813649` and `bluent-v3` PR-only integration `#24813657`) in `docs/v3/RELEASE-STRATEGY.md`.
+- Audit all five lockstep NuGet packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`), verify `release_tools.py` + `check_v3_nuget_boundary.py` via a local `3.0.0-beta.1` dry-run pack, and document pre-GA metadata enhancements, `CHANGELOG.md` curation rules, docs/demo version selection, OrderDesk #424 migration proof, Go/No-Go gates, and rollback/unlisting procedures.
+- Unreleased documentation and dry-run evidence only; no NuGet publication, release tag, or `Dev`/`main`/2.x change.
+
 ### Calendar (#666) — Persian Jalali localization
 
 - Render Persian-script Jalali month names, full weekday names and compact weekday labels when the supplied culture is Persian and uses PersianCalendar; enforce Saturday-first ordering for this combination.
