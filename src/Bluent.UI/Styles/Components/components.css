@@ -335,6 +335,10 @@
   box-shadow: var(--shadow4);
 }
 
+.rtl .bui-action-card > .header > .header-primary > .nav-icon,
+[dir=rtl] .bui-action-card > .header > .header-primary > .nav-icon {
+  transform: scaleX(-1);
+}
 .rtl .bui-action-card.expanded > .header > .header-primary > .expand-icon,
 [dir=rtl] .bui-action-card.expanded > .header > .header-primary > .expand-icon {
   transform: rotate(180deg);
