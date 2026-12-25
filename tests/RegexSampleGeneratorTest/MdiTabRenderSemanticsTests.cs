@@ -181,4 +181,36 @@ public sealed class MdiTabRenderSemanticsTests
         Assert.DoesNotThrow(tab.Dispose);
         Assert.DoesNotThrow(tab.Dispose);
     }
+
+    [Test]
+    public void MdiTabListStylesUseValidDeepSelectorAndFlexHeightConstraints()
+    {
+        var repoRoot = FindRepoRoot();
+        var scopedCss = File.ReadAllText(Path.Combine(repoRoot, "src", "Bluent.UI.Utilities", "MdiTab", "MdiTabList.razor.css"));
+        var compiledCss = File.ReadAllText(Path.Combine(repoRoot, "src", "Bluent.UI", "wwwroot", "bluent.ui.components.min.css"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(scopedCss, Does.Not.Contain("::deep("));
+            Assert.That(scopedCss, Does.Contain(".bui-mdi-tab-list ::deep .bui-tab-list"));
+            Assert.That(scopedCss, Does.Contain("flex: 0 0 auto;"));
+            Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list{"));
+            Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list>.bui-tab-list{"));
+        });
+    }
+
+    private static string FindRepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "Bluent.sln")))
+            {
+                return dir.FullName;
+            }
+            dir = dir.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate Bluent.sln from test base directory.");
+    }
 }

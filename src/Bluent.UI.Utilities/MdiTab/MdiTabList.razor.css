@@ -7,7 +7,7 @@
     min-height: 0;
 }
 
-.bui-mdi-tab-list ::deep(.bui-tab-list) {
+.bui-mdi-tab-list ::deep .bui-tab-list {
     flex: 1 1 auto;
     min-width: 0;
     min-height: 0;
@@ -15,6 +15,7 @@
 
 .bui-mdi-tab-list .mdi-tab-order-actions {
     display: flex;
+    flex: 0 0 auto;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;

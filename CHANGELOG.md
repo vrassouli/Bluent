@@ -30,6 +30,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.4] - 2026-12-26
+
+> **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
+
+### Fixed
+
+- **MdiTabList (#763):** Fixed the invalid `::deep(.bui-tab-list)` selector in `MdiTabList.razor.css` to `.bui-mdi-tab-list ::deep .bui-tab-list`, added `flex: 0 0 auto;` to `.mdi-tab-order-actions`, and included `.bui-mdi-tab-list` flex-column height constraints in `bluent.ui.components.min.css` so inner tab content scrolls inside height-constrained flex layouts without requiring host-app overrides or `{AssemblyName}.styles.css`.
 ## [3.0.0-beta.3] - 2026-12-25
 
 > **Prerelease (eta).** Patch prerelease on luent-v3 targeting .NET 10 with synchronized packages (Bluent.UI.Core, Bluent.UI, Bluent.UI.Charts, Bluent.UI.Diagrams, Bluent.UI.Utilities).
