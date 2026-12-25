@@ -30,6 +30,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.2] - 2026-12-25
+
+> **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
+
+### Fixed
+
+- **DateField (#750, #754):** Aligned the calendar trigger height with `.bui-field` size variants (`small`, `medium`, `large`).
+- **NavList (#751, #755):** Prevented compact mode labels from wrapping vertically.
+- **ActionCard (#752, #756):** Mirrored `.nav-icon` horizontally (`transform: scaleX(-1)`) in RTL mode (`.rtl` and `[dir="rtl"]`).
+- **Slider & RangeSlider (`decimal`) (#753, #757):** Normalized trailing decimal scale zeros during pointer drag and formatting so `Value`, `aria-valuenow`, and `<output class="value">` emit clean numbers without layout bloat.
+
 ## [3.0.0-beta.1] - 2026-12-25
 
 > **Prerelease (`beta`).** First public Bluent v3 prerelease targeting `.NET 10`, cut from the isolated `bluent-v3` integration branch. Existing 2.x consumers (`2.1.2` on `Dev`) remain unaffected unless explicitly opting into prerelease packages.
