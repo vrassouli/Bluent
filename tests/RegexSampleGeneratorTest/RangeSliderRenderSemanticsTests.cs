@@ -300,6 +300,48 @@ public sealed class RangeSliderRenderSemanticsTests
             [nameof(RangeSlider<double>.Step)] = double.PositiveInfinity
         }));
     }
+    [Test]
+    public void Decimal_pointer_snap_and_conversion_strip_trailing_zeros()
+    {
+        var fraction = Convert.ToDecimal(0.2300000000001234d, System.Globalization.CultureInfo.InvariantCulture);
+        var interpolated = InvokeRangeSliderHelper<decimal>("InterpolateDecimal", 0m, 10000m, fraction);
+        var snapped = InvokeRangeSliderHelper<decimal>("SnapDecimalValue", interpolated, 0m, 10000m, 100m);
+        var converted = InvokeRangeSliderHelper<decimal>("ConvertFromDecimal", snapped);
+
+        Assert.That(converted, Is.EqualTo(2300m));
+        Assert.That(converted.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("2300"));
+
+        var fractional = InvokeRangeSliderHelper<decimal>("ConvertFromDecimal", 12.500000000000m);
+        Assert.That(fractional.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("12.5"));
+
+        var negZero = InvokeRangeSliderHelper<decimal>("ConvertFromDecimal", -0.000000000000m);
+        Assert.That(negZero.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("0"));
+
+        Assert.That(InvokeRangeSliderHelper<decimal>("ConvertFromDecimal", decimal.MaxValue), Is.EqualTo(decimal.MaxValue));
+        Assert.That(InvokeRangeSliderHelper<decimal>("ConvertFromDecimal", decimal.MinValue), Is.EqualTo(decimal.MinValue));
+    }
+
+    [Test]
+    public async Task Decimal_range_slider_renders_normalized_aria_and_outputs_without_trailing_zeros()
+    {
+        var markup = await RenderAsync<decimal>(new()
+        {
+            [nameof(RangeSlider<decimal>.Min)] = 0m,
+            [nameof(RangeSlider<decimal>.Max)] = 10000m,
+            [nameof(RangeSlider<decimal>.Step)] = 100m,
+            [nameof(RangeSlider<decimal>.Value)] = new ValueRange<decimal>(2300.000000000000m, 7500.500000000000m),
+            [nameof(RangeSlider<decimal>.ShowValue)] = true
+        });
+
+        var thumbs = ThumbTags(markup);
+        Assert.That(thumbs, Has.Length.EqualTo(2));
+        Assert.That(Attribute(thumbs[0], "aria-valuenow"), Is.EqualTo("2300"));
+        Assert.That(Attribute(thumbs[1], "aria-valuenow"), Is.EqualTo("7500.5"));
+        Assert.That(markup, Does.Contain(">2300 \u2013 7500.5</output>"));
+        Assert.That(markup, Does.Not.Contain("2300.000000000000"));
+        Assert.That(markup, Does.Not.Contain("7500.500000000000"));
+    }
+
     private static async Task<string> RenderAsync<TValue>(Dictionary<string, object?> parameters)
     {
         var services = new ServiceCollection();

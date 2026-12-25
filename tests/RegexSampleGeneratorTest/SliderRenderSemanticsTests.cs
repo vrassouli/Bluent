@@ -269,6 +269,63 @@ public sealed class SliderRenderSemanticsTests
         return markup;
     }
 
+    [Test]
+    public void Decimal_pointer_snap_and_conversion_strip_trailing_zeros()
+    {
+        var fraction = Convert.ToDecimal(0.2300000000001234d, System.Globalization.CultureInfo.InvariantCulture);
+        var interpolated = InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "InterpolateDecimal", 0m, 10000m, fraction);
+        var snapped = InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "SnapDecimalValue", interpolated, 0m, 10000m, 100m);
+        var converted = InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "ConvertFromDecimal", snapped);
+
+        Assert.That(converted, Is.EqualTo(2300m));
+        Assert.That(converted.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("2300"));
+
+        var fractional = InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "ConvertFromDecimal", 12.500000000000m);
+        Assert.That(fractional.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("12.5"));
+
+        var negZero = InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "ConvertFromDecimal", -0.000000000000m);
+        Assert.That(negZero.ToString(System.Globalization.CultureInfo.InvariantCulture), Is.EqualTo("0"));
+
+        Assert.That(
+            InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "ConvertFromDecimal", decimal.MaxValue),
+            Is.EqualTo(decimal.MaxValue));
+        Assert.That(
+            InvokeSliderHelper<decimal>(typeof(Slider<decimal>), "ConvertFromDecimal", decimal.MinValue),
+            Is.EqualTo(decimal.MinValue));
+    }
+
+    [Test]
+    public async Task Decimal_slider_renders_normalized_aria_and_output_without_trailing_zeros()
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        services.AddSingleton<IJSRuntime, NoOpJsRuntime>();
+        services.AddBluentUI();
+
+        await using var provider = services.BuildServiceProvider();
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+        var markup = string.Empty;
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var component = await renderer.RenderComponentAsync<Slider<decimal>>(ParameterView.FromDictionary(new Dictionary<string, object?>
+            {
+                [nameof(Slider<decimal>.Min)] = 0m,
+                [nameof(Slider<decimal>.Max)] = 10000m,
+                [nameof(Slider<decimal>.Step)] = 100m,
+                [nameof(Slider<decimal>.Value)] = 2300.000000000000m,
+                [nameof(Slider<decimal>.ShowValue)] = true
+            }));
+            await component.QuiescenceTask;
+            markup = component.ToHtmlString();
+        });
+
+        var sliderTag = Regex.Match(markup, @"<div\b[^>]*role=""slider""[^>]*>").Value;
+        Assert.That(Attribute(sliderTag, "aria-valuenow"), Is.EqualTo("2300"));
+        Assert.That(markup, Does.Contain(">2300</output>"));
+        Assert.That(markup, Does.Not.Contain("2300.000000000000"));
+    }
+
     private static async Task<string> RenderDoubleAsync(Dictionary<string, object?> parameters)
     {
         var services = new ServiceCollection();

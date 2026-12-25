@@ -1,0 +1,64 @@
+[
+  {
+    "browser": "chrome",
+    "browserVersion": "Chrome/159.0.8154.113",
+    "mode": "wasm",
+    "decimalRangeBefore": {
+      "min": "10",
+      "max": "90",
+      "output": "10 – 90",
+      "pre": "Value: (10, 90)"
+    },
+    "decimalRangeAfter": {
+      "min": "23.5",
+      "max": "78.5",
+      "minText": "23.5",
+      "maxText": "78.5",
+      "output": "23.5 – 78.5",
+      "outputWidth": 70,
+      "pre": "Value: (23.5, 78.5)"
+    },
+    "singleSlider": {
+      "before": "62",
+      "after": "64",
+      "output": "64"
+    },
+    "changed": true,
+    "singleChanged": true,
+    "noBloat": true,
+    "compactOutput": true,
+    "exceptions": [],
+    "pass": true
+  },
+  {
+    "browser": "edge",
+    "browserVersion": "Edg/159.0.4402.78",
+    "mode": "wasm",
+    "decimalRangeBefore": {
+      "min": "10",
+      "max": "90",
+      "output": "10 – 90",
+      "pre": "Value: (10, 90)"
+    },
+    "decimalRangeAfter": {
+      "min": "23.5",
+      "max": "78.5",
+      "minText": "23.5",
+      "maxText": "78.5",
+      "output": "23.5 – 78.5",
+      "outputWidth": 70,
+      "pre": "Value: (23.5, 78.5)"
+    },
+    "singleSlider": {
+      "before": "62",
+      "after": "64",
+      "output": "64"
+    },
+    "changed": true,
+    "singleChanged": true,
+    "noBloat": true,
+    "compactOutput": true,
+    "exceptions": [],
+    "pass": true
+  }
+]
