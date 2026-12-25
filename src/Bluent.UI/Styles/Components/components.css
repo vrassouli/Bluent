@@ -4881,8 +4881,12 @@
   gap: 0;
 }
 .bui-nav-list.compact .bui-nav-item .content .text {
+  flex: 0 0 0;
   max-width: 0;
+  max-height: 0;
   opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .bui-nav-list.compact .bui-nav-item .primary .content, .bui-nav-list.compact .bui-nav-item > .item > .content {
   justify-content: center;

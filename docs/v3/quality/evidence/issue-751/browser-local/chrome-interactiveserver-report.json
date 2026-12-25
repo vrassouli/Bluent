@@ -1,0 +1,156 @@
+{
+  "origin": "http://127.0.0.1:64990",
+  "browser": "Chrome/159.0.8154.113",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Compact NavList items exist",
+      "pass": true,
+      "details": [
+        {
+          "label": "Overview",
+          "contentHeight": 40,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Components",
+          "contentHeight": 40,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Buttons",
+          "contentHeight": 0,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Tab lists",
+          "contentHeight": 0,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        }
+      ]
+    },
+    {
+      "name": "All compact NavItem .content heights stay compact (<= 44px, around 40px)",
+      "pass": true,
+      "details": [
+        {
+          "label": "Overview",
+          "contentHeight": 40
+        },
+        {
+          "label": "Components",
+          "contentHeight": 40
+        },
+        {
+          "label": "Buttons",
+          "contentHeight": 0
+        },
+        {
+          "label": "Tab lists",
+          "contentHeight": 0
+        }
+      ]
+    },
+    {
+      "name": "All compact NavItem .text nodes collapse cleanly (0x0, nowrap, hidden, opacity 0) while preserving textContent",
+      "pass": true,
+      "details": [
+        {
+          "label": "Overview",
+          "contentHeight": 40,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Components",
+          "contentHeight": 40,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Buttons",
+          "contentHeight": 0,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        },
+        {
+          "label": "Tab lists",
+          "contentHeight": 0,
+          "textWidth": 0,
+          "textHeight": 0,
+          "whiteSpace": "nowrap",
+          "overflow": "hidden",
+          "opacity": "0",
+          "maxWidth": "0px",
+          "maxHeight": "0px"
+        }
+      ]
+    },
+    {
+      "name": "Non-compact NavList items still render visible text and normal height",
+      "pass": true,
+      "details": {
+        "height": 40,
+        "textWidth": 416.5
+      }
+    },
+    {
+      "name": "Compact NavItem .content heights stay compact in RTL (<= 44px)",
+      "pass": true,
+      "details": [
+        40,
+        40,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "No uncaught JS exceptions",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "failures": [],
+  "exceptions": []
+}

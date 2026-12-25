@@ -87,7 +87,7 @@
   &.compact {
     max-width: var(--nav-list-collapsed-width);
     .bui-nav-item {
-      .content { gap: 0; .text { max-width: 0; opacity: 0; } }
+      .content { gap: 0; .text { flex: 0 0 0; max-width: 0; max-height: 0; opacity: 0; overflow: hidden; white-space: nowrap; } }
       .primary .content, > .item > .content { justify-content: center; }
       .disclosure-toggle { flex-basis: 28px; width: 28px; }
       .options { display: none; }
