@@ -21,6 +21,7 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
     private bool _pointerMoveHandlerRegistered;
     private readonly Dictionary<SplitArea, bool?> _allowResizes = new();
     private readonly Dictionary<SplitArea, bool?> _floatings = new();
+    private readonly Dictionary<SplitArea, bool> _collapsed = new();
     private readonly Dictionary<SplitArea, int?> _sizes = new();
     private readonly Dictionary<SplitArea, int?> _measuredSizes = new();
     private readonly Dictionary<SplitArea, bool> _directions = new();
@@ -265,6 +266,18 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
 
     internal bool GetFloating(SplitArea area) => _floatings.GetValueOrDefault(area) ?? false;
 
+    internal void SetCollapsed(SplitArea area, bool collapsed)
+    {
+        EnsureResizableArea(area);
+        if (_collapsed.GetValueOrDefault(area) == collapsed)
+            return;
+
+        _collapsed[area] = collapsed;
+        StateHasChanged();
+    }
+
+    internal bool GetCollapsed(SplitArea area) => _collapsed.GetValueOrDefault(area);
+
     internal int? GetAreaMin(SplitArea area) => area switch
     {
         SplitArea.Top => TopMinSize,
@@ -404,7 +417,7 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
         _ => false
     };
 
-    internal bool GetCanResize(SplitArea area) => area switch
+    internal bool GetCanResize(SplitArea area) => !GetCollapsed(area) && area switch
     {
         SplitArea.Header => CanResizeHeader,
         SplitArea.Top => CanResizeTop,

@@ -20,11 +20,13 @@ public class SplitPanel : ComponentBase
             var styles = new List<string>();
             var isBlockAxis = SplitArea is SplitArea.Header or SplitArea.Footer or SplitArea.Top or SplitArea.Bottom;
 
-            if (!Floating && Size.HasValue)
+            var isCollapsed = SplitArea != SplitArea.Center && Container.GetCollapsed(SplitArea);
+
+            if (!Floating && !isCollapsed && Size.HasValue)
                 styles.Add($"{(isBlockAxis ? "height" : "width")}:{Size.Value}px");
 
-            var minSize = Container.GetAreaMin(SplitArea);
-            var maxSize = Container.GetAreaMax(SplitArea);
+            var minSize = isCollapsed ? 0 : Container.GetAreaMin(SplitArea);
+            var maxSize = isCollapsed ? null : Container.GetAreaMax(SplitArea);
 
             if (SplitArea == SplitArea.Center)
             {
@@ -72,6 +74,7 @@ public class SplitPanel : ComponentBase
     public void SetAllowResize(bool allow) => Container.SetAllowResize(SplitArea, allow);
     public void ResetSize() => Container.ResetSize(SplitArea);
     internal void SetFloating(bool floating) => Container.SetFloating(SplitArea, floating);
+    internal void SetCollapsed(bool collapsed) => Container.SetCollapsed(SplitArea, collapsed);
     internal int? GetSize() => Container.GetSize(SplitArea);
     internal void SetSize(int size) => Container.SetSize(SplitArea, size);
 }

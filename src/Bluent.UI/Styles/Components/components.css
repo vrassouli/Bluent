@@ -6789,6 +6789,8 @@
 }
 .bui-tab-list {
   display: flex;
+  min-block-size: 0;
+  min-inline-size: 0;
 }
 .bui-tab-list > .header > .bui-overflow {
   align-items: stretch;
@@ -6997,6 +6999,8 @@
 }
 .bui-tab-list > .panels {
   flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
   overflow: auto;
   display: flex;
   flex-direction: column;
@@ -7005,6 +7009,8 @@
   display: none;
   flex-direction: column;
   flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
   overflow: auto;
 }
 .bui-tab-list > .panels > .tab-panel:focus-visible {

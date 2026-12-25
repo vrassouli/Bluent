@@ -249,6 +249,75 @@ public sealed class DockPanelRenderSemanticsTests
         });
     }
 
+    [Test]
+    public async Task DockContainerCollapsesAndRestoresSplitPanelMinSizeBounds()
+    {
+        var service = new DockService();
+        var explorer = CreatePanel(service, "explorer", "Explorer");
+        var workbench = CreatePanel(service, "workbench", "Workbench");
+        service.RegisterPanel(explorer, "explorer");
+        service.DeactivatePanel(explorer);
+        service.RegisterPanel(workbench, "workbench");
+        service.ActivatePanel(workbench);
+
+        var services = CreateServices(service);
+        await using var provider = services;
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        string initialMarkup = string.Empty;
+        string afterCloseMarkup = string.Empty;
+        string afterReopenMarkup = string.Empty;
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderComponentAsync<SplitPanelContainer>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(SplitPanelContainer.StartMinSize)] = 220,
+                    [nameof(SplitPanelContainer.StartMaxSize)] = 420,
+                    [nameof(SplitPanelContainer.BottomMinSize)] = 130,
+                    [nameof(SplitPanelContainer.BottomMaxSize)] = 360,
+                    [nameof(SplitPanelContainer.Start)] = (RenderFragment)(builder =>
+                    {
+                        builder.OpenComponent<DockContainer>(0);
+                        builder.AddAttribute(1, nameof(DockContainer.DockName), "explorer");
+                        builder.CloseComponent();
+                    }),
+                    [nameof(SplitPanelContainer.Bottom)] = (RenderFragment)(builder =>
+                    {
+                        builder.OpenComponent<DockContainer>(0);
+                        builder.AddAttribute(1, nameof(DockContainer.DockName), "workbench");
+                        builder.CloseComponent();
+                    }),
+                    [nameof(SplitPanelContainer.Center)] = (RenderFragment)(builder =>
+                        builder.AddContent(0, "Center workspace"))
+                }));
+
+            await root.QuiescenceTask;
+            initialMarkup = root.ToHtmlString();
+
+            service.DeactivatePanel(workbench);
+            await root.QuiescenceTask;
+            afterCloseMarkup = root.ToHtmlString();
+
+            service.ActivatePanel(explorer);
+            await root.QuiescenceTask;
+            afterReopenMarkup = root.ToHtmlString();
+        });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(initialMarkup, Does.Contain("class=\"split-panel start-panel \" style=\"min-width:0px\""));
+            Assert.That(initialMarkup, Does.Not.Contain("min-width:220px"));
+            Assert.That(initialMarkup, Does.Contain("class=\"split-panel bottom-panel resizable\" style=\"min-height:130px;max-height:360px\""));
+
+            Assert.That(afterCloseMarkup, Does.Contain("class=\"split-panel bottom-panel \" style=\"min-height:0px\""));
+            Assert.That(afterCloseMarkup, Does.Not.Contain("min-height:130px"));
+
+            Assert.That(afterReopenMarkup, Does.Contain("class=\"split-panel start-panel resizable\" style=\"min-width:220px;max-width:420px\""));
+        });
+    }
+
     private static DockPanel CreatePanel(IDockService service, string dockName, string title)
     {
         var panel = new DockPanel();

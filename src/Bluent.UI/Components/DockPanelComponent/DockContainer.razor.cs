@@ -50,6 +50,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         _lastParameterDockName = DockName;
         _hasObservedParameters = true;
         DockService.SetDockMode(DockName, DockMode);
+        SplitPanel?.SetCollapsed(ActivePanel is null);
 
         return base.OnInitializedAsync();
     }
@@ -64,6 +65,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             _hasObservedParameters = true;
             DockService.SetDockMode(DockName, DockMode);
             SplitPanel?.SetFloating(DockMode == DockMode.Floating);
+            SplitPanel?.SetCollapsed(ActivePanel is null);
         }
         else if (!string.Equals(_lastParameterDockName, DockName, StringComparison.Ordinal))
         {
@@ -72,6 +74,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             _dockMode = DockMode;
             DockService.SetDockMode(DockName, DockMode);
             SplitPanel?.SetFloating(DockMode == DockMode.Floating);
+            SplitPanel?.SetCollapsed(ActivePanel is null);
         }
         else if (_lastParameterDockMode != DockMode)
         {
@@ -261,6 +264,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             return;
 
         var activePanel = ActivePanel;
+        SplitPanel.SetCollapsed(activePanel is null);
         SplitPanel.SetAllowResize(activePanel is not null);
 
         // Static SSR renders the initial state but must not measure the DOM.
