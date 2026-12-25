@@ -199,6 +199,10 @@
 .rtl,
 [dir="rtl"] {
   .bui-action-card {
+    > .header > .header-primary > .nav-icon {
+      transform: scaleX(-1);
+    }
+
     &.expanded > .header > .header-primary > .expand-icon {
       transform: rotate(180deg);
     }
