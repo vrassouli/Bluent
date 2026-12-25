@@ -369,6 +369,9 @@ public partial class Slider<TValue> : IPointerMoveEventHandler, IPointerUpEventH
 
     private async Task SetValueAsync(TValue value)
     {
+        if (value is decimal decimalValue)
+            value = (TValue)(object)NormalizeDecimal(decimalValue);
+
         var current = GetClampedValue();
         if (NumericFieldValuePipeline.Compare(current, value) == 0)
             return;
@@ -425,6 +428,9 @@ public partial class Slider<TValue> : IPointerMoveEventHandler, IPointerUpEventH
 
     private string FormatVisibleValue(TValue value)
     {
+        if (value is decimal decimalValue)
+            return NormalizeDecimal(decimalValue).ToString(null, CultureInfo.CurrentCulture);
+
         if (value is IFormattable formattable)
             return formattable.ToString(null, CultureInfo.CurrentCulture) ?? string.Empty;
 
@@ -499,11 +505,14 @@ public partial class Slider<TValue> : IPointerMoveEventHandler, IPointerUpEventH
         }
     }
 
+    private static decimal NormalizeDecimal(decimal value) =>
+        value == 0m ? 0m : value / 1.0000000000000000000000000000m;
+
     private static TValue ConvertFromDecimal(decimal value)
     {
         var targetType = NumericFieldValuePipeline.GetUnderlyingType(typeof(TValue));
         if (targetType == typeof(decimal))
-            return (TValue)(object)value;
+            return (TValue)(object)NormalizeDecimal(value);
 
         value = Math.Round(value, MidpointRounding.AwayFromZero);
         var converted = Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
@@ -516,7 +525,7 @@ public partial class Slider<TValue> : IPointerMoveEventHandler, IPointerUpEventH
 
         if (targetType == typeof(decimal))
         {
-            var decimalValue = Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+            var decimalValue = NormalizeDecimal(Convert.ToDecimal(value, CultureInfo.InvariantCulture));
             return (TValue)(object)decimalValue;
         }
 

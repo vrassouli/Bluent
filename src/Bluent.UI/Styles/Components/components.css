@@ -1707,10 +1707,10 @@
 }
 .bui-button.datefield-calendar-trigger {
   box-sizing: border-box;
-  width: 48px;
-  min-width: 48px;
-  max-width: 48px;
-  flex: 0 0 48px;
+  width: var(--fui-text-field-min-height, 32px);
+  min-width: var(--fui-text-field-min-height, 32px);
+  max-width: var(--fui-text-field-min-height, 32px);
+  flex: 0 0 var(--fui-text-field-min-height, 32px);
   padding: 0;
   color: var(--colorBrandForeground1);
   background-color: var(--colorBrandBackground2);
@@ -1870,20 +1870,32 @@
 }
 
 .bui-button.datefield-calendar-trigger:not(.small):not(.large) {
-  height: 46px;
-  min-height: 46px;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  flex: 0 0 32px;
+  height: 30px;
+  min-height: 30px;
   padding: 0;
 }
 
 .bui-button.datefield-calendar-trigger.small {
-  height: 38px;
-  min-height: 38px;
+  width: 24px;
+  min-width: 24px;
+  max-width: 24px;
+  flex: 0 0 24px;
+  height: 22px;
+  min-height: 22px;
   padding: 0;
 }
 
 .bui-button.datefield-calendar-trigger.large {
-  height: 54px;
-  min-height: 54px;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  flex: 0 0 40px;
+  height: 38px;
+  min-height: 38px;
   padding: 0;
 }
 
