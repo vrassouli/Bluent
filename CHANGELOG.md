@@ -30,6 +30,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.3] - 2026-12-25
+
+> **Prerelease (eta).** Patch prerelease on luent-v3 targeting .NET 10 with synchronized packages (Bluent.UI.Core, Bluent.UI, Bluent.UI.Charts, Bluent.UI.Diagrams, Bluent.UI.Utilities).
+
+### Fixed
+
+- **TabList & MdiTab (#760):** Added min-block-size: 0 and min-inline-size: 0 to .bui-tab-list, .bui-tab-list > .panels, and .bui-tab-list > .panels > .tab-panel so tall content scrolls properly inside height-constrained flex layouts.
+- **DockContainer & SplitPanel (#761):** Collapsed empty DockContainer regions in SplitPanelContainer by ignoring *MinSize/*MaxSize bounds and disabling resizers while no panel is active, restoring configured bounds and resizability when a panel is activated.
+
 ## [3.0.0-beta.2] - 2026-12-25
 
 > **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
