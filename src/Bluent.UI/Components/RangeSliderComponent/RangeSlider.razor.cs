@@ -208,6 +208,9 @@ public partial class RangeSlider<TValue> : IPointerMoveEventHandler, IPointerUpE
 
     private string FormatVisibleValue(TValue value)
     {
+        if (value is decimal decimalValue)
+            return NormalizeDecimal(decimalValue).ToString(null, CultureInfo.CurrentCulture);
+
         if (value is IFormattable formattable)
             return formattable.ToString(null, CultureInfo.CurrentCulture) ?? string.Empty;
         return Convert.ToString(value, CultureInfo.CurrentCulture) ?? string.Empty;
@@ -404,6 +407,10 @@ public partial class RangeSlider<TValue> : IPointerMoveEventHandler, IPointerUpE
 
     private async Task SetRangeAsync(TValue lower, TValue upper)
     {
+        if (lower is decimal lowerDecimal)
+            lower = (TValue)(object)NormalizeDecimal(lowerDecimal);
+        if (upper is decimal upperDecimal)
+            upper = (TValue)(object)NormalizeDecimal(upperDecimal);
         if (NumericFieldValuePipeline.Compare(lower, upper) > 0)
             throw new InvalidOperationException("RangeSlider endpoints cannot cross.");
         var current = GetCurrentRange();
@@ -526,10 +533,13 @@ public partial class RangeSlider<TValue> : IPointerMoveEventHandler, IPointerUpE
         }
     }
 
+    private static decimal NormalizeDecimal(decimal value) =>
+        value == 0m ? 0m : value / 1.0000000000000000000000000000m;
+
     private static TValue ConvertFromDecimal(decimal value)
     {
         var targetType = NumericFieldValuePipeline.GetUnderlyingType(typeof(TValue));
-        if (targetType == typeof(decimal)) return (TValue)(object)value;
+        if (targetType == typeof(decimal)) return (TValue)(object)NormalizeDecimal(value);
         value = Math.Round(value, MidpointRounding.AwayFromZero);
         return (TValue)Convert.ChangeType(value, targetType, CultureInfo.InvariantCulture);
     }
@@ -537,7 +547,7 @@ public partial class RangeSlider<TValue> : IPointerMoveEventHandler, IPointerUpE
     private static TValue ConvertFromDouble(double value)
     {
         var targetType = NumericFieldValuePipeline.GetUnderlyingType(typeof(TValue));
-        if (targetType == typeof(decimal)) return (TValue)(object)Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+        if (targetType == typeof(decimal)) return (TValue)(object)NormalizeDecimal(Convert.ToDecimal(value, CultureInfo.InvariantCulture));
         if (targetType == typeof(float)) return (TValue)(object)checked((float)value);
         if (targetType == typeof(double)) return (TValue)(object)value;
         value = Math.Round(value, MidpointRounding.AwayFromZero);
