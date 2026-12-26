@@ -1,0 +1,120 @@
+@page "/components/context-menus"
+@namespace Bluent.UI.Demo.Pages.Components
+
+<div class="p-5 py-md-10 px-md-12">
+    <div class="w-100 w-md-75 m-auto">
+        <h1>ContextMenu</h1>
+        <p>
+            ContextMenu attaches native contextual actions to consumer-owned content. Right-click the target,
+            or focus it and press the Context Menu key / Shift+F10. On touch devices, a stationary long-press
+            opens the same command surface.
+        </p>
+
+        <h3>Mouse and keyboard invocation</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            @if (_showPrimaryContextMenu)
+            {
+            <ContextMenu aria-label="Document actions" data-testid="contextmenu-document">
+                <ChildContent>
+                    <Button Text="Project document · right-click or focus and press Shift+F10"
+                            OnClick="@(() => RecordAction("Target click"))"
+                            data-testid="contextmenu-target" />
+                    @if (_showDynamicTarget)
+                    {
+                        <button type="button" data-testid="contextmenu-dynamic-target">Dynamically added target</button>
+                    }
+                </ChildContent>
+                <Items>
+                    <MenuItem Title="Open" OnClick="@(() => RecordAction("Open"))" data-testid="contextmenu-open" />
+                    <MenuItem Title="Rename" OnClick="@(() => RecordAction("Rename"))" data-testid="contextmenu-rename" />
+                    <MenuItem Title="More actions" data-testid="contextmenu-submenu">
+                        <MenuList aria-label="More document actions">
+                            <MenuItem Title="Duplicate" OnClick="@(() => RecordAction("Duplicate"))" data-testid="contextmenu-duplicate" />
+                            <MenuItem Title="Copy link" OnClick="@(() => RecordAction("Copy link"))" data-testid="contextmenu-copy-link" />
+                        </MenuList>
+                    </MenuItem>
+                    <MenuDivider />
+                    <MenuItem Title="Delete" OnClick="@(() => RecordAction("Delete"))" data-testid="contextmenu-delete" />
+                </Items>
+            </ContextMenu>
+            }
+            <button type="button" data-testid="contextmenu-toggle-dynamic-target" @onclick="ToggleDynamicTarget" hidden>Toggle dynamic ContextMenu target</button>
+            <button type="button" data-testid="contextmenu-dispose-button" @onclick="UnmountPrimaryContextMenu" hidden>Unmount primary ContextMenu</button>
+            <p class="mb-0" role="status" aria-live="polite" data-testid="contextmenu-result">
+                Last action: @_lastAction
+            </p>
+        </section>
+
+        <h3 class="mt-8">Persian and RTL</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3" dir="rtl" lang="fa">
+            <ContextMenu aria-label="عملیات سند" data-testid="contextmenu-rtl">
+                <ChildContent>
+                    <button type="button"
+                            class="btn btn-outline-secondary align-self-start"
+                            data-testid="contextmenu-rtl-target">
+                        سند پروژه · برای نمایش منو کلیک راست کنید
+                    </button>
+                </ChildContent>
+                <Items>
+                    <MenuItem Title="باز کردن" OnClick="@(() => RecordAction("باز کردن"))" data-testid="contextmenu-rtl-open" />
+                    <MenuItem Title="ایجاد کپی" OnClick="@(() => RecordAction("ایجاد کپی"))" data-testid="contextmenu-rtl-duplicate" />
+                    <MenuDivider />
+                    <MenuItem Title="حذف" OnClick="@(() => RecordAction("حذف"))" data-testid="contextmenu-rtl-delete" />
+                </Items>
+            </ContextMenu>
+        </section>
+
+        <h3 class="mt-8">Editable controls retain their native context menu</h3>
+        <section class="p-7 rounded-5 shadow-3 d-flex flex-column gap-3">
+            <ContextMenu aria-label="Container actions" data-testid="contextmenu-editable-host">
+                <ChildContent>
+                    <div class="d-flex flex-column gap-2">
+                        <input class="form-control"
+                               value="Select or edit this text"
+                               aria-label="Editable text"
+                               data-testid="contextmenu-editable" />
+                        <textarea class="form-control"
+                                  rows="2"
+                                  aria-label="Editable notes"
+                                  data-testid="contextmenu-textarea">Editable notes</textarea>
+                        <select class="form-select"
+                                aria-label="Editable selection"
+                                data-testid="contextmenu-select">
+                            <option>First option</option>
+                            <option>Second option</option>
+                        </select>
+                        <div class="form-control"
+                             contenteditable="true"
+                             aria-label="Editable content"
+                             data-testid="contextmenu-contenteditable">Editable content</div>
+                        <div data-bui-context-menu-ignore>
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-testid="contextmenu-ignore">
+                                Keep the browser context menu here
+                            </button>
+                        </div>
+                    </div>
+                </ChildContent>
+                <Items>
+                    <MenuItem Title="Container action" OnClick="@(() => RecordAction("Container action"))" />
+                </Items>
+            </ContextMenu>
+            <p class="mb-0">
+                Inputs, textareas, selects and contenteditable descendants are excluded from custom context-menu
+                interception so browser editing commands remain available.
+            </p>
+        </section>
+    </div>
+</div>
+
+@code {
+    private string _lastAction = "None";
+    private bool _showPrimaryContextMenu = true;
+    private bool _showDynamicTarget;
+
+    private void ToggleDynamicTarget() => _showDynamicTarget = !_showDynamicTarget;
+    private void UnmountPrimaryContextMenu() => _showPrimaryContextMenu = false;
+
+    private void RecordAction(string action) => _lastAction = action;
+}

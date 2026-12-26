@@ -4,28 +4,28 @@
   "baseBranch": "bluent-v3",
   "sourceInventory": "docs/v3/inventory/public-component-sources.json",
   "sourceInventoryStatus": "source-candidate-only; NOT public API/markup or runtime verified",
-  "sourceInventoryRecordCount": 140,
-  "sourceInventoryFamilyCount": 66,
+  "sourceInventoryRecordCount": 141,
+  "sourceInventoryFamilyCount": 67,
   "compiledContractSource": "docs/v3/inventory/public-component-contracts.json",
-  "compiledContractRecordCount": 140,
+  "compiledContractRecordCount": 141,
   "pilotCount": 18,
   "pilotFamilyQueueCount": 66,
   "pilotAcceptanceStatus": "pilot_incomplete",
   "counts": {
-    "allSourceRecords": 140,
-    "publicCandidates": 106,
+    "allSourceRecords": 141,
+    "publicCandidates": 107,
     "nonPublicReviewRecords": 34,
     "publicStatuses": {
-      "dedicated-route-direct-api-verified": 102,
+      "dedicated-route-direct-api-verified": 103,
       "owner-composed-context-verified": 4
     },
     "allStatuses": {
-      "dedicated-route-direct-api-verified": 102,
+      "dedicated-route-direct-api-verified": 103,
       "exception-review-required": 34,
       "owner-composed-context-verified": 4
     },
-    "dedicatedRoute": 102,
-    "directApiVerified": 102,
+    "dedicatedRoute": 103,
+    "directApiVerified": 103,
     "apiPartial": 0,
     "embeddedOnly": 0,
     "missing": 0,
@@ -35,9 +35,9 @@
     "nonPublicExceptionReview": 34
   },
   "routeAudit": {
-    "totalDemoRoutes": 134,
+    "totalDemoRoutes": 135,
     "duplicateRoutes": {},
-    "navigationComponentLinkCount": 66,
+    "navigationComponentLinkCount": 67,
     "brokenNavigationLinks": []
   },
   "decision": "incomplete_not_accepted",
@@ -2514,6 +2514,111 @@
         "documentationRoute": "docs/components/dialog.md",
         "skillRoute": "pending-per-component-skill",
         "designRoute": "penpot-component-design-pending"
+      }
+    },
+    {
+      "package": "Bluent.UI",
+      "family": "ContextMenu",
+      "markupName": "ContextMenu",
+      "componentIssue": 768,
+      "familyIssue": 768,
+      "classification": "public-candidate",
+      "sourceKind": "razor",
+      "source": "src/Bluent.UI/Components/ContextMenuComponent/ContextMenu.razor",
+      "sourceExists": true,
+      "sourceSha256": "41a6b793f6f4ee653f9d289f5224e84094b488fd8ff81f9e2e26b7604caebc22",
+      "contractKey": "Bluent.UI::Bluent.UI.Components.ContextMenu",
+      "apiParameters": [
+        "AdditionalAttributes",
+        "ChildContent",
+        "Class",
+        "DisplayTooltipArrow",
+        "Items",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "directApiParameters": [
+        "ChildContent",
+        "Items"
+      ],
+      "inheritedApiParameters": [
+        "AdditionalAttributes",
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "cascadingParameters": [],
+      "eventParameters": [],
+      "apiParameterCount": 10,
+      "directApiParameterCount": 2,
+      "requiredDirectApiParameterCount": 2,
+      "deprecatedDirectApiParameterCount": 0,
+      "deprecatedDirectParameters": [],
+      "inheritedApiParameterCount": 8,
+      "eventParameterCount": 0,
+      "requestedRoute": "/components/context-menus",
+      "route": "/components/context-menus",
+      "routeOrigin": "component-issue-route",
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+      "pageExists": true,
+      "componentTagFound": true,
+      "demonstratedParameters": [
+        "AdditionalAttributes",
+        "ChildContent",
+        "Items"
+      ],
+      "demonstratedParameterCount": 3,
+      "demonstratedDirectParameters": [
+        "ChildContent",
+        "Items"
+      ],
+      "undemonstratedDirectParameters": [],
+      "directApiCoveragePercent": 100.0,
+      "demonstratedInheritedParameters": [
+        "AdditionalAttributes"
+      ],
+      "undemonstratedInheritedParameters": [
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "inheritedApiCoveragePercent": 12.5,
+      "undemonstratedParameters": [
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "undemonstratedEventParameters": [],
+      "apiCoveragePercent": 100.0,
+      "status": "dedicated-route-direct-api-verified",
+      "exception": null,
+      "runtime": {
+        "directUrl": "not-run",
+        "refresh": "not-run",
+        "renderModes": [],
+        "browsers": []
+      },
+      "evidence": {
+        "demoRouteHint": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+        "consumerExampleHint": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+        "documentationRoute": "docs/v3/components/context-menu.md",
+        "skillRoute": ".agents/skills/bluent-v3-contextmenu/SKILL.md",
+        "designRoute": "docs/v3/design/CONTEXTMENU-DESIGN-AND-API-CONTRACT.md"
       }
     },
     {
@@ -9584,7 +9689,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/Internal/SplitPanel.cs",
       "sourceExists": true,
-      "sourceSha256": "487eee9088a449633fac06636d29e53cb8ff009addade953ef08b741f283e129",
+      "sourceSha256": "a8eee64e230bf58d9249530bda3ee1088201bcdf710842bb244a80f55c49d098",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel",
       "apiParameters": [
         "ChildContent",
@@ -14926,7 +15031,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/MdiTab/MdiTabList.razor",
       "sourceExists": true,
-      "sourceSha256": "18f0f098a31a28e9e80dcc88c9ef42949ddffc229ee1ccec3a0997ba6ca78b9b",
+      "sourceSha256": "e9a34af1b94f23c01ea316f0f527c16fcff48a31a624c7edbac36f4856a3a793",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.MdiTabList",
       "apiParameters": [
         "Class",

@@ -17,16 +17,16 @@ class InventoryTests(unittest.TestCase):
         cls.rows = cls.payload["components"]
 
     def test_family_count_corrected(self):
-        self.assertEqual(self.payload["retrievalFamilies"]["Bluent.UI"], 58)
-        self.assertEqual(self.payload["retrievalFamiliesTotal"], 66)
-        self.assertEqual(len(audit.ISSUES), 66)
+        self.assertEqual(self.payload["retrievalFamilies"]["Bluent.UI"], 59)
+        self.assertEqual(self.payload["retrievalFamiliesTotal"], 67)
+        self.assertEqual(len(audit.ISSUES), 67)
 
     def test_markdown_summary_matches_actual_row_counts(self):
         text = audit.INVENTORY.read_text(encoding="utf-8-sig")
         summary = text.split("## Coverage summary", 1)[1].split("## Prioritization", 1)[0]
         q = chr(96)
-        self.assertIn("| " + q + "Bluent.UI" + q + " | 58 | 58 | 1 |", summary)
-        self.assertIn("| **Total** | **66** | **66** | **1** |", summary)
+        self.assertIn("| " + q + "Bluent.UI" + q + " | 59 | 59 | 2 |", summary)
+        self.assertIn("| **Total** | **67** | **67** | **2** |", summary)
     def test_generic_dataset_not_lost_behind_abstract_base(self):
         names = [r["markupName"] for r in self.rows if r["package"] == "Bluent.UI.Charts"]
         self.assertIn("Dataset", names)
@@ -46,7 +46,7 @@ class InventoryTests(unittest.TestCase):
     def test_candidate_issues_and_deduplicated_sources(self):
         ids = [(r["package"], r["source"], r["markupName"]) for r in self.rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(all(r["familyIssue"] in range(428, 494) for r in self.rows if r["classification"] == "public-candidate"))
+        self.assertTrue(all(r["familyIssue"] in (set(range(428, 494)) | {768}) for r in self.rows if r["classification"] == "public-candidate"))
 
     def test_all_dedicated_component_issue_routes(self):
         for (package, name), (issue, example, kind) in audit.EXPLICIT_COMPONENT_ROUTES.items():
@@ -56,8 +56,8 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(matches[0]["routing"], "dedicated-source-routed")
             self.assertEqual(matches[0]["consumerExample"], example)
             self.assertEqual(matches[0]["evidenceKind"], kind)
-        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 44)
-        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 44)
+        self.assertEqual(len(audit.EXPLICIT_COMPONENT_ROUTES), 45)
+        self.assertEqual(len({value[0] for value in audit.EXPLICIT_COMPONENT_ROUTES.values()}), 45)
     def test_one_component_owns_each_multitag_family_parent(self):
         for family, name in audit.FAMILY_PRIMARY_COMPONENTS.items():
             matching = [r for r in self.rows if r["family"] == family and r["markupName"] == name]
@@ -172,7 +172,7 @@ class InventoryTests(unittest.TestCase):
 
     def test_all_public_components_have_planned_doc_demo_skill_and_design_routes(self):
         public = [r for r in self.rows if r["classification"] == "public-candidate"]
-        self.assertEqual(len(public), 106)
+        self.assertEqual(len(public), 107)
         for row in public:
             self.assertIsNotNone(row["componentIssue"], row["markupName"])
             self.assertTrue((ROOT / row["documentationRoute"]).is_file())

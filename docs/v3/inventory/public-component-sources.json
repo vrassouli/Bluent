@@ -8,17 +8,17 @@
     "boardId": "44b12572-0104-807e-8008-ca035bbc8ca7"
   },
   "retrievalFamilies": {
-    "Bluent.UI": 58,
+    "Bluent.UI": 59,
     "Bluent.UI.Charts": 2,
     "Bluent.UI.Diagrams": 2,
     "Bluent.UI.Utilities": 4
   },
-  "retrievalFamiliesTotal": 66,
+  "retrievalFamiliesTotal": 67,
   "nonComponentFamilyExceptions": {
     "Tooltip": 456,
     "Overflow": 472
   },
-  "rawSourceCandidates": 140,
+  "rawSourceCandidates": 141,
   "components": [
     {
       "package": "Bluent.UI",
@@ -460,6 +460,27 @@
       "demoRoute": "src/Bluent.UI.Demo.Pages/Layout/MainLayout.razor",
       "skillRoute": "pending-per-component-skill",
       "designRoute": "penpot-component-design-pending"
+    },
+    {
+      "package": "Bluent.UI",
+      "markupName": "ContextMenu",
+      "source": "src/Bluent.UI/Components/ContextMenuComponent/ContextMenu.razor",
+      "sourceKind": "razor",
+      "classification": "public-candidate",
+      "exceptionReason": null,
+      "consumerInfrastructure": false,
+      "familyIssue": 768,
+      "family": "ContextMenu",
+      "componentIssue": 768,
+      "verification": "source-candidate",
+      "consumerExample": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+      "evidenceKind": "markup",
+      "reviewOwnerIssue": null,
+      "routing": "dedicated-source-routed",
+      "documentationRoute": "docs/v3/components/context-menu.md",
+      "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+      "skillRoute": ".agents/skills/bluent-v3-contextmenu/SKILL.md",
+      "designRoute": "docs/v3/design/CONTEXTMENU-DESIGN-AND-API-CONTRACT.md"
     },
     {
       "package": "Bluent.UI",

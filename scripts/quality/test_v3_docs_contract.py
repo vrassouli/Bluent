@@ -14,11 +14,11 @@ class V3DocsContractTests(unittest.TestCase):
         self.assertEqual(docs.validate_canonical_docs(), [])
 
     def test_stale_package_summary_detected(self):
-        changed = [x.replace("| `Bluent.UI` | 58 | 58 | 1 |", "| `Bluent.UI` | 57 | 57 | 1 |") for x in self.lines]
+        changed = [x.replace("| `Bluent.UI` | 59 | 59 | 2 |", "| `Bluent.UI` | 58 | 58 | 2 |") for x in self.lines]
         self.assertTrue(any("Bluent.UI: summary" in x for x in docs.validate_inventory(changed)))
 
     def test_stale_total_detected(self):
-        changed = [x.replace("**66** | **66**", "**65** | **65**") for x in self.lines]
+        changed = [x.replace("**67** | **67**", "**66** | **66**") for x in self.lines]
         self.assertTrue(any("Total summary" in x for x in docs.validate_inventory(changed)))
 
     def test_extra_family_without_summary_detected(self):

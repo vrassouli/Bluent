@@ -14,10 +14,17 @@ PILOT = ROOT / "docs/v3/quality/COMPONENT-LAB-COVERAGE.json"
 TARGET = ROOT / "docs/v3/quality/COMPONENT-LAB-FAMILY-QUEUE.json"
 
 
+# The Component Lab roadmap is the original #428–#493 work queue. New
+# retrieval families (for example ContextMenu #768) are routed by the public
+# inventory but must not silently change this separately governed 66-family
+# Lab queue.
+QUEUE_FAMILIES = tuple(name for name in FAMILIES if 428 <= ISSUES[name] <= 493)
+assert len(QUEUE_FAMILIES) == 66
+
 def payload():
     census = json.loads(SOURCE.read_text(encoding="utf-8-sig"))
     pilot = json.loads(PILOT.read_text(encoding="utf-8-sig"))
-    assert census["retrievalFamiliesTotal"] == 66
+    assert census["retrievalFamiliesTotal"] >= len(QUEUE_FAMILIES)
     assert pilot["status"] == "pilot_incomplete"
     by_family = defaultdict(list)
     for item in census["components"]:
@@ -26,7 +33,7 @@ def payload():
     specimens = {x["family"]: x for x in pilot["families"]}
     task_evidence = {x["issue"]: x for x in pilot.get("componentIssueEvidence", [])}
     entries = []
-    for family in FAMILIES:
+    for family in QUEUE_FAMILIES:
         components = by_family[family]
         if not components:
             assert family in census["nonComponentFamilyExceptions"], family
@@ -85,7 +92,7 @@ def payload():
             ),
             **({"taskEvidence": task_evidence[ISSUES[family]]} if ISSUES[family] in task_evidence else {})
         })
-    assert len(entries) == 66
+    assert len(entries) == len(QUEUE_FAMILIES) == 66
     assert [x["issue"] for x in entries] == list(range(428, 494))
     return {
         "schemaVersion": 1,

@@ -33,6 +33,9 @@ public record PopoverSettings
     [JsonInclude]
     internal bool IsTooltip { get; set; }
 
+    [JsonInclude]
+    internal bool IsContextMenu { get; set; }
+
     /// <summary>Only the opted-in v3 button trigger receives authoritative JS visibility callbacks.</summary>
     public bool AccessibleTriggerState { get; set; }
 }

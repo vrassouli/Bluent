@@ -31,7 +31,7 @@ SECTIONS = {
     "Diagrams package": "Bluent.UI.Diagrams",
     "Utilities package": "Bluent.UI.Utilities",
 }
-EXPECTED_BASELINE = dict(zip(SECTIONS.values(), (58, 2, 2, 4)))
+EXPECTED_BASELINE = dict(zip(SECTIONS.values(), (59, 2, 2, 4)))
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
 SUMMARY = re.compile(r"^\| `(Bluent\.UI(?:\.Charts|\.Diagrams|\.Utilities)?)` \| (\d+) \| (\d+) \| (\d+) \|$")
 TOTAL = re.compile(r"^\| \*\*Total\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|$")
@@ -78,8 +78,8 @@ def validate_inventory(lines: list[str] | None = None) -> list[str]:
     expected_total = (sum(counts.values()), sum(source_verified.values()), sum(runtime_verified.values()))
     if summary_total != expected_total:
         problems.append(f"Total summary {summary_total} != actual {expected_total}")
-    if "All 66 currently tracked" not in "\n".join(lines):
-        problems.append("Inventory prose total still stale (expected 66 retrieval families)")
+    if "All 67 currently tracked" not in "\n".join(lines):
+        problems.append("Inventory prose total still stale (expected 67 retrieval families)")
     print(f"inventory: {dict(counts)} / summary {summary_total}")
     return problems
 

@@ -98,8 +98,13 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("private mutationNodesContain(nodes: NodeList, target: Element | null): boolean", self.ts)
         self.assertIn("mutations.some(mutation => this.isManagedTriggerMutation(mutation))", self.ts)
         self.assertIn("target === entry.trigger || target.id === entry.settings.triggerId", self.ts)
+        self.assertIn("entry.settings.isContextMenu === true && entry.trigger.contains(target)", self.ts)
+        self.assertIn("entry.settings.isContextMenu === true && entry.trigger.contains(mutation.target as Node)", self.ts)
+        self.assertIn("private readonly _contextMenuTargetDisclosureOwnership = new WeakMap<HTMLElement, boolean>()", self.ts)
+        self.assertIn("isBluentManaged ||", self.ts)
+        self.assertIn("!target.hasAttribute('aria-haspopup') && !target.hasAttribute('aria-expanded') && !target.hasAttribute('aria-controls')", self.ts)
         self.assertIn("this.mutationNodesContain(mutation.removedNodes, entry.trigger as Element)", self.ts)
-        self.assertIn("attributeFilter: ['aria-expanded']", self.ts)
+        self.assertIn("attributeFilter: ['aria-expanded', 'aria-haspopup', 'aria-controls']", self.ts)
         self.assertIn("childList: true", self.ts)
         self.assertIn("const isOpen = this._openSurfaces.some(open => open.triggerId === triggerId)", self.ts)
         self.assertIn("!this._closingSurfaces.has(triggerId)", self.ts)
@@ -123,7 +128,7 @@ class FoundationInteropCompatibility(unittest.TestCase):
         # and an old asynchronous hide acknowledgement cannot steal focus even
         # when a newer surface has already opened and closed before it completes.
         self.assertIn(
-            "if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument))",
+            "if (isFirstOpen && hasMenuList && (settings.isContextMenu || menuSurfaceOwnsFocus || focusWasLostToDocument))",
             self.ts,
         )
         self.assertIn("if (!focusStillOwned)", self.ts)
@@ -138,7 +143,7 @@ class FoundationInteropCompatibility(unittest.TestCase):
         self.assertIn("focusRestoreIntent.generation === restoreFocusGeneration", self.ts)
         self.assertIn("this.beginFocusRestoreIntent(settings, focusRestoreGeneration);", self.ts)
         self.assertIn("!focusRestoreIntent.userInteracted && needsFocusRestore", self.ts)
-        self.assertIn("active !== this.getTrigger(settings)", self.ts)
+        self.assertIn("active !== this.getFocusRestoreTarget(settings)", self.ts)
         self.assertIn("this._focusRestoreGeneration !== restoreFocusGeneration", self.ts)
         self.assertIn("window.addEventListener('pointerdown', recordUserIntent, true)", self.ts)
         self.assertIn("window.removeEventListener('pointerdown', recordUserIntent, true)", self.ts)

@@ -10,4 +10,5 @@ export type PopoverSettings = {
     sameWidth: boolean;
     accessibleTriggerState?: boolean;
     isTooltip?: boolean;
+    isContextMenu?: boolean;
 };

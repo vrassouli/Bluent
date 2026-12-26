@@ -37,6 +37,7 @@ internal static class ComponentDirectoryData
         new("XScale", "Chart", "Bluent.UI.Charts", 535, "/components/chart-x-scales", "dedicated-route-direct-api-verified", "0 direct / 2 inherited · 0 callbacks"),
         new("YScale", "Chart", "Bluent.UI.Charts", 536, "/components/chart-y-scales", "dedicated-route-direct-api-verified", "0 direct / 2 inherited · 0 callbacks"),
         new("Checkbox", "Checkbox", "Bluent.UI", 434, "/components/checkboxes", "dedicated-route-direct-api-verified", "7 direct / 2 inherited · 0 callbacks"),
+        new("ContextMenu", "ContextMenu", "Bluent.UI", 768, "/components/context-menus", "dedicated-route-direct-api-verified", "2 direct / 8 inherited · 0 callbacks"),
         new("DataGrid", "DataGrid", "Bluent.UI", 474, "/components/data-grids", "dedicated-route-direct-api-verified", "3 direct / 8 inherited · 0 callbacks"),
         new("DataGridColumn", "DataGrid", "Bluent.UI", 508, "/components/data-grid-columns", "dedicated-route-direct-api-verified", "13 direct / 0 inherited · 1 callbacks"),
         new("DataList", "DataList", "Bluent.UI", 475, "/components/data-lists", "dedicated-route-direct-api-verified", "11 direct / 11 inherited · 3 callbacks"),

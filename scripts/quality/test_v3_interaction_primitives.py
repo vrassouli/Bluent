@@ -21,7 +21,10 @@ class InteropSourceContractTests(unittest.TestCase):
                      "Narrator/NVDA", "ee798e95c145046716960b8b54a2c2ae192d71fe"):
             self.assertIn(name,doc)
         for i in range(13,18):
-            self.assertIn("M"+str(i)+" - ",ledger)
+            self.assertTrue(
+                "M"+str(i)+" — " in ledger or "M"+str(i)+" - " in ledger,
+                f"Migration ledger row M{i} must exist with either accepted dash style",
+            )
         self.assertIn("INTERACTION-CONSUMER-MIGRATION-REVIEW.md",adr)
         self.assertIn("14/14 geometry checks PASS",adr)
         self.assertIn("63",adr)

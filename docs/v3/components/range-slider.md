@@ -65,7 +65,7 @@ Both editable boards are marked **OWNER-DELEGATED APPROVED** and were visually i
 - All 13 associated exact-head GitHub Actions workflows passed; the Real Compatibility Browsers workflow completed 32/32 jobs.
 - JSON reports and PNG screenshots are retained as `docs/v3/quality/evidence/BLUENT-RANGESLIDER-*`; the review summary distinguishes actual browser evidence from native assistive technology.
 
-Native Windows High Contrast/Contrast Themes, spoken Narrator, NVDA, VoiceOver, physical touch assistive technology, independent Fluent pixel-parity certification and blanket WCAG conformance are **not** claimed. These remain release-verification gates. Component Lab remains `representative_only`; the dedicated #443 evidence does not complete all Lab scenarios or all 66 component families.
+Native Windows High Contrast/Contrast Themes, spoken Narrator, NVDA, VoiceOver, physical touch assistive technology, independent Fluent pixel-parity certification and blanket WCAG conformance are **not** claimed. These remain release-verification gates. Component Lab remains `representative_only`; the dedicated #443 evidence does not complete all Lab scenarios or all 67 component families.
 
 ## Migration / release
 

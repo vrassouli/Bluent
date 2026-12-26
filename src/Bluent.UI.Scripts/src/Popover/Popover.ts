@@ -31,9 +31,21 @@ export class Popover {
     // A closing KeepSurface can retain its CSS show class through transitionend.
     // Track logical close separately so rebinds do not resurrect aria-expanded.
     private readonly _closingSurfaces = new Set<string>();
-    private readonly _triggerHandlers = new Map<string, Array<{ target: Element; event: string; listener: EventListener }>>();
-    // Only generic click-trigger disclosures own ARIA state. Hover/focus
-    // Tooltip triggers and author-supplied ARIA attributes remain untouched.
+    private readonly _triggerHandlers = new Map<string, Array<{
+        target: EventTarget; event: string; listener: EventListener; capture?: boolean;
+    }>>();
+    private readonly _virtualReferences = new Map<string, { x: number; y: number; contextElement: HTMLElement }>();
+    private readonly _contextMenuFocusTargets = new Map<string, HTMLElement | null>();
+    // Preserve caller-authored disclosure ARIA on native targets. Bluent Button
+    // explicitly opts into Popover ownership through its private managed marker.
+    private readonly _contextMenuTargetDisclosureOwnership = new WeakMap<HTMLElement, boolean>();
+    private readonly _contextMenuSuppressClicks = new Map<string, { pointerId: number; target: Node | null; until: number }>();
+    private readonly _contextMenuLastOpens = new Map<string, { x: number; y: number; at: number; source: 'native' | 'touch' | 'keyboard' }>();
+    private readonly _contextMenuLongPresses = new Map<string, {
+        pointerId: number; x: number; y: number; target: EventTarget | null; timer: number; opened?: boolean;
+    }>();
+    // Managed click triggers and ContextMenu wrappers own disclosure ARIA.
+    // Hover/focus Tooltip triggers and caller-authored native ARIA remain untouched.
     private readonly _managedTriggerAria = new Map<string, {
         settings: PopoverSettings;
         trigger: Element;
@@ -84,7 +96,7 @@ export class Popover {
             });
             this._managedTriggerAriaObserver.observe(document.documentElement, {
                 attributes: true,
-                attributeFilter: ['aria-expanded'],
+                attributeFilter: ['aria-expanded', 'aria-haspopup', 'aria-controls'],
                 childList: true,
                 subtree: true
             });
@@ -111,13 +123,16 @@ export class Popover {
 
             if (mutation.type === 'attributes') {
                 const target = mutation.target as Element;
-                matchesManagedTrigger = target === entry.trigger || target.id === entry.settings.triggerId;
+                matchesManagedTrigger = target === entry.trigger || target.id === entry.settings.triggerId ||
+                    (entry.settings.isContextMenu === true && entry.trigger.contains(target) &&
+                        ['aria-expanded', 'aria-haspopup', 'aria-controls'].includes(mutation.attributeName || ''));
                 return;
             }
 
             const current = this.getTrigger(entry.settings) as HTMLElement | null;
             matchesManagedTrigger = this.mutationNodesContain(mutation.removedNodes, entry.trigger as Element) ||
-                this.mutationNodesContain(mutation.addedNodes, current);
+                this.mutationNodesContain(mutation.addedNodes, current) ||
+                (entry.settings.isContextMenu === true && entry.trigger.contains(mutation.target as Node));
         });
         return matchesManagedTrigger;
     }
@@ -142,6 +157,7 @@ export class Popover {
             const expected = isOpen ? 'true' : 'false';
             if (trigger.getAttribute('aria-expanded') !== expected)
                 trigger.setAttribute('aria-expanded', expected);
+            this.syncContextMenuDescendantDisclosure(entry.settings, trigger, isOpen);
         });
     }
 
@@ -180,7 +196,43 @@ export class Popover {
         if (controls && persistentControls)
             trigger.setAttribute('aria-controls', settings.triggerId + '_surface');
         this._managedTriggerAria.set(settings.triggerId, { settings, trigger, expanded, controls, persistentControls });
+        this.syncContextMenuDescendantDisclosure(settings, trigger, initiallyVisible);
         this.syncManagedTriggerAriaObserver();
+    }
+    private syncContextMenuDescendantDisclosure(settings: PopoverSettings, trigger: Element, visible: boolean): void {
+        if (!settings.isContextMenu)
+            return;
+
+        const surfaceId = settings.triggerId + '_surface';
+        // ContextMenu ChildContent may be a Bluent Button or a native HTML
+        // control. Every eligible focusable descendant can invoke the same
+        // contextual surface, so expose its disclosure state on the actual
+        // keyboard target rather than only on the display:contents host.
+        // Native form controls, contenteditable regions and explicit ignore areas
+        // retain browser-owned context menus and must not be advertised here.
+        trigger.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        ).forEach(target => {
+            if (this.isContextMenuIgnored(target))
+                return;
+            const isBluentManaged = target.getAttribute('data-bui-managed-menu-trigger') === 'true';
+            let ownsDisclosure = this._contextMenuTargetDisclosureOwnership.get(target);
+            if (ownsDisclosure === undefined) {
+                ownsDisclosure = isBluentManaged ||
+                    (!target.hasAttribute('aria-haspopup') && !target.hasAttribute('aria-expanded') && !target.hasAttribute('aria-controls'));
+                this._contextMenuTargetDisclosureOwnership.set(target, ownsDisclosure);
+            }
+            if (!ownsDisclosure)
+                return;
+
+            const expanded = visible ? 'true' : 'false';
+            if (target.getAttribute('aria-haspopup') !== 'menu')
+                target.setAttribute('aria-haspopup', 'menu');
+            if (target.getAttribute('aria-expanded') !== expanded)
+                target.setAttribute('aria-expanded', expanded);
+            if (target.getAttribute('aria-controls') !== surfaceId)
+                target.setAttribute('aria-controls', surfaceId);
+        });
     }
     private setDisclosureExpanded(settings: PopoverSettings, visible: boolean): void {
         const entry = this._managedTriggerAria.get(settings.triggerId);
@@ -204,6 +256,7 @@ export class Popover {
             else if (trigger.getAttribute('aria-controls') === settings.triggerId + '_surface')
                 trigger.removeAttribute('aria-controls');
         }
+        this.syncContextMenuDescendantDisclosure(settings, trigger, visible);
     }
 
     private readonly _tooltipDescriptions = new Map<string, { trigger: HTMLElement; original: string | null }>();
@@ -229,7 +282,7 @@ export class Popover {
     // CSS transitionend can be absent (0-duration/reduced motion) or arrive
     // after a new Show. Hide completions are owned/cancellable per surface.
     private readonly _pendingHides = new Map<string, {
-        surface: HTMLElement; listener: EventListener; timer: number;
+        surface: HTMLElement; listener: EventListener; timer: number; opened?: boolean;
     }>();
     // Only the most recent dismissal may repair focus after its asynchronous
     // Blazor hide acknowledgement. A newer Popover can open and close before
@@ -308,7 +361,7 @@ export class Popover {
         this.updateTooltipDescription(settings.triggerId, false);
         this.unbindTrigger(settings.triggerId);
         const trigger = this.getTrigger(settings);
-        const handlers: Array<{ target: Element; event: string; listener: EventListener }> = [];
+        const handlers: Array<{ target: EventTarget; event: string; listener: EventListener; capture?: boolean }> = [];
         if (trigger) {
             this.bindDisclosure(settings, trigger);
             if (settings.triggerEvents) {
@@ -354,14 +407,241 @@ export class Popover {
                     handlers.push({ target: trigger, event: hideEvent, listener });
                 });
             }
+            if (settings.isContextMenu)
+                this.bindContextMenuTrigger(settings, trigger as HTMLElement, handlers);
+
         }
         this._triggerHandlers.set(settings.triggerId, handlers);
     }
 
+    private bindContextMenuTrigger(
+        settings: PopoverSettings,
+        trigger: HTMLElement,
+        handlers: Array<{ target: EventTarget; event: string; listener: EventListener; capture?: boolean }>): void {
+        const triggerId = settings.triggerId;
+        const contextmenu: EventListener = rawEvent => {
+            const event = rawEvent as MouseEvent;
+            if (this.isContextMenuIgnored(event.target))
+                return;
+
+            event.preventDefault();
+            const pendingTouch = this._contextMenuLongPresses.get(triggerId);
+            if (pendingTouch) {
+                this._contextMenuSuppressClicks.set(triggerId, {
+                    pointerId: pendingTouch.pointerId,
+                    target: pendingTouch.target instanceof Node ? pendingTouch.target : null,
+                    until: Date.now() + 800
+                });
+            }
+            this.cancelContextMenuLongPress(triggerId);
+            const point = this.getContextMenuPoint(event, trigger);
+            this.openContextMenu(settings, trigger, point.x, point.y, event.target, 'native');
+        };
+        trigger.addEventListener('contextmenu', contextmenu);
+        handlers.push({ target: trigger, event: 'contextmenu', listener: contextmenu });
+
+        const keydown: EventListener = rawEvent => {
+            const event = rawEvent as KeyboardEvent;
+            const contextMenuKey = event.key === 'ContextMenu' || event.key === 'Apps' ||
+                event.code === 'ContextMenu' || event.code === 'Apps';
+            const shiftF10 = event.key === 'F10' && event.shiftKey;
+            if ((!contextMenuKey && !shiftF10) || event.defaultPrevented ||
+                event.altKey || event.ctrlKey || event.metaKey || this.isContextMenuIgnored(event.target))
+                return;
+
+            event.preventDefault();
+            const point = this.getContextMenuPoint({
+                detail: 0,
+                clientX: 0,
+                clientY: 0,
+                target: event.target
+            } as MouseEvent, trigger);
+            this.openContextMenu(settings, trigger, point.x, point.y, event.target, 'keyboard');
+        };
+        trigger.addEventListener('keydown', keydown, true);
+        handlers.push({ target: trigger, event: 'keydown', listener: keydown, capture: true });
+
+        const pointerdown: EventListener = rawEvent => {
+            const event = rawEvent as PointerEvent;
+            if (event.pointerType !== 'touch')
+                return;
+
+            if (!event.isPrimary) {
+                this.cancelContextMenuLongPress(triggerId);
+                return;
+            }
+
+            if (!(event.target instanceof Node) || !trigger.contains(event.target) ||
+                this.isContextMenuIgnored(event.target))
+                return;
+
+            this.cancelContextMenuLongPress(triggerId);
+            const timer = window.setTimeout(() => {
+                const pending = this._contextMenuLongPresses.get(triggerId);
+                if (!pending || pending.pointerId !== event.pointerId)
+                    return;
+
+                pending.timer = 0;
+                pending.opened = true;
+                this._contextMenuSuppressClicks.set(triggerId, {
+                    pointerId: pending.pointerId,
+                    target: pending.target instanceof Node ? pending.target : null,
+                    until: Date.now() + 800
+                });
+                this.openContextMenu(settings, trigger, pending.x, pending.y, pending.target, 'touch');
+            }, 550);
+
+            this._contextMenuLongPresses.set(triggerId, {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY,
+                target: event.target,
+                timer
+            });
+            trigger.classList.add('bui-context-menu-pending');
+        };
+
+        const pointermove: EventListener = rawEvent => {
+            const event = rawEvent as PointerEvent;
+            const pending = this._contextMenuLongPresses.get(triggerId);
+            if (!pending || event.pointerType !== 'touch' || pending.opened)
+                return;
+
+            if (!event.isPrimary) {
+                this.cancelContextMenuLongPress(triggerId);
+                return;
+            }
+            if (event.pointerId !== pending.pointerId)
+                return;
+
+            const dx = event.clientX - pending.x;
+            const dy = event.clientY - pending.y;
+            if (dx * dx + dy * dy > 64)
+                this.cancelContextMenuLongPress(triggerId);
+        };
+
+        const pointerup: EventListener = rawEvent => {
+            const event = rawEvent as PointerEvent;
+            const pending = this._contextMenuLongPresses.get(triggerId);
+            if (pending && event.pointerId === pending.pointerId)
+                this.cancelContextMenuLongPress(triggerId);
+        };
+
+        const click: EventListener = rawEvent => {
+            const suppression = this._contextMenuSuppressClicks.get(triggerId);
+            if (!suppression)
+                return;
+            if (Date.now() > suppression.until) {
+                this._contextMenuSuppressClicks.delete(triggerId);
+                return;
+            }
+
+            const event = rawEvent as MouseEvent;
+            const target = event.target instanceof Node ? event.target : null;
+            const sameTarget = !!target && !!suppression.target &&
+                (target === suppression.target || suppression.target.contains(target));
+            const pointerId = 'pointerId' in event ? (event as PointerEvent).pointerId : undefined;
+            if (!sameTarget || (pointerId !== undefined && pointerId !== suppression.pointerId))
+                return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            this._contextMenuSuppressClicks.delete(triggerId);
+        };
+        trigger.addEventListener('click', click, true);
+        handlers.push({ target: trigger, event: 'click', listener: click, capture: true });
+
+        const cancel: EventListener = () => this.cancelContextMenuLongPress(triggerId);
+        const addWindowHandler = (event: string, listener: EventListener, capture = true) => {
+            window.addEventListener(event, listener, capture);
+            handlers.push({ target: window, event, listener, capture });
+        };
+
+        addWindowHandler('pointerdown', pointerdown);
+        addWindowHandler('pointermove', pointermove);
+        addWindowHandler('pointerup', pointerup);
+        addWindowHandler('pointercancel', pointerup);
+        addWindowHandler('scroll', cancel);
+        addWindowHandler('blur', cancel, false);
+    }
+
+    private isContextMenuIgnored(target: EventTarget | null): boolean {
+        const element = target instanceof Element
+            ? target
+            : target instanceof Node ? target.parentElement : null;
+        if (!element)
+            return false;
+
+        return element.closest(
+            'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [data-bui-context-menu-ignore]') !== null;
+    }
+
+    private getContextMenuPoint(event: MouseEvent, trigger: HTMLElement): { x: number; y: number } {
+        const keyboardInvocation = event.detail === 0 && event.clientX === 0 && event.clientY === 0;
+        if (!keyboardInvocation)
+            return { x: event.clientX, y: event.clientY };
+
+        const target = event.target instanceof Element ? event.target : trigger;
+        const rect = target.getBoundingClientRect();
+        const rtl = window.getComputedStyle(trigger).direction === 'rtl';
+        return { x: rtl ? rect.right : rect.left, y: rect.bottom };
+    }
+
+    private getContextMenuFocusTarget(trigger: HTMLElement, target: EventTarget | null): HTMLElement | null {
+        const active = document.activeElement as HTMLElement | null;
+        if (active && active !== document.body && active !== document.documentElement &&
+            active.isConnected && trigger.contains(active))
+            return active;
+
+        const targetElement = target instanceof Element
+            ? target.closest<HTMLElement>('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])')
+            : null;
+        return targetElement && trigger.contains(targetElement) ? targetElement : trigger;
+    }
+
+    private openContextMenu(
+        settings: PopoverSettings,
+        trigger: HTMLElement,
+        x: number,
+        y: number,
+        target: EventTarget | null,
+        source: 'native' | 'touch' | 'keyboard'): void {
+        const now = Date.now();
+        const previous = this._contextMenuLastOpens.get(settings.triggerId);
+        if (previous && previous.source !== source && now - previous.at < 900) {
+            const dx = previous.x - x;
+            const dy = previous.y - y;
+            if (dx * dx + dy * dy <= 1024)
+                return;
+        }
+
+        this._contextMenuFocusTargets.set(
+            settings.triggerId,
+            this.getContextMenuFocusTarget(trigger, target));
+
+        this._contextMenuLastOpens.set(settings.triggerId, { x, y, at: now, source });
+        this._virtualReferences.set(settings.triggerId, { x, y, contextElement: trigger });
+
+        this._openSurfaces
+            .filter(open => open.isContextMenu && open.triggerId !== settings.triggerId)
+            .forEach(open => this.hideSurface(open, false));
+
+        void this.showSurface(settings);
+    }
+
+    private cancelContextMenuLongPress(triggerId: string): void {
+        const pending = this._contextMenuLongPresses.get(triggerId);
+        if (pending)
+            window.clearTimeout(pending.timer);
+        this._contextMenuLongPresses.delete(triggerId);
+        document.getElementById(triggerId)?.classList.remove('bui-context-menu-pending');
+    }
     private unbindTrigger(triggerId: string): void {
+        this.cancelContextMenuLongPress(triggerId);
         const handlers = this._triggerHandlers.get(triggerId) || [];
-        for (const { target, event, listener } of handlers)
-            target.removeEventListener(event, listener);
+        for (const { target, event, listener, capture } of handlers)
+            target.removeEventListener(event, listener, capture ?? false);
         this._triggerHandlers.delete(triggerId);
         this.unbindFocusLeave(triggerId);
         this.updateTooltipDescription(triggerId, false);
@@ -533,6 +813,10 @@ export class Popover {
         surface?.classList.add('hidden');
         this.cleanupGeometry(triggerId, true);
         this.unbindTrigger(triggerId);
+        this._virtualReferences.delete(triggerId);
+        this._contextMenuFocusTargets.delete(triggerId);
+        this._contextMenuLastOpens.delete(triggerId);
+        this._contextMenuSuppressClicks.delete(triggerId);
     }
 
     public dispose(): void {
@@ -566,6 +850,11 @@ export class Popover {
         this.clearFocusRestoreIntent();
         this._openSurfaces.length = 0;
         this._closingSurfaces.clear();
+        this._virtualReferences.clear();
+        this._contextMenuFocusTargets.clear();
+        this._contextMenuLastOpens.clear();
+        this._contextMenuSuppressClicks.clear();
+        this._contextMenuLongPresses.clear();
         this._menuTypeahead.forEach(entry => window.clearTimeout(entry.timer));
         this._menuTypeahead.clear();
         // The library intentionally compiles TypeScript to ES5, so avoid
@@ -745,16 +1034,19 @@ export class Popover {
         // button). Once a real MenuList surface opens, focus must enter it so
         // the one shared menu dispatcher receives Arrow/Escape on that menu.
         // Ordinary Popovers have no role=menu and retain generic focus behavior.
-        if (isFirstOpen && hasMenuList && (menuSurfaceOwnsFocus || focusWasLostToDocument)) {
+        if (isFirstOpen && hasMenuList && (settings.isContextMenu || menuSurfaceOwnsFocus || focusWasLostToDocument)) {
             window.setTimeout(() => {
                 if (this._disposed || !this._openSurfaces.some(open => open.triggerId === settings.triggerId))
                     return;
                 const currentSurface = this.getSurface(settings) as HTMLElement | null;
                 const currentTrigger = this.getTrigger(settings) as HTMLElement | null;
                 const active = document.activeElement as HTMLElement | null;
-                const focusStillOwned = !active || active === document.body || active === document.documentElement ||
-                    (!!currentTrigger && (active === currentTrigger || currentTrigger.contains(active))) ||
-                    (!!currentSurface && currentSurface.contains(active));
+                const focusStillOwned = settings.isContextMenu
+                    ? (!active || active === activeAtOpen || active === document.body || active === document.documentElement ||
+                        (!!currentSurface && currentSurface.contains(active)))
+                    : (!active || active === document.body || active === document.documentElement ||
+                        (!!currentTrigger && (active === currentTrigger || currentTrigger.contains(active))) ||
+                        (!!currentSurface && currentSurface.contains(active)));
                 if (!focusStillOwned)
                     return;
                 const menu = currentSurface?.querySelector('[role="menu"]') as HTMLElement | null;
@@ -769,7 +1061,7 @@ export class Popover {
         if (trigger && surface) {
             this._autoUpdates.get(settings.triggerId)?.();
             this._autoUpdates.set(settings.triggerId,
-                autoUpdate(trigger, surface, () => this.updatePosition(settings)));
+                autoUpdate(this.getPositionReference(settings, trigger), surface, () => this.updatePosition(settings)));
         }
     }
 
@@ -1178,13 +1470,32 @@ export class Popover {
         (last ? items[items.length - 1] : items[0])?.focus({ preventScroll: true });
     }
 
+    private getFocusRestoreTarget(settings: PopoverSettings): HTMLElement | null {
+        const contextTarget = settings.isContextMenu
+            ? this._contextMenuFocusTargets.get(settings.triggerId)
+            : null;
+        if (contextTarget?.isConnected)
+            return contextTarget;
+        return this.getTrigger(settings) as HTMLElement | null;
+    }
+
     private restoreFocus(settings: PopoverSettings): void {
-        const trigger = this.getTrigger(settings) as HTMLElement | null;
+        const trigger = this.getFocusRestoreTarget(settings);
         if (!trigger || !trigger.isConnected || (trigger as HTMLButtonElement).disabled === true)
             return;
         trigger.focus({ preventScroll: true });
     }
 
+    private getPositionReference(settings: PopoverSettings, trigger: HTMLElement) {
+        const point = settings.isContextMenu ? this._virtualReferences.get(settings.triggerId) : undefined;
+        if (!point)
+            return trigger;
+
+        return {
+            contextElement: point.contextElement,
+            getBoundingClientRect: () => new DOMRect(point.x, point.y, 0, 0)
+        };
+    }
     private async updatePosition(settings: PopoverSettings): Promise<boolean> {
         const surface = <HTMLElement>this.getSurface(settings);
         const trigger = this.getTrigger(settings) as HTMLElement | null;
@@ -1201,6 +1512,7 @@ export class Popover {
         // for the real floating rectangle, including its offset from the trigger.
         // Cross-axis shifting is required for side placements (e.g. nested menus)
         // to keep a submenu inside a narrow viewport when neither side fully fits.
+        const reference = this.getPositionReference(settings, trigger);
         const middleware: Middleware[] = [
             offset(settings.offset),
             flip({ padding: settings.padding }),
@@ -1225,7 +1537,7 @@ export class Popover {
         }
         middleware.push(arrow({ element: arrowElement }));
 
-        const positionTask = computePosition(trigger, surface, {
+        const positionTask = computePosition(reference, surface, {
             placement: settings.placement,
             middleware,
         }).then(({ x, y, placement, middlewareData }) => {
@@ -1501,7 +1813,7 @@ export class Popover {
                     const active = document.activeElement as HTMLElement | null;
                     const needsFocusRestore = !active || !active.isConnected ||
                         active === document.body || active === document.documentElement ||
-                        (!!surface && surface.contains(active)) || active !== this.getTrigger(settings);
+                        (!!surface && surface.contains(active)) || active !== this.getFocusRestoreTarget(settings);
                     if (!focusRestoreIntent.userInteracted && needsFocusRestore)
                         this.restoreFocus(settings);
                     this.clearFocusRestoreIntent(focusRestoreIntent);
