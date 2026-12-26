@@ -30,6 +30,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.5] - 2026-12-26
+
+> **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
+
+### Changed
+
+- **MdiTabList (#766):** Placed `.mdi-tab-order-actions` inline at the trailing edge of the tab list header row (reserving trailing padding when visible so tabs and overflow buttons never overlap), replaced the text-labeled reorder buttons with compact icon-only `FluentIcons.TriangleLeft` / `FluentIcons.TriangleRight` buttons (mirrored in RTL, with localized `aria-label` and `title`), and removed the unnecessary reorder status announcement span.
 ## [3.0.0-beta.4] - 2026-12-26
 
 > **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
