@@ -30,6 +30,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.7] - 2026-12-26
+
+> **Prerelease (eta).** Incremental Bluent v3 prerelease on luent-v3, targeting .NET 10. This is not a stable 3.0.0 release.
+
+### Changed
+
+- **SplitPanel & DockPanel (#769):** Implemented true workspace-level floating overlay architecture for DockContainer (DisplayMode.Floating). Floating panels are detached from normal SplitPanelContainer CSS Grid track sizing so switching between Pinned and Floating preserves Center geometry without shrinking or shifting neighboring tracks. Added independent floating vs. pinned sizing and resize memory across all four logical edges (Start, End, Top, Bottom), RTL/LTR logical positioning, deterministic multi-overlay stacking without pointer interception outside visible panel surfaces, clean lifecycle/disposal and DockName switching, and updated canonical v3 docs, design contract, and interactive demos.
+- **Synchronized NuGet packages:** All five public packages are released together at 3.0.0-beta.7:
+
+| Package ID | Version |
+| --- | --- |
+| Bluent.UI.Core | 3.0.0-beta.7 |
+| Bluent.UI | 3.0.0-beta.7 |
+| Bluent.UI.Charts | 3.0.0-beta.7 |
+| Bluent.UI.Diagrams | 3.0.0-beta.7 |
+| Bluent.UI.Utilities | 3.0.0-beta.7 |
+
+- **Known validation limits:** Forced-colors and reduced-motion checks are browser emulations; native OS contrast, spoken screen-reader acceptance, pixel-diff certification, and independent human designer sign-off are not claimed.
+
 ## [3.0.0-beta.6] - 2026-12-26
 
 > **Prerelease (`beta`).** Incremental Bluent v3 prerelease on `bluent-v3`, targeting `.NET 10`. This is not a stable 3.0.0 release.
