@@ -30,10 +30,11 @@ FAMILIES = (
     "DropdownSelect DropdownList TabList NavList Breadcrumb List Accordion Toast "
     "MessageBar Overflow Toolbar DataGrid DataList DataPager Tree Calendar Wizard "
     "SplitPanel TileLayout DockPanel PropertyEditor MediaQuery AudioCapture "
-    "Chart Gauge Diagram Shapes AppBusyIndicator Hierarchy MdiTab ToolbarButtons"
+    "Chart Gauge Diagram Shapes AppBusyIndicator Hierarchy MdiTab ToolbarButtons ContextMenu"
 ).split()
 ISSUES = {name: 428 + i for i, name in enumerate(FAMILIES)}
-assert len(ISSUES) == 66 and ISSUES["ToolbarButtons"] == 493
+ISSUES["ContextMenu"] = 768
+assert len(ISSUES) == 67 and ISSUES["ToolbarButtons"] == 493 and ISSUES["ContextMenu"] == 768
 ALIASES = {
     "CheckBox": "Checkbox", "TooltipContainer": "Tooltip", "TooltipSurface": "Tooltip", "Radio": "RadioGroup", "SplitPanelContainer": "SplitPanel",
     "ItemsList": "List", "ListItem": "List", "Tab": "TabList",
@@ -102,12 +103,19 @@ EXPLICIT_COMPONENT_ROUTES = {
     ('Bluent.UI', 'DockContainer'): (546, 'src/Bluent.UI.Demo.Pages/Pages/Components/DockPanels.razor', 'markup'),
     ('Bluent.UI', 'DrawerContent'): (547, 'src/Bluent.UI.Demo.Pages/Pages/Components/Drawers.razor', 'markup'),
     ('Bluent.UI', 'MasterContainer'): (548, 'src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor', 'markup'),
+    ('Bluent.UI', 'ContextMenu'): (768, 'src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor', 'markup'),
 }
 NON_CONSUMER_COMPONENTS = {
     "TabListTabItem": "Renderer instantiated from public Tab via RenderTreeBuilder; no consumer tag examples",
     "HierarchyTreeItem": "Recursive renderer instantiated by HierarchyTreeBrowser; consumers use browser",
 }
 V3_ROUTE_OVERRIDES = {
+    ("Bluent.UI", "ContextMenu"): {
+        "documentationRoute": "docs/v3/components/context-menu.md",
+        "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+        "skillRoute": ".agents/skills/bluent-v3-contextmenu/SKILL.md",
+        "designRoute": "docs/v3/design/CONTEXTMENU-DESIGN-AND-API-CONTRACT.md",
+    },
     ("Bluent.UI", "MasterContainer"): {
         "documentationRoute": "docs/v3/components/master-container.md",
         "demoRoute": "src/Bluent.UI.Demo.Pages/Pages/Components/MasterContainers.razor",
@@ -409,7 +417,7 @@ def main():
     elif not OUT.exists() or OUT.read_text(encoding="utf-8") != expected:
         raise SystemExit("public component source manifest is missing/stale; run --write and review the diff")
     data = json.loads(expected)
-    if data["retrievalFamilies"]["Bluent.UI"] != 58 or data["retrievalFamiliesTotal"] != 66:
+    if data["retrievalFamilies"]["Bluent.UI"] != 59 or data["retrievalFamiliesTotal"] != 67:
         raise SystemExit("family counts drifted: review docs/components/inventory.md before accepting")
     if any(c["familyIssue"] is None and c["classification"] == "public-candidate" for c in data["components"]):
         bad = [c["markupName"] for c in data["components"] if c["familyIssue"] is None and c["classification"] == "public-candidate"]

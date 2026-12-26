@@ -4,28 +4,28 @@
   "baseBranch": "bluent-v3",
   "sourceInventory": "docs/v3/inventory/public-component-sources.json",
   "sourceInventoryStatus": "source-candidate-only; NOT public API/markup or runtime verified",
-  "sourceInventoryRecordCount": 140,
-  "sourceInventoryFamilyCount": 66,
+  "sourceInventoryRecordCount": 141,
+  "sourceInventoryFamilyCount": 67,
   "compiledContractSource": "docs/v3/inventory/public-component-contracts.json",
-  "compiledContractRecordCount": 140,
+  "compiledContractRecordCount": 141,
   "pilotCount": 18,
   "pilotFamilyQueueCount": 66,
   "pilotAcceptanceStatus": "pilot_incomplete",
   "counts": {
-    "allSourceRecords": 140,
-    "publicCandidates": 106,
+    "allSourceRecords": 141,
+    "publicCandidates": 107,
     "nonPublicReviewRecords": 34,
     "publicStatuses": {
-      "dedicated-route-direct-api-verified": 102,
+      "dedicated-route-direct-api-verified": 103,
       "owner-composed-context-verified": 4
     },
     "allStatuses": {
-      "dedicated-route-direct-api-verified": 102,
+      "dedicated-route-direct-api-verified": 103,
       "exception-review-required": 34,
       "owner-composed-context-verified": 4
     },
-    "dedicatedRoute": 102,
-    "directApiVerified": 102,
+    "dedicatedRoute": 103,
+    "directApiVerified": 103,
     "apiPartial": 0,
     "embeddedOnly": 0,
     "missing": 0,
@@ -35,9 +35,9 @@
     "nonPublicExceptionReview": 34
   },
   "routeAudit": {
-    "totalDemoRoutes": 134,
+    "totalDemoRoutes": 135,
     "duplicateRoutes": {},
-    "navigationComponentLinkCount": 66,
+    "navigationComponentLinkCount": 67,
     "brokenNavigationLinks": []
   },
   "decision": "incomplete_not_accepted",
@@ -52,7 +52,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/AccordionComponent/Accordion.razor",
       "sourceExists": true,
-      "sourceSha256": "b521dee4c9f0deb19f472a52cc670f9a1d0e3341a21a3dd2d76ed248410feb33",
+      "sourceSha256": "7f44fcac4f538cf2a2302fb20e706699b5d4196f2046aff7d6d2455937229988",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Accordion",
       "apiParameters": [
         "AdditionalAttributes",
@@ -160,7 +160,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/AccordionComponent/AccordionPanel.razor",
       "sourceExists": true,
-      "sourceSha256": "da6f26cbc6bff9b68e5c69f2f11d1d585522d8b154ac33ac3da849deb316d9c7",
+      "sourceSha256": "b0ce6b768092e27ffbb5a4590703a0540c950b07e3a9e807fd4095ca2b73879e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.AccordionPanel",
       "apiParameters": [
         "AdditionalAttributes",
@@ -317,7 +317,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ActionCardComponent/ActionCard.razor",
       "sourceExists": true,
-      "sourceSha256": "eebf894565d10f0c65d406250dbfcb62dc68855e81019a8e07a9372b022e8b17",
+      "sourceSha256": "8b8264b233c9c688be58b4a5f7b17aedd27addd6ef5147735e644b9ddf126660",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ActionCard",
       "apiParameters": [
         "AdditionalAttributes",
@@ -465,7 +465,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ActionCardComponent/ActionCardGroup.razor",
       "sourceExists": true,
-      "sourceSha256": "fd220b01710e8509fb8e4a9a679a804dfdf642df4e86a46270781439bb85ddd4",
+      "sourceSha256": "cf627f16154be3f1a7f91f3b2cc64f55389ff1b8b6e4e6695d721c7cb36f3bdd",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ActionCardGroup",
       "apiParameters": [
         "AdditionalAttributes",
@@ -566,7 +566,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/AudioCaptureComponent/AudioCapture.razor",
       "sourceExists": true,
-      "sourceSha256": "2ff067a391689219e18d5007cf8829a6634460f598a4c120cce2d4a3038c950a",
+      "sourceSha256": "d9c694c54865d7c978995c766aca2b37c28fd754ff4ef3d28cd895609a54ebdc",
       "contractKey": "Bluent.UI::Bluent.UI.Components.AudioCapture",
       "apiParameters": [
         "AdditionalAttributes",
@@ -700,7 +700,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/AvatarComponent/Avatar.razor",
       "sourceExists": true,
-      "sourceSha256": "0b090b7063b5f177d91d6bdc6db757dca6c25de5c8595ebded8a67414aff5456",
+      "sourceSha256": "e691555a74c7fc1e09e3993e5fab871f5c330a3474b44792d72f4d93437415de",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Avatar",
       "apiParameters": [
         "AdditionalAttributes",
@@ -845,7 +845,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/BadgeComponent/Badge.razor",
       "sourceExists": true,
-      "sourceSha256": "5fb0223b57ebb84893c6424e9c6bd1dc44c5a6c0c8fe3219e4bc52407793b491",
+      "sourceSha256": "421d68c4284ac42000c5f9b4a02279874fc980e2d9981faee7a68d839f1736f3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Badge",
       "apiParameters": [
         "AdditionalAttributes",
@@ -974,7 +974,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/BluentDynamicComponent.cs",
       "sourceExists": true,
-      "sourceSha256": "510548dc614b89fe307f43d59f911a13e1217a11e81b3e49019e365ec627a352",
+      "sourceSha256": "420ceef7a440d51fa4cf76120875e60361411b1f0907ca13106098a1fd7841de",
       "contractKey": "Bluent.UI::Bluent.UI.Components.BluentDynamicComponent",
       "apiParameters": [
         "OnComponentCaptured",
@@ -1060,7 +1060,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/BreadcrumbComponent/Breadcrumb.razor",
       "sourceExists": true,
-      "sourceSha256": "f8cf81b4afb010fd62e62b5eea55240d9a94612ce903499faa14369398fafc43",
+      "sourceSha256": "743900f20a9304f32a87b106c86acb629c1c07a8fb063c9ee69ff32367aa3cbc",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Breadcrumb",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1165,7 +1165,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/BreadcrumbComponent/BreadcrumbItem.razor",
       "sourceExists": true,
-      "sourceSha256": "8a74dcd326b8c5188f50132ea8cc938524cc9e1dbc26f55bcac0e94d12e533c6",
+      "sourceSha256": "2a3c801ffbf3d67936490ae9bdaaa6486ac00aaeb28d66866d6f6339bd4b9d5e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.BreadcrumbItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1278,7 +1278,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ButtonComponent/Button.razor",
       "sourceExists": true,
-      "sourceSha256": "50496befcf5d97add5866724ede19de54819ddb4d878d50d7b435925bdcc3325",
+      "sourceSha256": "ed466bb0280353eeba66792e6088bfa64684b9bcf3b673e6c0248dc994936750",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Button",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1461,7 +1461,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ButtonGroupComponent/ButtonGroup.razor",
       "sourceExists": true,
-      "sourceSha256": "61f6c4d00e803fd63fc426ab1fdf68017ace63cec19cc65af4cc8de1e128d7b1",
+      "sourceSha256": "6b2d9f6a2d51ec1bdc8a775fd9295e21d4e009197e2f40ab7d0c86a38169a2b0",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ButtonGroup",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1562,7 +1562,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CalendarComponent/Calendar.razor",
       "sourceExists": true,
-      "sourceSha256": "2a99d7e34b436a070ada96a8301f8db7ad695dbb22b300c535cc1733a5ee8635",
+      "sourceSha256": "1d9dd347fed4fdea84be4599eb5a7f040844464bd4fc20c0d975eeb6dabf07d3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Calendar`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1696,7 +1696,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/CardComponent/Card.cs",
       "sourceExists": true,
-      "sourceSha256": "4d8d69d174c9719e4be3cd15b776cfd4116eeb680f8ec990e3893787755b7498",
+      "sourceSha256": "47c6cb47e71e83bf1af4e3e8bc679eceaa968137ba6f4a255ef5bb0755d89c5d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Card",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1828,7 +1828,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CardComponent/CardContent.razor",
       "sourceExists": true,
-      "sourceSha256": "0f8b5892b3a813f393bb0b38de59ded627bd3bc74c6948b14e88db419089638d",
+      "sourceSha256": "de8ab39fdb4cf385289caaf6005d20d563d742dfeddb739c43c99171d465605a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.CardContent",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1929,7 +1929,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CardComponent/CardFloatingAction.razor",
       "sourceExists": true,
-      "sourceSha256": "0f8b5892b3a813f393bb0b38de59ded627bd3bc74c6948b14e88db419089638d",
+      "sourceSha256": "de8ab39fdb4cf385289caaf6005d20d563d742dfeddb739c43c99171d465605a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.CardFloatingAction",
       "apiParameters": [
         "AdditionalAttributes",
@@ -2030,7 +2030,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CardComponent/CardFooter.razor",
       "sourceExists": true,
-      "sourceSha256": "0f8b5892b3a813f393bb0b38de59ded627bd3bc74c6948b14e88db419089638d",
+      "sourceSha256": "de8ab39fdb4cf385289caaf6005d20d563d742dfeddb739c43c99171d465605a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.CardFooter",
       "apiParameters": [
         "AdditionalAttributes",
@@ -2131,7 +2131,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CardComponent/CardHeader.razor",
       "sourceExists": true,
-      "sourceSha256": "1b6c732633c5607e2a866044c20e5d710c1d07a7299ae2d21a80172e1c85ffe7",
+      "sourceSha256": "1dc6612d4d53b742588bf2c6f3ee22e670a4d1ef9bbd46dba446a2a259fc20b3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.CardHeader",
       "apiParameters": [
         "Action",
@@ -2247,7 +2247,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CardComponent/CardPreview.razor",
       "sourceExists": true,
-      "sourceSha256": "cd46d92a27a9b14da1f8583e5a66379bcf455c7a2ba73549d7b65e9de9dc0ce4",
+      "sourceSha256": "60094866e44f3ff31fccbc90d6dd83e9c9e40cc9a3011dc40da0464ce7c82c59",
       "contractKey": "Bluent.UI::Bluent.UI.Components.CardPreview",
       "apiParameters": [
         "AdditionalAttributes",
@@ -2352,7 +2352,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/CheckBoxComponent/Checkbox.razor",
       "sourceExists": true,
-      "sourceSha256": "b1ff36f55fd8aa153bcbd3e285f24c1ea5282903eefbbe65fdbefd35729e1619",
+      "sourceSha256": "a001469c350bfc6fcd95c244cc3a0a60710d62fb6b30aab6547e77fb2c077b88",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Checkbox`1",
       "apiParameters": [
         "Circular",
@@ -2451,7 +2451,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ContainersComponent/Containers.razor",
       "sourceExists": true,
-      "sourceSha256": "7cbe0736d9a2379c95c24d957a3259909119995a76f350de743c305ffbf5cc7d",
+      "sourceSha256": "d564c2cccd6a748a6f922ecbbf0c6ceb98321666dedd9873ad35123de7d58358",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Containers",
       "apiParameters": [],
       "directApiParameters": [],
@@ -2518,6 +2518,111 @@
     },
     {
       "package": "Bluent.UI",
+      "family": "ContextMenu",
+      "markupName": "ContextMenu",
+      "componentIssue": 768,
+      "familyIssue": 768,
+      "classification": "public-candidate",
+      "sourceKind": "razor",
+      "source": "src/Bluent.UI/Components/ContextMenuComponent/ContextMenu.razor",
+      "sourceExists": true,
+      "sourceSha256": "41a6b793f6f4ee653f9d289f5224e84094b488fd8ff81f9e2e26b7604caebc22",
+      "contractKey": "Bluent.UI::Bluent.UI.Components.ContextMenu",
+      "apiParameters": [
+        "AdditionalAttributes",
+        "ChildContent",
+        "Class",
+        "DisplayTooltipArrow",
+        "Items",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "directApiParameters": [
+        "ChildContent",
+        "Items"
+      ],
+      "inheritedApiParameters": [
+        "AdditionalAttributes",
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "cascadingParameters": [],
+      "eventParameters": [],
+      "apiParameterCount": 10,
+      "directApiParameterCount": 2,
+      "requiredDirectApiParameterCount": 2,
+      "deprecatedDirectApiParameterCount": 0,
+      "deprecatedDirectParameters": [],
+      "inheritedApiParameterCount": 8,
+      "eventParameterCount": 0,
+      "requestedRoute": "/components/context-menus",
+      "route": "/components/context-menus",
+      "routeOrigin": "component-issue-route",
+      "pageFile": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+      "pageExists": true,
+      "componentTagFound": true,
+      "demonstratedParameters": [
+        "AdditionalAttributes",
+        "ChildContent",
+        "Items"
+      ],
+      "demonstratedParameterCount": 3,
+      "demonstratedDirectParameters": [
+        "ChildContent",
+        "Items"
+      ],
+      "undemonstratedDirectParameters": [],
+      "directApiCoveragePercent": 100.0,
+      "demonstratedInheritedParameters": [
+        "AdditionalAttributes"
+      ],
+      "undemonstratedInheritedParameters": [
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "inheritedApiCoveragePercent": 12.5,
+      "undemonstratedParameters": [
+        "Class",
+        "DisplayTooltipArrow",
+        "Style",
+        "Tooltip",
+        "TooltipAppearance",
+        "TooltipContent",
+        "TooltipPlacement"
+      ],
+      "undemonstratedEventParameters": [],
+      "apiCoveragePercent": 100.0,
+      "status": "dedicated-route-direct-api-verified",
+      "exception": null,
+      "runtime": {
+        "directUrl": "not-run",
+        "refresh": "not-run",
+        "renderModes": [],
+        "browsers": []
+      },
+      "evidence": {
+        "demoRouteHint": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+        "consumerExampleHint": "src/Bluent.UI.Demo.Pages/Pages/Components/ContextMenus.razor",
+        "documentationRoute": "docs/v3/components/context-menu.md",
+        "skillRoute": ".agents/skills/bluent-v3-contextmenu/SKILL.md",
+        "designRoute": "docs/v3/design/CONTEXTMENU-DESIGN-AND-API-CONTRACT.md"
+      }
+    },
+    {
+      "package": "Bluent.UI",
       "family": "DataGrid",
       "markupName": "DataGrid",
       "componentIssue": 474,
@@ -2526,7 +2631,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DataGridComponent/DataGrid.razor",
       "sourceExists": true,
-      "sourceSha256": "7c5ae6b89c10c19afd5f1d65a024ba1dc287d0fd51c123e0be0e52daccdc96d9",
+      "sourceSha256": "26ee7842214a237b163518439869e0b6bb7f6bb7917775a75e5cef379047383b",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataGrid`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -2635,7 +2740,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/DataGridComponent/DataGridColumn.cs",
       "sourceExists": true,
-      "sourceSha256": "4ff17518b357b1da72daf2dae49e14ea89c14c78ef24a190a19100eec52f521e",
+      "sourceSha256": "36f40cec85fda718bc6f133c800de55e7e796617d75b8b26a20e78dd312ee01e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataGridColumn`1",
       "apiParameters": [
         "CellClasses",
@@ -2752,7 +2857,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DataGridComponent/Internal/DataGridCell.razor",
       "sourceExists": true,
-      "sourceSha256": "6c12a9c517370460b320cf82c209aed7bbdf13967cb6309069b18a50edbcb801",
+      "sourceSha256": "06bd0738ae65fe0f1d908c48d25dab3346a0cee88e7fe7ad569183b2075e67c0",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataGridComponent.Internal.DataGridCell`1",
       "apiParameters": [
         "Column",
@@ -2854,7 +2959,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DataGridComponent/Internal/DataGridRow.razor",
       "sourceExists": true,
-      "sourceSha256": "204de26d660ff115350ab43c3e7fcca9a6389033c849654145236ff221b31f82",
+      "sourceSha256": "20c1c44bd2e486fc8250dee73f8b1f0049c175a745ff42635ed34176c1ddc99a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataGridComponent.Internal.DataGridRow`1",
       "apiParameters": [
         "ActiveColumnIndex",
@@ -2952,7 +3057,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DataListComponent/DataList.razor",
       "sourceExists": true,
-      "sourceSha256": "41719bb6a16fa577b505bb5d3b7c28664572031b80ed0209e6087cf14ec8dcea",
+      "sourceSha256": "a87d9edfd510ef96ca65ceaada812715809bf1e5a3e218cf3e9a5a7cd7ad4a42",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataList`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -3109,7 +3214,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DataPagerComponent/DataPager.razor",
       "sourceExists": true,
-      "sourceSha256": "bce0f1506e83da3647955d0d17cba04e94563a8df63c7c78d6a59b98f4d7bdab",
+      "sourceSha256": "d57a0d66719083b9044dce301332d2837535e6ef94b2affe6098fbbb02133e5c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DataPager",
       "apiParameters": [
         "AdditionalAttributes",
@@ -3280,7 +3385,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DateFieldComponent/DateField.razor",
       "sourceExists": true,
-      "sourceSha256": "3554f3a3e47ffb4e5f8c381267652ffa45a8670db1adf696254b35e81e4e765c",
+      "sourceSha256": "57b45ae7faae7fc21b2ea21836382a8dfd78197580dc5f30a6e76f5566c20898",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DateField`1",
       "apiParameters": [
         "BindValueEvent",
@@ -3397,7 +3502,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DateFieldComponent/Internal/DateFieldPicker.razor",
       "sourceExists": true,
-      "sourceSha256": "8a4877ec422dd02f37237b5e43a40439d47cd6e49609f7f0eadbf22b33a02df2",
+      "sourceSha256": "74e8f591a04aa84fc305e57dddc02ce1c79523ed8e5d33088659044817a89e1c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DateFieldComponent.Internal.DateFieldPicker`1",
       "apiParameters": [
         "ButtonSize",
@@ -3503,7 +3608,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DialogComponent/Dialog.razor",
       "sourceExists": true,
-      "sourceSha256": "af189ed507ce622410d80754642a53d62daa9274ed862c568b803edd232bc310",
+      "sourceSha256": "6770e379596602aaa2fd0e221a0d4b45f4bc784cc6b8a34575e406e4b7e657aa",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Dialog",
       "apiParameters": [
         "AccessibleDescription",
@@ -3659,7 +3764,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DialogComponent/DialogContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "bd46d960d9bb07e1eb503703857e9821ca862934aae1397a66c71a805533f9f3",
+      "sourceSha256": "8907450b6293cff0cba83b40dfb17503fb8e0f0ac00048af61e85e47667fcb12",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DialogComponent.DialogContainer",
       "apiParameters": [],
       "directApiParameters": [],
@@ -3725,7 +3830,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DialogComponent/DialogDefaultContent.razor",
       "sourceExists": true,
-      "sourceSha256": "388207f9d59edbe7e7f521ebface3ad5839345f5e6702c3e60636bf1c3d18128",
+      "sourceSha256": "4c4f7593a687fc3e3170b4ee436f884f14fdad9d99ee72e9e257a1ad1f082921",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DialogComponent.DialogDefaultContent",
       "apiParameters": [
         "Actions",
@@ -3817,7 +3922,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DialogComponent/MessageBoxDefaultContent.razor",
       "sourceExists": true,
-      "sourceSha256": "4eceac4c79edbb8786776f08664a7ba1ee6adcd9711f2b2765d92dca7f007787",
+      "sourceSha256": "b77d09b09872529c363e776ef15a6a67bf05d8f015d96bbf7a6da49a32fda0a4",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DialogComponent.MessageBoxDefaultContent",
       "apiParameters": [
         "Message"
@@ -3891,7 +3996,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockBar.razor",
       "sourceExists": true,
-      "sourceSha256": "43f1acdb6d09139ff6edc3807dc888dd80c9e073152758a86a579a744a0316af",
+      "sourceSha256": "a61e37fbd4fc172a0a9213b2f998a3421d7dbec23743fa52568509da565517c2",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockBar",
       "apiParameters": [
         "AdditionalAttributes",
@@ -4004,7 +4109,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "00323fe6e5902dde8cd7c3684ce4106790ebcb3ab5e83b403edecde010fb65fb",
+      "sourceSha256": "642e28c00093af33bb9d8eb1c581c21701b3ce592dc3f0ae212cef2fb883fbf0",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockContainer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -4121,7 +4226,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockPanel.cs",
       "sourceExists": true,
-      "sourceSha256": "5e781be8cf425672e7b849f8ccd170a89c2a4d2040c398f3b089cf202986278b",
+      "sourceSha256": "3a640e25b6d3f34bf043f1f8a37bae23bc0a08d151fa8879589e2e8a2ad5bc43",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockPanel",
       "apiParameters": [
         "ChildContent",
@@ -4206,7 +4311,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DrawerComponent/Drawer.razor",
       "sourceExists": true,
-      "sourceSha256": "9068d14d031206a48bdf585d64ce1720d01449992933d7da6dfab7363194dc09",
+      "sourceSha256": "06c0d6cde79c25665fe3a491f56b3a696e79debc01406232b1eefe6db2bdf2d2",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Drawer",
       "apiParameters": [
         "AccessibleDescription",
@@ -4349,7 +4454,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DrawerComponent/DrawerContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "9ce0509e7f55535d9be0672eb119191c9e76580a946bca8fc59cb6fed634fc83",
+      "sourceSha256": "482fb1c5ccb39673e2132d3c13871d1a66809ebde37449331631e552a64cf680",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DrawerComponent.DrawerContainer",
       "apiParameters": [],
       "directApiParameters": [],
@@ -4415,7 +4520,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DrawerComponent/DrawerContent.razor",
       "sourceExists": true,
-      "sourceSha256": "828ca5299d6b3154d2209c403cd0aeacbc32e61c9b5ebe9926a7c99853fcd3bd",
+      "sourceSha256": "cc9026081199c4e51a713eb8383b875b771d5e4fadac9569653d9951f5b3375f",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DrawerContent",
       "apiParameters": [
         "ChildContent",
@@ -4506,7 +4611,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DropdownListComponent/DropdownList.razor",
       "sourceExists": true,
-      "sourceSha256": "a2845cc7766201bdf47cd26fda84d2817e37231a47e9b38b4c87c1f0d7850a36",
+      "sourceSha256": "4d955b25703d8ced320f653afde62c2e62ca41e892756957d88b16e6c2cee37f",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DropdownList`2",
       "apiParameters": [
         "AdditionalAttributes",
@@ -4688,7 +4793,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DropdownSelectComponent/DropdownSelect.razor",
       "sourceExists": true,
-      "sourceSha256": "b302445e39db40165dd3732d3b27e5ad0ff673d53c660854fbc4ef1f9b463220",
+      "sourceSha256": "42d29b8cefc74bd01642860aba3d26044a11dfe0cddae34545deb710b3c45bf2",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DropdownSelect`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -4809,7 +4914,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/FileSelectComponent/FileSelect.razor",
       "sourceExists": true,
-      "sourceSha256": "3497bf1a182c308f98319861f8e5620f531644321d79281a59f1dc14451617ce",
+      "sourceSha256": "08ccdb14e7d290256302fc3e3926ac1a939a89cba6143a7e3e6306e98b662272",
       "contractKey": "Bluent.UI::Bluent.UI.Components.FileSelect",
       "apiParameters": [
         "Accept",
@@ -4958,7 +5063,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/IconComponent/Icon.cs",
       "sourceExists": true,
-      "sourceSha256": "ef70252fd002344174a0e0b9f6c57b5df9973e7c2466e536fd5783da3418689c",
+      "sourceSha256": "08216cb2eb2a41204c01ec12dfa8925bfe26b8f1540e8881673339900d42a8d0",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Icon",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5063,7 +5168,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/LabelComponent/Label.razor",
       "sourceExists": true,
-      "sourceSha256": "19860636b1dec5d9521c36ecdb6f2e07741dfaa565f1036fbd3f91ee9401d1d1",
+      "sourceSha256": "54a7672da89b5b0066b27c16bb575c96da01bc9d60a016839145ab183ef683f6",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Label",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5188,7 +5293,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/LinkComponent/Link.cs",
       "sourceExists": true,
-      "sourceSha256": "43db665fa64636a5aca7ca9e8fd20f12c9acbf2f27aa54ca5ce62690af278962",
+      "sourceSha256": "f73d2a179537d8b7f2720ddce467d3f1684a48a67516cac5e289a7246080985d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Link",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5303,7 +5408,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ListComponent/ItemsList.razor",
       "sourceExists": true,
-      "sourceSha256": "c6dbc85af5b87ea9b8902648d04fea4c34e8c1f72bb7467864782308cac1ccd4",
+      "sourceSha256": "d560769d858f9bbc715229c78546259c90f3bd4c03410987c535cf75d11821b4",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ItemsList",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5414,7 +5519,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ListComponent/ListItem.razor",
       "sourceExists": true,
-      "sourceSha256": "e5713bc2826542e6160abb196fab728adbdaab0b643a00c75b109eacf6bca9ae",
+      "sourceSha256": "72c57c799a4ae37d7a0dd467d50dbf450e5d54e22226792eb136a0f4668f690a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ListItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5562,7 +5667,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MaskedFieldComponent/MaskedField.razor",
       "sourceExists": true,
-      "sourceSha256": "c29077e373d5f6c64738f6d2d7318cb70c1a77bf478a5e1705b7f2f787c1b2b2",
+      "sourceSha256": "72fcc4169493e6086ad04f353737ff50654fb234bc7e527f10f97b498cd540a7",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MaskedField",
       "apiParameters": [
         "ArabicToPersianConversion",
@@ -5663,7 +5768,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MasterContainer/MasterContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "fecbf9554d173cc01a4db8ded58c0c6804dea43a5454d2d97b972217b93888cc",
+      "sourceSha256": "dd783628ef46fd659fa2c5e193cc6ecf8164f688b82834b0cc52196541e75cc6",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MasterContainer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5768,7 +5873,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/MediaQueryComponent/MediaQuery.cs",
       "sourceExists": true,
-      "sourceSha256": "9f78b09994d6dec9ab9ab908268ffb9e923ae8725b77a0890ad2225141f43f05",
+      "sourceSha256": "089635a1b20b7ac5514a3190089e4c80ff0b53b5677e8b949efbf167868c2479",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MediaQuery",
       "apiParameters": [
         "OnChange"
@@ -5835,7 +5940,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MenuComponent/Menu.razor",
       "sourceExists": true,
-      "sourceSha256": "ed8bda5c8f2624562a4e1c2d454f6d5d07dea9fe4b20fc26add1b7cba342e147",
+      "sourceSha256": "048d88e9c07a3ba00b2ccd7a50f8c5466f9ab7ddcedffd957b29e810e8186e54",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Menu",
       "apiParameters": [
         "AdditionalAttributes",
@@ -5944,7 +6049,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/MenuListComponent/MenuDivider.cs",
       "sourceExists": true,
-      "sourceSha256": "31fe522fbc5cb666d11cda6567c4b03d82120bce4af6fc5db136a885af67fdd6",
+      "sourceSha256": "7719d7dfdcb9094690d3d341112131361d682e132b5779164b0ddf9704f28141",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MenuDivider",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6039,7 +6144,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MenuListComponent/MenuItem.razor",
       "sourceExists": true,
-      "sourceSha256": "36e6c548025e741243bbad173c5d599b28b06c9a9cfc0fcfb2f5a43ddabcff8e",
+      "sourceSha256": "b012af69b2ecfe56de96cfd73e78b3478f13c874bb734552605271b977356813",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MenuItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6169,7 +6274,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MenuListComponent/MenuItemGroup.razor",
       "sourceExists": true,
-      "sourceSha256": "bc7c331c6978ebad4e3a5ecd84790daeb6011a3c47a1690c6633def167ab5113",
+      "sourceSha256": "407247f7d0ad9c9b894745b5a1333483b61d82d82cfc363e1320ebe741b07bf6",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MenuItemGroup",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6273,7 +6378,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MenuListComponent/MenuList.razor",
       "sourceExists": true,
-      "sourceSha256": "99645de86c18348b0a023823e70646e802bfd8b0b2dea69edd704e043adfde8a",
+      "sourceSha256": "c34050dd4a8ce274b1fd57c48266aeea22dac47a87d4373aae0f91b60466059e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MenuList",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6374,7 +6479,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/MessageBarComponent/MessageBar.razor",
       "sourceExists": true,
-      "sourceSha256": "867e1b7e6b4b680530b78a68790b6b30cbd182de7aae640c12dc0bdb5b9aff04",
+      "sourceSha256": "8f33b75aeaf745dc1eaa1863569b301a32b109c52416c3c0bd6299d1cc9860b7",
       "contractKey": "Bluent.UI::Bluent.UI.Components.MessageBar",
       "apiParameters": [
         "Actions",
@@ -6514,7 +6619,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/NavListComponent/NavItem.razor",
       "sourceExists": true,
-      "sourceSha256": "51acfce537dbee7e029d91fdfc0748358fccc1a1f8c25c5499e666b3519ef431",
+      "sourceSha256": "8c2ad049d64cb0f554bb2e7bd3258c8e78d1b52a034cafd2bb9220971e02aeb3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.NavItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6649,7 +6754,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/NavListComponent/NavList.razor",
       "sourceExists": true,
-      "sourceSha256": "b10a9b01a9c332d929947eff95c912ff172e99f1ee89711fb969d2eb5c2168d9",
+      "sourceSha256": "0b89bc6f33c1633b739666e139057b1bd68a07371f9704540e0a770e9ba4ce2e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.NavList",
       "apiParameters": [
         "AdditionalAttributes",
@@ -6758,7 +6863,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/NumericFieldComponent/NumericField.razor",
       "sourceExists": true,
-      "sourceSha256": "77eadc7b7d8f61cca2d2cc2d5988c97681fd87f16b28b143dbac62c1769d5245",
+      "sourceSha256": "a544823637e744d1f6f1530817e75dccbf56502a5714eab02d7dd727d1b6dc42",
       "contractKey": "Bluent.UI::Bluent.UI.Components.NumericField`1",
       "apiParameters": [
         "BindValueEvent",
@@ -6892,7 +6997,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/OtpFieldComponent/OtpField.razor",
       "sourceExists": true,
-      "sourceSha256": "78fd808b17525da63462a2e2a08798d6e1c97c2950714021788e32f54d05fc9c",
+      "sourceSha256": "5aca1494157e57ea0c769bbecbcc0bd2088ce47fdc6cf1c1e2aba6ed54c919cc",
       "contractKey": "Bluent.UI::Bluent.UI.Components.OtpField",
       "apiParameters": [
         "AutoSubmit",
@@ -6993,7 +7098,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/OverflowComponent/Overflow.razor",
       "sourceExists": true,
-      "sourceSha256": "e7a6db9cf20cde92abb89f1d6895a84cebed70f97df509c4b5510f5d41b7118c",
+      "sourceSha256": "5199d661fe3e531b6e7102de70240c1a4212d2b5f9b8c39fc54f1bda6b04718f",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Overflow",
       "apiParameters": [
         "AdditionalAttributes",
@@ -7105,7 +7210,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/OverlayComponent/Overlay.razor",
       "sourceExists": true,
-      "sourceSha256": "bbcf3ee70a34ff94434805cef80eb9b2554216af13841c9ac177ef4cafd8c500",
+      "sourceSha256": "8da0b18ff64a7c60fe6a7c358da35cf098032addf27b17d49149b0d1f0052594",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Overlay",
       "apiParameters": [
         "AdditionalAttributes",
@@ -7212,7 +7317,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PopoverComponent/Popover.razor",
       "sourceExists": true,
-      "sourceSha256": "4bc9fed3cb4813ced7536843ea8aee2aa60588827b2bdbbe2e38fda7a2090826",
+      "sourceSha256": "65e2a5d9093149ec393c2afe7dc80302b424b1745ae20f0c8f9ebc2e2eb881f3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Popover",
       "apiParameters": [
         "AccessibleTriggerState",
@@ -7335,7 +7440,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PopoverComponent/PopoverContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "65f0b27ae6ce8742dbba73a6ffd5192a3148e4cb9e48d85884d5541acfe78ea9",
+      "sourceSha256": "775a55cb6a2429904cbfb546751d936f3cb0c5ff48754d0e5607897359085606",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PopoverComponent.PopoverContainer",
       "apiParameters": [],
       "directApiParameters": [],
@@ -7401,7 +7506,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/PopoverComponent/PopoverContainerBase.cs",
       "sourceExists": true,
-      "sourceSha256": "dd8f8381896fdabb7f3fad2243d6e62095c8e817a1ded10be55ef96d4b7a7539",
+      "sourceSha256": "b0974f5f96be27ade0b4dd2676506ab3a7711d0f96de49f0dd07a6a08eb3527a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PopoverComponent.PopoverContainerBase`1",
       "apiParameters": [],
       "directApiParameters": [],
@@ -7467,7 +7572,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PopoverComponent/PopoverSurface.razor",
       "sourceExists": true,
-      "sourceSha256": "0f95a9f56d7855ab2b0677f91a9d6507da864ee361dea80733dd32924caf30b0",
+      "sourceSha256": "ed2b8993ed6f7e2ad520a51894ee3a9bb0b28031327a276e7c05fde71ea4b0d5",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PopoverComponent.PopoverSurface",
       "apiParameters": [
         "Context"
@@ -7541,7 +7646,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ProgressBarComponent/ProgressBar.razor",
       "sourceExists": true,
-      "sourceSha256": "fcba2e8a0a92f003a5cc6451fbe76036c7f06b8e292cf671010abd98f0826415",
+      "sourceSha256": "ee361b8da1c73c2d88a7ed183e66d032b276a0a00a11c13d6003e24805cc573e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ProgressBar",
       "apiParameters": [
         "AdditionalAttributes",
@@ -7662,7 +7767,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/BoolPropertyEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "dc00aa3cdb785e0e4cac40db25c3c7126c9042cbf609893088a2c8c3e79d9abb",
+      "sourceSha256": "70822e2ebf1d74b714fd9dcac4fbca96de416eb126af7634caec9d58e51941a1",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.BoolPropertyEditor",
       "apiParameters": [
         "Object",
@@ -7748,7 +7853,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/ComplexTypeEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "5359e2ee607e929d458cfbefb4c369a1bc183b3bfa5dabf640a7e8de7cb2d3f2",
+      "sourceSha256": "71675f21e6d1cecf7ee8f0d11885046b2447061febfd202ee5fb71d1d899ae48",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.ComplexTypeEditor",
       "apiParameters": [
         "IsReadOnly",
@@ -7838,7 +7943,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/EnumPropertyEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "bd239445168ea8dfe534efae9610297aea9ff4956d8e8872fed1b9ea6aaa7ac5",
+      "sourceSha256": "9144e73007f1f8b270c8638e4e796c8fe30b45c24197462857e2df7d59ef95c9",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.EnumPropertyEditor",
       "apiParameters": [
         "Object",
@@ -7924,7 +8029,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/EnumerableEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "b4529350750c4ebdf13d4550b0a5a8ea9f075b712c6889b75fc34408926f7c2a",
+      "sourceSha256": "dcf73e87d89cba0c7c49493e4f3a008949ba928fcf370cc82ac83365e0a693cd",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.EnumerableEditor",
       "apiParameters": [
         "IsReadOnly",
@@ -8014,7 +8119,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/NumericPropertyEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "422ce23c88a25b43ad6418db3ea79b741ee7a26fc2ef20921d3d505c13f3d48b",
+      "sourceSha256": "6ea262ecdeeb085b029a531bc1db27db9746d9dcf34feafe4bb014eb045053b4",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.NumericPropertyEditor`1",
       "apiParameters": [
         "Object",
@@ -8102,7 +8207,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/PropertyDescription.razor",
       "sourceExists": true,
-      "sourceSha256": "7dcdb9eeba7d2baac6160629945105af0516995cb03c4cff0dcb1621892cda04",
+      "sourceSha256": "24c4bc79dff2f4578bb859be491e2cd2fe8b63d6fe028e059a0ad77dd9093ec3",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyDescription",
       "apiParameters": [
         "Property"
@@ -8176,7 +8281,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/PropertyEditorItem.razor",
       "sourceExists": true,
-      "sourceSha256": "9fd8abbeebc846714e79e2e29da360419c7b8d42eea69da0a703ea3a90afd11d",
+      "sourceSha256": "488ebe4ede9952f589fd324fd3c323d46c2cfb6b14a72e76c7c19d1cf21ab5c5",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.PropertyEditorItem",
       "apiParameters": [
         "LabelWidth",
@@ -8267,7 +8372,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/RegisteredPropertyTypeEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "c3e758bd6bca317afd0210a9b6b54693dee17a1739af16920e0c380a0fd50bdf",
+      "sourceSha256": "ab16d8d255a8b91bc420973d266e80a9547dd5010cd69daf0a99b08bca36afdc",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.RegisteredPropertyTypeEditor",
       "apiParameters": [
         "InputId",
@@ -8365,7 +8470,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/Internal/TextPropertyEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "e323f6df2ce3a07cb0ef2a507304ef30900c099d3dedefeab14e71b6c3c5e0dd",
+      "sourceSha256": "3730ca7a9f3ab3352f4b415ca0a1010885212de8604e68cf4d997bf459c79fb8",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditorComponent.Internal.TextPropertyEditor",
       "apiParameters": [
         "InputId",
@@ -8455,7 +8560,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/PropertyEditorComponent/PropertyEditor.razor",
       "sourceExists": true,
-      "sourceSha256": "c907a143ca10d6aaf5252cbf5ab89c97deb72e3a7111ae204aeda545762b1d6d",
+      "sourceSha256": "ed188db244f07676f3ad5d0c7888d99f9fba30d0f1619d0462af746d17029a27",
       "contractKey": "Bluent.UI::Bluent.UI.Components.PropertyEditor",
       "apiParameters": [
         "AdditionalAttributes",
@@ -8558,7 +8663,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/RadioGroupComponent/Radio.razor",
       "sourceExists": true,
-      "sourceSha256": "0b0db3345555c568141c5c5bcf4c5e98aee470060e4634dd5f371c8ac1ca468a",
+      "sourceSha256": "2dd5442394bb42015c9784eae60fba369a5a4b52e533a97de325799a04b90289",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Radio`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -8665,7 +8770,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/RadioGroupComponent/RadioGroup.razor",
       "sourceExists": true,
-      "sourceSha256": "cda709a714571476138b28bd5fe616f168e9dcc59be20f13bac79f12a65eddde",
+      "sourceSha256": "26005e9e4d3b41e5a59c854e286be0bd04642a537bcabfe2ca5b492bbb10056b",
       "contractKey": "Bluent.UI::Bluent.UI.Components.RadioGroup`1",
       "apiParameters": [
         "ChildContent",
@@ -8753,7 +8858,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/RangeSliderComponent/RangeSlider.razor",
       "sourceExists": true,
-      "sourceSha256": "fdc131e24ade8d99502c5a365d97a13fa39dbf8f758b0aee052aa3d6552b2484",
+      "sourceSha256": "c838b14ff1f5bbf834f8e033291d7200a5d2964ed7a3da9d182ccdf183ebb625",
       "contractKey": "Bluent.UI::Bluent.UI.Components.RangeSlider`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -8912,7 +9017,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SelectFieldComponent/SelectField.razor",
       "sourceExists": true,
-      "sourceSha256": "f4c8363c764ae7fe4c227b184dfb601126a5f1da3c4687a7a229d05a73828d1c",
+      "sourceSha256": "ef7acbbf6aefaf067c7a3475f6af7b163f945d58df1efc03ffdfa78687d7217a",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SelectField`1",
       "apiParameters": [
         "BindValueEvent",
@@ -9005,7 +9110,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SkeletonComponent/Skeleton.razor",
       "sourceExists": true,
-      "sourceSha256": "b974a4e5fb4f4d58873aba6326465ae19564a7752128cb0d8e75cacd0dd28ba1",
+      "sourceSha256": "c9d420cc24208bdaa04d9a0422725012556bf7561444befe64ff2850ddd5a46c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Skeleton",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9110,7 +9215,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SliderComponent/Slider.razor",
       "sourceExists": true,
-      "sourceSha256": "3d35ef322fe69c9d6a3cb302d1d72bcd99578c95f09561c9bc4d5765dde332b0",
+      "sourceSha256": "614dab0c26ae3368c861323d32d8e5e6820fce121767f1308ad68e116be6999c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Slider`1",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9257,7 +9362,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SpacerComponent/Spacer.razor",
       "sourceExists": true,
-      "sourceSha256": "a4b53bfdaea9bd679e2dc13743d427220ccef7c3dbf5b04c5cb9aff016733e09",
+      "sourceSha256": "8ab12201a5e0bdf87deec6964ac88919273ab078ae5c3a2ced58b17e3f87ab52",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Spacer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9352,7 +9457,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SpinnerComponent/Spinner.razor",
       "sourceExists": true,
-      "sourceSha256": "01ec27d29f3cc172bfdfa54ccb36e1c2317d5f66e5bc272debedb7dad3bd4bae",
+      "sourceSha256": "99508adb4bd6c66394c7a3c17312ae988e8930799eaa9725c296dd9cfc913e4d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Spinner",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9465,7 +9570,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/Internal/PanelResizer.cs",
       "sourceExists": true,
-      "sourceSha256": "0e2a42b92108f4d03eec8bfb985875614524e6e3e0352ae4eadc6bee7fbcbafa",
+      "sourceSha256": "883ae5a44c2eb444270f1f4c4018ac677d3e89bb714ea0153bb786238105da47",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelComponent.Internal.PanelResizer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9584,7 +9689,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/Internal/SplitPanel.cs",
       "sourceExists": true,
-      "sourceSha256": "487eee9088a449633fac06636d29e53cb8ff009addade953ef08b741f283e129",
+      "sourceSha256": "f17188a4b5bfa293abd6f2d52bb718558b20e5032419706e4b98a9345b18e93d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel",
       "apiParameters": [
         "ChildContent",
@@ -9672,7 +9777,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/SplitPanelContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "14450f1c3bfef3601f1d29851d2cc8ca4c2809fb8a3d8b2c299c846cd0e490e2",
+      "sourceSha256": "e633c1345117a14c6dcc13f4c145bec719d5b20f9ca39f7f4a50d21a32b5a8a4",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelContainer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9901,7 +10006,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/StackComponent/Stack.razor",
       "sourceExists": true,
-      "sourceSha256": "9b44f4fd3d5a588cdd5bc3723caeabdaa751ba3d03a7e27d6512e324debc2452",
+      "sourceSha256": "3043cf50762a5cc4ec7d8a9b9f611e6adac8a17400bada0b389d515c125f3ab6",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Stack",
       "apiParameters": [
         "AdditionalAttributes",
@@ -10038,7 +10143,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/SwitchComponent/Switch.razor",
       "sourceExists": true,
-      "sourceSha256": "54ab131bf82b309bc28789a4e51e32800cc66ea2c806acbd2b89c3b162ba314a",
+      "sourceSha256": "7654fe7e17f872dcfb563fd0f5223f9e42366d3e7549716160583c11cd961725",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Switch",
       "apiParameters": [
         "Class",
@@ -10121,7 +10226,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/TabListComponent/Tab.cs",
       "sourceExists": true,
-      "sourceSha256": "9edf08835b05c7fe756813e543ae46a549869c95e0958e91ba99d4c411f8c9ec",
+      "sourceSha256": "d273a07380256820dc436131f0f5991444f48dfecfde5143c4c4d655024c7c96",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Tab",
       "apiParameters": [
         "Actions",
@@ -10268,7 +10373,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TabListComponent/TabList.razor",
       "sourceExists": true,
-      "sourceSha256": "fce3b331288a19d5b1ced9f3f23175d5c63b9f12ef0be531895c26cfe49814a1",
+      "sourceSha256": "5143beee850ebc1965a6799f35301fcada70ef2bae3652b5df33cda89a500b37",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TabList",
       "apiParameters": [
         "AdditionalAttributes",
@@ -10400,7 +10505,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TabListComponent/TabListTabItem.razor",
       "sourceExists": true,
-      "sourceSha256": "a854529d0823fe5d9d717d7d9c2cf963f5c777009666e7a25eb73c32083051af",
+      "sourceSha256": "cc58cd9c5972b99b604d3343dadc56173236839ac987f43741f63669c7df6121",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TabListComponent.TabListTabItem",
       "apiParameters": [
         "Actions",
@@ -10554,7 +10659,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TagComponent/Tag.razor",
       "sourceExists": true,
-      "sourceSha256": "8ab17659c20de645babb9f1eabcb3523addde62729f90307278cf86dd1289b76",
+      "sourceSha256": "080fc25bf14140acad42bd8c4b5ab21dc1e15bc7bc9c43678c54fba514c812b6",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Tag",
       "apiParameters": [
         "AdditionalAttributes",
@@ -10678,7 +10783,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TextFieldComponent/TextField.razor",
       "sourceExists": true,
-      "sourceSha256": "65f8230e8baa0cdddacbf8a38d43c3643b7acbb28e57c73a76ee1313b6d5632a",
+      "sourceSha256": "c72ca99026ad887eef6f6c5d07e8bfb87736bf4179d78b1994c6903ae3ff4173",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TextField",
       "apiParameters": [
         "ArabicToPersianConversion",
@@ -10791,7 +10896,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TileLayoutComponent/TileLayout.razor",
       "sourceExists": true,
-      "sourceSha256": "07de436b21a4d7e6da7deee755c6103f4291f286ea028a58e29c5109345156e8",
+      "sourceSha256": "96fce6f8a4cab1d367046de2ce9d8b74e03a7f647b1e24a046802b439e35e94e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TileLayout",
       "apiParameters": [
         "AdditionalAttributes",
@@ -10900,7 +11005,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TimeFieldComponent/TimeField.razor",
       "sourceExists": true,
-      "sourceSha256": "6c4bafd69fc4a329e09a9fa3aafcd4f392e3feae387cd711e456b6d38f3ea1f0",
+      "sourceSha256": "54e9f38fc421eefa3b945aaee22dc8ac9cbb6293f5da24feecccf08d6d6d628e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TimeField`1",
       "apiParameters": [
         "BindValueEvent",
@@ -11001,7 +11106,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ToastComponent/Toast.razor",
       "sourceExists": true,
-      "sourceSha256": "8152a8f6d18bf51650a0de9480e726391a3dffa9d24aa371bd061203261050f6",
+      "sourceSha256": "73bf7564250443d7e7d3bf179005b938ba147e7d013303bd82ee95429d58a573",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Toast",
       "apiParameters": [
         "AdditionalAttributes",
@@ -11133,7 +11238,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ToastComponent/ToastContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "3ba105c801c6c7984b4789858617632a567092b8fadc09424a4f1a25a36df6aa",
+      "sourceSha256": "6813fa78e71507fe7613b47370bf84bdfccf40ebab916fd451e2b3e9f456f655",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ToastComponent.ToastContainer",
       "apiParameters": [],
       "directApiParameters": [],
@@ -11199,7 +11304,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ToastComponent/ToastDefaultContent.razor",
       "sourceExists": true,
-      "sourceSha256": "dc3cecb3d5fd89a9cd35d27b938a109d5956fa5d3dcc9a2762986432a522c0e0",
+      "sourceSha256": "936e545930971acfea14fb805f6d68a8067423a14067ca0bd0cdd947573c6416",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ToastComponent.ToastDefaultContent",
       "apiParameters": [
         "DismissTitle",
@@ -11287,7 +11392,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ToolbarComponent/Toolbar.razor",
       "sourceExists": true,
-      "sourceSha256": "928b8e1a869ccd7cc19a78acaa8434d21344d06a5951dd7f9054a25145d763be",
+      "sourceSha256": "5f94db882409df70e61921bfca3a9d1b85dd7f91e676abb9ed0d1e3b43ce3b98",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Toolbar",
       "apiParameters": [
         "AdditionalAttributes",
@@ -11390,7 +11495,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/ToolbarComponent/ToolbarButton.cs",
       "sourceExists": true,
-      "sourceSha256": "df5b2762224615e3262a86143ecf824ab942ee8e714df62e8e2810ab310ac621",
+      "sourceSha256": "d08a200ecf7b6315da8aedd80ea557f933e07749c078baee36fcb4df13daf11c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ToolbarButton",
       "apiParameters": [
         "AdditionalAttributes",
@@ -11545,7 +11650,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/ToolbarComponent/ToolbarButtonItem.razor",
       "sourceExists": true,
-      "sourceSha256": "602d41462de0fe34330bf8e420c76adadffb3a7c4f55918a64f0b95d712689be",
+      "sourceSha256": "ccc22fc9925c7d8a4571384daadb4f67f8b06e2a6b83069fa89abae9fb38fd71",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ToolbarComponent.ToolbarButtonItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -11668,7 +11773,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/ToolbarComponent/ToolbarDivider.cs",
       "sourceExists": true,
-      "sourceSha256": "9b98195f87d90b24b1d7947295325568182377590e5f742ea04e2a4550aeb9fb",
+      "sourceSha256": "b1da90d980c2ecd99eb07ccd9886de6aca33d7c761061e86c10c36f3ed1fc00f",
       "contractKey": "Bluent.UI::Bluent.UI.Components.ToolbarDivider",
       "apiParameters": [
         "AdditionalAttributes",
@@ -11766,7 +11871,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TooltipComponent/TooltipContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "a1681455c792a3ca299cc2cb53b4615ddb2e084c46d3302835563e498b54ef10",
+      "sourceSha256": "6f4d9ab69fdc8f5f88d007fcae6a11bc25b48590b88270c31f9ffc0d86e6aa24",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TooltipComponent.TooltipContainer",
       "apiParameters": [],
       "directApiParameters": [],
@@ -11832,7 +11937,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TooltipComponent/TooltipSurface.razor",
       "sourceExists": true,
-      "sourceSha256": "985e0713926ea031423c5a014ea960521626587d016597be8b71e09189eb6f25",
+      "sourceSha256": "937c4e63cc30fd93313f9ea95a8c826601571bc0a2b5dc17132b68ff82a4c76d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TooltipComponent.TooltipSurface",
       "apiParameters": [
         "Context"
@@ -11906,7 +12011,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TreeComponent/Tree.razor",
       "sourceExists": true,
-      "sourceSha256": "432f25d005a6e7db35c588bc9a7263b657b09d614d99c42cf7240d9643cb1de0",
+      "sourceSha256": "0ae25ce9b5835c72aaf6cafbe50d49c21a17f11fdeb2195f29d7c3996399b60d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Tree",
       "apiParameters": [
         "AdditionalAttributes",
@@ -12061,7 +12166,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/TreeComponent/TreeItem.razor",
       "sourceExists": true,
-      "sourceSha256": "b1ece6edff9ed823670bf3d710625300617244f3f8833c21e58ec5d80a548e9b",
+      "sourceSha256": "7794488bdbb983abc7fd0d6c86174f7e9df6f2a5d6fc7741a7c420c59d7401a5",
       "contractKey": "Bluent.UI::Bluent.UI.Components.TreeItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -12230,7 +12335,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/WizardComponent/Wizard.razor",
       "sourceExists": true,
-      "sourceSha256": "3fa2b23413f73a41e088723291744884ebf7713485b710e26120733150f9578a",
+      "sourceSha256": "6c1886b7e11fb050858985eaac3c84895a3fa13e6f061a56990d5b6c06c3a7c5",
       "contractKey": "Bluent.UI::Bluent.UI.Components.Wizard",
       "apiParameters": [
         "AdditionalAttributes",
@@ -12413,7 +12518,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/WizardComponent/WizardStep.razor",
       "sourceExists": true,
-      "sourceSha256": "310910573e98c1e1eb9811d7161f5a2261ded6bfa97626376058160a69d8721c",
+      "sourceSha256": "2a3cb7aff3825a633a18e494df7a0ed17da6efa8104b53fcd18a18eda2550629",
       "contractKey": "Bluent.UI::Bluent.UI.Components.WizardStep",
       "apiParameters": [
         "AdditionalAttributes",
@@ -12534,7 +12639,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Chart.cs",
       "sourceExists": true,
-      "sourceSha256": "816e2fde22e6af47cba227602ad16742df89322b2b55dcadc555f314b625ccd9",
+      "sourceSha256": "a248862a20b78921937ecffbbcee40051d6ebae2775428d81c5d58213874bef0",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Chart",
       "apiParameters": [
         "ChildContent"
@@ -12599,7 +12704,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Colors.cs",
       "sourceExists": true,
-      "sourceSha256": "17934c897a253ff5b84715614cfecfa7a935554bf4240a63b6f7af797f4e91d0",
+      "sourceSha256": "50a2b5eb56055d576b241445b2d2830d68009a76e9d2ff5dc6bc0d67038a7e41",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Colors",
       "apiParameters": [],
       "directApiParameters": [],
@@ -12658,7 +12763,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Dataset.cs",
       "sourceExists": true,
-      "sourceSha256": "b90da773945b557648d28e58a725d03e73368d48d571a7c7c0b86ffd45b70fcd",
+      "sourceSha256": "90cf3c32caa60d2fa12edebe06388a5e408cd64b36a9552229799a10a9167817",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Dataset`2",
       "apiParameters": [
         "BackgroundColor",
@@ -12783,7 +12888,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Gauge.cs",
       "sourceExists": true,
-      "sourceSha256": "e1707d1511727ce5cf700e6c9a6a0fae5118f68a0c02455c76192ac139f4a7e2",
+      "sourceSha256": "f255a1e5dad81fcbce7483fec01716271cad1d4998d2a55ad3a8ca00638f7c46",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Gauge",
       "apiParameters": [
         "AdditionalAttributes",
@@ -12920,7 +13025,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Legend.cs",
       "sourceExists": true,
-      "sourceSha256": "6034247ecf2728afb45da749b562a540fc1dc62fa8fec7ed51e068c81173a389",
+      "sourceSha256": "0cb3bd5bafe292ca32851bab71dd7f8dbd8ae48779861b83e06f6b1c22db5963",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Legend",
       "apiParameters": [
         "Display",
@@ -12991,7 +13096,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Subtitle.cs",
       "sourceExists": true,
-      "sourceSha256": "9ede71ea5f465cfb3f6be3b14e105992ecbd6cb51ce7f25fd402a3e60e331d6a",
+      "sourceSha256": "9d4c6caad4bc0aa738f7ec2faabc27c2ba4feea584f73f9bafa87c67dd0dd98f",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Subtitle",
       "apiParameters": [
         "Bottom",
@@ -13094,7 +13199,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Title.cs",
       "sourceExists": true,
-      "sourceSha256": "6f73e48dea024e2e7b792f2efb2a7cfb9d6d3302a1f8d7c12d52cf4af48ebf56",
+      "sourceSha256": "ea1b10be77c6ce8a9cc52b28281586b5f5ea0f1f75c6f57ee00e4940b3b48d63",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Title",
       "apiParameters": [
         "Bottom",
@@ -13197,7 +13302,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/Tooltip.cs",
       "sourceExists": true,
-      "sourceSha256": "fcccac154057cb33d82089861c680ff6ec7ab4993d634f6947d83bd53aa4d6f1",
+      "sourceSha256": "788c8f6edb1bc6cad2b271aefafa339fd6cc9950b0303e63d11da676e85c5351",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.Tooltip",
       "apiParameters": [
         "Enabled"
@@ -13264,7 +13369,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/XScale.cs",
       "sourceExists": true,
-      "sourceSha256": "159a7ffedd132794703e736872f34f5f97fe1603cee50c80eb2f74f0f8465a7e",
+      "sourceSha256": "62e27f972337f1e290ed364903904a880bd9180b15688b288700d9d525909b2e",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.XScale",
       "apiParameters": [
         "Display",
@@ -13335,7 +13440,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Charts/Components/YScale.cs",
       "sourceExists": true,
-      "sourceSha256": "b0322007e47e4bbf4da9a6776704fec78241f42461f3db607ed4a84449314a99",
+      "sourceSha256": "5a410eeed9a471a7d655d1d4d3c488618f5c947aa97551de71f6eb4eeece7d97",
       "contractKey": "Bluent.UI.Charts::Bluent.UI.Charts.Components.YScale",
       "apiParameters": [
         "Display",
@@ -13406,7 +13511,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Diagrams/Components/Circle.cs",
       "sourceExists": true,
-      "sourceSha256": "7cbaa9cbac8b4ac608ff50960b6f2c90ac3f2de2f57e0de103f37f3cdf77b60b",
+      "sourceSha256": "436e103c4032841d84456975a6ca76c00b584a185694171bdb433a16eeb1369d",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Circle",
       "apiParameters": [
         "Cx",
@@ -13493,7 +13598,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/CursorLocation.razor",
       "sourceExists": true,
-      "sourceSha256": "1a789b7f9e78ef5dbc9f56b206850fd5cdc3776d3507dc2bef064fca6f8401d8",
+      "sourceSha256": "5478172c069ec1ed875bf81a8422746355ee0c4486eddd00a673dab038c0ba80",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.CursorLocation",
       "apiParameters": [],
       "directApiParameters": [],
@@ -13561,7 +13666,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Diagrams/Components/Diagram.cs",
       "sourceExists": true,
-      "sourceSha256": "58c4d92f952cab0937d24247931d4b68ce15a59fc2575653edc983e10ecf8d20",
+      "sourceSha256": "43315c1fb41bbf60ce959bb0bf01bd631e7aafa4733ab55210e6904d996eb79b",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Diagram",
       "apiParameters": [
         "AdditionalAttributes",
@@ -13701,7 +13806,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/DrawingCanvas.razor",
       "sourceExists": true,
-      "sourceSha256": "170d953e6a58ee670a185dfb9e2957e5bbcf2faef831b8b85cab973313362eba",
+      "sourceSha256": "5e51f33ddb69762331f46688adc4e50180fa3685c2d475c267a653b1dc2a9768",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.DrawingCanvas",
       "apiParameters": [
         "AdditionalAttributes",
@@ -13835,7 +13940,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/Internals/ElementHost.razor",
       "sourceExists": true,
-      "sourceSha256": "4471f9141baa98828fff3eac53ab1bfcd5959b5c951619aa2784ead342b0bfc3",
+      "sourceSha256": "de7ca8e2d256550622d5762eae1fe419bbb4aaaa5f0ffa153747ef078cce2793",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Internals.ElementHost",
       "apiParameters": [
         "Element"
@@ -13911,7 +14016,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/Internals/ElementSelection.razor",
       "sourceExists": true,
-      "sourceSha256": "9450fe24d8064375ad20fe38334c4b8d83fdc80d28a75f0fa0197801e8a04b96",
+      "sourceSha256": "c874849108c85f4f9e7be5443ec4c1824ed868605471a18963cea4ccd176232b",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Internals.ElementSelection",
       "apiParameters": [
         "Element"
@@ -13987,7 +14092,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/Internals/PointUpdater.razor",
       "sourceExists": true,
-      "sourceSha256": "5891d9b06d1d674c453ec7d35639e8ffac5ead190d023e034d341ce013705ef0",
+      "sourceSha256": "d7432e6433b5c158822276a6fc0dccd8d1b665c97d37ba081b71eaa4a1633b96",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Internals.PointUpdater",
       "apiParameters": [
         "Fill",
@@ -14085,7 +14190,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Diagrams/Components/Internals/SelectionOptionsContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "f79d84ce26675ea44f108403723429674fa886e998eb62a89a9799eed03cae64",
+      "sourceSha256": "4c664d0e70854d7d0102577efaaec004b080d18ed96e5ccdd41decb5fdacb4de",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Internals.SelectionOptionsContainer",
       "apiParameters": [
         "Pan",
@@ -14167,7 +14272,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Diagrams/Components/Line.cs",
       "sourceExists": true,
-      "sourceSha256": "e0ddcc85c45b08b711f37383c5f4dc42cd5d13c531c2d7bf04d3673dcc9d47d6",
+      "sourceSha256": "4de31d9709dfec3f76869e5279ccb2b7573b720fed1750cce7b79fcca9cea155",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Line",
       "apiParameters": [
         "Fill",
@@ -14258,7 +14363,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI.Diagrams/Components/Rect.cs",
       "sourceExists": true,
-      "sourceSha256": "96c54f2ff6497e517655873209cead6d27d31e1d7be39fbf4a30d5fe48c82dda",
+      "sourceSha256": "6385d97cda91772f9550e06ebd105a63b0050a78820d0ab5233ddb28bd5712d1",
       "contractKey": "Bluent.UI.Diagrams::Bluent.UI.Diagrams.Components.Rect",
       "apiParameters": [
         "Fill",
@@ -14357,7 +14462,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/AppBusyIndicator.razor",
       "sourceExists": true,
-      "sourceSha256": "ec0cf03afe5d00f8f5b2b7c2e200c485b5b8c6a39586d3d8ad6be51121fb9b51",
+      "sourceSha256": "7a2cd3581112edfa90833987bf703d9b74dec5b3e6054f34aa462ba8c5f81998",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.AppBusyIndicator",
       "apiParameters": [
         "AriaLabel",
@@ -14426,7 +14531,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/Hierarchy/HierarchyItemBrowser.razor",
       "sourceExists": true,
-      "sourceSha256": "f3ab36789ba86db640f29238b7e0aa1206d991473cb455d060073570f0f4ac21",
+      "sourceSha256": "454ddee90696faf4230703b8cecc53b3c9add424c119c932955cc3b95dc4001e",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.HierarchyItemBrowser",
       "apiParameters": [
         "AdditionalAttributes",
@@ -14623,7 +14728,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/Hierarchy/HierarchyTreeBrowser.razor",
       "sourceExists": true,
-      "sourceSha256": "4344b08d8e6f57f7cfb32b4aa9bd30ad905dde01faba2c2d883bc3c0c71593ad",
+      "sourceSha256": "af34ee795db9017be9c59bb679f980a2aea09532ebbfaba932b897b0d8a78fb2",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.HierarchyTreeBrowser",
       "apiParameters": [
         "AdditionalAttributes",
@@ -14740,7 +14845,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/Hierarchy/HierarchyTreeItem.razor",
       "sourceExists": true,
-      "sourceSha256": "cf81b2df3593a15035e33909c7115e5e5a5b03b4610a3270f5091b3f448284b6",
+      "sourceSha256": "d530ebfeb2eab4243d717b8666533dc50c86c4e628e8f32ae4b5f701376185c5",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.HierarchyTreeItem",
       "apiParameters": [
         "Item",
@@ -14821,7 +14926,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/MdiTab/MdiTab.razor",
       "sourceExists": true,
-      "sourceSha256": "271a78c5d006aa406145c1a6fa4d6a97b73e6d550dca5d2d6833af275e770481",
+      "sourceSha256": "70b98ec65d1e2e45bec838a2769af82b7453c19d94cc7ad3c018126e94784b09",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.MdiTab",
       "apiParameters": [
         "Class",
@@ -14926,7 +15031,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/MdiTab/MdiTabList.razor",
       "sourceExists": true,
-      "sourceSha256": "18f0f098a31a28e9e80dcc88c9ef42949ddffc229ee1ccec3a0997ba6ca78b9b",
+      "sourceSha256": "68d961e1a92106e5050173e8d03450fd20a275db254a0ec73920f13203e9d58b",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.MdiTabList",
       "apiParameters": [
         "Class",
@@ -15014,7 +15119,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/MdiTab/MdiTabToolbarItem.razor",
       "sourceExists": true,
-      "sourceSha256": "5d1ea3686e66838be530ef5db20a2ba743b8a09c86a90d4677fe478b9c7e2fb1",
+      "sourceSha256": "79a2c1c9c92c022c3a76a2d3b81ad9b19dd9c763e2d05e5814fd5893aadb4261",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.MdiTabToolbarItem",
       "apiParameters": [
         "Document"
@@ -15079,7 +15184,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/ToolbarButtons/RedoToolbarButton.razor",
       "sourceExists": true,
-      "sourceSha256": "ae39d2bfc1c69d9099b97ab2a0096013323556de840f53ac28645bcdb174e1a7",
+      "sourceSha256": "2577e5a626f20a9d2cf4e78d59ff7d261948cc220d2747768f6acb7ea73fe607",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.RedoToolbarButton",
       "apiParameters": [
         "CommandManager",
@@ -15152,7 +15257,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/ToolbarButtons/SaveToolbarButton.razor",
       "sourceExists": true,
-      "sourceSha256": "2e2646af8ef0b52808c400ed5da4bcd45704603191c40bc2cab775d10c2205ed",
+      "sourceSha256": "333b01c77dd8f212a4c023796d54c38cbf508a35ed736419c0a65c132256634a",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.SaveToolbarButton",
       "apiParameters": [
         "CommandManager",
@@ -15231,7 +15336,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI.Utilities/ToolbarButtons/UndoToolbarButton.razor",
       "sourceExists": true,
-      "sourceSha256": "4b9fd268683a23df6b5a8a6b07972757452c2d3de8e7f6d50bb904d75bbbf0d4",
+      "sourceSha256": "769bee217fd976a01c1867ee688be9467e50103cebace2e4c0b8bd4332f0d0fe",
       "contractKey": "Bluent.UI.Utilities::Bluent.UI.Utilities.UndoToolbarButton",
       "apiParameters": [
         "CommandManager",

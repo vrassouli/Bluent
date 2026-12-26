@@ -69,7 +69,7 @@ def check_implementation_typescript(src:str)->None:
               "private _managedTriggerAriaObserver: MutationObserver | null = null",
               "this.syncManagedTriggerAriaObserver()",
               "this._managedTriggerAriaObserver.observe(document.documentElement, {",
-              "attributeFilter: ['aria-expanded']",
+              "attributeFilter: ['aria-expanded', 'aria-haspopup', 'aria-controls']",
               "if (!entry.expanded)",
               "this._managedTriggerAriaObserver?.disconnect();",
               "public destroyPopover(triggerId: string)",
@@ -122,7 +122,7 @@ def check_implementation_typescript(src:str)->None:
               "mutation.removedNodes",
               "mutation.addedNodes",
               "this.reconcileManagedTriggerAria()",
-              "attributeFilter: ['aria-expanded']",
+              "attributeFilter: ['aria-expanded', 'aria-haspopup', 'aria-controls']",
               "const directionOwner = trigger.closest('[dir]')",
 
               "private _surfaceDirectionObserver: MutationObserver | null = null",

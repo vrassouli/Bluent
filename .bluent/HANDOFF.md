@@ -437,3 +437,11 @@ Restored the stable Toolbar demo dropdown name Open menu because the shared Menu
 - Dedicated routes, Component Directory, machine-readable coverage ledger, fail-closed auditor/regressions, documentation, approved composition overrides and retained browser/design/review evidence are delivered. See `docs/v3/quality/evidence/issue-421/README.md` and `AI-REVIEW.md`.
 - The pre-reconciliation exact head passed 69 hosted checks with seven conditional skips and no failures. Because `bluent-v3` advanced with PR #742, rerun the full relevant checks on the reconciled PR head before merge.
 - No changes to `Dev`, `main`, stable/2.x packages, releases or deployments are in scope.
+
+## 2026-12-26 ContextMenu #768 checkpoint
+
+- Issue #768 implementation and local acceptance are complete on `v3/issue-768-contextmenu`, based on `bluent-v3`; PR/hosted CI and the requested beta release remain pending. No Dev/main/2.x branch or package has been changed.
+- `Bluent.UI.Components.ContextMenu` adds the two-slot `ChildContent` / `Items` composition and reuses Popover/MenuList/MenuItem. Native `contextmenu` is primary; touch uses a cancellable long-press fallback.
+- Browser runtime evidence: Chrome/Edge × WebAssembly/InteractiveServer, 40 assertions per cell, 160/160 total; shared Popover regression 434/434. Physical touch, native Windows contrast and spoken screen-reader acceptance are not claimed. Delegated AI design review is accepted; no independent human design signature or pixel-diff certification is claimed. VHD-Penpot page/boards were visually inspected, but the tab suspended before status labels could be refreshed; the board still displays the earlier 136/136 marker while repository evidence is authoritative at 160/160.
+- Inventory is now 141 source candidates / 67 retrieval families (59 main UI). The next quality checkpoint must include the updated docs-contract and compiled public API inventory checks.
+- Release intent from the maintainer is the next v3 beta after task integration; no NuGet publication occurs before exact-head quality gates and the tagged release workflow.

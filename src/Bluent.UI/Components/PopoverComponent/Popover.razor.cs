@@ -49,6 +49,12 @@ public partial class Popover : IDisposable
     }
 
     public void SetTrigger(IBluentComponent triggerComponent)
+        => SetTrigger(triggerComponent, isContextMenu: false);
+
+    internal void SetContextMenuTrigger(IBluentComponent triggerComponent)
+        => SetTrigger(triggerComponent, isContextMenu: true);
+
+    private void SetTrigger(IBluentComponent triggerComponent, bool isContextMenu)
     {
         if (_triggerAlreadySet)
             return;
@@ -60,9 +66,9 @@ public partial class Popover : IDisposable
             TriggerEvents = TriggerEvents?.Split([',', ' ', ';'], StringSplitOptions.TrimEntries),
             HideEvents = HideEvents?.Split([',', ' ', ';'], StringSplitOptions.TrimEntries),
             SameWidth = SameWidth,
-            AccessibleTriggerState = AccessibleTriggerState
+            AccessibleTriggerState = AccessibleTriggerState,
+            IsContextMenu = isContextMenu
         };
-
         _configuration = new PopoverConfiguration(_settings, DisplayArrow, Appearance, KeepSurface, ThemeScope)
         {
             SurfaceRole = SurfaceRole,

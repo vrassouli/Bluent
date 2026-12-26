@@ -111,7 +111,8 @@
     "547": "/components/drawer-contents",
     "548": "/components/master-containers",
     "487": "/components/gauges",
-    "492": "/components/mdi-tabs"
+    "492": "/components/mdi-tabs",
+    "768": "/components/context-menus"
   },
   "exceptions": {
     "472": {

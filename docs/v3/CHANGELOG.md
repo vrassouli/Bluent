@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+### ContextMenu (#768) — native context invocation and touch fallback
+
+- Add the unreleased v3 `ContextMenu` composition component with required `ChildContent` and `Items` slots. It reuses Popover positioning/lifecycle and MenuList/MenuItem semantics rather than introducing a second menu system.
+- Use the native `contextmenu` event for mouse and keyboard invocation. Add a cancellable Pointer Events long-press fallback for touch browsers, with movement, release, cancellation, multi-touch, scroll, blur and disposal handling; suppress the synthetic click after a successful long press.
+- Preserve editable controls' native context menus, route accessible naming to MenuList, and support the existing portal/theme, RTL, Escape, focus-restoration and nested-submenu contracts.
+- Add the dedicated ContextMenus showcase, API/behavior documentation, Penpot design reference through VHD-Penpot, source/compiled inventory records and focused regression coverage.
+- This is unreleased `bluent-v3` work only. No 2.x API, package or release is changed.
+
 ### Release readiness and package strategy (#427)
 
 - Define the v3 `beta`, `rc`, and `stable` release channels alongside 2.x maintenance isolation (`Dev` freeze `#24813649` and `bluent-v3` PR-only integration `#24813657`) in `docs/v3/RELEASE-STRATEGY.md`.

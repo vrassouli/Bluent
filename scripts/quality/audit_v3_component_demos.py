@@ -12,7 +12,7 @@ LEDGER = ROOT / "docs/v3/quality/COMPONENT-DEMO-ROUTE-LEDGER.json"
 CATALOG = ROOT / "src/Bluent.UI.Demo.Pages/Pages/Components/ComponentDirectoryData.g.cs"
 DEMO_ROOT = ROOT / "src/Bluent.UI.Demo.Pages"
 SIDE = DEMO_ROOT / "Layout/Side.razor"
-EXPECTED_COMPILED_CONTRACT_COUNT = 140
+EXPECTED_COMPILED_CONTRACT_COUNT = 141
 def read_json(path): return json.loads(path.read_text(encoding="utf-8"))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def repo_relative(path):

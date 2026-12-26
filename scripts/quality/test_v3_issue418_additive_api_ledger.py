@@ -72,7 +72,7 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
     def test_compiled_snapshot_counts_and_base_types(self):
         # Repo-wide compiled counts include the approved additive #474 grid contract.
         types=self.payload["Components"]
-        self.assertEqual(len(types),140)
+        self.assertEqual(len(types),141)
         self.assertEqual(len(self.payload["SharedBaseContracts"]),8)
         property_count = sum(len(x["Properties"]) for x in types.values())
         # The current bluent-v3 base includes Label.InfoButtonAriaLabel, the
@@ -117,14 +117,16 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # SplitPanel #480 adds eight nullable MinSize parameters; DockPanel #482 adds DockModeChanged; PropertyEditor #483 adds seven renderer helper properties. The #418-specific Dialog/Popover contracts above remain unchanged.
         # #507 adds AccordionPanel.Disabled; #539 adds ten localized public
         # HierarchyItemBrowser parameters; #540 adds three opt-in MdiTabList
-        # reorder parameters. Keep each additive issue delta explicit above.
+        # reorder parameters; #768 adds ContextMenu ChildContent and Items.
+        # Keep each additive issue delta explicit above.
         self.assertEqual(
             property_count,
-            863 + len(HIERARCHY_ITEM_BROWSER) + MDI_TAB_LIST_540_PROPERTY_COUNT,
+            865 + len(HIERARCHY_ITEM_BROWSER) + MDI_TAB_LIST_540_PROPERTY_COUNT,
         )
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
-        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 204)
-        self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),139)
+        # #768 contributes ContextMenu.GetClasses and its generated component constructor.
+        self.assertEqual(sum(len(x["Methods"]) for x in types.values()), 205)
+        self.assertEqual(sum(len(x["Constructors"]) for x in types.values()),140)
         self.assertEqual(sum(len(x["Events"]) for x in types.values()),13)
 
     def test_public_portal_scope_value_carrier_is_immutable_and_experimental(self):

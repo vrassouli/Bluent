@@ -1,0 +1,937 @@
+{
+  "issue": 768,
+  "mode": "SERVER",
+  "browser": "edge",
+  "platform": "win32-x64",
+  "node": "v24.19.0",
+  "startedAt": "2026-12-26T15:12:05.175Z",
+  "checks": [
+    {
+      "name": "closed trigger and managed Button target register",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f1db3d33d_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "dynamically inserted native target receives collapsed disclosure ARIA",
+      "pass": true,
+      "observed": {
+        "haspopup": "menu",
+        "expanded": "false",
+        "controls": "f1db3d33d_surface"
+      }
+    },
+    {
+      "name": "ContextMenu preserves caller-authored native disclosure ARIA",
+      "pass": true,
+      "observed": {
+        "haspopup": "dialog",
+        "expanded": "false",
+        "controls": "consumer-dialog"
+      }
+    },
+    {
+      "name": "native mouse contextmenu default prevented",
+      "pass": true,
+      "observed": {
+        "prevented": true,
+        "x": 632,
+        "y": 274
+      }
+    },
+    {
+      "name": "mouse opens named menu and synchronizes disclosure",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "true",
+        "controls": "f1db3d33d_surface",
+        "visible": true,
+        "targetPopup": "menu",
+        "targetExpanded": "true",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 632,
+          "right": 778,
+          "top": 278,
+          "bottom": 441,
+          "width": 146,
+          "height": 163
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "ContextMenu surface exposes named menu semantics in browser AX tree",
+      "pass": true,
+      "observed": {
+        "role": "menu",
+        "name": "Document actions"
+      }
+    },
+    {
+      "name": "ContextMenu target exposes expanded button semantics in browser AX tree",
+      "pass": true,
+      "observed": {
+        "role": "button",
+        "name": "Project document · right-click or focus and press Shift+F10",
+        "expanded": true
+      }
+    },
+    {
+      "name": "mouse surface remains in viewport",
+      "pass": true,
+      "observed": {
+        "left": 632,
+        "right": 778,
+        "top": 278,
+        "bottom": 441,
+        "width": 146,
+        "height": 163
+      }
+    },
+    {
+      "name": "Escape closes and restores invocation focus",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f1db3d33d_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": true,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "Shift+F10 opens and anchors to target lower edge",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "true",
+        "controls": "f1db3d33d_surface",
+        "visible": true,
+        "targetPopup": "menu",
+        "targetExpanded": "true",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 288.5,
+          "right": 434.5,
+          "top": 294.25,
+          "bottom": 457.25,
+          "width": 146,
+          "height": 163
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "Context Menu key opens from focused target",
+      "pass": true,
+      "observed": {
+        "ck": {
+          "prevented": true,
+          "focused": true
+        },
+        "state": {
+          "found": true,
+          "expanded": "true",
+          "controls": "f1db3d33d_surface",
+          "visible": true,
+          "targetPopup": "menu",
+          "targetExpanded": "true",
+          "targetManaged": "true",
+          "menuRole": "menu",
+          "menuLabel": "Document actions",
+          "direction": "ltr",
+          "surfaceDirection": "ltr",
+          "rect": {
+            "left": 288.5,
+            "right": 434.5,
+            "top": 294.25,
+            "bottom": 457.25,
+            "width": 146,
+            "height": 163
+          },
+          "targetRect": {
+            "left": 288.5,
+            "right": 976.5,
+            "top": 258.25,
+            "bottom": 290.25,
+            "width": 688,
+            "height": 32
+          },
+          "activeTarget": false,
+          "result": "Last action: None"
+        }
+      }
+    },
+    {
+      "name": "MenuItem command callback executes",
+      "pass": true,
+      "observed": "Last action: Open"
+    },
+    {
+      "name": "MenuItem nested submenu composition works",
+      "pass": true,
+      "observed": {
+        "expanded": "true",
+        "visible": true,
+        "menuRole": "menu",
+        "menuLabel": "More document actions"
+      }
+    },
+    {
+      "name": "Escape closes the nested submenu before the parent menu",
+      "pass": true,
+      "observed": {
+        "nestedClosed": {
+          "expanded": "false",
+          "visible": false
+        },
+        "parent": {
+          "found": true,
+          "expanded": "true",
+          "controls": "f1db3d33d_surface",
+          "visible": true,
+          "targetPopup": "menu",
+          "targetExpanded": "true",
+          "targetManaged": "true",
+          "menuRole": "menu",
+          "menuLabel": "Document actions",
+          "direction": "ltr",
+          "surfaceDirection": "ltr",
+          "rect": {
+            "left": 632,
+            "right": 778,
+            "top": 278,
+            "bottom": 441,
+            "width": 146,
+            "height": 163
+          },
+          "targetRect": {
+            "left": 288.5,
+            "right": 976.5,
+            "top": 258.25,
+            "bottom": 290.25,
+            "width": 688,
+            "height": 32
+          },
+          "activeTarget": false,
+          "result": "Last action: Open"
+        }
+      }
+    },
+    {
+      "name": "RTL accessible name and portal direction",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "true",
+        "controls": "f6ae05def_surface",
+        "visible": true,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "عملیات سند",
+        "direction": "rtl",
+        "surfaceDirection": "rtl",
+        "rect": {
+          "left": 721,
+          "right": 867,
+          "top": 433,
+          "bottom": 562,
+          "width": 146,
+          "height": 129
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: Open"
+      }
+    },
+    {
+      "name": "native HTML RTL target exposes ContextMenu disclosure state",
+      "pass": true,
+      "observed": {
+        "haspopup": "menu",
+        "expanded": "true",
+        "controls": "f6ae05def_surface"
+      }
+    },
+    {
+      "name": "light theme tokens are active before switching",
+      "pass": true,
+      "observed": {
+        "theme": "light",
+        "background": "rgb(255, 255, 255)",
+        "foreground": "rgb(36, 36, 36)"
+      }
+    },
+    {
+      "name": "ContextMenu portal inherits dark theme tokens",
+      "pass": true,
+      "observed": {
+        "lightTheme": {
+          "theme": "light",
+          "background": "rgb(255, 255, 255)",
+          "foreground": "rgb(36, 36, 36)"
+        },
+        "darkTheme": {
+          "theme": "dark",
+          "background": "rgb(41, 41, 41)",
+          "foreground": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "name": "theme can return to light without stale menu state",
+      "pass": true
+    },
+    {
+      "name": "browser forced-colors and reduced-motion modes are active",
+      "pass": true,
+      "observed": {
+        "forced": true,
+        "reduced": true,
+        "transition": "0s",
+        "menuBackground": "rgb(0, 0, 0)",
+        "menuForeground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "reduced-motion removes Popover surface transition",
+      "pass": true,
+      "observed": {
+        "forced": true,
+        "reduced": true,
+        "transition": "0s",
+        "menuBackground": "rgb(0, 0, 0)",
+        "menuForeground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "ContextMenu remains visible under forced-colors emulation",
+      "pass": true,
+      "observed": {
+        "forced": true,
+        "reduced": true,
+        "transition": "0s",
+        "menuBackground": "rgb(0, 0, 0)",
+        "menuForeground": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "editable and explicit-ignore descendants retain native menus",
+      "pass": true,
+      "observed": [
+        {
+          "id": "contextmenu-editable",
+          "found": true,
+          "accepted": true,
+          "prevented": false
+        },
+        {
+          "id": "contextmenu-textarea",
+          "found": true,
+          "accepted": true,
+          "prevented": false
+        },
+        {
+          "id": "contextmenu-select",
+          "found": true,
+          "accepted": true,
+          "prevented": false
+        },
+        {
+          "id": "contextmenu-contenteditable",
+          "found": true,
+          "accepted": true,
+          "prevented": false
+        },
+        {
+          "id": "contextmenu-ignore",
+          "found": true,
+          "accepted": true,
+          "prevented": false
+        }
+      ]
+    },
+    {
+      "name": "editable exclusions do not open custom menu",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f22206224_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Container actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": true,
+        "result": "Last action: Open"
+      }
+    },
+    {
+      "name": "stationary touch opens after fallback delay",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "true",
+        "controls": "f687df71c_surface",
+        "visible": true,
+        "targetPopup": "menu",
+        "targetExpanded": "true",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 64.59375,
+          "right": 210.59375,
+          "top": 278.84375,
+          "bottom": 441.84375,
+          "width": 146,
+          "height": 163
+        },
+        "targetRect": {
+          "left": 49.59375,
+          "right": 340.40625,
+          "top": 259.84375,
+          "bottom": 291.84375,
+          "width": 290.8125,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "mobile touch menu fits viewport",
+      "pass": true,
+      "observed": {
+        "vp": {
+          "width": 390,
+          "height": 844
+        },
+        "rect": {
+          "left": 64.59375,
+          "right": 210.59375,
+          "top": 278.84375,
+          "bottom": 441.84375,
+          "width": 146,
+          "height": 163
+        }
+      }
+    },
+    {
+      "name": "synthetic click after long-press is suppressed",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "true",
+        "controls": "f687df71c_surface",
+        "visible": true,
+        "targetPopup": "menu",
+        "targetExpanded": "true",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 64.59375,
+          "right": 210.59375,
+          "top": 278.84375,
+          "bottom": 441.84375,
+          "width": 146,
+          "height": 163
+        },
+        "targetRect": {
+          "left": 49.59375,
+          "right": 340.40625,
+          "top": 259.84375,
+          "bottom": 291.84375,
+          "width": 290.8125,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "movement beyond 8px cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "fa4e0c80_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "pointerup cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f6da8ab3b_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "pointercancel cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f28308063_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "secondary pointer cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f3d523266_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "scroll cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f5063b5b9_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "window blur cancels pending hold",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f697e96f5_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "component disposal removes contextmenu listeners and pending long-press",
+      "pass": true,
+      "observed": {
+        "prevented": false,
+        "surfaceStillExists": false
+      }
+    },
+    {
+      "name": "native touch contextmenu wins fallback race",
+      "pass": true,
+      "observed": {
+        "nativeWins": true,
+        "state": {
+          "found": true,
+          "expanded": "true",
+          "controls": "f419489c5_surface",
+          "visible": true,
+          "targetPopup": "menu",
+          "targetExpanded": "true",
+          "targetManaged": "true",
+          "menuRole": "menu",
+          "menuLabel": "Document actions",
+          "direction": "ltr",
+          "surfaceDirection": "ltr",
+          "rect": {
+            "left": 303,
+            "right": 449,
+            "top": 277,
+            "bottom": 440,
+            "width": 146,
+            "height": 163
+          },
+          "targetRect": {
+            "left": 288.5,
+            "right": 976.5,
+            "top": 258.25,
+            "bottom": 290.25,
+            "width": 688,
+            "height": 32
+          },
+          "activeTarget": false,
+          "result": "Last action: None"
+        }
+      }
+    },
+    {
+      "name": "cancelled fallback does not reopen after dismissal",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f419489c5_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": true,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "viewport edge collision keeps menu inside viewport",
+      "pass": true,
+      "observed": {
+        "left": 1111,
+        "right": 1257,
+        "top": 729,
+        "bottom": 892,
+        "width": 146,
+        "height": 163
+      }
+    },
+    {
+      "name": "outside pointer closes menu",
+      "pass": true,
+      "observed": {
+        "found": true,
+        "expanded": "false",
+        "controls": "f419489c5_surface",
+        "visible": false,
+        "targetPopup": "menu",
+        "targetExpanded": "false",
+        "targetManaged": "true",
+        "menuRole": "menu",
+        "menuLabel": "Document actions",
+        "direction": "ltr",
+        "surfaceDirection": "ltr",
+        "rect": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0
+        },
+        "targetRect": {
+          "left": 288.5,
+          "right": 976.5,
+          "top": 258.25,
+          "bottom": 290.25,
+          "width": 688,
+          "height": 32
+        },
+        "activeTarget": false,
+        "result": "Last action: None"
+      }
+    },
+    {
+      "name": "no uncaught browser JavaScript exceptions",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "no failed application network responses",
+      "pass": true,
+      "observed": []
+    }
+  ],
+  "exceptions": [],
+  "browserVersion": {
+    "protocolVersion": "1.3",
+    "product": "Edg/159.0.4402.78",
+    "revision": "@61046c966d521af1a09faa023fb22cbcbb7fe70e",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "jsVersion": "15.9.17.7"
+  },
+  "networkErrors": [],
+  "optionalToolingErrors": [],
+  "hostUrl": "http://127.0.0.1:49615/compatibility/context-menus-server",
+  "cleanup": {
+    "browserStopped": true,
+    "appStopped": true
+  },
+  "completedAt": "2026-12-26T15:12:39.085Z",
+  "summary": {
+    "passed": 40,
+    "failed": 0,
+    "total": 40
+  }
+}

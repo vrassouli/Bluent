@@ -16,12 +16,12 @@ class ComponentDemoAuditTests(unittest.TestCase):
 
     def test_inventory_routes_each_public_candidate_or_records_exception(self) -> None:
         public = [row for row in self.ledger["families"] if row["classification"] == "public-candidate"]
-        self.assertEqual(len(public), 106)
+        self.assertEqual(len(public), 107)
         self.assertFalse(self.errors)
         self.assertEqual(self.ledger["counts"]["missing"], 0)
         self.assertEqual(self.ledger["counts"]["routeTagMissing"], 0)
         statuses = self.ledger["counts"]["publicStatuses"]
-        self.assertEqual(statuses.get("dedicated-route-direct-api-verified"), 102)
+        self.assertEqual(statuses.get("dedicated-route-direct-api-verified"), 103)
         self.assertEqual(statuses.get("dedicated-route-api-partial", 0), 0)
         self.assertEqual(statuses.get("owner-composed-context-verified"), 4)
         self.assertEqual(statuses.get("exception-review-required", 0), 0)
@@ -70,7 +70,7 @@ class ComponentDemoAuditTests(unittest.TestCase):
     def test_18_pilot_and_66_family_queue_remain_distinct_from_public_inventory(self) -> None:
         self.assertEqual(self.ledger["pilotCount"], 18)
         self.assertEqual(self.ledger["pilotFamilyQueueCount"], 66)
-        self.assertEqual(self.ledger["counts"]["publicCandidates"], 106)
+        self.assertEqual(self.ledger["counts"]["publicCandidates"], 107)
         self.assertEqual(self.ledger["pilotAcceptanceStatus"], "pilot_incomplete")
         self.assertEqual(self.ledger["decision"], "incomplete_not_accepted")
 

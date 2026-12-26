@@ -124,7 +124,7 @@ class PopoverBundleGateTests(unittest.TestCase):
         authored=(ROOT/"src/Bluent.UI.Scripts/src/Popover/Popover.ts").read_text(encoding="utf-8-sig")
         self.assertIn("this.syncManagedTriggerAriaObserver();", authored)
         self.assertIn("this._managedTriggerAriaObserver.observe(document.documentElement, {", authored)
-        self.assertIn("attributeFilter: ['aria-expanded']", authored)
+        self.assertIn("attributeFilter: ['aria-expanded', 'aria-haspopup', 'aria-controls']", authored)
         self.assertIn("this.isManagedTriggerMutation(mutation)", authored)
         self.assertIn("this.reconcileManagedTriggerAria()", authored)
         self.assertIn("private mutationNodesContain(nodes: NodeList, target: Element | null)", authored)
