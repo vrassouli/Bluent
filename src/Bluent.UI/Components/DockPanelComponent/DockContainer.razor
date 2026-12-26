@@ -1,3 +1,4 @@
+@using Bluent.UI.Components.SplitPanelComponent.Internal
 @inherits BluentUiComponentBase
 @namespace Bluent.UI.Components
 
@@ -56,7 +57,9 @@
                     OnClick="@Deactivate" />
         </div>
         <div class="content">
-            @ActivePanel.ChildContent
+            <CascadingValue Value="@((SplitPanel?)null)" IsFixed>
+                @ActivePanel.ChildContent
+            </CascadingValue>
         </div>
     }
 </div>

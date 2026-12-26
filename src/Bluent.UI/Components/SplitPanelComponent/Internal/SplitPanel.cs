@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bluent.UI.Components.SplitPanelComponent.Internal;
 
@@ -12,6 +13,20 @@ public class SplitPanel : ComponentBase
     [CascadingParameter] public SplitPanelContainer Container { get; set; } = default!;
 
     private string AreaClass => $"{SplitArea}-panel".ToLowerInvariant();
+    private bool IsCollapsed => SplitArea != SplitArea.Center && Container.GetCollapsed(SplitArea);
+    private bool IsFloatingOverlay => SplitArea != SplitArea.Center && Floating && !IsCollapsed;
+
+    private string PanelClass
+    {
+        get
+        {
+            var canResize = Container.GetCanResize(SplitArea);
+            if (IsFloatingOverlay)
+                return $"split-panel {AreaClass} floating{(canResize ? " resizable" : string.Empty)}";
+
+            return $"split-panel {AreaClass} {(canResize ? "resizable" : string.Empty)}";
+        }
+    }
 
     private string? SizeStyle
     {
@@ -19,10 +34,9 @@ public class SplitPanel : ComponentBase
         {
             var styles = new List<string>();
             var isBlockAxis = SplitArea is SplitArea.Header or SplitArea.Footer or SplitArea.Top or SplitArea.Bottom;
+            var isCollapsed = IsCollapsed;
 
-            var isCollapsed = SplitArea != SplitArea.Center && Container.GetCollapsed(SplitArea);
-
-            if (!Floating && !isCollapsed && Size.HasValue)
+            if (!isCollapsed && Size.HasValue)
                 styles.Add($"{(isBlockAxis ? "height" : "width")}:{Size.Value}px");
 
             var minSize = isCollapsed ? 0 : Container.GetAreaMin(SplitArea);
@@ -40,6 +54,9 @@ public class SplitPanel : ComponentBase
             if (maxSize.HasValue)
                 styles.Add($"{(isBlockAxis ? "max-height" : "max-width")}:{maxSize.Value}px");
 
+            if (IsFloatingOverlay)
+                styles.Add($"--bui-floating-z-offset:{Container.GetFloatingStackOrder(SplitArea)}");
+
             return styles.Count == 0 ? null : string.Join(";", styles);
         }
     }
@@ -54,22 +71,32 @@ public class SplitPanel : ComponentBase
 
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
-        var seq = -1;
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "id", Container.GetAreaId(SplitArea));
+        builder.AddAttribute(2, "class", PanelClass);
+        builder.AddAttribute(3, "style", SizeStyle);
 
-        builder.OpenElement(++seq, "div");
-        builder.AddAttribute(++seq, "id", Container.GetAreaId(SplitArea));
-        builder.AddAttribute(++seq, "class", $"split-panel {AreaClass} {(Container.GetCanResize(SplitArea) ? "resizable" : string.Empty)}");
-        builder.AddAttribute(++seq, "style", SizeStyle);
-        builder.OpenComponent<CascadingValue<SplitPanel>>(++seq);
-        builder.AddAttribute(++seq, nameof(CascadingValue<>.IsFixed), true);
-        builder.AddAttribute(++seq, nameof(CascadingValue<>.Value), this);
-        builder.AddAttribute(++seq, nameof(CascadingValue<>.ChildContent),
+        if (IsFloatingOverlay)
+        {
+            builder.AddAttribute(4, "onpointerdown",
+                EventCallback.Factory.Create<PointerEventArgs>(this, OnFloatingInteraction));
+            builder.AddAttribute(5, "onfocusin",
+                EventCallback.Factory.Create<FocusEventArgs>(this, OnFloatingFocus));
+        }
+
+        builder.OpenComponent<CascadingValue<SplitPanel>>(6);
+        builder.AddAttribute(7, nameof(CascadingValue<>.IsFixed), true);
+        builder.AddAttribute(8, nameof(CascadingValue<>.Value), this);
+        builder.AddAttribute(9, nameof(CascadingValue<>.ChildContent),
             (RenderFragment)(cascadeBuilder => { cascadeBuilder.AddContent(0, ChildContent); }));
         builder.CloseComponent();
         builder.CloseElement();
 
         base.BuildRenderTree(builder);
     }
+
+    private void OnFloatingInteraction(PointerEventArgs _) => Container.BringFloatingToFront(SplitArea);
+    private void OnFloatingFocus(FocusEventArgs _) => Container.BringFloatingToFront(SplitArea);
 
     public void SetAllowResize(bool allow) => Container.SetAllowResize(SplitArea, allow);
     public void ResetSize() => Container.ResetSize(SplitArea);

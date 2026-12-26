@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+### SplitPanel / DockPanel (#769) — workspace-level floating overlay
+
+- Separate `SplitPanelContainer` into a normal CSS Grid layout layer (`Center`, `Header`, `Footer`, `StartSide`, `EndSide`, and pinned regions) and a `SplitPanelContainer`-owned floating overlay layer for floating `DockContainer` regions (`Start`, `End`, `Top`, `Bottom`), removing floating panels from Grid track sizing so `Center` retains its full workspace geometry.
+- Anchor floating overlays to the workspace content grid area (`grid-row: 2 / span 3; grid-column: 2 / span 3`) using logical CSS positioning (`inset-inline-start`, `inset-inline-end`, `inset-block-start`, `inset-block-end`) so `Header`, `Footer`, and persistent `StartSide`/`EndSide` rails remain outside the overlay in both LTR and RTL without global portals or new global z-index tokens.
+- Track Pinned and Floating dimensions independently inside `SplitPanelContainer`, preserving `*MinSize`/`*MaxSize` clamping across pointer and keyboard resizing and restoring each mode's dimension across Pinned/Floating transitions without altering `Center` or neighboring Grid tracks.
+- Add deterministic multi-overlay stacking (`--zIndexFloatingContainer` + `--bui-floating-z-offset`) with bring-to-front on pointer down, focusin, pointer resize, and keyboard resize while keeping exposed `Center` surfaces directly interactive.
+- Isolate nested dock hosts by breaking the cascading `SplitPanel` inside `DockContainer` child content, synchronize `DockName` switches from `IDockService` without mutating `[Parameter] DockMode`, and clear floating/resize/size state on disposal.
+- Preserve all existing public APIs (`SplitPanelContainer`, `DockContainer`, `DockPanel`, `DockBar`, `IDockService`, `SplitArea`) and standalone non-SplitPanel floating fallback. Add unit/renderer regression tests, production InteractiveServer Chrome/Edge browser verification (22/22 each), canonical docs/design contracts, and retained evidence.
+- This is unreleased `bluent-v3` work only. No 2.x API, package, branch, or release is changed.
+
 ### ContextMenu (#768) — native context invocation and touch fallback
 
 - Add the unreleased v3 `ContextMenu` composition component with required `ChildContent` and `Items` slots. It reuses Popover positioning/lifecycle and MenuList/MenuItem semantics rather than introducing a second menu system.

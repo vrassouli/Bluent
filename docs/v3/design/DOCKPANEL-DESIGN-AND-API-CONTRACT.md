@@ -25,7 +25,7 @@ The component family is deliberately composed rather than presented as one monol
 - DockBar owns the panel-selection command group and delegates activation to IDockService.
 - DockContainer owns the active panel presentation, header actions and the transition between Pinned/Floating.
 - DockService owns the active panel, registration and mode per named dock area.
-- SplitPanel owns region geometry, constraints, resizing and its keyboard/pointer behavior.
+- SplitPanel owns region geometry, workspace-level floating overlay layering, constraints, resizing, multi-overlay stacking and its keyboard/pointer behavior.
 - Popover and MenuList continue to own menu positioning, traversal, dismissal and menu focus.
 
 There is one active panel per named dock area. Switching panels does not create a second dock area. Moving an active panel deactivates its old slot, moves its registration and activates it in the new slot. Disposal unregisters it and clears the active reference only if that panel owns the slot.
@@ -42,7 +42,7 @@ This is not a tablist. Panel switching behaves as a set of commands that changes
 
 When a panel is active, expose role=region and aria-label sourced from the panel title. The header has a named More actions menu trigger and a panel-specific Close name. The existing MenuList/Popover pair remains the only menu interaction owner. An inactive container does not create an empty landmark.
 
-Floating is a non-modal overlay inside the associated SplitPanel region. It is not a dialog, popup window or focus-trapped surface. Escape dismisses the open menu through Popover; it does not implicitly dismiss the dock panel. Pinned keeps the panel in its SplitPanel region.
+Floating is a non-modal workspace-level overlay owned by the enclosing `SplitPanelContainer` (anchored to its workspace content grid area, outside normal Grid track allocation, below `Header`, above `Footer`, and inside persistent `StartSide`/`EndSide` rails). It is not a dialog, popup window, global portal, or focus-trapped surface. Escape dismisses the open menu through Popover; it does not implicitly dismiss the dock panel. Pinned keeps the panel in normal SplitPanel Grid track allocation.
 
 ### RTL and responsive behavior
 
@@ -89,3 +89,13 @@ Issue [#662](https://github.com/vrassouli/Bluent/issues/662) corrects the built-
 The editable engineering design is on the owned **Bluent v3 Design System** Penpot Page 135 (`d4e4783c-f3fd-80a3-8009-1fcaf672f447`), board **#662 · DockContainer title foreground contrast · AI REVIEWED DRAFT** (`7a328fe9-730b-808a-8009-1ffc2d210d13`). The board contrasts Light `#242424` on `#fafafa` (14.87:1) and Dark `#ffffff` on `#1f1f1f` (16.48:1). It records the existing Button ownership of action states, RTL/nested parity, and the consumer-owned `HeaderContent` boundary. The artifact is an AI-reviewed engineering design draft, not an independent human designer signature or pixel-diff certification.
 
 The fix changes no public API or runtime behavior: only the default title foreground is made explicit. Custom `HeaderContent`, More/Close buttons, active-panel state, and header surface remain owned by their existing consumers/primitives.
+
+## Workspace-level floating overlay follow-up (#769)
+
+Issue [#769](https://github.com/vrassouli/Bluent/issues/769) completes the separation between Pinned Grid layout and Floating workspace overlays without changing any public `DockContainer`, `DockPanel`, `DockBar`, `IDockService`, or `SplitPanelContainer` API:
+
+- **Design reference:** Owned **Bluent v3 Design System** Penpot Page 137 (`7a328fe9-730b-808a-8009-1ff9e5f8e0ab`), board `#769 · Workspace-level floating overlay · AI engineering proposal` (`be0cce50-6da6-80bd-8009-27c937394b6f`).
+- **SplitPanel-owned overlay:** When a `DockContainer` enters `DockMode.Floating` inside a `SplitPanelContainer`, its enclosing `SplitPanel` enters `.floating` and renders out of normal CSS Grid track allocation, anchored to the workspace content grid area (`grid-row: 2 / span 3; grid-column: 2 / span 3`). `Center` retains its exact geometry, and `Header`, `Footer`, `StartSide`, and `EndSide` remain outside the overlay.
+- **Standalone fallback:** Outside a `SplitPanelContainer`, `.bui-dock-container.floating` preserves its existing standalone absolute-positioning fallback inside its local host.
+- **Nested dock isolation:** `DockContainer.razor` breaks the cascading `SplitPanel` (`Value="@((SplitPanel?)null)"`) around `@ActivePanel.ChildContent` so nested `DockContainer` instances cannot mutate an outer `SplitPanel`.
+- **Clean `DockName` switching and disposal:** `DockContainer` reads the service-backed mode when `DockName` changes without mutating `[Parameter] DockMode` internally, resets stale region size/floating state, and clears `SplitPanel` floating/resize/size state on disposal.

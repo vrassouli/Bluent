@@ -1,4 +1,4 @@
-﻿@page "/components/dock-panels"
+@page "/components/dock-panels"
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @using Bluent.UI.Components
 @namespace Bluent.UI.Demo.Pages.Components
@@ -14,7 +14,7 @@
         <h1>DockPanel</h1>
         <p class="mb-5 text-body-secondary">
             Compose named tool areas with DockBar and DockContainer. Switch panels, move them between areas,
-            pin or float content, and keep the workspace geometry owned by SplitPanel.
+            pin or float content as workspace-level overlays, and keep the workspace geometry owned by SplitPanel.
         </p>
 
         <section class="dock-demo-toolbar mb-4 p-3 border rounded-3" role="group" aria-label="DockPanel showcase settings">
@@ -29,8 +29,8 @@
                 <Button Text="Activate dynamic panel" Appearance="ButtonAppearance.Subtle" Disabled="@(!_showDynamicPanel)" OnClick="ActivateDynamicPanel" />
             </div>
             <p class="small text-body-secondary mt-2 mb-0">
-                Compact is a host composition choice, not a DockPanel parameter. Floating changes are shared by all
-                containers using the same DockName.
+                Compact is a host composition choice, not a DockPanel parameter. Floating panels overlay the SplitPanel
+                workspace without shrinking Center; floating changes are shared by all containers using the same DockName.
             </p>
         </section>
 
@@ -148,8 +148,8 @@
                                         <strong>DockPanel ownership</strong>
                                         <p class="small text-body-secondary mt-2 mb-0">
                                             DockBar owns native toggle actions; DockContainer renders the active panel;
-                                            DockService owns registrations and active state; SplitPanel owns constraints
-                                            and resize behavior.
+                                            DockService owns registrations and active state; SplitPanel owns constraints,
+                                            workspace-level floating overlay stacking, and independent pinned/floating resize behavior.
                                         </p>
                                     </div>
                                 }
@@ -522,6 +522,14 @@
             grid-column: 1;
             grid-row: 6;
             min-inline-size: 0;
+        }
+
+        .dock-demo-split > .split-panel.floating {
+            grid-column: 1;
+            grid-row: 3;
+            inset: 0;
+            max-inline-size: 100%;
+            max-block-size: 100%;
         }
 
         .dock-demo-split .panel-resizer {

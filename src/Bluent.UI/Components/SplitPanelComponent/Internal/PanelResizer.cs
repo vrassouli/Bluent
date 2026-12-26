@@ -24,27 +24,6 @@ public class PanelResizer : BluentUiComponentBase, IPointerUpEventHandler, IPoin
 
     private string AreaClass => $"{SplitArea}-resizer".ToLowerInvariant();
 
-
-    private string? PositionStyle
-    {
-        get
-        {
-            if (!Floating || Size is null)
-                return null;
-
-            var property = SplitArea switch
-            {
-                SplitArea.Header or SplitArea.Top => "top",
-                SplitArea.Footer or SplitArea.Bottom => "bottom",
-                SplitArea.Start or SplitArea.StartSide => "inset-inline-start",
-                SplitArea.End or SplitArea.EndSide => "inset-inline-end",
-                _ => throw new ArgumentOutOfRangeException(nameof(SplitArea))
-            };
-
-            return $"{property}:{Size}px";
-        }
-    }
-
     protected override void OnInitialized()
     {
         if (Container == null!)
@@ -126,32 +105,31 @@ public class PanelResizer : BluentUiComponentBase, IPointerUpEventHandler, IPoin
 
         builder.OpenElement(0, "div");
         builder.AddAttribute(1, "class", $"panel-resizer {AreaClass}");
-        builder.AddAttribute(2, "style", PositionStyle);
-        builder.AddAttribute(3, "role", "separator");
-        builder.AddAttribute(4, "tabindex", currentSize.HasValue ? 0 : -1);
-        builder.AddAttribute(5, "aria-orientation", Container.GetSeparatorOrientation(SplitArea));
-        builder.AddAttribute(6, "aria-label", Localizer[$"Resize{SplitArea}"].Value);
-        builder.AddAttribute(7, "aria-controls", Container.GetAreaId(SplitArea));
-        builder.AddAttribute(8, "aria-valuemin", minimum);
+        builder.AddAttribute(2, "role", "separator");
+        builder.AddAttribute(3, "tabindex", currentSize.HasValue ? 0 : -1);
+        builder.AddAttribute(4, "aria-orientation", Container.GetSeparatorOrientation(SplitArea));
+        builder.AddAttribute(5, "aria-label", Localizer[$"Resize{SplitArea}"].Value);
+        builder.AddAttribute(6, "aria-controls", Container.GetAreaId(SplitArea));
+        builder.AddAttribute(7, "aria-valuemin", minimum);
 
         if (maximum.HasValue)
-            builder.AddAttribute(9, "aria-valuemax", maximum.Value);
+            builder.AddAttribute(8, "aria-valuemax", maximum.Value);
 
         if (currentSize.HasValue)
         {
-            builder.AddAttribute(10, "aria-valuenow", currentSize.Value);
-            builder.AddAttribute(11, "aria-valuetext", Localizer["SizePixels", currentSize.Value].Value);
+            builder.AddAttribute(9, "aria-valuenow", currentSize.Value);
+            builder.AddAttribute(10, "aria-valuetext", Localizer["SizePixels", currentSize.Value].Value);
         }
 
-        builder.AddAttribute(12, "onpointerdown",
+        builder.AddAttribute(11, "onpointerdown",
             EventCallback.Factory.Create<PointerEventArgs>(this, OnPointerDown));
-        builder.AddAttribute(13, "onkeydown",
+        builder.AddAttribute(12, "onkeydown",
             EventCallback.Factory.Create<KeyboardEventArgs>(this, OnKeyDown));
-        builder.AddElementReferenceCapture(14, element => _separatorElement = element);
+        builder.AddElementReferenceCapture(13, element => _separatorElement = element);
 
-        builder.OpenElement(15, "span");
-        builder.AddAttribute(16, "class", "panel-resizer-handle");
-        builder.AddAttribute(17, "aria-hidden", "true");
+        builder.OpenElement(14, "span");
+        builder.AddAttribute(15, "class", "panel-resizer-handle");
+        builder.AddAttribute(16, "aria-hidden", "true");
         builder.CloseElement();
         builder.CloseElement();
 

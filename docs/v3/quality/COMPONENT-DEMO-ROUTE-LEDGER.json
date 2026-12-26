@@ -4109,7 +4109,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "00323fe6e5902dde8cd7c3684ce4106790ebcb3ab5e83b403edecde010fb65fb",
+      "sourceSha256": "602c791a09b3e15dcc5c000b689b917784d5fcfea55935ea7c5cf3d74a29ea2c",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockContainer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9570,7 +9570,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/Internal/PanelResizer.cs",
       "sourceExists": true,
-      "sourceSha256": "0e2a42b92108f4d03eec8bfb985875614524e6e3e0352ae4eadc6bee7fbcbafa",
+      "sourceSha256": "2b68c1bfb11a7e1b0c73f93d8823f4e06ff6b6c1d4764e4933a186322e7085af",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelComponent.Internal.PanelResizer",
       "apiParameters": [
         "AdditionalAttributes",
@@ -9689,7 +9689,7 @@
       "sourceKind": "csharp",
       "source": "src/Bluent.UI/Components/SplitPanelComponent/Internal/SplitPanel.cs",
       "sourceExists": true,
-      "sourceSha256": "a8eee64e230bf58d9249530bda3ee1088201bcdf710842bb244a80f55c49d098",
+      "sourceSha256": "8371aff9403f6eee3ba51b3217d0cf2bb350163b35a94885b16eade82c9f8f47",
       "contractKey": "Bluent.UI::Bluent.UI.Components.SplitPanelComponent.Internal.SplitPanel",
       "apiParameters": [
         "ChildContent",
