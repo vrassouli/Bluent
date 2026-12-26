@@ -30,6 +30,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.6] - 2026-12-26
+
+> **Prerelease (`beta`).** Incremental Bluent v3 prerelease on `bluent-v3`, targeting `.NET 10`. This is not a stable 3.0.0 release.
+
+### Added
+
+- **ContextMenu (#768):** Added the public `Bluent.UI.Components.ContextMenu` API with native `contextmenu` invocation for mouse/keyboard and a cancellable long-press fallback for touch. It composes the existing Popover/MenuList infrastructure, preserves browser-owned form/contenteditable context menus, and supports nested menus, focus restoration, RTL, Light/Dark themes, viewport collision handling, and dynamic child content. The showcase is available at `/components/context-menus`.
+- **Synchronized NuGet packages:** All five public packages are released together at `3.0.0-beta.6`:
+
+| Package ID | Version |
+| --- | --- |
+| `Bluent.UI.Core` | `3.0.0-beta.6` |
+| `Bluent.UI` | `3.0.0-beta.6` |
+| `Bluent.UI.Charts` | `3.0.0-beta.6` |
+| `Bluent.UI.Diagrams` | `3.0.0-beta.6` |
+| `Bluent.UI.Utilities` | `3.0.0-beta.6` |
+
+- **Known validation limits:** Touch behavior was exercised with synthetic Pointer Events and an emulated mobile viewport, not physical touch hardware. Forced-colors/reduced-motion checks are browser emulations; native OS contrast, spoken screen-reader acceptance, pixel-diff certification, and independent human designer sign-off are not claimed.
+
 ## [3.0.0-beta.5] - 2026-12-26
 
 > **Prerelease (`beta`).** Patch prerelease on `bluent-v3` targeting `.NET 10` with synchronized packages (`Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams`, `Bluent.UI.Utilities`).
