@@ -83,6 +83,14 @@
   }
 }
 
+.bui-split-panel > .split-panel.floating .bui-dock-container.floating {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 .bui-dock-bar {
   display: flex;
   align-items: center;

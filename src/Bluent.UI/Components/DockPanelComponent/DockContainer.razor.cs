@@ -1,6 +1,7 @@
 using Bluent.UI.Components.DockPanelComponent.Resources;
 using Bluent.UI.Components.SplitPanelComponent.Internal;
 using Bluent.UI.Interops.Abstractions;
+using Bluent.UI.Services;
 using Bluent.UI.Services.Abstractions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -36,6 +37,9 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         Localizer["ClosePanel"].Value,
         ActivePanel?.Title ?? string.Empty);
 
+    private DockMode GetServiceDockMode() =>
+        DockService is DockService service ? service.GetDockMode(DockName) : DockMode;
+
     protected override Task OnInitializedAsync()
     {
         DockService.PanelActivated += OnPanelActivated;
@@ -45,12 +49,21 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         DockService.PanelStateHasChanged += OnPanelStateHasChanged;
         DockService.PanelDockModeChanged += OnPanelDockModeChanged;
 
-        _dockMode = DockMode;
         _lastParameterDockMode = DockMode;
         _lastParameterDockName = DockName;
         _hasObservedParameters = true;
-        DockService.SetDockMode(DockName, DockMode);
-        SplitPanel?.SetCollapsed(ActivePanel is null);
+
+        if (DockMode != DockMode.Pinned)
+        {
+            _dockMode = DockMode;
+            DockService.SetDockMode(DockName, DockMode);
+        }
+        else
+        {
+            _dockMode = GetServiceDockMode();
+        }
+
+        SyncSplitPanelState();
 
         return base.OnInitializedAsync();
     }
@@ -61,31 +74,44 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         {
             _lastParameterDockMode = DockMode;
             _lastParameterDockName = DockName;
-            _dockMode = DockMode;
             _hasObservedParameters = true;
-            DockService.SetDockMode(DockName, DockMode);
-            SplitPanel?.SetFloating(DockMode == DockMode.Floating);
-            SplitPanel?.SetCollapsed(ActivePanel is null);
+
+            if (DockMode != DockMode.Pinned)
+            {
+                _dockMode = DockMode;
+                DockService.SetDockMode(DockName, DockMode);
+            }
+            else
+            {
+                _dockMode = GetServiceDockMode();
+            }
+
+            SyncSplitPanelState();
         }
         else if (!string.Equals(_lastParameterDockName, DockName, StringComparison.Ordinal))
         {
+            var modeParameterChanged = _lastParameterDockMode != DockMode;
             _lastParameterDockName = DockName;
             _lastParameterDockMode = DockMode;
-            _dockMode = DockMode;
-            DockService.SetDockMode(DockName, DockMode);
-            SplitPanel?.SetFloating(DockMode == DockMode.Floating);
-            SplitPanel?.SetCollapsed(ActivePanel is null);
+            _size = null;
+            SplitPanel?.ResetSize();
+
+            if (modeParameterChanged)
+            {
+                _dockMode = DockMode;
+                DockService.SetDockMode(DockName, DockMode);
+            }
+            else
+            {
+                _dockMode = GetServiceDockMode();
+            }
+
+            SyncSplitPanelState();
         }
         else if (_lastParameterDockMode != DockMode)
         {
             _lastParameterDockMode = DockMode;
             ApplyDockMode(DockMode);
-        }
-        else
-        {
-            // An unchanged parent parameter must not undo an interactive mode change
-            // when DockModeChanged is not bound.
-            DockMode = _dockMode;
         }
 
         base.OnParametersSet();
@@ -134,6 +160,25 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         DockService.PanelStateHasChanged -= OnPanelStateHasChanged;
         DockService.PanelDockModeChanged -= OnPanelDockModeChanged;
 
+        if (SplitPanel is not null)
+        {
+            try
+            {
+                SplitPanel.SetFloating(false);
+                SplitPanel.SetCollapsed(false);
+                SplitPanel.SetAllowResize(true);
+                SplitPanel.ResetSize();
+            }
+            catch (ObjectDisposedException)
+            {
+                // The parent SplitPanelContainer may already be disposing.
+            }
+            catch (InvalidOperationException)
+            {
+                // Ignore if the parent renderer is already tearing down.
+            }
+        }
+
         await base.DisposeAsync();
     }
 
@@ -147,21 +192,24 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         if (ActivePanel is not null)
             yield return "open";
 
-        if (SplitPanel is not null && DockMode == DockMode.Floating)
+        if (_dockMode == DockMode.Floating)
         {
             yield return "floating";
 
-            if (SplitPanel.SplitArea is SplitArea.Header or SplitArea.Top)
-                yield return "top-aligned";
+            if (SplitPanel is not null)
+            {
+                if (SplitPanel.SplitArea is SplitArea.Header or SplitArea.Top)
+                    yield return "top-aligned";
 
-            if (SplitPanel.SplitArea is SplitArea.Footer or SplitArea.Bottom)
-                yield return "bottom-aligned";
+                if (SplitPanel.SplitArea is SplitArea.Footer or SplitArea.Bottom)
+                    yield return "bottom-aligned";
 
-            if (SplitPanel.SplitArea is SplitArea.Start or SplitArea.StartSide)
-                yield return "start-aligned";
+                if (SplitPanel.SplitArea is SplitArea.Start or SplitArea.StartSide)
+                    yield return "start-aligned";
 
-            if (SplitPanel.SplitArea is SplitArea.End or SplitArea.EndSide)
-                yield return "end-aligned";
+                if (SplitPanel.SplitArea is SplitArea.End or SplitArea.EndSide)
+                    yield return "end-aligned";
+            }
         }
     }
 
@@ -169,21 +217,6 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
     {
         foreach (var style in base.GetStyles())
             yield return style;
-
-        var size = SplitPanel?.GetSize();
-        if (SplitPanel is null ||
-            size is null ||
-            DockMode != DockMode.Floating ||
-            ActivePanel is null)
-        {
-            yield break;
-        }
-
-        if (SplitPanel.SplitArea is SplitArea.Header or SplitArea.Top or SplitArea.Bottom or SplitArea.Footer)
-            yield return ("block-size", $"{size}px");
-
-        if (SplitPanel.SplitArea is SplitArea.Start or SplitArea.StartSide or SplitArea.End or SplitArea.EndSide)
-            yield return ("inline-size", $"{size}px");
     }
 
     private void ChangeDock(string name)
@@ -213,9 +246,27 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
     private void ApplyDockMode(DockMode mode)
     {
         _dockMode = mode;
-        DockMode = mode;
         DockService.SetDockMode(DockName, mode);
-        SplitPanel?.SetFloating(mode == DockMode.Floating);
+        SyncSplitPanelState();
+    }
+
+    private void SyncSplitPanelState()
+    {
+        if (SplitPanel is null)
+            return;
+
+        var activePanel = ActivePanel;
+        SplitPanel.SetFloating(_dockMode == DockMode.Floating);
+        SplitPanel.SetCollapsed(activePanel is null);
+        SplitPanel.SetAllowResize(activePanel is not null);
+
+        if (_dockMode == DockMode.Floating && activePanel is not null)
+        {
+            if (SplitPanel.GetSize() is null)
+                SplitPanel.SetSize(_size ?? DefaultSize);
+
+            _size = SplitPanel.GetSize();
+        }
     }
 
     private void OnPanelDeactivated(object? sender, DockAreaUpdateEventArgs e) => DockPanelUpdate(e);
@@ -238,8 +289,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
                 return;
 
             _dockMode = changedMode;
-            DockMode = changedMode;
-            SplitPanel?.SetFloating(changedMode == DockMode.Floating);
+            SyncSplitPanelState();
             await UpdateSplitPanel();
         });
     }
@@ -264,27 +314,29 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             return;
 
         var activePanel = ActivePanel;
+        SplitPanel.SetFloating(_dockMode == DockMode.Floating);
         SplitPanel.SetCollapsed(activePanel is null);
         SplitPanel.SetAllowResize(activePanel is not null);
 
-        // Static SSR renders the initial state but must not measure the DOM.
-        if (!RendererInfo.IsInteractive)
-            return;
-
         if (activePanel is null)
         {
-            SplitPanel.ResetSize();
-            _size = null;
             StateHasChanged();
             return;
         }
 
-        if (DockMode == DockMode.Floating)
+        if (_dockMode == DockMode.Floating)
         {
             if (SplitPanel.GetSize() is null)
                 SplitPanel.SetSize(_size ?? DefaultSize);
 
             _size = SplitPanel.GetSize();
+            StateHasChanged();
+            return;
+        }
+
+        // Static SSR renders the initial state but must not measure the DOM.
+        if (!RendererInfo.IsInteractive)
+        {
             StateHasChanged();
             return;
         }
@@ -330,7 +382,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         if (_disposed)
             return Task.CompletedTask;
 
-        if (DockMode == DockMode.Floating)
+        if (_dockMode == DockMode.Floating)
         {
             var size = SplitPanel?.GetSize();
             if (size != _size)

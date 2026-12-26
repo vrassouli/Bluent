@@ -17,14 +17,18 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
     private double _resizeDeltaY;
     private int? _resizeTargetSize;
     private bool _resizeIsRtl;
+    private bool _resizeIsFloating;
     private bool _pointerUpHandlerRegistered;
     private bool _pointerMoveHandlerRegistered;
     private readonly Dictionary<SplitArea, bool?> _allowResizes = new();
     private readonly Dictionary<SplitArea, bool?> _floatings = new();
     private readonly Dictionary<SplitArea, bool> _collapsed = new();
     private readonly Dictionary<SplitArea, int?> _sizes = new();
+    private readonly Dictionary<SplitArea, int?> _floatingSizes = new();
     private readonly Dictionary<SplitArea, int?> _measuredSizes = new();
+    private readonly Dictionary<SplitArea, int?> _floatingMeasuredSizes = new();
     private readonly Dictionary<SplitArea, bool> _directions = new();
+    private readonly List<SplitArea> _floatingOrder = new();
 
     private static readonly SplitArea[] ResizableAreas =
     [
@@ -182,13 +186,18 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
         _resizeDeltaX = 0;
         _resizeDeltaY = 0;
         _resizeIsRtl = false;
+        _resizeIsFloating = GetFloating(area);
+
+        if (_resizeIsFloating)
+            BringFloatingToFront(area);
 
         _resizeTargetSize = GetSize(area);
         var rect = await DomHelper.GetBoundingClientRectAsync($"#{Id}>#{GetAreaId(area)}");
         if (rect is not null)
         {
-            _resizeTargetSize ??= GetMeasuredDimension(area, rect);
-            _measuredSizes[area] = GetMeasuredDimension(area, rect);
+            var measured = GetMeasuredDimension(area, rect);
+            _resizeTargetSize ??= measured;
+            SetMeasuredSize(area, rect);
             _resizeIsRtl = string.Equals(rect.Direction, "rtl", StringComparison.OrdinalIgnoreCase);
             _directions[area] = _resizeIsRtl;
         }
@@ -214,36 +223,54 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
             return false;
 
         var size = ClampSize(_resizeArea, requested.Value);
-        if (_sizes.GetValueOrDefault(_resizeArea) == size)
+        var store = _resizeIsFloating ? _floatingSizes : _sizes;
+        if (store.GetValueOrDefault(_resizeArea) == size)
             return false;
 
-        _sizes[_resizeArea] = size;
+        store[_resizeArea] = size;
         return true;
     }
 
-    internal int? GetSize(SplitArea area) => _sizes.GetValueOrDefault(area);
+    internal int? GetSize(SplitArea area) =>
+        GetFloating(area) ? _floatingSizes.GetValueOrDefault(area) : _sizes.GetValueOrDefault(area);
+
     internal void SetMeasuredSize(SplitArea area, DomRect rect)
     {
-        _measuredSizes[area] = GetMeasuredDimension(area, rect);
+        var measured = GetMeasuredDimension(area, rect);
+        if (GetFloating(area))
+            _floatingMeasuredSizes[area] = measured;
+        else
+            _measuredSizes[area] = measured;
+
         _directions[area] = string.Equals(rect.Direction, "rtl", StringComparison.OrdinalIgnoreCase);
     }
 
     internal int? GetCurrentSize(SplitArea area)
     {
-        var size = GetSize(area) ?? _measuredSizes.GetValueOrDefault(area);
+        var isFloating = GetFloating(area);
+        var size = isFloating
+            ? _floatingSizes.GetValueOrDefault(area) ?? _floatingMeasuredSizes.GetValueOrDefault(area)
+            : _sizes.GetValueOrDefault(area) ?? _measuredSizes.GetValueOrDefault(area);
         return size.HasValue ? ClampSize(area, size.Value) : null;
     }
 
     public void SetSize(SplitArea area, int size)
     {
         EnsureResizableArea(area);
-        _sizes[area] = ClampSize(area, size);
+        var clamped = ClampSize(area, size);
+        if (GetFloating(area))
+            _floatingSizes[area] = clamped;
+        else
+            _sizes[area] = clamped;
         StateHasChanged();
     }
 
     internal void SetAllowResize(SplitArea area, bool allow)
     {
         EnsureResizableArea(area);
+        if (_allowResizes.GetValueOrDefault(area) == allow)
+            return;
+
         _allowResizes[area] = allow;
         StateHasChanged();
     }
@@ -252,6 +279,9 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
     {
         EnsureResizableArea(area);
         _sizes[area] = null;
+        _floatingSizes[area] = null;
+        _measuredSizes.Remove(area);
+        _floatingMeasuredSizes.Remove(area);
         StateHasChanged();
     }
 
@@ -260,11 +290,57 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
     internal void SetFloating(SplitArea area, bool floating)
     {
         EnsureResizableArea(area);
+        var changed = GetFloating(area) != floating;
         _floatings[area] = floating;
-        StateHasChanged();
+
+        if (floating && !GetCollapsed(area))
+        {
+            _floatingOrder.Remove(area);
+            _floatingOrder.Add(area);
+        }
+        else if (!floating)
+        {
+            _floatingOrder.Remove(area);
+        }
+
+        if (changed)
+            StateHasChanged();
     }
 
     internal bool GetFloating(SplitArea area) => _floatings.GetValueOrDefault(area) ?? false;
+
+    internal void BringFloatingToFront(SplitArea area)
+    {
+        if (area == SplitArea.Center || !GetFloating(area) || GetCollapsed(area))
+            return;
+
+        if (_floatingOrder.Count > 0 && _floatingOrder[^1] == area)
+            return;
+
+        _floatingOrder.Remove(area);
+        _floatingOrder.Add(area);
+        StateHasChanged();
+    }
+
+    internal int GetFloatingStackOrder(SplitArea area)
+    {
+        var index = _floatingOrder.IndexOf(area);
+        if (index >= 0)
+            return index;
+
+        return area switch
+        {
+            SplitArea.Top => 0,
+            SplitArea.Bottom => 1,
+            SplitArea.Start => 2,
+            SplitArea.End => 3,
+            SplitArea.Header => 4,
+            SplitArea.Footer => 5,
+            SplitArea.StartSide => 6,
+            SplitArea.EndSide => 7,
+            _ => 0
+        };
+    }
 
     internal void SetCollapsed(SplitArea area, bool collapsed)
     {
@@ -273,6 +349,17 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
             return;
 
         _collapsed[area] = collapsed;
+
+        if (collapsed)
+        {
+            _floatingOrder.Remove(area);
+        }
+        else if (GetFloating(area))
+        {
+            _floatingOrder.Remove(area);
+            _floatingOrder.Add(area);
+        }
+
         StateHasChanged();
     }
 
@@ -314,6 +401,7 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
         if (!GetCanResize(area) || args.AltKey || args.CtrlKey || args.MetaKey || args.IsComposing)
             return false;
 
+        var isFloating = GetFloating(area);
         var current = GetCurrentSize(area);
         if (current is null || !_directions.ContainsKey(area))
         {
@@ -324,7 +412,10 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
             if (current is null)
             {
                 current = GetMeasuredDimension(area, rect);
-                _measuredSizes[area] = current;
+                if (isFloating)
+                    _floatingMeasuredSizes[area] = current;
+                else
+                    _measuredSizes[area] = current;
             }
 
             _directions[area] = string.Equals(rect.Direction, "rtl", StringComparison.OrdinalIgnoreCase);
@@ -350,13 +441,17 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
             return false;
 
         var next = ClampSize(area, requested.Value);
-        if (_sizes.GetValueOrDefault(area) == next)
+        var store = isFloating ? _floatingSizes : _sizes;
+        if (store.GetValueOrDefault(area) == next)
             return false;
 
-        _sizes[area] = next;
+        store[area] = next;
+        if (isFloating)
+            BringFloatingToFront(area);
         StateHasChanged();
         return true;
     }
+
     private async Task InitializeMeasuredSizesAsync()
     {
         foreach (var area in ResizableAreas)
@@ -366,7 +461,7 @@ public partial class SplitPanelContainer : IPointerUpEventHandler, IPointerMoveE
 
             var rect = await DomHelper.GetBoundingClientRectAsync($"#{Id}>#{GetAreaId(area)}");
             if (rect is not null)
-                _measuredSizes[area] = GetMeasuredDimension(area, rect);
+                SetMeasuredSize(area, rect);
         }
     }
 

@@ -1,5 +1,6 @@
-﻿.bui-split-panel {
+.bui-split-panel {
   --resizer-size: 1.5rem;
+  position: relative;
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
@@ -54,6 +55,117 @@
       grid-row: 2 / span 3;
       grid-column: 5;
       &.resizable { margin-inline-start: var(--resizer-size); }
+    }
+
+    &.floating {
+      position: absolute;
+      margin: 0;
+      max-inline-size: 100%;
+      max-block-size: 100%;
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
+      z-index: calc(var(--zIndexFloatingContainer) + var(--bui-floating-z-offset, 0));
+
+      &.resizable {
+        margin: 0;
+      }
+
+      &.start-panel {
+        grid-row: 2 / span 3;
+        grid-column: 2 / span 3;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+
+        &.resizable {
+          max-inline-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.end-panel {
+        grid-row: 2 / span 3;
+        grid-column: 2 / span 3;
+        inset-block: 0;
+        inset-inline-end: 0;
+        inset-inline-start: auto;
+
+        &.resizable {
+          max-inline-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.top-panel {
+        grid-row: 2 / span 3;
+        grid-column: 2 / span 3;
+        inset-inline: 0;
+        inset-block-start: 0;
+        inset-block-end: auto;
+
+        &.resizable {
+          max-block-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.bottom-panel {
+        grid-row: 2 / span 3;
+        grid-column: 2 / span 3;
+        inset-inline: 0;
+        inset-block-end: 0;
+        inset-block-start: auto;
+
+        &.resizable {
+          max-block-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.header-panel {
+        grid-row: 1 / span 5;
+        grid-column: 1 / span 5;
+        inset-inline: 0;
+        inset-block-start: 0;
+        inset-block-end: auto;
+
+        &.resizable {
+          max-block-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.footer-panel {
+        grid-row: 1 / span 5;
+        grid-column: 1 / span 5;
+        inset-inline: 0;
+        inset-block-end: 0;
+        inset-block-start: auto;
+
+        &.resizable {
+          max-block-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.startside-panel {
+        grid-row: 2 / span 3;
+        grid-column: 1 / span 5;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+
+        &.resizable {
+          max-inline-size: calc(100% - var(--resizer-size));
+        }
+      }
+
+      &.endside-panel {
+        grid-row: 2 / span 3;
+        grid-column: 1 / span 5;
+        inset-block: 0;
+        inset-inline-end: 0;
+        inset-inline-start: auto;
+
+        &.resizable {
+          max-inline-size: calc(100% - var(--resizer-size));
+        }
+      }
     }
 
     > .panel-resizer {
