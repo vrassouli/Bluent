@@ -1,24 +1,28 @@
 @using Bluent.UI.Components
+@using Bluent.UI.Icons
 @namespace Bluent.UI.Utilities
 
 <div class="bui-mdi-tab-list">
     @if (ShowReorderControls)
     {
         <div class="mdi-tab-order-actions" role="group" aria-label="@Localizer["ReorderDocumentTabs"]">
-            <Button Text="@Localizer["MoveEarlier"]"
+            <Button Icon="@FluentIcons.TriangleLeft"
                     Size="ButtonSize.Small"
                     Appearance="ButtonAppearance.Subtle"
+                    Class="mdi-tab-order-button"
                     aria-label="@GetMoveEarlierAccessibleName()"
+                    title="@GetMoveEarlierAccessibleName()"
                     disabled="@(!CanMoveSelectedTabEarlier)"
                     OnClick="MoveSelectedTabEarlierAsync" />
-            <Button Text="@Localizer["MoveLater"]"
+            <Button Icon="@FluentIcons.TriangleRight"
                     Size="ButtonSize.Small"
                     Appearance="ButtonAppearance.Subtle"
+                    Class="mdi-tab-order-button"
                     aria-label="@GetMoveLaterAccessibleName()"
+                    title="@GetMoveLaterAccessibleName()"
                     disabled="@(!CanMoveSelectedTabLater)"
                     OnClick="MoveSelectedTabLaterAsync" />
         </div>
-        <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">@_reorderAnnouncement</span>
     }
 
     <CascadingValue Value="this">

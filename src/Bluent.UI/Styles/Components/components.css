@@ -7174,6 +7174,7 @@
   }
 }
 .bui-mdi-tab-list {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -7186,13 +7187,34 @@
   min-width: 0;
   min-height: 0;
 }
+.bui-mdi-tab-list:has(> .mdi-tab-order-actions) > .bui-tab-list > .header {
+  padding-inline-end: 60px;
+  box-sizing: border-box;
+}
 .bui-mdi-tab-list > .mdi-tab-order-actions {
-  display: flex;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 4px;
+  z-index: 2;
+  display: inline-flex;
   flex: 0 0 auto;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
-  margin-block-end: 0.25rem;
+  gap: 2px;
+  height: 44px;
+  margin: 0;
+}
+.bui-mdi-tab-list > .mdi-tab-order-actions > .bui-button.mdi-tab-order-button {
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+[dir=rtl] .bui-mdi-tab-list > .mdi-tab-order-actions > .bui-button.mdi-tab-order-button > .icon,
+[dir=rtl] .bui-mdi-tab-list > .mdi-tab-order-actions > .bui-button.mdi-tab-order-button > .active-icon,
+.rtl .bui-mdi-tab-list > .mdi-tab-order-actions > .bui-button.mdi-tab-order-button > .icon,
+.rtl .bui-mdi-tab-list > .mdi-tab-order-actions > .bui-button.mdi-tab-order-button > .active-icon {
+  transform: scaleX(-1);
 }
 
 .bui-tag {

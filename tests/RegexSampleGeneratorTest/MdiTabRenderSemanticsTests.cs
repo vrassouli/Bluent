@@ -196,6 +196,23 @@ public sealed class MdiTabRenderSemanticsTests
             Assert.That(scopedCss, Does.Contain("flex: 0 0 auto;"));
             Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list{"));
             Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list>.bui-tab-list{"));
+            Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list:has(>.mdi-tab-order-actions)>.bui-tab-list>.header{"));
+            Assert.That(compiledCss, Does.Contain(".bui-mdi-tab-list>.mdi-tab-order-actions>.bui-button.mdi-tab-order-button{"));
+        });
+    }
+
+    [Test]
+    public void MdiTabListReorderButtonsUseTriangleIconsAndDoNotRenderStatusSpan()
+    {
+        var repoRoot = FindRepoRoot();
+        var razor = File.ReadAllText(Path.Combine(repoRoot, "src", "Bluent.UI.Utilities", "MdiTab", "MdiTabList.razor"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(razor, Does.Contain("FluentIcons.TriangleLeft"));
+            Assert.That(razor, Does.Contain("FluentIcons.TriangleRight"));
+            Assert.That(razor, Does.Not.Contain("visually-hidden"));
+            Assert.That(razor, Does.Not.Contain("role=\"status\""));
         });
     }
 

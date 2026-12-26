@@ -1,4 +1,4 @@
-﻿using Bluent.UI.Components;
+using Bluent.UI.Components;
 using Bluent.UI.Utilities.Abstractions;
 using Bluent.UI.Utilities.Resources;
 using Bluent.UI.Utilities.Services;
@@ -22,7 +22,6 @@ public partial class MdiTabList : IAsyncDisposable
     private long _nextOpeningSequence;
     private bool _tabRegistryOrderDirty;
     private bool _disposed;
-    private string _reorderAnnouncement = string.Empty;
 
     [Parameter] public EventCallback<IMdiTab?> TabChanged { get; set; }
     [Parameter] public string? Class { get; set; } = "h-100 overflow-auto";
@@ -373,9 +372,6 @@ public partial class MdiTabList : IAsyncDisposable
             : _openDocuments.FindIndex(item => item.Id == selectedId);
         _tabRegistryOrderDirty = true;
 
-        var movedTitle = _tabs.FirstOrDefault(tab => tab.TabId == tabId)?.Document?.Title
-            ?? Localizer["OpeningDocument"].Value;
-        _reorderAnnouncement = Localizer["DocumentTabMoved", movedTitle, targetIndex + 1, _openDocuments.Count].Value;
 
         IReadOnlyList<string> snapshot = Array.AsReadOnly(_openDocuments.Select(item => item.Id).ToArray());
         await TabOrderChanged.InvokeAsync(snapshot);
