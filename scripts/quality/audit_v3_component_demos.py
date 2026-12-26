@@ -14,7 +14,11 @@ DEMO_ROOT = ROOT / "src/Bluent.UI.Demo.Pages"
 SIDE = DEMO_ROOT / "Layout/Side.razor"
 EXPECTED_COMPILED_CONTRACT_COUNT = 141
 def read_json(path): return json.loads(path.read_text(encoding="utf-8"))
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def sha(path):
+    # Git checkouts may expose CRLF on Windows and LF on Linux. Generated
+    # evidence ledgers must be byte-identical across developer and CI hosts.
+    content = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 def repo_relative(path):
     try:
         return Path(path).relative_to(ROOT).as_posix()

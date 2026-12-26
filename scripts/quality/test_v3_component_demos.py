@@ -63,6 +63,15 @@ class ComponentDemoAuditTests(unittest.TestCase):
         self.assertIn("width: 320, height: 900", probe)
         self.assertIn("mobileDirectory.horizontalOverflow", probe)
 
+    def test_source_hash_is_independent_of_windows_and_unix_line_endings(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            lf = root / "lf.razor"
+            crlf = root / "crlf.razor"
+            lf.write_bytes(b"@page \"/sample\"\n<div>Sample</div>\n")
+            crlf.write_bytes(b"@page \"/sample\"\r\n<div>Sample</div>\r\n")
+            self.assertEqual(audit.sha(lf), audit.sha(crlf))
+
     def test_directory_route_map_has_no_duplicates_or_broken_nav_links(self) -> None:
         self.assertEqual(self.ledger["routeAudit"]["duplicateRoutes"], {})
         self.assertEqual(self.ledger["routeAudit"]["brokenNavigationLinks"], [])

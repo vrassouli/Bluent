@@ -93,6 +93,16 @@ The final local Release and repository gates have completed successfully on the 
 | Exact-head GitHub CI / PR | Pending |
 | Next v3 beta NuGet publication | Pending — after PR integration and tagged release workflow |
 
+## Hosted CI remediation
+
+The first hosted PR run exposed three repository quality-harness issues, not ContextMenu runtime defects:
+
+- `audit_v3_component_demos.py` hashed raw source bytes, so Windows CRLF and Linux LF checkouts produced different generated route-ledger hashes. The generator now normalizes line endings before SHA-256; the ledger was regenerated and the regression suite verifies LF/CRLF equivalence (23/23).
+- `test_v3_docs_contract.py` negative controls still used the former 66-family / 58-UI summary. They now mutate the current 67-family / 59-UI summary and prove stale totals are detected (22/22).
+- `test_v3_interaction_primitives.py` required an ASCII hyphen in migration rows although the existing ledger uses an em dash. The test now accepts either documented separator without weakening the required M13–M17 rows (36/36).
+
+These changes are test/generator portability fixes; they do not alter component runtime behavior. Hosted exact-head CI must be rerun after the remediation commit.
+
 ## AI review findings and residual limits
 
 - The initial nested-menu probe queried only inside the parent Popover. Nested MenuItem surfaces are separate Popover portals; the probe was corrected to inspect the submenu trigger and its own controlled surface. This was a test-harness correction, not a product defect.
