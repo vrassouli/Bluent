@@ -34,6 +34,7 @@ HIERARCHY_ITEM_BROWSER = {
     "UpButtonTitle": "String | get=True set=True | ParameterAttribute",
 }
 MDI_TAB_LIST_540_PROPERTY_COUNT = 3  # Reorderable, TabOrder, TabOrderChanged
+BREADCRUMB_ITEM_765_PROPERTY_COUNT = 1  # OnClick
 METHODS = {
     "DismissOnEscape():Void | generic=0",
     "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
@@ -120,9 +121,10 @@ class Issue418AdditiveApiLedgerTests(unittest.TestCase):
         # reorder parameters; #768 adds ContextMenu ChildContent and Items;
         # #774 adds DockContainer.DismissOnOutsideInteraction.
         # Keep each additive issue delta explicit above.
+        # #765 adds BreadcrumbItem.OnClick.
         self.assertEqual(
             property_count,
-            866 + len(HIERARCHY_ITEM_BROWSER) + MDI_TAB_LIST_540_PROPERTY_COUNT,
+            866 + len(HIERARCHY_ITEM_BROWSER) + MDI_TAB_LIST_540_PROPERTY_COUNT + BREADCRUMB_ITEM_765_PROPERTY_COUNT,
         )
         # #463 adds DropdownList.DisposeAsync; #483 adds PropertyEditor.DisposeAsync.
         # #768 contributes ContextMenu.GetClasses and its generated component constructor.

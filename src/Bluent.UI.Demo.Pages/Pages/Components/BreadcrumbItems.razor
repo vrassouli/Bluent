@@ -4,7 +4,7 @@
 
 <PageTitle>BreadcrumbItem | Bluent</PageTitle>
 <div class="p-5 py-md-10 px-md-12"><div class="w-100 w-xl-90 m-auto">
-    <ShowcaseHeader Title="BreadcrumbItem" Purpose="A single location in a Breadcrumb trail. The parent owns list semantics, separators and the current-location boundary; each item supplies its title, optional route and icon." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title (required), Href, Target and Icon. Inherited component attributes remain available. A current item has no Href; linked ancestors use native navigation." SourcePath="BreadcrumbItems.razor" SourceBranch="v3/issue-421-component-lab-coverage-completion" Notes="BreadcrumbItem has no click EventCallback. Use Href for navigation and let the parent Breadcrumb render the current item as text. External targets should be paired with rel=noopener noreferrer at the application link boundary." />
+    <ShowcaseHeader Title="BreadcrumbItem" Purpose="A single location in a Breadcrumb trail. Each item supplies its title, optional route or in-app OnClick callback, target and icon." Package="Bluent.UI" Namespace="Bluent.UI.Components" ApiSummary="Title (required), Href, Target, Icon and OnClick. Inherited component attributes remain available. A current item has neither Href nor OnClick; linked ancestors use native navigation and callback-only ancestors render a native button." SourcePath="BreadcrumbItems.razor" SourceBranch="v3/issue-765-breadcrumb-onclick" Notes="Use Href for URL navigation, OnClick for in-app/state-driven navigation, and omit both for the non-interactive current page. External targets should be paired with rel=noopener noreferrer at the application link boundary." />
     <h2 class="h4 mt-5">Navigation trail</h2>
     <section class="p-4 rounded-4 shadow-2"><Breadcrumb aria-label="Location in workspace" Size="BreadcrumbSize.Large">
         <BreadcrumbItem Title="Home" Href="/" Icon="@FluentIcons.Home" />
@@ -13,11 +13,49 @@
         <BreadcrumbItem Title="ASP.NET Core docs" Href="https://learn.microsoft.com/aspnet/core/blazor/components" Target="_blank" />
         <BreadcrumbItem Title="Component review" />
     </Breadcrumb></section>
+    <h2 class="h4 mt-5">In-app callback trail (OnClick)</h2>
+    <section class="p-4 rounded-4 shadow-2">
+        <Breadcrumb aria-label="In-app view hierarchy">
+            @for (var i = 0; i < _trail.Count; i++)
+            {
+                var idx = i;
+                var label = _trail[idx];
+                if (idx == _trail.Count - 1)
+                {
+                    <BreadcrumbItem Title="@label" />
+                }
+                else
+                {
+                    <BreadcrumbItem Title="@label" OnClick="@(() => SelectLevel(idx))" />
+                }
+            }
+        </Breadcrumb>
+        <div class="mt-3 d-flex align-items-center gap-3">
+            <span class="small text-muted">Current view: <strong>@_trail[^1]</strong></span>
+            @if (_trail.Count < _defaultTrail.Length)
+            {
+                <Button Text="Reset" Size="ButtonSize.Small" OnClick="ResetTrail" />
+            }
+        </div>
+    </section>
     <h2 class="h4 mt-5">RTL trail</h2>
     <section class="p-4 rounded-4 shadow-2" dir="rtl" lang="fa"><Breadcrumb aria-label="مسیر صفحه">
         <BreadcrumbItem Title="خانه" Href="/" Icon="@FluentIcons.Home" />
         <BreadcrumbItem Title="کتابخانهٔ کامپوننت‌ها" Href="/components" />
         <BreadcrumbItem Title="آیتم مسیر" />
     </Breadcrumb></section>
-    <p class="small text-muted mt-4">Target is the native anchor target attribute. The current item intentionally has no Href, preventing a misleading self-link and preserving the parent list's current-page semantics.</p>
+    <p class="small text-muted mt-4">Target is the native anchor target attribute and is omitted for callback-only buttons and current items. The current item intentionally has neither Href nor OnClick, preventing a misleading self-link and preserving the parent list's current-page semantics.</p>
 </div></div>
+
+@code {
+    private static readonly string[] _defaultTrail = ["Workspace", "Modules", "Billing", "Invoice #1042"];
+    private List<string> _trail = [.. _defaultTrail];
+
+    private void SelectLevel(int index)
+    {
+        if (index >= 0 && index < _trail.Count - 1)
+            _trail = _trail.Take(index + 1).ToList();
+    }
+
+    private void ResetTrail() => _trail = [.. _defaultTrail];
+}
