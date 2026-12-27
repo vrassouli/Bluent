@@ -23,7 +23,6 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
     private bool _pendingFloatingFocus;
     private DockPanel? _lastFloatingActivePanel;
     private DockFloatingDismissInterop? _floatingDismissInterop;
-    private DotNetObjectReference<DockContainer>? _selfRef;
 
     [Parameter, EditorRequired] public string DockName { get; set; }
     [Parameter] public int DefaultSize { get; set; } = 150;
@@ -174,8 +173,7 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         try
         {
             _floatingDismissInterop ??= new DockFloatingDismissInterop(JsRuntime);
-            _selfRef ??= DotNetObjectReference.Create(this);
-            await _floatingDismissInterop.AttachAsync(Id, DockName, _selfRef, shouldFocus);
+            await _floatingDismissInterop.AttachAsync(Id, DockName, this, shouldFocus);
             _floatingDismissAttached = true;
         }
         catch (JSDisconnectedException)
@@ -219,11 +217,6 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
         catch (TaskCanceledException)
         {
             // The renderer may be shutting down while its JS interop is cancelled.
-        }
-        finally
-        {
-            _selfRef?.Dispose();
-            _selfRef = null;
         }
 
         DockService.PanelActivated -= OnPanelActivated;

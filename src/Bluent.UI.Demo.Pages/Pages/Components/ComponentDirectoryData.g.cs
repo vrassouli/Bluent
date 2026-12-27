@@ -49,7 +49,7 @@ internal static class ComponentDirectoryData
         new("Dialog", "Dialog", "Bluent.UI", 459, "/components/dialogs", "owner-composed-context-verified", "Consumer surface · IDialogService"),
         new("MasterContainer", "Dialog", "Bluent.UI", 548, "/components/master-containers", "dedicated-route-direct-api-verified", "7 direct / 3 inherited · 1 callbacks"),
         new("DockBar", "DockPanel", "Bluent.UI", 545, "/components/dock-bars", "dedicated-route-direct-api-verified", "4 direct / 8 inherited · 0 callbacks"),
-        new("DockContainer", "DockPanel", "Bluent.UI", 546, "/components/dock-containers", "dedicated-route-direct-api-verified", "4 direct / 8 inherited · 1 callbacks"),
+        new("DockContainer", "DockPanel", "Bluent.UI", 546, "/components/dock-containers", "dedicated-route-api-partial", "5 direct / 8 inherited · 1 callbacks"),
         new("DockPanel", "DockPanel", "Bluent.UI", 482, "/components/dock-panels", "dedicated-route-direct-api-verified", "6 direct / 0 inherited · 0 callbacks"),
         new("Drawer", "Drawer", "Bluent.UI", 460, "/components/drawers", "dedicated-route-direct-api-verified", "11 direct / 8 inherited · 1 callbacks"),
         new("DrawerContent", "Drawer", "Bluent.UI", 547, "/components/drawer-contents", "dedicated-route-direct-api-verified", "7 direct / 0 inherited · 0 callbacks"),

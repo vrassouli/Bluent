@@ -16,17 +16,19 @@
     "publicCandidates": 107,
     "nonPublicReviewRecords": 34,
     "publicStatuses": {
-      "dedicated-route-direct-api-verified": 103,
-      "owner-composed-context-verified": 4
+      "dedicated-route-direct-api-verified": 102,
+      "owner-composed-context-verified": 4,
+      "dedicated-route-api-partial": 1
     },
     "allStatuses": {
-      "dedicated-route-direct-api-verified": 103,
+      "dedicated-route-direct-api-verified": 102,
       "exception-review-required": 34,
-      "owner-composed-context-verified": 4
+      "owner-composed-context-verified": 4,
+      "dedicated-route-api-partial": 1
     },
     "dedicatedRoute": 103,
-    "directApiVerified": 103,
-    "apiPartial": 0,
+    "directApiVerified": 102,
+    "apiPartial": 1,
     "embeddedOnly": 0,
     "missing": 0,
     "routeTagMissing": 0,
@@ -3996,7 +3998,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockBar.razor",
       "sourceExists": true,
-      "sourceSha256": "43f1acdb6d09139ff6edc3807dc888dd80c9e073152758a86a579a744a0316af",
+      "sourceSha256": "5a562167f52e760becfc906daee07ab1539631c20b7cb808f7953d9ab83e496e",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockBar",
       "apiParameters": [
         "AdditionalAttributes",
@@ -4109,12 +4111,13 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/DockPanelComponent/DockContainer.razor",
       "sourceExists": true,
-      "sourceSha256": "602c791a09b3e15dcc5c000b689b917784d5fcfea55935ea7c5cf3d74a29ea2c",
+      "sourceSha256": "c47b68ee5799853bdb6a14062399fc5b8938a1d3c6ac3af0deee30506e038e77",
       "contractKey": "Bluent.UI::Bluent.UI.Components.DockContainer",
       "apiParameters": [
         "AdditionalAttributes",
         "Class",
         "DefaultSize",
+        "DismissOnOutsideInteraction",
         "DisplayTooltipArrow",
         "DockMode",
         "DockModeChanged",
@@ -4127,6 +4130,7 @@
       ],
       "directApiParameters": [
         "DefaultSize",
+        "DismissOnOutsideInteraction",
         "DockMode",
         "DockModeChanged",
         "DockName"
@@ -4147,9 +4151,9 @@
       "eventParameters": [
         "DockModeChanged"
       ],
-      "apiParameterCount": 12,
-      "directApiParameterCount": 4,
-      "requiredDirectApiParameterCount": 4,
+      "apiParameterCount": 13,
+      "directApiParameterCount": 5,
+      "requiredDirectApiParameterCount": 5,
       "deprecatedDirectApiParameterCount": 0,
       "deprecatedDirectParameters": [],
       "inheritedApiParameterCount": 8,
@@ -4175,8 +4179,10 @@
         "DockModeChanged",
         "DockName"
       ],
-      "undemonstratedDirectParameters": [],
-      "directApiCoveragePercent": 100.0,
+      "undemonstratedDirectParameters": [
+        "DismissOnOutsideInteraction"
+      ],
+      "directApiCoveragePercent": 80.0,
       "demonstratedInheritedParameters": [
         "AdditionalAttributes",
         "Class"
@@ -4191,6 +4197,7 @@
       ],
       "inheritedApiCoveragePercent": 25.0,
       "undemonstratedParameters": [
+        "DismissOnOutsideInteraction",
         "DisplayTooltipArrow",
         "Style",
         "Tooltip",
@@ -4199,8 +4206,8 @@
         "TooltipPlacement"
       ],
       "undemonstratedEventParameters": [],
-      "apiCoveragePercent": 100.0,
-      "status": "dedicated-route-direct-api-verified",
+      "apiCoveragePercent": 80.0,
+      "status": "dedicated-route-api-partial",
       "exception": null,
       "runtime": {
         "directUrl": "not-run",

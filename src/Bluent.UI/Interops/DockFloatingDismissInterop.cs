@@ -1,3 +1,4 @@
+using Bluent.UI.Components;
 using Microsoft.JSInterop;
 
 namespace Bluent.UI.Interops;
@@ -6,6 +7,8 @@ internal sealed class DockFloatingDismissInterop : IAsyncDisposable
 {
     private readonly Lazy<Task<IJSObjectReference>> _moduleTask;
     private IJSObjectReference? _module;
+    private DotNetObjectReference<DockContainer>? _callbackRef;
+    private DockContainer? _callbackTarget;
     private string? _attachedDockId;
 
     public DockFloatingDismissInterop(IJSRuntime jsRuntime)
@@ -14,21 +17,27 @@ internal sealed class DockFloatingDismissInterop : IAsyncDisposable
             "import", "./_content/Bluent.UI/bluent.ui.js").AsTask());
     }
 
-    public async Task AttachAsync<TCallback>(
+    public async Task AttachAsync(
         string dockId,
         string dockName,
-        DotNetObjectReference<TCallback> callbackRef,
+        DockContainer callbackTarget,
         bool shouldFocus)
-        where TCallback : class
     {
         if (!string.Equals(_attachedDockId, dockId, StringComparison.Ordinal))
         {
             await DetachAsync();
         }
 
+        if (_callbackRef is null || !ReferenceEquals(_callbackTarget, callbackTarget))
+        {
+            _callbackRef?.Dispose();
+            _callbackTarget = callbackTarget;
+            _callbackRef = DotNetObjectReference.Create(callbackTarget);
+        }
+
         _module = await _moduleTask.Value;
         _attachedDockId = dockId;
-        await _module.InvokeVoidAsync("DockFloatingDismiss.attach", dockId, dockName, callbackRef, shouldFocus);
+        await _module.InvokeVoidAsync("DockFloatingDismiss.attach", dockId, dockName, _callbackRef, shouldFocus);
     }
 
     public async Task DetachAsync()
@@ -58,26 +67,35 @@ internal sealed class DockFloatingDismissInterop : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        await DetachAsync();
-
-        if (_module is not null)
+        try
         {
-            try
+            await DetachAsync();
+
+            if (_module is not null)
             {
-                await _module.DisposeAsync();
+                try
+                {
+                    await _module.DisposeAsync();
+                }
+                catch (JSDisconnectedException)
+                {
+                    // The module can already be disconnected.
+                }
+                catch (TaskCanceledException)
+                {
+                    // Ignore cancellation during shutdown.
+                }
+                finally
+                {
+                    _module = null;
+                }
             }
-            catch (JSDisconnectedException)
-            {
-                // The module can already be disconnected.
-            }
-            catch (TaskCanceledException)
-            {
-                // Ignore cancellation during shutdown.
-            }
-            finally
-            {
-                _module = null;
-            }
+        }
+        finally
+        {
+            _callbackRef?.Dispose();
+            _callbackRef = null;
+            _callbackTarget = null;
         }
     }
 }
