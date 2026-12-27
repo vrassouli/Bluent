@@ -22,6 +22,9 @@
                 <Button Text="@($"Theme: {_theme}")" Icon="@FluentIcons.Desktop" Appearance="ButtonAppearance.Subtle" OnClick="ToggleTheme" />
                 <Button Text="@($"Direction: {(_rtl ? "RTL" : "LTR")}")" Icon="@FluentIcons.Settings" Appearance="ButtonAppearance.Subtle" OnClick="ToggleDirection" />
                 <Button Text="@($"Density: {_density}")" Icon="@FluentIcons.Apps" Appearance="ButtonAppearance.Subtle" OnClick="ToggleDensity" />
+                <Button Text="@($"Floating auto-dismiss: {(_dismissFloatingOnOutsideInteraction ? "On" : "Off")}")"
+                        Appearance="ButtonAppearance.Subtle"
+                        OnClick="ToggleFloatingAutoDismiss" />
                 <Button Text="@(_showDynamicPanel ? "Remove dynamic panel" : "Add dynamic panel")"
                         Icon="@(_showDynamicPanel ? FluentIcons.Dismiss : FluentIcons.Add)"
                         Appearance="ButtonAppearance.Subtle"
@@ -64,6 +67,7 @@
                         <DockContainer DockName="navigation"
                                         DefaultSize="240"
                                         @bind-DockMode="_navigationDockMode"
+                                        DismissOnOutsideInteraction="_dismissFloatingOnOutsideInteraction"
                                         Class="dock-demo-container h-100" />
                     </Start>
                     <StartSide>
@@ -566,6 +570,7 @@
 @code {
     private bool _showDynamicPanel;
     private bool _rtl;
+    private bool _dismissFloatingOnOutsideInteraction = true;
     private string _theme = "light";
     private string _density = "comfortable";
     private string _selectedWorkspace = "Project overview";
@@ -590,6 +595,9 @@
 
     private void ToggleDensity()
         => _density = _density == "comfortable" ? "compact" : "comfortable";
+
+    private void ToggleFloatingAutoDismiss()
+        => _dismissFloatingOnOutsideInteraction = !_dismissFloatingOnOutsideInteraction;
 
     private void ToggleDynamicPanel()
         => _showDynamicPanel = !_showDynamicPanel;

@@ -16,19 +16,17 @@
     "publicCandidates": 107,
     "nonPublicReviewRecords": 34,
     "publicStatuses": {
-      "dedicated-route-direct-api-verified": 102,
-      "owner-composed-context-verified": 4,
-      "dedicated-route-api-partial": 1
+      "dedicated-route-direct-api-verified": 103,
+      "owner-composed-context-verified": 4
     },
     "allStatuses": {
-      "dedicated-route-direct-api-verified": 102,
+      "dedicated-route-direct-api-verified": 103,
       "exception-review-required": 34,
-      "owner-composed-context-verified": 4,
-      "dedicated-route-api-partial": 1
+      "owner-composed-context-verified": 4
     },
     "dedicatedRoute": 103,
-    "directApiVerified": 102,
-    "apiPartial": 1,
+    "directApiVerified": 103,
+    "apiPartial": 0,
     "embeddedOnly": 0,
     "missing": 0,
     "routeTagMissing": 0,
@@ -4168,21 +4166,21 @@
         "AdditionalAttributes",
         "Class",
         "DefaultSize",
+        "DismissOnOutsideInteraction",
         "DockMode",
         "DockModeChanged",
         "DockName"
       ],
-      "demonstratedParameterCount": 6,
+      "demonstratedParameterCount": 7,
       "demonstratedDirectParameters": [
         "DefaultSize",
+        "DismissOnOutsideInteraction",
         "DockMode",
         "DockModeChanged",
         "DockName"
       ],
-      "undemonstratedDirectParameters": [
-        "DismissOnOutsideInteraction"
-      ],
-      "directApiCoveragePercent": 80.0,
+      "undemonstratedDirectParameters": [],
+      "directApiCoveragePercent": 100.0,
       "demonstratedInheritedParameters": [
         "AdditionalAttributes",
         "Class"
@@ -4197,7 +4195,6 @@
       ],
       "inheritedApiCoveragePercent": 25.0,
       "undemonstratedParameters": [
-        "DismissOnOutsideInteraction",
         "DisplayTooltipArrow",
         "Style",
         "Tooltip",
@@ -4206,8 +4203,8 @@
         "TooltipPlacement"
       ],
       "undemonstratedEventParameters": [],
-      "apiCoveragePercent": 80.0,
-      "status": "dedicated-route-api-partial",
+      "apiCoveragePercent": 100.0,
+      "status": "dedicated-route-direct-api-verified",
       "exception": null,
       "runtime": {
         "directUrl": "not-run",
