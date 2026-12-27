@@ -60,11 +60,13 @@
             <Start>
                 <DockContainer DockName="@_startDockName"
                                DefaultSize="220"
+                               DismissOnOutsideInteraction="false"
                                Class="floating-probe-dock h-100" />
             </Start>
             <Top>
                 <DockContainer DockName="probe-top"
                                DefaultSize="120"
+                               DismissOnOutsideInteraction="false"
                                Class="floating-probe-dock h-100" />
             </Top>
             <Center>
@@ -76,6 +78,7 @@
             <End>
                 <DockContainer DockName="probe-end"
                                DefaultSize="220"
+                               DismissOnOutsideInteraction="false"
                                Class="floating-probe-dock h-100" />
             </End>
             <EndSide>
@@ -87,6 +90,7 @@
             <Bottom>
                 <DockContainer DockName="probe-bottom"
                                DefaultSize="120"
+                               DismissOnOutsideInteraction="false"
                                Class="floating-probe-dock h-100" />
             </Bottom>
             <Footer>
@@ -96,6 +100,36 @@
             </Footer>
         </SplitPanelContainer>
     </CascadingValue>
+
+    <section class="mt-4" aria-label="Auto-dismiss floating probe">
+        <h2 class="h6 mb-2">Transient floating auto-focus &amp; light-dismiss</h2>
+        <CascadingValue Value="ThemeScope">
+            <SplitPanelContainer Class="floating-dismiss-split"
+                                 StartSideMinSize="48"
+                                 StartSideMaxSize="48"
+                                 StartSideResizeMode="ResizeMode.Fixed"
+                                 StartMinSize="180"
+                                 StartMaxSize="360">
+                <StartSide>
+                    <DockBar DockName="dismiss-start"
+                             Orientation="Orientation.Vertical"
+                             aria-label="Dismiss rail"
+                             Class="floating-probe-rail" />
+                </StartSide>
+                <Start>
+                    <DockContainer DockName="dismiss-start"
+                                   DefaultSize="240"
+                                   DockMode="DockMode.Floating"
+                                   Class="floating-probe-dock h-100" />
+                </Start>
+                <Center>
+                    <div class="floating-dismiss-center h-100 d-flex align-items-center justify-content-center gap-2 p-3">
+                        <Button Text="Workspace target" Appearance="ButtonAppearance.Subtle" Class="dismiss-outside-target" />
+                    </div>
+                </Center>
+            </SplitPanelContainer>
+        </CascadingValue>
+    </section>
 </div>
 
 <DockPanel DockName="probe-start" Icon="@FluentIcons.Folder" Title="Explorer">
@@ -113,6 +147,12 @@
 <DockPanel DockName="probe-bottom" Icon="@FluentIcons.Bug" Title="Console">
     <div class="p-3">Bottom Console panel content</div>
 </DockPanel>
+<DockPanel DockName="dismiss-start" Icon="@FluentIcons.Folder" Title="Transient Explorer">
+    <div class="p-3 d-flex flex-column gap-2">
+        <span>Transient Explorer content</span>
+        <Button Text="Inside action" Appearance="ButtonAppearance.Subtle" Class="dismiss-inside-action" />
+    </div>
+</DockPanel>
 
 <Containers />
 
@@ -129,13 +169,21 @@
         overflow: hidden;
     }
 
+    .floating-dismiss-split {
+        block-size: 240px;
+        inline-size: 100%;
+        border: 1px solid var(--colorNeutralStroke1);
+        overflow: hidden;
+    }
+
     .floating-probe-rail {
         inline-size: 48px;
         block-size: 100%;
     }
 
     .floating-probe-dock,
-    .floating-probe-center {
+    .floating-probe-center,
+    .floating-dismiss-center {
         min-inline-size: 0;
         min-block-size: 0;
     }

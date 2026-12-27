@@ -28,6 +28,7 @@ public sealed class DockContainerPublicApiTests
             Assert.That(componentType.Assembly.GetName().Name, Is.EqualTo("Bluent.UI"));
             Assert.That(directParameters, Is.EqualTo(new[]
             {
+                nameof(DockContainer.DismissOnOutsideInteraction),
                 nameof(DockContainer.DockMode),
                 nameof(DockContainer.DockModeChanged),
                 nameof(DockContainer.DockName),
@@ -42,6 +43,8 @@ public sealed class DockContainerPublicApiTests
             Assert.That(componentType.GetProperty(nameof(DockContainer.DockMode))!.PropertyType, Is.EqualTo(typeof(DockMode)));
             Assert.That(componentType.GetProperty(nameof(DockContainer.DockModeChanged))!.PropertyType,
                 Is.EqualTo(typeof(EventCallback<DockMode>)));
+            Assert.That(componentType.GetProperty(nameof(DockContainer.DismissOnOutsideInteraction))!.PropertyType,
+                Is.EqualTo(typeof(bool)));
         });
     }
 

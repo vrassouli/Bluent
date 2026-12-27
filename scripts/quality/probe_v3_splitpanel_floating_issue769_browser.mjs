@@ -151,7 +151,7 @@ try {
             else waiter.resolve(message.result || {});
         }
         if (message.method === "Runtime.exceptionThrown")
-            runtimeErrors.push(message.params?.exceptionDetails?.text || "runtime exception");
+            runtimeErrors.push((message.params?.exceptionDetails?.text || "runtime exception") + ": " + (message.params?.exceptionDetails?.exception?.description || ""));
         if (message.method === "Runtime.consoleAPICalled" && message.params?.type === "error")
             runtimeErrors.push((message.params?.args || []).map(x => x.value || x.description || "").join(" ").slice(0, 400));
         if (message.method === "Network.responseReceived" && message.params?.response?.status >= 400)
@@ -322,6 +322,52 @@ try {
     check("Browser-emulated forced-colors activates cleanly", await evaluate("matchMedia('(forced-colors: active)').matches"));
     await screenshot(browserName.toLowerCase() + "-floating-forced-colors.png");
     await send("Emulation.setEmulatedMedia", { features: [] });
+
+    // 12. Floating DockContainer auto-focus & light-dismiss (default DismissOnOutsideInteraction=true)
+    await evaluate("document.querySelector('.floating-dismiss-split')?.scrollIntoView({block:'center'})");
+    await delay(150);
+    await clickNamedButton(".floating-dismiss-split > .startside-panel", "Transient Explorer");
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open.floating') !== null"));
+    await waitFor(() => evaluate("document.activeElement?.closest('.floating-dismiss-split .bui-dock-container.floating') !== null"), 5000);
+    check("Opening transient floating DockContainer moves focus into the floating panel", true);
+
+    // Click inside button must NOT dismiss
+    await evaluate("document.querySelector('.floating-dismiss-split .dismiss-inside-action')?.click()");
+    await delay(200);
+    check("Clicking inside transient floating panel keeps it open", await evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open.floating') !== null"));
+
+    // Click resizer must NOT dismiss
+    const dismissResizer = await waitFor(() => readSeparator(".floating-dismiss-split > .start-panel > .start-resizer"));
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: dismissResizer.x, y: dismissResizer.y, button: "left", buttons: 1, clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: dismissResizer.x + 25, y: dismissResizer.y, button: "left", buttons: 1 });
+    await delay(150);
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: dismissResizer.x + 25, y: dismissResizer.y, button: "left", buttons: 0 });
+    await delay(200);
+    check("Dragging transient floating panel resizer keeps it open", await evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open.floating') !== null"));
+
+    // Click outside button MUST dismiss
+    const outsideBtn = await evaluate("(() => { const b = document.querySelector('.dismiss-outside-target'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()");
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: outsideBtn.x, y: outsideBtn.y, button: "left", buttons: 1, clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: outsideBtn.x, y: outsideBtn.y, button: "left", buttons: 0 });
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open') === null"), 5000);
+    check("Pointer click outside transient floating panel dismisses it", true);
+
+    // Reopen and press Escape -> dismisses and restores focus to matching DockBar button
+    await clickNamedButton(".floating-dismiss-split > .startside-panel", "Transient Explorer");
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open.floating') !== null"));
+    await waitFor(() => evaluate("document.activeElement?.closest('.floating-dismiss-split .bui-dock-container.floating') !== null"), 5000);
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape" });
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open') === null"), 5000);
+    check("Pressing Escape dismisses transient floating panel and restores focus to DockBar", await evaluate(`document.activeElement?.closest('.bui-dock-bar[data-dock-name="dismiss-start"]') !== null`));
+
+    // Reopen and move focus outside (focusout) -> dismisses
+    await clickNamedButton(".floating-dismiss-split > .startside-panel", "Transient Explorer");
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open.floating') !== null"));
+    await waitFor(() => evaluate("document.activeElement?.closest('.floating-dismiss-split .bui-dock-container.floating') !== null"), 5000);
+    await evaluate("document.querySelector('.dismiss-outside-target')?.focus()");
+    await waitFor(() => evaluate("document.querySelector('.floating-dismiss-split .bui-dock-container.open') === null"), 5000);
+    check("Moving focus outside transient floating panel (focusout) dismisses it", true);
 
     const report = {
         browser: browserName, version, base, route: "/compatibility/split-panel-floating-server",
