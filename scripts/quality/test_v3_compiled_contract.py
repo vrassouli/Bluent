@@ -44,11 +44,16 @@ MDI_TAB_LIST_540_PROPERTIES = {
 DOCK_CONTAINER_774_PROPERTIES = {
     "DismissOnOutsideInteraction": "Boolean | get=True set=True | ParameterAttribute",
 }
+# Issue #765 adds optional OnClick callback to BreadcrumbItem.
+BREADCRUMB_ITEM_765_PROPERTIES = {
+    "OnClick": "Microsoft.AspNetCore.Components.EventCallback | get=True set=True | ParameterAttribute",
+}
 CURRENT_PUBLIC_PROPERTY_COUNT = (
     865
     + len(HIERARCHY_ITEM_BROWSER_539_PROPERTIES)
     + len(MDI_TAB_LIST_540_PROPERTIES)
     + len(DOCK_CONTAINER_774_PROPERTIES)
+    + len(BREADCRUMB_ITEM_765_PROPERTIES)
 )
 
 
@@ -910,6 +915,19 @@ class CompiledContractTests(unittest.TestCase):
         self.assertEqual(
             sum(len(c["Methods"]) for c in payload["Components"].values()), 206
         )
+
+
+    def test_breadcrumbitem_765_additive_onclick_parameter_is_recorded(self):
+        payload = json.loads(ORIGINAL.read_text(encoding="utf-8"))
+        key = "Bluent.UI::Bluent.UI.Components.BreadcrumbItem"
+        item = payload["Components"][key]
+
+        self.assertEqual(item["BaseType"], "Bluent.UI.Components.BluentUiComponentBase")
+        self.assertFalse(item["IsAbstract"])
+        self.assertEqual(item["Properties"]["OnClick"], BREADCRUMB_ITEM_765_PROPERTIES["OnClick"])
+        self.assertEqual(len(payload["Components"]), 141)
+        self.assertEqual(len(payload["SharedBaseContracts"]), 8)
+        self.assertEqual(sum(len(c["Properties"]) for c in payload["Components"].values()), CURRENT_PUBLIC_PROPERTY_COUNT)
 
 
 if __name__ == "__main__":

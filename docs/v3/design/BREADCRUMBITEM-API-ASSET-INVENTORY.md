@@ -1,4 +1,4 @@
-# BreadcrumbItem — source API and asset inventory (#511)
+# BreadcrumbItem — source API and asset inventory (#511 / #765)
 
 ## Source snapshot
 
@@ -6,12 +6,13 @@
 |---|---|
 | Component | Bluent.UI.Components.BreadcrumbItem |
 | Root partial | src/Bluent.UI/Components/BreadcrumbComponent/BreadcrumbItem.razor(.cs) |
-| Direct parameters | Title, Href, Target, Icon |
+| Direct parameters | Title, Href, Target, Icon, OnClick |
 | Title | string, required / EditorRequired |
 | Href | string?, defaults to null |
 | Target | string?, defaults to null |
 | Icon | IconDefinition?, defaults to null |
-| Current state | string.IsNullOrEmpty(Href) |
+| OnClick | EventCallback, defaults to default (no delegate) |
+| Current state | string.IsNullOrEmpty(Href) && !OnClick.HasDelegate |
 | Root composition | Bluent.UI.Components.Breadcrumb owns nav / ordered list / size / scrolling |
 | Parent stylesheet | src/Bluent.UI/Styles/Components/_breadcrumb.scss |
 
@@ -31,17 +32,18 @@ No new base parameter, injected service, JavaScript module, resource file, globa
 | Source | Runtime output | Accessibility treatment |
 |---|---|---|
 | Title | span.title | Visible accessible text |
-| Href non-empty | Native a href | Native link semantics |
-| Target | Native anchor target | Not rendered on current item |
+| Href non-empty | Native a href (with optional @onclick if OnClick.HasDelegate) | Native link semantics |
+| OnClick without Href | Native button type="button" with @onclick | Native button semantics |
+| Target | Native anchor target | Not rendered on button or current item |
 | Icon | Existing Bluent Icon component; optional regular/filled pair | aria-hidden="true" |
 | Ancestor divider | li.separator[aria-hidden="true"] and FluentIcons.ChevronRight | Excluded from AX tree |
 | Current location | li[aria-current="page"] > span.current | Non-link list item; DOM current-state token |
-| Item CSS | _breadcrumb.scss | Reuses existing root size/theme variables |
+| Item CSS | _breadcrumb.scss | Reuses existing root size/theme variables for both `a` and `button` |
 | Compiled CSS | Styles/Components/components.css, wwwroot/bluent.ui.components.min.css | Existing bundle, no new static asset family |
 
 ## Deliberate non-assets / non-API
 
-No owned JavaScript, localization resources, overflow menu, ellipsis item, item collection, Disabled, OnClick, custom keyboard navigation, item size, density or global token is introduced. Fluent 2 disabledFocusable, overflow collapse and truncation remain documented gaps requiring separate approval.
+No owned JavaScript, localization resources, overflow menu, ellipsis item, item collection, Disabled, custom keyboard navigation, item size, density or global token is introduced. Fluent 2 disabledFocusable, overflow collapse and truncation remain documented gaps requiring separate approval.
 
 ## Verification sources
 

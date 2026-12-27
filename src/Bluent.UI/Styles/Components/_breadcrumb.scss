@@ -35,7 +35,8 @@
             box-sizing: border-box;
             text-wrap: nowrap;
 
-            > a {
+            > a,
+            > button {
                 line-height: var(--bui-breadcrumb-text-line-height);
                 font-size: var(--bui-breadcrumb-text-font-size);
                 height: var(--bui-breadcrumb-item-height);
@@ -57,6 +58,7 @@
                 border: var(--strokeWidthThin) solid transparent;
                 border-radius: var(--borderRadiusMedium);
                 outline-style: none;
+                cursor: pointer;
                 transition-duration: var(--durationFaster);
                 transition-property: background, border, color;
                 transition-timing-function: var(--curveEasyEase);
@@ -100,6 +102,10 @@
                     outline: 2px solid var(--colorStrokeFocus2, Highlight);
                     outline-offset: 2px;
                 }
+            }
+
+            > button {
+                appearance: none;
             }
 
             &.current {
@@ -197,7 +203,8 @@
 }
 
 @media (forced-colors: active) {
-    .bui-breadcrumb > .list > .item > a:focus-visible {
+    .bui-breadcrumb > .list > .item > a:focus-visible,
+    .bui-breadcrumb > .list > .item > button:focus-visible {
         outline-color: Highlight;
         forced-color-adjust: auto;
         box-shadow: none;
@@ -205,7 +212,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bui-breadcrumb > .list > .item > a {
+    .bui-breadcrumb > .list > .item > a,
+    .bui-breadcrumb > .list > .item > button {
         transition-duration: 0s;
     }
 }

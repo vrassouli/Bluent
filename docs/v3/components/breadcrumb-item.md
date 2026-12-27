@@ -1,6 +1,6 @@
 # BreadcrumbItem — v3 component record
 
-> Unreleased Bluent v3 implementation for Issue #511. Accepted and merged into bluent-v3 by PR #617 (merge commit 2335279a427cf53b3d8d1edd6f84873ef159b494). This is not a released NuGet API; existing 2.x consumers remain on the 2.x reference.
+> Unreleased Bluent v3 implementation for Issue #511 (accepted and merged into bluent-v3 by PR #617, merge commit 2335279a427cf53b3d8d1edd6f84873ef159b494), extended by Issue #765 with optional `OnClick` callback support. Existing 2.x consumers remain on the 2.x reference.
 
 ## Identity and provenance
 
@@ -13,7 +13,7 @@
 | Production SSR fixture | /compatibility/breadcrumbs-server |
 | Renderer tests | tests/RegexSampleGeneratorTest/BreadcrumbItemRenderSemanticsTests.cs |
 | Browser probe | scripts/quality/probe_v3_breadcrumbitem.mjs and scripts/quality/run_v3_breadcrumbitem.ps1 |
-| Issue / branch | #511 / v3/issue-511-breadcrumbitem (accepted into bluent-v3 by PR #617) |
+| Issue / branch | #511 (PR #617) and #765 (`v3/issue-765-breadcrumb-onclick`) |
 | Integration target | bluent-v3 only |
 | Root dependency | #467 owns root nav/ol, size, layout, scrolling and focus-safe inset |
 | Design source | Bluent v3 Design System, Page 84 |
@@ -27,7 +27,7 @@ See the [design/API contract](../design/BREADCRUMBITEM-DESIGN-AND-API-CONTRACT.m
 BreadcrumbItem is one child in a root Breadcrumb navigation trail. It owns the semantics and output of that item; it does not own the containing navigation landmark, ordered list, trail sizing, direction context, overflow/scrolling, or root focus-safe scrollport.
 
 - #467 / Breadcrumb owns the named nav, one ordered list, accessible-name forwarding, shared size, single-line layout, scrollport, logical direction context and root focus-ring clearance.
-- #511 / BreadcrumbItem owns the ancestor destination link, current-page output and state, per-item icon treatment, decorative separator output, and preservation of the child’s inherited attributes.
+- #511 / #765 / BreadcrumbItem owns the ancestor destination link or callback button, current-page output and state, per-item icon treatment, decorative separator output, and preservation of the child’s inherited attributes.
 
 The complete pattern must be validated on the combined root + child implementation. A passing child-only test does not certify the unmerged root scroll behavior.
 
@@ -36,28 +36,37 @@ The complete pattern must be validated on the combined root + child implementati
 | Parameter | CLR type | Default | Contract |
 |---|---|---|---|
 | Title | string | Required | Visible item label; EditorRequired. |
-| Href | string? | null | Non-empty destination renders a native ancestor anchor. Null or empty string identifies the current item. |
-| Target | string? | null | Forwarded to the native anchor only. It has no effect on a current item. |
+| Href | string? | null | Non-empty destination renders a native ancestor anchor. |
+| Target | string? | null | Forwarded to the native anchor only. It has no effect on a callback-only button or current item. |
 | Icon | IconDefinition? | null | Optional leading icon. Decorative when the visible Title names the item. |
+| OnClick | EventCallback | default | Optional click callback for in-app/state-driven navigation. When set without `Href`, renders a native `<button type="button">`. When set alongside `Href`, attaches `@onclick` to the native anchor. |
 
-BreadcrumbItem inherits Id, Class, Style, AdditionalAttributes, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance, and DisplayTooltipArrow from the shared Bluent base. The component adds no direct Disabled, OnClick, Items, AriaLabel, Overflow, route-matching, density, item-size or keyboard callback API.
+BreadcrumbItem inherits Id, Class, Style, AdditionalAttributes, Tooltip, TooltipContent, TooltipPlacement, TooltipAppearance, and DisplayTooltipArrow from the shared Bluent base. The component adds no direct Disabled, Items, AriaLabel, Overflow, route-matching, density, item-size or keyboard callback API.
 
 Unmatched attributes, id, class and style are applied to the owning li. The component-owned current-state attribute is emitted after unmatched attributes so that the semantic state cannot be replaced by a conflicting caller value.
 
 ## Native output contract
 
-### Ancestor (Href is non-empty)
+### Ancestor link (Href is non-empty)
 
-- The item contains one native anchor with href and forwards the optional Target.
+- The item contains one native anchor with href and forwards the optional Target. If `OnClick` has a delegate, `@onclick` is also wired to invoke `OnClick`.
 - The visible Title remains the link’s readable name.
 - Optional item icons and the separator icon are decorative (aria-hidden="true").
 - One following sibling separator li is emitted. It has aria-hidden="true" and class separator.
 - The ancestor link retains native Tab/Shift+Tab and Enter behavior. No custom key handler or roving tabindex is added.
 
-### Current page (Href is null or empty)
+### Ancestor callback button (Href is null or empty, OnClick has a delegate)
+
+- The item is not treated as the current page (`aria-current` is omitted, and class `current` is not added).
+- The item contains one native `<button type="button">` wired to `OnClick`; `Target` is not forwarded.
+- The visible Title supplies the button's accessible name; optional item icons and the separator icon remain decorative (`aria-hidden="true"`).
+- One following sibling separator `li.separator[aria-hidden="true"]` is emitted.
+- The button retains native Tab/Shift+Tab, Enter and Space activation with the same hover, active, focus-visible, forced-colors and reduced-motion styling as ancestor links.
+
+### Current page (Href is null or empty and OnClick has no delegate)
 
 - The item remains an li and carries aria-current="page".
-- The visible title is a non-interactive span.current; it is not an anchor with a missing href.
+- The visible title is a non-interactive span.current; it is not an anchor with a missing href or a button.
 - The current item is not a keyboard tab stop and does not receive Target.
 - No trailing separator is emitted after the current item.
 - An optional icon remains decorative. The visible title is retained as the human-readable item content.
@@ -74,20 +83,20 @@ The optional item icon is hidden from assistive technology because the visible T
 
 - Item height and typography inherit the root’s Small / Medium / Large variables: 24px / 32px / 40px.
 - The current text is visually semibold but remains selectable, non-interactive text.
-- An ancestor remains a native link with hover and active feedback.
+- Ancestor links (`> .item > a`) and callback buttons (`> .item > button`) share identical hover, active, icon-swap, focus-visible, forced-colors and reduced-motion styles.
 - Icon sizing follows the inherited root variables and logical inline spacing.
 - Document direction is inherited. The separator chevron is mirrored for RTL by the root stylesheet.
 - Root focus-visible rendering and its 5px scroll-safe inset belong to #467. This child does not add a competing focus ring or keyboard-scroll script.
 - Existing theme variables are reused. No new design token or JavaScript module is introduced.
-- Reduced-motion behavior is part of the link stylesheet. Native Windows 11 + Edge + production InteractiveServer High Contrast passed 17/17 assertions on the combined root+child preview; native spoken NVDA/Narrator/VoiceOver remains untested.
+- Reduced-motion behavior is part of the link/button stylesheet. Native Windows 11 + Edge + production InteractiveServer High Contrast passed 17/17 assertions on the combined root+child preview; native spoken NVDA/Narrator/VoiceOver remains untested.
 
 ## Fluent 2 crosswalk and deliberate gaps
 
 Reference: https://fluent2.microsoft.design/components/web/react/core/breadcrumb/usage.
 
-Fluent 2 describes a non-wrapping hierarchy, native links for previous levels, a non-link current location, decorative dividers, and additional treatments for constrained trails. Its broader model also discusses collapsed overflow menus, disabledFocusable entries and title truncation with tooltip support.
+Fluent 2 describes a non-wrapping hierarchy, native links or buttons (`BreadcrumbButton`) for previous levels, a non-link current location, decorative dividers, and additional treatments for constrained trails. Its broader model also discusses collapsed overflow menus, disabledFocusable entries and title truncation with tooltip support.
 
-Bluent #511 implements the semantics supported by the existing source API. It does not invent an overflow/ellipsis menu, Disabled/disabledFocusable state, title truncation, an item collection or a keyboard API. Those remain explicit product/API gaps requiring their own decision and coordination with #467.
+Bluent #511 / #765 implements native anchor and callback button semantics supported by the source API. It does not invent an overflow/ellipsis menu, Disabled/disabledFocusable state, title truncation, an item collection or a keyboard API. Those remain explicit product/API gaps requiring their own decision and coordination with #467.
 
 ## Validation ledger
 

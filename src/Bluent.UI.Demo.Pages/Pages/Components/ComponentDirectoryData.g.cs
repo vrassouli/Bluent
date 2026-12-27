@@ -17,7 +17,7 @@ internal static class ComponentDirectoryData
         new("Avatar", "Avatar", "Bluent.UI", 446, "/components/avatars", "dedicated-route-direct-api-verified", "11 direct / 8 inherited · 1 callbacks"),
         new("Badge", "Badge", "Bluent.UI", 445, "/components/badges", "dedicated-route-direct-api-verified", "8 direct / 8 inherited · 0 callbacks"),
         new("Breadcrumb", "Breadcrumb", "Bluent.UI", 467, "/components/breadcrumbs", "dedicated-route-direct-api-verified", "2 direct / 8 inherited · 0 callbacks"),
-        new("BreadcrumbItem", "Breadcrumb", "Bluent.UI", 511, "/components/breadcrumb-items", "dedicated-route-direct-api-verified", "4 direct / 8 inherited · 0 callbacks"),
+        new("BreadcrumbItem", "Breadcrumb", "Bluent.UI", 511, "/components/breadcrumb-items", "dedicated-route-direct-api-verified", "5 direct / 8 inherited · 1 callbacks"),
         new("Button", "Button", "Bluent.UI", 428, "/components/buttons", "dedicated-route-direct-api-verified", "20 direct / 8 inherited · 2 callbacks"),
         new("ButtonGroup", "ButtonGroup", "Bluent.UI", 451, "/components/button-groups", "dedicated-route-direct-api-verified", "1 direct / 8 inherited · 0 callbacks"),
         new("Calendar", "Calendar", "Bluent.UI", 478, "/components/calendars", "dedicated-route-direct-api-verified", "8 direct / 8 inherited · 2 callbacks"),

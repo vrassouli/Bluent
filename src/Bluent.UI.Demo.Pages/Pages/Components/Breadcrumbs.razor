@@ -6,7 +6,7 @@
     <div class="w-100 m-auto">
         <h1>Breadcrumbs</h1>
         <p class="text-neutral-secondary">
-            Show the current location within a hierarchy. Use native links for previous levels and a non-link final item for the current page.
+            Show the current location within a hierarchy. Use native links for URL navigation, <code>OnClick</code> buttons for in-app state navigation, and a non-interactive final item for the current page.
         </p>
 
         <h2>Default navigation trail</h2>
@@ -19,6 +19,38 @@
             </Breadcrumb>
             <p class="mt-3 text-neutral-secondary">
                 The last item is non-interactive current-page text with aria-current="page". Separators and redundant icons are decorative.
+            </p>
+        </section>
+
+        <h2 class="mt-8">In-app callback navigation (OnClick)</h2>
+        <section class="p-6 rounded-5 shadow-3">
+            <Breadcrumb aria-label="Breadcrumb, in-app navigation">
+                @for (var i = 0; i < _stateTrail.Count; i++)
+                {
+                    var index = i;
+                    var segment = _stateTrail[index];
+                    var isLast = index == _stateTrail.Count - 1;
+                    if (isLast)
+                    {
+                        <BreadcrumbItem Title="@segment.Title" Icon="@segment.Icon" />
+                    }
+                    else
+                    {
+                        <BreadcrumbItem Title="@segment.Title"
+                                        Icon="@segment.Icon"
+                                        OnClick="@(() => NavigateToLevel(index))" />
+                    }
+                }
+            </Breadcrumb>
+            <div class="mt-3 d-flex align-items-center gap-3">
+                <span class="text-neutral-secondary">Active view: <strong>@_stateTrail[^1].Title</strong></span>
+                @if (_stateTrail.Count < _defaultStateTrail.Length)
+                {
+                    <Button Text="Reset trail" Size="ButtonSize.Small" OnClick="ResetStateTrail" />
+                }
+            </div>
+            <p class="mt-3 text-neutral-secondary">
+                Items with <code>OnClick</code> and no <code>Href</code> render a native <code>&lt;button type="button"&gt;</code> with matching hover, active and focus-visible styling.
             </p>
         </section>
 
@@ -94,13 +126,38 @@
         <section class="p-6 rounded-5 shadow-3">
             <ul>
                 <li><code>Breadcrumb</code> exposes <code>ChildContent</code> and <code>Size</code>; Medium is the default.</li>
-                <li><code>BreadcrumbItem</code> exposes required <code>Title</code>, optional <code>Href</code>, <code>Target</code> and <code>Icon</code>.</li>
+                <li><code>BreadcrumbItem</code> exposes required <code>Title</code>, optional <code>Href</code>, <code>Target</code>, <code>Icon</code> and <code>OnClick</code>.</li>
                 <li>Inherited common parameters include <code>Id</code>, <code>Class</code>, <code>Style</code>, <code>AdditionalAttributes</code> and tooltip configuration.</li>
-                <li>Links use native Tab/Shift+Tab and Enter behavior. Breadcrumb adds no arrow-key navigation or roving tabindex; keyboard focus has a visible 2px outline.</li>
+                <li>Links and callback buttons use native Tab/Shift+Tab, Enter (and Space for buttons) behavior. Breadcrumb adds no arrow-key navigation or roving tabindex; keyboard focus has a visible 2px outline.</li>
                 <li>The trail never wraps. Narrow content scrolls horizontally; there is no collapsed overflow menu, disclosure button, portal or dismissal action in the current API.</li>
-                <li>There is no automatic route matching, item collection, component event, disabled-item parameter, or loading/error state API.</li>
+                <li>There is no automatic route matching, item collection, disabled-item parameter, or loading/error state API.</li>
                 <li>Provide a localized accessible name on the navigation landmark. The current page is non-interactive text inside li[aria-current="page"]; separator list items and redundant icons are hidden from the accessibility tree.</li>
             </ul>
         </section>
     </div>
 </div>
+
+@code {
+    private sealed record StateTrailItem(string Title, IconDefinition? Icon);
+
+    private static readonly StateTrailItem[] _defaultStateTrail =
+    [
+        new("Workspace", FluentIcons.Home),
+        new("Modules", FluentIcons.Folder),
+        new("Billing", null),
+        new("Invoice #1042", null)
+    ];
+
+    private List<StateTrailItem> _stateTrail = [.. _defaultStateTrail];
+
+    private void NavigateToLevel(int index)
+    {
+        if (index >= 0 && index < _stateTrail.Count - 1)
+            _stateTrail = _stateTrail.Take(index + 1).ToList();
+    }
+
+    private void ResetStateTrail()
+    {
+        _stateTrail = [.. _defaultStateTrail];
+    }
+}

@@ -1165,7 +1165,7 @@
       "sourceKind": "razor",
       "source": "src/Bluent.UI/Components/BreadcrumbComponent/BreadcrumbItem.razor",
       "sourceExists": true,
-      "sourceSha256": "8a74dcd326b8c5188f50132ea8cc938524cc9e1dbc26f55bcac0e94d12e533c6",
+      "sourceSha256": "2037a70cb2e0a95971aea8d13d013d8b5d9fb22efa5ffb85cbf8d13ecd2d748d",
       "contractKey": "Bluent.UI::Bluent.UI.Components.BreadcrumbItem",
       "apiParameters": [
         "AdditionalAttributes",
@@ -1173,6 +1173,7 @@
         "DisplayTooltipArrow",
         "Href",
         "Icon",
+        "OnClick",
         "Style",
         "Target",
         "Title",
@@ -1184,6 +1185,7 @@
       "directApiParameters": [
         "Href",
         "Icon",
+        "OnClick",
         "Target",
         "Title"
       ],
@@ -1198,14 +1200,16 @@
         "TooltipPlacement"
       ],
       "cascadingParameters": [],
-      "eventParameters": [],
-      "apiParameterCount": 12,
-      "directApiParameterCount": 4,
-      "requiredDirectApiParameterCount": 4,
+      "eventParameters": [
+        "OnClick"
+      ],
+      "apiParameterCount": 13,
+      "directApiParameterCount": 5,
+      "requiredDirectApiParameterCount": 5,
       "deprecatedDirectApiParameterCount": 0,
       "deprecatedDirectParameters": [],
       "inheritedApiParameterCount": 8,
-      "eventParameterCount": 0,
+      "eventParameterCount": 1,
       "requestedRoute": "/components/breadcrumb-items",
       "route": "/components/breadcrumb-items",
       "routeOrigin": "component-issue-route",
@@ -1216,13 +1220,15 @@
         "AdditionalAttributes",
         "Href",
         "Icon",
+        "OnClick",
         "Target",
         "Title"
       ],
-      "demonstratedParameterCount": 5,
+      "demonstratedParameterCount": 6,
       "demonstratedDirectParameters": [
         "Href",
         "Icon",
+        "OnClick",
         "Target",
         "Title"
       ],

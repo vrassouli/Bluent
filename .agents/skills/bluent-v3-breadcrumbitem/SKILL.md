@@ -1,10 +1,10 @@
-# Bluent v3 BreadcrumbItem — Issue #511 task Skill
+# Bluent v3 BreadcrumbItem — Issue #511 / #765 task Skill
 
-> Unreleased v3 child component, accepted into bluent-v3 by PR #617 (merge commit 2335279a). The v3/issue-511-breadcrumbitem branch is retained for task provenance. Released 2.x Breadcrumb consumers remain governed by the existing 2.x documentation.
+> Unreleased v3 child component, accepted into bluent-v3 by PR #617 (merge commit 2335279a) and extended by Issue #765 with optional `OnClick` callback support. Released 2.x Breadcrumb consumers remain governed by the existing 2.x documentation.
 
 ## Source of truth
 
-- Issue: https://github.com/vrassouli/Bluent/issues/511
+- Issues: https://github.com/vrassouli/Bluent/issues/511 and https://github.com/vrassouli/Bluent/issues/765
 - Parent/root issue: https://github.com/vrassouli/Bluent/issues/467
 - Canonical component record: docs/v3/components/breadcrumb-item.md
 - Design/API contract: docs/v3/design/BREADCRUMBITEM-DESIGN-AND-API-CONTRACT.md
@@ -20,18 +20,19 @@
 
 ## API rules
 
-- Preserve direct parameters exactly: required Title : string, optional Href : string?, Target : string?, Icon : IconDefinition?.
+- Preserve direct parameters exactly: required Title : string, optional Href : string?, Target : string?, Icon : IconDefinition?, OnClick : EventCallback.
 - Preserve inherited Id, Class, Style, AdditionalAttributes and Tooltip parameters.
-- Current state is string.IsNullOrEmpty(Href). Do not add path matching or a route provider.
-- A non-empty Href is a native anchor and may receive Target.
-- Null/empty Href renders a non-link span in an owning li[aria-current="page"]; never use an anchor without href.
-- Ancestor separator is a sibling li.separator[aria-hidden="true"]; no separator follows current item.
+- Current state is `string.IsNullOrEmpty(Href) && !OnClick.HasDelegate`. Do not add path matching or a route provider.
+- A non-empty `Href` renders a native anchor, forwards `Target`, and wires `@onclick` when `OnClick.HasDelegate` is true.
+- Null/empty `Href` with `OnClick.HasDelegate` renders a native `<button type="button">` (with separator, no `aria-current`, no `Target`).
+- Null/empty `Href` without `OnClick` renders a non-link span in an owning `li[aria-current="page"]`; never use an anchor without href.
+- Ancestor separator is a sibling `li.separator[aria-hidden="true"]`; no separator follows current item.
 - Hide item and separator icons when visible title is their accessible name.
-- Do not invent Disabled, OnClick, Items, Overflow, AriaLabel, Size, density or keyboard parameters.
+- Do not invent Disabled, Items, Overflow, AriaLabel, Size, density or keyboard parameters.
 
 ## Ownership rules
 
-- #511 owns child item output, current state, item icon semantics and separator output/styles.
+- #511 / #765 owns child item output, current state, `OnClick` callback button behavior, item icon semantics and separator output/styles.
 - #467 owns nav, ordered list, accessible name, shared size, one-line layout, scrollport, focus-safe 5px inset and root RTL context.
 - Do not replace root stylesheet rules in this branch. Start from the bluent-v3 base style and make narrow child-only changes.
 - A child-only browser result does not certify the combined trail. Run combined acceptance against the #467 parent root before declaring the family complete.
