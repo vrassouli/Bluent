@@ -1,7 +1,7 @@
 # ContextMenu #768 — evidence log
 
-**Status:** implementation and local acceptance complete; PR/hosted exact-head CI pending; unreleased v3.
-**Branch:** `v3/issue-768-contextmenu` → PR target `bluent-v3`.
+**Status:** complete; PR #770 merged, issue closed, exact-head CI passed, and `3.0.0-beta.6` published and verified on NuGet.org.
+**Integration:** `bluent-v3`; task PR #770 merged at `4ccbe25467ca2a3f31ecc95419bd548ae81a2965`; release tag `v3.0.0-beta.6` points to `fa69c8ad26f882a3b9a9863cd386705a59f8b0af`.
 **Design source:** VHD-Penpot only. Figma was not used.
 
 ## Design artifact
@@ -11,7 +11,7 @@
 - Board 141: `141 · ContextMenu anatomy, interaction & accessibility · #768 · AI REVIEWED · SIGN-OFF PENDING` — `be0cce50-6da6-80bd-8009-27c9b4343f0d`
 - Board 142: `142 · ContextMenu native input & touch fallback lifecycle · #768 · AI REVIEWED · SIGN-OFF PENDING` — `be0cce50-6da6-80bd-8009-27cc4bf92acd`
 - Board 143: `143 · ContextMenu positioning, focus & accessibility · #768 · AI REVIEWED · SIGN-OFF PENDING` — `be0cce50-6da6-80bd-8009-27cc4d2dc367`
-- State: Delegated AI design review and implementation parity are accepted after visual spot-check against the browser evidence. This is not an independent human designer signature or pixel-diff certification.
+- State: Delegated AI design review and implementation parity spot-check are complete. The Penpot board titles retain their earlier `SIGN-OFF PENDING` marker because the connected tab suspended before the status text could be refreshed. This is not an independent human designer signature or pixel-diff certification.
 
 ## Implementation scope
 
@@ -90,8 +90,8 @@ The final local Release and repository gates have completed successfully on the 
 | Full Release solution tests | PASS — 1,118/1,118 |
 | ContextMenu browser matrix | PASS — 160/160 |
 | Shared Popover browser regression | PASS — 434/434 |
-| Exact-head GitHub CI / PR | Pending |
-| Next v3 beta NuGet publication | Pending — after PR integration and tagged release workflow |
+| Exact-head GitHub CI / PR | PASS — PR #770 merged; all required checks passed on the final PR head |
+| v3 beta NuGet publication | PASS — all five packages published as `3.0.0-beta.6` and independently restored from NuGet.org |
 
 ## Hosted CI remediation
 
@@ -101,7 +101,7 @@ The first hosted PR run exposed three repository quality-harness issues, not Con
 - `test_v3_docs_contract.py` negative controls still used the former 66-family / 58-UI summary. They now mutate the current 67-family / 59-UI summary and prove stale totals are detected (22/22).
 - `test_v3_interaction_primitives.py` required an ASCII hyphen in migration rows although the existing ledger uses an em dash. The test now accepts either documented separator without weakening the required M13–M17 rows (36/36).
 
-These changes are test/generator portability fixes; they do not alter component runtime behavior. Hosted exact-head CI must be rerun after the remediation commit.
+These changes are test/generator portability fixes; they do not alter component runtime behavior. The remediation commit `ea2d26f80172821a9dbf24de534f50ffe6c97b66` passed exact-head hosted CI on PR #770 before merge.
 
 ## AI review findings and residual limits
 
@@ -110,7 +110,18 @@ These changes are test/generator portability fixes; they do not alter component 
 - The review found that plain HTML focusable targets initially lacked disclosure ARIA because only Bluent-managed Button descendants were synchronized. The shared Popover disclosure sync now covers eligible native buttons, links and tabindex targets while preserving editable controls and explicit ignore regions. The 38-assertion browser matrix verifies the native RTL button and Chromium AX exposure.
 - No blocking product defect remains in the exercised runtime matrix.
 - This is an AI-performed delegated review and design acceptance. No independent human designer signature, native OS contrast acceptance, spoken AT acceptance or pixel-diff certification is claimed.
-- No NuGet package has been published by this task yet. Release remains subject to the v3 branch/PR workflow and the requested beta release gate.
+- NuGet release is complete: workflow run [#51983509574](https://github.com/vrassouli/Bluent/actions/runs/51983509574) published all five packages and created the GitHub prerelease. Public NuGet indexes and a clean .NET 10 consumer restore/build verified package availability.
+
+## Release closeout — 2026-12-26
+
+- Feature PR: [#770](https://github.com/vrassouli/Bluent/pull/770), merged to `bluent-v3` at `4ccbe25467ca2a3f31ecc95419bd548ae81a2965`.
+- Release preparation PR: [#771](https://github.com/vrassouli/Bluent/pull/771), merged at `fa69c8ad26f882a3b9a9863cd386705a59f8b0af`.
+- Annotated tag: `v3.0.0-beta.6`, pointing to `fa69c8ad26f882a3b9a9863cd386705a59f8b0af`.
+- GitHub prerelease: [Bluent 3.0.0-beta.6](https://github.com/vrassouli/Bluent/releases/tag/v3.0.0-beta.6).
+- Publish workflow: [run #51983509574](https://github.com/vrassouli/Bluent/actions/runs/51983509574) — artifact validation, five-package NuGet push and GitHub Release creation all succeeded.
+- NuGet.org public version indexes expose `3.0.0-beta.6` for `Bluent.UI.Core`, `Bluent.UI`, `Bluent.UI.Charts`, `Bluent.UI.Diagrams` and `Bluent.UI.Utilities`.
+- Independent consumer verification: a clean `.NET 10` class library restored all five package references from `https://api.nuget.org/v3/index.json` and built Release with 0 warnings / 0 errors.
+- Issue #768 is closed; Project #5 Status is Done. No `Dev`, `main`, stable 2.x package or deployment was changed.
 
 ## Review traceability
 

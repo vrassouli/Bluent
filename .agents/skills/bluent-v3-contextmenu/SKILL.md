@@ -1,6 +1,6 @@
 # Bluent v3 ContextMenu — Issue #768 implementation Skill
 
-> Unreleased v3 task guidance. The released 2.x packages and documentation remain authoritative for existing applications. Keep this implementation isolated to `v3/issue-768-contextmenu`; PR target is `bluent-v3` only.
+> **Completed and released:** PR [#770](https://github.com/vrassouli/Bluent/pull/770) merged into `bluent-v3` on 2026-12-26 (merge commit `4ccbe25467ca2a3f31ecc95419bd548ae81a2965`). Issue #768 is closed and Project #5 Status is Done. Release preparation PR [#771](https://github.com/vrassouli/Bluent/pull/771) merged; the five synchronized NuGet packages were published as `3.0.0-beta.6` from tag `v3.0.0-beta.6` at commit `fa69c8ad26f882a3b9a9863cd386705a59f8b0af`. Existing 2.x packages remain unchanged.
 
 ## Sources of truth
 
@@ -92,4 +92,9 @@ node scripts/quality/probe_v3_contextmenu_runtime.mjs SERVER edge
 - Penpot boards 141–143 passed delegated AI design review and implementation-parity spot-check; independent human designer signature and pixel-diff certification are not claimed.
 - Physical touch hardware, native Windows Contrast Themes and spoken screen-reader output were not tested.
 - Shared Popover regression matrix: **124/124 WASM and 93/93 InteractiveServer per browser; 434/434 total** across Chrome/Edge. Popover foundation compatibility contract: 8/8.
-- Local Release builds/tests and repository contracts are recorded in the issue evidence log. Exact-head CI, PR merge into `bluent-v3` and the explicitly requested next beta publication remain release gates. Do not mark Done before merge and accepted CI.
+- Local Release builds/tests and repository contracts are recorded in the issue evidence log.
+- PR #770 exact-head hosted CI passed; PR #770 merged to `bluent-v3` at `4ccbe25467ca2a3f31ecc95419bd548ae81a2965`.
+- Release PR #771 merged at `fa69c8ad26f882a3b9a9863cd386705a59f8b0af`; tag `v3.0.0-beta.6` points to that exact commit.
+- Publish workflow [run #51983509574](https://github.com/vrassouli/Bluent/actions/runs/51983509574) succeeded: five NuGet packages pushed and GitHub prerelease created.
+- All five NuGet v3 flat-container version indexes expose `3.0.0-beta.6`; an independent .NET 10 consumer restored all five package references from NuGet.org and built with 0 warnings / 0 errors.
+- Existing 2.x packages and `Dev` / `main` branches were not changed by this v3 release.
