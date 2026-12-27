@@ -1555,6 +1555,7 @@
       "IsAbstract": false,
       "Properties": {
         "DefaultSize": "Int32 | get=True set=True | ParameterAttribute",
+        "DismissOnOutsideInteraction": "Boolean | get=True set=True | ParameterAttribute",
         "DockMode": "Bluent.UI.Components.DockMode | get=True set=True | ParameterAttribute",
         "DockModeChanged": "Microsoft.AspNetCore.Components.EventCallback\u00601\u003CBluent.UI.Components.DockMode\u003E | get=True set=True | ParameterAttribute",
         "DockName": "String | get=True set=True | EditorRequiredAttribute,ParameterAttribute",
@@ -1564,7 +1565,8 @@
         "DisposeAsync():System.Threading.Tasks.ValueTask | generic=0",
         "GetClasses():System.Collections.Generic.IEnumerable\u00601\u003CString\u003E | generic=0",
         "OnPointerMove(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
-        "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0"
+        "OnPointerUp(Microsoft.AspNetCore.Components.Web.PointerEventArgs):System.Threading.Tasks.Task | generic=0",
+        "RequestDismissFromJs():System.Threading.Tasks.Task | generic=0"
       ],
       "Fields": {},
       "Constructors": [

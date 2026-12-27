@@ -99,3 +99,16 @@ Issue [#769](https://github.com/vrassouli/Bluent/issues/769) completes the separ
 - **Standalone fallback:** Outside a `SplitPanelContainer`, `.bui-dock-container.floating` preserves its existing standalone absolute-positioning fallback inside its local host.
 - **Nested dock isolation:** `DockContainer.razor` breaks the cascading `SplitPanel` (`Value="@((SplitPanel?)null)"`) around `@ActivePanel.ChildContent` so nested `DockContainer` instances cannot mutate an outer `SplitPanel`.
 - **Clean `DockName` switching and disposal:** `DockContainer` reads the service-backed mode when `DockName` changes without mutating `[Parameter] DockMode` internally, resets stale region size/floating state, and clears `SplitPanel` floating/resize/size state on disposal.
+
+## Floating auto-focus and light-dismiss follow-up (#774)
+
+Issue [#774](https://github.com/vrassouli/Bluent/issues/774) refines the interactive UX of floating `DockContainer` overlays to match IDE-style transient side panels while preserving an explicit opt-out for persistent multi-overlay workflows:
+
+- **Additive parameter:** `DockContainer.DismissOnOutsideInteraction : bool = true` (default enabled). No breaking changes to existing parameters, callbacks, or `IDockService`.
+- **Focus on open:** An open floating `DockContainer` renders `tabindex="-1"` and moves focus to its root surface via `DockFloatingDismiss.ts` (`focus({ preventScroll: true })`) when activated in floating mode, unless focus is already inside the floating boundary or an active Bluent portal surface.
+- **Light-dismiss & containment:** While `DockMode == DockMode.Floating && DismissOnOutsideInteraction`, outside capture-phase `pointerdown` and `focusout` (with non-null `relatedTarget` outside allowed surfaces) invoke `[JSInvokable] RequestDismissFromJs()` to deactivate the active panel cleanly. Allowed surfaces that do not trigger dismissal are:
+  - the floating `.split-panel.floating` boundary (including its sibling `PanelResizer`),
+  - the matching `.bui-dock-bar[data-dock-name="..."]` rail (avoiding double-toggle races),
+  - Bluent portal overlays (`.bui-popover-surface`, `.bui-dialog`, `.bui-drawer`, `.bui-overlay`, `.bui-toast`, `.bui-toast-stack`).
+- **Escape key:** Pressing `Escape` inside the floating surface (when not handled by an inner Popover/MenuList) dismisses the panel and restores focus to the matching `DockBar` button.
+- **Teardown safety:** `DockFloatingDismissInterop` detaches listeners on panel close, mode switch, `DismissOnOutsideInteraction="false"`, `DockName` change, and `DisposeAsync`, tolerating `JSDisconnectedException` and `TaskCanceledException`. `DomHelper` also guards `OnPointerUp`/`OnPointerMove` callbacks against races when a resizer disposes during `pointerdown` light-dismiss.

@@ -50,10 +50,11 @@ The root is a role=group; the application supplies an accessible group name thro
 | DefaultSize | int | 150 | Initial size used when the area enters Floating mode and has no current size. |
 | DockMode | DockMode | Pinned | Initial/parent-controlled mode. |
 | DockModeChanged | EventCallback<DockMode> | default | Change notification; enables @bind-DockMode. |
+| DismissOnOutsideInteraction | bool | true | When true in Floating mode, auto-focuses the floating panel on open and dismisses it on outside pointerdown, focusout, or Escape. |
 
 #### Compiled DockContainer parameter surface
 
-The compiled public type is **Bluent.UI.Components.DockContainer** in **Bluent.UI**. Its only direct Blazor parameters are DockName : string (EditorRequired), DefaultSize : int = 150, DockMode : DockMode = Pinned and DockModeChanged : EventCallback<DockMode> (the standard @bind-DockMode callback).
+The compiled public type is **Bluent.UI.Components.DockContainer** in **Bluent.UI**. Its direct Blazor parameters are DockName : string (EditorRequired), DefaultSize : int = 150, DockMode : DockMode = Pinned, DockModeChanged : EventCallback<DockMode> (the standard @bind-DockMode callback) and DismissOnOutsideInteraction : bool = true.
 
 It inherits eight common parameters: AdditionalAttributes (captures unmatched HTML attributes, including id), Class, Style, Tooltip, TooltipContent, TooltipPlacement = Top, TooltipAppearance = Default and DisplayTooltipArrow = false. These are inherited from Bluent.Core.BluentComponentBase and BluentUiComponentBase, not declared by DockContainer itself.
 
@@ -105,7 +106,8 @@ An explicitly deactivated area remains empty until a panel is activated. A panel
 - Icon-only DockBar buttons have the panel title as their accessible name; visible-title buttons use their text.
 - An active DockContainer is a named role=region using the visible panel title. No empty region landmark is emitted when no panel is active.
 - More actions and Close are native buttons with localized accessible names. Menu traversal, popup positioning, dismissal and focus ownership stay with the existing MenuList/Popover implementation.
-- Tab / Shift+Tab move through native controls; Enter / Space use native Button activation. There is no dock-owned focus trap or custom Escape-to-close behavior. Escape dismisses the open menu through Popover, not the dock panel.
+- Tab / Shift+Tab move through native controls; Enter / Space use native Button activation. There is no dock-owned focus trap.
+- When `DockMode == DockMode.Floating` and `DismissOnOutsideInteraction == true` (default, Issue #774), the open `DockContainer` exposes `tabindex="-1"`, moves focus into the floating surface when opened, and dismisses the panel on outside `pointerdown`, `focusout` (when focus moves outside the floating surface), or `Escape` (returning focus to the matching `DockBar` toggle button identified by `data-dock-name`). Interactions or focus inside the floating panel, its sibling floating `PanelResizer`, its matching `DockBar`, or Bluent portal surfaces (`.bui-popover-surface`, `.bui-dialog`, `.bui-drawer`, `.bui-overlay`, `.bui-toast`, `.bui-toast-stack`) do not dismiss the panel. When an inner Popover/MenuList is open, `Escape` dismisses that Popover first without dismissing the floating panel. Set `DismissOnOutsideInteraction="false"` when a floating panel should stay open during outside workspace clicks.
 - Consumers supplying HeaderContent or custom actions remain responsible for naming their own controls.
 
 ## Theme, RTL and responsive composition

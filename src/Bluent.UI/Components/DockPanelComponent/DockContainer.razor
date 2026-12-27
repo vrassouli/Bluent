@@ -7,7 +7,8 @@
      class="@GetComponentClass()"
      style="@GetComponentStyle()"
      role="@(ActivePanel is null ? null : "region")"
-     aria-label="@ActivePanel?.Title">
+     aria-label="@ActivePanel?.Title"
+     tabindex="@(IsFloatingOpen ? -1 : null)">
     @if (ActivePanel is not null)
     {
         <div class="header">

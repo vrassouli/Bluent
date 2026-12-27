@@ -599,6 +599,122 @@ public sealed class SplitPanelFloatingOverlayTests
         });
     }
 
+    [Test]
+    public async Task FloatingOpenContainerSetsNegativeTabIndexAndPinnedDoesNot()
+    {
+        var service = new DockService();
+        service.RegisterPanel(CreatePanel(service, "nav", "Explorer"), "nav");
+        service.RegisterPanel(CreatePanel(service, "inspector", "Inspector"), "inspector");
+        service.SetDockMode("nav", DockMode.Floating);
+        service.SetDockMode("inspector", DockMode.Pinned);
+
+        await using var provider = CreateServices(service);
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        var markup = string.Empty;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderComponentAsync<SplitPanelContainer>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(SplitPanelContainer.Start)] = DockContainerFragment("nav"),
+                    [nameof(SplitPanelContainer.End)] = DockContainerFragment("inspector"),
+                    [nameof(SplitPanelContainer.Center)] = Content("Center")
+                }));
+
+            await root.QuiescenceTask;
+            markup = root.ToHtmlString();
+        });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("bui-dock-container open floating start-aligned"));
+            Assert.That(markup, Does.Match("bui-dock-container open floating start-aligned[^>]*tabindex=\"-1\""));
+            Assert.That(markup, Does.Not.Match("bui-dock-container open \"[^>]*tabindex=\"-1\""));
+        });
+    }
+
+    [Test]
+    public async Task DockBarExposesDataDockNameAttributeForFloatingDismissTargeting()
+    {
+        var service = new DockService();
+        service.RegisterPanel(CreatePanel(service, "explorer", "Explorer"), "explorer");
+
+        await using var provider = CreateServices(service);
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        var markup = string.Empty;
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var root = await renderer.RenderComponentAsync<DockBar>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(DockBar.DockName)] = "explorer"
+                }));
+
+            await root.QuiescenceTask;
+            markup = root.ToHtmlString();
+        });
+
+        Assert.That(markup, Does.Contain("data-dock-name=\"explorer\""));
+    }
+
+    [Test]
+    public async Task RequestDismissFromJsDeactivatesFloatingPanelOnlyWhenDismissEnabled()
+    {
+        var service = new DockService();
+        var explorer = CreatePanel(service, "nav", "Explorer");
+        service.RegisterPanel(explorer, "nav");
+        service.SetDockMode("nav", DockMode.Floating);
+
+        await using var provider = CreateServices(service);
+        await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());
+
+        DockContainer? optOutContainer = null;
+        DockContainer? defaultContainer = null;
+
+        await renderer.Dispatcher.InvokeAsync(async () =>
+        {
+            var optOutRoot = await renderer.RenderComponentAsync<DockContainerCaptureHost>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(DockContainerCaptureHost.DockName)] = "nav",
+                    [nameof(DockContainerCaptureHost.DismissOnOutsideInteraction)] = false,
+                    [nameof(DockContainerCaptureHost.OnReady)] = (Action<DockContainer>)(c => optOutContainer = c)
+                }));
+            await optOutRoot.QuiescenceTask;
+            await optOutContainer!.RequestDismissFromJs();
+            Assert.That(service.GetActivePanel("nav"), Is.SameAs(explorer));
+
+            var defaultRoot = await renderer.RenderComponentAsync<DockContainerCaptureHost>(
+                ParameterView.FromDictionary(new Dictionary<string, object?>
+                {
+                    [nameof(DockContainerCaptureHost.DockName)] = "nav",
+                    [nameof(DockContainerCaptureHost.DismissOnOutsideInteraction)] = true,
+                    [nameof(DockContainerCaptureHost.OnReady)] = (Action<DockContainer>)(c => defaultContainer = c)
+                }));
+            await defaultRoot.QuiescenceTask;
+            await defaultContainer!.RequestDismissFromJs();
+            Assert.That(service.GetActivePanel("nav"), Is.Null);
+        });
+    }
+
+    private sealed class DockContainerCaptureHost : ComponentBase
+    {
+        [Parameter] public string DockName { get; set; } = string.Empty;
+        [Parameter] public bool DismissOnOutsideInteraction { get; set; } = true;
+        [Parameter] public Action<DockContainer>? OnReady { get; set; }
+
+        protected override void BuildRenderTree(RenderTreeBuilder builder)
+        {
+            builder.OpenComponent<DockContainer>(0);
+            builder.AddAttribute(1, nameof(DockContainer.DockName), DockName);
+            builder.AddAttribute(2, nameof(DockContainer.DismissOnOutsideInteraction), DismissOnOutsideInteraction);
+            builder.AddComponentReferenceCapture(3, r => OnReady?.Invoke((DockContainer)r));
+            builder.CloseComponent();
+        }
+    }
+
     private sealed class SplitHost : ComponentBase
     {
         [Parameter] public Action<SplitHost>? OnReady { get; set; }

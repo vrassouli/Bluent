@@ -191,7 +191,11 @@ export class DomHelper {
 
     public triggerPointerMoveEvent(event: PointerEvent) {
         this._pointerMoveHandlers.forEach(async handler => {
-            await handler.invokeMethodAsync('OnPointerMove', this.mapPointerEvent(event));
+            try {
+                await handler.invokeMethodAsync('OnPointerMove', this.mapPointerEvent(event));
+            } catch {
+                // Ignore race when a component disposes before async unregister completes.
+            }
         });
     }
 
@@ -222,7 +226,11 @@ export class DomHelper {
 
     public triggerPointerUpEvent(event: PointerEvent) {
         this._pointerUpHandlers.forEach(async handler => {
-            await handler.invokeMethodAsync('OnPointerUp', this.mapPointerEvent(event));
+            try {
+                await handler.invokeMethodAsync('OnPointerUp', this.mapPointerEvent(event));
+            } catch {
+                // Ignore race when a component disposes before async unregister completes.
+            }
         });
     }
 

@@ -1,5 +1,6 @@
 using Bluent.UI.Components.DockPanelComponent.Resources;
 using Bluent.UI.Components.SplitPanelComponent.Internal;
+using Bluent.UI.Interops;
 using Bluent.UI.Interops.Abstractions;
 using Bluent.UI.Services;
 using Bluent.UI.Services.Abstractions;
@@ -18,18 +19,25 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
     private string? _lastParameterDockName;
     private bool _hasObservedParameters;
     private bool _disposed;
+    private bool _floatingDismissAttached;
+    private bool _pendingFloatingFocus;
+    private DockPanel? _lastFloatingActivePanel;
+    private DockFloatingDismissInterop? _floatingDismissInterop;
 
     [Parameter, EditorRequired] public string DockName { get; set; }
     [Parameter] public int DefaultSize { get; set; } = 150;
     [Parameter] public DockMode DockMode { get; set; } = DockMode.Pinned;
     [Parameter] public EventCallback<DockMode> DockModeChanged { get; set; }
+    [Parameter] public bool DismissOnOutsideInteraction { get; set; } = true;
 
     [CascadingParameter] public SplitPanel? SplitPanel { get; set; }
     [Inject] private IDockService DockService { get; set; } = default!;
     [Inject] private IDomHelper DomHelper { get; set; } = default!;
+    [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
     [Inject] private IStringLocalizer<DockPanelResources> Localizer { get; set; } = default!;
 
     private DockPanel? ActivePanel => DockService.GetActivePanel(DockName);
+    private bool IsFloatingOpen => _dockMode == DockMode.Floating && ActivePanel is not null;
     private string[] DockNames => DockService.GetDockNames();
     private string MoreActionsLabel => Localizer["MoreActions"].Value;
     private string ClosePanelLabel => string.Format(
@@ -94,6 +102,8 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             _lastParameterDockName = DockName;
             _lastParameterDockMode = DockMode;
             _size = null;
+            _lastFloatingActivePanel = null;
+            _pendingFloatingFocus = false;
             SplitPanel?.ResetSize();
 
             if (modeParameterChanged)
@@ -126,7 +136,54 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             await UpdateSplitPanel();
         }
 
+        if (RendererInfo.IsInteractive && !_disposed)
+        {
+            await SyncFloatingDismissAsync();
+        }
+
         await base.OnAfterRenderAsync(firstRender);
+    }
+
+    private async Task SyncFloatingDismissAsync()
+    {
+        var activePanel = ActivePanel;
+        var shouldAttach = _dockMode == DockMode.Floating &&
+                           activePanel is not null &&
+                           DismissOnOutsideInteraction;
+
+        if (!shouldAttach)
+        {
+            _lastFloatingActivePanel = null;
+            _pendingFloatingFocus = false;
+
+            if (_floatingDismissAttached && _floatingDismissInterop is not null)
+            {
+                _floatingDismissAttached = false;
+                await _floatingDismissInterop.DetachAsync();
+            }
+
+            return;
+        }
+
+        var shouldFocus = _pendingFloatingFocus ||
+                          !ReferenceEquals(_lastFloatingActivePanel, activePanel);
+        _lastFloatingActivePanel = activePanel;
+        _pendingFloatingFocus = false;
+
+        try
+        {
+            _floatingDismissInterop ??= new DockFloatingDismissInterop(JsRuntime);
+            await _floatingDismissInterop.AttachAsync(Id, DockName, this, shouldFocus);
+            _floatingDismissAttached = true;
+        }
+        catch (JSDisconnectedException)
+        {
+            _floatingDismissAttached = false;
+        }
+        catch (TaskCanceledException)
+        {
+            _floatingDismissAttached = false;
+        }
     }
 
     public override async ValueTask DisposeAsync()
@@ -135,9 +192,18 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
             return;
 
         _disposed = true;
+        _floatingDismissAttached = false;
+        _pendingFloatingFocus = false;
+        _lastFloatingActivePanel = null;
 
         try
         {
+            if (_floatingDismissInterop is not null)
+            {
+                await _floatingDismissInterop.DisposeAsync();
+                _floatingDismissInterop = null;
+            }
+
             if (RendererInfo.IsInteractive)
             {
                 await DomHelper.UnregisterPointerUpHandler(this);
@@ -270,7 +336,19 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
     }
 
     private void OnPanelDeactivated(object? sender, DockAreaUpdateEventArgs e) => DockPanelUpdate(e);
-    private void OnPanelActivated(object? sender, DockAreaUpdateEventArgs e) => DockPanelUpdate(e);
+
+    private void OnPanelActivated(object? sender, DockAreaUpdateEventArgs e)
+    {
+        if (!_disposed &&
+            string.Equals(e.DockName, DockName, StringComparison.Ordinal) &&
+            _dockMode == DockMode.Floating)
+        {
+            _pendingFloatingFocus = true;
+        }
+
+        DockPanelUpdate(e);
+    }
+
     private void OnDockPanelRegistered(object? sender, DockAreaUpdateEventArgs e) => DockPanelUpdate(e);
     private void OnPanelStateHasChanged(object? sender, DockAreaUpdateEventArgs e) => DockPanelUpdate(e);
 
@@ -371,6 +449,20 @@ public partial class DockContainer : IPointerUpEventHandler, IPointerMoveEventHa
 
         DockService.DeactivatePanel(ActivePanel);
         return UpdateSplitPanel();
+    }
+
+    [JSInvokable]
+    public Task RequestDismissFromJs()
+    {
+        if (_disposed ||
+            !DismissOnOutsideInteraction ||
+            _dockMode != DockMode.Floating ||
+            ActivePanel is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        return Deactivate();
     }
 
     [JSInvokable]
