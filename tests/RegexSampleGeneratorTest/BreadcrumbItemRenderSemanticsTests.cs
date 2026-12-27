@@ -28,6 +28,7 @@ public sealed class BreadcrumbItemRenderSemanticsTests
             Assert.That(markup, Does.Contain("<span class=\"current\">"));
             Assert.That(markup, Does.Contain("<span class=\"title\">Current page</span>"));
             Assert.That(markup, Does.Not.Contain("<a "));
+            Assert.That(markup, Does.Not.Contain("<button "));
             Assert.That(markup, Does.Not.Contain("target="));
             Assert.That(markup, Does.Not.Contain("separator"));
         });
@@ -50,6 +51,71 @@ public sealed class BreadcrumbItemRenderSemanticsTests
             Assert.That(markup, Does.Contain("<li class=\"separator\" aria-hidden=\"true\">"));
             Assert.That(markup, Does.Not.Contain("aria-current="));
         });
+    }
+
+    [Test]
+    public async Task OnClickOnlyItemRendersNativeButtonAndDecorativeSeparator()
+    {
+        var markup = await RenderItemAsync(new Dictionary<string, object?>
+        {
+            [nameof(BreadcrumbItem.Title)] = "Workspace",
+            [nameof(BreadcrumbItem.Target)] = "_blank",
+            [nameof(BreadcrumbItem.Icon)] = IconDefinition.FromCss("folder-regular", "folder-filled"),
+            [nameof(BreadcrumbItem.OnClick)] = EventCallback.Factory.Create(this, () => { })
+        });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("<button type=\"button\""));
+            Assert.That(markup, Does.Contain("<span class=\"title\">Workspace</span>"));
+            Assert.That(markup, Does.Contain("<li class=\"separator\" aria-hidden=\"true\">"));
+            Assert.That(markup, Does.Not.Contain("aria-current="));
+            Assert.That(markup, Does.Not.Contain("<a "));
+            Assert.That(markup, Does.Not.Contain("<span class=\"current\">"));
+            Assert.That(markup, Does.Not.Contain("target="));
+            Assert.That(markup, Does.Not.Contain("class=\"item current\""));
+        });
+
+        Assert.That(CountOccurrences(markup, "aria-hidden=\"true\""), Is.EqualTo(4));
+    }
+
+    [Test]
+    public async Task HrefWithOnClickItemRendersNativeAnchorAndSeparator()
+    {
+        var markup = await RenderItemAsync(new Dictionary<string, object?>
+        {
+            [nameof(BreadcrumbItem.Title)] = "Projects",
+            [nameof(BreadcrumbItem.Href)] = "/projects",
+            [nameof(BreadcrumbItem.Target)] = "_self",
+            [nameof(BreadcrumbItem.OnClick)] = EventCallback.Factory.Create(this, () => { })
+        });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(markup, Does.Contain("<a href=\"/projects\" target=\"_self\""));
+            Assert.That(markup, Does.Contain("<span class=\"title\">Projects</span>"));
+            Assert.That(markup, Does.Contain("<li class=\"separator\" aria-hidden=\"true\">"));
+            Assert.That(markup, Does.Not.Contain("aria-current="));
+            Assert.That(markup, Does.Not.Contain("<button "));
+        });
+    }
+
+    [Test]
+    public async Task ClickHandlerInvokesOnClickCallback()
+    {
+        var invoked = false;
+        var item = new BreadcrumbItem();
+        typeof(BreadcrumbItem)
+            .GetProperty(nameof(BreadcrumbItem.OnClick))!
+            .SetValue(item, EventCallback.Factory.Create(this, () => invoked = true));
+
+        var handler = typeof(BreadcrumbItem).GetMethod("ClickHandler", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(handler, Is.Not.Null);
+
+        var task = (Task)handler!.Invoke(item, null)!;
+        await task;
+
+        Assert.That(invoked, Is.True);
     }
 
     [Test]
@@ -146,7 +212,7 @@ public sealed class BreadcrumbItemRenderSemanticsTests
             .Select(property => property.Name)
             .ToArray();
 
-        Assert.That(directParameters, Is.EquivalentTo(new[] { "Title", "Href", "Target", "Icon" }));
+        Assert.That(directParameters, Is.EquivalentTo(new[] { "Title", "Href", "Target", "Icon", "OnClick" }));
     }
 
     private static int CountOccurrences(string source, string value)

@@ -767,7 +767,8 @@
   box-sizing: border-box;
   text-wrap: nowrap;
 }
-.bui-breadcrumb > .list > .item > a {
+.bui-breadcrumb > .list > .item > a,
+.bui-breadcrumb > .list > .item > button {
   line-height: var(--bui-breadcrumb-text-line-height);
   font-size: var(--bui-breadcrumb-text-font-size);
   height: var(--bui-breadcrumb-item-height);
@@ -789,41 +790,54 @@
   border: var(--strokeWidthThin) solid transparent;
   border-radius: var(--borderRadiusMedium);
   outline-style: none;
+  cursor: pointer;
   transition-duration: var(--durationFaster);
   transition-property: background, border, color;
   transition-timing-function: var(--curveEasyEase);
 }
-.bui-breadcrumb > .list > .item > a > .icon, .bui-breadcrumb > .list > .item > a > .active-icon {
+.bui-breadcrumb > .list > .item > a > .icon, .bui-breadcrumb > .list > .item > a > .active-icon,
+.bui-breadcrumb > .list > .item > button > .icon,
+.bui-breadcrumb > .list > .item > button > .active-icon {
   line-height: var(--bui-breadcrumb-icon-line-height);
   font-size: var(--bui-breadcrumb-icon-size);
   height: var(--bui-breadcrumb-icon-size);
   width: var(--bui-breadcrumb-icon-size);
   margin-inline-end: var(--spacingHorizontalXS);
 }
-.bui-breadcrumb > .list > .item > a > .active-icon {
+.bui-breadcrumb > .list > .item > a > .active-icon,
+.bui-breadcrumb > .list > .item > button > .active-icon {
   display: none;
 }
-.bui-breadcrumb > .list > .item > a:hover {
+.bui-breadcrumb > .list > .item > a:hover,
+.bui-breadcrumb > .list > .item > button:hover {
   color: var(--colorNeutralForeground2Hover);
   background-color: var(--colorSubtleBackgroundHover);
 }
-.bui-breadcrumb > .list > .item > a:hover > .active-icon {
+.bui-breadcrumb > .list > .item > a:hover > .active-icon,
+.bui-breadcrumb > .list > .item > button:hover > .active-icon {
   display: inline;
   color: var(--colorNeutralForeground2BrandHover);
 }
-.bui-breadcrumb > .list > .item > a:hover > .active-icon + .icon {
+.bui-breadcrumb > .list > .item > a:hover > .active-icon + .icon,
+.bui-breadcrumb > .list > .item > button:hover > .active-icon + .icon {
   display: none;
 }
-.bui-breadcrumb > .list > .item > a:hover:active {
+.bui-breadcrumb > .list > .item > a:hover:active,
+.bui-breadcrumb > .list > .item > button:hover:active {
   color: var(--colorNeutralForeground2Pressed);
   background-color: var(--colorSubtleBackgroundPressed);
 }
-.bui-breadcrumb > .list > .item > a:hover:active > .active-icon {
+.bui-breadcrumb > .list > .item > a:hover:active > .active-icon,
+.bui-breadcrumb > .list > .item > button:hover:active > .active-icon {
   color: var(--colorNeutralForeground2BrandPressed);
 }
-.bui-breadcrumb > .list > .item > a:focus-visible {
+.bui-breadcrumb > .list > .item > a:focus-visible,
+.bui-breadcrumb > .list > .item > button:focus-visible {
   outline: 2px solid var(--colorStrokeFocus2, Highlight);
   outline-offset: 2px;
+}
+.bui-breadcrumb > .list > .item > button {
+  appearance: none;
 }
 .bui-breadcrumb > .list > .item.current > .current {
   display: inline-flex;
@@ -899,14 +913,16 @@
 }
 
 @media (forced-colors: active) {
-  .bui-breadcrumb > .list > .item > a:focus-visible {
+  .bui-breadcrumb > .list > .item > a:focus-visible,
+  .bui-breadcrumb > .list > .item > button:focus-visible {
     outline-color: Highlight;
     forced-color-adjust: auto;
     box-shadow: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bui-breadcrumb > .list > .item > a {
+  .bui-breadcrumb > .list > .item > a,
+  .bui-breadcrumb > .list > .item > button {
     transition-duration: 0s;
   }
 }

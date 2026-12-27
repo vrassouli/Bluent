@@ -1,4 +1,4 @@
-﻿@namespace Bluent.UI.Components
+@namespace Bluent.UI.Components
 @inherits BluentUiComponentBase
 
 <li @attributes=AdditionalAttributes aria-current="@(IsCurrent ? "page" : null)" id="@Id" class="@GetComponentClass()" style="@Style">
@@ -16,9 +16,40 @@
             <span class="title">@Title</span>
         </span>
     }
+    else if (IsLink)
+    {
+        @if (OnClick.HasDelegate)
+        {
+            <a href="@Href" target="@Target" @onclick="ClickHandler">
+                @if (Icon.HasValue)
+                {
+                    @if (Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                    }
+                    <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+                }
+                <span class="title">@Title</span>
+            </a>
+        }
+        else
+        {
+            <a href="@Href" target="@Target">
+                @if (Icon.HasValue)
+                {
+                    @if (Icon.Value.Filled.HasValue)
+                    {
+                        <Icon Class="active-icon" Value="@Icon" Variant="IconVariant.Filled" aria-hidden="true" />
+                    }
+                    <Icon Class="icon" Value="@Icon" aria-hidden="true" />
+                }
+                <span class="title">@Title</span>
+            </a>
+        }
+    }
     else
     {
-        <a href="@Href" target="@Target">
+        <button type="button" @onclick="ClickHandler">
             @if (Icon.HasValue)
             {
                 @if (Icon.Value.Filled.HasValue)
@@ -28,7 +59,7 @@
                 <Icon Class="icon" Value="@Icon" aria-hidden="true" />
             }
             <span class="title">@Title</span>
-        </a>
+        </button>
     }
 </li>
 @if (!IsCurrent)
