@@ -30,6 +30,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - None.
 
+## [3.0.0-beta.8] - 2026-12-27
+
+> **Prerelease (eta).** Incremental Bluent v3 prerelease on luent-v3, targeting .NET 10. This is not a stable 3.0.0 release.
+
+### Changed
+
+- **DockContainer & Floating Panels (#774):** Added automatic focus into newly opened floating DockContainer panels (DisplayMode.Floating) and automatic light-dismiss when clicking or moving focus outside the floating panel or pressing Escape, while ignoring clicks on the associated DockBar toggle triggers and keeping floating popovers/menus inside the panel interactive. Added the DockContainer.DismissOnOutsideInteraction parameter (default 	rue), hardened DomHelper pointer callback disposal for DockContainer, and added an interactive floating auto-dismiss toggle to /components/dock-panels.
+- **Synchronized NuGet packages:** All five public packages are released together at 3.0.0-beta.8:
+
+| Package ID | Version |
+| --- | --- |
+| Bluent.UI.Core | 3.0.0-beta.8 |
+| Bluent.UI | 3.0.0-beta.8 |
+| Bluent.UI.Charts | 3.0.0-beta.8 |
+| Bluent.UI.Diagrams | 3.0.0-beta.8 |
+| Bluent.UI.Utilities | 3.0.0-beta.8 |
+
+- **Known validation limits:** Forced-colors and reduced-motion checks are browser emulations; native OS contrast, spoken screen-reader acceptance, pixel-diff certification, and independent human designer sign-off are not claimed.
+
 ## [3.0.0-beta.7] - 2026-12-26
 
 > **Prerelease (eta).** Incremental Bluent v3 prerelease on luent-v3, targeting .NET 10. This is not a stable 3.0.0 release.
