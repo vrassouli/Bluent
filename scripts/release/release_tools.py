@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -414,6 +415,7 @@ def validate_packages(args: argparse.Namespace) -> None:
         report["packages"].append(
             {
                 "file": package.name,
+                "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
                 "id": package_id,
                 "version": package_version,
                 "internal_dependencies": {
