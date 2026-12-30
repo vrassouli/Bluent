@@ -31,6 +31,10 @@ export class Popover {
     // A closing KeepSurface can retain its CSS show class through transitionend.
     // Track logical close separately so rebinds do not resurrect aria-expanded.
     private readonly _closingSurfaces = new Set<string>();
+    // Defer JS-to-.NET hide acknowledgements until the current DOM event dispatch completes.
+    // A trigger can be removed by a Blazor click while WebAssembly still owns the heap.
+    private readonly _pendingHideInterop = new Map<string, number>();
+    private _hideInteropSequence = 0;
     private readonly _triggerHandlers = new Map<string, Array<{
         target: EventTarget; event: string; listener: EventListener; capture?: boolean;
     }>>();
@@ -801,6 +805,7 @@ export class Popover {
         if (this._openSurfaces.length === 0)
             this.unbindDocumentMenuListeners();
         this.cancelPendingHide(triggerId);
+        this.cancelPendingHideInterop(triggerId);
         this._restoreFocusAfterHide.delete(triggerId);
         if (this._focusRestoreIntent?.triggerId === triggerId)
             this.clearFocusRestoreIntent(this._focusRestoreIntent);
@@ -846,6 +851,7 @@ export class Popover {
             this.unbindFocusLeave(id);
         this.unbindDocumentMenuListeners();
         this._pendingHides.forEach((_pending, id) => this.cancelPendingHide(id));
+        this._pendingHideInterop.clear();
         this._restoreFocusAfterHide.clear();
         this.clearFocusRestoreIntent();
         this._openSurfaces.length = 0;
@@ -916,6 +922,7 @@ export class Popover {
         this._focusRestoreGeneration++;
         this._restoreFocusAfterHide.clear();
         this._closingSurfaces.delete(settings.triggerId);
+        this.cancelPendingHideInterop(settings.triggerId);
         // A closing animation or pointer-leave timer must never hide a reopened surface.
         this.cancelTooltipHide(settings.triggerId);
         this.cancelPendingHide(settings.triggerId);
@@ -1768,6 +1775,31 @@ export class Popover {
         this._pendingHides.set(settings.triggerId, { surface, listener, timer });
     }
 
+    private cancelPendingHideInterop(triggerId: string): void {
+        this._pendingHideInterop.delete(triggerId);
+    }
+
+    private scheduleHideSurfaceInterop(settings: PopoverSettings, surface: HTMLElement): Promise<unknown> {
+        const triggerId = settings.triggerId;
+        const requestId = ++this._hideInteropSequence;
+        this._pendingHideInterop.set(triggerId, requestId);
+
+        // Blazor may still be dispatching a managed DOM event (for example, a
+        // click that removes a tooltip trigger). Re-entering .NET synchronously
+        // from that event can hit the WebAssembly heap-locked assertion.
+        return Promise.resolve().then(() => {
+            if (this._disposed || this._pendingHideInterop.get(triggerId) !== requestId)
+                return;
+
+            this._pendingHideInterop.delete(triggerId);
+            // A same-tick reopen supersedes this close acknowledgement.
+            if (surface.classList.contains('show'))
+                return;
+
+            return this._dotNetRef.invokeMethodAsync('HideSurface', settings);
+        });
+    }
+
     private doHideSurface(settings: PopoverSettings, surface: HTMLElement) {
         this._closingSurfaces.delete(settings.triggerId);
         if (settings.isTooltip) {
@@ -1789,7 +1821,7 @@ export class Popover {
         if (restoreFocus && this._openSurfaces.length === 0)
             this.restoreFocus(settings);
 
-        const hideTask = this._dotNetRef.invokeMethodAsync('HideSurface', settings);
+        const hideTask = this.scheduleHideSurfaceInterop(settings, surface);
         if (restoreFocus && focusRestoreIntent) {
             // InteractiveServer can complete a render after the portal is
             // hidden and move focus to a neighboring trigger when the original
@@ -1822,6 +1854,11 @@ export class Popover {
                 // The immediate restoration above remains valid when a Server
                 // circuit disconnects before its hide acknowledgement arrives.
                 this.clearFocusRestoreIntent(focusRestoreIntent);
+            });
+        } else {
+            void hideTask.catch(error => {
+                if (!this._disposed)
+                    console.error('Bluent Popover hide acknowledgement failed.', error);
             });
         }
 
